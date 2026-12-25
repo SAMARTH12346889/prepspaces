@@ -230,11 +230,9 @@ export default function DevOpsK8s() {
     return <ModuleErrorState track="devops" currentModuleId="k8s" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#111111] selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[130px]" />
-        <div className="absolute top-1/2 right-10 w-96 h-96 bg-amber-500/[0.04] rounded-full blur-[140px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -245,9 +243,9 @@ return (
         />
 
         {/* HERO SECTION */}
-        <div className="rounded-xl border border-[#E5E5E5]/80 bg-white/90  p-6 sm:p-10 shadow-sm mb-10">
+        <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 mb-10">
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-3">
+            <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 text-xs font-bold text-[#555555] mb-3">
               <Boxes size={14} />
               <span>University-Informed Systems Foundations & Workload Orchestration</span>
             </div>
@@ -278,9 +276,9 @@ return (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all shadow-sm ${
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all ${
                     isActive
-                      ? "bg-orange-500 text-white shadow-orange-500/20 shadow-md"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80 border border-[#E5E5E5]"
                   }`}
                 >
@@ -308,16 +306,16 @@ return (
                   <button
                     key={t.id}
                     onClick={() => setSelectedTopic(idx)}
-                    className={`w-full text-left p-4 rounded-2xl transition-all border ${
+                    className={`w-full text-left p-4 rounded-xl transition-all border ${
                       isSelected
-                        ? "bg-[#111111] text-white border-[#27272a] shadow-lg shadow-stone-900/10"
-                        : "bg-white/80 text-[#111111] border-[#E5E5E5]/80 hover:bg-white hover:border-orange-200"
+                        ? "bg-[#111111] text-white border-[#27272a] shadow-stone-900/10"
+                        : "bg-white text-[#111111] border-[#E5E5E5]/80 hover:bg-white hover:border-[#E5E5E5]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span
                         className={`font-mono text-xs font-bold ${
-                          isSelected ? "text-orange-400" : "text-[#555555]"
+                          isSelected ? "text-[#C2410C]" : "text-[#555555]"
                         }`}
                       >
                         Topic {t.number}
@@ -340,17 +338,17 @@ return (
 
             {/* RIGHT DETAIL VIEW */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-8 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#E5E5E5]">
                   <div>
-                    <span className="font-mono text-xs font-bold uppercase text-orange-600 tracking-wider">
+                    <span className="font-mono text-xs font-bold uppercase text-[#C2410C] tracking-wider">
                       Topic {currentTopic?.number}
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                       {currentTopic?.title}
                     </h2>
                   </div>
-                  <span className="font-mono text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200 px-3 py-1 rounded-full">
+                  <span className="font-mono text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] px-3 py-1 rounded-full">
                     {currentTopic?.badge}
                   </span>
                 </div>
@@ -362,7 +360,7 @@ return (
                 {/* Subsections */}
                 <div className="mt-8 space-y-6">
                   {currentTopic?.details?.map((detail, dIdx) => (
-                    <div key={dIdx} className="border-l-2 border-orange-500 pl-4 py-1">
+                    <div key={dIdx} className="border-l-2 border-[#111111] pl-4 py-1">
                       <h3 className="text-base font-bold text-[#111111]">{detail.heading}</h3>
                       <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed whitespace-pre-line font-sans">
                         {detail.body}
@@ -375,7 +373,7 @@ return (
                 <div className="mt-8">
                   <div className="flex items-center justify-between bg-[#111111] text-neutral-300 px-4 py-2 rounded-t-xl text-xs font-mono">
                     <span className="flex items-center gap-2">
-                      <Terminal size={14} className="text-orange-400" />
+                      <Terminal size={14} className="text-[#C2410C]" />
                       Production Kubernetes Manifest / CLI Reference
                     </span>
                     <span className="text-[10px] text-neutral-400">kubectl / yaml</span>
@@ -398,7 +396,7 @@ return (
                 <button
                   disabled={selectedTopic === topics.length - 1}
                   onClick={() => setSelectedTopic(selectedTopic + 1)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white hover:bg-orange-600 disabled:opacity-40 transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-white hover:bg-[#111111] disabled:opacity-40 transition"
                 >
                   Next Topic <ArrowRight size={14} />
                 </button>
@@ -411,9 +409,9 @@ return (
         {/* TAB 2: LAB 1 - CONTROL LOOP & POD LIFECYCLE SIMULATOR               */}
         {/* =================================================================== */}
         {activeTab === "control-plane-lab" && (
-          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 mb-16 space-y-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 text-xs font-bold text-[#555555] mb-2">
                 <Activity size={14} />
                 <span>Lab 1: Control Loop & Self-Healing Engine</span>
               </div>
@@ -429,12 +427,12 @@ return (
             </div>
 
             {/* CONTROLS TOOLBAR */}
-            <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl p-5 space-y-4">
+            <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 {/* Replicas Control */}
                 <div className="space-y-1">
                   <span className="text-xs font-mono font-bold text-[#6B6B6B] block">
-                    Desired Replicas (spec.replicas): <span className="text-orange-600 font-black">{desiredReplicas}</span>
+                    Desired Replicas (spec.replicas): <span className="text-[#C2410C] font-black">{desiredReplicas}</span>
                   </span>
                   <div className="flex gap-2">
                     {[1, 2, 3, 5].map((num) => (
@@ -443,7 +441,7 @@ return (
                         onClick={() => handleScaleReplicas(num)}
                         className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition ${
                           desiredReplicas === num
-                            ? "bg-orange-500 text-white shadow-sm"
+                            ? "bg-[#111111] text-white"
                             : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -476,9 +474,9 @@ return (
                     <button
                       onClick={handleTriggerRollingUpdate}
                       disabled={isRollingUpdate}
-                      className="px-3.5 py-1.5 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] disabled:opacity-40 transition shadow-sm flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] disabled:opacity-40 transition flex items-center gap-1.5"
                     >
-                      <RefreshCw size={12} className={isRollingUpdate ? "animate-spin text-orange-400" : "text-orange-400"} />
+                      <RefreshCw size={12} className={isRollingUpdate ? "animate-spin text-[#C2410C]" : "text-[#C2410C]"} />
                       <span>Rollout {appVersion === "v1.0.0" ? "v2.0.0" : "v1.0.0"}</span>
                     </button>
                     <button
@@ -523,10 +521,10 @@ return (
             {/* POD POD-TABLE & EVENT STREAM */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Pod List */}
-              <div className="lg:col-span-7 rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-3">
+              <div className="lg:col-span-7 rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-3">
                 <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2 text-xs font-mono">
                   <span className="font-bold text-[#111111] flex items-center gap-1.5">
-                    <Boxes size={14} className="text-orange-500" />
+                    <Boxes size={14} className="text-[#C2410C]" />
                     <span>Active Pods ({activePods.length} Replicas)</span>
                   </span>
                   <span className="text-[#6B6B6B] text-[11px]">Namespace: default</span>
@@ -541,7 +539,7 @@ return (
                       <div>
                         <div className="font-bold text-[#111111] flex items-center gap-1.5">
                           <span>{pod.name}</span>
-                          <span className="text-[10px] bg-orange-100 text-orange-800 px-1.5 py-0.2 rounded font-mono">
+                          <span className="text-[10px] bg-[#F4F4F5] text-[#555555] px-1.5 py-0.2 rounded font-mono">
                             {pod.version}
                           </span>
                         </div>
@@ -568,10 +566,10 @@ return (
               </div>
 
               {/* Event Stream */}
-              <div className="lg:col-span-5 rounded-2xl border border-[#27272a] bg-[#111111] p-5 text-white font-mono text-xs space-y-2">
+              <div className="lg:col-span-5 rounded-xl border border-[#27272a] bg-[#111111] p-5 text-white font-mono text-xs space-y-2">
                 <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-neutral-400 text-[11px]">
                   <span className="flex items-center gap-1.5">
-                    <Activity size={12} className="text-orange-400" />
+                    <Activity size={12} className="text-[#C2410C]" />
                     <span>Control Plane Event Stream</span>
                   </span>
                   <span>kube-apiserver</span>
@@ -579,7 +577,7 @@ return (
                 <div className="space-y-1.5 pt-1 max-h-60 overflow-y-auto">
                   {controllerEvents.map((ev, eIdx) => (
                     <div key={eIdx} className="text-neutral-300 flex items-start gap-2 text-[11px] leading-relaxed">
-                      <span className="text-orange-500 select-none">&gt;</span>
+                      <span className="text-[#C2410C] select-none">&gt;</span>
                       <span className={eIdx === 0 ? "text-emerald-400 font-bold" : ""}>{ev}</span>
                     </div>
                   ))}
@@ -593,9 +591,9 @@ return (
         {/* TAB 3: LAB 2 - SERVICE & ENDPOINTSLICE ROUTING SANDBOX              */}
         {/* =================================================================== */}
         {activeTab === "service-lab" && (
-          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 mb-16 space-y-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 text-xs font-bold text-[#555555] mb-2">
                 <Network size={14} />
                 <span>Lab 2: Virtual IPs & Dynamic Endpoint Registration</span>
               </div>
@@ -610,10 +608,10 @@ return (
             </div>
 
             {/* ROUTING DIAGRAM / TOPOLOGY */}
-            <div className="p-6 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-4">
+            <div className="p-6 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <Network size={16} className="text-orange-600" />
+                  <Network size={16} className="text-[#C2410C]" />
                   <span className="font-bold text-xs sm:text-sm text-[#111111]">
                     ClusterIP Service: notes-api (Virtual IP: 10.96.0.100:80)
                   </span>
@@ -621,7 +619,7 @@ return (
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleSendRequest}
-                    className="px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold hover:bg-orange-600 transition shadow-sm flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#111111] transition flex items-center gap-1.5"
                   >
                     <SendRequestIcon />
                     <span>Send HTTP Request (curl)</span>
@@ -642,7 +640,7 @@ return (
                       key={pod.key}
                       className={`p-4 rounded-xl border transition space-y-2 ${
                         isHealthy
-                          ? "bg-white border-emerald-300 text-[#111111] shadow-sm"
+                          ? "bg-white border-emerald-300 text-[#111111]"
                           : "bg-rose-50 border-rose-300 text-rose-950"
                       }`}
                     >
@@ -675,7 +673,7 @@ return (
 
             {/* TRAFFIC DISPATCH LOG */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-2">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-2">
                 <span className="font-bold text-xs text-[#111111] block border-b border-[#E5E5E5] pb-2">
                   Recent Request Dispatches:
                 </span>
@@ -687,7 +685,7 @@ return (
                   <div className="space-y-1.5 font-mono text-xs">
                     {routedPodHistory.map((item, idx) => (
                       <div key={idx} className="p-2 bg-[#FAFAFA] rounded-lg text-[#555555] flex items-center gap-2">
-                        <span className="text-orange-500 font-bold">✓</span>
+                        <span className="text-[#C2410C] font-bold">✓</span>
                         <span>Routed to: {item}</span>
                       </div>
                     ))}
@@ -695,7 +693,7 @@ return (
                 )}
               </div>
 
-              <div className="rounded-2xl border border-[#27272a] bg-[#111111] p-5 text-white font-mono text-xs space-y-2">
+              <div className="rounded-xl border border-[#27272a] bg-[#111111] p-5 text-white font-mono text-xs space-y-2">
                 <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-neutral-400 text-[11px]">
                   <span>CoreDNS & EndpointSlice Telemetry</span>
                   <span>10.96.0.100 ClusterIP</span>
@@ -703,7 +701,7 @@ return (
                 <div className="space-y-1 pt-1 max-h-48 overflow-y-auto">
                   {trafficLog.map((log, lIdx) => (
                     <div key={lIdx} className="text-neutral-300 flex items-start gap-2 text-[11px]">
-                      <span className="text-orange-500 select-none">&gt;</span>
+                      <span className="text-[#C2410C] select-none">&gt;</span>
                       <span className={lIdx === 0 ? "text-emerald-400 font-bold" : ""}>{log}</span>
                     </div>
                   ))}
@@ -717,9 +715,9 @@ return (
         {/* TAB 4: LAB 3 - SRE INCIDENT TROUBLESHOOTING GAMEDAY                 */}
         {/* =================================================================== */}
         {activeTab === "sre-gameday" && (
-          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 mb-16 space-y-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 text-xs font-bold text-[#555555] mb-2">
                 <ShieldCheck size={14} />
                 <span>Lab 3: SRE Production Incident Diagnostics</span>
               </div>
@@ -742,14 +740,14 @@ return (
                   <button
                     key={sc.id}
                     onClick={() => setSelectedIncidentIndex(sIdx)}
-                    className={`p-3.5 rounded-2xl border text-left transition-all ${
+                    className={`p-3.5 rounded-xl border text-left transition-all ${
                       isSelected
-                        ? "bg-[#111111] text-white border-[#111111] shadow-md"
+                        ? "bg-[#111111] text-white border-[#111111]"
                         : "bg-[#FAFAFA] border-[#E5E5E5] text-[#111111] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs font-mono mb-1">
-                      <span className={isSelected ? "text-orange-400 font-bold" : "text-[#6B6B6B] font-bold"}>
+                      <span className={isSelected ? "text-[#C2410C] font-bold" : "text-[#6B6B6B] font-bold"}>
                         Case #{sIdx + 1}
                       </span>
                       {isAnswered && (
@@ -770,10 +768,10 @@ return (
               const answer = incidentAnswers[currentInc.id];
 
               return (
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-6 sm:p-8 space-y-6">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-6 sm:p-8 space-y-6">
                   {/* Incident Header */}
                   <div className="pb-4 border-b border-[#E5E5E5] space-y-1">
-                    <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+                    <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                       Failure Investigation
                     </span>
                     <h3 className="text-xl font-bold text-[#111111]">{currentInc.title}</h3>
@@ -807,8 +805,8 @@ return (
                             className={`w-full p-4 rounded-xl border text-left text-xs sm:text-sm font-sans transition-all ${
                               isChosen
                                 ? opt.correct
-                                  ? "bg-emerald-50 border-emerald-300 text-emerald-900 shadow-sm"
-                                  : "bg-rose-50 border-rose-300 text-rose-900 shadow-sm"
+                                  ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+                                  : "bg-rose-50 border-rose-300 text-rose-900"
                                 : "bg-white border-[#E5E5E5] text-[#111111] hover:bg-[#F4F4F5]"
                             }`}
                           >
@@ -857,9 +855,9 @@ return (
         {/* TAB 5: MASTERY ASSESSMENT (14 QUESTIONS)                            */}
         {/* =================================================================== */}
         {activeTab === "mastery" && (
-          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 mb-16 space-y-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 text-xs font-bold text-[#555555] mb-2">
                 <CheckCircle2 size={14} />
                 <span>Final Mastery Assessment</span>
               </div>
@@ -878,14 +876,14 @@ return (
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 overflow-hidden transition"
+                    className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/40 overflow-hidden transition"
                   >
                     <button
                       onClick={() => setOpenMasteryIndex(isOpen ? null : idx)}
-                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#111111] hover:text-orange-600"
+                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#111111] hover:text-[#C2410C]"
                     >
                       <span className="flex items-center gap-3">
-                        <span className="font-mono text-xs text-orange-600 font-bold">Q{idx + 1}.</span>
+                        <span className="font-mono text-xs text-[#C2410C] font-bold">Q{idx + 1}.</span>
                         <span>{mq.q}</span>
                       </span>
                       {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -912,7 +910,7 @@ return (
                         </div>
 
                         <div className="pt-2 border-t border-[#E5E5E5]">
-                          <span className="font-mono text-[10px] font-bold uppercase text-orange-600 block mb-1">
+                          <span className="font-mono text-[10px] font-bold uppercase text-[#C2410C] block mb-1">
                             Authoritative Systems Engineering Answer:
                           </span>
                           <p className="text-[#555555] font-sans">{mq.a}</p>
@@ -927,9 +925,9 @@ return (
         )}
 
         {/* BOTTOM CURRICULUM FOOTER */}
-        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
           <div>
-            <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
+            <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
               DevOps & SRE Track • Module 4 Complete
             </span>
             <h3 className="text-2xl font-black text-white mt-1">
@@ -955,7 +953,7 @@ return (
             </button>
             <button
               onClick={() => navigate("/learning/devops/iac")}
-              className="rounded-xl bg-orange-500 px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-orange-600 transition flex items-center gap-1.5"
+              className="rounded-xl bg-[#111111] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#111111] transition flex items-center gap-1.5"
             >
               <span>Next: Module 5 — Infrastructure as Code</span>
               <ArrowRight size={14} />

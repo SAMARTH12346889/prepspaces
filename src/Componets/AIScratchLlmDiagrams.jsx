@@ -64,10 +64,10 @@ export const CausalSelfAttentionMatrixVisualizer = () => {
   }, [currentTokenScores]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
-          <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-700 font-bold">
+          <span className="rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#555555] font-bold">
             Self-Attention Mechanics
           </span>
           <h3 className="mt-2 text-xl font-bold text-[#111111]">
@@ -103,7 +103,7 @@ export const CausalSelfAttentionMatrixVisualizer = () => {
               onClick={() => setSelectedTokenIdx(idx)}
               className={`flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition-all ${
                 selectedTokenIdx === idx
-                  ? "border-[#3F3F46] bg-[#262626]/20 text-neutral-300 shadow-lg shadow-xs"
+                  ? "border-[#3F3F46] bg-[#262626]/20 text-neutral-300"
                   : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-[#3F3F46] hover:text-[#111111]"
               }`}
             >
@@ -260,10 +260,10 @@ export const BpeMergeTokenizerVisualizer = () => {
   const totalTokens = tokenizedWords.reduce((acc, w) => acc + w.length, 0);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
-          <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-700 font-bold">
+          <span className="rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#555555] font-bold">
             Tokenization Engineering
           </span>
           <h3 className="mt-2 text-xl font-bold text-[#111111]">
@@ -278,7 +278,7 @@ export const BpeMergeTokenizerVisualizer = () => {
           <button
             onClick={handleMergeNext}
             disabled={bigramCounts.length === 0}
-            className="flex items-center gap-2 rounded-xl bg-[#C2410C] px-4 py-2 text-xs font-bold text-[#111111] shadow-lg shadow-violet-950/50 hover:bg-[#FF6B2C] disabled:opacity-40"
+            className="flex items-center gap-2 rounded-xl bg-[#C2410C] px-4 py-2 text-xs font-bold text-[#111111] shadow-violet-950/50 hover:bg-[#FF6B2C] disabled:opacity-40"
           >
             <Play className="h-4 w-4" />
             Merge Top Bigram
@@ -456,10 +456,10 @@ export const TransformerParameterCalculator = () => {
   );
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
-          <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-700 font-bold">
+          <span className="rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#555555] font-bold">
             Parameter Accounting
           </span>
           <h3 className="mt-2 text-xl font-bold text-[#111111]">
@@ -730,7 +730,7 @@ export const AutoregressiveGenerationSamplerVisualizer = () => {
   }, [topKFiltered, topP]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
           <span className="rounded-full border border-[#3F3F46]/30 bg-[#3F3F46]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-neutral-300">
@@ -883,10 +883,10 @@ export const TrainingLossPerplexitySimulator = () => {
   const isOverfitting = valOverfitPenalty > 0.2;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
-          <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-700 font-bold">
+          <span className="rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#555555] font-bold">
             Training Dynamics
           </span>
           <h3 className="mt-2 text-xl font-bold text-[#111111]">

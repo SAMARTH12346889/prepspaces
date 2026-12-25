@@ -127,10 +127,10 @@ export default function AISystemDesign() {
       <ModuleNav track="ai" currentModuleId="ai-system-design" />
 
       {/* Hero Header */}
-      <header className="relative border-b border-[#E5E5E5] bg-white/70  px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-        <div className="mx-auto max-w-7xl">
+      <header className="relative border-b border-[#E5E5E5] bg-white/70 px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="rounded-full bg-orange-100 border border-orange-200 px-3 py-0.5 text-xs font-mono font-bold uppercase text-orange-800">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-0.5 text-xs font-mono font-bold uppercase text-[#555555]">
               {systemDesignMeta.badge}
             </span>
             <span className="flex items-center gap-1 rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-2.5 py-0.5 text-xs font-semibold text-[#555555]">
@@ -184,8 +184,8 @@ export default function AISystemDesign() {
       </header>
 
       {/* Tabs Navigation */}
-      <div className="sticky top-0 z-30 border-b border-[#E5E5E5] bg-[#FAFAFA]/95 ">
-        <div className="mx-auto flex max-w-7xl overflow-x-auto px-4 py-2 sm:px-6 lg:px-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden touch-pan-x min-w-0">
+      <div className="sticky top-0 z-30 border-b border-[#E5E5E5] bg-[#FAFAFA]/95">
+        <div className="mx-auto flex max-w-6xl overflow-x-auto px-4 py-2 sm:px-6 lg:px-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden touch-pan-x min-w-0">
           <div className="flex space-x-1 sm:space-x-2 shrink-0">
             {[
               { id: "curriculum", label: "Curriculum", icon: BookOpen },
@@ -206,8 +206,8 @@ export default function AISystemDesign() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#FF6B2C] text-white shadow-xs shadow-orange-500/20"
-                      : "bg-white/80 text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] border border-[#E5E5E5]"
+                      ? "bg-[#111111] text-white"
+                      : "bg-white text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] border border-[#E5E5E5]"
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -220,13 +220,13 @@ export default function AISystemDesign() {
       </div>
 
       {/* Main Content Area */}
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         {/* 1. CURRICULUM TAB */}
         {activeTab === "curriculum" && (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Sidebar Navigator */}
             <div className="lg:col-span-4">
-              <div className="relative lg:sticky lg:top-20 rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-xs">
+              <div className="relative lg:sticky lg:top-20 rounded-xl border border-[#E5E5E5] bg-white p-4">
                 <div className="mb-3 text-xs font-bold uppercase tracking-wider text-[#6B6B6B] px-1">
                   Course Units (12 Modules)
                 </div>
@@ -237,13 +237,13 @@ export default function AISystemDesign() {
                       onClick={() => setSelectedUnitIdx(idx)}
                       className={`w-full text-left rounded-xl p-3 text-xs font-semibold transition-all flex items-start gap-2.5 cursor-pointer ${
                         selectedUnitIdx === idx
-                          ? "bg-orange-50 text-orange-950 border border-orange-200 shadow-2xs font-bold"
+                          ? "bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5] shadow-2xs font-bold"
                           : "text-[#555555] hover:bg-[#FAFAFA] border border-transparent"
                       }`}
                     >
                       <span
                         className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold shrink-0 ${
-                          selectedUnitIdx === idx ? "bg-[#FF6B2C] text-white" : "bg-[#F4F4F5] text-[#555555]"
+                          selectedUnitIdx === idx ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                         }`}
                       >
                         {String(idx + 1).padStart(2, "0")}
@@ -262,7 +262,7 @@ export default function AISystemDesign() {
 
             {/* Active Unit Content */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <span className="text-xs font-mono font-bold text-[#FF6B2C]">
@@ -410,7 +410,7 @@ export default function AISystemDesign() {
                     onClick={() =>
                       setSelectedUnitIdx((p) => Math.min(curriculumUnits.length - 1, p + 1))
                     }
-                    className="flex items-center gap-2 rounded-xl bg-[#FF6B2C] px-4 py-2.5 text-xs font-bold text-white hover:bg-orange-600 disabled:opacity-30 cursor-pointer shadow-xs"
+                    className="flex items-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#111111] disabled:opacity-30 cursor-pointer"
                   >
                     Next Unit <ArrowRight className="h-4 w-4" />
                   </button>
@@ -434,7 +434,7 @@ export default function AISystemDesign() {
         {/* 3. GUIDED LABS TAB */}
         {activeTab === "labs" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <h2 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                 <Wrench className="h-5 w-5 text-[#FF6B2C]" />
                 7 Production-Grade Architecture Labs
@@ -448,11 +448,11 @@ export default function AISystemDesign() {
               {guidedLabs.map((lab) => (
                 <div
                   key={lab.id}
-                  className="rounded-2xl border border-[#E5E5E5] bg-white p-6 flex flex-col justify-between shadow-xs"
+                  className="rounded-xl border border-[#E5E5E5] bg-white p-6 flex flex-col justify-between"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full bg-orange-100 border border-orange-200 px-2.5 py-0.5 text-xs font-mono font-bold text-orange-800">
+                      <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-2.5 py-0.5 text-xs font-mono font-bold text-[#555555]">
                         {lab.number || `LAB ${lab.id}`}
                       </span>
                       <div className="flex items-center gap-2">
@@ -516,10 +516,10 @@ export default function AISystemDesign() {
         {/* 4. CAPSTONE PROJECT TAB */}
         {activeTab === "capstone" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                 <div>
-                  <span className="rounded-full bg-orange-100 border border-orange-200 px-3 py-0.5 text-xs font-mono font-bold uppercase text-orange-800">
+                  <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-0.5 text-xs font-mono font-bold uppercase text-[#555555]">
                     {capstoneProject.tag || "Enterprise Capstone"}
                   </span>
                   <h2 className="mt-2 text-2xl font-bold text-[#111111]">{capstoneProject.title}</h2>
@@ -529,7 +529,7 @@ export default function AISystemDesign() {
                     <Clock className="h-3.5 w-3.5 text-[#6B6B6B]" />
                     {capstoneProject.duration}
                   </span>
-                  <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-semibold text-[#FF6B2C]">
+                  <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-semibold text-[#FF6B2C]">
                     {capstoneProject.difficulty}
                   </span>
                 </div>
@@ -580,7 +580,7 @@ export default function AISystemDesign() {
                         key={m.step}
                         className="rounded-xl border border-[#E5E5E5] bg-white p-4 flex items-start gap-3 shadow-2xs"
                       >
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF6B2C] text-white text-xs font-bold font-mono">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111111] text-white text-xs font-bold font-mono">
                           {m.step}
                         </span>
                         <div>
@@ -621,7 +621,7 @@ export default function AISystemDesign() {
         {/* 5. CODING TASKS TAB */}
         {activeTab === "tasks" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <h2 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                 <Code2 className="h-5 w-5 text-[#FF6B2C]" />
                 18 Production Architecture Tasks & Scenarios
@@ -633,12 +633,12 @@ export default function AISystemDesign() {
 
             <div className="space-y-4">
               {codingAssignments.map((task) => (
-                <div key={task.id} className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+                <div key={task.id} className="rounded-xl border border-[#E5E5E5] bg-white p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-mono font-bold text-[#FF6B2C]">{task.title}</span>
                       {task.category && (
-                        <span className="rounded-md bg-orange-50 border border-orange-200 px-2 py-0.5 text-[10px] font-bold text-orange-800">
+                        <span className="rounded-md bg-[#F4F4F5] border border-[#E5E5E5] px-2 py-0.5 text-[10px] font-bold text-[#555555]">
                           {task.category}
                         </span>
                       )}
@@ -677,7 +677,7 @@ export default function AISystemDesign() {
                   <div className="mt-3 flex items-center justify-between">
                     <button
                       onClick={() => toggleTaskSolution(task.id)}
-                      className="text-xs font-bold text-[#FF6B2C] hover:text-orange-700 cursor-pointer"
+                      className="text-xs font-bold text-[#FF6B2C] hover:text-[#C2410C] cursor-pointer"
                     >
                       {expandedTaskSol[task.id] ? "Hide Solution" : "View Production Solution"}
                     </button>
@@ -715,7 +715,7 @@ export default function AISystemDesign() {
         {/* 6. THEORY Q&A TAB */}
         {activeTab === "theory" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
                   <h2 className="text-xl font-bold text-[#111111] flex items-center gap-2">
@@ -737,7 +737,7 @@ export default function AISystemDesign() {
                     value={theorySearch}
                     onChange={(e) => setTheorySearch(e.target.value)}
                     placeholder="Search architectural questions or answers..."
-                    className="w-full rounded-xl border border-[#E5E5E5] bg-[#faf8f4] pl-10 pr-4 py-2 text-xs text-[#111111] outline-none focus:border-orange-500"
+                    className="w-full rounded-xl border border-[#E5E5E5] bg-[#faf8f4] pl-10 pr-4 py-2 text-xs text-[#111111] outline-none focus:border-[#111111]"
                   />
                 </div>
                 <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none]">
@@ -747,7 +747,7 @@ export default function AISystemDesign() {
                       onClick={() => setTheoryCategory(cat)}
                       className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                         theoryCategory === cat
-                          ? "bg-[#FF6B2C] text-white shadow-xs"
+                          ? "bg-[#111111] text-white"
                           : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                       }`}
                     >
@@ -760,7 +760,7 @@ export default function AISystemDesign() {
               {/* Questions List */}
               <div className="mt-6 space-y-4">
                 {filteredTheory.map((item) => (
-                  <div key={item.id} className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+                  <div key={item.id} className="rounded-xl border border-[#E5E5E5] bg-white p-5">
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="font-mono font-bold text-[#FF6B2C]">QUESTION {item.id}</span>
                       <span className="rounded-md bg-[#F4F4F5] border border-[#E5E5E5] px-2 py-0.5 text-[10px] font-bold text-[#555555] uppercase">
@@ -781,7 +781,7 @@ export default function AISystemDesign() {
         {/* 7. EXAMINATION QUIZ TAB */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
                   <h2 className="text-xl font-bold text-[#111111] flex items-center gap-2">
@@ -817,7 +817,7 @@ export default function AISystemDesign() {
                   const isCorrect = userAns === q.correctIndex;
 
                   return (
-                    <div key={q.id} className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+                    <div key={q.id} className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
                       <div className="text-xs font-mono font-bold text-[#FF6B2C]">
                         QUESTION {String(idx + 1).padStart(2, "0")} OF {quizQuestions.length}
                       </div>
@@ -827,7 +827,7 @@ export default function AISystemDesign() {
                         {q.options.map((opt, optIdx) => {
                           let btnStyle = "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:bg-[#F4F4F5]";
                           if (userAns === optIdx) {
-                            btnStyle = "border-orange-500 bg-orange-50 text-orange-950 font-bold";
+                            btnStyle = "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold";
                           }
 
                           if (showQuizResults) {
@@ -871,7 +871,7 @@ export default function AISystemDesign() {
                 <div className="mt-6 flex justify-end">
                   <button
                     onClick={() => setShowQuizResults(true)}
-                    className="flex items-center gap-2 rounded-xl bg-[#FF6B2C] px-6 py-2.5 text-xs font-bold text-white hover:bg-orange-600 shadow-xs cursor-pointer"
+                    className="flex items-center gap-2 rounded-xl bg-[#111111] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#111111] cursor-pointer"
                   >
                     <Check className="h-4 w-4" /> Submit Examination
                   </button>
@@ -884,7 +884,7 @@ export default function AISystemDesign() {
         {/* 8. COMPETENCY MATRIX TAB */}
         {activeTab === "matrix" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex justify-between items-center text-xs font-semibold mb-2">
                 <span className="text-[#555555] font-bold">25 Production Architecture Competencies</span>
                 <span className="text-[#FF6B2C] font-mono font-bold">
@@ -907,14 +907,14 @@ export default function AISystemDesign() {
                       onClick={() => toggleCompetency(comp.id)}
                       className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                         isChecked
-                          ? "border-orange-300 bg-orange-50/60 text-[#111111]"
+                          ? "border-[#E5E5E5] bg-[#F4F4F5] text-[#111111]"
                           : "border-[#E5E5E5] bg-white text-[#555555] hover:border-[#D4D4D8]"
                       }`}
                     >
                       <div
                         className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                           isChecked
-                            ? "border-[#FF6B2C] bg-[#FF6B2C] text-white"
+                            ? "border-[#111111] bg-[#111111] text-white"
                             : "border-[#D4D4D8] bg-white"
                         }`}
                       >
@@ -944,7 +944,7 @@ export default function AISystemDesign() {
         {/* 9. OFFICIAL SPECS & REFERENCES TAB */}
         {activeTab === "specs" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <h2 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                 <Layers className="h-5 w-5 text-[#FF6B2C]" />
                 Authoritative Architectural Specifications
@@ -960,11 +960,11 @@ export default function AISystemDesign() {
                     href={res.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-2xl border border-[#E5E5E5] bg-white p-5 hover:border-orange-400 hover:shadow-xs transition-all flex flex-col justify-between"
+                    className="rounded-xl border border-[#E5E5E5] bg-white p-5 hover:border-[#E5E5E5] transition-all flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between text-xs">
-                        <span className="rounded-md bg-orange-100 text-orange-800 font-mono font-bold px-2 py-0.5">
+                        <span className="rounded-md bg-[#F4F4F5] text-[#555555] font-mono font-bold px-2 py-0.5">
                           {res.type || res.category}
                         </span>
                         <ExternalLink className="h-4 w-4 text-neutral-400" />
@@ -978,7 +978,7 @@ export default function AISystemDesign() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 font-mono text-xs text-[#555555] space-y-4 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 font-mono text-xs text-[#555555] space-y-4">
               <h3 className="text-base font-bold text-[#111111] font-sans">
                 Summary of Core Architectural Equations
               </h3>

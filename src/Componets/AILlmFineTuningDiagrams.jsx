@@ -33,10 +33,10 @@ export function LoraRankAndParameterExplorer() {
   const alphaId = useId();
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-700">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#555555]">
             <Layers size={18} />
           </div>
           <div>
@@ -48,7 +48,7 @@ export function LoraRankAndParameterExplorer() {
             </p>
           </div>
         </div>
-        <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 font-mono text-xs font-bold text-orange-700">
+        <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 font-mono text-xs font-bold text-[#555555]">
           Scaling: {scalingFactor}x
         </span>
       </div>
@@ -56,7 +56,7 @@ export function LoraRankAndParameterExplorer() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
         <div>
           <label htmlFor={dInId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            Input Dim (\(d_{"{in}"}\)): <span className="font-mono text-orange-700 font-bold">{dIn}</span>
+            Input Dim (\(d_{"{in}"}\)): <span className="font-mono text-[#C2410C] font-bold">{dIn}</span>
           </label>
           <input
             id={dInId}
@@ -66,13 +66,13 @@ export function LoraRankAndParameterExplorer() {
             step={1024}
             value={dIn}
             onChange={(e) => setDIn(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
 
         <div>
           <label htmlFor={dOutId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            Output Dim (\(d_{"{out}"}\)): <span className="font-mono text-orange-700 font-bold">{dOut}</span>
+            Output Dim (\(d_{"{out}"}\)): <span className="font-mono text-[#C2410C] font-bold">{dOut}</span>
           </label>
           <input
             id={dOutId}
@@ -82,13 +82,13 @@ export function LoraRankAndParameterExplorer() {
             step={1024}
             value={dOut}
             onChange={(e) => setDOut(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
 
         <div>
           <label htmlFor={rankId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            Rank (\(r\)): <span className="font-mono text-orange-700 font-bold">{rank}</span>
+            Rank (\(r\)): <span className="font-mono text-[#C2410C] font-bold">{rank}</span>
           </label>
           <input
             id={rankId}
@@ -98,13 +98,13 @@ export function LoraRankAndParameterExplorer() {
             step={1}
             value={rank}
             onChange={(e) => setRank(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
 
         <div>
           <label htmlFor={alphaId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            Alpha (\(\alpha\)): <span className="font-mono text-orange-700 font-bold">{alpha}</span>
+            Alpha (\(\alpha\)): <span className="font-mono text-[#C2410C] font-bold">{alpha}</span>
           </label>
           <input
             id={alphaId}
@@ -114,7 +114,7 @@ export function LoraRankAndParameterExplorer() {
             step={8}
             value={alpha}
             onChange={(e) => setAlpha(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
       </div>
@@ -128,7 +128,7 @@ export function LoraRankAndParameterExplorer() {
 
         <div className="p-3 bg-white rounded-lg border border-[#E5E5E5]">
           <div className="text-[#6B6B6B] text-[11px]">LoRA Trainable Params</div>
-          <div className="text-base font-bold text-orange-600 mt-0.5">{loraParams.toLocaleString()}</div>
+          <div className="text-base font-bold text-[#C2410C] mt-0.5">{loraParams.toLocaleString()}</div>
           <div className="text-[10px] text-neutral-400 mt-1">{loraMemoryMB} MB (FP16)</div>
         </div>
 
@@ -145,8 +145,8 @@ export function LoraRankAndParameterExplorer() {
         </div>
       </div>
 
-      <div className="mt-4 p-3 rounded-lg bg-orange-50/70 border border-orange-200/60 text-xs text-orange-950 flex items-start gap-2.5">
-        <Info size={16} className="text-orange-600 shrink-0 mt-0.5" />
+      <div className="mt-4 p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111] flex items-start gap-2.5">
+        <Info size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           <strong>Key Mathematical Principle:</strong> Instead of computing gradient updates across all {fullParams.toLocaleString()} parameters, LoRA freezes \(W_0\) and updates two low-rank matrices: \(A \in \mathbb{"{R}"}^{"{r \\times d_{in}}"} \) and \(B \in \mathbb{"{R}"}^{"{d_{out} \\times r}"} \). Matrix \(B\) is initialized to zeros so that \(\Delta W = 0\) at step 0!
         </p>
@@ -182,7 +182,7 @@ export function QloraQuantizationAndMemoryVisualizer() {
   const batchSizeId = useId();
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
@@ -205,7 +205,7 @@ export function QloraQuantizationAndMemoryVisualizer() {
       <div className="grid gap-4 sm:grid-cols-3 mb-6">
         <div>
           <label htmlFor={modelSizeId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            Model Scale: <span className="font-mono text-orange-700 font-bold">{modelSize}B Parameters</span>
+            Model Scale: <span className="font-mono text-[#C2410C] font-bold">{modelSize}B Parameters</span>
           </label>
           <select
             id={modelSizeId}
@@ -222,7 +222,7 @@ export function QloraQuantizationAndMemoryVisualizer() {
 
         <div>
           <label htmlFor={seqLenId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            Sequence Length: <span className="font-mono text-orange-700 font-bold">{seqLen} tokens</span>
+            Sequence Length: <span className="font-mono text-[#C2410C] font-bold">{seqLen} tokens</span>
           </label>
           <input
             id={seqLenId}
@@ -232,13 +232,13 @@ export function QloraQuantizationAndMemoryVisualizer() {
             step={512}
             value={seqLen}
             onChange={(e) => setSeqLen(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
 
         <div>
           <label htmlFor={batchSizeId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            MicroBatch Size: <span className="font-mono text-orange-700 font-bold">{batchSize} sequences</span>
+            MicroBatch Size: <span className="font-mono text-[#C2410C] font-bold">{batchSize} sequences</span>
           </label>
           <input
             id={batchSizeId}
@@ -248,7 +248,7 @@ export function QloraQuantizationAndMemoryVisualizer() {
             step={1}
             value={batchSize}
             onChange={(e) => setBatchSize(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
       </div>
@@ -349,10 +349,10 @@ export function LossMaskingInteractivePlayground() {
   const assistantTokens = totalTokens - promptTokens;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF4EE] text-[#C2410C]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#C2410C]">
             <Activity size={18} />
           </div>
           <div>
@@ -391,7 +391,7 @@ export function LossMaskingInteractivePlayground() {
                     ? "bg-[#262626] text-[#6B6B6B] border border-[#3F3F46] line-through"
                     : token.role === "assistant"
                     ? "bg-emerald-950 text-emerald-300 border border-emerald-500 font-bold"
-                    : "bg-orange-950 text-orange-300 border border-orange-500"
+                    : "bg-[#111111] text-[#6B6B6B] border border-[#111111]"
                 }`}
                 title={isMasked ? "Label = -100 (Ignored by Cross-Entropy Loss)" : "Label = target token (Active Gradient)"}
               >
@@ -454,7 +454,7 @@ export function GradientAccumulationAndBatchSimulator() {
   const datasetSizeId = useId();
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#111111]">
@@ -477,7 +477,7 @@ export function GradientAccumulationAndBatchSimulator() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
         <div>
           <label htmlFor={microBatchId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            MicroBatch: <span className="font-mono text-orange-700 font-bold">{microBatch} / GPU</span>
+            MicroBatch: <span className="font-mono text-[#C2410C] font-bold">{microBatch} / GPU</span>
           </label>
           <input
             id={microBatchId}
@@ -487,13 +487,13 @@ export function GradientAccumulationAndBatchSimulator() {
             step={1}
             value={microBatch}
             onChange={(e) => setMicroBatch(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
 
         <div>
           <label htmlFor={accumStepsId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            Accumulation Steps: <span className="font-mono text-orange-700 font-bold">{accumSteps}</span>
+            Accumulation Steps: <span className="font-mono text-[#C2410C] font-bold">{accumSteps}</span>
           </label>
           <input
             id={accumStepsId}
@@ -503,13 +503,13 @@ export function GradientAccumulationAndBatchSimulator() {
             step={1}
             value={accumSteps}
             onChange={(e) => setAccumSteps(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
 
         <div>
           <label htmlFor={gpusId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            Devices (GPUs): <span className="font-mono text-orange-700 font-bold">{gpus}</span>
+            Devices (GPUs): <span className="font-mono text-[#C2410C] font-bold">{gpus}</span>
           </label>
           <input
             id={gpusId}
@@ -519,13 +519,13 @@ export function GradientAccumulationAndBatchSimulator() {
             step={1}
             value={gpus}
             onChange={(e) => setGpus(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
 
         <div>
           <label htmlFor={datasetSizeId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            Dataset Size: <span className="font-mono text-orange-700 font-bold">{datasetSize.toLocaleString()}</span>
+            Dataset Size: <span className="font-mono text-[#C2410C] font-bold">{datasetSize.toLocaleString()}</span>
           </label>
           <input
             id={datasetSizeId}
@@ -535,7 +535,7 @@ export function GradientAccumulationAndBatchSimulator() {
             step={1000}
             value={datasetSize}
             onChange={(e) => setDatasetSize(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
       </div>
@@ -555,7 +555,7 @@ export function GradientAccumulationAndBatchSimulator() {
 
         <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
           <div className="text-[#6B6B6B] text-[11px]">Optimizer Steps / Epoch</div>
-          <div className="text-base font-bold text-orange-600 mt-0.5">{optimizerStepsPerEpoch.toLocaleString()}</div>
+          <div className="text-base font-bold text-[#C2410C] mt-0.5">{optimizerStepsPerEpoch.toLocaleString()}</div>
           <div className="text-[10px] text-neutral-400 mt-1">Weight updates</div>
         </div>
 
@@ -607,7 +607,7 @@ export function TrainingHyperparameterTuningTool() {
   const warmupId = useId();
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
@@ -630,7 +630,7 @@ export function TrainingHyperparameterTuningTool() {
       <div className="grid gap-4 sm:grid-cols-2 mb-6">
         <div>
           <label htmlFor={lrId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            Peak Learning Rate (\(\eta\)): <span className="font-mono text-orange-700 font-bold">{lr.toExponential(1)}</span>
+            Peak Learning Rate (\(\eta\)): <span className="font-mono text-[#C2410C] font-bold">{lr.toExponential(1)}</span>
           </label>
           <input
             id={lrId}
@@ -640,13 +640,13 @@ export function TrainingHyperparameterTuningTool() {
             step={0.00005}
             value={lr}
             onChange={(e) => setLr(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
 
         <div>
           <label htmlFor={warmupId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            Warmup Ratio: <span className="font-mono text-orange-700 font-bold">{(warmupRatio * 100).toFixed(0)}% ({warmupSteps} steps)</span>
+            Warmup Ratio: <span className="font-mono text-[#C2410C] font-bold">{(warmupRatio * 100).toFixed(0)}% ({warmupSteps} steps)</span>
           </label>
           <input
             id={warmupId}
@@ -656,7 +656,7 @@ export function TrainingHyperparameterTuningTool() {
             step={0.01}
             value={warmupRatio}
             onChange={(e) => setWarmupRatio(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
       </div>

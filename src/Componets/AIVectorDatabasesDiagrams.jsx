@@ -63,10 +63,10 @@ export function CosineSimilarityVisualizer() {
   const magBId = useId();
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-700">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#555555]">
             <Compass size={18} />
           </div>
           <div>
@@ -88,7 +88,7 @@ export function CosineSimilarityVisualizer() {
         <div className="lg:col-span-7 space-y-4">
           <div>
             <label htmlFor={angleId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-              Angle (θ): <span className="font-mono text-orange-700 font-bold">{angleDeg}°</span>
+              Angle (θ): <span className="font-mono text-[#C2410C] font-bold">{angleDeg}°</span>
             </label>
             <input
               id={angleId}
@@ -98,14 +98,14 @@ export function CosineSimilarityVisualizer() {
               step={1}
               value={angleDeg}
               onChange={(e) => setAngleDeg(Number(e.target.value))}
-              className="w-full accent-orange-600"
+              className="w-full accent-[#111111]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label htmlFor={magAId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-                ||A|| Magnitude: <span className="font-mono text-orange-700 font-bold">{magA}</span>
+                ||A|| Magnitude: <span className="font-mono text-[#C2410C] font-bold">{magA}</span>
               </label>
               <input
                 id={magAId}
@@ -115,13 +115,13 @@ export function CosineSimilarityVisualizer() {
                 step={0.1}
                 value={magA}
                 onChange={(e) => setMagA(Number(e.target.value))}
-                className="w-full accent-orange-600"
+                className="w-full accent-[#111111]"
               />
             </div>
 
             <div>
               <label htmlFor={magBId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-                ||B|| Magnitude: <span className="font-mono text-orange-700 font-bold">{magB}</span>
+                ||B|| Magnitude: <span className="font-mono text-[#C2410C] font-bold">{magB}</span>
               </label>
               <input
                 id={magBId}
@@ -131,7 +131,7 @@ export function CosineSimilarityVisualizer() {
                 step={0.1}
                 value={magB}
                 onChange={(e) => setMagB(Number(e.target.value))}
-                className="w-full accent-orange-600"
+                className="w-full accent-[#111111]"
               />
             </div>
           </div>
@@ -148,7 +148,7 @@ export function CosineSimilarityVisualizer() {
             </div>
             <div className="p-2 bg-white rounded border border-[#E5E5E5]">
               <div className="text-[10px] text-neutral-400">Cosine Similarity</div>
-              <div className="font-bold text-orange-600 mt-0.5">{cosSim.toFixed(4)}</div>
+              <div className="font-bold text-[#C2410C] mt-0.5">{cosSim.toFixed(4)}</div>
             </div>
           </div>
 
@@ -199,15 +199,15 @@ export function CosineSimilarityVisualizer() {
             <span className="flex items-center gap-1 text-neutral-300">
               <span className="w-2 h-2 rounded-full bg-[#3F3F46]"></span> Vector A [||A||={magA}]
             </span>
-            <span className="flex items-center gap-1 text-orange-400">
-              <span className="w-2 h-2 rounded-full bg-orange-400"></span> Vector B [||B||={magB}]
+            <span className="flex items-center gap-1 text-[#C2410C]">
+              <span className="w-2 h-2 rounded-full bg-[#FF6B2C]"></span> Vector B [||B||={magB}]
             </span>
           </div>
         </div>
       </div>
 
-      <div className="p-3 rounded-lg bg-orange-50/70 border border-orange-200/60 text-xs text-orange-950 flex items-start gap-2.5">
-        <Info size={16} className="text-orange-600 shrink-0 mt-0.5" />
+      <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111] flex items-start gap-2.5">
+        <Info size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           <strong>Key Insight:</strong> Notice that changing vector magnitudes ||A|| and ||B|| changes the dot product, but the Cosine Similarity {"cos(θ)"} remains completely unchanged. When vectors are L2-normalized, Dot Product is mathematically identical to Cosine Similarity!
         </p>
@@ -270,7 +270,7 @@ export function FaissIndexComparisonExplorer() {
   const efSearchId = useId();
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#111111]">
@@ -302,7 +302,7 @@ export function FaissIndexComparisonExplorer() {
             onClick={() => setSelectedIndex(idxBtn.id)}
             className={`p-2.5 rounded-xl border text-xs font-bold transition cursor-pointer ${
               selectedIndex === idxBtn.id
-                ? "bg-[#262626] text-white border-[#3F3F46] shadow-xs"
+                ? "bg-[#262626] text-white border-[#3F3F46]"
                 : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
@@ -376,7 +376,7 @@ export function FaissIndexComparisonExplorer() {
 
         <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
           <div className="text-[#6B6B6B] text-[11px]">Index Build Time</div>
-          <div className="text-base font-bold text-orange-600 mt-0.5">{curr.trainingTime}</div>
+          <div className="text-base font-bold text-[#C2410C] mt-0.5">{curr.trainingTime}</div>
           <div className="text-[10px] text-neutral-400 mt-1">Offline preprocessing</div>
         </div>
       </div>
@@ -424,7 +424,7 @@ export function DocumentChunkingInteractivePlayground() {
   const overlapId = useId();
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
@@ -447,7 +447,7 @@ export function DocumentChunkingInteractivePlayground() {
       <div className="grid gap-4 sm:grid-cols-2 mb-5">
         <div>
           <label htmlFor={chunkSizeId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            Chunk Size: <span className="font-mono text-orange-700 font-bold">{chunkSize} words</span>
+            Chunk Size: <span className="font-mono text-[#C2410C] font-bold">{chunkSize} words</span>
           </label>
           <input
             id={chunkSizeId}
@@ -457,13 +457,13 @@ export function DocumentChunkingInteractivePlayground() {
             step={5}
             value={chunkSize}
             onChange={(e) => setChunkSize(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
 
         <div>
           <label htmlFor={overlapId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            Boundary Overlap: <span className="font-mono text-orange-700 font-bold">{overlap} words</span>
+            Boundary Overlap: <span className="font-mono text-[#C2410C] font-bold">{overlap} words</span>
           </label>
           <input
             id={overlapId}
@@ -473,7 +473,7 @@ export function DocumentChunkingInteractivePlayground() {
             step={2}
             value={overlap}
             onChange={(e) => setOverlap(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
         </div>
       </div>
@@ -482,7 +482,7 @@ export function DocumentChunkingInteractivePlayground() {
         {chunks.map((c) => (
           <div key={c.index} className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
             <div className="flex items-center justify-between text-[11px] text-[#6B6B6B] mb-1.5 border-b border-[#E5E5E5]/80 pb-1">
-              <span className="font-bold text-orange-700">Chunk #{c.index} (Words {c.start}–{c.end})</span>
+              <span className="font-bold text-[#C2410C]">Chunk #{c.index} (Words {c.start}–{c.end})</span>
               <span>{c.overlapText ? `${overlap} Overlap Words` : "Initial Boundary"}</span>
             </div>
             <div className="leading-relaxed text-[#111111] font-sans text-xs">
@@ -537,10 +537,10 @@ export function HybridSearchRrfSimulator() {
   const kConstantId = useId();
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF4EE] text-[#C2410C]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#C2410C]">
             <GitMerge size={18} />
           </div>
           <div>
@@ -552,7 +552,7 @@ export function HybridSearchRrfSimulator() {
             </p>
           </div>
         </div>
-        <span className="rounded-full bg-[#FFF4EE] border border-[#FFD4C0] px-3 py-1 font-mono text-xs font-bold text-[#C2410C]">
+        <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 font-mono text-xs font-bold text-[#C2410C]">
           Smoothing k = {kConstant}
         </span>
       </div>
@@ -567,7 +567,7 @@ export function HybridSearchRrfSimulator() {
               onClick={() => setQueryType("concept")}
               className={`flex-1 p-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
                 queryType === "concept"
-                  ? "bg-[#FFF4EE] border-[#FF6B2C] text-[#9A3412]"
+                  ? "bg-[#F4F4F5] border-[#111111] text-[#9A3412]"
                   : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -577,7 +577,7 @@ export function HybridSearchRrfSimulator() {
               onClick={() => setQueryType("symbol")}
               className={`flex-1 p-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
                 queryType === "symbol"
-                  ? "bg-[#FFF4EE] border-[#FF6B2C] text-[#9A3412]"
+                  ? "bg-[#F4F4F5] border-[#111111] text-[#9A3412]"
                   : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -588,7 +588,7 @@ export function HybridSearchRrfSimulator() {
 
         <div>
           <label htmlFor={kConstantId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-            RRF Smoothing Constant (k): <span className="font-mono text-orange-700 font-bold">{kConstant}</span>
+            RRF Smoothing Constant (k): <span className="font-mono text-[#C2410C] font-bold">{kConstant}</span>
           </label>
           <input
             id={kConstantId}
@@ -639,13 +639,13 @@ export function HybridSearchRrfSimulator() {
         </div>
 
         {/* Fused RRF Ranking */}
-        <div className="p-3 bg-[#FFF4EE] rounded-xl border border-[#FFD4C0]">
+        <div className="p-3 bg-[#F4F4F5] rounded-xl border border-[#E5E5E5]">
           <div className="font-bold text-[#9A3412] mb-2 flex items-center gap-1.5">
             <BarChart3 size={14} className="text-[#C2410C]" /> RRF Combined Ranking
           </div>
           <div className="space-y-1.5">
             {sortedResults.slice(0, 4).map(([doc, score], idx) => (
-              <div key={idx} className="p-1.5 bg-white rounded border border-[#FFD4C0] flex justify-between font-bold text-[#9A3412]">
+              <div key={idx} className="p-1.5 bg-white rounded border border-[#E5E5E5] flex justify-between font-bold text-[#9A3412]">
                 <span>#{idx + 1} {doc}</span>
                 <span className="text-[#C2410C] text-[10px]">{score.toFixed(4)}</span>
               </div>
@@ -683,7 +683,7 @@ export function ChromaMetadataFilterSandbox() {
   });
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
@@ -747,11 +747,11 @@ export function ChromaMetadataFilterSandbox() {
           >
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-orange-700 font-bold text-[11px]">{doc.id}</span>
+                <span className="text-[#C2410C] font-bold text-[11px]">{doc.id}</span>
                 <span className="rounded bg-[#E5E5E5]/80 px-2 py-0.5 text-[10px] text-[#555555] font-bold">
                   {doc.course}
                 </span>
-                <span className="rounded bg-orange-100 text-orange-800 px-2 py-0.5 text-[10px] font-bold">
+                <span className="rounded bg-[#F4F4F5] text-[#555555] px-2 py-0.5 text-[10px] font-bold">
                   {doc.difficulty}
                 </span>
               </div>

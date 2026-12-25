@@ -655,8 +655,8 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
       <div className="relative border-b border-[#E5E5E5] bg-[#f5f2eb]/70 pt-8 pb-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-orange-100/80 text-orange-800 border border-orange-200">
-              <Brain size={13} className="text-orange-600" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
+              <Brain size={13} className="text-[#C2410C]" />
               AI Engineering Track &bull; Module 04
             </span>
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
@@ -684,7 +684,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
             </div>
             <div className="bg-white p-3.5 rounded-xl border border-[#E5E5E5] shadow-2xs">
               <span className="text-[11px] font-mono font-bold uppercase text-[#6B6B6B] block">Simulators</span>
-              <span className="text-xl sm:text-2xl font-black text-orange-600 font-mono">5 Interactive</span>
+              <span className="text-xl sm:text-2xl font-black text-[#C2410C] font-mono">5 Interactive</span>
               <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Neuron, XOR, Backprop, Tensors, Adam</span>
             </div>
             <div className="bg-white p-3.5 rounded-xl border border-[#E5E5E5] shadow-2xs">
@@ -702,13 +702,13 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
       </div>
 
       {/* Navigation Tabs Bar */}
-      <div className="sticky top-0 z-30 bg-[#faf8f4]/95  border-b border-[#E5E5E5] px-4 sm:px-6 lg:px-8">
+      <div className="sticky top-0 z-30 bg-[#faf8f4]/95 border-b border-[#E5E5E5] px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex items-center gap-1 sm:gap-2 overflow-x-auto py-2.5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden touch-pan-x min-w-0">
           <button
             onClick={() => setActiveTab("curriculum")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "curriculum"
-                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                ? "bg-[#111111] text-white font-bold"
                 : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
@@ -720,7 +720,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
             onClick={() => setActiveTab("interactive-tools")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "interactive-tools"
-                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                ? "bg-[#111111] text-white font-bold"
                 : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
@@ -732,7 +732,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
             onClick={() => setActiveTab("labs")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "labs"
-                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                ? "bg-[#111111] text-white font-bold"
                 : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
@@ -744,7 +744,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
             onClick={() => setActiveTab("project")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "project"
-                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                ? "bg-[#111111] text-white font-bold"
                 : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
@@ -756,7 +756,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
             onClick={() => setActiveTab("interview")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "interview"
-                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                ? "bg-[#111111] text-white font-bold"
                 : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
@@ -768,7 +768,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
             onClick={() => setActiveTab("quiz")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "quiz"
-                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                ? "bg-[#111111] text-white font-bold"
                 : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
@@ -780,7 +780,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
             onClick={() => setActiveTab("resources")}
             className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all ${
               activeTab === "resources"
-                ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                ? "bg-[#111111] text-white font-bold"
                 : "text-[#555555] hover:text-[#111111] hover:bg-[#eae6df]"
             }`}
           >
@@ -798,7 +798,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
         {activeTab === "curriculum" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Sidebar Section List */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 shadow-xs relative lg:sticky lg:top-20 max-h-72 sm:max-h-96 lg:max-h-[82vh] flex flex-col">
+            <div className="lg:col-span-4 bg-white rounded-xl border border-[#E5E5E5] p-4 relative lg:sticky lg:top-20 max-h-72 sm:max-h-96 lg:max-h-[82vh] flex flex-col">
               <div className="mb-3">
                 <span className="text-[10px] font-mono uppercase font-bold text-[#6B6B6B] tracking-wider block">
                   Curriculum Navigator
@@ -811,7 +811,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                 <select
                   value={selectedPartFilter}
                   onChange={(e) => setSelectedPartFilter(e.target.value)}
-                  className="w-full text-xs font-mono font-medium bg-[#f5f2eb] border border-[#E5E5E5] rounded-xl px-2.5 py-2 text-[#111111] focus:outline-none focus:ring-1 focus:ring-orange-500 cursor-pointer"
+                  className="w-full text-xs font-mono font-medium bg-[#f5f2eb] border border-[#E5E5E5] rounded-xl px-2.5 py-2 text-[#111111] focus:outline-none focus:ring-1 focus:ring-[#111111]/15 cursor-pointer"
                 >
                   <option value="all">All Parts (13 Units)</option>
                   <option value="1">Part I: Foundations &amp; Perceptrons (Sec 1-2)</option>
@@ -835,14 +835,14 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                       }}
                       className={`w-full text-left p-2.5 rounded-xl transition-all flex items-start gap-2.5 ${
                         isSelected
-                          ? "bg-orange-50 border border-orange-200 text-orange-950 font-bold shadow-2xs"
+                          ? "bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-bold shadow-2xs"
                           : "hover:bg-[#f5f2eb] text-[#555555] border border-transparent font-medium"
                       }`}
                     >
                       <span
                         className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md shrink-0 mt-0.5 ${
                           isSelected
-                            ? "bg-orange-600 text-white font-bold"
+                            ? "bg-[#111111] text-white font-bold"
                             : "bg-[#eae6df] text-[#555555]"
                         }`}
                       >
@@ -863,10 +863,10 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
 
             {/* Section Detailed View */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">
+                    <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
                       Unit {activeSection.sectionNum.toString().padStart(2, "0")}
                     </span>
                     <span className="text-xs font-mono text-[#6B6B6B]">
@@ -893,16 +893,16 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                       key={sIdx}
                       className={`rounded-xl p-5 border transition-all ${
                         sub.isExercise
-                          ? "bg-orange-50/40 border-orange-200/80"
+                          ? "bg-[#F4F4F5] border-[#E5E5E5]"
                           : "bg-[#faf8f4] border-[#E5E5E5]"
                       }`}
                     >
                       <h4
                         className={`text-base font-bold mb-3 flex items-center gap-2 ${
-                          sub.isExercise ? "text-orange-950" : "text-[#111111]"
+                          sub.isExercise ? "text-[#111111]" : "text-[#111111]"
                         }`}
                       >
-                        {sub.isExercise && <Sparkles size={16} className="text-orange-600 shrink-0" />}
+                        {sub.isExercise && <Sparkles size={16} className="text-[#C2410C] shrink-0" />}
                         {sub.title}
                       </h4>
 
@@ -973,7 +973,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                   <button
                     onClick={handleNextSection}
                     disabled={selectedSectionIdx === AI_DEEP_LEARNING_CURRICULUM_SECTIONS.length - 1}
-                    className="px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-black disabled:opacity-40 text-xs font-mono font-bold flex items-center gap-2 transition-all shadow-xs cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-black disabled:opacity-40 text-xs font-mono font-bold flex items-center gap-2 transition-all cursor-pointer"
                   >
                     Next Unit <ArrowRight size={14} />
                   </button>
@@ -989,7 +989,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
         {activeTab === "interactive-tools" && (
           <div className="space-y-8">
             <div className="border-b border-[#E5E5E5] pb-4">
-              <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+              <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
                 Deep Learning Visual Laboratories
               </span>
               <h2 className="text-2xl font-black text-[#111111] mt-1">
@@ -1023,7 +1023,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
         {activeTab === "labs" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Lab Selector Sidebar */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 shadow-xs relative lg:sticky lg:top-20 max-h-72 sm:max-h-96 lg:max-h-[80vh] flex flex-col">
+            <div className="lg:col-span-4 bg-white rounded-xl border border-[#E5E5E5] p-4 relative lg:sticky lg:top-20 max-h-72 sm:max-h-96 lg:max-h-[80vh] flex flex-col">
               <div className="mb-3">
                 <span className="text-[10px] font-mono uppercase font-bold text-[#6B6B6B] tracking-wider block">
                   Laboratory Syllabus
@@ -1040,14 +1040,14 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                       onClick={() => setActiveLabId(lab.id)}
                       className={`w-full text-left p-2.5 rounded-xl transition-all flex items-start gap-2.5 ${
                         isSelected
-                          ? "bg-orange-50 border border-orange-200 text-orange-950 font-bold shadow-2xs"
+                          ? "bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-bold shadow-2xs"
                           : "hover:bg-[#f5f2eb] text-[#555555] border border-transparent font-medium"
                       }`}
                     >
                       <span
                         className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md shrink-0 mt-0.5 ${
                           isSelected
-                            ? "bg-orange-600 text-white font-bold"
+                            ? "bg-[#111111] text-white font-bold"
                             : "bg-[#eae6df] text-[#555555]"
                         }`}
                       >
@@ -1068,10 +1068,10 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
 
             {/* Active Lab Details */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">
+                    <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
                       LAB {activeLab.number}
                     </span>
                     <span className="text-xs font-mono text-[#6B6B6B]">{activeLab.domain}</span>
@@ -1107,7 +1107,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                 <div className="mt-6">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-mono font-bold text-[#555555] flex items-center gap-1.5">
-                      <FileCode size={14} className="text-orange-600" />
+                      <FileCode size={14} className="text-[#C2410C]" />
                       Executable Solution
                     </span>
                     <button
@@ -1140,10 +1140,10 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
         {/* ================================================================= */}
         {activeTab === "project" && (
           <div className="space-y-8">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4 mb-5">
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+                  <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
                     Section 16 &bull; Mandatory Practical Project
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight mt-1">
@@ -1166,7 +1166,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 text-center text-xs font-mono">
                   <div className="bg-white p-3 rounded-lg border border-[#E5E5E5]">
-                    <Database size={18} className="mx-auto text-orange-600 mb-1" />
+                    <Database size={18} className="mx-auto text-[#C2410C] mb-1" />
                     <span className="font-bold block text-[#111111]">1. Data Ingestion</span>
                     <span className="text-[10px] text-[#6B6B6B]">13 features, 3 cultivars</span>
                   </div>
@@ -1196,7 +1196,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
               {/* 6-Phase Implementation Checklist */}
               <div className="mt-6">
                 <h3 className="text-base font-bold text-[#111111] mb-3 flex items-center gap-2">
-                  <ListOrdered size={18} className="text-orange-600" />
+                  <ListOrdered size={18} className="text-[#C2410C]" />
                   6-Phase Capstone Implementation Checklist
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1233,7 +1233,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
               <div className="mt-8">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-mono font-bold text-[#555555] flex items-center gap-1.5">
-                    <FileCode size={14} className="text-orange-600" />
+                    <FileCode size={14} className="text-[#C2410C]" />
                     wine_classifier.py (Complete Production Script)
                   </span>
                   <button
@@ -1278,37 +1278,37 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                     <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
                         <td className="p-2.5 font-bold text-[#111111]">Dataset Investigation &amp; Preprocessing</td>
-                        <td className="p-2.5 text-orange-600 font-bold">15</td>
+                        <td className="p-2.5 text-[#C2410C] font-bold">15</td>
                         <td className="p-2.5">Strict 70/15/15 split, fit scaler on train only, PyTorch tensor loading.</td>
                       </tr>
                       <tr>
                         <td className="p-2.5 font-bold text-[#111111]">Neural Network Architecture</td>
-                        <td className="p-2.5 text-orange-600 font-bold">15</td>
+                        <td className="p-2.5 text-[#C2410C] font-bold">15</td>
                         <td className="p-2.5">13&rarr;64&rarr;32&rarr;3 with BatchNorm1d, ReLU, and Dropout layers.</td>
                       </tr>
                       <tr>
                         <td className="p-2.5 font-bold text-[#111111]">Forward Propagation &amp; Training</td>
-                        <td className="p-2.5 text-orange-600 font-bold">20</td>
+                        <td className="p-2.5 text-[#C2410C] font-bold">20</td>
                         <td className="p-2.5">7-step training loop with model.train() and optimizer.zero_grad().</td>
                       </tr>
                       <tr>
                         <td className="p-2.5 font-bold text-[#111111]">Optimization Experiments</td>
-                        <td className="p-2.5 text-orange-600 font-bold">15</td>
+                        <td className="p-2.5 text-[#C2410C] font-bold">15</td>
                         <td className="p-2.5">AdamW optimizer, CrossEntropyLoss, and early stopping patience mechanism.</td>
                       </tr>
                       <tr>
                         <td className="p-2.5 font-bold text-[#111111]">Model Evaluation</td>
-                        <td className="p-2.5 text-orange-600 font-bold">15</td>
+                        <td className="p-2.5 text-[#C2410C] font-bold">15</td>
                         <td className="p-2.5">Confusion matrix, class precision/recall, and validation loss tracking.</td>
                       </tr>
                       <tr>
                         <td className="p-2.5 font-bold text-[#111111]">Testing &amp; Debugging</td>
-                        <td className="p-2.5 text-orange-600 font-bold">10</td>
+                        <td className="p-2.5 text-[#C2410C] font-bold">10</td>
                         <td className="p-2.5">Single-batch overfit verification and state_dict reloading.</td>
                       </tr>
                       <tr>
                         <td className="p-2.5 font-bold text-[#111111]">Technical Documentation</td>
-                        <td className="p-2.5 text-orange-600 font-bold">10</td>
+                        <td className="p-2.5 text-[#C2410C] font-bold">10</td>
                         <td className="p-2.5">Reproducibility seed configuration and architectural explanations.</td>
                       </tr>
                     </tbody>
@@ -1324,10 +1324,10 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
         {/* ================================================================= */}
         {activeTab === "interview" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+                  <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
                     Section 17 &bull; Interview Preparation
                   </span>
                   <h2 className="text-2xl font-black text-[#111111] mt-1">
@@ -1355,10 +1355,10 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                 {filteredInterviewQAs.map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] space-y-2 hover:border-orange-300 transition-all"
+                    className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] space-y-2 hover:border-[#E5E5E5] transition-all"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-mono font-bold text-orange-600 uppercase">
+                      <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">
                         {item.category}
                       </span>
                       <span className="text-[10px] font-mono text-neutral-400">
@@ -1382,10 +1382,10 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
         {/* TAB 6: MODULE EXAMINATION QUIZ (8 MCQs)                           */}
         {/* ================================================================= */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs max-w-4xl mx-auto space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 max-w-4xl mx-auto space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
               <div>
-                <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+                <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
                   Section 18 &bull; Knowledge Checkpoint
                 </span>
                 <h2 className="text-2xl font-black text-[#111111] mt-1">
@@ -1457,7 +1457,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                             optionStyle = "bg-white/60 border-[#E5E5E5] text-neutral-400";
                           }
                         } else if (isSelected) {
-                          optionStyle = "bg-orange-50 border-orange-400 text-orange-950 font-bold";
+                          optionStyle = "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold";
                         }
 
                         return (
@@ -1470,7 +1470,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                             <span>{opt}</span>
                             <span
                               className={`w-4 h-4 rounded-full border flex items-center justify-center text-[10px] shrink-0 ml-2 ${
-                                isSelected ? "border-orange-600 bg-orange-600 text-white" : "border-[#D4D4D8]"
+                                isSelected ? "border-[#111111] bg-[#111111] text-white" : "border-[#D4D4D8]"
                               }`}
                             >
                               {isSelected ? "●" : ""}
@@ -1504,7 +1504,7 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                 <button
                   onClick={() => setShowQuizResults(true)}
                   disabled={Object.keys(selectedAnswers).length < 8}
-                  className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 disabled:opacity-40 text-white text-xs font-mono font-bold flex items-center gap-2 transition-all shadow-xs cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] disabled:opacity-40 text-white text-xs font-mono font-bold flex items-center gap-2 transition-all cursor-pointer"
                 >
                   <Check size={14} /> Submit Examination
                 </button>
@@ -1522,9 +1522,9 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
         {/* ================================================================= */}
         {activeTab === "resources" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
               <div className="border-b border-[#E5E5E5] pb-3 mb-5">
-                <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+                <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
                   Section 19 &bull; Academic &amp; Industry Alignment
                 </span>
                 <h2 className="text-2xl font-black text-[#111111] mt-1">
@@ -1540,10 +1540,10 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                   href="https://cs231n.stanford.edu/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] hover:border-orange-300 transition-all group flex flex-col justify-between"
+                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] hover:border-[#E5E5E5] transition-all group flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-orange-600 font-bold mb-1">
+                    <div className="flex items-center justify-between text-xs font-mono text-[#C2410C] font-bold mb-1">
                       <span>Stanford University CS231n</span>
                       <ExternalLink size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>
@@ -1559,10 +1559,10 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                   href="https://introtodeeplearning.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] hover:border-orange-300 transition-all group flex flex-col justify-between"
+                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] hover:border-[#E5E5E5] transition-all group flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-orange-600 font-bold mb-1">
+                    <div className="flex items-center justify-between text-xs font-mono text-[#C2410C] font-bold mb-1">
                       <span>MIT 6.S191</span>
                       <ExternalLink size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>
@@ -1578,10 +1578,10 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                   href="https://d2l.ai/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] hover:border-orange-300 transition-all group flex flex-col justify-between"
+                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] hover:border-[#E5E5E5] transition-all group flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-orange-600 font-bold mb-1">
+                    <div className="flex items-center justify-between text-xs font-mono text-[#C2410C] font-bold mb-1">
                       <span>Dive into Deep Learning (D2L)</span>
                       <ExternalLink size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>
@@ -1597,10 +1597,10 @@ print(f"Predicted Cultivar: {predicted_class} (Confidence: {np.max(probs)*100:.2
                   href="https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] hover:border-orange-300 transition-all group flex flex-col justify-between"
+                  className="p-4 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] hover:border-[#E5E5E5] transition-all group flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-orange-600 font-bold mb-1">
+                    <div className="flex items-center justify-between text-xs font-mono text-[#C2410C] font-bold mb-1">
                       <span>PyTorch Documentation</span>
                       <ExternalLink size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>

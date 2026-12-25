@@ -323,7 +323,7 @@ return (
             MODULE HERO / HEADER
             ===================================================================== */}
         <div className="mb-8 border-b border-[#E5E5E5] pb-6">
-          <div className="flex flex-wrap items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wider text-orange-600">
+          <div className="flex flex-wrap items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
             <span>System Design Masterclass</span>
             <span>•</span>
             <span>Advanced Architecture</span>
@@ -342,28 +342,28 @@ return (
 
           {/* Quick Metrics Bar */}
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
               <div className="flex items-center gap-2 text-xs text-[#555555]">
                 <LinkIcon className="w-3.5 h-3.5 text-[#111111]" />
                 <span>URL Shortener</span>
               </div>
               <div className="text-base font-bold text-[#111111] mt-1">10M writes / 1B reads</div>
             </div>
-            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
               <div className="flex items-center gap-2 text-xs text-[#555555]">
                 <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Chat Service</span>
               </div>
               <div className="text-base font-bold text-[#111111] mt-1">1M DAU / 40M msgs</div>
             </div>
-            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
               <div className="flex items-center gap-2 text-xs text-[#555555]">
                 <Bell className="w-3.5 h-3.5 text-amber-600" />
                 <span>Notifications</span>
               </div>
               <div className="text-base font-bold text-[#111111] mt-1">1M spike / Outbox</div>
             </div>
-            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
               <div className="flex items-center gap-2 text-xs text-[#555555]">
                 <Share2 className="w-3.5 h-3.5 text-[#C2410C]" />
                 <span>Social Feed</span>
@@ -378,7 +378,7 @@ return (
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "curriculum"
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -389,7 +389,7 @@ return (
               onClick={() => setActiveTab("simulators")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "simulators"
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -400,7 +400,7 @@ return (
               onClick={() => setActiveTab("qa")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "qa"
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -411,7 +411,7 @@ return (
               onClick={() => setActiveTab("assignments")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "assignments"
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -422,7 +422,7 @@ return (
               onClick={() => setActiveTab("assessment")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "assessment"
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -433,7 +433,7 @@ return (
               onClick={() => setActiveTab("reading")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "reading"
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -454,7 +454,7 @@ return (
                 onClick={() => setActiveLesson("22.1")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "22.1"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -465,7 +465,7 @@ return (
                 onClick={() => setActiveLesson("22.2")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "22.2"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -476,7 +476,7 @@ return (
                 onClick={() => setActiveLesson("22.3")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "22.3"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -487,7 +487,7 @@ return (
                 onClick={() => setActiveLesson("22.4")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "22.4"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -498,7 +498,7 @@ return (
                 onClick={() => setActiveLesson("22.5")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "22.5"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -510,7 +510,7 @@ return (
             {/* LESSON 22.1: URL SHORTENER */}
             {activeLesson === "22.1" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-2">
                     <LinkIcon className="w-3.5 h-3.5 text-[#111111]" />
                     Case Study 1
@@ -545,7 +545,7 @@ return (
                 </div>
 
                 {/* Storage & Capacity Calculations */}
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <h3 className="text-lg font-bold text-[#111111]">Capacity & Storage Calculations</h3>
                   <div className="mt-3 text-sm text-[#555555] leading-relaxed space-y-3">
                     <p>
@@ -570,7 +570,7 @@ return (
                 </div>
 
                 {/* Short Code Generation: Base62 vs Hashing */}
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <h3 className="text-lg font-bold text-[#111111]">Short-Code Generation Strategies</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
@@ -601,7 +601,7 @@ return (
                 </div>
 
                 {/* HTTP 301 vs 302 & Analytics Architecture */}
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <h3 className="text-lg font-bold text-[#111111]">Redirect Semantics & Asynchronous Click Tracking</h3>
                   <div className="mt-3 text-sm text-[#555555] leading-relaxed space-y-3">
                     <p>
@@ -631,7 +631,7 @@ return (
             {/* LESSON 22.2: CHAT SERVICE */}
             {activeLesson === "22.2" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                     <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
                     Case Study 2
@@ -665,7 +665,7 @@ return (
                 </div>
 
                 {/* Core Architectural Tenets */}
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <h3 className="text-lg font-bold text-[#111111]">Key Distributed Chat Principles</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
@@ -707,7 +707,7 @@ return (
 
                     <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                       <div className="flex items-center gap-2 font-bold text-[#111111] text-sm">
-                        <RotateCcw className="w-4 h-4 text-orange-600" />
+                        <RotateCcw className="w-4 h-4 text-[#C2410C]" />
                         4. Offline Sync Cursors
                       </div>
                       <p className="text-xs text-[#555555] mt-2 leading-relaxed">
@@ -728,7 +728,7 @@ return (
             {/* LESSON 22.3: NOTIFICATION PLATFORM */}
             {activeLesson === "22.3" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 mb-2">
                     <Bell className="w-3.5 h-3.5 text-amber-600" />
                     Case Study 3
@@ -762,7 +762,7 @@ return (
                 </div>
 
                 {/* The Transactional Outbox Pattern & Provider Fault Tolerance */}
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <h3 className="text-lg font-bold text-[#111111]">Transactional Outbox & Provider Resilience</h3>
                   <div className="mt-3 text-sm text-[#555555] leading-relaxed space-y-4">
                     <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
@@ -797,8 +797,8 @@ return (
             {/* LESSON 22.4: SOCIAL FEED */}
             {activeLesson === "22.4" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF4EE] text-[#C2410C] mb-2">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#C2410C] mb-2">
                     <Share2 className="w-3.5 h-3.5 text-[#C2410C]" />
                     Case Study 4
                   </div>
@@ -831,7 +831,7 @@ return (
                 </div>
 
                 {/* Push vs Pull vs Hybrid Breakdown */}
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <h3 className="text-lg font-bold text-[#111111]">The Core Architectural Trade-off</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
@@ -867,7 +867,7 @@ return (
                 </div>
 
                 {/* Keyset Cursor Pagination & Privacy Hydration */}
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <h3 className="text-lg font-bold text-[#111111]">Keyset Cursor Pagination & Privacy Hydration</h3>
                   <div className="mt-3 text-sm text-[#555555] leading-relaxed space-y-3">
                     <p>
@@ -899,7 +899,7 @@ return (
             {/* LESSON 22.5: COMPARISON & SYNTHESIS */}
             {activeLesson === "22.5" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#262626] text-neutral-100 mb-2">
                     <Layers className="w-3.5 h-3.5 text-neutral-300" />
                     System Design Synthesis
@@ -957,7 +957,7 @@ return (
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-[#faf8f4] border border-[#E5E5E5]">
+                <div className="p-6 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
                   <h3 className="text-base font-bold text-[#111111]">Shared Infrastructure Without Mixing Boundaries</h3>
                   <p className="mt-2 text-xs text-[#555555] leading-relaxed">
                     In a production engineering organization like PrepSpaces, you do not need 4 independent clusters for
@@ -980,9 +980,9 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* Interactive Capacity Calculator */}
-            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-2">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-orange-600" />
+            <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] mb-2">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#C2410C]" />
                 Live Engineering Calculator
               </div>
               <h3 className="text-lg font-bold text-[#111111]">
@@ -996,7 +996,7 @@ return (
                 <div>
                   <div className="flex justify-between text-xs font-medium text-[#555555] mb-1">
                     <span>Daily Writes:</span>
-                    <span className="font-mono font-bold text-orange-600">{urlDailyWrites} Million / day</span>
+                    <span className="font-mono font-bold text-[#C2410C]">{urlDailyWrites} Million / day</span>
                   </div>
                   <input
                     type="range"
@@ -1005,7 +1005,7 @@ return (
                     step="1"
                     value={urlDailyWrites}
                     onChange={(e) => setUrlDailyWrites(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] text-[#555555] font-mono mt-1">
                     <span>1M writes</span>
@@ -1099,9 +1099,9 @@ return (
             ===================================================================== */}
         {activeTab === "qa" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-2">
-                <HelpCircle className="w-3.5 h-3.5 text-orange-600" />
+            <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] mb-2">
+                <HelpCircle className="w-3.5 h-3.5 text-[#C2410C]" />
                 Senior System Design Interview Bank
               </div>
               <h3 className="text-xl font-bold text-[#111111]">
@@ -1120,7 +1120,7 @@ return (
                 return (
                   <div
                     key={item.id}
-                    className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs transition-all"
+                    className="p-5 rounded-xl bg-white border border-[#E5E5E5] transition-all"
                   >
                     <button
                       onClick={() => toggleQA(item.id)}
@@ -1166,7 +1166,7 @@ return (
             ===================================================================== */}
         {activeTab === "assignments" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+            <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                 <FileText className="w-3.5 h-3.5 text-emerald-600" />
                 Practice Portfolio
@@ -1182,7 +1182,7 @@ return (
 
             <div className="space-y-4">
               {assignments.map((asg) => (
-                <div key={asg.id} className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div key={asg.id} className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <h4 className="text-base font-bold text-[#111111]">{asg.title}</h4>
                     <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">
@@ -1200,8 +1200,8 @@ return (
                     </ul>
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs font-semibold text-orange-600">
-                    <CheckCircle2 className="w-4 h-4 text-orange-600" />
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#C2410C]">
+                    <CheckCircle2 className="w-4 h-4 text-[#C2410C]" />
                     <span>Expected Deliverable: {asg.deliverable}</span>
                   </div>
                 </div>
@@ -1215,9 +1215,9 @@ return (
             ===================================================================== */}
         {activeTab === "assessment" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-orange-600" />
+            <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] mb-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#C2410C]" />
                 Interactive Assessment
               </div>
               <h3 className="text-xl font-bold text-[#111111]">
@@ -1273,7 +1273,7 @@ return (
                 return (
                   <div
                     key={q.id}
-                    className={`p-6 rounded-2xl bg-white border shadow-xs transition-all ${
+                    className={`p-6 rounded-xl bg-white border transition-all ${
                       quizSubmitted
                         ? isCorrect
                           ? "border-emerald-300 bg-emerald-50/20"
@@ -1316,7 +1316,7 @@ return (
                             optionStyle = "border-[#E5E5E5] text-[#555555] opacity-60";
                           }
                         } else if (isThisSelected) {
-                          optionStyle = "border-orange-600 bg-orange-50 text-orange-900 font-semibold";
+                          optionStyle = "border-[#111111] bg-[#F4F4F5] text-[#111111] font-semibold";
                         }
 
                         return (
@@ -1330,7 +1330,7 @@ return (
                             <div
                               className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ml-3 ${
                                 isThisSelected
-                                  ? "border-orange-600 bg-orange-600 text-white"
+                                  ? "border-[#111111] bg-[#111111] text-white"
                                   : "border-[#D4D4D8]"
                               }`}
                             >
@@ -1356,7 +1356,7 @@ return (
               <div className="flex justify-end">
                 <button
                   onClick={handleScoreQuiz}
-                  className="px-6 py-2.5 rounded-xl text-xs font-bold bg-orange-600 text-white hover:bg-orange-700 transition-colors shadow-sm"
+                  className="px-6 py-2.5 rounded-xl text-xs font-bold bg-[#111111] text-white hover:bg-[#27272A] transition-colors"
                 >
                   Submit Assessment
                 </button>
@@ -1370,7 +1370,7 @@ return (
             ===================================================================== */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+            <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-2">
                 <ExternalLink className="w-3.5 h-3.5 text-[#111111]" />
                 Industry Case References
@@ -1385,7 +1385,7 @@ return (
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-2">
                     <MessageSquare className="w-3 h-3 text-emerald-600" />
@@ -1411,7 +1411,7 @@ return (
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 mb-2">
                     <Bell className="w-3 h-3 text-amber-600" />
@@ -1437,7 +1437,7 @@ return (
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#F4F4F5] text-[#111111] mb-2">
                     <LinkIcon className="w-3 h-3 text-[#111111]" />
@@ -1463,9 +1463,9 @@ return (
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#FFF4EE] text-[#C2410C] mb-2">
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#F4F4F5] text-[#C2410C] mb-2">
                     <Share2 className="w-3 h-3 text-[#C2410C]" />
                     Distributed Systems Analysis
                   </div>
@@ -1494,7 +1494,7 @@ return (
         {/* =====================================================================
             MODULE COMPLETION BANNER
             ===================================================================== */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#faf8f4] border border-[#E5E5E5]">
+        <div className="mt-12 p-6 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
@@ -1519,7 +1519,7 @@ return (
               </button>
               <button
                 onClick={() => navigate("/learning/system-design/advanced-case-studies")}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-orange-600 text-white hover:bg-orange-700 transition-colors shadow-sm"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#111111] text-white hover:bg-[#27272A] transition-colors"
               >
                 Next: Module 23 (Advanced Case Studies)
                 <ArrowRight className="w-3.5 h-3.5" />

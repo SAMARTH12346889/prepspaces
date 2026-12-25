@@ -282,7 +282,7 @@ export default function OSAdvancedSync() {
 return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#C2410C]/15">
       {/* Top Header & Navigation */}
-      <header className="sticky top-0 z-40 bg-[#FAFAFA]/90  border-b border-[#E5E5E5] px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-[#FAFAFA]/90 border-b border-[#E5E5E5] px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate("/learning")}
@@ -292,7 +292,7 @@ return (
             <ArrowLeft size={18} />
           </button>
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#C2410C] flex items-center justify-center text-white shadow-xs">
+            <div className="w-8 h-8 rounded-xl bg-[#111111] flex items-center justify-center text-white">
               <Cpu size={18} />
             </div>
             <div>
@@ -300,7 +300,7 @@ return (
                 <span className="text-xs font-bold tracking-wider uppercase text-[#C2410C]">
                   Operating Systems Master Course · Module 21
                 </span>
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-orange-100 text-[#C2410C] border border-orange-200/60">
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#C2410C] border border-[#E5E5E5]">
                   Multiprocessor Systems
                 </span>
               </div>
@@ -326,10 +326,9 @@ return (
       />
 
         {/* Module Hero Banner */}
-        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs relative overflow-hidden">
-          <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-orange-500/5 blur-3xl pointer-events-none" />
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 relative overflow-hidden">
           <div className="space-y-4 max-w-4xl relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/70 text-[#C2410C] text-xs font-bold border border-orange-200/80">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#C2410C] text-xs font-bold border border-[#E5E5E5]">
               <Zap size={13} />
               <span>Parallel Computing · Linux Kernel Internals · Hardware Architecture</span>
             </div>
@@ -344,19 +343,19 @@ return (
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Memory Coherence</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">MESI &amp; Bus Snarfing</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Ordering Model</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">Acquire-Release Semantics</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Kernel Read Scale</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">RCU Grace Periods</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Scaling Bound</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">Amdahl&apos;s &amp; USL Limits</div>
               </div>
@@ -385,7 +384,7 @@ return (
               onClick={() => setActiveLesson(tab.id)}
               className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                 activeLesson === tab.id
-                  ? "bg-[#C2410C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5] hover:border-[#D4D4D8]"
               }`}
             >
@@ -412,7 +411,7 @@ return (
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                 <div className="flex items-center gap-2 text-[#111111] font-bold text-sm">
                   <Lock size={16} className="text-[#C2410C]" />
                   <span>POSIX Mutex (Sleeping)</span>
@@ -428,7 +427,7 @@ return (
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                 <div className="flex items-center gap-2 text-[#111111] font-bold text-sm">
                   <RefreshCw size={16} className="text-amber-600" />
                   <span>Spinlock (Busy-Waiting)</span>
@@ -443,7 +442,7 @@ return (
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                 <div className="flex items-center gap-2 text-[#111111] font-bold text-sm">
                   <Share2 size={16} className="text-[#111111]" />
                   <span>Reader-Writer Lock</span>
@@ -461,7 +460,7 @@ return (
             </div>
 
             {/* Interactive Simulator: Workload Primitive Selector */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
@@ -484,7 +483,7 @@ return (
                       onClick={() => setWorkloadType(btn.id)}
                       className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
                         workloadType === btn.id
-                          ? "bg-[#C2410C] text-white shadow-2xs"
+                          ? "bg-[#111111] text-white shadow-2xs"
                           : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#FAFAFA]"
                       }`}
                     >
@@ -566,9 +565,9 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-orange-50/60 border border-orange-200 text-xs text-[#555555] space-y-1">
+                <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#555555] space-y-1">
                   <span className="font-bold text-[#C2410C]">Compare-and-Swap (CAS) Semantic:</span>
-                  <p className="font-mono text-[11px] text-[#111111] bg-white p-2 rounded border border-orange-200/60">
+                  <p className="font-mono text-[11px] text-[#111111] bg-white p-2 rounded border border-[#E5E5E5]">
                     bool CAS(int *addr, int expected, int new_val) &#123;<br />
                     &nbsp;&nbsp;if (*addr == expected) &#123; *addr = new_val; return true; &#125;<br />
                     &nbsp;&nbsp;return false;<br />
@@ -605,7 +604,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
                     <span>{copiedSnippet === "cas_code" ? "Copied" : "Copy"}</span>
                   </button>
                 </div>
-                <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner leading-relaxed">
+                <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
                   <div className="text-[#6B6B6B]">// Lock-Free Atomic Addition using CAS Loop</div>
                   <div className="text-[#FF8A57]">#include &lt;stdatomic.h&gt;</div>
                   <div className="text-[#FF8A57]">#include &lt;stdbool.h&gt;</div>
@@ -645,7 +644,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-sm text-[#111111]">Lock-Free (System Progress)</span>
                 <p className="text-xs text-[#555555] leading-relaxed">
                   Guarantees that at least one thread makes forward progress in a finite number of steps.
@@ -654,7 +653,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-sm text-[#111111]">Wait-Free (Per-Thread Progress)</span>
                 <p className="text-xs text-[#555555] leading-relaxed">
                   Strongest possible guarantee: every single thread makes forward progress within a bounded
@@ -665,7 +664,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
             </div>
 
             {/* The ABA Problem Breakdown */}
-            <div className="p-5 rounded-2xl bg-red-50/50 border border-red-200 space-y-3">
+            <div className="p-5 rounded-xl bg-red-50/50 border border-red-200 space-y-3">
               <div className="flex items-center gap-2 text-red-900 font-bold text-sm">
                 <AlertTriangle size={18} className="text-red-600" />
                 <span>The Classic ABA Problem in Lock-Free Stacks</span>
@@ -717,7 +716,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
             </div>
 
             {/* Interactive Simulator: Publication Engine */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
@@ -738,7 +737,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
                       }}
                       className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
                         orderingModel === model
-                          ? "bg-[#C2410C] text-white shadow-2xs"
+                          ? "bg-[#111111] text-white shadow-2xs"
                           : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#FAFAFA]"
                       }`}
                     >
@@ -763,7 +762,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
                     <button
                       disabled={stepIndex === orderingSteps.length - 1}
                       onClick={() => setStepIndex((prev) => Math.min(orderingSteps.length - 1, prev + 1))}
-                      className="px-2 py-1 rounded bg-[#C2410C] hover:bg-[#C2410C]/90 disabled:opacity-40 text-xs text-white"
+                      className="px-2 py-1 rounded bg-[#111111] hover:bg-[#C2410C]/90 disabled:opacity-40 text-xs text-white"
                     >
                       Next Step
                     </button>
@@ -809,7 +808,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
 
             {/* Hardware Memory Models: TSO vs Weak */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111]">Total Store Order (TSO): x86-64</span>
                 <p className="text-[#555555] leading-relaxed">
                   x86 guarantees that stores are not reordered with older stores, and loads are not reordered
@@ -819,7 +818,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111]">Weakly-Ordered Models: ARM64 &amp; RISC-V</span>
                 <p className="text-[#555555] leading-relaxed">
                   Hardware allows arbitrary load-load, store-store, and load-store reorderings. Explicit
@@ -875,7 +874,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
                   desc: "The line contains invalid or evicted data. Any read or write results in a cache miss and requires snooping the interconnect or fetching from DRAM.",
                 },
               ].map((item) => (
-                <div key={item.state} className={`p-4 rounded-2xl border ${item.color} space-y-2`}>
+                <div key={item.state} className={`p-4 rounded-xl border ${item.color} space-y-2`}>
                   <div className="font-bold text-sm">{item.state}</div>
                   <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-white/70 border border-current">
                     {item.badge}
@@ -886,7 +885,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
             </div>
 
             {/* Invalidation Storms Diagram */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
               <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
                 <Flame size={16} className="text-[#C2410C]" />
                 <span>The High Cost of Cache Invalidation Storms</span>
@@ -921,7 +920,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
             </div>
 
             {/* Interactive Simulator: False Sharing Ping-Pong Visualizer */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
@@ -982,7 +981,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
                     <div className="text-xs text-[#555555]">Writes Executed: {core0Writes}</div>
                     <button
                       onClick={() => setCore0Writes((prev) => prev + 1)}
-                      className="w-full py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-2xs"
+                      className="w-full py-1.5 rounded-lg bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs shadow-2xs"
                     >
                       Increment Counter 0 (+1 Write)
                     </button>
@@ -1038,7 +1037,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
               <div className="text-xs font-bold text-[#555555]">
                 Fixing False Sharing with C11 <code className="text-[#C2410C]">_Alignas(64)</code>
               </div>
-              <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner leading-relaxed">
+              <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
                 <div className="text-[#6B6B6B]">// BAD: Variables share single 64-byte cache line (Severe False Sharing)</div>
                 <div><span className="text-neutral-300">struct</span> BadCounters &#123;</div>
                 <div>&nbsp;&nbsp;<span className="text-neutral-300">uint64_t</span> thread0_count; <span className="text-[#6B6B6B]">// byte 0..7</span></div>
@@ -1073,7 +1072,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">numactl --membind</span>
                 <p className="text-[#555555] leading-relaxed">
                   Binds application memory allocations strictly to local NUMA node RAM. If local memory is
@@ -1084,7 +1083,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">numactl --interleave</span>
                 <p className="text-[#555555] leading-relaxed">
                   Rounds-robin page allocations across all available NUMA nodes. Ideal for large shared in-memory
@@ -1095,7 +1094,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">Linux numastat Diagnostic</span>
                 <p className="text-[#555555] leading-relaxed">
                   Tracks whether the kernel successfully satisfied memory requests from the thread&apos;s local node
@@ -1128,7 +1127,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
                 <div className="flex items-center gap-2 font-bold text-[#111111] text-sm">
                   <CheckCircle2 size={16} className="text-emerald-600" />
                   <span>Process / Sleeping Context</span>
@@ -1141,7 +1140,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
                 <div className="flex items-center gap-2 font-bold text-[#111111] text-sm">
                   <AlertOctagon size={16} className="text-red-600" />
                   <span>Atomic / Interrupt Context</span>
@@ -1157,7 +1156,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
             </div>
 
             {/* Interrupt Deadlock & spin_lock_irqsave */}
-            <div className="p-5 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-3 text-xs">
+            <div className="p-5 rounded-xl bg-amber-50/50 border border-amber-200 space-y-3 text-xs">
               <span className="font-bold text-amber-950 text-sm">
                 The Local Interrupt Deadlock Scenario &amp; spin_lock_irqsave()
               </span>
@@ -1196,7 +1195,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">1. Read Traversal</span>
                 <p className="text-[#555555] leading-relaxed">
                   Readers execute <code className="font-mono text-[#C2410C]">rcu_read_lock()</code>, which merely
@@ -1205,7 +1204,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">2. Copy &amp; Update</span>
                 <p className="text-[#555555] leading-relaxed">
                   Writers do not modify nodes in place. Instead, they allocate a new node, copy the existing data,
@@ -1214,7 +1213,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">3. Grace Period Reclamation</span>
                 <p className="text-[#555555] leading-relaxed">
                   The old node cannot be freed immediately because active readers may still be reading it. The
@@ -1225,7 +1224,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
               </div>
             </div>
 
-            <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner leading-relaxed">
+            <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
               <div className="text-[#6B6B6B]">// Linux Kernel RCU Usage Pattern</div>
               <div><span className="text-[#6B6B6B]">/* Reader Thread */</span></div>
               <div>rcu_read_lock();</div>
@@ -1264,7 +1263,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
             </div>
 
             {/* Interactive Simulator: Amdahl's Law Calculator */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
@@ -1321,10 +1320,10 @@ void atomic_add_cas(atomic_int *val, int delta) {
                     <div className="text-[#6B6B6B]">Theoretical Speedup</div>
                     <div className="text-base font-bold text-[#111111] mt-0.5">{amdahlStats.theoreticalSpeedup}x</div>
                   </div>
-                  <div className="p-3 rounded-lg bg-orange-50 border border-orange-200">
+                  <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5]">
                     <div className="text-[#C2410C] font-semibold">Real-World Speedup</div>
-                    <div className="text-base font-bold text-orange-950 mt-0.5">{amdahlStats.realSpeedup}x</div>
-                    <div className="text-[10px] text-orange-800/80">With bus/lock queuing</div>
+                    <div className="text-base font-bold text-[#111111] mt-0.5">{amdahlStats.realSpeedup}x</div>
+                    <div className="text-[10px] text-[#111111]/80">With bus/lock queuing</div>
                   </div>
                   <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
                     <div className="text-[#6B6B6B]">Multicore Efficiency</div>
@@ -1340,7 +1339,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
 
             {/* Coffman Conditions & TSAN */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">Eliminating Coffman Conditions</span>
                 <p className="text-[#555555] leading-relaxed">
                   Deadlock requires 4 conditions simultaneously: Mutual Exclusion, Hold and Wait, No Preemption,
@@ -1350,7 +1349,7 @@ void atomic_add_cas(atomic_int *val, int delta) {
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">ThreadSanitizer (TSAN) &amp; Valgrind</span>
                 <p className="text-[#555555] leading-relaxed">
                   Compile with Clang or GCC using <code className="font-mono text-[#C2410C]">-fsanitize=thread -g</code>.
@@ -1497,7 +1496,7 @@ int main(int argc, char **argv) {
                   <span>{copiedSnippet === "sync_bench_code" ? "Copied" : "Copy Source"}</span>
                 </button>
               </div>
-              <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner leading-relaxed max-h-96">
+              <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed max-h-96">
                 <div className="text-[#6B6B6B]">// Compilation: gcc -O3 -pthread sync_bench.c -o sync_bench</div>
                 <div className="text-[#FF8A57]">#define _GNU_SOURCE</div>
                 <div className="text-[#FF8A57]">#include &lt;stdio.h&gt;</div>
@@ -1522,7 +1521,7 @@ int main(int argc, char **argv) {
             </div>
 
             {/* Benchmark Execution & Expected Results */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
               <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
                 <Terminal size={16} className="text-[#C2410C]" />
                 <span>Empirical Benchmark Results (AMD Ryzen 9 / Linux 6.8)</span>
@@ -1601,7 +1600,7 @@ int main(int argc, char **argv) {
                 const isCorrect = userAns === q.correct;
 
                 return (
-                  <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-start gap-3">
                       <span className="w-6 h-6 rounded-full bg-white border border-[#E5E5E5] text-[#555555] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                         {idx + 1}
@@ -1621,7 +1620,7 @@ int main(int argc, char **argv) {
                             btnStyle =
                               showQuizResults && !isCorrect
                                 ? "bg-red-50 border-red-400 text-red-900 font-bold"
-                                : "bg-orange-50 border-[#C2410C] text-orange-950 font-bold";
+                                : "bg-[#F4F4F5] border-[#C2410C] text-[#111111] font-bold";
                           }
                         }
 
@@ -1666,7 +1665,7 @@ int main(int argc, char **argv) {
               <button
                 onClick={() => setShowQuizResults(true)}
                 disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
+                className="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs"
               >
                 Check Answers
               </button>
@@ -1704,7 +1703,7 @@ int main(int argc, char **argv) {
               <div
                 key={item.key}
                 onClick={() => toggleChecklist(item.key)}
-                className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer select-none transition-all ${
+                className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer select-none transition-all ${
                   checklist[item.key]
                     ? "bg-emerald-50/50 border-emerald-300 text-[#111111]"
                     : "bg-[#FAFAFA]/50 border-[#E5E5E5] text-[#555555] hover:bg-white"
@@ -1727,7 +1726,7 @@ int main(int argc, char **argv) {
         <div className="module-footer-nav pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/security")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 20 (OS Security, Isolation &amp; Reliability)</span>
@@ -1735,7 +1734,7 @@ int main(int argc, char **argv) {
 
           <button
             onClick={() => navigate("/learning/os/testing")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors"
           >
             <span>Next: Module 22 (OS Design, Testing & Failure Analysis)</span>
             <ArrowRight size={16} />

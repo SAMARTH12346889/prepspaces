@@ -374,15 +374,14 @@ export default function MachineLearningClustering() {
       <ModuleNav track="machine-learning" currentModuleId="unsupervised-clustering" />
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Card */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-orange-100/40 via-amber-100/20 to-transparent rounded-full blur-3xl -z-10 pointer-events-none" />
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200">
-                <Users size={13} className="text-orange-600" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
+                <Users size={13} className="text-[#C2410C]" />
                 <span>MODULE 15: UNSUPERVISED LEARNING &bull; CLUSTERING &bull; CUSTOMER SEGMENTATION</span>
               </div>
               <h1 className="text-2xl sm:text-4xl font-black text-[#111111] tracking-tight">
@@ -395,7 +394,7 @@ export default function MachineLearningClustering() {
 
             <div className="flex flex-wrap sm:flex-col gap-2 shrink-0">
               <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] text-xs font-mono font-medium flex items-center gap-2">
-                <Layers size={14} className="text-orange-600" />
+                <Layers size={14} className="text-[#C2410C]" />
                 <span>27 Core Topics</span>
               </div>
               <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] text-xs font-mono font-medium flex items-center gap-2">
@@ -411,12 +410,12 @@ export default function MachineLearningClustering() {
 
           {/* Primary View Switcher: Curriculum vs Workbench */}
           <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2 bg-[#F4F4F5]/80 p-1 rounded-2xl border border-[#E5E5E5]">
+            <div className="flex items-center gap-2 bg-[#F4F4F5]/80 p-1 rounded-xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`flex items-center gap-2 px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "curriculum"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -427,13 +426,13 @@ export default function MachineLearningClustering() {
                 onClick={() => setActiveTab("workbench")}
                 className={`flex items-center gap-2 px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "workbench"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Terminal size={16} />
                 <span>Interactive Workbenches</span>
-                <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-orange-100 text-orange-700 font-bold ml-1">
+                <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-bold ml-1">
                   Live
                 </span>
               </button>
@@ -461,7 +460,7 @@ export default function MachineLearningClustering() {
                 onClick={() => setActiveWorkbenchTab("kmeans_lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "kmeans_lab"
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -473,7 +472,7 @@ export default function MachineLearningClustering() {
                 onClick={() => setActiveWorkbenchTab("dbscan_lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "dbscan_lab"
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -485,7 +484,7 @@ export default function MachineLearningClustering() {
                 onClick={() => setActiveWorkbenchTab("hierarchical_lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "hierarchical_lab"
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -497,7 +496,7 @@ export default function MachineLearningClustering() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -508,9 +507,9 @@ export default function MachineLearningClustering() {
 
             {/* LAB 1: K-MEANS & SILHOUETTE */}
             {activeWorkbenchTab === "kmeans_lab" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] mb-2">
                     <CircleDot size={13} />
                     <span>LAB 1: K-MEANS CENTROID PARTITION LAB</span>
                   </div>
@@ -523,11 +522,11 @@ export default function MachineLearningClustering() {
                 </div>
 
                 {/* Controls */}
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs font-mono font-bold text-[#555555]">
                       <span>Number of Clusters (K):</span>
-                      <span className="text-base text-orange-600 font-black">K = {kClusters}</span>
+                      <span className="text-base text-[#C2410C] font-black">K = {kClusters}</span>
                     </div>
                     <input
                       type="range"
@@ -536,7 +535,7 @@ export default function MachineLearningClustering() {
                       step="1"
                       value={kClusters}
                       onChange={(e) => setKClusters(parseInt(e.target.value, 10))}
-                      className="w-full accent-orange-600 cursor-pointer"
+                      className="w-full accent-[#111111] cursor-pointer"
                     />
                     <div className="flex justify-between text-[11px] text-neutral-400 font-mono">
                       <span>K=2 (Under-partitioned)</span>
@@ -552,7 +551,7 @@ export default function MachineLearningClustering() {
                         onClick={() => setInitMethod("kmeans_plus")}
                         className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           initMethod === "kmeans_plus"
-                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -562,7 +561,7 @@ export default function MachineLearningClustering() {
                         onClick={() => setInitMethod("random")}
                         className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           initMethod === "random"
-                            ? "bg-amber-600 text-white border-amber-600 shadow-xs"
+                            ? "bg-amber-600 text-white border-amber-600"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -575,9 +574,9 @@ export default function MachineLearningClustering() {
                 {/* Metrics & Interactive Scatter Plot */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   {/* Left: Interactive 2D Scatter Canvas */}
-                  <div className="lg:col-span-8 p-5 rounded-2xl bg-[#111111] text-white space-y-3">
+                  <div className="lg:col-span-8 p-5 rounded-xl bg-[#111111] text-white space-y-3">
                     <div className="flex justify-between items-center border-b border-[#111111] pb-2">
-                      <span className="text-xs font-mono font-bold text-orange-400 uppercase tracking-wider">
+                      <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                         Customer Feature Space (X: Annual Income &bull; Y: Spending Score)
                       </span>
                       <span className="text-[11px] font-mono text-neutral-400">Centroids marked as &times;</span>
@@ -657,7 +656,7 @@ export default function MachineLearningClustering() {
 
                   {/* Right: Metrics Dashboard */}
                   <div className="lg:col-span-4 space-y-4">
-                    <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <span className="text-[11px] font-mono font-bold text-[#6B6B6B] uppercase block">
                         WCSS Inertia Score
                       </span>
@@ -669,7 +668,7 @@ export default function MachineLearningClustering() {
                       </p>
                     </div>
 
-                    <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+                    <div className="p-5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
                       <span className="text-[11px] font-mono font-bold text-emerald-700 uppercase block">
                         Silhouette Score s(i)
                       </span>
@@ -685,7 +684,7 @@ export default function MachineLearningClustering() {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] font-sans space-y-1">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] font-sans space-y-1">
                       <strong>Elbow Analysis:</strong> Notice the massive inertia drop from K=2 (18,450) to K=3 (5,210), followed by diminishing reductions for K=4 and K=5. This confirms K=3 is the true geometric elbow.
                     </div>
                   </div>
@@ -695,9 +694,9 @@ export default function MachineLearningClustering() {
 
             {/* LAB 2: DBSCAN DENSITY & NOISE */}
             {activeWorkbenchTab === "dbscan_lab" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] mb-2">
                     <Radio size={13} />
                     <span>LAB 2: DBSCAN DENSITY &amp; OUTLIER NOISE LAB</span>
                   </div>
@@ -710,11 +709,11 @@ export default function MachineLearningClustering() {
                 </div>
 
                 {/* Controls */}
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs font-mono font-bold text-[#555555]">
                       <span>Neighborhood Radius (&epsilon;):</span>
-                      <span className="text-base text-orange-600 font-black">{epsRadius} px</span>
+                      <span className="text-base text-[#C2410C] font-black">{epsRadius} px</span>
                     </div>
                     <input
                       type="range"
@@ -723,7 +722,7 @@ export default function MachineLearningClustering() {
                       step="1"
                       value={epsRadius}
                       onChange={(e) => setEpsRadius(parseInt(e.target.value, 10))}
-                      className="w-full accent-orange-600 cursor-pointer"
+                      className="w-full accent-[#111111] cursor-pointer"
                     />
                     <div className="flex justify-between text-[11px] text-neutral-400 font-mono">
                       <span>22px (Strict / High Noise)</span>
@@ -735,7 +734,7 @@ export default function MachineLearningClustering() {
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs font-mono font-bold text-[#555555]">
                       <span>Min Samples (Density Threshold):</span>
-                      <span className="text-base text-orange-600 font-black">{minSamples} pts</span>
+                      <span className="text-base text-[#C2410C] font-black">{minSamples} pts</span>
                     </div>
                     <input
                       type="range"
@@ -744,7 +743,7 @@ export default function MachineLearningClustering() {
                       step="1"
                       value={minSamples}
                       onChange={(e) => setMinSamples(parseInt(e.target.value, 10))}
-                      className="w-full accent-orange-600 cursor-pointer"
+                      className="w-full accent-[#111111] cursor-pointer"
                     />
                     <div className="flex justify-between text-[11px] text-neutral-400 font-mono">
                       <span>min_samples=2</span>
@@ -756,9 +755,9 @@ export default function MachineLearningClustering() {
 
                 {/* Density Visualizer */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                  <div className="lg:col-span-8 p-5 rounded-2xl bg-[#111111] text-white space-y-3">
+                  <div className="lg:col-span-8 p-5 rounded-xl bg-[#111111] text-white space-y-3">
                     <div className="flex justify-between items-center border-b border-[#111111] pb-2">
-                      <span className="text-xs font-mono font-bold text-orange-400 uppercase tracking-wider">
+                      <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                         DBSCAN Density Manifold (Green: Core &bull; Blue: Border &bull; Red: Noise)
                       </span>
                       <span className="text-[11px] font-mono text-neutral-400">&epsilon; circle shown around hovered points</span>
@@ -820,19 +819,19 @@ export default function MachineLearningClustering() {
 
                   {/* Summary Breakdown */}
                   <div className="lg:col-span-4 space-y-3">
-                    <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+                    <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
                       <span className="text-[11px] font-mono font-bold text-emerald-700 uppercase block">Core Points</span>
                       <div className="text-2xl font-black text-emerald-900 font-mono">{dbscanResult.coreCount}</div>
                       <span className="text-[10px] text-emerald-600 block">Forms dense interior cluster anchors</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <span className="text-[11px] font-mono font-bold text-[#111111] uppercase block">Border Points</span>
                       <div className="text-2xl font-black text-[#111111] font-mono">{dbscanResult.borderCount}</div>
                       <span className="text-[10px] text-[#111111] block">Density-reachable cluster boundary</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-1">
+                    <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
                       <span className="text-[11px] font-mono font-bold text-rose-700 uppercase block">Noise Outliers (-1)</span>
                       <div className="text-2xl font-black text-rose-900 font-mono">{dbscanResult.noiseCount} ({dbscanResult.noiseRatio}%)</div>
                       <span className="text-[10px] text-rose-600 block">Filtered anomalies (e.g. fraud, sensors)</span>
@@ -844,9 +843,9 @@ export default function MachineLearningClustering() {
 
             {/* LAB 3: HIERARCHICAL DENDROGRAM */}
             {activeWorkbenchTab === "hierarchical_lab" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] mb-2">
                     <GitBranch size={13} />
                     <span>LAB 3: AGGLOMERATIVE HIERARCHY &amp; DENDROGRAM CUT</span>
                   </div>
@@ -859,7 +858,7 @@ export default function MachineLearningClustering() {
                 </div>
 
                 {/* Controls */}
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                   <div className="space-y-2">
                     <span className="text-xs font-mono font-bold text-[#555555] block">Linkage Criterion:</span>
                     <div className="grid grid-cols-3 gap-2">
@@ -867,7 +866,7 @@ export default function MachineLearningClustering() {
                         onClick={() => setLinkageMode("ward")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           linkageMode === "ward"
-                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -877,7 +876,7 @@ export default function MachineLearningClustering() {
                         onClick={() => setLinkageMode("complete")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           linkageMode === "complete"
-                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -887,7 +886,7 @@ export default function MachineLearningClustering() {
                         onClick={() => setLinkageMode("single")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           linkageMode === "single"
-                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -899,7 +898,7 @@ export default function MachineLearningClustering() {
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs font-mono font-bold text-[#555555]">
                       <span>Horizontal Cut Distance:</span>
-                      <span className="text-base text-orange-600 font-black">{cutDistanceThreshold} px</span>
+                      <span className="text-base text-[#C2410C] font-black">{cutDistanceThreshold} px</span>
                     </div>
                     <input
                       type="range"
@@ -908,7 +907,7 @@ export default function MachineLearningClustering() {
                       step="1"
                       value={cutDistanceThreshold}
                       onChange={(e) => setCutDistanceThreshold(parseInt(e.target.value, 10))}
-                      className="w-full accent-orange-600 cursor-pointer"
+                      className="w-full accent-[#111111] cursor-pointer"
                     />
                     <div className="flex justify-between text-[11px] text-neutral-400 font-mono">
                       <span>Low (Fine Granularity)</span>
@@ -920,9 +919,9 @@ export default function MachineLearningClustering() {
 
                 {/* Dendrogram Tree Graphic */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                  <div className="lg:col-span-8 p-5 rounded-2xl bg-[#111111] text-white space-y-3">
+                  <div className="lg:col-span-8 p-5 rounded-xl bg-[#111111] text-white space-y-3">
                     <div className="flex justify-between items-center border-b border-[#111111] pb-2">
-                      <span className="text-xs font-mono font-bold text-orange-400 uppercase tracking-wider">
+                      <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                         Hierarchical Dendrogram Tree ({linkageMode.toUpperCase()} LINKAGE)
                       </span>
                       <span className="text-[11px] font-mono text-neutral-400">
@@ -933,7 +932,7 @@ export default function MachineLearningClustering() {
                     <div className="relative h-64 bg-[#111111] rounded-xl border border-[#111111] flex items-center justify-center p-4">
                       {/* Red Horizontal Cut Line */}
                       <div
-                        className="absolute left-6 right-6 h-0.5 bg-rose-500 z-20 shadow-xs"
+                        className="absolute left-6 right-6 h-0.5 bg-rose-500 z-20"
                         style={{ bottom: `${(cutDistanceThreshold / 120) * 100}%` }}
                       />
                       <div
@@ -994,11 +993,11 @@ export default function MachineLearningClustering() {
 
                   {/* Right: Insights */}
                   <div className="lg:col-span-4 space-y-4">
-                    <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <span className="text-[11px] font-mono font-bold text-[#6B6B6B] uppercase block">
                         Resulting Discovered Clusters
                       </span>
-                      <div className="text-3xl font-black text-orange-600 font-mono">
+                      <div className="text-3xl font-black text-[#C2410C] font-mono">
                         {dendrogramClusters.k} Groups
                       </div>
                       <p className="text-xs text-[#555555] font-sans mt-2 leading-relaxed">
@@ -1006,7 +1005,7 @@ export default function MachineLearningClustering() {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] font-sans space-y-1">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] font-sans space-y-1">
                       <strong>Linkage Character:</strong> {dendrogramClusters.linkageDesc}
                     </div>
                   </div>
@@ -1016,10 +1015,10 @@ export default function MachineLearningClustering() {
 
             {/* LAB 4: ASSESSMENT EXAM (10 QUESTIONS) */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
                   <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] mb-2">
                       <Award size={13} />
                       <span>MODULE 15 CERTIFICATION EXAM</span>
                     </div>
@@ -1034,7 +1033,7 @@ export default function MachineLearningClustering() {
                   {showResults && (
                     <div className="text-right">
                       <span className="text-xs font-mono text-[#6B6B6B] block">Exam Score</span>
-                      <span className="text-xl font-black text-orange-600">
+                      <span className="text-xl font-black text-[#C2410C]">
                         {calculateScore()} / {quizQuestions.length} ({calculateScore() * 10}%)
                       </span>
                     </div>
@@ -1043,9 +1042,9 @@ export default function MachineLearningClustering() {
 
                 <div className="space-y-6">
                   {quizQuestions.map((q, idx) => (
-                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex items-start gap-3">
-                        <span className="rounded-lg bg-orange-100 text-orange-700 px-2.5 py-1 text-xs font-mono font-bold shrink-0">
+                        <span className="rounded-lg bg-[#F4F4F5] text-[#555555] px-2.5 py-1 text-xs font-mono font-bold shrink-0">
                           Q{idx + 1}
                         </span>
                         <h4 className="text-sm font-bold text-[#111111] pt-0.5">{q.question}</h4>
@@ -1097,7 +1096,7 @@ export default function MachineLearningClustering() {
                   </button>
                   <button
                     onClick={() => setShowResults(true)}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs cursor-pointer shadow-xs"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs cursor-pointer"
                   >
                     Submit &amp; Evaluate Answers
                   </button>
@@ -1108,7 +1107,7 @@ export default function MachineLearningClustering() {
         )}
 
         {/* Bottom Nav: Previous Module / Return Overview */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/ml-pipelines")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -1119,7 +1118,7 @@ export default function MachineLearningClustering() {
 
           <button
             onClick={() => navigate("/learning/machine-learning/dimensionality-reduction")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs transition-colors"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer transition-colors"
           >
             <span>Next: Module 16 &mdash; Dimensionality Reduction &amp; Feature Extraction</span>
             <ArrowRight size={16} />

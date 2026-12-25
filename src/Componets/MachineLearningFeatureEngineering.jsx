@@ -352,15 +352,14 @@ export default function MachineLearningFeatureEngineering() {
       <ModuleNav track="machine-learning" currentModuleId="feature-engineering" />
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Card */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-orange-100/40 via-amber-100/20 to-transparent rounded-full blur-3xl -z-10 pointer-events-none" />
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200">
-                <Sliders size={13} className="text-orange-600" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
+                <Sliders size={13} className="text-[#C2410C]" />
                 <span>MODULE 13: DATA PREPARATION &bull; FEATURE ENGINEERING &bull; FEATURE SELECTION</span>
               </div>
               <h1 className="text-2xl sm:text-4xl font-black text-[#111111] tracking-tight">
@@ -373,7 +372,7 @@ export default function MachineLearningFeatureEngineering() {
 
             <div className="flex flex-wrap sm:flex-col gap-2 shrink-0">
               <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] text-xs font-mono font-medium flex items-center gap-2">
-                <Layers size={14} className="text-orange-600" />
+                <Layers size={14} className="text-[#C2410C]" />
                 <span>27 Core Topics</span>
               </div>
               <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] text-xs font-mono font-medium flex items-center gap-2">
@@ -389,12 +388,12 @@ export default function MachineLearningFeatureEngineering() {
 
           {/* Primary View Switcher: Curriculum vs Workbench */}
           <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2 bg-[#F4F4F5]/80 p-1 rounded-2xl border border-[#E5E5E5]">
+            <div className="flex items-center gap-2 bg-[#F4F4F5]/80 p-1 rounded-xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`flex items-center gap-2 px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "curriculum"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -405,13 +404,13 @@ export default function MachineLearningFeatureEngineering() {
                 onClick={() => setActiveTab("workbench")}
                 className={`flex items-center gap-2 px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "workbench"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
                 <Terminal size={16} />
                 <span>Interactive Workbenches</span>
-                <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-orange-100 text-orange-700 font-bold ml-1">
+                <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-bold ml-1">
                   Live
                 </span>
               </button>
@@ -439,7 +438,7 @@ export default function MachineLearningFeatureEngineering() {
                 onClick={() => setActiveWorkbenchTab("transform_lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "transform_lab"
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -451,7 +450,7 @@ export default function MachineLearningFeatureEngineering() {
                 onClick={() => setActiveWorkbenchTab("encoding_lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "encoding_lab"
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -463,7 +462,7 @@ export default function MachineLearningFeatureEngineering() {
                 onClick={() => setActiveWorkbenchTab("selection_lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "selection_lab"
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -475,7 +474,7 @@ export default function MachineLearningFeatureEngineering() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -486,9 +485,9 @@ export default function MachineLearningFeatureEngineering() {
 
             {/* LAB 1: SCALING & DISTRIBUTION EXPLORER */}
             {activeWorkbenchTab === "transform_lab" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] mb-2">
                     <TrendingUp size={13} />
                     <span>LAB 1: NUMERICAL SCALING &amp; DISTRIBUTION LAB</span>
                   </div>
@@ -501,7 +500,7 @@ export default function MachineLearningFeatureEngineering() {
                 </div>
 
                 {/* Controls */}
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                   <div className="space-y-2">
                     <span className="text-xs font-mono font-bold text-[#555555] block">Input Distribution:</span>
                     <div className="grid grid-cols-3 gap-2">
@@ -509,7 +508,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setRawDatasetType("skewed_income")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           rawDatasetType === "skewed_income"
-                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -519,7 +518,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setRawDatasetType("outliers")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           rawDatasetType === "outliers"
-                            ? "bg-rose-600 text-white border-rose-600 shadow-xs"
+                            ? "bg-rose-600 text-white border-rose-600"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -529,7 +528,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setRawDatasetType("uniform")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           rawDatasetType === "uniform"
-                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -545,7 +544,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setActiveScaler("raw")}
                         className={`py-2 px-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           activeScaler === "raw"
-                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -555,7 +554,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setActiveScaler("log")}
                         className={`py-2 px-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           activeScaler === "log"
-                            ? "bg-orange-600 text-white border-orange-600 shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -565,7 +564,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setActiveScaler("standard")}
                         className={`py-2 px-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           activeScaler === "standard"
-                            ? "bg-[#262626] text-white border-[#3F3F46] shadow-xs"
+                            ? "bg-[#262626] text-white border-[#3F3F46]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -575,7 +574,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setActiveScaler("minmax")}
                         className={`py-2 px-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           activeScaler === "minmax"
-                            ? "bg-amber-600 text-white border-amber-600 shadow-xs"
+                            ? "bg-amber-600 text-white border-amber-600"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -585,7 +584,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setActiveScaler("robust")}
                         className={`py-2 px-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           activeScaler === "robust"
-                            ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
+                            ? "bg-emerald-600 text-white border-emerald-600"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -597,32 +596,32 @@ export default function MachineLearningFeatureEngineering() {
 
                 {/* Summary Metrics */}
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                     <span className="text-[11px] font-mono font-bold text-[#6B6B6B] block">Min Value</span>
                     <span className="text-xl font-black text-[#111111]">{transformedStats.min}</span>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                     <span className="text-[11px] font-mono font-bold text-[#6B6B6B] block">Max Value</span>
                     <span className="text-xl font-black text-[#111111]">{transformedStats.max}</span>
                   </div>
-                  <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 space-y-1">
-                    <span className="text-[11px] font-mono font-bold text-orange-700 block">Mean (&mu;)</span>
-                    <span className="text-xl font-black text-orange-700">{transformedStats.mean}</span>
+                  <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-1">
+                    <span className="text-[11px] font-mono font-bold text-[#C2410C] block">Mean (&mu;)</span>
+                    <span className="text-xl font-black text-[#C2410C]">{transformedStats.mean}</span>
                   </div>
-                  <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
                     <span className="text-[11px] font-mono font-bold text-emerald-700 block">Median</span>
                     <span className="text-xl font-black text-emerald-700">{transformedStats.median}</span>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                     <span className="text-[11px] font-mono font-bold text-[#111111] block">Std Dev (&sigma;)</span>
                     <span className="text-xl font-black text-[#111111]">{transformedStats.std}</span>
                   </div>
                 </div>
 
                 {/* Visual Bar Distribution Chart */}
-                <div className="p-5 rounded-2xl bg-[#111111] text-white space-y-4">
+                <div className="p-5 rounded-xl bg-[#111111] text-white space-y-4">
                   <div className="flex justify-between items-center border-b border-[#111111] pb-3">
-                    <span className="text-xs font-mono font-bold text-orange-400 uppercase tracking-wider">
+                    <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                       Transformed Observations Spectrum (N=12)
                     </span>
                     <span className="text-[11px] font-mono text-neutral-400">
@@ -676,9 +675,9 @@ export default function MachineLearningFeatureEngineering() {
 
             {/* LAB 2: CATEGORICAL ENCODING & SMOOTHING */}
             {activeWorkbenchTab === "encoding_lab" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] mb-2">
                     <Binary size={13} />
                     <span>LAB 2: CATEGORICAL ENCODING &amp; TARGET LEAKAGE LAB</span>
                   </div>
@@ -691,7 +690,7 @@ export default function MachineLearningFeatureEngineering() {
                 </div>
 
                 {/* Controls */}
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                   <div className="space-y-2">
                     <span className="text-xs font-mono font-bold text-[#555555] block">Encoding Strategy:</span>
                     <div className="grid grid-cols-3 gap-2">
@@ -699,7 +698,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setEncodingMethod("onehot")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           encodingMethod === "onehot"
-                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -709,7 +708,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setEncodingMethod("ordinal")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           encodingMethod === "ordinal"
-                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -719,7 +718,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setEncodingMethod("target")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           encodingMethod === "target"
-                            ? "bg-orange-600 text-white border-orange-600 shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -731,7 +730,7 @@ export default function MachineLearningFeatureEngineering() {
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs font-mono font-bold text-[#555555]">
                       <span>Target Smoothing Weight (m):</span>
-                      <span className="text-base text-orange-600 font-black">{smoothingM}</span>
+                      <span className="text-base text-[#C2410C] font-black">{smoothingM}</span>
                     </div>
                     <input
                       type="range"
@@ -740,7 +739,7 @@ export default function MachineLearningFeatureEngineering() {
                       step="1"
                       value={smoothingM}
                       onChange={(e) => setSmoothingM(parseInt(e.target.value, 10))}
-                      className="w-full accent-orange-600 cursor-pointer"
+                      className="w-full accent-[#111111] cursor-pointer"
                       disabled={encodingMethod !== "target"}
                     />
                     <div className="flex justify-between text-[11px] text-neutral-400 font-mono">
@@ -752,7 +751,7 @@ export default function MachineLearningFeatureEngineering() {
                 </div>
 
                 {/* Table of Encodings */}
-                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5] bg-white shadow-xs">
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
                       <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA] text-[#111111] font-mono">
@@ -779,7 +778,7 @@ export default function MachineLearningFeatureEngineering() {
                           </td>
                           <td className="p-3 font-mono">{r.count}</td>
                           <td className="p-3 font-mono">{(r.rawRate * 100).toFixed(0)}%</td>
-                          <td className="p-3 font-mono font-bold text-orange-700">
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">
                             {encodingMethod === "onehot" && r.oneHot}
                             {encodingMethod === "ordinal" && r.ordinal}
                             {encodingMethod === "target" && (
@@ -799,7 +798,7 @@ export default function MachineLearningFeatureEngineering() {
                   </table>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
                   <strong>Global Target Prior Mean:</strong> 35.0% (0.35). Notice how increasing <em>m</em> pulls Nagpur's encoding down from 1.000 toward the population average (0.35), eliminating the catastrophic overfitting of small subgroups.
                 </div>
               </div>
@@ -807,9 +806,9 @@ export default function MachineLearningFeatureEngineering() {
 
             {/* LAB 3: FEATURE SELECTION & RFE */}
             {activeWorkbenchTab === "selection_lab" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] mb-2">
                     <Filter size={13} />
                     <span>LAB 3: FEATURE SELECTION &amp; RFE SIMULATOR</span>
                   </div>
@@ -822,7 +821,7 @@ export default function MachineLearningFeatureEngineering() {
                 </div>
 
                 {/* Selection Controls */}
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                   <div className="space-y-2">
                     <span className="text-xs font-mono font-bold text-[#555555] block">Selection Algorithm:</span>
                     <div className="grid grid-cols-3 gap-2">
@@ -830,7 +829,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setSelectionStrategy("rfe")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           selectionStrategy === "rfe"
-                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -840,7 +839,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setSelectionStrategy("filter_anova")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           selectionStrategy === "filter_anova"
-                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -850,7 +849,7 @@ export default function MachineLearningFeatureEngineering() {
                         onClick={() => setSelectionStrategy("lasso")}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           selectionStrategy === "lasso"
-                            ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -862,7 +861,7 @@ export default function MachineLearningFeatureEngineering() {
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs font-mono font-bold text-[#555555]">
                       <span>Features to Retain (K):</span>
-                      <span className="text-base text-orange-600 font-black">{kFeaturesToKeep} / 10</span>
+                      <span className="text-base text-[#C2410C] font-black">{kFeaturesToKeep} / 10</span>
                     </div>
                     <input
                       type="range"
@@ -871,7 +870,7 @@ export default function MachineLearningFeatureEngineering() {
                       step="1"
                       value={kFeaturesToKeep}
                       onChange={(e) => setKFeaturesToKeep(parseInt(e.target.value, 10))}
-                      className="w-full accent-orange-600 cursor-pointer"
+                      className="w-full accent-[#111111] cursor-pointer"
                     />
                     <div className="flex justify-between text-[11px] text-neutral-400 font-mono">
                       <span>K=2 (Sparse)</span>
@@ -884,7 +883,7 @@ export default function MachineLearningFeatureEngineering() {
                 {/* Score & Selection Outcome */}
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                   {/* Selected Features Pillbox */}
-                  <div className="md:col-span-8 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                  <div className="md:col-span-8 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                     <div className="flex justify-between items-center border-b border-[#E5E5E5] pb-2">
                       <span className="text-xs font-mono font-bold text-[#555555] uppercase">
                         Feature Ranking &amp; Retention Status
@@ -927,9 +926,9 @@ export default function MachineLearningFeatureEngineering() {
                   </div>
 
                   {/* Model Accuracy Gauge */}
-                  <div className="md:col-span-4 p-5 rounded-2xl bg-[#111111] text-white flex flex-col justify-between space-y-4">
+                  <div className="md:col-span-4 p-5 rounded-xl bg-[#111111] text-white flex flex-col justify-between space-y-4">
                     <div>
-                      <span className="text-xs font-mono font-bold text-orange-400 uppercase tracking-wider block">
+                      <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
                         Estimated 5-Fold CV Accuracy
                       </span>
                       <div className="text-4xl font-black text-white mt-2">
@@ -950,10 +949,10 @@ export default function MachineLearningFeatureEngineering() {
 
             {/* LAB 4: ASSESSMENT EXAM (10 QUESTIONS) */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
                   <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] mb-2">
                       <Award size={13} />
                       <span>MODULE 13 CERTIFICATION EXAM</span>
                     </div>
@@ -968,7 +967,7 @@ export default function MachineLearningFeatureEngineering() {
                   {showResults && (
                     <div className="text-right">
                       <span className="text-xs font-mono text-[#6B6B6B] block">Exam Score</span>
-                      <span className="text-xl font-black text-orange-600">
+                      <span className="text-xl font-black text-[#C2410C]">
                         {calculateScore()} / {quizQuestions.length} ({calculateScore() * 10}%)
                       </span>
                     </div>
@@ -977,9 +976,9 @@ export default function MachineLearningFeatureEngineering() {
 
                 <div className="space-y-6">
                   {quizQuestions.map((q, idx) => (
-                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex items-start gap-3">
-                        <span className="rounded-lg bg-orange-100 text-orange-700 px-2.5 py-1 text-xs font-mono font-bold shrink-0">
+                        <span className="rounded-lg bg-[#F4F4F5] text-[#555555] px-2.5 py-1 text-xs font-mono font-bold shrink-0">
                           Q{idx + 1}
                         </span>
                         <h4 className="text-sm font-bold text-[#111111] pt-0.5">{q.question}</h4>
@@ -1031,7 +1030,7 @@ export default function MachineLearningFeatureEngineering() {
                   </button>
                   <button
                     onClick={() => setShowResults(true)}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs cursor-pointer shadow-xs"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs cursor-pointer"
                   >
                     Submit &amp; Evaluate Answers
                   </button>
@@ -1042,7 +1041,7 @@ export default function MachineLearningFeatureEngineering() {
         )}
 
         {/* Bottom Nav: Previous Module / Return Overview */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/model-evaluation")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -1053,7 +1052,7 @@ export default function MachineLearningFeatureEngineering() {
 
           <button
             onClick={() => navigate("/learning/machine-learning/ml-pipelines")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs transition-colors"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer transition-colors"
           >
             <span>Next: Module 14 &mdash; ML Pipelines &amp; Automation</span>
             <ArrowRight size={16} />

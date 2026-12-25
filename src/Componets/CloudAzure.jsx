@@ -314,11 +314,9 @@ export default function CloudAzure() {
     return <ModuleErrorState track="cloud" currentModuleId="azure" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#111111] selection:text-white">
       {/* BACKGROUND AMBIENT GLOW */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-orange-400/10 blur-[120px]" />
-        <div className="absolute top-1/2 -left-40 h-[600px] w-[600px] rounded-full bg-amber-400/10 blur-[140px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
@@ -329,9 +327,9 @@ return (
         />
 
         {/* HERO BANNER */}
-        <div className="relative overflow-hidden rounded-xl border border-orange-500/30 bg-[#111111] p-8 md:p-12 text-white shadow-2xl mb-10">
+        <div className="relative overflow-hidden rounded-xl border border-[#111111] bg-[#111111] p-8 md:p-12 text-white mb-10">
           <div className="relative z-10 max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/40 bg-orange-500/10 px-3.5 py-1 text-xs font-mono font-bold text-orange-400 mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#111111] bg-[#111111] px-3.5 py-1 text-xs font-mono font-bold text-[#C2410C] mb-4">
               <Cloud size={14} />
               <span>Azure Native Architecture</span>
             </div>
@@ -352,7 +350,7 @@ return (
               <span className="rounded-lg bg-white/10 px-3 py-1.5 text-neutral-300">
                 Services: Cosmos DB • Managed Redis • Front Door • App Gateway v2 • Functions • AKS Automatic
               </span>
-              <span className="rounded-lg bg-orange-500/20 text-orange-300 border border-orange-500/30 px-3 py-1.5">
+              <span className="rounded-lg bg-[#111111] text-[#6B6B6B] border border-[#111111] px-3 py-1.5">
                 Capstone: AzureShop 10M-User Global System & AWS Translation
               </span>
             </div>
@@ -362,11 +360,11 @@ return (
         {/* INTERACTIVE LAB 1 & 2: TWO-COLUMN LAB DECK */}
         <div className="grid gap-8 lg:grid-cols-12 mb-12">
           {/* TOOL 1: AZURE SERVICE SELECTOR & ARCHITECTURAL MATCHER (COL-7) */}
-          <div className="lg:col-span-7 rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-8 shadow-sm flex flex-col justify-between">
+          <div className="lg:col-span-7 rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-orange-100 text-orange-600">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                     <Workflow size={20} />
                   </div>
                   <div>
@@ -400,7 +398,7 @@ return (
                     }}
                     className={`rounded-xl py-2 px-1 text-center font-mono text-xs font-bold transition ${
                       selectedWorkloadCategory === cat.id
-                        ? "bg-[#111111] text-white shadow-xs"
+                        ? "bg-[#111111] text-white"
                         : "bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
@@ -418,16 +416,16 @@ return (
                   <button
                     key={opt.id}
                     onClick={() => setSelectedRequirement(opt.id)}
-                    className={`w-full text-left rounded-2xl border p-3.5 text-xs transition flex items-center justify-between ${
+                    className={`w-full text-left rounded-xl border p-3.5 text-xs transition flex items-center justify-between ${
                       selectedRequirement === opt.id
-                        ? "border-orange-500 bg-orange-50/60 font-bold text-orange-950 shadow-xs"
+                        ? "border-[#111111] bg-[#F4F4F5] font-bold text-[#111111]"
                         : "border-[#E5E5E5] bg-[#FAFAFA]/50 text-[#555555] hover:border-[#D4D4D8]"
                     }`}
                   >
                     <span>{opt.title}</span>
                     <span
                       className={`h-2.5 w-2.5 rounded-full ${
-                        selectedRequirement === opt.id ? "bg-orange-500" : "bg-[#D4D4D8]"
+                        selectedRequirement === opt.id ? "bg-[#F4F4F5]" : "bg-[#D4D4D8]"
                       }`}
                     />
                   </button>
@@ -441,12 +439,12 @@ return (
                 );
                 if (!match) return null;
                 return (
-                  <div className="rounded-2xl border border-orange-200 bg-orange-50/30 p-5">
-                    <div className="flex items-center justify-between pb-3 border-b border-orange-200/60">
+                  <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5">
+                    <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                       <span className="font-mono text-[11px] font-bold text-[#6B6B6B] uppercase">
                         Recommended Azure Primitive
                       </span>
-                      <span className="rounded-lg bg-orange-600 text-white px-3 py-1 font-mono text-xs font-bold shadow-xs">
+                      <span className="rounded-lg bg-[#111111] text-white px-3 py-1 font-mono text-xs font-bold">
                         {match.service}
                       </span>
                     </div>
@@ -460,7 +458,7 @@ return (
                         <span className="font-bold text-amber-800">Architectural Trade-Off: </span>
                         <span className="text-[#555555]">{match.tradeoff}</span>
                       </div>
-                      <div className="pt-2 border-t border-orange-200/40 text-rose-800 font-mono text-[11px]">
+                      <div className="pt-2 border-t border-[#E5E5E5] text-rose-800 font-mono text-[11px]">
                         <strong>Avoid Anti-Pattern: </strong>
                         {match.antiPattern}
                       </div>
@@ -472,11 +470,11 @@ return (
           </div>
 
           {/* TOOL 2: COSMOS DB PARTITIONING & CONSISTENCY SIMULATOR (COL-5) */}
-          <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-8 shadow-sm flex flex-col justify-between">
+          <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
                     <Sliders size={20} />
                   </div>
                   <div>
@@ -498,7 +496,7 @@ return (
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Consistency Level:</span>
-                    <span className="font-mono text-orange-600 font-bold">{consistencyLevel}</span>
+                    <span className="font-mono text-[#C2410C] font-bold">{consistencyLevel}</span>
                   </div>
                   <div className="grid grid-cols-5 gap-1">
                     {["Strong", "BoundedStaleness", "Session", "ConsistentPrefix", "Eventual"].map((lvl) => (
@@ -507,7 +505,7 @@ return (
                         onClick={() => setConsistencyLevel(lvl)}
                         className={`rounded-lg py-1.5 text-[10px] font-mono font-bold transition ${
                           consistencyLevel === lvl
-                            ? "bg-[#111111] text-white shadow-xs"
+                            ? "bg-[#111111] text-white"
                             : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
@@ -520,7 +518,7 @@ return (
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Partition Key Strategy:</span>
-                    <span className="font-mono text-orange-600">/{partitionKeyStrategy}</span>
+                    <span className="font-mono text-[#C2410C]">/{partitionKeyStrategy}</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     {[
@@ -533,7 +531,7 @@ return (
                         onClick={() => setPartitionKeyStrategy(k.id)}
                         className={`rounded-xl py-2 px-2 text-center text-xs font-bold transition ${
                           partitionKeyStrategy === k.id
-                            ? "border border-orange-500 bg-orange-50 text-orange-950 font-mono shadow-xs"
+                            ? "border border-[#111111] bg-[#F4F4F5] text-[#111111] font-mono"
                             : "border border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -555,13 +553,13 @@ return (
                     step="5000"
                     value={trafficVolumeRps}
                     onChange={(e) => setTrafficVolumeRps(Number(e.target.value))}
-                    className="w-full accent-orange-500"
+                    className="w-full accent-[#111111]"
                   />
                 </div>
               </div>
 
               {/* Real-time Math Output */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 space-y-2.5 text-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 space-y-2.5 text-xs">
                 <div className="flex justify-between items-center pb-2 border-b border-[#E5E5E5]">
                   <span className="text-[#555555]">RU Consumption (Est. Reads):</span>
                   <span className="font-mono font-bold text-[#111111]">
@@ -612,7 +610,7 @@ return (
         </div>
 
         {/* INTERACTIVE LAB 3: AZURE GAMEDAY FAILURE SIMULATOR (7 SCENARIOS FROM SECTIONS 48–54) */}
-        <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-sm mb-12">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 mb-12">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E5E5E5]">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-rose-50 border border-rose-200 px-3 py-1 font-mono text-[10px] font-bold text-rose-700 uppercase mb-2">
@@ -628,9 +626,9 @@ return (
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-2 text-right">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-2 text-right">
                 <div className="text-[10px] font-mono uppercase text-neutral-400 font-bold">GameDay Score</div>
-                <div className="text-lg font-mono font-bold text-orange-600">{gameScore} / 70 Pts</div>
+                <div className="text-lg font-mono font-bold text-[#C2410C]">{gameScore} / 70 Pts</div>
               </div>
             </div>
           </div>
@@ -648,7 +646,7 @@ return (
                   }}
                   className={`flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 font-mono text-xs font-bold transition ${
                     gameScenarioIndex === idx
-                      ? "bg-[#111111] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
@@ -665,11 +663,11 @@ return (
             const currentScenario = azureGameDayScenarios[gameScenarioIndex];
 
             return (
-              <div className="mt-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-6">
+              <div className="mt-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-6">
                 <h3 className="text-base font-bold text-[#111111] mb-2">{currentScenario.title}</h3>
                 <p className="text-xs text-[#555555] leading-relaxed mb-4">{currentScenario.context}</p>
 
-                <div className="rounded-xl bg-orange-50/80 border border-orange-200 p-3.5 mb-6 text-xs font-bold text-orange-950">
+                <div className="rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] p-3.5 mb-6 text-xs font-bold text-[#111111]">
                   Question: {currentScenario.question}
                 </div>
 
@@ -680,7 +678,7 @@ return (
                       <button
                         key={opt.id}
                         onClick={() => handleGameAnswer(opt)}
-                        className={`w-full text-left rounded-2xl border p-4 text-xs transition ${
+                        className={`w-full text-left rounded-xl border p-4 text-xs transition ${
                           isSelected
                             ? opt.isCorrect
                               ? "border-emerald-500 bg-emerald-50/80 text-emerald-950"
@@ -731,12 +729,12 @@ return (
         <div className="grid gap-8 lg:grid-cols-12">
           {/* SIDEBAR NAVIGATION (COL-4) */}
           <div className="lg:col-span-4 space-y-2">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
               <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5] mb-3">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#6B6B6B]">
                   Module 8 Topic Index
                 </span>
-                <span className="rounded-full bg-orange-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-orange-700">
+                <span className="rounded-full bg-[#F4F4F5] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#555555]">
                   12 Topics
                 </span>
               </div>
@@ -746,16 +744,16 @@ return (
                   <button
                     key={t.id}
                     onClick={() => setSelectedTopic(idx)}
-                    className={`w-full text-left rounded-2xl p-3.5 text-xs transition flex flex-col gap-1 ${
+                    className={`w-full text-left rounded-xl p-3.5 text-xs transition flex flex-col gap-1 ${
                       selectedTopic === idx
-                        ? "bg-[#111111] text-white shadow-md"
+                        ? "bg-[#111111] text-white"
                         : "bg-[#FAFAFA]/80 text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span
                         className={`font-mono text-[10px] font-bold ${
-                          selectedTopic === idx ? "text-orange-400" : "text-orange-600"
+                          selectedTopic === idx ? "text-[#C2410C]" : "text-[#C2410C]"
                         }`}
                       >
                         {t.week}
@@ -775,8 +773,8 @@ return (
             </div>
 
             {/* CURRICULUM ROADMAP BADGE */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm text-center">
-              <span className="inline-block rounded-full bg-orange-100 text-orange-700 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider mb-2">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 text-center">
+              <span className="inline-block rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider mb-2">
                 Cloud Architecture Track
               </span>
               <h4 className="text-sm font-bold text-[#111111]">Next in the Program:</h4>
@@ -785,7 +783,7 @@ return (
               </p>
               <button
                 onClick={() => navigate("/learning/cloud/gcp")}
-                className="w-full rounded-xl bg-orange-500 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-orange-600 transition"
+                className="w-full rounded-xl bg-[#111111] py-2.5 text-xs font-bold text-white hover:bg-[#111111] transition"
               >
                 Launch Module 9: Google Cloud
               </button>
@@ -794,11 +792,11 @@ return (
 
           {/* MAIN TOPIC CONTENT (COL-8) */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10">
               {/* TOPIC HEADER */}
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     {currentTopic.week} • {currentTopic.badge}
                   </span>
                   <h2 className="text-2xl md:text-3xl font-extrabold text-[#111111] mt-1">
@@ -828,7 +826,7 @@ return (
                   </h4>
                   <span className="font-mono text-[10px] text-neutral-400">Azure Topology</span>
                 </div>
-                <div className="overflow-x-auto rounded-2xl border border-[#111111] bg-[#111111] p-5 font-mono text-xs leading-relaxed text-emerald-400 shadow-inner">
+                <div className="overflow-x-auto rounded-xl border border-[#111111] bg-[#111111] p-5 font-mono text-xs leading-relaxed text-emerald-400">
                   <pre>{currentTopic.diagram}</pre>
                 </div>
               </div>
@@ -842,9 +840,9 @@ return (
                   {currentTopic?.keyTakeaways?.map((point, idx) => (
                     <div
                       key={idx}
-                      className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs leading-relaxed text-[#555555] flex items-start gap-2.5"
+                      className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs leading-relaxed text-[#555555] flex items-start gap-2.5"
                     >
-                      <CheckCircle2 size={16} className="text-orange-500 shrink-0 mt-0.5" />
+                      <CheckCircle2 size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                       <span>{point}</span>
                     </div>
                   ))}
@@ -874,7 +872,7 @@ return (
                     )}
                   </button>
                 </div>
-                <div className="overflow-x-auto rounded-2xl border border-[#111111] bg-[#111111] p-5 font-mono text-xs leading-relaxed text-neutral-200 shadow-inner">
+                <div className="overflow-x-auto rounded-xl border border-[#111111] bg-[#111111] p-5 font-mono text-xs leading-relaxed text-neutral-200">
                   <pre>{currentTopic.codeExample}</pre>
                 </div>
               </div>
@@ -895,7 +893,7 @@ return (
                 <button
                   disabled={selectedTopic === topics.length - 1}
                   onClick={() => setSelectedTopic((prev) => Math.min(topics.length - 1, prev + 1))}
-                  className="flex items-center gap-2 rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#262626] transition shadow-xs"
+                  className="flex items-center gap-2 rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#262626] transition"
                 >
                   <span>Next Topic</span>
                   <ArrowRight size={14} />

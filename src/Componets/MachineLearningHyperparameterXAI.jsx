@@ -379,11 +379,11 @@ export default function MachineLearningHyperparameterXAI() {
       <ModuleNav track="ml" activeModuleId="hyperparameter-optimization-xai" />
 
       {/* Main Content Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8 flex-1">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8 flex-1">
         {/* Hero Card */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="relative z-10 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
               <Sliders size={14} />
               <span>Module 22 &bull; Optimization, Calibration &amp; Explainability</span>
             </div>
@@ -402,7 +402,7 @@ export default function MachineLearningHyperparameterXAI() {
                 onClick={() => setActiveTab("curriculum")}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                   activeTab === "curriculum"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -413,7 +413,7 @@ export default function MachineLearningHyperparameterXAI() {
                 onClick={() => setActiveTab("workbench")}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                   activeTab === "workbench"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -431,12 +431,12 @@ export default function MachineLearningHyperparameterXAI() {
         {activeTab === "workbench" && (
           <div className="space-y-6">
             {/* Workbench Sub-navigation */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-white rounded-2xl border border-[#E5E5E5] shadow-xs">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-white rounded-xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveWorkbenchTab("hpo_comparison")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "hpo_comparison"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -447,7 +447,7 @@ export default function MachineLearningHyperparameterXAI() {
                 onClick={() => setActiveWorkbenchTab("calibration")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "calibration"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -458,7 +458,7 @@ export default function MachineLearningHyperparameterXAI() {
                 onClick={() => setActiveWorkbenchTab("threshold")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "threshold"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -469,7 +469,7 @@ export default function MachineLearningHyperparameterXAI() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -480,9 +480,9 @@ export default function MachineLearningHyperparameterXAI() {
 
             {/* LAB 1: HPO COMPARISON */}
             {activeWorkbenchTab === "hpo_comparison" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 1</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 1</span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Search Strategy Explorer: Grid vs. Random vs. Bayesian Optuna
                   </h2>
@@ -493,7 +493,7 @@ export default function MachineLearningHyperparameterXAI() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
                     <span className="font-bold text-[#111111] uppercase tracking-wider block">
                       Search Strategy Selector
                     </span>
@@ -503,13 +503,13 @@ export default function MachineLearningHyperparameterXAI() {
                         onClick={() => setHpoMethod("bayesian")}
                         className={`w-full text-left p-3 rounded-xl border font-bold transition-all cursor-pointer ${
                           hpoMethod === "bayesian"
-                            ? "bg-orange-600 text-white border-orange-600 shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
                         <div className="flex justify-between items-center">
                           <span>Bayesian / Optuna (TPE)</span>
-                          <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-orange-700 text-white">Recommended</span>
+                          <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-[#27272A] text-white">Recommended</span>
                         </div>
                         <span className="block text-[11px] font-normal opacity-90 mt-1">
                           Builds surrogate model to exploit promising regions while exploring uncertain space.
@@ -520,7 +520,7 @@ export default function MachineLearningHyperparameterXAI() {
                         onClick={() => setHpoMethod("random")}
                         className={`w-full text-left p-3 rounded-xl border font-bold transition-all cursor-pointer ${
                           hpoMethod === "random"
-                            ? "bg-orange-600 text-white border-orange-600 shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -534,7 +534,7 @@ export default function MachineLearningHyperparameterXAI() {
                         onClick={() => setHpoMethod("grid")}
                         className={`w-full text-left p-3 rounded-xl border font-bold transition-all cursor-pointer ${
                           hpoMethod === "grid"
-                            ? "bg-orange-600 text-white border-orange-600 shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -552,7 +552,7 @@ export default function MachineLearningHyperparameterXAI() {
                       </div>
                       <div className="flex justify-between font-mono">
                         <span>Peak F1 Discovered:</span>
-                        <strong className="text-orange-600">{hpoTrials.maxScore.toFixed(4)}</strong>
+                        <strong className="text-[#C2410C]">{hpoTrials.maxScore.toFixed(4)}</strong>
                       </div>
                       <div className="flex justify-between font-mono">
                         <span>Optimal Config:</span>
@@ -566,10 +566,10 @@ export default function MachineLearningHyperparameterXAI() {
                   {/* 2D Landscape Scatter & History */}
                   <div className="lg:col-span-2 space-y-4">
                     {/* SVG 2D Scatter Map */}
-                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#111111] text-white">
+                    <div className="p-4 rounded-xl bg-[#111111] border border-[#111111] text-white">
                       <div className="flex justify-between items-center text-xs text-neutral-400 mb-2 font-mono">
                         <span>Search Landscape: Learning Rate (&eta;) vs. Tree Depth (d)</span>
-                        <span className="text-[11px] text-orange-400 font-bold">&bull; Target Global Peak: &eta;=0.08, d=6</span>
+                        <span className="text-[11px] text-[#C2410C] font-bold">&bull; Target Global Peak: &eta;=0.08, d=6</span>
                       </div>
 
                       <svg className="w-full h-52" viewBox="0 0 500 200">
@@ -615,10 +615,10 @@ export default function MachineLearningHyperparameterXAI() {
                     </div>
 
                     {/* Score Progression Line */}
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="text-xs font-bold text-[#111111] mb-2 flex justify-between font-mono">
                         <span>Best Score Progression across 16 Trials</span>
-                        <span className="text-orange-700">Peak: {hpoTrials.maxScore.toFixed(4)}</span>
+                        <span className="text-[#C2410C]">Peak: {hpoTrials.maxScore.toFixed(4)}</span>
                       </div>
                       <div className="flex items-end gap-1.5 h-16 pt-2">
                         {hpoTrials.trials.map((t) => {
@@ -627,7 +627,7 @@ export default function MachineLearningHyperparameterXAI() {
                             <div key={t.id} className="flex-1 flex flex-col items-center gap-1">
                               <div
                                 style={{ height: `${heightPct}%` }}
-                                className="w-full rounded-t bg-orange-600 transition-all duration-300"
+                                className="w-full rounded-t bg-[#111111] transition-all duration-300"
                               />
                               <span className="text-[9px] text-neutral-400 font-mono">T{t.id}</span>
                             </div>
@@ -642,9 +642,9 @@ export default function MachineLearningHyperparameterXAI() {
 
             {/* LAB 2: PROBABILITY CALIBRATION CURVES */}
             {activeWorkbenchTab === "calibration" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 2</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 2</span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Probability Calibration &amp; Reliability Diagram Simulator
                   </h2>
@@ -655,7 +655,7 @@ export default function MachineLearningHyperparameterXAI() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
                     <span className="font-bold text-[#111111] uppercase tracking-wider block">
                       Calibration Pipeline
                     </span>
@@ -665,7 +665,7 @@ export default function MachineLearningHyperparameterXAI() {
                         onClick={() => setCalibMethod("sigmoid")}
                         className={`w-full text-left p-2.5 rounded-xl border font-bold transition-all cursor-pointer ${
                           calibMethod === "sigmoid"
-                            ? "bg-orange-600 text-white border-orange-600"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -675,7 +675,7 @@ export default function MachineLearningHyperparameterXAI() {
                         onClick={() => setCalibMethod("isotonic")}
                         className={`w-full text-left p-2.5 rounded-xl border font-bold transition-all cursor-pointer ${
                           calibMethod === "isotonic"
-                            ? "bg-orange-600 text-white border-orange-600"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -685,7 +685,7 @@ export default function MachineLearningHyperparameterXAI() {
                         onClick={() => setCalibMethod("uncalibrated")}
                         className={`w-full text-left p-2.5 rounded-xl border font-bold transition-all cursor-pointer ${
                           calibMethod === "uncalibrated"
-                            ? "bg-orange-600 text-white border-orange-600"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -706,7 +706,7 @@ export default function MachineLearningHyperparameterXAI() {
                           step="0.1"
                           value={distortionLevel}
                           onChange={(e) => setDistortionLevel(parseFloat(e.target.value))}
-                          className="w-full accent-orange-600 cursor-pointer"
+                          className="w-full accent-[#111111] cursor-pointer"
                         />
                       </div>
                     )}
@@ -714,7 +714,7 @@ export default function MachineLearningHyperparameterXAI() {
                     <div className="pt-2 border-t border-[#E5E5E5] space-y-2 font-mono">
                       <div className="flex justify-between">
                         <span>Brier Score (MSE):</span>
-                        <strong className="text-orange-600">{calibrationData.brier.toFixed(4)}</strong>
+                        <strong className="text-[#C2410C]">{calibrationData.brier.toFixed(4)}</strong>
                       </div>
                       <div className="flex justify-between">
                         <span>Expected Calibration Error (ECE):</span>
@@ -725,12 +725,12 @@ export default function MachineLearningHyperparameterXAI() {
 
                   {/* Reliability Diagram SVG */}
                   <div className="lg:col-span-2 space-y-4">
-                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#111111] text-white">
+                    <div className="p-4 rounded-xl bg-[#111111] border border-[#111111] text-white">
                       <div className="flex justify-between items-center text-xs text-neutral-400 mb-2 font-mono">
                         <span>Reliability Diagram (Calibration Display)</span>
                         <div className="flex gap-4">
                           <span className="flex items-center gap-1.5"><span className="w-2.5 h-0.5 bg-[#6B6B6B] inline-block"></span> Perfectly Calibrated (y = x)</span>
-                          <span className="flex items-center gap-1.5"><span className="w-2.5 h-0.5 bg-orange-400 inline-block"></span> Model Calibration Curve</span>
+                          <span className="flex items-center gap-1.5"><span className="w-2.5 h-0.5 bg-[#FF6B2C] inline-block"></span> Model Calibration Curve</span>
                         </div>
                       </div>
 
@@ -768,7 +768,7 @@ export default function MachineLearningHyperparameterXAI() {
                       </svg>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-orange-50 border border-orange-200 text-xs text-orange-950">
+                    <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111]">
                       <strong>Calibration Insight:</strong> Platt Sigmoid calibration fits a smooth parametric S-curve that brings the Brier score down to ~0.082 and eliminates systematic overconfidence, ensuring risk estimates in banking and healthcare reflect reality.
                     </div>
                   </div>
@@ -778,9 +778,9 @@ export default function MachineLearningHyperparameterXAI() {
 
             {/* LAB 3: COST-SENSITIVE DECISION THRESHOLD OPTIMIZER */}
             {activeWorkbenchTab === "threshold" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 3</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 3</span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Cost-Sensitive Classification Decision Threshold Optimizer
                   </h2>
@@ -791,7 +791,7 @@ export default function MachineLearningHyperparameterXAI() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
                     <span className="font-bold text-[#111111] uppercase tracking-wider block">
                       Cost &amp; Threshold Controls
                     </span>
@@ -799,7 +799,7 @@ export default function MachineLearningHyperparameterXAI() {
                     <div>
                       <div className="flex justify-between font-mono mb-1">
                         <span>Decision Threshold (t):</span>
-                        <strong className="text-orange-600">{decisionThreshold.toFixed(2)}</strong>
+                        <strong className="text-[#C2410C]">{decisionThreshold.toFixed(2)}</strong>
                       </div>
                       <input
                         type="range"
@@ -808,7 +808,7 @@ export default function MachineLearningHyperparameterXAI() {
                         step="0.05"
                         value={decisionThreshold}
                         onChange={(e) => setDecisionThreshold(parseFloat(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <span className="text-[10px] text-[#6B6B6B]">Flag as fraud if P(Fraud|x) &ge; t</span>
                     </div>
@@ -825,7 +825,7 @@ export default function MachineLearningHyperparameterXAI() {
                         step="5"
                         value={costFP}
                         onChange={(e) => setCostFP(parseInt(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <span className="text-[10px] text-[#6B6B6B]">Customer friction / manual investigation cost</span>
                     </div>
@@ -842,7 +842,7 @@ export default function MachineLearningHyperparameterXAI() {
                         step="50"
                         value={costFN}
                         onChange={(e) => setCostFN(parseInt(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <span className="text-[10px] text-[#6B6B6B]">Direct financial loss from undetected fraudulent charge</span>
                     </div>
@@ -886,7 +886,7 @@ export default function MachineLearningHyperparameterXAI() {
                     </div>
 
                     {/* SVG Cost vs Threshold Curve */}
-                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#111111] text-white">
+                    <div className="p-4 rounded-xl bg-[#111111] border border-[#111111] text-white">
                       <div className="flex justify-between items-center text-xs text-neutral-400 mb-2 font-mono">
                         <span>Expected Business Loss vs. Threshold t</span>
                         <span className="text-emerald-400 font-bold">&bull; Minimum Cost at t={thresholdAnalysis.bestT.toFixed(2)}</span>
@@ -935,10 +935,10 @@ export default function MachineLearningHyperparameterXAI() {
 
             {/* LAB 4: CERTIFICATION ASSESSMENT */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div>
-                    <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 4</span>
+                    <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 4</span>
                     <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                       Module 22 Knowledge Assessment
                     </h2>
@@ -947,7 +947,7 @@ export default function MachineLearningHyperparameterXAI() {
                     </p>
                   </div>
                   {showResults && (
-                    <div className="px-5 py-2.5 rounded-2xl bg-orange-50 border border-orange-200 text-orange-950 font-bold text-sm">
+                    <div className="px-5 py-2.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-bold text-sm">
                       Score: {quizScore} / {quizQuestions.length} ({((quizScore / quizQuestions.length) * 100).toFixed(0)}%)
                     </div>
                   )}
@@ -955,7 +955,7 @@ export default function MachineLearningHyperparameterXAI() {
 
                 <div className="space-y-6">
                   {quizQuestions.map((q, idx) => (
-                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex items-start gap-3">
                         <span className="w-6 h-6 rounded-full bg-[#E5E5E5] text-[#111111] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                           {idx + 1}
@@ -968,7 +968,7 @@ export default function MachineLearningHyperparameterXAI() {
                           const isSelected = selectedAnswers[q.id] === oIdx;
                           let btnClass = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                           if (isSelected) {
-                            btnClass = "bg-orange-600 text-white border-orange-600 shadow-xs";
+                            btnClass = "bg-[#111111] text-white border-[#111111] shadow-xs";
                           }
                           if (showResults) {
                             if (oIdx === q.correctIndex) {
@@ -995,7 +995,7 @@ export default function MachineLearningHyperparameterXAI() {
                       </div>
 
                       {showResults && (
-                        <div className="mt-3 ml-9 p-3 rounded-xl bg-orange-50 border border-orange-200 text-xs text-orange-950">
+                        <div className="mt-3 ml-9 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111]">
                           <strong>Explanation:</strong> {q.explanation}
                         </div>
                       )}
@@ -1015,7 +1015,7 @@ export default function MachineLearningHyperparameterXAI() {
                   </button>
                   <button
                     onClick={() => setShowResults(true)}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs cursor-pointer shadow-xs"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs cursor-pointer"
                   >
                     Submit &amp; Evaluate Answers
                   </button>
@@ -1026,7 +1026,7 @@ export default function MachineLearningHyperparameterXAI() {
         )}
 
         {/* Bottom Navigation: Previous Module / Overview */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/advanced-statistical-learning")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -1037,7 +1037,7 @@ export default function MachineLearningHyperparameterXAI() {
 
           <button
             onClick={() => navigate("/learning/machine-learning/real-world-ml-case-studies")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs transition-colors"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer transition-colors"
           >
             <span>Next: Module 23 &mdash; Real-World ML Engineering &amp; Case Studies</span>
             <ArrowRight size={16} />

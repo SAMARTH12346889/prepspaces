@@ -272,7 +272,7 @@ export default function DataAnalyticsPowerBiVisualizationSections() {
   ];
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E5E5E5] shadow-sm overflow-hidden">
+    <div className="bg-white rounded-xl border border-[#E5E5E5] overflow-hidden">
       <div className="border-b border-[#E5E5E5] bg-[#FAFAFA]/70 px-4 sm:px-6 py-4">
         <h2 className="text-base sm:text-lg font-bold text-[#111111]">
           DA M23 Interactive Visualization &amp; Report QA Workbench

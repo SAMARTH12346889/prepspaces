@@ -47,7 +47,7 @@ export default function DataAnalyticsPowerBiService() {
         </div>
 
         {/* Hero Header */}
-        <header className="bg-white rounded-2xl border border-[#E5E5E5] p-5 sm:p-8 shadow-sm">
+        <header className="bg-white rounded-xl border border-[#E5E5E5] p-5 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             {module24Data.badges?.map((badge, idx) => (
               <span
@@ -103,12 +103,12 @@ export default function DataAnalyticsPowerBiService() {
         )}
 
         {/* Capstone Completion Banner */}
-        <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3">
+        <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 flex items-start gap-3">
           <CheckCircle2 className="text-emerald-700 shrink-0 mt-0.5" size={20} />
           <div className="text-xs sm:text-sm text-emerald-950">
             <p className="font-bold">Module 24 Enterprise Deployment Deliverable</p>
             <p className="mt-0.5 text-emerald-900">
-              Publish <code className="px-1.5 py-0.5 bg-white/80 rounded border border-emerald-200">Retail_Enterprise_Analytics.pbix</code> across Dev/Test/Prod workspaces, enforce Dynamic RLS + OLS, schedule refresh, and distribute the 3-audience Retail Business Intelligence App.
+              Publish <code className="px-1.5 py-0.5 bg-white rounded border border-emerald-200">Retail_Enterprise_Analytics.pbix</code> across Dev/Test/Prod workspaces, enforce Dynamic RLS + OLS, schedule refresh, and distribute the 3-audience Retail Business Intelligence App.
             </p>
           </div>
         </div>

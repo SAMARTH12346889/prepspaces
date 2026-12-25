@@ -823,7 +823,7 @@ export default function BlockchainDEXLending() {
       <ModuleNav track="blockchain" currentModuleId="dex-lending" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-xl p-2.5 sm:p-3 shadow-2xs">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
             <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
@@ -832,7 +832,7 @@ export default function BlockchainDEXLending() {
                 onClick={() => setActiveTab("theory")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "theory"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -843,7 +843,7 @@ export default function BlockchainDEXLending() {
                 onClick={() => setActiveTab("simulators")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "simulators"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -853,7 +853,7 @@ export default function BlockchainDEXLending() {
           </div>
 
           <div className="hidden md:flex items-center gap-2 text-xs font-mono text-neutral-500 pr-1">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] animate-pulse" />
             <span>Module 17 · DEX & Lending Protocols</span>
           </div>
         </div>
@@ -896,7 +896,7 @@ export default function BlockchainDEXLending() {
         </div>
 
         {/* SIMULATOR 1: DUAL DEX ENGINE (ORDER BOOK VS AMM) */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
@@ -913,7 +913,7 @@ export default function BlockchainDEXLending() {
               <button
                 onClick={() => setDexModel("amm")}
                 className={`px-3 py-1.5 rounded-lg transition ${
-                  dexModel === "amm" ? "bg-amber-600 text-white shadow-sm" : "text-neutral-600 hover:text-neutral-900"
+                  dexModel === "amm" ? "bg-amber-600 text-white" : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
                 Constant Product AMM
@@ -921,7 +921,7 @@ export default function BlockchainDEXLending() {
               <button
                 onClick={() => setDexModel("orderbook")}
                 className={`px-3 py-1.5 rounded-lg transition ${
-                  dexModel === "orderbook" ? "bg-amber-600 text-white shadow-sm" : "text-neutral-600 hover:text-neutral-900"
+                  dexModel === "orderbook" ? "bg-amber-600 text-white" : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
                 Order Book Ladder
@@ -1006,7 +1006,7 @@ export default function BlockchainDEXLending() {
 
                 <button
                   onClick={handleExecuteAmmSwap}
-                  className="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-sm"
+                  className="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition"
                 >
                   <ArrowRightLeft className="w-4 h-4" />
                   Execute On-Chain Swap (Update Pool State)
@@ -1133,7 +1133,7 @@ export default function BlockchainDEXLending() {
         </div>
 
         {/* SIMULATOR 2: UNISWAP V3 CONCENTRATED LIQUIDITY */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 02
@@ -1288,7 +1288,7 @@ export default function BlockchainDEXLending() {
         </div>
 
         {/* SIMULATOR 3: MULTI-HOP ROUTE OPTIMIZER */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 03
@@ -1403,7 +1403,7 @@ export default function BlockchainDEXLending() {
         </div>
 
         {/* SIMULATOR 4: LENDING, COLLATERAL & LIQUIDATION ENGINE */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 04
@@ -1483,7 +1483,7 @@ export default function BlockchainDEXLending() {
               {calculatedLending.healthFactor < 1.0 ? (
                 <button
                   onClick={handleExecuteLiquidation}
-                  className="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-sm animate-pulse"
+                  className="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition animate-pulse"
                 >
                   <AlertTriangle className="w-4 h-4" />
                   Liquidate 50% Debt (Close Factor) & Claim +5% Bonus
@@ -2470,7 +2470,7 @@ contract PriceConsumer {
         </div>
 
         {/* SIMULATOR 1: DUAL DEX ENGINE (ORDER BOOK VS AMM) */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
@@ -2487,7 +2487,7 @@ contract PriceConsumer {
               <button
                 onClick={() => setDexModel("amm")}
                 className={`px-3 py-1.5 rounded-lg transition ${
-                  dexModel === "amm" ? "bg-amber-600 text-white shadow-sm" : "text-neutral-600 hover:text-neutral-900"
+                  dexModel === "amm" ? "bg-amber-600 text-white" : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
                 Constant Product AMM
@@ -2495,7 +2495,7 @@ contract PriceConsumer {
               <button
                 onClick={() => setDexModel("orderbook")}
                 className={`px-3 py-1.5 rounded-lg transition ${
-                  dexModel === "orderbook" ? "bg-amber-600 text-white shadow-sm" : "text-neutral-600 hover:text-neutral-900"
+                  dexModel === "orderbook" ? "bg-amber-600 text-white" : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
                 Order Book Ladder
@@ -2580,7 +2580,7 @@ contract PriceConsumer {
 
                 <button
                   onClick={handleExecuteAmmSwap}
-                  className="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-sm"
+                  className="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition"
                 >
                   <ArrowRightLeft className="w-4 h-4" />
                   Execute On-Chain Swap (Update Pool State)
@@ -2707,7 +2707,7 @@ contract PriceConsumer {
         </div>
 
         {/* SIMULATOR 2: UNISWAP V3 CONCENTRATED LIQUIDITY */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 02
@@ -2862,7 +2862,7 @@ contract PriceConsumer {
         </div>
 
         {/* SIMULATOR 3: MULTI-HOP ROUTE OPTIMIZER */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 03
@@ -2977,7 +2977,7 @@ contract PriceConsumer {
         </div>
 
         {/* SIMULATOR 4: LENDING, COLLATERAL & LIQUIDATION ENGINE */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 04
@@ -3057,7 +3057,7 @@ contract PriceConsumer {
               {calculatedLending.healthFactor < 1.0 ? (
                 <button
                   onClick={handleExecuteLiquidation}
-                  className="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-sm animate-pulse"
+                  className="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition animate-pulse"
                 >
                   <AlertTriangle className="w-4 h-4" />
                   Liquidate 50% Debt (Close Factor) & Claim +5% Bonus
@@ -3537,7 +3537,7 @@ contract CollateralManager {
           {numericalProblems.map((prob) => {
             const isRevealed = revealedProblems[prob.id];
             return (
-              <div key={prob.id} className="bg-white rounded-xl border border-[#E5E5E5] p-5 shadow-sm space-y-3">
+              <div key={prob.id} className="bg-white rounded-xl border border-[#E5E5E5] p-5 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                   <h3 className="text-sm font-bold text-neutral-900">{prob.title}</h3>
                   <button
@@ -3560,7 +3560,7 @@ contract CollateralManager {
                     </span>
                     <div className="space-y-1.5 font-mono text-neutral-800">
                       {prob.solution_steps.map((step, sIdx) => (
-                        <div key={sIdx} className="bg-white/80 p-2 rounded border border-amber-200/50">
+                        <div key={sIdx} className="bg-white p-2 rounded border border-amber-200/50">
                           {step}
                         </div>
                       ))}
@@ -3624,7 +3624,7 @@ contract CollateralManager {
             return (
               <div
                 key={iq.id}
-                className="bg-white rounded-xl border border-[#E5E5E5] overflow-hidden shadow-sm transition"
+                className="bg-white rounded-xl border border-[#E5E5E5] overflow-hidden transition"
               >
                 <button
                   onClick={() => toggleInterviewExpand(iq.id)}
@@ -3709,7 +3709,7 @@ contract CollateralManager {
             return (
               <div
                 key={q.id}
-                className={`bg-white rounded-xl border p-5 transition shadow-sm ${
+                className={`bg-white rounded-xl border p-5 transition ${
                   isAnswered
                     ? isCorrect
                       ? "border-emerald-300 bg-emerald-50/20"
@@ -3832,7 +3832,7 @@ contract CollateralManager {
               href={res.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-4 bg-white rounded-xl border border-[#E5E5E5] hover:border-amber-500 hover:shadow-sm transition flex flex-col justify-between group"
+              className="p-4 bg-white rounded-xl border border-[#E5E5E5] hover:border-amber-500 transition flex flex-col justify-between group"
             >
               <div>
                 <span className="text-[10px] font-mono font-bold uppercase text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
@@ -3857,7 +3857,7 @@ contract CollateralManager {
       {/* ============================================================== */}
       {/* FINAL SUMMARY & CENTRAL ENGINEERING TAKEAWAY                   */}
       {/* ============================================================== */}
-      <section className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+      <section className="p-6 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
         <h3 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
           <CheckCircle2 className="w-5 h-5 text-amber-700" />
           <span>Module 17 Final Summary & Core Engineering Principle</span>
@@ -3865,7 +3865,7 @@ contract CollateralManager {
         <p className="text-xs text-neutral-700 leading-relaxed">
           This module advanced beyond basic token standards into the core architecture of decentralized exchanges and money market lending protocols. You examined the mechanics of constant-product AMMs (Uniswap V2) and concentrated liquidity bands (Uniswap V3), designed multi-hop routing engines, modeled collateralized lending pools, and evaluated liquidation mechanisms.
         </p>
-        <div className="p-4 bg-white rounded-xl border border-amber-300 shadow-sm text-xs text-amber-950 font-medium space-y-1">
+        <div className="p-4 bg-white rounded-xl border border-amber-300 text-xs text-amber-950 font-medium space-y-1">
           <div className="text-[11px] font-mono uppercase font-bold text-amber-800">
             Central Engineering Takeaway
           </div>
@@ -3878,7 +3878,7 @@ contract CollateralManager {
       {/* ============================================================== */}
       {/* INTERACTIVE 28-OBJECTIVE COMPLETION CHECKLIST                  */}
       {/* ============================================================== */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
           <div>
             <div className="flex items-center gap-2">

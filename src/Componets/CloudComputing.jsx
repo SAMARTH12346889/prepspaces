@@ -185,8 +185,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 right-12 w-[600px] h-[600px] bg-amber-500/[0.04] rounded-full blur-[160px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:px-8">
@@ -197,10 +195,10 @@ return (
         />
 
         {/* HERO BANNER - High-end Prepspaces Aesthetic */}
-        <header className="mb-8 overflow-hidden rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs text-[#111111] relative">
+        <header className="mb-8 overflow-hidden rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8 text-[#111111] relative">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between relative z-10">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-orange-50 border border-orange-200 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C] mb-3">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C] mb-3">
                 <Server size={13} />
                 <span>Foundations of Systems & Architecture</span>
               </div>
@@ -215,17 +213,17 @@ return (
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-4 text-center min-w-[120px]">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-4 text-center min-w-[120px]">
                 <div className="font-mono text-2xl font-black text-[#C2410C]">12</div>
                 <div className="font-mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">Core Sections</div>
               </div>
 
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-4 text-center min-w-[120px]">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-4 text-center min-w-[120px]">
                 <div className="font-mono text-2xl font-black text-emerald-600">5</div>
                 <div className="font-mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">Hands-on Labs</div>
               </div>
 
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-4 text-center min-w-[120px]">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-4 text-center min-w-[120px]">
                 <div className="font-mono text-2xl font-black text-amber-600">8</div>
                 <div className="font-mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">Failure Scenarios</div>
               </div>
@@ -234,7 +232,7 @@ return (
         </header>
 
         {/* MAIN INTERACTIVE COURSE CONTAINER */}
-        <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white/80 shadow-sm ">
+        <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white">
           {/* TOP CONTROLS & MODULE TITLE */}
           <div className="border-b border-[#E5E5E5] bg-[#faf8f4]/70 px-6 py-5 md:px-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -248,11 +246,11 @@ return (
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs font-bold text-[#555555] shadow-sm">
+                <span className="rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs font-bold text-[#555555]">
                   Topic {topicNumber} / {cloudTopics.length}
                 </span>
 
-                <span className="rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-1.5 font-mono text-xs font-bold text-[#C2410C] shadow-sm">
+                <span className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] px-3.5 py-1.5 font-mono text-xs font-bold text-[#C2410C]">
                   {currentTopic.category}
                 </span>
               </div>
@@ -282,9 +280,9 @@ return (
                         setSelectedTopic(index);
                         setActiveTab("theory");
                       }}
-                      className={`group flex w-full items-start gap-3 rounded-2xl px-3.5 py-3 text-left transition-all cursor-pointer ${
+                      className={`group flex w-full items-start gap-3 rounded-xl px-3.5 py-3 text-left transition-all cursor-pointer ${
                         active
-                          ? "bg-[#FF6B2C] text-white font-bold shadow-[0_4px_16px_rgba(249,115,22,0.25)]"
+                          ? "bg-[#111111] text-white font-bold shadow-[0_4px_16px_rgba(249,115,22,0.25)]"
                           : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                       }`}
                     >
@@ -292,7 +290,7 @@ return (
                         className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl transition ${
                           active
                             ? "bg-white/20 text-white"
-                            : "bg-white text-[#555555] border border-[#E5E5E5] group-hover:border-orange-300 group-hover:text-[#C2410C]"
+                            : "bg-white text-[#555555] border border-[#E5E5E5] group-hover:border-[#D4D4D8] group-hover:text-[#C2410C]"
                         }`}
                       >
                         <Icon size={15} />
@@ -329,7 +327,7 @@ return (
                         </div>
                         <span
                           className={`mt-0.5 block text-[10px] truncate ${
-                            active ? "text-orange-100" : "text-neutral-400"
+                            active ? "text-[#6B6B6B]" : "text-neutral-400"
                           }`}
                         >
                           {topic.category}
@@ -344,7 +342,7 @@ return (
               <div className="mt-6 border-t border-[#E5E5E5] pt-4 px-2 space-y-2">
                 <button
                   onClick={() => setSelectedTopic(10)} // Failure Game
-                  className="flex w-full items-center justify-between rounded-xl border border-red-200 bg-red-50/70 p-2.5 text-xs font-bold text-red-800 hover:bg-red-100 transition shadow-sm"
+                  className="flex w-full items-center justify-between rounded-xl border border-red-200 bg-red-50/70 p-2.5 text-xs font-bold text-red-800 hover:bg-red-100 transition"
                 >
                   <span className="flex items-center gap-2">
                     <ShieldAlert size={14} className="text-red-600" />
@@ -355,7 +353,7 @@ return (
 
                 <button
                   onClick={() => setSelectedTopic(9)} // Labs
-                  className="flex w-full items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition shadow-sm"
+                  className="flex w-full items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition"
                 >
                   <span className="flex items-center gap-2">
                     <Terminal size={14} className="text-emerald-600" />
@@ -369,13 +367,13 @@ return (
             {/* MAIN TOPIC CONTENT AREA */}
             <main className="min-w-0 p-5 md:p-8">
               {/* TOP SUMMARY CARD */}
-              <div className="rounded-2xl border border-orange-200/80 bg-orange-50/50 p-5 ">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FF6B2C] text-white">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#111111] text-white">
                     <Lightbulb size={18} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-orange-800">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#111111]">
                       Core Concept Mental Model
                     </h4>
                     <p className="mt-1 text-sm md:text-base leading-relaxed text-[#111111] font-medium">
@@ -406,7 +404,7 @@ return (
               </div>
 
               {/* IN-DEPTH THEORY SECTION */}
-              <section className="mt-8 rounded-2xl border border-[#E5E5E5] bg-white shadow-sm">
+              <section className="mt-8 rounded-xl border border-[#E5E5E5] bg-white">
                 <div className="border-b border-[#E5E5E5] px-6 py-4 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <BookOpen size={18} className="text-[#FF6B2C]" />
@@ -429,7 +427,7 @@ return (
               </section>
 
               {/* KEY ARCHITECTURAL TAKEAWAYS */}
-              <section className="mt-6 rounded-2xl border border-[#E5E5E5] bg-white shadow-sm overflow-hidden">
+              <section className="mt-6 rounded-xl border border-[#E5E5E5] bg-white overflow-hidden">
                 <div
                   onClick={() => setShowDetails((prev) => !prev)}
                   className="flex items-center justify-between border-b border-[#E5E5E5] px-6 py-4 cursor-pointer hover:bg-[#FAFAFA] transition"
@@ -468,7 +466,7 @@ return (
 
               {/* REAL-WORLD ARCHITECTURAL DECISION */}
               {currentTopic.architectDecision && (
-                <section className="mt-6 rounded-2xl border border-[#27272a] bg-[#111111] p-6 text-white shadow-xl">
+                <section className="mt-6 rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white">
                   <div className="flex items-center gap-2 text-[#FF6B2C] mb-2 font-mono text-xs font-bold uppercase tracking-wider">
                     <Shield size={16} />
                     <span>Senior Architect Decision Rationale</span>
@@ -481,7 +479,7 @@ return (
 
               {/* INTERVIEW QUESTIONS ACCORDION */}
               {currentTopic.interviewQuestions && currentTopic.interviewQuestions.length > 0 && (
-                <section className="mt-6 rounded-2xl border border-[#E5E5E5] bg-white shadow-sm p-6">
+                <section className="mt-6 rounded-xl border border-[#E5E5E5] bg-white p-6">
                   <div className="flex items-center gap-2 mb-4">
                     <MessageSquare size={18} className="text-[#FF6B2C]" />
                     <h3 className="font-bold text-[#111111]">
@@ -499,7 +497,7 @@ return (
                           <span className="text-[#C2410C] font-mono">Q:</span>
                           <span>{qa.q}</span>
                         </div>
-                        <div className="mt-2.5 flex items-start gap-2 text-xs md:text-sm leading-relaxed text-[#555555] pl-4 border-l-2 border-orange-300">
+                        <div className="mt-2.5 flex items-start gap-2 text-xs md:text-sm leading-relaxed text-[#555555] pl-4 border-l-2 border-[#E5E5E5]">
                           <span className="text-neutral-400 font-mono">A:</span>
                           <span>{qa.a}</span>
                         </div>
@@ -522,7 +520,7 @@ return (
                 <button
                   type="button"
                   onClick={previousTopic}
-                  className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-2.5 text-xs md:text-sm font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-sm"
+                  className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-2.5 text-xs md:text-sm font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition"
                 >
                   <ArrowLeft size={16} />
                   <span>Previous: {selectedTopic === 0 ? "Last Topic" : cloudTopics[selectedTopic - 1].shortTitle}</span>
@@ -531,7 +529,7 @@ return (
                 <button
                   type="button"
                   onClick={nextTopic}
-                  className="flex items-center gap-2 rounded-xl bg-[#FF6B2C] hover:bg-[#C2410C] px-6 py-2.5 text-xs md:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:scale-105 active:scale-95"
+                  className="flex items-center gap-2 rounded-xl bg-[#111111] hover:bg-[#C2410C] px-6 py-2.5 text-xs md:text-sm font-bold text-white transition hover:scale-105 active:scale-95"
                 >
                   <span>Next: {selectedTopic === cloudTopics.length - 1 ? "Overview" : cloudTopics[selectedTopic + 1].shortTitle}</span>
                   <ArrowRight size={16} />
@@ -633,7 +631,7 @@ function AbstractionStackDiagram() {
     {
       lvl: 3,
       name: "Level 3: Application Runtime",
-      color: "border-orange-300 bg-orange-50/70 text-orange-900",
+      color: "border-[#E5E5E5] bg-[#F4F4F5] text-[#111111]",
       accent: "bg-[#C2410C]",
       items: ["Node.js / Go Web API", "Microservices", "Docker Containers", "PostgreSQL / Redis", "Serverless Lambdas"],
       description: "What end-users interact with and what software engineers write. Completely unaware of physical silicon.",
@@ -657,7 +655,7 @@ function AbstractionStackDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -675,7 +673,7 @@ function AbstractionStackDiagram() {
           <div
             key={l.lvl}
             onClick={() => setActiveLevel(l.lvl)}
-            className={`cursor-pointer rounded-2xl border-2 p-4 transition-all ${
+            className={`cursor-pointer rounded-xl border-2 p-4 transition-all ${
               activeLevel === l.lvl
                 ? `${l.color} shadow-md scale-[1.01]`
                 : "border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-[#FAFAFA] opacity-80"
@@ -686,7 +684,7 @@ function AbstractionStackDiagram() {
                 <span className={`h-2.5 w-2.5 rounded-full ${l.accent}`} />
                 {l.name}
               </span>
-              <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80 border border-[#E5E5E5]">
+              <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-white border border-[#E5E5E5]">
                 Layer {l.lvl}
               </span>
             </div>
@@ -697,7 +695,7 @@ function AbstractionStackDiagram() {
               {l.items.map((item, idx) => (
                 <span
                   key={idx}
-                  className="rounded-lg bg-white/90 border border-[#E5E5E5]/80 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#111111] shadow-2xs"
+                  className="rounded-lg bg-white border border-[#E5E5E5]/80 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#111111] shadow-2xs"
                 >
                   {item}
                 </span>
@@ -707,7 +705,7 @@ function AbstractionStackDiagram() {
         ))}
       </div>
 
-      <div className="mt-4 rounded-xl bg-orange-50 border border-orange-200 p-3 text-xs text-orange-950 flex items-center gap-2">
+      <div className="mt-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] p-3 text-xs text-[#111111] flex items-center gap-2">
         <Sparkles size={16} className="text-[#FF6B2C] shrink-0" />
         <span>
           <strong>MIT 6.033 Golden Principle:</strong> Cloud engineering is the art of navigating between these three levels when troubleshooting latency spikes, network partitions, and hardware crashes.
@@ -719,7 +717,7 @@ function AbstractionStackDiagram() {
 
 function RegionAzTopologyDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -729,13 +727,13 @@ function RegionAzTopologyDiagram() {
             Region vs. Availability Zone Architecture
           </h4>
         </div>
-        <span className="rounded-full bg-orange-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-orange-800">
+        <span className="rounded-full bg-[#F4F4F5] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#555555]">
           Independent Failure Domains
         </span>
       </div>
 
       {/* Cloud Region Outer Box */}
-      <div className="rounded-2xl border-2 border-dashed border-orange-300 bg-orange-50/20 p-5">
+      <div className="rounded-xl border-2 border-dashed border-[#E5E5E5] bg-[#F4F4F5] p-5">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Globe size={18} className="text-[#C2410C]" />
@@ -751,7 +749,7 @@ function RegionAzTopologyDiagram() {
         {/* 3 AZs Grid */}
         <div className="grid gap-4 md:grid-cols-3">
           {/* AZ 1 */}
-          <div className="rounded-xl border border-emerald-300 bg-emerald-50/50 p-4 shadow-sm">
+          <div className="rounded-xl border border-emerald-300 bg-emerald-50/50 p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="font-mono text-xs font-bold text-emerald-800">
                 AZ-1 (us-east-1a)
@@ -771,7 +769,7 @@ function RegionAzTopologyDiagram() {
           </div>
 
           {/* AZ 2 */}
-          <div className="rounded-xl border border-emerald-300 bg-emerald-50/50 p-4 shadow-sm">
+          <div className="rounded-xl border border-emerald-300 bg-emerald-50/50 p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="font-mono text-xs font-bold text-emerald-800">
                 AZ-2 (us-east-1b)
@@ -791,7 +789,7 @@ function RegionAzTopologyDiagram() {
           </div>
 
           {/* AZ 3 */}
-          <div className="rounded-xl border border-emerald-300 bg-emerald-50/50 p-4 shadow-sm">
+          <div className="rounded-xl border border-emerald-300 bg-emerald-50/50 p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="font-mono text-xs font-bold text-emerald-800">
                 AZ-3 (us-east-1c)
@@ -812,7 +810,7 @@ function RegionAzTopologyDiagram() {
         </div>
 
         {/* Low-latency Private Fiber Bus */}
-        <div className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-white/90 border border-orange-200 py-2 text-xs font-mono text-[#555555]">
+        <div className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-white border border-[#E5E5E5] py-2 text-xs font-mono text-[#555555]">
           <Activity size={14} className="text-[#C2410C]" />
           <span>Inter-AZ Private Metro Dark Fiber Interconnect: <strong>&lt; 1.5ms Latency</strong></span>
         </div>
@@ -851,7 +849,7 @@ function DeliveryModelsDiagram() {
   const current = models[selectedModel];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -870,7 +868,7 @@ function DeliveryModelsDiagram() {
               onClick={() => setSelectedModel(m)}
               className={`rounded-lg px-3 py-1 font-mono text-xs font-bold uppercase transition ${
                 selectedModel === m
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -887,14 +885,14 @@ function DeliveryModelsDiagram() {
 
       <div className="grid gap-4 md:grid-cols-2">
         {/* Customer Responsibility */}
-        <div className="rounded-xl border border-orange-200 bg-orange-50/60 p-4">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4">
           <div className="flex items-center gap-2 mb-3 text-[#C2410C] font-bold text-xs uppercase tracking-wider font-mono">
             <CheckCircle2 size={16} />
             <span>YOU Manage (Customer)</span>
           </div>
           <ul className="space-y-2 text-xs text-[#555555]">
             {current.youManage.map((item, idx) => (
-              <li key={idx} className="flex items-center gap-2 bg-white/80 border border-orange-200/60 rounded-lg p-2 font-medium">
+              <li key={idx} className="flex items-center gap-2 bg-white border border-[#E5E5E5] rounded-lg p-2 font-medium">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C2410C]" />
                 {item}
               </li>
@@ -910,7 +908,7 @@ function DeliveryModelsDiagram() {
           </div>
           <ul className="space-y-2 text-xs text-[#555555]">
             {current.providerManages.map((item, idx) => (
-              <li key={idx} className="flex items-center gap-2 bg-white/80 border border-emerald-200/60 rounded-lg p-2 font-medium">
+              <li key={idx} className="flex items-center gap-2 bg-white border border-emerald-200/60 rounded-lg p-2 font-medium">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
                 {item}
               </li>
@@ -928,7 +926,7 @@ function DeliveryModelsDiagram() {
 
 function HypervisorInternalsDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -942,29 +940,29 @@ function HypervisorInternalsDiagram() {
 
       <div className="grid gap-6 md:grid-cols-2">
         {/* Type 1 */}
-        <div className="rounded-2xl border-2 border-orange-300 bg-orange-50/40 p-4">
+        <div className="rounded-xl border-2 border-[#E5E5E5] bg-[#F4F4F5] p-4">
           <div className="flex items-center justify-between mb-3">
             <span className="font-mono text-xs font-bold text-[#C2410C]">
               Type 1: Bare-Metal (Cloud Standard)
             </span>
-            <span className="rounded bg-orange-200 px-2 py-0.5 text-[10px] font-bold text-orange-900">
+            <span className="rounded bg-[#F4F4F5] px-2 py-0.5 text-[10px] font-bold text-[#111111]">
               KVM / ESXi / Hyper-V
             </span>
           </div>
 
           <div className="space-y-2">
             <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-lg border border-orange-200 bg-white p-2 text-center text-xs">
+              <div className="rounded-lg border border-[#E5E5E5] bg-white p-2 text-center text-xs">
                 <span className="font-bold block text-[#111111]">VM 1</span>
                 <span className="text-[10px] text-[#6B6B6B]">Guest OS + App</span>
               </div>
-              <div className="rounded-lg border border-orange-200 bg-white p-2 text-center text-xs">
+              <div className="rounded-lg border border-[#E5E5E5] bg-white p-2 text-center text-xs">
                 <span className="font-bold block text-[#111111]">VM 2</span>
                 <span className="text-[10px] text-[#6B6B6B]">Guest OS + App</span>
               </div>
             </div>
 
-            <div className="rounded-lg bg-[#FF6B2C] text-white p-2.5 text-center text-xs font-bold shadow-xs">
+            <div className="rounded-lg bg-[#111111] text-white p-2.5 text-center text-xs font-bold">
               Type 1 Hypervisor (Runs directly on Silicon)
             </div>
 
@@ -978,7 +976,7 @@ function HypervisorInternalsDiagram() {
         </div>
 
         {/* Type 2 */}
-        <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
           <div className="flex items-center justify-between mb-3">
             <span className="font-mono text-xs font-bold text-[#555555]">
               Type 2: Hosted Hypervisor
@@ -1023,7 +1021,7 @@ function HypervisorInternalsDiagram() {
 
 function ContainerVsVmDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1044,7 +1042,7 @@ function ContainerVsVmDiagram() {
           </div>
 
           <div className="space-y-1.5">
-            <div className="rounded-lg bg-orange-100 border border-orange-300 p-2 text-center text-xs font-bold text-orange-950">
+            <div className="rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] p-2 text-center text-xs font-bold text-[#111111]">
               App A (Binaries & Libraries)
             </div>
             <div className="rounded-lg bg-amber-100 border border-amber-300 p-2 text-center text-xs font-semibold text-amber-900">
@@ -1053,7 +1051,7 @@ function ContainerVsVmDiagram() {
             <div className="rounded-lg bg-[#E5E5E5] p-2 text-center text-xs font-mono text-[#555555]">
               Virtual Hardware (vCPU, vRAM, vNIC)
             </div>
-            <div className="rounded-lg bg-[#FF6B2C] text-white p-2 text-center text-xs font-bold">
+            <div className="rounded-lg bg-[#111111] text-white p-2 text-center text-xs font-bold">
               Hypervisor (Hardware Virtualization)
             </div>
             <div className="rounded-lg bg-[#262626] text-white p-2 text-center text-xs font-mono">
@@ -1110,7 +1108,7 @@ function ContainerVsVmDiagram() {
 
 function ServerlessLifecycleDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1186,7 +1184,7 @@ function NinesCalculatorDiagram({ ninesInput, setNinesInput, calculateDowntime }
   const calculated = calculateDowntime(ninesInput);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1207,20 +1205,20 @@ function NinesCalculatorDiagram({ ninesInput, setNinesInput, calculateDowntime }
             max="99.9999"
             value={ninesInput}
             onChange={(e) => setNinesInput(e.target.value)}
-            className="w-24 rounded-lg border border-orange-300 bg-orange-50 px-2 py-1 font-mono text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FF6B2C]"
+            className="w-24 rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-2 py-1 font-mono text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FF6B2C]"
           />
         </div>
       </div>
 
       {calculated && (
-        <div className="mb-5 rounded-xl bg-orange-500 text-white p-4 flex flex-wrap items-center justify-between gap-3 shadow-md">
+        <div className="mb-5 rounded-xl bg-[#111111] text-white p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-orange-200">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">
               Calculated Permissible Downtime
             </span>
             <div className="text-xl md:text-2xl font-black">{calculated}</div>
           </div>
-          <span className="text-xs text-orange-100 max-w-sm">
+          <span className="text-xs text-[#6B6B6B] max-w-sm">
             At {ninesInput}%, any outage longer than this breaches your legal SLA contract and triggers customer service credits.
           </span>
         </div>
@@ -1239,7 +1237,7 @@ function NinesCalculatorDiagram({ ninesInput, setNinesInput, calculateDowntime }
           </thead>
           <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
             {tableData.map((row, idx) => (
-              <tr key={idx} className="hover:bg-orange-50/30 transition">
+              <tr key={idx} className="hover:bg-[#F4F4F5] transition">
                 <td className="py-3 px-3 font-mono font-bold text-[#C2410C]">{row.nines}</td>
                 <td className="py-3 px-3 font-medium">{row.name}</td>
                 <td className="py-3 px-3 font-mono font-bold text-[#111111]">{row.maxDowntime}</td>
@@ -1265,7 +1263,7 @@ function SharedResponsibilityDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1295,7 +1293,7 @@ function SharedResponsibilityDiagram() {
                   <span
                     className={`inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold ${
                       l.iaas === "Customer"
-                        ? "bg-orange-100 text-orange-800 border border-orange-200"
+                        ? "bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
                         : "bg-emerald-100 text-emerald-800 border border-emerald-200"
                     }`}
                   >
@@ -1306,7 +1304,7 @@ function SharedResponsibilityDiagram() {
                   <span
                     className={`inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold ${
                       l.paas === "Customer"
-                        ? "bg-orange-100 text-orange-800 border border-orange-200"
+                        ? "bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
                         : "bg-emerald-100 text-emerald-800 border border-emerald-200"
                     }`}
                   >
@@ -1317,7 +1315,7 @@ function SharedResponsibilityDiagram() {
                   <span
                     className={`inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold ${
                       l.saas === "Customer"
-                        ? "bg-orange-100 text-orange-800 border border-orange-200"
+                        ? "bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
                         : "bg-emerald-100 text-emerald-800 border border-emerald-200"
                     }`}
                   >
@@ -1349,7 +1347,7 @@ function CrossCloudMatrixDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1463,7 +1461,7 @@ curl -w "Connect: %{time_connect}, StartTransfer: %{time_starttransfer}, Total: 
   const current = labs[activeLab - 1];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1482,7 +1480,7 @@ curl -w "Connect: %{time_connect}, StartTransfer: %{time_starttransfer}, Total: 
               onClick={() => setActiveLab(l.id)}
               className={`rounded-lg px-3 py-1 font-mono text-xs font-bold transition ${
                 activeLab === l.id
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -1517,8 +1515,8 @@ curl -w "Connect: %{time_connect}, StartTransfer: %{time_starttransfer}, Total: 
       </div>
 
       {/* Core Architectural Takeaways */}
-      <div className="rounded-xl bg-orange-50/60 border border-orange-200 p-4">
-        <span className="font-mono text-xs font-bold text-orange-900 block mb-2">
+      <div className="rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] p-4">
+        <span className="font-mono text-xs font-bold text-[#111111] block mb-2">
           Key Engineering Objectives & Observations:
         </span>
         <ul className="space-y-1.5 text-xs text-[#555555]">
@@ -1547,7 +1545,7 @@ function FailureSimulatorGame({
   const historyForCurrent = gameHistory[currentScenario.id];
 
   return (
-    <div className="overflow-hidden rounded-2xl border-2 border-orange-300 bg-white p-5 md:p-6 shadow-md">
+    <div className="overflow-hidden rounded-xl border-2 border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C] flex items-center gap-1.5">
@@ -1560,7 +1558,7 @@ function FailureSimulatorGame({
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-mono font-bold text-[#C2410C]">
+          <div className="rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-mono font-bold text-[#C2410C]">
             Score: {gameScore} / 100
           </div>
 
@@ -1571,7 +1569,7 @@ function FailureSimulatorGame({
                 onClick={() => setGameScenarioIndex(idx)}
                 className={`h-7 w-7 rounded-lg font-mono text-xs font-bold transition ${
                   gameScenarioIndex === idx
-                    ? "bg-[#FF6B2C] text-white"
+                    ? "bg-[#111111] text-white"
                     : gameHistory[s.id]
                     ? gameHistory[s.id].isCorrect
                       ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
@@ -1600,7 +1598,7 @@ function FailureSimulatorGame({
       <div className="space-y-2.5">
         {currentScenario.options.map((opt) => {
           const isSelected = historyForCurrent?.optionId === opt.id;
-          let btnStyle = "border-[#E5E5E5] hover:border-orange-300 bg-white";
+          let btnStyle = "border-[#E5E5E5] hover:border-[#D4D4D8] bg-white";
 
           if (isSelected) {
             btnStyle = opt.isCorrect
@@ -1654,7 +1652,7 @@ function FailureSimulatorGame({
         <button
           disabled={gameScenarioIndex === failureScenarios.length - 1}
           onClick={() => setGameScenarioIndex((prev) => prev + 1)}
-          className="rounded-lg bg-[#FF6B2C] px-4 py-1.5 text-xs font-bold text-white shadow-xs disabled:opacity-40"
+          className="rounded-lg bg-[#111111] px-4 py-1.5 text-xs font-bold text-white disabled:opacity-40"
         >
           Next Scenario
         </button>
@@ -1665,7 +1663,7 @@ function FailureSimulatorGame({
 
 function FinalArchitectureDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1688,7 +1686,7 @@ function FinalArchitectureDiagram() {
 
         <div className="text-neutral-400 font-mono text-xs">↓ HTTPS (Port 443) via Edge Anycast DNS</div>
 
-        <div className="rounded-xl border-2 border-orange-400 bg-orange-50 px-6 py-2.5 text-center shadow-xs">
+        <div className="rounded-xl border-2 border-[#E5E5E5] bg-[#F4F4F5] px-6 py-2.5 text-center">
           <span className="font-mono text-xs font-black text-[#C2410C] block">
             Application Load Balancer (ALB)
           </span>
@@ -1698,19 +1696,19 @@ function FinalArchitectureDiagram() {
         <div className="text-neutral-400 font-mono text-xs">↓ Low-latency internal routing</div>
 
         {/* Region with 2 AZs */}
-        <div className="w-full rounded-2xl border-2 border-dashed border-[#D4D4D8] bg-[#FAFAFA]/60 p-4">
+        <div className="w-full rounded-xl border-2 border-dashed border-[#D4D4D8] bg-[#FAFAFA]/60 p-4">
           <div className="font-mono text-xs font-bold text-[#555555] mb-3 text-center">
             Cloud Region (VPC with Multi-AZ Subnets)
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
             {/* AZ 1 Subnet */}
-            <div className="rounded-xl border border-orange-200 bg-white p-4 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
               <span className="font-mono text-xs font-bold text-[#C2410C] block mb-2">
                 AZ-1 Failure Domain (Subnet A)
               </span>
               <div className="space-y-2 text-xs">
-                <div className="rounded-lg bg-orange-50 border border-orange-200 p-2 font-mono">
+                <div className="rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] p-2 font-mono">
                   App VM 1 (Containerized Microservice)
                 </div>
                 <div className="rounded-lg bg-[#F4F4F5] p-2 font-mono text-[#555555]">
@@ -1720,12 +1718,12 @@ function FinalArchitectureDiagram() {
             </div>
 
             {/* AZ 2 Subnet */}
-            <div className="rounded-xl border border-orange-200 bg-white p-4 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
               <span className="font-mono text-xs font-bold text-[#C2410C] block mb-2">
                 AZ-2 Failure Domain (Subnet B)
               </span>
               <div className="space-y-2 text-xs">
-                <div className="rounded-lg bg-orange-50 border border-orange-200 p-2 font-mono">
+                <div className="rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] p-2 font-mono">
                   App VM 2 (Containerized Microservice)
                 </div>
                 <div className="rounded-lg bg-[#F4F4F5] p-2 font-mono text-[#555555]">

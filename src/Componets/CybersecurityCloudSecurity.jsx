@@ -301,12 +301,9 @@ export default function CybersecurityCloudSecurity() {
     return <ModuleErrorState track="cybersecurity" currentModuleId="cloud-security" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased font-sans relative pb-20 selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased font-sans relative pb-20 selection:bg-[#111111] selection:text-white">
       {/* Ambient background glow accents */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-orange-200/30 blur-[90px]" />
-        <div className="absolute top-1/3 -left-40 w-96 h-96 rounded-full bg-amber-200/25 blur-[100px]" />
-        <div className="absolute bottom-10 right-1/4 w-80 h-80 rounded-full bg-[#D4D4D8]/25 blur-[90px]" />
       </div>
 
 
@@ -318,10 +315,10 @@ return (
         {/* ========================================================================= */}
         {/* HERO CARD                                                                */}
         {/* ========================================================================= */}
-        <div className="rounded-xl border border-[#E5E5E5] bg-white/80 p-6 md:p-10  shadow-xs mb-8 transition-all">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 mb-8 transition-all">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#C2410C] border border-orange-200 uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#C2410C] border border-[#E5E5E5] uppercase tracking-wider">
                 <Cloud className="w-3.5 h-3.5 text-[#C2410C]" />
                 Module 18 &bull; Advanced Security Specialization
               </span>
@@ -350,7 +347,7 @@ return (
           {/* Quick Stats / Meta Badges */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#E5E5E5]/80">
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-orange-50 border border-orange-100 text-[#C2410C]">
+              <div className="p-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#C2410C]">
                 <Fingerprint className="w-4 h-4" />
               </div>
               <div>
@@ -377,7 +374,7 @@ return (
               </div>
             </div>
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-[#C2410C]">
+              <div className="p-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#C2410C]">
                 <Award className="w-4 h-4" />
               </div>
               <div>
@@ -405,9 +402,9 @@ return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5] hover:border-[#D4D4D8]"
                 }`}
               >
@@ -425,7 +422,7 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Sidebar / Lesson Navigation */}
             <div className="lg:col-span-1 space-y-2">
-              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] shadow-xs relative lg:sticky lg:top-6">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] relative lg:sticky lg:top-6">
                 <p className="text-xs font-mono font-bold text-[#555555] uppercase tracking-wider mb-3">
                   Module Curriculum
                 </p>
@@ -445,7 +442,7 @@ return (
                       onClick={() => setActiveLesson(l.num)}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-medium transition cursor-pointer flex items-center justify-between ${
                         activeLesson === l.num
-                          ? "bg-orange-50 text-[#C2410C] font-bold border border-orange-200"
+                          ? "bg-[#F4F4F5] text-[#C2410C] font-bold border border-[#E5E5E5]"
                           : "text-[#555555] hover:bg-[#FAFAFA] hover:text-[#111111]"
                       }`}
                     >
@@ -456,9 +453,9 @@ return (
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-[#E5E5E5]">
-                  <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-[11px] text-[#555555] leading-relaxed">
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[11px] text-[#555555] leading-relaxed">
                     <p className="font-bold text-[#111111] mb-1 flex items-center gap-1">
-                      <Sparkles className="w-3.5 h-3.5 text-orange-600" />
+                      <Sparkles className="w-3.5 h-3.5 text-[#C2410C]" />
                       Suggested Time: 8–10h
                     </p>
                     Covers AWS, Azure, GCP, Docker, and Kubernetes security controls aligned with NIST SP 800-190.
@@ -471,9 +468,9 @@ return (
             <div className="lg:col-span-3 space-y-6">
               {/* LESSON 1 */}
               {activeLesson === 1 && (
-                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                       Lesson 1
                     </span>
                     <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
@@ -496,7 +493,7 @@ return (
                     </p>
 
                     <h3 className="text-base font-bold text-[#111111] pt-2">1.2 The Three Major Service Models</h3>
-                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
+                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                       <table className="w-full text-xs text-left">
                         <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                           <tr>
@@ -525,7 +522,7 @@ return (
                       </table>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-amber-900 text-xs leading-relaxed flex items-start gap-3">
+                    <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-amber-900 text-xs leading-relaxed flex items-start gap-3">
                       <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                       <div>
                         <strong>AWS Security Guidance Distinction:</strong> AWS explicitly defines the line as{" "}
@@ -585,9 +582,9 @@ return (
                     </div>
 
                     {/* Interactive Checkpoint */}
-                    <div className="mt-6 p-4 rounded-2xl bg-orange-50/60 border border-orange-200 text-xs space-y-3">
+                    <div className="mt-6 p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs space-y-3">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-orange-600" />
+                        <CheckCircle2 className="w-4 h-4 text-[#C2410C]" />
                         <strong className="text-[#111111] text-sm">Checkpoint: The Shared-Responsibility Rule</strong>
                       </div>
                       <p className="text-[#555555]">
@@ -633,9 +630,9 @@ return (
 
               {/* LESSON 2 */}
               {activeLesson === 2 && (
-                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                       Lesson 2
                     </span>
                     <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
@@ -654,7 +651,7 @@ return (
                     </p>
 
                     <h3 className="text-base font-bold text-[#111111] pt-2">2.1 Core IAM Concepts</h3>
-                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
+                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                       <table className="w-full text-xs text-left">
                         <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                           <tr>
@@ -715,7 +712,7 @@ return (
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="p-4 rounded-2xl bg-red-50/60 border border-red-200">
+                      <div className="p-4 rounded-xl bg-red-50/60 border border-red-200">
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-xs font-bold text-red-900 flex items-center gap-1.5">
                             <X className="w-4 h-4 text-red-600" /> Overly Broad Policy (Toxic Wildcard)
@@ -738,7 +735,7 @@ return (
                         </p>
                       </div>
 
-                      <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+                      <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
                             <Check className="w-4 h-4 text-emerald-600" /> Scoped Least-Privilege Policy
@@ -763,7 +760,7 @@ return (
                     </div>
 
                     <h3 className="text-base font-bold text-[#111111] pt-2">2.3 Common IAM Assessment Findings</h3>
-                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
+                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                       <table className="w-full text-xs text-left">
                         <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                           <tr>
@@ -807,7 +804,7 @@ return (
                       Never assume reading a single JSON file yields the full answer. Effective authorization represents
                       the intersection of multiple boundaries:
                     </p>
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs space-y-2">
                       <div className="flex items-center gap-2">
                         <span className="px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold">Rule 1</span>
                         <span>By default, all requests are implicitly denied.</span>
@@ -827,9 +824,9 @@ return (
 
               {/* LESSON 3 */}
               {activeLesson === 3 && (
-                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                       Lesson 3
                     </span>
                     <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
@@ -846,25 +843,25 @@ return (
                     <h3 className="text-base font-bold text-[#111111]">3.1 High-Risk Actions Deserving Special Scrutiny</h3>
                     <p>During an authorized review, immediately flag permissions that allow an identity to:</p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                      <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                         <strong className="text-[#111111] block mb-1">Create or Modify IAM Entities</strong>
                         <p className="text-[#555555]">
                           <code>iam:CreatePolicyVersion</code>, <code>iam:SetDefaultPolicyVersion</code>: Allows an attacker to edit their own policy to grant <code>*/*</code> admin.
                         </p>
                       </div>
-                      <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                         <strong className="text-[#111111] block mb-1">Attach Policies or Add Users to Groups</strong>
                         <p className="text-[#555555]">
                           <code>iam:AttachUserPolicy</code>, <code>iam:AddUserToGroup</code>: Allows elevating self or peer identities to Administrators.
                         </p>
                       </div>
-                      <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                         <strong className="text-[#111111] block mb-1">Create Access Keys or Logins</strong>
                         <p className="text-[#555555]">
                           <code>iam:CreateAccessKey</code>, <code>iam:CreateLoginProfile</code>: Generates credentials for another high-privilege account.
                         </p>
                       </div>
-                      <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                      <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                         <strong className="text-[#111111] block mb-1">Pass Powerful Roles to Workloads</strong>
                         <p className="text-[#555555]">
                           <code>iam:PassRole</code> combined with <code>ec2:RunInstances</code> or <code>lambda:CreateFunction</code>: Boots compute running under an admin role to steal its temporary credentials.
@@ -873,7 +870,7 @@ return (
                     </div>
 
                     <h3 className="text-base font-bold text-[#111111] pt-2">3.2 Trust Policies vs Permission Policies</h3>
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
                       <p>
                         A role has two distinct policy surfaces that must both be audited:
                       </p>
@@ -900,9 +897,9 @@ return (
 
               {/* LESSON 4 */}
               {activeLesson === 4 && (
-                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                       Lesson 4
                     </span>
                     <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
@@ -959,7 +956,7 @@ return (
                     </ul>
 
                     <h3 className="text-base font-bold text-[#111111] pt-2">4.3 The Risk Prioritization Formula</h3>
-                    <div className="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 text-[#111111] text-xs space-y-2">
+                    <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs space-y-2">
                       <div className="font-mono font-bold text-sm text-[#C2410C]">
                         Priority &asymp; Exposure &times; Privilege &times; Data Impact &times; Exploitability
                       </div>
@@ -975,9 +972,9 @@ return (
 
               {/* LESSON 5 */}
               {activeLesson === 5 && (
-                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                       Lesson 5
                     </span>
                     <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
@@ -997,7 +994,7 @@ return (
                     </p>
 
                     <h3 className="text-base font-bold text-[#111111] pt-2">5.1 Common Container Security Failures</h3>
-                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
+                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                       <table className="w-full text-xs text-left">
                         <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                           <tr>
@@ -1043,7 +1040,7 @@ return (
 
                     <h3 className="text-base font-bold text-[#111111] pt-2">5.2 Hardened Dockerfile Example (Node.js)</h3>
                     <div className="relative">
-                      <pre className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+                      <pre className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
 {`# 1. Pin to immutable SHA256 digest on an official minimal base
 FROM node:22-alpine@sha256:d834a74a1e944f2d72f232e0e9ec01859bfe032ffdf2828b6134b419b33a5d7c
 
@@ -1103,9 +1100,9 @@ CMD ["node", "server.js"]`}
 
               {/* LESSON 6 */}
               {activeLesson === 6 && (
-                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                       Lesson 6
                     </span>
                     <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
@@ -1129,7 +1126,7 @@ CMD ["node", "server.js"]`}
                       <em>Restricted Pod Security Standard</em>:
                     </p>
 
-                    <pre className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+                    <pre className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
 {`apiVersion: v1
 kind: Pod
 metadata:
@@ -1169,7 +1166,7 @@ spec:
                       cluster-wide <code>ClusterRoles</code>:
                     </p>
 
-                    <pre className="p-4 rounded-2xl bg-[#111111] text-emerald-300 font-mono text-xs overflow-x-auto">
+                    <pre className="p-4 rounded-xl bg-[#111111] text-emerald-300 font-mono text-xs overflow-x-auto">
 {`apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
@@ -1190,9 +1187,9 @@ rules:
 
               {/* LESSON 7 */}
               {activeLesson === 7 && (
-                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                       Lesson 7
                     </span>
                     <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
@@ -1237,8 +1234,8 @@ rules:
                           desc: "Codify checks into CI/CD pipelines (e.g. Checkov pre-commit hooks and GitHub Actions) to prevent misconfigured IaC from ever deploying."
                         }
                       ].map((item, idx) => (
-                        <div key={idx} className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
-                          <span className="w-6 h-6 rounded-full bg-orange-100 text-[#C2410C] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        <div key={idx} className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
+                          <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#C2410C] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                             {idx + 1}
                           </span>
                           <div>
@@ -1263,9 +1260,9 @@ rules:
 
               {/* LESSON 8 */}
               {activeLesson === 8 && (
-                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+                <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                       Lesson 8
                     </span>
                     <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
@@ -1280,7 +1277,7 @@ rules:
                     </p>
 
                     <h3 className="text-base font-bold text-[#111111] pt-2">8.1 Critical Cloud Telemetry Signals</h3>
-                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
+                    <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                       <table className="w-full text-xs text-left">
                         <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                           <tr>
@@ -1319,7 +1316,7 @@ rules:
                         <strong className="text-[#111111] block mb-1">1. Identify & Verify</strong>
                         <p className="text-[#555555]">Confirm affected identity, resource, timestamps, and audit log entries.</p>
                       </div>
-                      <div className="p-3 rounded-xl bg-orange-50 border border-orange-200 text-orange-950">
+                      <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111]">
                         <strong className="block mb-1">2. Contain Safely</strong>
                         <p className="text-[#555555]">Attach DenyAll policy, revoke active STS sessions, isolate pod network.</p>
                       </div>
@@ -1354,7 +1351,7 @@ rules:
                 <button
                   disabled={activeLesson === 8}
                   onClick={() => setActiveLesson((prev) => Math.min(8, prev + 1))}
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-[#C2410C] text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-orange-600 transition cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl text-xs font-bold bg-[#111111] text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#111111] transition cursor-pointer flex items-center gap-1.5"
                 >
                   <span>Next Lesson</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1370,10 +1367,10 @@ rules:
         {activeTab === "labs" && (
           <div className="space-y-8">
             {/* Lab 1 */}
-            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                     Lab 1 &bull; Practical
                   </span>
                   <h3 className="text-lg font-bold text-[#111111]">IAM Policy Audit & Least-Privilege Generator</h3>
@@ -1416,7 +1413,7 @@ rules:
                       </button>
                     </div>
                   </div>
-                  <pre className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto min-h-[220px]">
+                  <pre className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto min-h-[220px]">
 {lab1PolicyView === "overprivileged"
   ? `{
   "Version": "2012-10-17",
@@ -1446,14 +1443,14 @@ rules:
                   </pre>
                   <button
                     onClick={() => setLab1Analyzed(true)}
-                    className="mt-3 w-full py-2.5 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-600 transition flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="mt-3 w-full py-2.5 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#111111] transition flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Search className="w-3.5 h-3.5" />
                     <span>Run IAM Policy Security Audit</span>
                   </button>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-3">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-3">
                   <strong className="text-[#111111] block text-xs uppercase tracking-wider font-mono">
                     Audit & Access Analyzer Telemetry
                   </strong>
@@ -1493,10 +1490,10 @@ rules:
             </div>
 
             {/* Lab 2 */}
-            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                     Lab 2 &bull; Practical
                   </span>
                   <h3 className="text-lg font-bold text-[#111111]">Cloud Misconfiguration Triage & Risk Prioritization</h3>
@@ -1511,7 +1508,7 @@ rules:
                 and toggle remediation status.
               </p>
 
-              <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
+              <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                 <table className="w-full text-xs text-left">
                   <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                     <tr>
@@ -1548,7 +1545,7 @@ rules:
                           <td className="p-3">
                             <button
                               onClick={() => toggleVerifyAsset(asset.id)}
-                              className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#111111] text-white hover:bg-orange-600 transition cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#111111] text-white hover:bg-[#111111] transition cursor-pointer"
                             >
                               Toggle
                             </button>
@@ -1562,10 +1559,10 @@ rules:
             </div>
 
             {/* Lab 3 */}
-            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                     Lab 3 &bull; Practical
                   </span>
                   <h3 className="text-lg font-bold text-[#111111]">Docker Image & Container Hardening (NIST SP 800-190)</h3>
@@ -1608,7 +1605,7 @@ rules:
                     </div>
                   </div>
 
-                  <pre className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto min-h-[220px]">
+                  <pre className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto min-h-[220px]">
 {lab3Step === "vulnerable"
   ? `# INSECURE SAMPLE DOCKERFILE
 FROM node:latest
@@ -1633,14 +1630,14 @@ CMD ["node", "server.js"]`}
                   <button
                     onClick={runContainerScan}
                     disabled={lab3Scanning}
-                    className="mt-3 w-full py-2.5 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-600 transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="mt-3 w-full py-2.5 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#111111] transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <Search className="w-3.5 h-3.5" />
                     <span>{lab3Scanning ? "Analyzing Container Layers..." : "Run Container Vulnerability & Layer Scan"}</span>
                   </button>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-3">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-3">
                   <strong className="text-[#111111] block text-xs uppercase tracking-wider font-mono">
                     Trivy / CIS Container Benchmark Report
                   </strong>
@@ -1686,10 +1683,10 @@ CMD ["node", "server.js"]`}
             </div>
 
             {/* Lab 4 */}
-            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                     Lab 4 &bull; Practical
                   </span>
                   <h3 className="text-lg font-bold text-[#111111]">Kubernetes Pod SecurityContext & RBAC Isolation</h3>
@@ -1724,14 +1721,14 @@ CMD ["node", "server.js"]`}
                         onChange={(e) =>
                           setK8sConfig((prev) => ({ ...prev, [item.key]: e.target.checked }))
                         }
-                        className="rounded text-orange-600 focus:ring-orange-500 w-4 h-4"
+                        className="rounded text-[#C2410C] focus:ring-[#111111]/15 w-4 h-4"
                       />
                       <span className="font-mono text-[#111111]">{item.label}</span>
                     </label>
                   ))}
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-col justify-between text-xs">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-col justify-between text-xs">
                   <div>
                     <strong className="text-[#111111] block font-mono uppercase tracking-wider mb-2">
                       Pod Security Standards Compliance
@@ -1772,10 +1769,10 @@ CMD ["node", "server.js"]`}
             </div>
 
             {/* Lab 5 */}
-            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                     Lab 5 &bull; Practical
                   </span>
                   <h3 className="text-lg font-bold text-[#111111]">Infrastructure-as-Code (IaC) Scanning with Checkov</h3>
@@ -1801,14 +1798,14 @@ CMD ["node", "server.js"]`}
                   <button
                     onClick={() => triggerCheckovScan("remediated")}
                     disabled={checkovScanning}
-                    className="px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-600 transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+                    className="px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#111111] transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
                   >
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Apply Policy Fixes & Re-scan</span>
                   </button>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-200 min-h-[200px] overflow-x-auto">
+                <div className="p-4 rounded-xl bg-[#111111] font-mono text-xs text-neutral-200 min-h-[200px] overflow-x-auto">
                   {checkovScanning ? (
                     <div className="flex items-center gap-2 text-amber-400">
                       <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1858,10 +1855,10 @@ CMD ["node", "server.js"]`}
             </div>
 
             {/* Lab 6 */}
-            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                     Lab 6 &bull; Practical
                   </span>
                   <h3 className="text-lg font-bold text-[#111111]">Incident Tabletop & Remediation Simulator</h3>
@@ -1881,7 +1878,7 @@ CMD ["node", "server.js"]`}
                       key={s}
                       onClick={() => setTabletopStep(s)}
                       className={`px-3 py-1.5 rounded-xl cursor-pointer ${
-                        tabletopStep === s ? "bg-[#C2410C] text-white font-bold" : "bg-[#F4F4F5] text-[#555555]"
+                        tabletopStep === s ? "bg-[#111111] text-white font-bold" : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
                       Step {s}: {s === 1 ? "Identify" : s === 2 ? "Contain" : s === 3 ? "Investigate" : s === 4 ? "Eradicate" : "Retest"}
@@ -1889,7 +1886,7 @@ CMD ["node", "server.js"]`}
                   ))}
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
                   {tabletopStep === 1 && (
                     <div>
                       <strong className="text-[#111111] block mb-1">Step 1: Evidence Preservation & Verification</strong>
@@ -1954,7 +1951,7 @@ CMD ["node", "server.js"]`}
             </div>
 
             {/* Interactive 9-Point Checklist */}
-            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+            <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111]">Interactive Security Assessment Readiness Checklist</h3>
@@ -1963,7 +1960,7 @@ CMD ["node", "server.js"]`}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 border border-orange-200 px-3 py-1 rounded-xl">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 rounded-xl">
                     {checklistCompletedCount} / 9 Verified
                   </span>
                   <button
@@ -1998,7 +1995,7 @@ CMD ["node", "server.js"]`}
                   <label
                     key={item.id}
                     onClick={() => toggleChecklist(item.id)}
-                    className={`flex items-start gap-2.5 p-3 rounded-2xl border transition cursor-pointer text-xs ${
+                    className={`flex items-start gap-2.5 p-3 rounded-xl border transition cursor-pointer text-xs ${
                       checklist[item.id]
                         ? "bg-emerald-50/70 border-emerald-300 text-emerald-950 font-medium"
                         : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]/60 text-[#555555]"
@@ -2008,7 +2005,7 @@ CMD ["node", "server.js"]`}
                       type="checkbox"
                       checked={checklist[item.id]}
                       onChange={() => {}}
-                      className="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 shrink-0 mt-0.5 pointer-events-none"
+                      className="rounded text-[#C2410C] focus:ring-[#111111]/15 w-4 h-4 shrink-0 mt-0.5 pointer-events-none"
                     />
                     <span>{item.label}</span>
                   </label>
@@ -2022,9 +2019,9 @@ CMD ["node", "server.js"]`}
         {/* TAB 3: CASE STUDY                                                        */}
         {/* ========================================================================= */}
         {activeTab === "case-study" && (
-          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-6">
             <div className="flex items-center gap-2 border-b border-[#E5E5E5] pb-4">
-              <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+              <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                 Case Study
               </span>
               <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
@@ -2039,7 +2036,7 @@ CMD ["node", "server.js"]`}
                 Kubernetes Service (EKS) cluster.
               </p>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
                 <strong className="text-[#111111] block font-mono uppercase tracking-wider">
                   Discovered Vulnerabilities During Internal Audit
                 </strong>
@@ -2063,25 +2060,25 @@ CMD ["node", "server.js"]`}
 
               <h3 className="text-base font-bold text-[#111111] pt-2">Remediation Roadmap Implemented</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
+                <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
                   <strong className="block mb-1 font-bold">1. IAM Roles for Service Accounts (IRSA)</strong>
                   <p className="text-[#555555]">
                     Replaced static node instance profiles with OIDC-based IRSA. Workload pods now obtain scoped temporary STS tokens with zero node-level privilege inheritance. IMDSv2 was strictly enforced with hop limit 1.
                   </p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
+                <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
                   <strong className="block mb-1 font-bold">2. Kubernetes NetworkPolicies & Calico CNI</strong>
                   <p className="text-[#555555]">
                     Configured zero-trust default-deny ingress and egress policies across all non-system namespaces. Sandbox pods cannot reach cluster DNS or internal services.
                   </p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
+                <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
                   <strong className="block mb-1 font-bold">3. Checkov CI/CD Quality Gate</strong>
                   <p className="text-[#555555]">
                     Added Checkov policy-as-code validation to GitHub Actions. Pull requests containing unencrypted S3 buckets or wildcard IAM statements are blocked automatically before merge.
                   </p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
+                <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
                   <strong className="block mb-1 font-bold">4. AWS GuardDuty & CloudTrail S3 Alerts</strong>
                   <p className="text-[#555555]">
                     Configured automated Lambda responders triggered by GuardDuty findings to automatically re-enable S3 Public Access Block within 3 seconds of any accidental modification.
@@ -2096,7 +2093,7 @@ CMD ["node", "server.js"]`}
         {/* TAB 4: QUIZ                                                               */}
         {/* ========================================================================= */}
         {activeTab === "quiz" && (
-          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
               <div>
                 <h2 className="text-xl md:text-2xl font-bold text-[#111111]">Knowledge Check &mdash; Module 18 Quiz</h2>
@@ -2105,7 +2102,7 @@ CMD ["node", "server.js"]`}
                 </p>
               </div>
               {quizSubmitted && (
-                <div className="px-3.5 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-[#C2410C] font-bold text-xs font-mono">
+                <div className="px-3.5 py-1.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#C2410C] font-bold text-xs font-mono">
                   Score: {calculateQuizScore()} / {quizQuestions.length} ({Math.round((calculateQuizScore() / quizQuestions.length) * 100)}%)
                 </div>
               )}
@@ -2113,7 +2110,7 @@ CMD ["node", "server.js"]`}
 
             <div className="space-y-6">
               {quizQuestions.map((q) => (
-                <div key={q.id} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2.5">
+                <div key={q.id} className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2.5">
                   <p className="font-bold text-[#111111] text-sm">{q.q}</p>
                   <div className="space-y-1.5">
                     {q.options.map((opt, idx) => {
@@ -2126,7 +2123,7 @@ CMD ["node", "server.js"]`}
                           btnStyle = "bg-red-100 border-red-300 text-red-950 font-bold";
                         }
                       } else if (isSelected) {
-                        btnStyle = "bg-orange-100 border-orange-300 text-[#C2410C] font-bold";
+                        btnStyle = "bg-[#F4F4F5] border-[#E5E5E5] text-[#C2410C] font-bold";
                       }
                       return (
                         <button
@@ -2155,7 +2152,7 @@ CMD ["node", "server.js"]`}
                   setQuizSubmitted(true);
                 }}
                 disabled={quizSubmitted || Object.keys(quizAnswers).length < quizQuestions.length}
-                className="px-6 py-2.5 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-600 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#111111] transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 Submit Quiz
               </button>
@@ -2178,9 +2175,9 @@ CMD ["node", "server.js"]`}
         {/* TAB 5: CAPSTONE PROJECT & RUBRIC                                         */}
         {/* ========================================================================= */}
         {activeTab === "capstone" && (
-          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-6">
+          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-6">
             <div className="flex items-center gap-2 border-b border-[#E5E5E5] pb-4">
-              <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-orange-100 text-[#C2410C]">
+              <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#C2410C]">
                 Portfolio Capstone
               </span>
               <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
@@ -2201,34 +2198,34 @@ CMD ["node", "server.js"]`}
 
               <h3 className="text-base font-bold text-[#111111] pt-2">Required Capstone Deliverables</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <strong className="text-[#111111] block mb-1">A. Architecture & Scope</strong>
                   <p className="text-[#555555]">Produce a system diagram showing users, identities, APIs, data stores, VPC boundaries, container services, and logging destinations. Define shared responsibility bounds.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <strong className="text-[#111111] block mb-1">B. IAM Assessment</strong>
                   <p className="text-[#555555]">Document permissions of administrators, CI/CD deployment identities, and workload roles. Flag excessive wildcards and risky trust relationships.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <strong className="text-[#111111] block mb-1">C. Configuration Assessment</strong>
                   <p className="text-[#555555]">Assess storage policies, security groups, KMS keys, backups, and exposed endpoints with empirical evidence and severity rankings.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <strong className="text-[#111111] block mb-1">D. Container & Kubernetes Review</strong>
                   <p className="text-[#555555]">Review Dockerfile specifications, base image digests, runtime privileges, secrets mounting, RBAC roles, and NetworkPolicy rules.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <strong className="text-[#111111] block mb-1">E. Remediation & Rollback Plan</strong>
                   <p className="text-[#555555]">Identify owner, proposed patch, dependencies, impact analysis, and verified rollback procedure for every confirmed defect.</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <strong className="text-[#111111] block mb-1">F. Automated Prevention (IaC)</strong>
                   <p className="text-[#555555]">Provide before-and-after Checkov scan evidence proving issues are prevented at pull request time.</p>
                 </div>
               </div>
 
               <h3 className="text-base font-bold text-[#111111] pt-2">Capstone Evaluation Rubric (100 Points Total)</h3>
-              <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
+              <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                 <table className="w-full text-xs text-left">
                   <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#555555] font-bold uppercase tracking-wider">
                     <tr>
@@ -2271,7 +2268,7 @@ CMD ["node", "server.js"]`}
                   </tbody>
                 </table>
               </div>
-              <div className="p-3 rounded-xl bg-orange-50 border border-orange-200 text-xs text-orange-950 font-medium">
+              <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111] font-medium">
                 Passing Score: <strong>75 / 100</strong>. No critical vulnerability may remain without an approved mitigating control or documented risk acceptance.
               </div>
             </div>
@@ -2283,7 +2280,7 @@ CMD ["node", "server.js"]`}
         {/* ========================================================================= */}
         <div className="mt-8 space-y-6">
           {/* Quick Revision Sheet */}
-          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
             <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#C2410C]" />
               Module 18 Quick Revision Sheet &mdash; 10 Core Security Principles
@@ -2301,7 +2298,7 @@ CMD ["node", "server.js"]`}
                 { topic: "Remediation Retest", rule: "Fix root causes and retest both security and application functionality." },
                 { topic: "Incident Response", rule: "Contain safely, investigate blast radius, and enforce guardrails." }
               ].map((item, idx) => (
-                <div key={idx} className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div key={idx} className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <strong className="text-[#111111] block font-mono text-[11px] mb-1">{item.topic}</strong>
                   <p className="text-[#555555] text-[11px] leading-relaxed">{item.rule}</p>
                 </div>
@@ -2310,7 +2307,7 @@ CMD ["node", "server.js"]`}
           </div>
 
           {/* Authoritative Resources */}
-          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs space-y-4">
+          <div className="p-6 md:p-8 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
             <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-[#C2410C]" />
               Authoritative Learning Resources & Official Specifications
@@ -2389,11 +2386,11 @@ CMD ["node", "server.js"]`}
                   href={res.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-orange-300 hover:bg-orange-50/40 transition group flex flex-col justify-between"
+                  className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#E5E5E5] hover:bg-[#F4F4F5] transition group flex flex-col justify-between"
                 >
                   <div>
                     <span className="text-[10px] font-mono font-bold text-[#555555] block mb-0.5">{res.author}</span>
-                    <strong className="text-[#111111] group-hover:text-orange-950 block mb-1">
+                    <strong className="text-[#111111] group-hover:text-[#111111] block mb-1">
                       {res.title}
                     </strong>
                     <p className="text-[#555555] text-[11px] leading-relaxed">{res.desc}</p>
@@ -2414,7 +2411,7 @@ CMD ["node", "server.js"]`}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/wireless-security")}
-            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Previous: Module 17 (Wireless Security & Wi-Fi Defense)</span>
@@ -2422,7 +2419,7 @@ CMD ["node", "server.js"]`}
 
           <button
             onClick={() => navigate("/learning/cybersecurity/malware-analysis")}
-            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-xs font-bold text-white hover:bg-[#111111] transition cursor-pointer"
           >
             <span>Next: Module 19 (Malware Analysis & Ransomware Defense)</span>
             <ArrowRight className="w-3.5 h-3.5" />

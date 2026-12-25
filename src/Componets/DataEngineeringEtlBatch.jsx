@@ -470,13 +470,13 @@ export default function DataEngineeringEtlBatch() {
   }, [quizAnswers]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] pb-20 selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] pb-20 selection:bg-[#111111] selection:text-white">
       {/* Universal Module Navigation */}
       <ModuleNav currentCourseId="data-engineering" currentModuleId="etl-batch" />
 
       {/* Hero Header */}
       <div className="border-b border-[#E5E5E5] bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-2">
               <button
@@ -487,7 +487,7 @@ export default function DataEngineeringEtlBatch() {
                 <span>Back to Course Catalog</span>
               </button>
               <div className="flex items-center gap-2.5">
-                <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+                <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
                   Module 10
                 </span>
                 <span className="text-xs font-mono text-[#6B6B6B]">Pipeline Engineering</span>
@@ -497,7 +497,7 @@ export default function DataEngineeringEtlBatch() {
               </h1>
               <p className="text-[#555555] max-w-3xl text-sm sm:text-base leading-relaxed">
                 Design and execute production data pipelines: ETL vs. ELT architectures, SQL/API/CDC extraction,
-                data cleansing, deduplication with window functions, idempotent upserts via <code className="text-orange-600 font-mono">MERGE INTO</code>,
+                data cleansing, deduplication with window functions, idempotent upserts via <code className="text-[#C2410C] font-mono">MERGE INTO</code>,
                 watermarking, partition pruning, late-arriving data backfills, hash reconciliation, Apache Airflow DAG orchestration,
                 and scalable Apache Spark distributed processing.
               </p>
@@ -509,18 +509,18 @@ export default function DataEngineeringEtlBatch() {
                 onClick={() => setActiveTab("curriculum")}
                 className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
                   activeTab === "curriculum"
-                    ? "bg-white text-[#111111] shadow-sm"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <BookOpen size={14} className={activeTab === "curriculum" ? "text-orange-600" : ""} />
+                <BookOpen size={14} className={activeTab === "curriculum" ? "text-[#C2410C]" : ""} />
                 <span>Specification & Blueprints</span>
               </button>
               <button
                 onClick={() => setActiveTab("workbench")}
                 className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
                   activeTab === "workbench"
-                    ? "bg-white text-orange-600 shadow-sm"
+                    ? "bg-white text-[#C2410C]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -533,7 +533,7 @@ export default function DataEngineeringEtlBatch() {
       </div>
 
       {/* Main Content Area */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {activeTab === "curriculum" ? (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Left Column: Comprehensive Textbook Sections */}
@@ -543,9 +543,9 @@ export default function DataEngineeringEtlBatch() {
 
             {/* Right Column: Sticky Table of Contents */}
             <div className="hidden lg:block lg:col-span-1">
-              <div className="sticky top-20 bg-white rounded-2xl border border-[#E5E5E5] p-5 shadow-sm space-y-3">
+              <div className="sticky top-20 bg-white rounded-xl border border-[#E5E5E5] p-5 space-y-3">
                 <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-[#6B6B6B] pb-2 border-b border-[#E5E5E5]">
-                  <Table size={14} className="text-orange-500" />
+                  <Table size={14} className="text-[#C2410C]" />
                   <span>Module Syllabus</span>
                 </div>
                 <div className="text-xs space-y-1.5 max-h-[75vh] overflow-y-auto pr-1">
@@ -581,7 +581,7 @@ export default function DataEngineeringEtlBatch() {
                     <a
                       key={sec.id}
                       href={`#${sec.id}`}
-                      className="block py-1 px-2 rounded-lg text-[#555555] hover:text-orange-600 hover:bg-orange-50 font-medium transition-colors truncate"
+                      className="block py-1 px-2 rounded-lg text-[#555555] hover:text-[#C2410C] hover:bg-[#F4F4F5] font-medium transition-colors truncate"
                     >
                       {sec.label}
                     </a>
@@ -611,7 +611,7 @@ export default function DataEngineeringEtlBatch() {
                     onClick={() => setActiveWorkbench(wb.id)}
                     className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                       isActive
-                        ? "bg-orange-500 text-white shadow-sm"
+                        ? "bg-[#111111] text-white"
                         : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111] hover:border-[#6B6B6B]"
                     }`}
                   >
@@ -624,7 +624,7 @@ export default function DataEngineeringEtlBatch() {
 
             {/* WORKBENCH 1: ETL VS ELT */}
             {activeWorkbench === "etl_vs_elt" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h3 className="text-xl font-bold text-[#111111]">
@@ -638,7 +638,7 @@ export default function DataEngineeringEtlBatch() {
                     <button
                       onClick={() => setPipelineMode("etl")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                        pipelineMode === "etl" ? "bg-orange-500 text-white" : "bg-[#F4F4F5] text-[#555555]"
+                        pipelineMode === "etl" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
                       Traditional ETL
@@ -646,7 +646,7 @@ export default function DataEngineeringEtlBatch() {
                     <button
                       onClick={() => setPipelineMode("elt")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                        pipelineMode === "elt" ? "bg-orange-500 text-white" : "bg-[#F4F4F5] text-[#555555]"
+                        pipelineMode === "elt" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
                       Modern Cloud ELT
@@ -665,7 +665,7 @@ export default function DataEngineeringEtlBatch() {
                         step="50"
                         value={dataVolumeGb}
                         onChange={e => setDataVolumeGb(parseInt(e.target.value, 10))}
-                        className="w-full accent-orange-500"
+                        className="w-full accent-[#111111]"
                       />
                       <span className="text-xs font-mono font-bold text-[#111111]">{dataVolumeGb} GB</span>
                     </div>
@@ -694,14 +694,14 @@ export default function DataEngineeringEtlBatch() {
                       type="checkbox"
                       checked={piiFilteringEnabled}
                       onChange={e => setPiiFilteringEnabled(e.target.checked)}
-                      className="w-4 h-4 accent-orange-500 rounded"
+                      className="w-4 h-4 accent-[#111111] rounded"
                     />
                   </div>
                 </div>
 
                 {/* Architecture Flow Diagram */}
                 <div className="p-4 rounded-xl bg-[#111111] border border-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
-                  <div className="text-orange-400 font-bold mb-2">Architectural Data Flow Pipeline:</div>
+                  <div className="text-[#C2410C] font-bold mb-2">Architectural Data Flow Pipeline:</div>
                   {pipelineMode === "etl" ? (
                     <div>
                       [Source Systems: MySQL / APIs / CSV] &rarr; (1. Extract Engine) &rarr; [Staging Area] &rarr; (2. Dedicated Spark Transform Node) &rarr; (3. Load Clean Data) &rarr; [Final Data Warehouse]
@@ -721,7 +721,7 @@ export default function DataEngineeringEtlBatch() {
                   </div>
                   <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs text-[#6B6B6B] block">End-to-End Latency</span>
-                    <span className="text-lg font-bold text-orange-600">{etlVsEltMetrics.latencyMinutes}</span>
+                    <span className="text-lg font-bold text-[#C2410C]">{etlVsEltMetrics.latencyMinutes}</span>
                   </div>
                   <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs text-[#6B6B6B] block">Raw Data Retained?</span>
@@ -737,14 +737,14 @@ export default function DataEngineeringEtlBatch() {
 
             {/* WORKBENCH 2: WATERMARK & MERGE UPSERT */}
             {activeWorkbench === "watermark_merge" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h3 className="text-xl font-bold text-[#111111]">
                       Incremental Watermark & Delta Lake MERGE (Upsert) Studio
                     </h3>
                     <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1">
-                      Compare idempotent SQL <code className="text-orange-600 font-mono">MERGE INTO</code> versus naive append operations during scheduled batch cycles.
+                      Compare idempotent SQL <code className="text-[#C2410C] font-mono">MERGE INTO</code> versus naive append operations during scheduled batch cycles.
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -756,7 +756,7 @@ export default function DataEngineeringEtlBatch() {
                     </button>
                     <button
                       onClick={handleRunBatchExtraction}
-                      className="px-4 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm"
+                      className="px-4 py-1.5 rounded-lg bg-[#111111] hover:bg-[#111111] text-white text-xs font-bold flex items-center gap-1.5"
                     >
                       <Play size={13} /> Run Next Batch Extraction
                     </button>
@@ -781,7 +781,7 @@ export default function DataEngineeringEtlBatch() {
                   </div>
                   <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs text-[#6B6B6B] block">Destination Lakehouse Records</span>
-                    <span className="font-mono text-sm font-bold text-orange-600">{targetLakehouseOrders.length} rows</span>
+                    <span className="font-mono text-sm font-bold text-[#C2410C]">{targetLakehouseOrders.length} rows</span>
                   </div>
                 </div>
 
@@ -822,7 +822,7 @@ export default function DataEngineeringEtlBatch() {
                 {/* Batch Execution Console */}
                 {batchLog.length > 0 && (
                   <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-1">
-                    <div className="text-orange-400 font-bold mb-1">Batch Execution Log:</div>
+                    <div className="text-[#C2410C] font-bold mb-1">Batch Execution Log:</div>
                     {batchLog.map((log, i) => (
                       <div key={i} className={log.includes("WARNING") ? "text-red-400" : "text-neutral-300"}>
                         {log}
@@ -835,14 +835,14 @@ export default function DataEngineeringEtlBatch() {
 
             {/* WORKBENCH 3: CLEANSING & DEDUPLICATION */}
             {activeWorkbench === "cleansing_dedup" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h3 className="text-xl font-bold text-[#111111]">
                       Data Cleansing, Normalization & Deduplication Studio
                     </h3>
                     <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1">
-                      Execute string standardization, type validation via <code className="text-orange-600 font-mono">TRY_CAST</code>, and window deduplication via <code className="text-orange-600 font-mono">ROW_NUMBER()</code>.
+                      Execute string standardization, type validation via <code className="text-[#C2410C] font-mono">TRY_CAST</code>, and window deduplication via <code className="text-[#C2410C] font-mono">ROW_NUMBER()</code>.
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -856,7 +856,7 @@ export default function DataEngineeringEtlBatch() {
                         key={st.id}
                         onClick={() => setCleansingStep(st.id)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                          cleansingStep === st.id ? "bg-orange-500 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
+                          cleansingStep === st.id ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
                         {st.label}
@@ -895,8 +895,8 @@ export default function DataEngineeringEtlBatch() {
                 <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-1">
                   <span className="font-bold text-[#111111] block">Applied Transformation Logic:</span>
                   {cleansingStep === "raw" && <div>Untouched landing ingestion: Contains whitespace padding, mixed case, invalid emails, negative ages, and duplicate rows.</div>}
-                  {cleansingStep === "standardized" && <div>Applied <code className="font-mono text-orange-600">UPPER(TRIM(name))</code>, <code className="font-mono text-orange-600">LOWER(TRIM(email))</code>, and <code className="font-mono text-orange-600">TRY_CAST(age AS INT)</code>.</div>}
-                  {cleansingStep === "deduped" && <div>Applied window ranking: <code className="font-mono text-orange-600">ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY updated_at DESC) = 1</code>. Retained Customer 101's latest record.</div>}
+                  {cleansingStep === "standardized" && <div>Applied <code className="font-mono text-[#C2410C]">UPPER(TRIM(name))</code>, <code className="font-mono text-[#C2410C]">LOWER(TRIM(email))</code>, and <code className="font-mono text-[#C2410C]">TRY_CAST(age AS INT)</code>.</div>}
+                  {cleansingStep === "deduped" && <div>Applied window ranking: <code className="font-mono text-[#C2410C]">ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY updated_at DESC) = 1</code>. Retained Customer 101's latest record.</div>}
                   {cleansingStep === "quarantined" && <div>Applied quality assertion: Removed Customer 104 with invalid email format and negative age into Dead-Letter Quarantine.</div>}
                 </div>
               </div>
@@ -904,7 +904,7 @@ export default function DataEngineeringEtlBatch() {
 
             {/* WORKBENCH 4: LATE DATA & BACKFILL */}
             {activeWorkbench === "late_data_backfill" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h3 className="text-xl font-bold text-[#111111]">
@@ -924,7 +924,7 @@ export default function DataEngineeringEtlBatch() {
                     <button
                       disabled={lateOrderHandled}
                       onClick={handleInjectLateOrder}
-                      className="px-4 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm"
+                      className="px-4 py-1.5 rounded-lg bg-[#111111] hover:bg-[#111111] disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1.5"
                     >
                       <Zap size={13} /> Inject Late Order (₹10,000 from Nov 7)
                     </button>
@@ -940,7 +940,7 @@ export default function DataEngineeringEtlBatch() {
                         name="backfill"
                         checked={backfillStrategy === "partition_overwrite"}
                         onChange={() => setBackfillStrategy("partition_overwrite")}
-                        className="accent-orange-500"
+                        className="accent-[#111111]"
                       />
                       <span>Event-Time Partition Overwrite (Replace only date=2026-11-07)</span>
                     </label>
@@ -950,7 +950,7 @@ export default function DataEngineeringEtlBatch() {
                         name="backfill"
                         checked={backfillStrategy === "naive_processing_time"}
                         onChange={() => setBackfillStrategy("naive_processing_time")}
-                        className="accent-orange-500"
+                        className="accent-[#111111]"
                       />
                       <span>Naive Processing Time (Blindly add to today's date=2026-11-09)</span>
                     </label>
@@ -980,7 +980,7 @@ export default function DataEngineeringEtlBatch() {
 
             {/* WORKBENCH 5: AIRFLOW DAG */}
             {activeWorkbench === "airflow_dag" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h3 className="text-xl font-bold text-[#111111]">
@@ -1005,7 +1005,7 @@ export default function DataEngineeringEtlBatch() {
                     </button>
                     <button
                       onClick={handleRunDagStep}
-                      className="px-4 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm"
+                      className="px-4 py-1.5 rounded-lg bg-[#111111] hover:bg-[#111111] text-white text-xs font-bold flex items-center gap-1.5"
                     >
                       <Play size={13} /> Step Forward
                     </button>
@@ -1048,10 +1048,10 @@ export default function DataEngineeringEtlBatch() {
             {activeWorkbench === "reconciliation_quiz" && (
               <div className="space-y-8">
                 {/* Reconciliation Audit Card */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
                   <div className="border-b border-[#E5E5E5] pb-3">
                     <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                      <ShieldCheck size={20} className="text-orange-500" />
+                      <ShieldCheck size={20} className="text-[#C2410C]" />
                       <span>Data Reconciliation & Financial Hash Checksum Audit</span>
                     </h3>
                     <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1">
@@ -1088,7 +1088,7 @@ export default function DataEngineeringEtlBatch() {
                 </div>
 
                 {/* 15-Question Curriculum Assessment */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <h3 className="text-xl font-bold text-[#111111]">
@@ -1099,12 +1099,12 @@ export default function DataEngineeringEtlBatch() {
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-xs font-bold px-3 py-1.5 rounded-lg bg-orange-100 text-orange-800">
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#F4F4F5] text-[#555555]">
                         Score: {quizScore} / {quizQuestions.length}
                       </span>
                       <button
                         onClick={() => setShowQuizResults(true)}
-                        className="px-4 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-sm"
+                        className="px-4 py-1.5 rounded-lg bg-[#111111] hover:bg-[#111111] text-white text-xs font-bold"
                       >
                         Submit Assessment
                       </button>
@@ -1120,9 +1120,9 @@ export default function DataEngineeringEtlBatch() {
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             {q.options.map((opt, optIdx) => {
                               const isSelected = userChoice === optIdx;
-                              let btnClass = "border-[#E5E5E5] bg-white text-[#555555] hover:border-orange-300";
+                              let btnClass = "border-[#E5E5E5] bg-white text-[#555555] hover:border-[#D4D4D8]";
                               if (isSelected) {
-                                btnClass = "border-orange-500 bg-orange-50 text-orange-900 font-bold";
+                                btnClass = "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold";
                               }
                               if (showQuizResults) {
                                 if (optIdx === q.correct) {

@@ -110,7 +110,7 @@ function renderInlineFormatted(text) {
       return (
         <code
           key={idx}
-          className="font-mono text-[0.88em] bg-orange-50/70 text-[#111111] px-1.5 py-0.5 rounded border border-orange-200/70 break-words"
+          className="font-mono text-[0.88em] bg-[#F4F4F5] text-[#111111] px-1.5 py-0.5 rounded border border-[#E5E5E5] break-words"
         >
           {inner}
         </code>
@@ -125,7 +125,7 @@ function renderInlineFormatted(text) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#C2410C] font-medium underline decoration-orange-300 hover:text-orange-800 break-words"
+          className="text-[#C2410C] font-medium underline decoration-[#E5E5E5] hover:decoration-[#C2410C] break-words"
         >
           {label}
         </a>
@@ -235,7 +235,7 @@ function CodeBlockCard({ text, labelOverride }) {
   };
 
   return (
-    <div className="rounded-2xl bg-[#111111] border border-[#262626] shadow-sm overflow-hidden my-3">
+    <div className="rounded-xl bg-[#111111] border border-[#262626] overflow-hidden my-3">
       <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#111111] border-b border-[#262626]">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="hidden sm:flex items-center gap-1.5 shrink-0">
@@ -297,7 +297,7 @@ function ApiExampleCard({ method, endpoint, payload }) {
   };
 
   return (
-    <div className="rounded-2xl bg-[#111111] border border-[#262626] shadow-sm overflow-hidden my-3">
+    <div className="rounded-xl bg-[#111111] border border-[#262626] overflow-hidden my-3">
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#111111] border-b border-[#262626]">
         <div className="flex items-center gap-2.5 min-w-0">
           <span
@@ -343,7 +343,7 @@ function ApiExampleCard({ method, endpoint, payload }) {
 
 function ComparisonTableCard({ headers, rows }) {
   return (
-    <div className="my-4 rounded-2xl border border-[#E5E5E5] bg-white shadow-xs overflow-hidden">
+    <div className="my-4 rounded-xl border border-[#E5E5E5] bg-white overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
@@ -415,10 +415,10 @@ function PracticeExerciseCard({ text }) {
 
   return (
     <div
-      className={`my-4 rounded-2xl border p-4 sm:p-5 transition-colors ${
+      className={`my-4 rounded-xl border p-4 sm:p-5 transition-colors ${
         done
           ? "bg-emerald-50/70 border-emerald-200"
-          : "bg-orange-50/60 border-orange-200/90"
+          : "bg-[#F4F4F5] border-[#E5E5E5]"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -429,7 +429,7 @@ function PracticeExerciseCard({ text }) {
           />
           <span
             className={`text-[11px] font-extrabold uppercase tracking-widest ${
-              done ? "text-emerald-800" : "text-orange-800"
+              done ? "text-emerald-800" : "text-[#111111]"
             }`}
           >
             Hands-On Exercise
@@ -442,7 +442,7 @@ function PracticeExerciseCard({ text }) {
           className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
             done
               ? "bg-emerald-600 text-white"
-              : "bg-white border border-orange-300 text-orange-800 hover:bg-orange-100"
+              : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
           }`}
         >
           <CheckCircle2 size={13} />
@@ -552,9 +552,9 @@ function renderBlock(block, idx) {
     return (
       <div
         key={idx}
-        className="my-3 p-4 sm:p-5 rounded-2xl bg-orange-50/75 border border-orange-200/90 text-xs sm:text-sm text-[#111111] leading-relaxed break-words"
+        className="my-3 p-4 sm:p-5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] leading-relaxed break-words"
       >
-        <div className="flex items-center gap-2 mb-1.5 text-orange-800 font-extrabold text-[11px] uppercase tracking-widest">
+        <div className="flex items-center gap-2 mb-1.5 text-[#111111] font-extrabold text-[11px] uppercase tracking-widest">
           <Target size={15} className="text-[#FF6B2C]" />
           <span>Key Learning Outcome</span>
         </div>
@@ -567,7 +567,7 @@ function renderBlock(block, idx) {
     return (
       <div
         key={idx}
-        className="my-3 p-4 rounded-2xl bg-amber-50/80 border border-amber-200 border-l-4 border-l-amber-500 text-xs sm:text-sm text-[#111111] leading-relaxed break-words"
+        className="my-3 p-4 rounded-xl bg-amber-50/80 border border-amber-200 border-l-4 border-l-amber-500 text-xs sm:text-sm text-[#111111] leading-relaxed break-words"
       >
         <div className="flex items-center gap-2 mb-1 text-amber-900 font-extrabold text-[11px] uppercase tracking-widest">
           <AlertTriangle size={14} className="text-amber-600" />
@@ -718,13 +718,13 @@ export default function BackendCurriculumRenderer({ data }) {
   return (
     <div className="space-y-6 sm:space-y-8 min-w-0">
       {/* MODULE OVERVIEW CARD */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-5 sm:p-8 shadow-xs space-y-4">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-5 sm:p-8 space-y-4">
         <div className="flex flex-wrap items-center gap-2">
           {(data.badges && data.badges.length > 0 ? data.badges : ["Core Module"]).map(
             (badge, idx) => (
               <span
                 key={idx}
-                className="px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-[11px] font-extrabold uppercase tracking-wider"
+                className="px-3 py-1 rounded-full bg-[#F4F4F5] border border-[#E5E5E5] text-[#555555] text-[11px] font-extrabold uppercase tracking-wider"
               >
                 {badge}
               </span>
@@ -748,7 +748,7 @@ export default function BackendCurriculumRenderer({ data }) {
 
       {/* INTERACTIVE STUDY PROGRESS BAR */}
       {sections.length > 0 && (
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5 flex-1">
             <div className="flex items-center justify-between text-xs font-bold text-[#555555]">
               <span className="flex items-center gap-1.5">
@@ -795,7 +795,7 @@ export default function BackendCurriculumRenderer({ data }) {
           <section
             id={`curriculum-sec-${section.id}`}
             key={section.id}
-            className={`bg-white rounded-xl border transition-colors shadow-xs overflow-hidden ${
+            className={`bg-white rounded-xl border transition-colors overflow-hidden ${
               isUnderstood ? "border-emerald-200/90" : "border-[#E5E5E5]"
             }`}
           >
@@ -806,7 +806,7 @@ export default function BackendCurriculumRenderer({ data }) {
             >
               <div className="flex flex-wrap items-center gap-2.5 min-w-0">
                 {section.badge && (
-                  <span className="px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-[11px] font-mono font-extrabold uppercase tracking-wider shrink-0">
+                  <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] border border-[#E5E5E5] text-[#555555] text-[11px] font-mono font-extrabold uppercase tracking-wider shrink-0">
                     {section.badge}
                   </span>
                 )}
@@ -821,8 +821,8 @@ export default function BackendCurriculumRenderer({ data }) {
                   onClick={(e) => toggleUnderstood(section.id, e)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                     isUnderstood
-                      ? "bg-emerald-600 text-white shadow-xs"
-                      : "bg-[#F4F4F5] hover:bg-orange-50 text-[#555555] hover:text-orange-800 border border-[#E5E5E5]"
+                      ? "bg-emerald-600 text-white"
+                      : "bg-[#F4F4F5] hover:bg-[#F4F4F5] text-[#555555] hover:text-[#111111] border border-[#E5E5E5]"
                   }`}
                 >
                   <CheckCircle2 size={14} />
@@ -869,7 +869,7 @@ export default function BackendCurriculumRenderer({ data }) {
                             jumpToSection(sIdx + 1);
                           }
                         }}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF6B2C] hover:bg-[#C2410C] text-white text-xs font-bold cursor-pointer shadow-xs transition-colors"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#C2410C] text-white text-xs font-bold cursor-pointer transition-colors"
                       >
                         <CheckCircle2 size={14} />
                         <span>

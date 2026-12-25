@@ -144,11 +144,11 @@ ws.onmessage = (event) => {
   const curr = transports[selectedTransport];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-1">
-            <Radio className="w-3.5 h-3.5 text-orange-600" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] mb-1">
+            <Radio className="w-3.5 h-3.5 text-[#C2410C]" />
             Interactive Protocol Architect
           </span>
           <h4 className="text-base font-bold text-[#111111]">
@@ -162,7 +162,7 @@ ws.onmessage = (event) => {
               onClick={() => setSelectedTransport(key)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 selectedTransport === key
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
               }`}
             >
@@ -374,7 +374,7 @@ export function PresenceLeaseDiagram() {
   const isOffline = leaseTtl === 0 || activeTabCount === 0;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-1">
@@ -388,7 +388,7 @@ export function PresenceLeaseDiagram() {
         <div className="flex items-center gap-2">
           <button
             onClick={handleManualHeartbeat}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-orange-600 hover:bg-orange-700 text-white shadow-sm transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] hover:bg-[#27272A] text-white transition-all"
           >
             <Zap className="w-3.5 h-3.5" />
             Send Heartbeat Now
@@ -553,9 +553,9 @@ export function PresenceLeaseDiagram() {
             </div>
           </div>
           <div className="mt-3 pt-2 border-t border-[#111111] text-[10px] text-neutral-400">
-            Key: <code className="text-orange-300">presence:user:1001</code> | TTL:{" "}
-            <code className="text-orange-300">{leaseTtl}s</code> | Set:{" "}
-            <code className="text-orange-300">user:1001:sockets</code>
+            Key: <code className="text-[#6B6B6B]">presence:user:1001</code> | TTL:{" "}
+            <code className="text-[#6B6B6B]">{leaseTtl}s</code> | Set:{" "}
+            <code className="text-[#6B6B6B]">user:1001:sockets</code>
           </div>
         </div>
       </div>
@@ -611,7 +611,7 @@ export function MultiNodeWebSocketDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-1">
@@ -625,14 +625,14 @@ export function MultiNodeWebSocketDiagram() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => simulateCandidateAction("code_edit")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] hover:bg-[#262626] text-white shadow-sm transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] hover:bg-[#262626] text-white transition-all"
           >
-            <Send className="w-3.5 h-3.5 text-orange-400" />
+            <Send className="w-3.5 h-3.5 text-[#C2410C]" />
             Candidate Types Code (Node A)
           </button>
           <button
             onClick={() => simulateCandidateAction("submit_interview")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-orange-600 hover:bg-orange-700 text-white shadow-sm transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] hover:bg-[#27272A] text-white transition-all"
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
             Submit Interview Final
@@ -644,8 +644,8 @@ export function MultiNodeWebSocketDiagram() {
       <div className="relative p-6 rounded-xl bg-white border border-[#E5E5E5] mb-4 overflow-hidden">
         {/* Load Balancer Header */}
         <div className="flex justify-center mb-6">
-          <div className="px-4 py-2 rounded-xl bg-[#262626] text-white text-xs font-mono flex items-center gap-2 shadow-sm">
-            <Radio className="w-4 h-4 text-orange-400" />
+          <div className="px-4 py-2 rounded-xl bg-[#262626] text-white text-xs font-mono flex items-center gap-2">
+            <Radio className="w-4 h-4 text-[#C2410C]" />
             <span>Layer 7 Load Balancer (NGINX / AWS ALB) - wss://api.prepspaces.com</span>
           </div>
         </div>
@@ -667,7 +667,7 @@ export function MultiNodeWebSocketDiagram() {
               </div>
             </div>
             {activeMessage && (
-              <div className="mt-2 text-[10px] text-orange-600 font-bold bg-orange-50 p-1 rounded animate-pulse">
+              <div className="mt-2 text-[10px] text-[#C2410C] font-bold bg-[#F4F4F5] p-1 rounded animate-pulse">
                 Outgoing frame sent ➔
               </div>
             )}
@@ -675,7 +675,7 @@ export function MultiNodeWebSocketDiagram() {
 
           {/* Column 2: Central Redis Pub/Sub Backplane */}
           <div className="p-4 rounded-xl border-2 border-dashed border-red-300 bg-red-50/50 text-center flex flex-col items-center justify-center">
-            <div className="inline-flex p-2.5 rounded-full bg-red-100 text-red-600 mb-2 shadow-inner">
+            <div className="inline-flex p-2.5 rounded-full bg-red-100 text-red-600 mb-2">
               <Database className="w-6 h-6" />
             </div>
             <div className="text-xs font-bold text-red-950">Redis Pub/Sub Adapter</div>
@@ -698,7 +698,7 @@ export function MultiNodeWebSocketDiagram() {
           <div
             className={`p-4 rounded-xl border-2 transition-all text-center relative ${
               serverBReceived
-                ? "border-emerald-500 bg-emerald-50/50 shadow-md"
+                ? "border-emerald-500 bg-emerald-50/50"
                 : "border-[#E5E5E5] bg-[#FAFAFA]"
             }`}
           >
@@ -729,7 +729,7 @@ export function MultiNodeWebSocketDiagram() {
         <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs">
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111] text-neutral-400 text-[11px]">
             <span>Wire Envelope Protocol: RFC 6455 Frame</span>
-            <span className="text-orange-400 font-semibold">Event ID: {activeMessage.eventId}</span>
+            <span className="text-[#C2410C] font-semibold">Event ID: {activeMessage.eventId}</span>
           </div>
           <pre className="text-neutral-200 leading-relaxed font-mono whitespace-pre-wrap">
             {JSON.stringify(activeMessage, null, 2)}

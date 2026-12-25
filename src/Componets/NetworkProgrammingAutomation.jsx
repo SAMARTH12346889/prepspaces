@@ -440,14 +440,14 @@ return (
         </div>
 
         {/* Title Card */}
-        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-8">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5] flex items-center gap-1.5">
                 <Code2 size={14} />
                 Python 3 Network Engineering
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#C2410C] border border-orange-200">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#C2410C] border border-[#E5E5E5]">
                 Sockets · APIs · Concurrency · JSONL
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
@@ -472,7 +472,7 @@ return (
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -483,7 +483,7 @@ return (
               onClick={() => setActiveTab("simulators")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "simulators"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -494,7 +494,7 @@ return (
               onClick={() => setActiveTab("lab")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "lab"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -505,7 +505,7 @@ return (
               onClick={() => setActiveTab("quiz")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "quiz"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -516,7 +516,7 @@ return (
               onClick={() => setActiveTab("audit")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "audit"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -530,9 +530,9 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-8">
             {/* 21.1 Network Programming Fundamentals */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 21.1
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">OS Socket Abstraction</span>
@@ -545,29 +545,29 @@ return (
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 my-5">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-xs font-mono font-bold text-[#111111] block mb-1">SOCK_STREAM</span>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">TCP Protocol</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Reliable, ordered, two-way byte stream with flow control and retransmissions. Delivers continuous stream without packet boundaries.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-xs font-mono font-bold text-emerald-700 block mb-1">SOCK_DGRAM</span>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">UDP Protocol</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Connectionless, independent datagrams. Preserves exact message boundaries, but does not guarantee delivery or ordering.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-xs font-mono font-bold text-[#C2410C] block mb-1">AF_INET</span>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">IPv4 Addressing</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     32-bit addresses formatted as dotted-quad strings (e.g. <code>127.0.0.1</code>) paired with 16-bit transport port numbers.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-                  <span className="text-xs font-mono font-bold text-orange-700 block mb-1">AF_INET6</span>
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] block mb-1">AF_INET6</span>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">IPv6 Addressing</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     128-bit addresses formatted as colon-hexadecimal strings (e.g. <code>::1</code>) with scope IDs and flow info.
@@ -577,9 +577,9 @@ return (
             </div>
 
             {/* 21.2 Building TCP Clients & Servers */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 21.2
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">TCP Engineering</span>
@@ -592,7 +592,7 @@ return (
               </p>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 my-5">
-                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
                   <div className="text-neutral-400 mb-2">// tcp_server.py</div>
                   <pre className="text-emerald-400 whitespace-pre-wrap">{`import socket
 
@@ -613,7 +613,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
                 conn.sendall(b"Received: " + data)`}</pre>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
                   <div className="text-neutral-400 mb-2">// tcp_client.py</div>
                   <pre className="text-neutral-300 whitespace-pre-wrap">{`import socket
 
@@ -634,7 +634,7 @@ except OSError as exc:
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
+              <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
                 <AlertTriangle className="text-amber-600 shrink-0 mt-0.5" size={16} />
                 <div>
                   <span className="font-bold">Message Framing Notice:</span> Because TCP provides an unstructured stream of bytes, <code>recv(1024)</code> reads up to 1,024 bytes currently in the kernel receive buffer. Production network protocols must enforce explicit message delimiters (e.g. <code>\r\n</code>) or fixed-length headers specifying payload length to handle fragmented or concatenated packets.
@@ -643,9 +643,9 @@ except OSError as exc:
             </div>
 
             {/* 21.3 Implementing UDP Datagram Services */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 21.3
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Connectionless Sockets</span>
@@ -657,7 +657,7 @@ except OSError as exc:
                 UDP operates without connection setup. Senders transmit self-contained datagrams using <code>sendto(data, address)</code>, and receivers retrieve them with <code>recvfrom(buffer_size)</code>.
               </p>
 
-              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs my-4 overflow-x-auto">
+              <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs my-4 overflow-x-auto">
                 <div className="text-emerald-400 mb-1">// Python UDP Client with Explicit Socket Timeout</div>
                 <div>with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as client:</div>
                 <div className="pl-4">client.settimeout(2.0) &nbsp;<span className="text-neutral-400"># Enforce 2-second timeout budget</span></div>
@@ -671,9 +671,9 @@ except OSError as exc:
             </div>
 
             {/* 21.4 Programmatic DNS Lookups */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 21.4
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Dual-Stack Resolution</span>
@@ -685,7 +685,7 @@ except OSError as exc:
                 Older Python code often used <code>socket.gethostbyname()</code>, which only supports IPv4. Modern production tools must use <code>socket.getaddrinfo()</code> to support dual-stack IPv4/IPv6 networks and RFC 8305 Happy Eyeballs:
               </p>
 
-              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs my-4 overflow-x-auto">
+              <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs my-4 overflow-x-auto">
                 <div className="text-emerald-400">// Resolving both A (IPv4) and AAAA (IPv6) records:</div>
                 <div>results = socket.getaddrinfo(&quot;example.com&quot;, 443, type=socket.SOCK_STREAM)</div>
                 <div>for family, socktype, proto, canonname, sockaddr in results:</div>
@@ -696,9 +696,9 @@ except OSError as exc:
             </div>
 
             {/* 21.5 Programmatic HTTP Requests */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 21.5
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">HTTP Protocol Health Checking</span>
@@ -751,9 +751,9 @@ except OSError as exc:
             </div>
 
             {/* 21.6 Concurrency & Thread Pools */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 21.6
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">High-Throughput Probing</span>
@@ -765,7 +765,7 @@ except OSError as exc:
                 Sequential probing across hundreds of network endpoints can take minutes. Using <code>concurrent.futures.ThreadPoolExecutor</code> bounds concurrency, executing parallel I/O-bound socket checks while measuring latency accurately with <code>time.perf_counter()</code>:
               </p>
 
-              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs my-4 overflow-x-auto">
+              <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs my-4 overflow-x-auto">
                 <div className="text-emerald-400">// Measuring exact TCP latency with high-resolution timers:</div>
                 <div>start = time.perf_counter()</div>
                 <div>with socket.create_connection((host, port), timeout=2.0):</div>
@@ -775,9 +775,9 @@ except OSError as exc:
             </div>
 
             {/* 21.7 Infrastructure Automation & Idempotency */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 21.7
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Modern Infrastructure APIs</span>
@@ -790,19 +790,19 @@ except OSError as exc:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-5">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="font-bold text-[#111111] text-sm mb-1">RESTCONF (RFC 8040)</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     HTTP/HTTPS-based access to YANG data models using JSON/XML payloads. Employs standard HTTP verbs (<code>GET</code>, <code>PUT</code>, <code>POST</code>, <code>DELETE</code>).
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="font-bold text-[#111111] text-sm mb-1">NETCONF (RFC 6241)</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     RPC-based protocol over secure SSH sessions using XML schemas. Operates distinct <code>candidate</code>, <code>running</code>, and <code>startup</code> configuration datastores.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="font-bold text-[#111111] text-sm mb-1">The Idempotency Imperative</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Repeating an automation action should guarantee the exact same running state without creating duplicate entities or raising unexpected error codes.
@@ -812,9 +812,9 @@ except OSError as exc:
             </div>
 
             {/* 21.8 Structured Logging & JSONL */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 21.8
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Telemetry &amp; Reporting</span>
@@ -826,16 +826,16 @@ except OSError as exc:
                 Plain text logs like <code>&quot;connection failed&quot;</code> cannot be parsed reliably by SIEM or monitoring pipelines. Production tools emit <strong>JSON Lines (JSONL)</strong>, where each event is a standalone, valid JSON object on its own line:
               </p>
 
-              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-300 font-mono text-xs my-4 overflow-x-auto">
+              <div className="p-4 rounded-xl bg-[#111111] text-neutral-300 font-mono text-xs my-4 overflow-x-auto">
                 <div className="text-[#555555] mb-1">// diagnostics.jsonl sample record:</div>
                 <div>&#123;&quot;timestamp&quot;: &quot;2026-10-15T12:00:00Z&quot;, &quot;target&quot;: &quot;auth-api&quot;, &quot;host&quot;: &quot;10.0.1.10&quot;, &quot;port&quot;: 443, &quot;status&quot;: &quot;reachable&quot;, &quot;latency_ms&quot;: 4.12&#125;</div>
               </div>
             </div>
 
             {/* 21.9 Secure Credential Management */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 21.9
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Automation Security</span>
@@ -848,19 +848,19 @@ except OSError as exc:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-5 text-xs">
-                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                   <span className="font-bold text-[#111111] block mb-1">1. Zero Hardcoded Secrets</span>
                   <p className="text-[#555555]">Retrieve credentials dynamically from environment variables or secrets managers (e.g. HashiCorp Vault, AWS Secrets Manager). Never commit tokens to Git.</p>
                 </div>
-                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                   <span className="font-bold text-[#111111] block mb-1">2. Strict Input Validation</span>
                   <p className="text-[#555555]">Validate port numbers (1–65535), target hostnames, and IP strings prior to executing socket operations to prevent argument injection.</p>
                 </div>
-                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                   <span className="font-bold text-[#111111] block mb-1">3. Token Redaction in Logs</span>
                   <p className="text-[#555555]">Explicitly scrub <code>Authorization: Bearer [REDACTED]</code> headers and passwords from all debug logs and error stack traces.</p>
                 </div>
-                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                   <span className="font-bold text-[#111111] block mb-1">4. Pre-Checks &amp; Automated Rollback</span>
                   <p className="text-[#555555]">Capture device state prior to pushing changes. Verify post-change telemetry; if health checks fail, revert automatically to candidate datastore.</p>
                 </div>
@@ -868,9 +868,9 @@ except OSError as exc:
             </div>
 
             {/* 21.10 Diagnostics Engine Architecture */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 21.10
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Architecture Blueprint</span>
@@ -889,10 +889,10 @@ except OSError as exc:
         {activeTab === "simulators" && (
           <div className="space-y-10">
             {/* SIMULATOR 1: Socket Lifecycle Sandbox */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 1
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -919,7 +919,7 @@ except OSError as exc:
                         onClick={() => setSocketProto("tcp")}
                         className={`py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                           socketProto === "tcp"
-                            ? "bg-[#C2410C] text-white shadow-sm"
+                            ? "bg-[#111111] text-white"
                             : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
@@ -929,7 +929,7 @@ except OSError as exc:
                         onClick={() => setSocketProto("udp")}
                         className={`py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                           socketProto === "udp"
-                            ? "bg-[#C2410C] text-white shadow-sm"
+                            ? "bg-[#111111] text-white"
                             : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
@@ -975,7 +975,7 @@ except OSError as exc:
 
                 <div className="md:col-span-2 space-y-4">
                   {/* Socket State Card */}
-                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] font-mono text-xs">
+                  <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] font-mono text-xs">
                     <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E5E5E5]">
                       <span className="text-[#555555] font-bold">KERNEL SOCKET TABLE (netstat / ss):</span>
                       <span
@@ -1021,10 +1021,10 @@ except OSError as exc:
             </div>
 
             {/* SIMULATOR 2: Dual-Stack DNS Resolution */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 2
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1071,7 +1071,7 @@ except OSError as exc:
                   </button>
                 </div>
 
-                <div className="md:col-span-2 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
+                <div className="md:col-span-2 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
                   <span className="text-xs font-bold text-[#111111] block mb-2">PYTHON RESOLVER OUTPUT:</span>
 
                   {dnsLookupResult ? (
@@ -1103,10 +1103,10 @@ except OSError as exc:
             </div>
 
             {/* SIMULATOR 3: Multi-Target Concurrent TCP Latency Probe */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 3
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1128,7 +1128,7 @@ except OSError as exc:
                       max={8}
                       value={probeWorkers}
                       onChange={(e) => setProbeWorkers(Number(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
@@ -1144,7 +1144,7 @@ except OSError as exc:
                       step={0.5}
                       value={probeTimeout}
                       onChange={(e) => setProbeTimeout(Number(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
@@ -1193,10 +1193,10 @@ except OSError as exc:
             </div>
 
             {/* SIMULATOR 4: REST / NETCONF Idempotency Sandbox */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 4
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1256,7 +1256,7 @@ except OSError as exc:
                   </button>
                 </div>
 
-                <div className="md:col-span-2 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs space-y-3">
+                <div className="md:col-span-2 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs space-y-3">
                   <div className="text-xs font-bold text-[#111111]">RESTCONF DEVICE API EXCHANGE:</div>
                   {autoRunResult ? (
                     <div className="space-y-3">
@@ -1297,10 +1297,10 @@ except OSError as exc:
             </div>
 
             {/* SIMULATOR 5: JSONL Diagnostics Log Parser */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 5
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1311,26 +1311,26 @@ except OSError as exc:
 
               {/* Metric KPI Cards */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 font-mono text-center">
-                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                   <span className="text-[10px] text-[#555555] block font-bold">TOTAL PROBES (N)</span>
                   <span className="text-2xl font-extrabold text-[#111111]">{parsedMetrics.total}</span>
                 </div>
-                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                   <span className="text-[10px] text-[#555555] block font-bold">SUCCESS RATE</span>
                   <span className="text-2xl font-extrabold text-emerald-700">{parsedMetrics.successRate}%</span>
                 </div>
-                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                   <span className="text-[10px] text-[#555555] block font-bold">MEAN LATENCY</span>
                   <span className="text-2xl font-extrabold text-[#C2410C]">{parsedMetrics.avgLatency} ms</span>
                 </div>
-                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                   <span className="text-[10px] text-[#555555] block font-bold">MEDIAN LATENCY</span>
                   <span className="text-2xl font-extrabold text-[#111111]">{parsedMetrics.medianLatency} ms</span>
                 </div>
               </div>
 
               {/* JSONL Stream Viewer */}
-              <div className="bg-[#111111] p-4 rounded-2xl border border-[#111111] font-mono text-xs text-neutral-300">
+              <div className="bg-[#111111] p-4 rounded-xl border border-[#111111] font-mono text-xs text-neutral-300">
                 <div className="text-[#555555] mb-2 flex items-center justify-between text-[11px]">
                   <span>STREAMING DIAGNOSTICS.JSONL LOG FILE</span>
                   <span>{rawJsonlData.length} RECORDS IN BUFFER</span>
@@ -1349,10 +1349,10 @@ except OSError as exc:
 
         {/* TAB 3: PRACTICAL LAB 21.1 */}
         {activeTab === "lab" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-8">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   LAB 21.1
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1429,7 +1429,7 @@ except OSError as exc:
                 <div
                   key={item.id}
                   onClick={() => toggleCheck(item.id)}
-                  className={`p-4 rounded-2xl border transition cursor-pointer flex items-start gap-4 ${
+                  className={`p-4 rounded-xl border transition cursor-pointer flex items-start gap-4 ${
                     checkedItems[item.id]
                       ? "bg-emerald-50/50 border-emerald-300"
                       : "bg-[#FAFAFA] border-[#E5E5E5] hover:border-[#D4D4D8]"
@@ -1469,10 +1469,10 @@ except OSError as exc:
 
         {/* TAB 4: KNOWLEDGE CHECK (10 Questions) */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-8">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   ASSESSMENT
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1504,7 +1504,7 @@ except OSError as exc:
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
                   className={`px-5 py-2.5 rounded-xl text-xs font-bold transition ${
                     Object.keys(quizAnswers).length === quizQuestions.length
-                      ? "bg-[#C2410C] text-white hover:bg-orange-700 cursor-pointer"
+                      ? "bg-[#111111] text-white hover:bg-[#27272A] cursor-pointer"
                       : "bg-[#E5E5E5] text-[#555555] cursor-not-allowed"
                   }`}
                 >
@@ -1515,7 +1515,7 @@ except OSError as exc:
 
             <div className="space-y-6">
               {quizQuestions.map((q, idx) => (
-                <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="flex items-start gap-3 mb-3">
                     <span className="w-6 h-6 rounded-lg bg-[#111111] text-white text-xs font-mono font-bold flex items-center justify-center shrink-0">
                       {idx + 1}
@@ -1538,7 +1538,7 @@ except OSError as exc:
                           btnStyle = "bg-white/50 border-[#E5E5E5] text-[#555555] opacity-60";
                         }
                       } else if (isSelected) {
-                        btnStyle = "bg-orange-50 border-[#C2410C] text-[#C2410C] font-bold";
+                        btnStyle = "bg-[#F4F4F5] border-[#C2410C] text-[#C2410C] font-bold";
                       }
 
                       return (
@@ -1569,10 +1569,10 @@ except OSError as exc:
 
         {/* TAB 5: SRE DELIVERABLE */}
         {activeTab === "audit" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   DELIVERABLE TEMPLATE
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1585,7 +1585,7 @@ except OSError as exc:
 
               <button
                 onClick={() => handleCopy(automationReportTemplate, "diag-report")}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
               >
                 {copiedKey === "diag-report" ? (
                   <>
@@ -1601,7 +1601,7 @@ except OSError as exc:
               </button>
             </div>
 
-            <div className="bg-[#111111] rounded-2xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+            <div className="bg-[#111111] rounded-xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
               {automationReportTemplate}
             </div>
           </div>
@@ -1614,7 +1614,7 @@ except OSError as exc:
               navigate("/learning/networks/ids-ips-soc");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 20 — IDS/IPS &amp; SOC Monitoring</span>

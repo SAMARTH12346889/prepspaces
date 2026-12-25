@@ -44,9 +44,9 @@ export default function DataEngineeringStreamProcessingSections() {
   return (
     <div className="space-y-10">
       {/* SECTION 0: Module 17: Stream Processing and Real-Time Analytics Overview & Roadmap */}
-      <section id="overview" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="overview" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Roadmap
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Course Roadmap</span>
@@ -91,16 +91,16 @@ export default function DataEngineeringStreamProcessingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Build applications using Spark Structured Streaming.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Design real-time analytics dashboards.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Develop an end-to-end real-time streaming application.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 1 — Foundations of Stream Processing
           </div>
         </div>
       </section>
 
       {/* SECTION 1: 1. Introduction to Stream Processing */}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 1
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Foundations of Stream Processing</span>
@@ -167,7 +167,7 @@ export default function DataEngineeringStreamProcessingSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose a company wants to monitor the number of orders received every minute.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The input is:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -232,7 +232,7 @@ export default function DataEngineeringStreamProcessingSections() {
             <span>1.4 Why stream processing matters</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Stream processing is useful when data loses value if analysis is delayed.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -289,9 +289,9 @@ export default function DataEngineeringStreamProcessingSections() {
       </section>
 
       {/* SECTION 2: 2. Batch Processing vs Stream Processing */}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 2
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Foundations of Stream Processing</span>
@@ -351,7 +351,7 @@ export default function DataEngineeringStreamProcessingSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>2.4 Batch versus streaming comparison</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -462,7 +462,7 @@ export default function DataEngineeringStreamProcessingSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>2.9 Lambda versus Kappa</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -495,9 +495,9 @@ export default function DataEngineeringStreamProcessingSections() {
       </section>
 
       {/* SECTION 3: 3. Bounded and Unbounded Datasets */}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 3
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Foundations of Stream Processing</span>
@@ -541,7 +541,7 @@ export default function DataEngineeringStreamProcessingSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>3.3 Bounded versus unbounded</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -608,9 +608,9 @@ export default function DataEngineeringStreamProcessingSections() {
       </section>
 
       {/* SECTION 4: 4. Real-Time Processing Architecture */}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 4
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Foundations of Stream Processing</span>
@@ -702,7 +702,7 @@ export default function DataEngineeringStreamProcessingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">L_&#123;visualization&#125;</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">]</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -733,16 +733,16 @@ export default function DataEngineeringStreamProcessingSections() {
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This is an illustrative latency budget.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Optimizing only the processing engine will not guarantee a fast user experience if the dashboard or destination database is slow.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 2 — Time, Windows and Watermarks
           </div>
         </div>
       </section>
 
       {/* SECTION 5: 5. Event Time vs Processing Time */}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 5
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Time, Windows and Watermarks</span>
@@ -798,7 +798,7 @@ export default function DataEngineeringStreamProcessingSections() {
             <span>5.4 Comparing the three timestamps</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose a customer performs a transaction at 10:00 AM.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -854,7 +854,7 @@ export default function DataEngineeringStreamProcessingSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>5.7 When should each time concept be used?</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -899,9 +899,9 @@ export default function DataEngineeringStreamProcessingSections() {
       </section>
 
       {/* SECTION 6: 6. Windowing Concepts */}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 6
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Time, Windows and Watermarks</span>
@@ -938,7 +938,7 @@ export default function DataEngineeringStreamProcessingSections() {
             </pre>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The output becomes:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -968,9 +968,9 @@ export default function DataEngineeringStreamProcessingSections() {
       </section>
 
       {/* SECTION 7: 7. Tumbling Windows */}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 7
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Time, Windows and Watermarks</span>
@@ -1018,7 +1018,7 @@ export default function DataEngineeringStreamProcessingSections() {
             <span>7.2 Example: Revenue per five minutes</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose an e-commerce application receives:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1045,7 +1045,7 @@ export default function DataEngineeringStreamProcessingSections() {
             </table>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The tumbling-window results are:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1086,9 +1086,9 @@ export default function DataEngineeringStreamProcessingSections() {
       </section>
 
       {/* SECTION 8: 8. Sliding Windows */}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 8
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Time, Windows and Watermarks</span>
@@ -1172,9 +1172,9 @@ export default function DataEngineeringStreamProcessingSections() {
       </section>
 
       {/* SECTION 9: 9. Session Windows */}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 9
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Time, Windows and Watermarks</span>
@@ -1269,7 +1269,7 @@ Session 2: 10:30–10:43.`}</code>
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>9.6 Comparing the three window types</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1299,9 +1299,9 @@ Session 2: 10:30–10:43.`}</code>
       </section>
 
       {/* SECTION 10: 10. Watermarks */}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Time, Windows and Watermarks</span>
@@ -1317,7 +1317,7 @@ Session 2: 10:30–10:43.`}</code>
             <span>10.1 Why are watermarks needed?</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Imagine an application receives events in the following order:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1431,7 +1431,7 @@ Session 2: 10:30–10:43.`}</code>
             <span>10.8 Watermark versus window</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These concepts are related but different.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1461,9 +1461,9 @@ Session 2: 10:30–10:43.`}</code>
       </section>
 
       {/* SECTION 11: 11. Out-of-Order Events */}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Time, Windows and Watermarks</span>
@@ -1534,9 +1534,9 @@ Session 2: 10:30–10:43.`}</code>
       </section>
 
       {/* SECTION 12: 12. Late-Arriving Events */}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Time, Windows and Watermarks</span>
@@ -1564,7 +1564,7 @@ Session 2: 10:30–10:43.`}</code>
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>12.2 Late events versus out-of-order events</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1644,16 +1644,16 @@ Session 2: 10:30–10:43.`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Notify downstream services.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Maintain an audit trail.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The allowed-lateness decision must therefore reflect business requirements rather than an arbitrary technical value.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 3 — Stateful Processing, Joins and Recovery
           </div>
         </div>
       </section>
 
       {/* SECTION 13: 13. Stateful Stream Processing */}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Stateful Processing, Joins and Recovery</span>
@@ -1700,7 +1700,7 @@ Session 2: 10:30–10:43.`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Incoming events:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Customer 101 → Transaction Customer 102 → Transaction Customer 101 → Transaction Customer 101 → Transaction Customer 102 → Transaction</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The streaming application maintains state:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1822,9 +1822,9 @@ Session 2: 10:30–10:43.`}</code>
       </section>
 
       {/* SECTION 14: 14. Stream Joins and Aggregations */}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Stateful Processing, Joins and Recovery</span>
@@ -1847,7 +1847,7 @@ Session 2: 10:30–10:43.`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">MIN.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">MAX.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider these payment events:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1874,7 +1874,7 @@ Session 2: 10:30–10:43.`}</code>
             </table>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Group by customer:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1914,7 +1914,7 @@ Session 2: 10:30–10:43.`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Payments stream</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Payment 9001 → Order 5001 Payment 9002 → Order 5002</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The system wants to produce:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2037,7 +2037,7 @@ Session 2: 10:30–10:43.`}</code>
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>14.9 Practical applications</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2070,9 +2070,9 @@ Session 2: 10:30–10:43.`}</code>
       </section>
 
       {/* SECTION 15: 15. Checkpointing and Recovery */}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Stateful Processing, Joins and Recovery</span>
@@ -2185,9 +2185,9 @@ Session 2: 10:30–10:43.`}</code>
       </section>
 
       {/* SECTION 16: 16. Exactly-Once Processing Concepts */}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Stateful Processing, Joins and Recovery</span>
@@ -2249,7 +2249,7 @@ Session 2: 10:30–10:43.`}</code>
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>16.5 Comparing the guarantees</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2311,16 +2311,16 @@ INSERT INTO processed_orders ( order_id, amount ) VALUES ( 5001, 1500 ) ON CONFL
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">If the same order event is processed again, the existing row is updated rather than duplicated.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For accurate financial aggregates, use stable transaction IDs and carefully designed transaction boundaries instead of simply incrementing a total every time an event is received.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 4 — Apache Flink and Spark Structured Streaming
           </div>
         </div>
       </section>
 
       {/* SECTION 17: 17. Apache Flink Architecture */}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Apache Flink and Spark Structured Streaming</span>
@@ -2536,9 +2536,9 @@ INSERT INTO processed_orders ( order_id, amount ) VALUES ( 5001, 1500 ) ON CONFL
       </section>
 
       {/* SECTION 18: 18. Spark Structured Streaming */}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Apache Flink and Spark Structured Streaming</span>
@@ -2557,7 +2557,7 @@ INSERT INTO processed_orders ( order_id, amount ) VALUES ( 5001, 1500 ) ON CONFL
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Spark Structured Streaming treats incoming data as an incrementally updated table.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">As new records arrive, the query updates its results.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, an orders stream can be treated conceptually as an evolving table:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2644,7 +2644,7 @@ INSERT INTO processed_orders ( order_id, amount ) VALUES ( 5001, 1500 ) ON CONFL
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Older Spark applications used DStreams, also called Discretized Streams.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Structured Streaming is the preferred modern API.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2744,7 +2744,7 @@ INSERT INTO processed_orders ( order_id, amount ) VALUES ( 5001, 1500 ) ON CONFL
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Complete mode</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Outputs the entire current result table each time.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Useful for smaller aggregation tables where the whole result can reasonably be emitted.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2782,9 +2782,9 @@ INSERT INTO processed_orders ( order_id, amount ) VALUES ( 5001, 1500 ) ON CONFL
       </section>
 
       {/* SECTION 19: 19. Apache Flink vs Spark Structured Streaming */}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Apache Flink and Spark Structured Streaming</span>
@@ -2799,7 +2799,7 @@ INSERT INTO processed_orders ( order_id, amount ) VALUES ( 5001, 1500 ) ON CONFL
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>19.1 Comparison</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2871,16 +2871,16 @@ INSERT INTO processed_orders ( order_id, amount ) VALUES ( 5001, 1500 ) ON CONFL
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Checkpointing.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Distributed continuous execution.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The concepts transfer between both systems, even though their APIs and runtime implementations differ.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 5 — Building Streaming Data Pipelines
           </div>
         </div>
       </section>
 
       {/* SECTION 20: 20. Streaming Data Pipelines */}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 20
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Building Streaming Data Pipelines</span>
@@ -2997,7 +2997,7 @@ INSERT INTO processed_orders ( order_id, amount ) VALUES ( 5001, 1500 ) ON CONFL
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Quality checks should happen before unreliable data affects downstream systems.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Examples:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3048,9 +3048,9 @@ INSERT INTO processed_orders ( order_id, amount ) VALUES ( 5001, 1500 ) ON CONFL
       </section>
 
       {/* SECTION 21: 21. Real-Time Analytics Dashboards */}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Building Streaming Data Pipelines</span>
@@ -3091,7 +3091,7 @@ INSERT INTO processed_orders ( order_id, amount ) VALUES ( 5001, 1500 ) ON CONFL
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose a dashboard needs to display order volume every minute.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Instead of transferring every individual event to the frontend, the streaming engine can calculate:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3151,7 +3151,7 @@ INSERT INTO processed_orders ( order_id, amount ) VALUES ( 5001, 1500 ) ON CONFL
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>21.5 Technologies for real-time analytics</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3216,16 +3216,16 @@ INSERT INTO processed_orders ( order_id, amount ) VALUES ( 5001, 1500 ) ON CONFL
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Correctness of window boundaries.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Displaying provisional versus finalized results.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A critical design principle is to distinguish between provisional aggregates that may still change and finalized aggregates that will no longer be revised under the application's late-event policy.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 6 — End-to-End Streaming Application
           </div>
         </div>
       </section>
 
       {/* SECTION 22: 22. Building an End-to-End Real-Time Streaming Application */}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 6 · End-to-End Streaming Application</span>
@@ -3331,7 +3331,7 @@ from pyspark.sql import SparkSession from pyspark.sql.types import ( StructType,
             <span>22.6 Step 4 — Understand the result</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The stream processor produces results conceptually like:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3394,16 +3394,16 @@ from pyspark.sql import SparkSession from pyspark.sql.types import ( StructType,
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Revenue charts.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Latest window results.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The frontend does not need to know about Kafka partitions or Spark executors. It consumes the prepared analytics API.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 7 — Practical Laboratories and Advanced Exercises
           </div>
         </div>
       </section>
 
       {/* SECTION 23: 23. Practical Laboratory 1 — Implement Different Window Types */}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 7 · Practical Laboratories</span>
@@ -3431,7 +3431,7 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Calculate total revenue every minute.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Expected output:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3483,9 +3483,9 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
       </section>
 
       {/* SECTION 24: 24. Practical Laboratory 2 — Event Time and Watermarks */}
-      <section id="section-24" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 24
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 7 · Practical Laboratories</span>
@@ -3497,7 +3497,7 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Objective: Understand delayed and out-of-order event processing.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Scenario</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An application receives:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3538,9 +3538,9 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
       </section>
 
       {/* SECTION 25: 25. Practical Laboratory 3 — Build Stateful Transaction Monitoring */}
-      <section id="section-25" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-25" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 25
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 7 · Practical Laboratories</span>
@@ -3577,9 +3577,9 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
       </section>
 
       {/* SECTION 26: 26. Practical Laboratory 4 — Apache Flink Streaming Application */}
-      <section id="section-26" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-26" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 26
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 7 · Practical Laboratories</span>
@@ -3648,9 +3648,9 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
       </section>
 
       {/* SECTION 27: 27. Practical Laboratory 5 — End-to-End Streaming Capstone */}
-      <section id="section-27" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-27" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 27
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 7 · Practical Laboratories</span>
@@ -3667,7 +3667,7 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>Technology stack</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3767,7 +3767,7 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Revenue per minute</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Creating chart</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Processing health</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3802,7 +3802,7 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
             <span>Performance experiments</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Run your pipeline with:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3840,9 +3840,9 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
       </section>
 
       {/* SECTION 28: 28. Common Mistakes in Stream Processing (15 Production Pitfalls) */}
-      <section id="section-28" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-28" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 28
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 8 · Common Mistakes in Stream Processing</span>
@@ -3853,77 +3853,77 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Understanding these mistakes will help you design better streaming applications.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
             <span className="font-medium">Confusing event time and processing time.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An event may occur at 10:00 AM but be processed at 10:05 AM.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
             <span className="font-medium">Assuming all incoming events arrive in chronological order.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Distributed networks and applications can produce delayed and out-of-order records.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
             <span className="font-medium">Using incorrect window types.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Tumbling windows, sliding windows, and session windows represent different business questions.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
             <span className="font-medium">Setting watermarks too aggressively.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A short watermark delay may cause legitimate late records to be discarded.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
             <span className="font-medium">Setting watermarks too conservatively.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An excessive delay can increase result latency and retained state.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
             <span className="font-medium">Ignoring state growth.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Unbounded aggregations and joins can accumulate state indefinitely without cleanup.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
             <span className="font-medium">Forgetting checkpointing.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A long-running streaming application needs a reliable recovery strategy.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">8</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">8</span>
             <span className="font-medium">Assuming exactly-once processing automatically covers external systems.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A streaming engine's internal processing guarantee does not guarantee exactly-once effects in every database or API.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">9</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">9</span>
             <span className="font-medium">Ignoring consumer lag.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A pipeline can be running but continuously falling behind.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">10</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">10</span>
             <span className="font-medium">Assuming more workers always improve performance.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Partition limits, network shuffling, state management, and resource bottlenecks can restrict scaling.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">11</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">11</span>
             <span className="font-medium">Using real-time dashboards without aggregation.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Sending every raw event to the frontend can create unnecessary API traffic and rendering overhead.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">12</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">12</span>
             <span className="font-medium">Ignoring late-event business rules.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Some applications must correct historical results instead of simply dropping late events.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">13</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">13</span>
             <span className="font-medium">Confusing streaming with event ingestion.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Ingesting data into Kafka is not the same as performing stream transformations, windowing, joins, and analytics.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">14</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">14</span>
             <span className="font-medium">Ignoring sink guarantees.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A perfectly functioning processor can still create duplicate or missing destination records if the output mechanism is not designed correctly.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">15</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">15</span>
             <span className="font-medium">Using the legacy DStreams API for new Spark projects.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Prefer Structured Streaming for new Spark streaming applications.</p>
@@ -3931,9 +3931,9 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
       </section>
 
       {/* SECTION 29: 29. Important Interview Questions and Answers (35 Q&As) */}
-      <section id="section-29" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-29" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 29
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 9 · Interview Questions &amp; Answers</span>
@@ -3944,112 +3944,112 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These questions cover stream processing, event-time semantics, Flink, Spark Structured Streaming, and real-time analytics.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q1. What is stream processing?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Stream processing is the continuous processing and analysis of incoming events as data is generated, allowing systems to produce results with low latency.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q2. What is the difference between batch and stream processing?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Batch processing handles finite collected datasets at scheduled intervals. Stream processing handles continuously arriving records and updates results incrementally.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q3. What is a bounded dataset?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A bounded dataset has a finite number of records and a known or discoverable end, such as a CSV file.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q4. What is an unbounded dataset?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An unbounded dataset continuously grows as new records arrive, such as real-time payment events.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q5. What is event time?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Event time is the time when an event actually occurred at its source.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q6. What is processing time?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Processing time is the time when a stream processing engine actually processes an event, using the clock of the executing machine.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q7. What is ingestion time?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Ingestion time records when data enters an ingestion system or processing infrastructure.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q8. What is windowing?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Windowing divides an unbounded stream into logical groups based on time, count, or other conditions so that aggregations and analysis can be performed.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q9. What is a tumbling window?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A tumbling window divides records into fixed-size, non-overlapping intervals.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q10. What is a sliding window?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A sliding window uses a fixed duration and a smaller movement interval. Windows can overlap, and an event can belong to multiple windows.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q11. What is a session window?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A session window groups events based on periods of activity separated by configured inactivity gaps.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q12. What is a watermark?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A watermark is an indicator of event-time progress that helps a streaming engine determine when event-time operations can be completed and when old state can be cleaned up.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q13. What is the difference between an out-of-order event and a late event?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An out-of-order event arrives in a different sequence from its event timestamp. A late event arrives after the processing system's watermark has already passed its event timestamp.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q14. How do you handle late-arriving events?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Use watermarks, allowed lateness, side outputs, correction mechanisms, or reconciliation depending on business requirements.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q15. What is stateful stream processing?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Stateful processing maintains information from previous events to calculate future results, such as per-customer spending or rolling transaction counts.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q16. What is a stream-stream join?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A stream-stream join combines two continuously updating datasets, commonly using a key and a defined time constraint to manage state.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q17. What is a stream-static join?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A stream-static join enriches incoming events using a relatively static reference dataset.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q18. What is checkpointing?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Checkpointing periodically saves processing state and progress so that the application can recover after failures.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q19. What is exactly-once processing?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Exactly-once processing aims to ensure that each event produces one logical processing effect within a defined system boundary, using mechanisms such as transactional writes and checkpointing.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q20. What is Apache Flink?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Apache Flink is a distributed processing engine designed for stateful stream and batch processing, with advanced support for event time, watermarks, and fault tolerance.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q21. What are JobManager and TaskManager in Flink?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The JobManager coordinates and schedules distributed jobs. TaskManagers execute the actual tasks and operators.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q22. What are task slots?</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4057,67 +4057,67 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
             <span>Task slots are the units of resource scheduling within Flink TaskManagers.</span>
           </h3>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q23. What is Spark Structured Streaming?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It is Spark's modern streaming engine that allows developers to process continuous data using DataFrame, Dataset, and SQL abstractions.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q24. What is micro-batch processing?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Micro-batch processing divides incoming streaming records into small batches and processes each batch incrementally.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q25. What are the differences between Flink and Spark Structured Streaming?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Flink is designed around continuous, stateful stream processing. Spark Structured Streaming integrates streaming with Spark's broader SQL and batch-processing ecosystem and traditionally uses micro-batches by default. Spark's newer Real-time Mode adds lower-latency execution options.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q26. Why is a watermark important?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It allows the processing engine to estimate when a time window can be finalized while accounting for delayed and out-of-order events.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q27. What is the difference between checkpointing and savepoints in Flink?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Checkpoints support automatic recovery during normal operation. Savepoints are user-managed snapshots used for controlled upgrades, migration, and planned recovery.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q28. How does Spark recover a failed streaming application?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Spark uses checkpoint information to recover query progress and state and to resume from the appropriate source positions, subject to source and sink guarantees.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q29. What is the Lambda architecture?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Lambda architecture combines a batch-processing layer, a streaming speed layer, and a serving layer to provide historical and low-latency results.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q30. What is the Kappa architecture?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Kappa architecture uses a streaming-first processing path and can replay historical events through the same stream processing application.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q31. How do you detect fraud using stream processing?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consume transaction events, partition or group by customer or account, maintain recent transaction state, evaluate frequency and amount patterns, and generate alerts when risk rules are triggered.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q32. What is state TTL?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">State Time-To-Live is a mechanism for expiring state entries after a defined period or under configured cleanup conditions.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q33. What is the difference between event-time and processing-time windowing?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Event-time windows group records based on when events occurred. Processing-time windows group records according to when the processing system handled them.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q34. What causes high consumer lag?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Possible causes include an increased producer rate, slow processing logic, insufficient parallelism, blocked downstream services, or consumer failures.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q35. How would you build a real-time analytics dashboard?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">I would ingest events into Kafka, process them with Flink or Spark Structured Streaming, calculate windowed metrics, persist the results into a serving database, expose them through APIs or server-push mechanisms, and build the dashboard using a visualization framework.</p>
@@ -4125,9 +4125,9 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
       </section>
 
       {/* SECTION 30: 30. Recommended Learning Resources */}
-      <section id="section-30" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-30" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 30
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 10 · Recommended Learning Resources</span>
@@ -4137,7 +4137,7 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
         </h2>
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These official resources provide practical documentation for learning stream processing.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -4146,34 +4146,34 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
               </thead>
               <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white">
-                  <td className="px-4 py-2.5 text-[#555555]">Apache Flink — <a href="https://nightlies.apache.org/flink/flink-docs-stable/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Official documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Distributed stream processing, state, windows and watermarks</td>
+                  <td className="px-4 py-2.5 text-[#555555]">Apache Flink — <a href="https://nightlies.apache.org/flink/flink-docs-stable/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Official documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Distributed stream processing, state, windows and watermarks</td>
                 </tr>
                 <tr className="bg-[#fcfbf9]">
-                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Flink: Timely Stream Processing</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Event time, processing time and watermarks</td>
+                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Flink: Timely Stream Processing</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Event time, processing time and watermarks</td>
                 </tr>
                 <tr className="bg-white">
-                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Flink: Windows</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Tumbling, sliding and session windows</td>
+                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Flink: Windows</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Tumbling, sliding and session windows</td>
                 </tr>
                 <tr className="bg-[#fcfbf9]">
-                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://nightlies.apache.org/flink/flink-docs-stable/ops/state/checkpoints.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Flink: Checkpointing</a></td>                  <td className="px-4 py-2.5 text-[#555555]">State recovery and checkpoints</td>
+                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://nightlies.apache.org/flink/flink-docs-stable/ops/state/checkpoints.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Flink: Checkpointing</a></td>                  <td className="px-4 py-2.5 text-[#555555]">State recovery and checkpoints</td>
                 </tr>
                 <tr className="bg-white">
-                  <td className="px-4 py-2.5 text-[#555555]">Apache Spark — <a href="https://spark.apache.org/docs/latest/streaming/index.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Structured Streaming</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Streaming APIs and incremental computation</td>
+                  <td className="px-4 py-2.5 text-[#555555]">Apache Spark — <a href="https://spark.apache.org/docs/latest/streaming/index.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Structured Streaming</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Streaming APIs and incremental computation</td>
                 </tr>
                 <tr className="bg-[#fcfbf9]">
-                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Spark: DataFrames and Datasets</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Watermarks, joins, windows and output modes</td>
+                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Spark: DataFrames and Datasets</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Watermarks, joins, windows and output modes</td>
                 </tr>
                 <tr className="bg-white">
-                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://spark.apache.org/docs/latest/streaming/real-time-mode.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Spark: Real-time Mode</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Newer low-latency execution</td>
+                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://spark.apache.org/docs/latest/streaming/real-time-mode.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Spark: Real-time Mode</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Newer low-latency execution</td>
                 </tr>
                 <tr className="bg-[#fcfbf9]">
-                  <td className="px-4 py-2.5 text-[#555555]">Apache Kafka — <a href="https://kafka.apache.org/documentation/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Official documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Event ingestion and streaming infrastructure</td>
+                  <td className="px-4 py-2.5 text-[#555555]">Apache Kafka — <a href="https://kafka.apache.org/documentation/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Official documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Event ingestion and streaming infrastructure</td>
                 </tr>
                 <tr className="bg-white">
-                  <td className="px-4 py-2.5 text-[#555555]">Apache Kafka Streams — <a href="https://kafka.apache.org/44/streams/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Official documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Embedded stream processing</td>
+                  <td className="px-4 py-2.5 text-[#555555]">Apache Kafka Streams — <a href="https://kafka.apache.org/44/streams/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Official documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Embedded stream processing</td>
                 </tr>
                 <tr className="bg-[#fcfbf9]">
-                  <td className="px-4 py-2.5 text-[#555555]">Apache Beam — <a href="https://beam.apache.org/documentation/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Official documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Unified programming model for batch and streaming</td>
+                  <td className="px-4 py-2.5 text-[#555555]">Apache Beam — <a href="https://beam.apache.org/documentation/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Official documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Unified programming model for batch and streaming</td>
                 </tr>
               </tbody>
             </table>
@@ -4183,9 +4183,9 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
       </section>
 
       {/* SECTION 31: 31. Final Revision — Module 17 (26-Topic Matrix) */}
-      <section id="section-31" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-31" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 31
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Synthesis · Comprehensive Revision</span>
@@ -4194,7 +4194,7 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
           31. Final Revision — Module 17 (26-Topic Matrix)
         </h2>
         <div className="space-y-3">
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -4287,9 +4287,9 @@ user_id,event_type,event_time,amount 101,view,2026-11-09 10:00:05,0 101,click,20
       </section>
 
       {/* SECTION 32: 32. How Module 17 Connects to Your Data Engineering Roadmap */}
-      <section id="section-32" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-32" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
             Section 32
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Synthesis · Curriculum Progression</span>

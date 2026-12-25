@@ -235,11 +235,11 @@ return (
       />
 
         {/* Module Header Card */}
-        <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 tracking-wide uppercase">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] tracking-wide uppercase">
                   Module 4 · Systems Programming
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
@@ -279,7 +279,7 @@ return (
               onClick={() => setActiveTab("theory")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "theory"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -290,7 +290,7 @@ return (
               onClick={() => setActiveTab("interactive-lab")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "interactive-lab"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -301,7 +301,7 @@ return (
               onClick={() => setActiveTab("checklist")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "checklist"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -312,7 +312,7 @@ return (
               onClick={() => setActiveTab("quiz")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "quiz"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -326,49 +326,49 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-10">
             {/* Roadmap Overview */}
-            <div className="bg-[#111111] text-neutral-100 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div className="bg-[#111111] text-neutral-100 rounded-xl p-6 sm:p-8">
               <h2 className="text-xl font-bold font-serif tracking-tight text-white mb-4 flex items-center gap-2">
-                <Compass className="w-5 h-5 text-orange-400" />
+                <Compass className="w-5 h-5 text-[#C2410C]" />
                 Module Roadmap & Execution Architecture
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 1</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 1</span>
                   <h4 className="font-semibold text-white mt-1">ABI & Syscall Boundary</h4>
                   <p className="text-xs text-neutral-400 mt-1">Calling conventions, syscall numbers, registers (rax, rdi), transitions.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 2</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 2</span>
                   <h4 className="font-semibold text-white mt-1">File System Calls</h4>
                   <p className="text-xs text-neutral-400 mt-1">open, read, write, close, file descriptor tables, partial I/O loops.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 3</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 3</span>
                   <h4 className="font-semibold text-white mt-1">Process Creation</h4>
                   <p className="text-xs text-neutral-400 mt-1">fork() copy-on-write, execvp() image replacement, waitpid(), zombies.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 4</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 4</span>
                   <h4 className="font-semibold text-white mt-1">Args, Env & Status</h4>
                   <p className="text-xs text-neutral-400 mt-1">argc, argv, getenv, exit status macros (WIFEXITED, WEXITSTATUS).</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 5</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 5</span>
                   <h4 className="font-semibold text-white mt-1">Signals & Exceptions</h4>
                   <p className="text-xs text-neutral-400 mt-1">SIGINT, SIGTERM, SIGKILL, sigaction, async-signal-safety, errno EINTR.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 6</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 6</span>
                   <h4 className="font-semibold text-white mt-1">Pipes & Redirection</h4>
                   <p className="text-xs text-neutral-400 mt-1">Standard streams (0,1,2), dup2(), pipes (fds[2]), shell redirection.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 7</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 7</span>
                   <h4 className="font-semibold text-white mt-1">Security at OS Boundary</h4>
                   <p className="text-xs text-neutral-400 mt-1">Least privilege, shell injection pitfalls (system vs execve), O_CLOEXEC.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Capstone</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Capstone</span>
                   <h4 className="font-semibold text-white mt-1">MiniShell Runner</h4>
                   <p className="text-xs text-neutral-400 mt-1">Build runner.c, execute commands, trace with strace, output redirection.</p>
                 </div>
@@ -376,9 +376,9 @@ return (
             </div>
 
             {/* LESSON 1: ABI AND THE SYSTEM-CALL BOUNDARY */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 1
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -388,7 +388,7 @@ return (
 
               <div className="space-y-4">
                 <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-mono font-bold">1.1</span>
+                  <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono font-bold">1.1</span>
                   What Happens When a Program Requests an OS Service?
                 </h3>
                 <p className="text-[#555555] leading-relaxed">
@@ -401,7 +401,7 @@ return (
                     <span className="text-xs font-bold text-[#555555] uppercase tracking-wide">
                       Interactive Syscall Privilege Transition Walkthrough
                     </span>
-                    <span className="text-xs font-mono text-orange-700 font-bold">
+                    <span className="text-xs font-mono text-[#C2410C] font-bold">
                       Step {syscallStep + 1} of 5
                     </span>
                   </div>
@@ -419,7 +419,7 @@ return (
                         onClick={() => setSyscallStep(s.step)}
                         className={`p-3 rounded-lg border text-left transition ${
                           syscallStep === s.step
-                            ? "bg-orange-600 text-white border-orange-700 shadow-sm"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -487,9 +487,9 @@ return (
             </article>
 
             {/* LESSON 2: FILE SYSTEM CALLS */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 2
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -585,9 +585,9 @@ for (;;) {
             </article>
 
             {/* LESSON 3: PROCESS CREATION AND EXECUTION */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 3
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -618,7 +618,7 @@ for (;;) {
                   <button
                     onClick={() => setProcessState("idle")}
                     className={`p-3 rounded-lg border text-left transition ${
-                      processState === "idle" ? "bg-orange-600 text-white border-orange-700" : "bg-white text-[#555555] border-[#E5E5E5]"
+                      processState === "idle" ? "bg-[#111111] text-white border-[#111111]" : "bg-white text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="font-bold">1. Parent Running</div>
@@ -627,7 +627,7 @@ for (;;) {
                   <button
                     onClick={() => setProcessState("forked")}
                     className={`p-3 rounded-lg border text-left transition ${
-                      processState === "forked" ? "bg-orange-600 text-white border-orange-700" : "bg-white text-[#555555] border-[#E5E5E5]"
+                      processState === "forked" ? "bg-[#111111] text-white border-[#111111]" : "bg-white text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="font-bold">2. fork() Called</div>
@@ -636,7 +636,7 @@ for (;;) {
                   <button
                     onClick={() => setProcessState("execed")}
                     className={`p-3 rounded-lg border text-left transition ${
-                      processState === "execed" ? "bg-orange-600 text-white border-orange-700" : "bg-white text-[#555555] border-[#E5E5E5]"
+                      processState === "execed" ? "bg-[#111111] text-white border-[#111111]" : "bg-white text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="font-bold">3. execvp() Replaces</div>
@@ -645,7 +645,7 @@ for (;;) {
                   <button
                     onClick={() => setProcessState("reaped")}
                     className={`p-3 rounded-lg border text-left transition ${
-                      processState === "reaped" ? "bg-orange-600 text-white border-orange-700" : "bg-white text-[#555555] border-[#E5E5E5]"
+                      processState === "reaped" ? "bg-[#111111] text-white border-[#111111]" : "bg-white text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
                     <div className="font-bold">4. waitpid() Reaps</div>
@@ -707,9 +707,9 @@ for (;;) {
             </article>
 
             {/* LESSON 4: ARGUMENTS, ENVIRONMENT & EXIT STATUS */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 4
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -749,9 +749,9 @@ for (;;) {
             </article>
 
             {/* LESSON 5: SIGNALS, EXCEPTIONS & ERROR PROPAGATION */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 5
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -808,9 +808,9 @@ for (;;) {
             </article>
 
             {/* LESSON 6: STREAMS, PIPES AND REDIRECTION */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 6
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -827,8 +827,8 @@ for (;;) {
                   <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <div className="font-bold text-[#111111] text-sm mb-1 font-sans">pipe(fds)</div>
                     <p className="text-[#555555] font-sans mb-2">Allocates a kernel buffer and two file descriptors:</p>
-                    <div><span className="text-orange-700 font-bold">fds[0]:</span> Read end (child/consumer)</div>
-                    <div><span className="text-orange-700 font-bold">fds[1]:</span> Write end (parent/producer)</div>
+                    <div><span className="text-[#C2410C] font-bold">fds[0]:</span> Read end (child/consumer)</div>
+                    <div><span className="text-[#C2410C] font-bold">fds[1]:</span> Write end (parent/producer)</div>
                   </div>
 
                   <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
@@ -846,9 +846,9 @@ for (;;) {
             </article>
 
             {/* LESSON 7: SECURITY AT THE OS BOUNDARY */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 7
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -902,9 +902,9 @@ for (;;) {
             </article>
 
             {/* UNIVERSITY REFERENCES */}
-            <section className="bg-[#F4F4F5] border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 space-y-4">
+            <section className="bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-4">
               <h3 className="font-serif font-bold text-[#111111] text-lg flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-orange-600" />
+                <Sparkles className="w-5 h-5 text-[#C2410C]" />
                 University &amp; Professional Reference Standards
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -932,11 +932,11 @@ for (;;) {
         {/* TAB 2: INTERACTIVE LAB & MINISHELL RUNNER SANDBOX */}
         {activeTab === "interactive-lab" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div>
                   <h3 className="text-xl font-bold font-serif text-[#111111] flex items-center gap-2">
-                    <Terminal className="w-5 h-5 text-orange-600" />
+                    <Terminal className="w-5 h-5 text-[#C2410C]" />
                     Capstone MiniShell Runner Sandbox
                   </h3>
                   <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -970,7 +970,7 @@ for (;;) {
                     <button
                       key={cmd}
                       onClick={() => executeTerminalCommand(cmd)}
-                      className="px-2.5 py-1 bg-[#F4F4F5] hover:bg-orange-100 hover:text-orange-900 border border-[#D4D4D8] rounded-md font-mono text-[11px] transition text-[#111111]"
+                      className="px-2.5 py-1 bg-[#F4F4F5] hover:bg-[#F4F4F5] hover:text-[#111111] border border-[#D4D4D8] rounded-md font-mono text-[11px] transition text-[#111111]"
                     >
                       {cmd}
                     </button>
@@ -979,7 +979,7 @@ for (;;) {
               </div>
 
               {/* Terminal Screen */}
-              <div className="bg-[#111111] text-neutral-100 rounded-xl p-4 sm:p-6 font-mono text-xs shadow-inner min-h-[420px] max-h-[600px] overflow-y-auto space-y-4">
+              <div className="bg-[#111111] text-neutral-100 rounded-xl p-4 sm:p-6 font-mono text-xs min-h-[420px] max-h-[600px] overflow-y-auto space-y-4">
                 <div className="text-neutral-400 text-[11px] pb-2 border-b border-[#111111] flex justify-between">
                   <span>engineer@prepspaces:~/module4-syscalls$</span>
                   <span>Linux x86-64 · POSIX.1-2017 · strace 6.5</span>
@@ -987,7 +987,7 @@ for (;;) {
 
                 {terminalHistory.map((item, idx) => (
                   <div key={idx} className="space-y-1">
-                    <div className="flex items-center gap-2 text-orange-400 font-bold">
+                    <div className="flex items-center gap-2 text-[#C2410C] font-bold">
                       <span className="text-emerald-400">user@prepspaces:~$</span>
                       <span>{item.cmd}</span>
                     </div>
@@ -1025,7 +1025,7 @@ for (;;) {
                   />
                   <button
                     type="submit"
-                    className="px-3 py-1 bg-orange-600 hover:bg-orange-500 text-white rounded text-[11px] font-sans font-semibold transition"
+                    className="px-3 py-1 bg-[#111111] hover:bg-[#27272A] text-white rounded text-[11px] font-sans font-semibold transition"
                   >
                     Run
                   </button>
@@ -1037,7 +1037,7 @@ for (;;) {
 
         {/* TAB 3: CAPSTONE CHECKLIST */}
         {activeTab === "checklist" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
                 <h3 className="text-xl font-bold font-serif text-[#111111]">
@@ -1048,7 +1048,7 @@ for (;;) {
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-xs font-bold font-mono px-3 py-1 rounded-full bg-orange-100 text-orange-800">
+                <span className="text-xs font-bold font-mono px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555]">
                   {completedChecklistCount} of 7 Completed ({Math.round((completedChecklistCount / 7) * 100)}%)
                 </span>
                 <button
@@ -1129,7 +1129,7 @@ Timestamp: ${new Date().toISOString()}`;
                       type="checkbox"
                       checked={checklist[item.key]}
                       onChange={() => {}}
-                      className="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 cursor-pointer"
+                      className="rounded text-[#C2410C] focus:ring-[#111111]/15 w-4 h-4 cursor-pointer"
                     />
                   </div>
                   <div>
@@ -1148,7 +1148,7 @@ Timestamp: ${new Date().toISOString()}`;
 
         {/* TAB 4: KNOWLEDGE ASSESSMENT */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
                 <h3 className="text-xl font-bold font-serif text-[#111111]">
@@ -1160,7 +1160,7 @@ Timestamp: ${new Date().toISOString()}`;
               </div>
               {quizSubmitted && (
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold font-mono px-3 py-1.5 rounded-full bg-orange-100 text-orange-800">
+                  <span className="text-sm font-bold font-mono px-3 py-1.5 rounded-full bg-[#F4F4F5] text-[#555555]">
                     Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)
                   </span>
                   <button
@@ -1207,7 +1207,7 @@ Timestamp: ${new Date().toISOString()}`;
                             btnStyle = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                           }
                         } else if (selectedOpt === optIdx) {
-                          btnStyle = "bg-orange-100 border-orange-400 text-orange-950 font-bold";
+                          btnStyle = "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold";
                         }
 
                         return (
@@ -1242,9 +1242,9 @@ Timestamp: ${new Date().toISOString()}`;
                 <button
                   onClick={handleQuizSubmit}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className={`px-6 py-2.5 rounded-xl font-semibold text-xs tracking-wide transition shadow-sm ${
+                  className={`px-6 py-2.5 rounded-xl font-semibold text-xs tracking-wide transition ${
                     Object.keys(quizAnswers).length === quizQuestions.length
-                      ? "bg-orange-600 hover:bg-orange-500 text-white cursor-pointer"
+                      ? "bg-[#111111] hover:bg-[#27272A] text-white cursor-pointer"
                       : "bg-[#D4D4D8] text-[#6B6B6B] cursor-not-allowed"
                   }`}
                 >
@@ -1258,7 +1258,7 @@ Timestamp: ${new Date().toISOString()}`;
         )}
 
         {/* Footer Navigation Bar */}
-        <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/systems-programming")}
             className="flex items-center gap-2 text-xs font-semibold text-[#555555] hover:text-[#111111] transition"
@@ -1273,7 +1273,7 @@ Timestamp: ${new Date().toISOString()}`;
 
           <button
             onClick={() => navigate("/learning/os/scheduling")}
-            className="flex items-center gap-2 text-xs font-semibold text-orange-600 hover:text-orange-700 transition"
+            className="flex items-center gap-2 text-xs font-semibold text-[#C2410C] hover:text-[#C2410C] transition"
           >
             Next: Module 5 (CPU Scheduling)
             <ArrowRight className="w-4 h-4" />

@@ -857,7 +857,7 @@ export default function BlockchainHyperledgerFabric() {
       <ModuleNav track="blockchain" currentModuleId="hyperledger-fabric" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-xl p-2.5 sm:p-3 shadow-2xs">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
             <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
@@ -866,7 +866,7 @@ export default function BlockchainHyperledgerFabric() {
                 onClick={() => setActiveTab("theory")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "theory"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -877,7 +877,7 @@ export default function BlockchainHyperledgerFabric() {
                 onClick={() => setActiveTab("simulators")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "simulators"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -887,7 +887,7 @@ export default function BlockchainHyperledgerFabric() {
           </div>
 
           <div className="hidden md:flex items-center gap-2 text-xs font-mono text-neutral-500 pr-1">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] animate-pulse" />
             <span>Module 22 · Enterprise Blockchain</span>
           </div>
         </div>
@@ -928,7 +928,7 @@ export default function BlockchainHyperledgerFabric() {
           </div>
 
           {/* Simulator 1: Execute-Order-Validate Lifecycle Visualizer */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 1</span>
@@ -960,7 +960,7 @@ export default function BlockchainHyperledgerFabric() {
                   onClick={() => setLifecycleStage(st.stage)}
                   className={`p-2.5 rounded-xl border text-center transition-all ${
                     lifecycleStage === st.stage
-                      ? "bg-amber-600 text-white border-amber-600 font-bold shadow-sm"
+                      ? "bg-amber-600 text-white border-amber-600 font-bold"
                       : lifecycleStage > st.stage
                       ? "bg-emerald-50 text-emerald-800 border-emerald-300 font-bold"
                       : "bg-neutral-50 text-neutral-400 border-neutral-200"
@@ -972,7 +972,7 @@ export default function BlockchainHyperledgerFabric() {
             </div>
 
             {/* Stage Details Panel */}
-            <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-4">
+            <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-4">
               <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
                 <span className="text-amber-400 font-bold uppercase tracking-wider">
                   Stage {lifecycleStage + 1}: {
@@ -1079,7 +1079,7 @@ export default function BlockchainHyperledgerFabric() {
                   type="button"
                   disabled={lifecycleStage === 3}
                   onClick={() => setLifecycleStage((prev) => Math.min(3, prev + 1))}
-                  className="px-4 py-2 rounded-xl bg-neutral-900 text-white hover:bg-neutral-800 disabled:opacity-40 text-xs font-mono font-bold transition-all shadow-sm"
+                  className="px-4 py-2 rounded-xl bg-neutral-900 text-white hover:bg-neutral-800 disabled:opacity-40 text-xs font-mono font-bold transition-all"
                 >
                   Next Stage &rarr;
                 </button>
@@ -1098,7 +1098,7 @@ export default function BlockchainHyperledgerFabric() {
           </div>
 
           {/* Simulator 2: Endorsement Policy & Multi-Org Validator */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="pb-4 border-b border-neutral-200">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 2</span>
               <h3 className="text-xl font-bold text-neutral-900">Endorsement Policy &amp; Multi-Org Validator</h3>
@@ -1120,7 +1120,7 @@ export default function BlockchainHyperledgerFabric() {
                     onClick={() => setSelectedPolicy(pol.id)}
                     className={`p-3 rounded-xl border text-left transition-all ${
                       selectedPolicy === pol.id
-                        ? "bg-amber-600 text-white border-amber-600 font-bold shadow-sm"
+                        ? "bg-amber-600 text-white border-amber-600 font-bold"
                         : "bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100"
                     }`}
                   >
@@ -1167,7 +1167,7 @@ export default function BlockchainHyperledgerFabric() {
             </div>
 
             {/* Validation Outcome Banner */}
-            <div className={`p-5 rounded-2xl border font-mono text-xs space-y-2 ${
+            <div className={`p-5 rounded-xl border font-mono text-xs space-y-2 ${
               isPolicySatisfied
                 ? "bg-emerald-50 border-emerald-400 text-emerald-950"
                 : "bg-red-50 border-red-400 text-red-950"
@@ -1176,7 +1176,7 @@ export default function BlockchainHyperledgerFabric() {
                 <span className="font-bold text-sm uppercase">
                   Endorsement Verification: {isPolicySatisfied ? "POLICY SATISFIED (VALID)" : "POLICY FAILED (REJECTED)"}
                 </span>
-                <span className="px-2.5 py-0.5 rounded bg-white/80 font-bold">
+                <span className="px-2.5 py-0.5 rounded bg-white font-bold">
                   {isPolicySatisfied ? "COMMIT TO LEDGER" : "DISCARD WRITES"}
                 </span>
               </div>
@@ -1201,7 +1201,7 @@ export default function BlockchainHyperledgerFabric() {
           </div>
 
           {/* Simulator 3: Channel vs. Private Data Collection (PDC) Sandbox */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="pb-4 border-b border-neutral-200">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 3</span>
               <h3 className="text-xl font-bold text-neutral-900">Channel vs. Private Data Collection (PDC) Sandbox</h3>
@@ -1292,7 +1292,7 @@ export default function BlockchainHyperledgerFabric() {
           </div>
 
           {/* Simulator 4: Supply Chain Custody Transfer & CouchDB Rich Query */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="pb-4 border-b border-neutral-200">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 4</span>
               <h3 className="text-xl font-bold text-neutral-900">2-Step Custody Transfer &amp; CouchDB Rich Query Sandbox</h3>
@@ -1431,7 +1431,7 @@ export default function BlockchainHyperledgerFabric() {
               </p>
 
               {/* Real-World Concrete Supply Chain Scenario Box */}
-              <div className="p-5 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-3">
+              <div className="p-5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-3">
                 <div className="flex items-center gap-2 text-amber-900 font-bold font-mono text-xs uppercase tracking-wider">
                   <span>Concrete Enterprise Scenario: Pharmaceutical Supply Chain</span>
                 </div>
@@ -1709,7 +1709,7 @@ export default function BlockchainHyperledgerFabric() {
                 <div className="p-4 rounded-xl bg-white border border-neutral-200 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-neutral-900 text-sm">Hyperledger Indy &amp; Aries</span>
-                    <span className="px-2 py-0.5 rounded bg-[#FFF4EE] text-[#9A3412]">Digital Identity</span>
+                    <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#9A3412]">Digital Identity</span>
                   </div>
                   <p className="text-neutral-600">Self-Sovereign Identity (SSI), verifiable credentials (VCs), and decentralized identifier (DID) communication protocols.</p>
                 </div>
@@ -3033,7 +3033,7 @@ func main() {
               {NUMERICAL_PROBLEMS.map((problem, idx) => {
                 const isOpen = openProblemIndex === idx;
                 return (
-                  <div key={problem.id} className="rounded-2xl border border-neutral-200 bg-white overflow-hidden shadow-sm">
+                  <div key={problem.id} className="rounded-xl border border-neutral-200 bg-white overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setOpenProblemIndex(isOpen ? null : idx)}
@@ -3115,7 +3115,7 @@ func main() {
         <section id="assessment" className="space-y-16">
           {/* Part 19.A: Senior Enterprise Blockchain Architect Interview Questions */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 19.A</span>
               <span>•</span>
               <span>SENIOR ARCHITECT INTERVIEWS</span>
@@ -3134,7 +3134,7 @@ func main() {
                 onClick={() => setInterviewFilter("all")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                   interviewFilter === "all"
-                    ? "bg-neutral-900 text-white shadow-sm"
+                    ? "bg-neutral-900 text-white"
                     : "bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-50"
                 }`}
               >
@@ -3147,7 +3147,7 @@ func main() {
                   onClick={() => setInterviewFilter(ctx)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                     interviewFilter === ctx
-                      ? "bg-amber-600 text-white shadow-sm"
+                      ? "bg-amber-600 text-white"
                       : "bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-50"
                   }`}
                 >
@@ -3161,7 +3161,7 @@ func main() {
               {filteredInterviews.map((item) => {
                 const isExpanded = expandedInterviewId === item.id;
                 return (
-                  <div key={item.id} className="rounded-2xl border border-neutral-200 bg-white overflow-hidden shadow-sm">
+                  <div key={item.id} className="rounded-xl border border-neutral-200 bg-white overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setExpandedInterviewId(isExpanded ? null : item.id)}
@@ -3239,7 +3239,7 @@ func main() {
                 const isCorrect = selectedOption === q.correctAnswer;
 
                 return (
-                  <div key={q.id} className="p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm space-y-4">
+                  <div key={q.id} className="p-6 rounded-xl bg-white border border-neutral-200 space-y-4">
                     <div className="flex items-start justify-between gap-4">
                       <div className="space-y-1">
                         <span className="text-xs font-mono font-bold text-amber-600 uppercase tracking-wider">
@@ -3384,7 +3384,7 @@ func main() {
                   href={res.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-5 rounded-2xl bg-white border border-neutral-200 hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between group space-y-3"
+                  className="p-5 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 transition-all flex flex-col justify-between group space-y-3"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-neutral-400 group-hover:text-amber-600 transition-colors">
@@ -3489,7 +3489,7 @@ func main() {
             </div>
 
             {/* Final Project Prompt */}
-            <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2 mt-4">
+            <div className="p-5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2 mt-4">
               <span className="text-amber-400 font-bold font-mono text-xs uppercase tracking-wider block">
                 Final Capstone Project &bull; PrepSpaces Enterprise Supply Chain Network
               </span>
@@ -3591,7 +3591,7 @@ func main() {
             </Link>
             <Link
               to="/learning/blockchain/solana-rust"
-              className="w-full sm:w-auto px-5 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-mono font-bold transition-all flex items-center justify-center gap-2 group shadow-sm"
+              className="w-full sm:w-auto px-5 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-mono font-bold transition-all flex items-center justify-center gap-2 group"
             >
               <span>Next: Module 23 (Solana Development with Rust)</span>
               <ArrowRight className="w-4 h-4 text-amber-400 group-hover:translate-x-1 transition-transform" />

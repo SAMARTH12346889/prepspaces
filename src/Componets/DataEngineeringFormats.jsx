@@ -515,13 +515,13 @@ export default function DataEngineeringFormats() {
   }, [selectedAnswers]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-orange-500 selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-[#111111] selection:text-white overflow-x-hidden">
       {/* Universal Module Navigation */}
       <ModuleNav track="data-engineering" currentModuleId="data-formats" />
 
       {/* Mode & Switcher Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-xl p-2.5 sm:p-3 shadow-2xs">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
             <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
@@ -530,7 +530,7 @@ export default function DataEngineeringFormats() {
                 onClick={() => setActiveTab("curriculum")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "curriculum"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -541,7 +541,7 @@ export default function DataEngineeringFormats() {
                 onClick={() => setActiveTab("workbench")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "workbench"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -551,7 +551,7 @@ export default function DataEngineeringFormats() {
           </div>
 
           <div className="hidden md:flex items-center gap-2 text-xs font-mono text-neutral-500 pr-1">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] animate-pulse" />
             <span>Module 6 · Data Formats & Integration</span>
           </div>
         </div>
@@ -578,80 +578,80 @@ export default function DataEngineeringFormats() {
         ) : (
           <div className="space-y-8">
             {/* Workbench Navigation Pills */}
-            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-2xl border border-[#D4D4D8]/70">
+            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-xl border border-[#D4D4D8]/70">
               <button
                 onClick={() => setActiveWorkbench("formats_comparator")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "formats_comparator"
-                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    ? "bg-white text-[#111111] border border-[#D4D4D8]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Binary size={14} className="text-orange-600" />
+                <Binary size={14} className="text-[#C2410C]" />
                 <span>1. Formats & Serialization</span>
               </button>
               <button
                 onClick={() => setActiveWorkbench("columnar_storage")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "columnar_storage"
-                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    ? "bg-white text-[#111111] border border-[#D4D4D8]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <HardDrive size={14} className="text-orange-600" />
+                <HardDrive size={14} className="text-[#C2410C]" />
                 <span>2. Parquet vs Row & Compression</span>
               </button>
               <button
                 onClick={() => setActiveWorkbench("schema_registry")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "schema_registry"
-                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    ? "bg-white text-[#111111] border border-[#D4D4D8]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <GitBranch size={14} className="text-orange-600" />
+                <GitBranch size={14} className="text-[#C2410C]" />
                 <span>3. Avro Schema Evolution</span>
               </button>
               <button
                 onClick={() => setActiveWorkbench("api_pagination")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "api_pagination"
-                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    ? "bg-white text-[#111111] border border-[#D4D4D8]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Globe size={14} className="text-orange-600" />
+                <Globe size={14} className="text-[#C2410C]" />
                 <span>4. REST Pagination & Throttling</span>
               </button>
               <button
                 onClick={() => setActiveWorkbench("webhook_idempotency")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "webhook_idempotency"
-                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    ? "bg-white text-[#111111] border border-[#D4D4D8]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <ShieldCheck size={14} className="text-orange-600" />
+                <ShieldCheck size={14} className="text-[#C2410C]" />
                 <span>5. Webhooks & Idempotency</span>
               </button>
               <button
                 onClick={() => setActiveWorkbench("contracts_quiz")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "contracts_quiz"
-                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    ? "bg-white text-[#111111] border border-[#D4D4D8]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <FileCode size={14} className="text-orange-600" />
+                <FileCode size={14} className="text-[#C2410C]" />
                 <span>6. Contracts & Assessment</span>
               </button>
             </div>
 
             {/* WORKBENCH 1: Formats & Serialization Comparator */}
             {activeWorkbench === "formats_comparator" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 1 · Data Formats & Encodings
                   </div>
                   <h2 className="text-2xl font-bold text-[#111111]">Multi-Format Serialization & Size Comparator</h2>
@@ -668,7 +668,7 @@ export default function DataEngineeringFormats() {
                       onClick={() => setSelectedFormat(key)}
                       className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         selectedFormat === key
-                          ? "bg-[#111111] text-white shadow-xs"
+                          ? "bg-[#111111] text-white"
                           : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
@@ -687,7 +687,7 @@ export default function DataEngineeringFormats() {
                     </div>
                     <div className="text-right">
                       <span className="text-xs font-mono text-neutral-400 uppercase">Serialized Wire Size</span>
-                      <div className="text-2xl font-black text-orange-600 font-mono">
+                      <div className="text-2xl font-black text-[#C2410C] font-mono">
                         {formatRepresentations[selectedFormat].bytes} bytes
                       </div>
                       <span className="text-[11px] font-mono text-[#6B6B6B]">Schema: {formatRepresentations[selectedFormat].schema}</span>
@@ -709,9 +709,9 @@ export default function DataEngineeringFormats() {
 
             {/* WORKBENCH 2: Columnar Storage & Compression */}
             {activeWorkbench === "columnar_storage" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 2 · Storage Layouts
                   </div>
                   <h2 className="text-2xl font-bold text-[#111111]">Row-Oriented vs. Columnar (Parquet/ORC) Query & Compression Simulator</h2>
@@ -782,7 +782,7 @@ export default function DataEngineeringFormats() {
                   </div>
                   <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                     <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Compression Ratio</span>
-                    <div className="text-2xl font-black text-orange-600 mt-1">{storageMetrics.compressionRatio}:1</div>
+                    <div className="text-2xl font-black text-[#C2410C] mt-1">{storageMetrics.compressionRatio}:1</div>
                     <span className="text-[10px] text-[#6B6B6B]">{selectedCompression.toUpperCase()} Codec</span>
                   </div>
                   <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
@@ -798,9 +798,9 @@ export default function DataEngineeringFormats() {
 
             {/* WORKBENCH 3: Avro & Schema Registry Evolution */}
             {activeWorkbench === "schema_registry" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 3 · Schema Governance
                   </div>
                   <h2 className="text-2xl font-bold text-[#111111]">Apache Avro & Confluent Schema Registry Simulator</h2>
@@ -878,9 +878,9 @@ export default function DataEngineeringFormats() {
 
             {/* WORKBENCH 4: REST API Pagination & Throttling */}
             {activeWorkbench === "api_pagination" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 4 · API Ingestion
                   </div>
                   <h2 className="text-2xl font-bold text-[#111111]">REST API Pagination, Rate Limiting & Backoff Simulator</h2>
@@ -912,7 +912,7 @@ export default function DataEngineeringFormats() {
                   <div className="flex items-center gap-3">
                     <button
                       onClick={handleFetchPage}
-                      className="px-4 py-2 bg-[#FF6B2C] hover:bg-[#C2410C] text-white text-xs font-bold rounded-lg transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 bg-[#111111] hover:bg-[#C2410C] text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <Play size={12} />
                       <span>Fetch Next Page (100 Records)</span>
@@ -937,7 +937,7 @@ export default function DataEngineeringFormats() {
                   </div>
                   <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                     <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Rate Limit Tokens</span>
-                    <div className="text-2xl font-black text-orange-600 mt-1">{rateLimitTokens} / 5</div>
+                    <div className="text-2xl font-black text-[#C2410C] mt-1">{rateLimitTokens} / 5</div>
                     <span className="text-[10px] text-[#6B6B6B]">Tokens left in bucket</span>
                   </div>
                   <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
@@ -973,9 +973,9 @@ export default function DataEngineeringFormats() {
 
             {/* WORKBENCH 5: Webhooks & Idempotency Lab */}
             {activeWorkbench === "webhook_idempotency" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 5 · Event-Driven Architecture
                   </div>
                   <h2 className="text-2xl font-bold text-[#111111]">Webhook Receiver, HMAC-SHA256 & Idempotency Lab</h2>
@@ -996,7 +996,7 @@ export default function DataEngineeringFormats() {
                     />
                     <button
                       onClick={handleProcessWebhook}
-                      className="w-full py-2.5 bg-[#FF6B2C] hover:bg-[#C2410C] text-white text-xs font-bold rounded-xl transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full py-2.5 bg-[#111111] hover:bg-[#C2410C] text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <ShieldCheck size={14} />
                       <span>Post Webhook Event to Receiver Endpoint</span>
@@ -1039,9 +1039,9 @@ export default function DataEngineeringFormats() {
             {activeWorkbench === "contracts_quiz" && (
               <div className="space-y-8">
                 {/* Data Contract Sandbox */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                   <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                       Part A · Data Contract Validator
                     </div>
                     <h2 className="text-2xl font-bold text-[#111111]">Producer-Consumer Data Contract Validation Engine</h2>
@@ -1053,14 +1053,14 @@ export default function DataEngineeringFormats() {
                   <div className="flex flex-wrap gap-3">
                     <button
                       onClick={() => handleValidateContract(true)}
-                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <CheckCircle2 size={14} />
                       <span>Validate Conforming Payload</span>
                     </button>
                     <button
                       onClick={() => handleValidateContract(false)}
-                      className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <AlertTriangle size={14} />
                       <span>Test Violating Payload (Negative Amount & Invalid Enum)</span>
@@ -1086,10 +1086,10 @@ export default function DataEngineeringFormats() {
                 </div>
 
                 {/* 15-Question Comprehensive Assessment */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                         Part B · Mastery Assessment
                       </div>
                       <h2 className="text-2xl font-bold text-[#111111]">Module 6: Data Formats & Integration Quiz (15 Questions)</h2>
@@ -1126,7 +1126,7 @@ export default function DataEngineeringFormats() {
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                             {q.options.map((opt, optIdx) => {
                               const isSelected = userChoice === optIdx;
-                              let btnClass = "border-[#E5E5E5] bg-white text-[#111111] hover:border-orange-300";
+                              let btnClass = "border-[#E5E5E5] bg-white text-[#111111] hover:border-[#D4D4D8]";
 
                               if (isAnswered) {
                                 if (optIdx === q.correct) {

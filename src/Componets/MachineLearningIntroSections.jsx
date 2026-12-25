@@ -5,9 +5,9 @@ export default function MachineLearningIntroSections() {
   return (
     <div className="space-y-10">
       {/* MODULE OVERVIEW & ROADMAP */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Phase 1 &mdash; Data Science &amp; Machine Learning Preparation
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Module 01</span>
@@ -16,7 +16,7 @@ export default function MachineLearningIntroSections() {
           Module 1: Machine Learning Environment &amp; Workflow
         </h2>
         <div className="space-y-3 text-[#555555] leading-relaxed text-sm sm:text-base">
-          <div className="p-3 rounded-lg bg-orange-50/70 border border-orange-200/80 text-xs text-[#111111]">
+          <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111]">
             <strong>Connection with the AI Engineering course:</strong> Python fundamentals and general ML concepts are already covered in AI Engineering &mdash; Module 1 and Module 3. This module references those foundations rather than repeating them, centering directly on configuring, structuring, and operating an enterprise-grade, reproducible machine learning development environment.
           </div>
           <h3 className="text-lg font-bold text-[#111111] mt-4 mb-2">Module overview</h3>
@@ -29,35 +29,35 @@ export default function MachineLearningIntroSections() {
           <h3 className="text-lg font-bold text-[#111111] mt-4 mb-2">Learning outcomes</h3>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#555555] font-medium">
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Configure a Python-based machine learning environment.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Choose between local development, Jupyter Notebook, and Google Colab.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Organize an ML project using a maintainable directory structure.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Work with CSV, JSON, and Parquet datasets.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Understand the roles of commonly used ML libraries.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Explain how Scikit-learn organizes model training and prediction.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Follow a complete, repeatable ML experiment workflow.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Control randomness and record experiment configurations for reproducibility.</span>
             </li>
           </ul>
@@ -65,7 +65,7 @@ export default function MachineLearningIntroSections() {
       </section>
 
       {/* SECTION 1: ML DEVELOPMENT ENVIRONMENT */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 1
@@ -153,7 +153,7 @@ export default function MachineLearningIntroSections() {
       </section>
 
       {/* SECTION 2: PYTHON ENVIRONMENT SETUP */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 2
@@ -184,15 +184,15 @@ python -m venv .venv`}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 <span className="text-xs font-bold text-[#555555] block mb-1">Windows (Cmd)</span>
-                <code className="text-xs font-mono text-orange-700">.venv\Scripts\activate</code>
+                <code className="text-xs font-mono text-[#C2410C]">.venv\Scripts\activate</code>
               </div>
               <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 <span className="text-xs font-bold text-[#555555] block mb-1">Windows (PowerShell)</span>
-                <code className="text-xs font-mono text-orange-700">.venv\Scripts\Activate.ps1</code>
+                <code className="text-xs font-mono text-[#C2410C]">.venv\Scripts\Activate.ps1</code>
               </div>
               <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 <span className="text-xs font-bold text-[#555555] block mb-1">Linux / macOS</span>
-                <code className="text-xs font-mono text-orange-700">source .venv/bin/activate</code>
+                <code className="text-xs font-mono text-[#C2410C]">source .venv/bin/activate</code>
               </div>
             </div>
           </div>
@@ -234,7 +234,7 @@ print("Matplotlib:", matplotlib.__version__)`}
       </section>
 
       {/* SECTION 3: JUPYTER NOTEBOOK WORKFLOW */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 3
@@ -292,7 +292,7 @@ plt.show()`}
       </section>
 
       {/* SECTION 4: GOOGLE COLAB */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 4
@@ -332,7 +332,7 @@ plt.show()`}
       </section>
 
       {/* SECTION 5: ML PROJECT DIRECTORY STRUCTURE */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 5
@@ -410,7 +410,7 @@ def load_dataset(file_path: str | Path) -> pd.DataFrame:
       </section>
 
       {/* SECTION 6: DATASET FORMATS */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 6
@@ -452,7 +452,7 @@ def load_dataset(file_path: str | Path) -> pd.DataFrame:
       </section>
 
       {/* SECTION 7: ML LIBRARIES AND ECOSYSTEM */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 7
@@ -488,7 +488,7 @@ def load_dataset(file_path: str | Path) -> pd.DataFrame:
       </section>
 
       {/* SECTION 8: SCIKIT-LEARN ARCHITECTURE */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 8
@@ -506,17 +506,17 @@ def load_dataset(file_path: str | Path) -> pd.DataFrame:
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
               <div className="font-bold text-[#111111] text-sm mb-1">1. Estimators</div>
-              <p className="text-xs text-[#555555] mb-2">Learn parameters from data via <code className="text-orange-700 font-bold">fit(X, y)</code>.</p>
+              <p className="text-xs text-[#555555] mb-2">Learn parameters from data via <code className="text-[#C2410C] font-bold">fit(X, y)</code>.</p>
               <span className="text-[11px] font-mono text-[#6B6B6B]">e.g. LinearRegression, RandomForest</span>
             </div>
             <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
               <div className="font-bold text-[#111111] text-sm mb-1">2. Transformers</div>
-              <p className="text-xs text-[#555555] mb-2">Transform data via <code className="text-orange-700 font-bold">fit_transform(X)</code> &amp; <code className="text-orange-700 font-bold">transform(X)</code>.</p>
+              <p className="text-xs text-[#555555] mb-2">Transform data via <code className="text-[#C2410C] font-bold">fit_transform(X)</code> &amp; <code className="text-[#C2410C] font-bold">transform(X)</code>.</p>
               <span className="text-[11px] font-mono text-[#6B6B6B]">e.g. StandardScaler, OneHotEncoder</span>
             </div>
             <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
               <div className="font-bold text-[#111111] text-sm mb-1">3. Predictors</div>
-              <p className="text-xs text-[#555555] mb-2">Generate target predictions using <code className="text-orange-700 font-bold">predict(X)</code>.</p>
+              <p className="text-xs text-[#555555] mb-2">Generate target predictions using <code className="text-[#C2410C] font-bold">predict(X)</code>.</p>
               <span className="text-[11px] font-mono text-[#6B6B6B]">e.g. predict_proba() for classifications</span>
             </div>
           </div>
@@ -544,7 +544,7 @@ predictions = pipeline.predict(X_test)`}
       </section>
 
       {/* SECTION 9: ML EXPERIMENT WORKFLOW */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 9
@@ -558,41 +558,41 @@ predictions = pipeline.predict(X_test)`}
           <p>A complete, repeatable machine learning experiment adheres to ten distinct stages:</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
             <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700">Stage 1 &mdash; Define the Problem</span>: Specify input features, target output, problem type (Regression vs Classification), and business metric.
+              <span className="font-bold text-[#C2410C]">Stage 1 &mdash; Define the Problem</span>: Specify input features, target output, problem type (Regression vs Classification), and business metric.
             </div>
             <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700">Stage 2 &mdash; Collect &amp; Load Data</span>: Acquire source files, verify schema integrity, and load into memory.
+              <span className="font-bold text-[#C2410C]">Stage 2 &mdash; Collect &amp; Load Data</span>: Acquire source files, verify schema integrity, and load into memory.
             </div>
             <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700">Stage 3 &mdash; Explore (EDA)</span>: Check shape, inspect distributions, detect missing values, and observe correlations.
+              <span className="font-bold text-[#C2410C]">Stage 3 &mdash; Explore (EDA)</span>: Check shape, inspect distributions, detect missing values, and observe correlations.
             </div>
             <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700">Stage 4 &mdash; Prepare Dataset</span>: Imputation, categorical encoding, and feature scaling learned exclusively from training sets.
+              <span className="font-bold text-[#C2410C]">Stage 4 &mdash; Prepare Dataset</span>: Imputation, categorical encoding, and feature scaling learned exclusively from training sets.
             </div>
             <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700">Stage 5 &mdash; Split Dataset</span>: Create separate training and testing subsets using reproducible seeds (e.g. 80/20 split).
+              <span className="font-bold text-[#C2410C]">Stage 5 &mdash; Split Dataset</span>: Create separate training and testing subsets using reproducible seeds (e.g. 80/20 split).
             </div>
             <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700">Stage 6 &mdash; Select Algorithm</span>: Choose appropriate estimators (Linear Models, Decision Trees, Random Forests).
+              <span className="font-bold text-[#C2410C]">Stage 6 &mdash; Select Algorithm</span>: Choose appropriate estimators (Linear Models, Decision Trees, Random Forests).
             </div>
             <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700">Stage 7 &mdash; Train Model</span>: Execute <code className="font-mono">model.fit(X_train, y_train)</code>.
+              <span className="font-bold text-[#C2410C]">Stage 7 &mdash; Train Model</span>: Execute <code className="font-mono">model.fit(X_train, y_train)</code>.
             </div>
             <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700">Stage 8 &mdash; Evaluate Model</span>: Calculate objective test metrics (MAE, MSE, R&sup2;, Precision/Recall).
+              <span className="font-bold text-[#C2410C]">Stage 8 &mdash; Evaluate Model</span>: Calculate objective test metrics (MAE, MSE, R&sup2;, Precision/Recall).
             </div>
             <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700">Stage 9 &mdash; Save Model</span>: Serialize trained estimator or full pipeline using Joblib (<code className="font-mono">joblib.dump</code>).
+              <span className="font-bold text-[#C2410C]">Stage 9 &mdash; Save Model</span>: Serialize trained estimator or full pipeline using Joblib (<code className="font-mono">joblib.dump</code>).
             </div>
             <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700">Stage 10 &mdash; Record Experiment</span>: Document parameters, metrics, dataset version, and random state.
+              <span className="font-bold text-[#C2410C]">Stage 10 &mdash; Record Experiment</span>: Document parameters, metrics, dataset version, and random state.
             </div>
           </div>
         </div>
       </section>
 
       {/* SECTION 10: REPRODUCIBILITY & RANDOM SEEDS */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 10
@@ -636,7 +636,7 @@ np.random.seed(SEED)`}
       </section>
 
       {/* SECTION 11 & 12: PRACTICAL WORKFLOW & TROUBLESHOOTING */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 11 &amp; 12
@@ -670,7 +670,7 @@ np.random.seed(SEED)`}
       </section>
 
       {/* SECTION 15: INTERVIEW PREPARATION */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 15
@@ -703,7 +703,7 @@ np.random.seed(SEED)`}
       </section>
 
       {/* SECTION 16: MODULE SUMMARY */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 16
@@ -715,9 +715,9 @@ np.random.seed(SEED)`}
         <p className="text-[#555555] text-sm sm:text-base leading-relaxed">
           In this module, you established the foundational environment required for machine learning development: Python virtual environments, Jupyter Notebook vs Google Colab, project directory layout, dataset formats (CSV, JSON, Parquet), Scikit-learn architecture (Estimators, Transformers, Predictors, Pipelines), and experiment reproducibility.
         </p>
-        <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-between">
+        <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold text-orange-900 block uppercase tracking-wider">Next Module</span>
+            <span className="text-xs font-bold text-[#111111] block uppercase tracking-wider">Next Module</span>
             <span className="text-sm sm:text-base font-bold text-[#111111]">Module 2 &mdash; Data Collection, Data Understanding &amp; Exploratory Data Analysis</span>
           </div>
         </div>

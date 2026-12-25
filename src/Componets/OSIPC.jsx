@@ -462,7 +462,7 @@ return (
         </div>
 
         {/* Module Header Hero */}
-        <div className="bg-white rounded-xl p-6 sm:p-8 lg:p-10 border border-[#E5E5E5] shadow-xs mb-8">
+        <div className="bg-white rounded-xl p-6 sm:p-8 lg:p-10 border border-[#E5E5E5] mb-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#C2410C]/10 text-[#C2410C] font-semibold text-xs tracking-wide uppercase mb-3">
@@ -479,15 +479,15 @@ return (
 
             {/* Quick Metrics Badge Card */}
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[240px]">
-              <div className="bg-[#FAFAFA] p-3.5 rounded-2xl border border-[#E5E5E5] flex items-center justify-between">
+              <div className="bg-[#FAFAFA] p-3.5 rounded-xl border border-[#E5E5E5] flex items-center justify-between">
                 <span className="text-xs text-[#6B6B6B] font-medium">Core Primitives:</span>
                 <span className="text-xs font-bold text-[#111111]">Pipes · Sockets · SHM · Signals</span>
               </div>
-              <div className="bg-[#FAFAFA] p-3.5 rounded-2xl border border-[#E5E5E5] flex items-center justify-between">
+              <div className="bg-[#FAFAFA] p-3.5 rounded-xl border border-[#E5E5E5] flex items-center justify-between">
                 <span className="text-xs text-[#6B6B6B] font-medium">Zero-Copy Primitive:</span>
                 <span className="text-xs font-bold text-[#C2410C]">mmap(MAP_SHARED)</span>
               </div>
-              <div className="bg-[#FAFAFA] p-3.5 rounded-2xl border border-[#E5E5E5] flex items-center justify-between">
+              <div className="bg-[#FAFAFA] p-3.5 rounded-xl border border-[#E5E5E5] flex items-center justify-between">
                 <span className="text-xs text-[#6B6B6B] font-medium">Lab Project:</span>
                 <span className="text-xs font-bold text-[#111111]">Multi-Process Job Runner</span>
               </div>
@@ -514,7 +514,7 @@ return (
                   onClick={() => setActiveLesson(tab.id)}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
                     isActive
-                      ? "bg-[#C2410C] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] hover:bg-[#E5E5E5]/70 text-[#555555]"
                   }`}
                 >
@@ -531,9 +531,9 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "fundamentals" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <Boxes size={22} />
                 </div>
                 <div>
@@ -552,7 +552,7 @@ return (
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 not-prose">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <h3 className="font-semibold text-[#111111] flex items-center gap-2 mb-2">
                       <Repeat size={16} className="text-[#C2410C]" />
                       1. Data Exchange Problem
@@ -561,7 +561,7 @@ return (
                       How does one process physically transfer task requests, payloads, or computation results to another? Involves choosing between byte streams, message packets, or shared physical memory regions.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <h3 className="font-semibold text-[#111111] flex items-center gap-2 mb-2">
                       <Lock size={16} className="text-[#C2410C]" />
                       2. Synchronization Problem
@@ -574,21 +574,21 @@ return (
 
                 <h3 className="text-lg font-bold text-[#111111] mt-6">Core Communication Models</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose">
-                  <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">Byte Streams</span>
                     <h4 className="font-bold text-[#111111] mt-1">Pipes & Stream Sockets</h4>
                     <p className="text-xs text-[#555555] mt-2">
                       Continuous sequence of bytes. No boundaries preserved. Two 100-byte writes can be read as a single 200-byte chunk. Applications must implement framing.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">Message-Based</span>
                     <h4 className="font-bold text-[#111111] mt-1">POSIX MQ & Datagrams</h4>
                     <p className="text-xs text-[#555555] mt-2">
                       Preserves individual message packets. A 100-byte message written requires a 100-byte read. Can include message priorities and metadata.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">Shared Memory</span>
                     <h4 className="font-bold text-[#111111] mt-1">POSIX shm_open + mmap</h4>
                     <p className="text-xs text-[#555555] mt-2">
@@ -600,7 +600,7 @@ return (
             </div>
 
             {/* Interactive Decision Matrix */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
                 <Sliders size={20} className="text-[#C2410C]" />
                 Interactive IPC Mechanism Selector & Trade-Off Matrix
@@ -621,9 +621,9 @@ return (
                   <button
                     key={item.id}
                     onClick={() => setSelectedIpc(item.id)}
-                    className={`p-3 rounded-2xl text-xs font-semibold text-center transition-all ${
+                    className={`p-3 rounded-xl text-xs font-semibold text-center transition-all ${
                       selectedIpc === item.id
-                        ? "bg-[#C2410C] text-white shadow-xs"
+                        ? "bg-[#111111] text-white"
                         : "bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                     }`}
                   >
@@ -632,7 +632,7 @@ return (
                 ))}
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+              <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                   <div>
                     <h4 className="text-base font-bold text-[#111111]">{ipcSpecs.name}</h4>
@@ -682,9 +682,9 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "pipes" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <GitBranch size={22} />
                 </div>
                 <div>
@@ -710,7 +710,7 @@ return (
                   When a process calls <code>fork()</code>, the child inherits duplicate descriptors referring to the exact same open pipe description in the kernel. For reliable communication, each process must close the unused descriptor end.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto relative">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto relative">
                   <button
                     onClick={() =>
                       copyToClipboard(
@@ -741,7 +741,7 @@ waitpid(pid, NULL, 0);`}</pre>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 not-prose">
-                  <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+                  <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
                     <h4 className="font-bold text-amber-900 flex items-center gap-2 mb-1">
                       <AlertTriangle size={16} />
                       Broken Pipe (SIGPIPE & EPIPE)
@@ -750,7 +750,7 @@ waitpid(pid, NULL, 0);`}</pre>
                       If a process attempts to write to a pipe whose read ends have all been closed, the kernel raises a <code>SIGPIPE</code> signal. The default action is process termination! If caught or ignored, <code>write()</code> returns <code>-1</code> with <code>errno = EPIPE</code>.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA]/70 border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA]/70 border border-[#E5E5E5]">
                     <h4 className="font-bold text-[#111111] flex items-center gap-2 mb-1">
                       <Zap size={16} />
                       Atomic Writes (PIPE_BUF = 4096B)
@@ -764,7 +764,7 @@ waitpid(pid, NULL, 0);`}</pre>
             </div>
 
             {/* SIMULATOR 1: Pipe & Buffer Dynamics Simulator */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
                 <Activity size={20} className="text-[#C2410C]" />
                 Interactive Pipe & Kernel Buffer Dynamics Simulator
@@ -775,7 +775,7 @@ waitpid(pid, NULL, 0);`}</pre>
 
               {/* Status Banner */}
               <div
-                className={`p-4 rounded-2xl mb-6 text-xs sm:text-sm font-medium border transition-colors ${
+                className={`p-4 rounded-xl mb-6 text-xs sm:text-sm font-medium border transition-colors ${
                   lastOpStatus.includes("CRASH") || lastOpStatus.includes("PIPE FULL")
                     ? "bg-red-50 text-red-800 border-red-200"
                     : lastOpStatus.includes("EOF")
@@ -787,7 +787,7 @@ waitpid(pid, NULL, 0);`}</pre>
               </div>
 
               {/* Buffer Visualization */}
-              <div className="mb-6 p-5 rounded-2xl bg-[#111111] text-white">
+              <div className="mb-6 p-5 rounded-xl bg-[#111111] text-white">
                 <div className="flex justify-between items-center text-xs text-neutral-400 mb-2">
                   <span>Kernel Pipe Buffer Occupancy</span>
                   <span className="font-mono">
@@ -818,7 +818,7 @@ waitpid(pid, NULL, 0);`}</pre>
               {/* Interactive Controls Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Producer Controls */}
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-bold text-[#111111] text-sm flex items-center gap-1.5">
                       <Power size={14} className={writeEndOpen ? "text-emerald-500" : "text-neutral-400"} />
@@ -859,7 +859,7 @@ waitpid(pid, NULL, 0);`}</pre>
                 </div>
 
                 {/* Consumer Controls */}
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-bold text-[#111111] text-sm flex items-center gap-1.5">
                       <Power size={14} className={readEndOpen ? "text-emerald-500" : "text-neutral-400"} />
@@ -918,9 +918,9 @@ waitpid(pid, NULL, 0);`}</pre>
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "sockets" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <Network size={22} />
                 </div>
                 <div>
@@ -944,7 +944,7 @@ waitpid(pid, NULL, 0);`}</pre>
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 not-prose">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <h4 className="font-bold text-[#111111] flex items-center gap-2 mb-1">
                       <ShieldCheck size={16} className="text-[#C2410C]" />
                       Superpower: Passing Open FDs (SCM_RIGHTS)
@@ -953,7 +953,7 @@ waitpid(pid, NULL, 0);`}</pre>
                       Unix sockets can transfer open file descriptors between unrelated processes via <code>sendmsg()</code> with <code>SCM_RIGHTS</code>! A privileged master process can bind port 80/443 and hand open socket descriptors down to unprivileged worker processes.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <h4 className="font-bold text-[#111111] flex items-center gap-2 mb-1">
                       <Lock size={16} className="text-[#C2410C]" />
                       Peer Credentials (SO_PEERCRED)
@@ -970,19 +970,19 @@ waitpid(pid, NULL, 0);`}</pre>
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose">
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C]">1. Length-Prefixed</span>
                     <p className="text-xs text-[#555555] mt-1">
                       First 4 bytes specify message length $N$. Receiver reads 4 bytes, then loops until exactly $N$ payload bytes arrive.
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C]">2. Delimiter-Terminated</span>
                     <p className="text-xs text-[#555555] mt-1">
                       Messages end with <code>\n</code> or <code>\0</code> (e.g. JSON Lines). Receiver buffers incoming bytes until delimiter appears.
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C]">3. Fixed-Size Headers</span>
                     <p className="text-xs text-[#555555] mt-1">
                       Every packet has a fixed struct header (e.g. 32 bytes) containing magic, opcode, and variable-length payload size.
@@ -999,9 +999,9 @@ waitpid(pid, NULL, 0);`}</pre>
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "shm" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <Database size={22} />
                 </div>
                 <div>
@@ -1027,7 +1027,7 @@ waitpid(pid, NULL, 0);`}</pre>
                   <li>Clean up: <code>munmap()</code>, <code>close(fd)</code>, and <code>shm_unlink("/ps_shm")</code>.</li>
                 </ol>
 
-                <div className="p-4 rounded-2xl bg-red-50/70 border border-red-200 not-prose my-4">
+                <div className="p-4 rounded-xl bg-red-50/70 border border-red-200 not-prose my-4">
                   <h4 className="font-bold text-red-900 flex items-center gap-2 mb-1">
                     <AlertOctagon size={16} />
                     The Synchronization Trap: Default Mutexes Do NOT Work Across Processes!
@@ -1040,7 +1040,7 @@ waitpid(pid, NULL, 0);`}</pre>
             </div>
 
             {/* SIMULATOR 3: Shared Memory & Process-Shared Mutex Race Simulator */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
                 <Zap size={20} className="text-[#C2410C]" />
                 Shared Memory & Process-Shared Mutex Race Simulator
@@ -1049,7 +1049,7 @@ waitpid(pid, NULL, 0);`}</pre>
                 Process A and Process B concurrently increment a shared counter in POSIX shared memory. Toggle the <code>PTHREAD_PROCESS_SHARED</code> mutex to observe a race condition vs serialized atomicity.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
                 <div className="flex items-center gap-3">
                   <span className="text-xs sm:text-sm font-semibold text-[#111111]">
                     POSIX Process-Shared Mutex:
@@ -1067,7 +1067,7 @@ waitpid(pid, NULL, 0);`}</pre>
                 <button
                   onClick={runRaceSimulation}
                   disabled={isSimulatingRace}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-xs sm:text-sm transition-colors shadow-xs disabled:opacity-50"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-xs sm:text-sm transition-colors disabled:opacity-50"
                 >
                   <Play size={15} />
                   <span>Execute Concurrent Increments</span>
@@ -1076,7 +1076,7 @@ waitpid(pid, NULL, 0);`}</pre>
 
               {/* Memory State Visualizer */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA]/60 border border-[#E5E5E5] text-center">
+                <div className="p-4 rounded-xl bg-[#FAFAFA]/60 border border-[#E5E5E5] text-center">
                   <span className="text-xs font-semibold text-[#111111] uppercase">Process A (Worker 1)</span>
                   <div className="text-2xl font-mono font-bold text-[#111111] mt-2">
                     {procAVal !== null ? `Val = ${procAVal}` : "Idle"}
@@ -1084,7 +1084,7 @@ waitpid(pid, NULL, 0);`}</pre>
                   <span className="text-[11px] text-[#111111] mt-1 block">Executes: counter++</span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FFF4EE]/60 border border-[#FFD4C0] text-center">
+                <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-center">
                   <span className="text-xs font-semibold text-[#C2410C] uppercase">Process B (Worker 2)</span>
                   <div className="text-2xl font-mono font-bold text-[#9A3412] mt-2">
                     {procBVal !== null ? `Val = ${procBVal}` : "Idle"}
@@ -1092,7 +1092,7 @@ waitpid(pid, NULL, 0);`}</pre>
                   <span className="text-[11px] text-[#C2410C] mt-1 block">Executes: counter++</span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#111111] text-white text-center">
+                <div className="p-4 rounded-xl bg-[#111111] text-white text-center">
                   <span className="text-xs font-semibold text-neutral-400 uppercase">Shared Memory Counter</span>
                   <div className="text-3xl font-mono font-bold text-amber-400 mt-1">
                     {shmCounter}
@@ -1105,7 +1105,7 @@ waitpid(pid, NULL, 0);`}</pre>
 
               {/* Execution Trace Log */}
               {raceLog.length > 0 && (
-                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-1.5 border border-[#111111]">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-1.5 border border-[#111111]">
                   <span className="text-neutral-400 text-[11px] font-sans font-semibold uppercase tracking-wider block mb-2">
                     Interleaved Execution Trace:
                   </span>
@@ -1134,9 +1134,9 @@ waitpid(pid, NULL, 0);`}</pre>
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "signals" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <Bell size={22} />
                 </div>
                 <div>
@@ -1204,7 +1204,7 @@ waitpid(pid, NULL, 0);`}</pre>
                   Signal handlers can interrupt execution at any instruction. Calling non-reentrant functions like <code>printf()</code>, <code>malloc()</code>, or mutex lock inside a signal handler is dangerous and leads to immediate deadlocks. The canonical, safe pattern uses <code>volatile sig_atomic_t</code>:
                 </p>
 
-                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto relative">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto relative">
                   <pre>{`static volatile sig_atomic_t stop_requested = 0;
 
 static void handle_shutdown(int signo) {
@@ -1230,7 +1230,7 @@ int main(void) {
             </div>
 
             {/* SIMULATOR 4: Signal Delivery & Graceful Worker Shutdown Ladder */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
                 <Power size={20} className="text-[#C2410C]" />
                 Signal Delivery & Graceful Worker Shutdown Ladder
@@ -1249,9 +1249,9 @@ int main(void) {
                 ].map((s) => (
                   <div
                     key={s.step}
-                    className={`p-3 rounded-2xl text-center text-xs font-semibold border ${
+                    className={`p-3 rounded-xl text-center text-xs font-semibold border ${
                       shutdownStep >= s.step
-                        ? "bg-[#C2410C] text-white border-[#C2410C]"
+                        ? "bg-[#111111] text-white border-[#C2410C]"
                         : "bg-[#FAFAFA] text-[#6B6B6B] border-[#E5E5E5]"
                     }`}
                   >
@@ -1265,7 +1265,7 @@ int main(void) {
                 {workerStates.map((w) => (
                   <div
                     key={w.id}
-                    className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                    className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                   >
                     <div className="flex items-center gap-2.5">
                       <div
@@ -1296,7 +1296,7 @@ int main(void) {
                             : w.state === "TERMINATED_CLEAN"
                             ? "bg-[#F4F4F5] text-[#111111]"
                             : w.state === "KILLED_SIGKILL"
-                            ? "bg-[#FFF4EE] text-[#C2410C]"
+                            ? "bg-[#F4F4F5] text-[#C2410C]"
                             : "bg-[#E5E5E5] text-[#555555]"
                         }`}
                       >
@@ -1312,7 +1312,7 @@ int main(void) {
                 <button
                   onClick={advanceShutdownLadder}
                   disabled={shutdownStep >= 4}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-xs sm:text-sm transition-colors shadow-xs disabled:opacity-40"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-xs sm:text-sm transition-colors disabled:opacity-40"
                 >
                   <SkipForward size={16} />
                   <span>
@@ -1337,7 +1337,7 @@ int main(void) {
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-300 font-mono text-xs space-y-1 max-h-40 overflow-y-auto">
+              <div className="p-4 rounded-xl bg-[#111111] text-neutral-300 font-mono text-xs space-y-1 max-h-40 overflow-y-auto">
                 {shutdownLog.map((log, i) => (
                   <div key={i}>{log}</div>
                 ))}
@@ -1351,9 +1351,9 @@ int main(void) {
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "performance" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <Gauge size={22} />
                 </div>
                 <div>
@@ -1372,19 +1372,19 @@ int main(void) {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 not-prose my-4">
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C]">1. Mean Latency</span>
                     <p className="text-xs text-[#555555] mt-1">Round-trip time from job submission to result arrival.</p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C]">2. Tail Latency (p99)</span>
                     <p className="text-xs text-[#555555] mt-1">99th percentile delays caused by queue backlog surges.</p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C]">3. Throughput (MB/s)</span>
                     <p className="text-xs text-[#555555] mt-1">Total volume of serialized payload moved per second.</p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C]">4. Message Rate (msg/s)</span>
                     <p className="text-xs text-[#555555] mt-1">Number of discrete job packets dispatched and processed per second.</p>
                   </div>
@@ -1396,19 +1396,19 @@ int main(void) {
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <h4 className="font-semibold text-[#111111] text-xs sm:text-sm">Block the Producer</h4>
                     <p className="text-xs text-[#555555] mt-1">
                       Natural kernel pipe/socket behavior. When the 64 KB buffer fills, <code>write()</code> sleeps until consumer reads space.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <h4 className="font-semibold text-[#111111] text-xs sm:text-sm">Reject Fast (Fail Fast)</h4>
                     <p className="text-xs text-[#555555] mt-1">
                       Return <code>EAGAIN</code> or HTTP 429 Too Many Requests immediately, allowing client to retry with exponential backoff.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <h4 className="font-semibold text-[#111111] text-xs sm:text-sm">Drop Low Priority</h4>
                     <p className="text-xs text-[#555555] mt-1">
                       For streaming analytics or telemetry: discard oldest non-essential items to preserve real-time responsiveness.
@@ -1416,7 +1416,7 @@ int main(void) {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 not-prose my-4">
+                <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 not-prose my-4">
                   <h4 className="font-bold text-amber-900 flex items-center gap-2 mb-1">
                     <AlertTriangle size={16} />
                     Classic Deadlock: Full-Buffer Write/Write Race
@@ -1435,9 +1435,9 @@ int main(void) {
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "lab" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <Terminal size={22} />
                 </div>
                 <div>
@@ -1456,7 +1456,7 @@ int main(void) {
                 </p>
 
                 <h3 className="text-lg font-bold text-[#111111] mt-6">Production Python Script: <code>worker_system.py</code></h3>
-                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto relative not-prose">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto relative not-prose">
                   <button
                     onClick={() =>
                       copyToClipboard(
@@ -1635,14 +1635,14 @@ if __name__ == "__main__":
 
                 <h3 className="text-lg font-bold text-[#111111] mt-6">Linux System Inspection Commands</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-mono font-bold text-[#C2410C]">ps --forest</span>
                     <h4 className="font-semibold text-[#111111] text-sm mt-1">Inspect Process Tree</h4>
                     <p className="text-xs text-[#555555] mt-1">
                       <code>ps -eo pid,ppid,stat,comm --forest</code> reveals the supervisor-to-worker child hierarchy and detects any zombie (<code>Z</code>) states.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-mono font-bold text-[#C2410C]">strace -f -e trace=process,read,write,close</span>
                     <h4 className="font-semibold text-[#111111] text-sm mt-1">Trace IPC Syscalls</h4>
                     <p className="text-xs text-[#555555] mt-1">
@@ -1660,10 +1660,10 @@ if __name__ == "__main__":
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "quiz" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                  <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                     <Award size={22} />
                   </div>
                   <div>
@@ -1678,7 +1678,7 @@ if __name__ == "__main__":
 
                 <div className="flex items-center gap-3">
                   {isSubmitted && (
-                    <div className="px-4 py-2 rounded-2xl bg-orange-50 border border-orange-200 text-[#C2410C] font-bold text-sm">
+                    <div className="px-4 py-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#C2410C] font-bold text-sm">
                       Score: {calculateScore()} / {quizQuestions.length} ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                     </div>
                   )}
@@ -1691,7 +1691,7 @@ if __name__ == "__main__":
                         setIsSubmitted(true);
                       }
                     }}
-                    className="px-5 py-2.5 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-xs sm:text-sm transition-colors shadow-xs"
+                    className="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-xs sm:text-sm transition-colors"
                   >
                     {isSubmitted ? "Retake Quiz" : "Submit Answers"}
                   </button>
@@ -1705,7 +1705,7 @@ if __name__ == "__main__":
                   return (
                     <div
                       key={q.id}
-                      className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]"
+                      className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]"
                     >
                       <h3 className="font-semibold text-[#111111] text-sm sm:text-base mb-3">
                         {idx + 1}. {q.question}
@@ -1755,7 +1755,7 @@ if __name__ == "__main__":
             </div>
 
             {/* Mastery Checklist */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
@@ -1791,13 +1791,13 @@ if __name__ == "__main__":
                   <div
                     key={item.key}
                     onClick={() => toggleChecklistItem(item.key)}
-                    className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-center gap-3 cursor-pointer hover:bg-[#F4F4F5] transition-colors"
+                    className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-center gap-3 cursor-pointer hover:bg-[#F4F4F5] transition-colors"
                   >
                     <input
                       type="checkbox"
                       checked={checklist[item.key]}
                       onChange={() => {}}
-                      className="w-4 h-4 text-[#C2410C] rounded-md focus:ring-orange-500 cursor-pointer"
+                      className="w-4 h-4 text-[#C2410C] rounded-md focus:ring-[#111111]/15 cursor-pointer"
                     />
                     <span className={`text-xs sm:text-sm ${checklist[item.key] ? "text-[#111111] font-medium" : "text-[#6B6B6B] line-through"}`}>
                       {item.label}
@@ -1813,7 +1813,7 @@ if __name__ == "__main__":
         <div className="module-footer-nav mt-12 pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/storage")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 14 (Storage Architecture & I/O)</span>
@@ -1821,7 +1821,7 @@ if __name__ == "__main__":
 
           <button
             onClick={() => navigate("/learning/os/crash-consistency")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors"
           >
             <span>Next: Module 16 (Crash Consistency & Durability)</span>
             <ArrowRight size={16} />

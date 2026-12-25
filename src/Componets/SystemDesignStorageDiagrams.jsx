@@ -102,18 +102,18 @@ export function StorageHierarchyDiagram() {
       accessPattern: "HTTP REST API (GET, PUT, Multipart)",
       useCase: "Modern Data Lakes, analytical Parquet tables, user media, backups",
       icon: Boxes,
-      color: "border-orange-300 bg-orange-50 text-orange-900",
-      accent: "bg-orange-600",
+      color: "border-[#E5E5E5] bg-[#F4F4F5] text-[#111111]",
+      accent: "bg-[#111111]",
     },
   };
 
   const active = tiers[selectedTier];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 1
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -128,7 +128,7 @@ export function StorageHierarchyDiagram() {
               onClick={() => setSelectedTier(key)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
                 selectedTier === key
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -145,8 +145,8 @@ export function StorageHierarchyDiagram() {
             onClick={() => setSelectedTier("l1")}
             className={`p-2 rounded-lg border transition cursor-pointer text-center font-bold ${
               selectedTier === "l1"
-                ? "border-[#FF6B2C] bg-[#FF6B2C] text-white shadow-sm"
-                : "border-[#FFD4C0] bg-[#FFF4EE] text-[#C2410C] hover:bg-[#FFF4EE]"
+                ? "border-[#111111] bg-[#111111] text-white"
+                : "border-[#E5E5E5] bg-[#F4F4F5] text-[#C2410C] hover:bg-[#F4F4F5]"
             }`}
           >
             CPU L1/L2 Cache (0.5 ns, ~$500/GB)
@@ -155,7 +155,7 @@ export function StorageHierarchyDiagram() {
             onClick={() => setSelectedTier("ram")}
             className={`p-2 rounded-lg border transition cursor-pointer text-center font-bold ${
               selectedTier === "ram"
-                ? "border-[#3F3F46] bg-[#3F3F46] text-white shadow-sm"
+                ? "border-[#3F3F46] bg-[#3F3F46] text-white"
                 : "border-[#E5E5E5] bg-[#FAFAFA] text-[#111111] hover:bg-[#F4F4F5]"
             }`}
           >
@@ -165,7 +165,7 @@ export function StorageHierarchyDiagram() {
             onClick={() => setSelectedTier("nvme")}
             className={`p-2 rounded-lg border transition cursor-pointer text-center font-bold ${
               selectedTier === "nvme"
-                ? "border-emerald-500 bg-emerald-500 text-white shadow-sm"
+                ? "border-emerald-500 bg-emerald-500 text-white"
                 : "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
             }`}
           >
@@ -175,7 +175,7 @@ export function StorageHierarchyDiagram() {
             onClick={() => setSelectedTier("hdd")}
             className={`p-2 rounded-lg border transition cursor-pointer text-center font-bold ${
               selectedTier === "hdd"
-                ? "border-amber-500 bg-amber-500 text-white shadow-sm"
+                ? "border-amber-500 bg-amber-500 text-white"
                 : "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100"
             }`}
           >
@@ -185,7 +185,7 @@ export function StorageHierarchyDiagram() {
             onClick={() => setSelectedTier("dfs")}
             className={`p-2 rounded-lg border transition cursor-pointer text-center font-bold ${
               selectedTier === "dfs"
-                ? "border-cyan-500 bg-cyan-500 text-white shadow-sm"
+                ? "border-cyan-500 bg-cyan-500 text-white"
                 : "border-cyan-200 bg-cyan-50 text-cyan-800 hover:bg-cyan-100"
             }`}
           >
@@ -195,8 +195,8 @@ export function StorageHierarchyDiagram() {
             onClick={() => setSelectedTier("s3")}
             className={`p-2 rounded-lg border transition cursor-pointer text-center font-bold ${
               selectedTier === "s3"
-                ? "border-orange-500 bg-orange-500 text-white shadow-sm"
-                : "border-orange-200 bg-orange-50 text-orange-800 hover:bg-orange-100"
+                ? "border-[#111111] bg-[#111111] text-white"
+                : "border-[#E5E5E5] bg-[#F4F4F5] text-[#555555] hover:bg-[#F4F4F5]"
             }`}
           >
             Object Storage (S3/MinIO) (100 ms, ~$0.02/GB down to $0.001)
@@ -287,10 +287,10 @@ export function ObjectStorageMultipartDiagram() {
   ];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 2
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -305,7 +305,7 @@ export function ObjectStorageMultipartDiagram() {
               onClick={() => setStep(s)}
               className={`w-7 h-7 rounded-lg text-xs font-bold font-mono transition cursor-pointer ${
                 step === s
-                  ? "bg-orange-600 text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -328,7 +328,7 @@ export function ObjectStorageMultipartDiagram() {
           </div>
           <div
             className={`p-3 rounded-xl border transition ${
-              step === 1 ? "border-orange-500 bg-orange-50 text-orange-900 font-bold" : "border-[#E5E5E5] bg-[#FAFAFA] text-[#6B6B6B]"
+              step === 1 ? "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold" : "border-[#E5E5E5] bg-[#FAFAFA] text-[#6B6B6B]"
             }`}
           >
             <span className="block font-bold text-[11px]">API Gateway</span>
@@ -355,15 +355,15 @@ export function ObjectStorageMultipartDiagram() {
         </div>
 
         {/* Active Step Details */}
-        <div className="rounded-xl border border-orange-200 bg-orange-50/60 p-4 text-xs space-y-2">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs space-y-2">
           <div className="flex items-center justify-between">
-            <h5 className="font-bold text-orange-950 text-sm">{steps[step - 1].title}</h5>
-            <span className="text-[10px] font-mono text-orange-700 bg-orange-100 px-2 py-0.5 rounded-full">
+            <h5 className="font-bold text-[#111111] text-sm">{steps[step - 1].title}</h5>
+            <span className="text-[10px] font-mono text-[#555555] bg-[#F4F4F5] px-2 py-0.5 rounded-full">
               Phase {step} of 5
             </span>
           </div>
           <p className="text-[#555555] leading-relaxed text-xs">{steps[step - 1].desc}</p>
-          <div className="bg-white/80 p-2 rounded-lg border border-orange-200 font-mono text-[11px] text-orange-900">
+          <div className="bg-white p-2 rounded-lg border border-[#E5E5E5] font-mono text-[11px] text-[#111111]">
             <strong>Payload Protocol:</strong> {steps[step - 1].flow}
           </div>
         </div>
@@ -398,10 +398,10 @@ export function DistributedStorageErasureCodingDiagram() {
       : failedNodes.length <= 4;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 3
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -418,7 +418,7 @@ export function DistributedStorageErasureCodingDiagram() {
               }}
               className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
                 mode === "rep"
-                  ? "bg-white text-orange-600 shadow-xs font-bold"
+                  ? "bg-white text-[#C2410C] font-bold"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -432,7 +432,7 @@ export function DistributedStorageErasureCodingDiagram() {
               }}
               className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
                 mode === "ec"
-                  ? "bg-white text-orange-600 shadow-xs font-bold"
+                  ? "bg-white text-[#C2410C] font-bold"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -480,8 +480,8 @@ export function DistributedStorageErasureCodingDiagram() {
                   onClick={() => toggleNodeFail(node)}
                   className={`p-4 rounded-xl border cursor-pointer transition text-center ${
                     isDead
-                      ? "border-red-400 bg-red-50 text-red-900 shadow-inner"
-                      : "border-[#E5E5E5] bg-white hover:border-orange-300 shadow-xs"
+                      ? "border-red-400 bg-red-50 text-red-900"
+                      : "border-[#E5E5E5] bg-white hover:border-[#E5E5E5]"
                   }`}
                 >
                   <Server className="mx-auto mb-2" size={24} />
@@ -527,7 +527,7 @@ export function DistributedStorageErasureCodingDiagram() {
                   className={`p-2.5 rounded-xl border cursor-pointer transition text-center ${
                     isDead
                       ? "border-red-400 bg-red-50 text-red-900"
-                      : "border-[#FFD4C0] bg-[#FFF4EE]/60 hover:border-[#FF6B2C]"
+                      : "border-[#E5E5E5] bg-[#F4F4F5] hover:border-[#FF6B2C]"
                   }`}
                 >
                   <span className="text-[9px] font-mono uppercase font-bold text-[#C2410C] block">
@@ -604,10 +604,10 @@ export function SearchInvertedIndexDiagram() {
   const active = terms[selectedTerm];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 4
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -622,7 +622,7 @@ export function SearchInvertedIndexDiagram() {
               onClick={() => setSelectedTerm(term)}
               className={`px-3 py-1 rounded-lg font-mono text-[11px] font-bold transition cursor-pointer ${
                 selectedTerm === term
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -640,7 +640,7 @@ export function SearchInvertedIndexDiagram() {
           </span>
           <div className="p-3 bg-white rounded-lg border border-[#E5E5E5] font-mono text-xs">
             <span className="text-neutral-400 text-[10px] block">LOOKUP TERM:</span>
-            <strong className="text-orange-600 text-sm">&quot;{selectedTerm}&quot;</strong>
+            <strong className="text-[#C2410C] text-sm">&quot;{selectedTerm}&quot;</strong>
             <div className="mt-2 text-[11px] text-[#555555] space-y-1">
               <div>Document Frequency (DF): <strong className="text-[#111111]">{active.df} docs</strong></div>
               <div>Calculated IDF Weight: <strong className="text-[#111111]">{active.idf}</strong></div>
@@ -660,7 +660,7 @@ export function SearchInvertedIndexDiagram() {
             {active.postings.map((p) => (
               <div
                 key={p.docId}
-                className="p-3 rounded-xl border border-[#E5E5E5] bg-white flex items-center justify-between text-xs hover:border-orange-300 transition"
+                className="p-3 rounded-xl border border-[#E5E5E5] bg-white flex items-center justify-between text-xs hover:border-[#E5E5E5] transition"
               >
                 <div>
                   <div className="flex items-center gap-2">
@@ -675,7 +675,7 @@ export function SearchInvertedIndexDiagram() {
                 </div>
                 <div className="text-right">
                   <span className="text-[9px] font-mono text-neutral-400 block uppercase">BM25 Score</span>
-                  <span className="font-mono font-bold text-orange-600 text-sm">{p.score}</span>
+                  <span className="font-mono font-bold text-[#C2410C] text-sm">{p.score}</span>
                 </div>
               </div>
             ))}
@@ -723,10 +723,10 @@ export function DataPipelineLakehouseDiagram() {
   const curr = stages[activeStage];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 5
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -741,7 +741,7 @@ export function DataPipelineLakehouseDiagram() {
               onClick={() => setActiveStage(st)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold font-mono transition cursor-pointer capitalize ${
                 activeStage === st
-                  ? "bg-orange-600 text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -757,17 +757,17 @@ export function DataPipelineLakehouseDiagram() {
           <div
             onClick={() => setActiveStage("ingest")}
             className={`p-3 rounded-xl border cursor-pointer transition ${
-              activeStage === "ingest" ? "border-orange-500 bg-orange-50 font-bold" : "border-[#E5E5E5] bg-white text-[#555555]"
+              activeStage === "ingest" ? "border-[#111111] bg-[#F4F4F5] font-bold" : "border-[#E5E5E5] bg-white text-[#555555]"
             }`}
           >
-            <Radio className="mx-auto mb-1 text-orange-600" size={18} />
+            <Radio className="mx-auto mb-1 text-[#C2410C]" size={18} />
             <span className="block text-[11px]">1. Ingest (Kafka)</span>
             <span className="text-[9px] text-neutral-400">Durable Buffering</span>
           </div>
           <div
             onClick={() => setActiveStage("process")}
             className={`p-3 rounded-xl border cursor-pointer transition ${
-              activeStage === "process" ? "border-orange-500 bg-orange-50 font-bold" : "border-[#E5E5E5] bg-white text-[#555555]"
+              activeStage === "process" ? "border-[#111111] bg-[#F4F4F5] font-bold" : "border-[#E5E5E5] bg-white text-[#555555]"
             }`}
           >
             <Cpu className="mx-auto mb-1 text-[#111111]" size={18} />
@@ -777,7 +777,7 @@ export function DataPipelineLakehouseDiagram() {
           <div
             onClick={() => setActiveStage("storage")}
             className={`p-3 rounded-xl border cursor-pointer transition ${
-              activeStage === "storage" ? "border-orange-500 bg-orange-50 font-bold" : "border-[#E5E5E5] bg-white text-[#555555]"
+              activeStage === "storage" ? "border-[#111111] bg-[#F4F4F5] font-bold" : "border-[#E5E5E5] bg-white text-[#555555]"
             }`}
           >
             <Boxes className="mx-auto mb-1 text-emerald-600" size={18} />
@@ -787,7 +787,7 @@ export function DataPipelineLakehouseDiagram() {
           <div
             onClick={() => setActiveStage("query")}
             className={`p-3 rounded-xl border cursor-pointer transition ${
-              activeStage === "query" ? "border-orange-500 bg-orange-50 font-bold" : "border-[#E5E5E5] bg-white text-[#555555]"
+              activeStage === "query" ? "border-[#111111] bg-[#F4F4F5] font-bold" : "border-[#E5E5E5] bg-white text-[#555555]"
             }`}
           >
             <Search className="mx-auto mb-1 text-[#C2410C]" size={18} />

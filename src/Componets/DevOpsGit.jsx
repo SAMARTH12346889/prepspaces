@@ -442,11 +442,9 @@ $ git push --force origin staging
     return <ModuleErrorState track="devops" currentModuleId="git" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#111111] selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[130px]" />
-        <div className="absolute top-1/2 right-10 w-96 h-96 bg-amber-500/[0.04] rounded-full blur-[140px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -457,9 +455,9 @@ return (
         />
 
         {/* HERO SECTION */}
-        <div className="rounded-xl border border-[#E5E5E5]/80 bg-white/90  p-6 sm:p-10 shadow-sm mb-10">
+        <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 mb-10">
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-3">
+            <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 text-xs font-bold text-[#555555] mb-3">
               <GitPullRequest size={14} />
               <span>University-Informed Engineering Workflow & Version Control</span>
             </div>
@@ -492,9 +490,9 @@ return (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all shadow-sm ${
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all ${
                     isActive
-                      ? "bg-orange-500 text-white shadow-orange-500/20 shadow-md"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80 border border-[#E5E5E5]"
                   }`}
                 >
@@ -522,16 +520,16 @@ return (
                   <button
                     key={t.id}
                     onClick={() => setSelectedTopic(idx)}
-                    className={`w-full text-left p-4 rounded-2xl transition-all border ${
+                    className={`w-full text-left p-4 rounded-xl transition-all border ${
                       isSelected
-                        ? "bg-[#111111] text-white border-[#27272a] shadow-lg shadow-stone-900/10"
-                        : "bg-white/80 text-[#111111] border-[#E5E5E5]/80 hover:bg-white hover:border-orange-200"
+                        ? "bg-[#111111] text-white border-[#27272a] shadow-stone-900/10"
+                        : "bg-white text-[#111111] border-[#E5E5E5]/80 hover:bg-white hover:border-[#E5E5E5]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span
                         className={`font-mono text-xs font-bold ${
-                          isSelected ? "text-orange-400" : "text-[#555555]"
+                          isSelected ? "text-[#C2410C]" : "text-[#555555]"
                         }`}
                       >
                         Topic {t.number}
@@ -554,17 +552,17 @@ return (
 
             {/* RIGHT DETAIL VIEW */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-8 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#E5E5E5]">
                   <div>
-                    <span className="font-mono text-xs font-bold uppercase text-orange-600 tracking-wider">
+                    <span className="font-mono text-xs font-bold uppercase text-[#C2410C] tracking-wider">
                       Topic {currentTopic?.number}
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
                       {currentTopic?.title}
                     </h2>
                   </div>
-                  <span className="font-mono text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200 px-3 py-1 rounded-full">
+                  <span className="font-mono text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] px-3 py-1 rounded-full">
                     {currentTopic?.badge}
                   </span>
                 </div>
@@ -576,7 +574,7 @@ return (
                 {/* Subsections */}
                 <div className="mt-8 space-y-6">
                   {currentTopic?.details?.map((detail, dIdx) => (
-                    <div key={dIdx} className="border-l-2 border-orange-500 pl-4 py-1">
+                    <div key={dIdx} className="border-l-2 border-[#111111] pl-4 py-1">
                       <h3 className="text-base font-bold text-[#111111]">{detail.heading}</h3>
                       <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed whitespace-pre-line font-sans">
                         {detail.body}
@@ -589,7 +587,7 @@ return (
                 <div className="mt-8">
                   <div className="flex items-center justify-between bg-[#111111] text-neutral-300 px-4 py-2 rounded-t-xl text-xs font-mono">
                     <span className="flex items-center gap-2">
-                      <Terminal size={14} className="text-orange-400" />
+                      <Terminal size={14} className="text-[#C2410C]" />
                       Production Git CLI Reference
                     </span>
                     <span className="text-[10px] text-neutral-400">bash / zsh</span>
@@ -612,7 +610,7 @@ return (
                 <button
                   disabled={selectedTopic === topics.length - 1}
                   onClick={() => setSelectedTopic(selectedTopic + 1)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white hover:bg-orange-600 disabled:opacity-40 transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-white hover:bg-[#111111] disabled:opacity-40 transition"
                 >
                   Next Topic <ArrowRight size={14} />
                 </button>
@@ -625,9 +623,9 @@ return (
         {/* TAB 2: LAB 1 - INTERACTIVE GIT DAG & HISTORY VISUALIZER             */}
         {/* =================================================================== */}
         {activeTab === "dag-lab" && (
-          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 mb-16 space-y-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 text-xs font-bold text-[#555555] mb-2">
                 <GitCommit size={14} />
                 <span>Lab 1: Directed Acyclic Graph (DAG) Engine</span>
               </div>
@@ -642,7 +640,7 @@ return (
             </div>
 
             {/* CONTROLS TOOLBAR */}
-            <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl p-5 space-y-4">
+            <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-mono font-bold text-[#6B6B6B]">Active Branch (HEAD):</span>
@@ -653,7 +651,7 @@ return (
                         onClick={() => handleSwitchBranch(b)}
                         className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition ${
                           activeBranch === b
-                            ? "bg-orange-600 text-white shadow-sm"
+                            ? "bg-[#111111] text-white"
                             : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -678,36 +676,36 @@ return (
               <div className="flex flex-wrap gap-2 pt-2 border-t border-[#E5E5E5]">
                 <button
                   onClick={() => handleDagCommit()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111111] text-white text-xs font-mono font-bold hover:bg-[#262626] transition shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111111] text-white text-xs font-mono font-bold hover:bg-[#262626] transition"
                 >
-                  <GitCommit size={14} className="text-orange-400" />
+                  <GitCommit size={14} className="text-[#C2410C]" />
                   <span>git commit -m "..."</span>
                 </button>
                 <button
                   onClick={() => handleCreateBranch("feature/disk-check")}
                   disabled={branches.includes("feature/disk-check")}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#D4D4D8] text-[#111111] text-xs font-mono font-bold hover:bg-[#F4F4F5] disabled:opacity-40 transition shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#D4D4D8] text-[#111111] text-xs font-mono font-bold hover:bg-[#F4F4F5] disabled:opacity-40 transition"
                 >
-                  <GitBranch size={14} className="text-orange-600" />
+                  <GitBranch size={14} className="text-[#C2410C]" />
                   <span>git switch -c feature/disk-check</span>
                 </button>
                 <button
                   onClick={handleMergeFeature}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-orange-500 text-white text-xs font-mono font-bold hover:bg-orange-600 transition shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111111] text-white text-xs font-mono font-bold hover:bg-[#111111] transition"
                 >
                   <GitMerge size={14} />
                   <span>git merge feature/disk-check</span>
                 </button>
                 <button
                   onClick={handleRebase}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#D4D4D8] text-[#111111] text-xs font-mono font-bold hover:bg-[#F4F4F5] transition shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#D4D4D8] text-[#111111] text-xs font-mono font-bold hover:bg-[#F4F4F5] transition"
                 >
                   <Sliders size={14} className="text-amber-600" />
                   <span>git rebase origin/main</span>
                 </button>
                 <button
                   onClick={() => handleAddTag(`v1.1.${dagCommits.length}`)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#D4D4D8] text-[#111111] text-xs font-mono font-bold hover:bg-[#F4F4F5] transition shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#D4D4D8] text-[#111111] text-xs font-mono font-bold hover:bg-[#F4F4F5] transition"
                 >
                   <Tag size={14} className="text-emerald-600" />
                   <span>git tag -a v1.1.{dagCommits.length}</span>
@@ -716,10 +714,10 @@ return (
             </div>
 
             {/* VISUAL DAG DISPLAY */}
-            <div className="rounded-2xl border border-[#27272a] bg-[#111111] p-6 text-white space-y-6">
+            <div className="rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white space-y-6">
               <div className="flex items-center justify-between text-xs font-mono text-neutral-400 border-b border-[#111111] pb-3">
                 <span className="flex items-center gap-2">
-                  <Activity size={14} className="text-orange-400" />
+                  <Activity size={14} className="text-[#C2410C]" />
                   Commit Graph Topological View
                 </span>
                 <span>{dagCommits.length} Snapshots in Graph</span>
@@ -736,28 +734,28 @@ return (
                     return (
                       <div key={c.id} className="flex items-center gap-3">
                         <div
-                          className={`relative rounded-xl p-3 border text-xs font-mono min-w-[170px] shadow-lg transition-all ${
+                          className={`relative rounded-xl p-3 border text-xs font-mono min-w-[170px] transition-all ${
                             c.branch === "main"
                               ? "bg-[#111111] border-[#3F3F46] text-neutral-200"
-                              : "bg-orange-950/60 border-orange-700/80 text-orange-200"
+                              : "bg-[#111111] border-[#111111] text-[#6B6B6B]"
                           }`}
                         >
                           {/* HEAD pointer badge */}
                           {c.branch === activeBranch && (
-                            <span className="absolute -top-3 left-2 bg-orange-500 text-white font-bold text-[9px] px-2 py-0.5 rounded-full uppercase tracking-wider">
+                            <span className="absolute -top-3 left-2 bg-[#111111] text-white font-bold text-[9px] px-2 py-0.5 rounded-full uppercase tracking-wider">
                               HEAD -&gt; {activeBranch}
                             </span>
                           )}
 
                           {/* Tag badge */}
                           {tagObj && (
-                            <span className="absolute -bottom-2.5 right-2 bg-emerald-600 text-white font-bold text-[9px] px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
+                            <span className="absolute -bottom-2.5 right-2 bg-emerald-600 text-white font-bold text-[9px] px-2 py-0.5 rounded-full flex items-center gap-1">
                               <Tag size={10} /> {tagObj.name}
                             </span>
                           )}
 
                           <div className="flex items-center justify-between gap-1 text-[11px] font-bold text-neutral-400">
-                            <span className="text-orange-400">[{c.hash}]</span>
+                            <span className="text-[#C2410C]">[{c.hash}]</span>
                             <span className="text-[10px] text-[#6B6B6B]">{c.branch}</span>
                           </div>
                           <div className="mt-1 text-xs font-semibold truncate text-white">
@@ -788,7 +786,7 @@ return (
                 </span>
                 {dagLog.map((logLine, lIdx) => (
                   <div key={lIdx} className="text-neutral-400 flex items-start gap-2">
-                    <span className="text-orange-500 select-none">$</span>
+                    <span className="text-[#C2410C] select-none">$</span>
                     <span className={lIdx === 0 ? "text-emerald-400 font-bold" : ""}>{logLine}</span>
                   </div>
                 ))}
@@ -801,9 +799,9 @@ return (
         {/* TAB 3: LAB 2 - INTERACTIVE MERGE CONFLICT RESOLUTION SANDBOX        */}
         {/* =================================================================== */}
         {activeTab === "conflict-lab" && (
-          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 mb-16 space-y-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 text-xs font-bold text-[#555555] mb-2">
                 <GitMerge size={14} />
                 <span>Lab 2: Conflict Mechanics & Remediation</span>
               </div>
@@ -812,7 +810,7 @@ return (
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                 When two branches modify the same line concurrently, Git halts and inserts conflict markers:{" "}
-                <code className="bg-[#F4F4F5] px-1 py-0.5 rounded text-orange-700 font-mono">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code>,{" "}
+                <code className="bg-[#F4F4F5] px-1 py-0.5 rounded text-[#C2410C] font-mono">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code>,{" "}
                 <code className="bg-[#F4F4F5] px-1 py-0.5 rounded text-[#555555] font-mono">=======</code>, and{" "}
                 <code className="bg-[#F4F4F5] px-1 py-0.5 rounded text-[#111111] font-mono">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</code>.
                 Learn to systematically resolve conflicts, eliminate markers, and verify syntax.
@@ -826,7 +824,7 @@ return (
                 className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-left transition"
               >
                 <div className="font-bold text-xs text-[#111111] flex items-center gap-1.5">
-                  <Check size={14} className="text-orange-600" />
+                  <Check size={14} className="text-[#C2410C]" />
                   <span>Accept Current (HEAD)</span>
                 </div>
                 <p className="text-[11px] text-[#555555] mt-1">
@@ -849,13 +847,13 @@ return (
 
               <button
                 onClick={handleAcceptCombined}
-                className="p-4 rounded-xl border border-orange-300 bg-orange-50/60 hover:bg-orange-100/60 text-left transition"
+                className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] hover:bg-[#F4F4F5] text-left transition"
               >
-                <div className="font-bold text-xs text-orange-900 flex items-center gap-1.5">
-                  <Sparkles size={14} className="text-orange-600" />
+                <div className="font-bold text-xs text-[#111111] flex items-center gap-1.5">
+                  <Sparkles size={14} className="text-[#C2410C]" />
                   <span>Accept SRE Best Practice</span>
                 </div>
-                <p className="text-[11px] text-orange-800 mt-1">
+                <p className="text-[11px] text-[#111111] mt-1">
                   Combines both: dynamic env override with safe 80% production default.
                 </p>
               </button>
@@ -865,7 +863,7 @@ return (
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs font-mono text-[#555555]">
                 <span className="font-bold text-[#111111] flex items-center gap-2">
-                  <FileCode size={14} className="text-orange-500" />
+                  <FileCode size={14} className="text-[#C2410C]" />
                   File: linux-admin-toolkit/linux-admin.sh (In Conflict)
                 </span>
                 <span className="text-[11px] text-[#555555]">You can edit the code directly below</span>
@@ -875,7 +873,7 @@ return (
                 value={conflictEditorContent}
                 onChange={(e) => setConflictEditorContent(e.target.value)}
                 rows={18}
-                className="w-full rounded-2xl border border-[#3F3F46] bg-[#111111] p-5 font-mono text-xs text-neutral-100 focus:outline-none focus:ring-2 focus:ring-orange-500 leading-relaxed"
+                className="w-full rounded-xl border border-[#3F3F46] bg-[#111111] p-5 font-mono text-xs text-neutral-100 focus:outline-none focus:ring-2 focus:ring-[#111111]/15 leading-relaxed"
                 spellCheck="false"
               />
 
@@ -884,14 +882,14 @@ return (
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleVerifyConflictResolution}
-                    className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-2.5 text-xs font-bold text-white hover:bg-orange-600 transition shadow-sm"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#111111] transition"
                   >
                     <CheckCircle2 size={16} />
                     <span>Verify Resolution & Complete Merge (git merge --continue)</span>
                   </button>
                   <button
                     onClick={handleAbortMerge}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#D4D4D8] bg-white px-4 py-2.5 text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition shadow-sm"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#D4D4D8] bg-white px-4 py-2.5 text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition"
                   >
                     <RotateCcw size={14} />
                     <span>Abort Merge (git merge --abort)</span>
@@ -931,9 +929,9 @@ return (
         {/* TAB 4: LAB 3 - SRE CODE REVIEW & PRODUCTION RISK TRIAGE GAMEDAY     */}
         {/* =================================================================== */}
         {activeTab === "pr-review" && (
-          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 mb-16 space-y-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 text-xs font-bold text-[#555555] mb-2">
                 <Eye size={14} />
                 <span>Lab 3: Google-Grade Peer Code Review</span>
               </div>
@@ -956,14 +954,14 @@ return (
                   <button
                     key={sc.id}
                     onClick={() => setSelectedPrIndex(sIdx)}
-                    className={`p-4 rounded-2xl border text-left transition-all ${
+                    className={`p-4 rounded-xl border text-left transition-all ${
                       isSelected
-                        ? "bg-[#111111] text-white border-[#111111] shadow-md"
+                        ? "bg-[#111111] text-white border-[#111111]"
                         : "bg-[#FAFAFA] border-[#E5E5E5] text-[#111111] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs font-mono mb-1.5">
-                      <span className={isSelected ? "text-orange-400 font-bold" : "text-[#6B6B6B] font-bold"}>
+                      <span className={isSelected ? "text-[#C2410C] font-bold" : "text-[#6B6B6B] font-bold"}>
                         Case #{sIdx + 1}
                       </span>
                       {isDecided && (
@@ -984,12 +982,12 @@ return (
               const decision = prDecisions[currentPr.id];
 
               return (
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-6 sm:p-8 space-y-6">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-6 sm:p-8 space-y-6">
                   {/* PR Header */}
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E5E5]">
                     <div>
                       <div className="flex items-center gap-2">
-                        <GitPullRequest size={16} className="text-orange-600" />
+                        <GitPullRequest size={16} className="text-[#C2410C]" />
                         <h3 className="text-lg font-bold text-[#111111]">{currentPr.prTitle}</h3>
                       </div>
                       <span className="text-xs text-[#6B6B6B] font-mono mt-1 block">
@@ -1028,8 +1026,8 @@ return (
                             className={`w-full p-4 rounded-xl border text-left text-xs sm:text-sm font-sans transition-all ${
                               isChosen
                                 ? opt.correct
-                                  ? "bg-emerald-50 border-emerald-300 text-emerald-900 shadow-sm"
-                                  : "bg-rose-50 border-rose-300 text-rose-900 shadow-sm"
+                                  ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+                                  : "bg-rose-50 border-rose-300 text-rose-900"
                                 : "bg-white border-[#E5E5E5] text-[#111111] hover:bg-[#F4F4F5]"
                             }`}
                           >
@@ -1078,9 +1076,9 @@ return (
         {/* TAB 5: MASTERY ASSESSMENT (12 ARCHITECTURAL QUESTIONS)              */}
         {/* =================================================================== */}
         {activeTab === "mastery" && (
-          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 shadow-sm mb-16 space-y-8">
+          <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 mb-16 space-y-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-2">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 text-xs font-bold text-[#555555] mb-2">
                 <ShieldCheck size={14} />
                 <span>Final Mastery Assessment</span>
               </div>
@@ -1099,14 +1097,14 @@ return (
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 overflow-hidden transition"
+                    className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/40 overflow-hidden transition"
                   >
                     <button
                       onClick={() => setOpenMasteryIndex(isOpen ? null : idx)}
-                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#111111] hover:text-orange-600"
+                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#111111] hover:text-[#C2410C]"
                     >
                       <span className="flex items-center gap-3">
-                        <span className="font-mono text-xs text-orange-600 font-bold">Q{idx + 1}.</span>
+                        <span className="font-mono text-xs text-[#C2410C] font-bold">Q{idx + 1}.</span>
                         <span>{mq.q}</span>
                       </span>
                       {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -1133,7 +1131,7 @@ return (
                         </div>
 
                         <div className="pt-2 border-t border-[#E5E5E5]">
-                          <span className="font-mono text-[10px] font-bold uppercase text-orange-600 block mb-1">
+                          <span className="font-mono text-[10px] font-bold uppercase text-[#C2410C] block mb-1">
                             Authoritative Engineering & SRE Answer:
                           </span>
                           <p className="text-[#555555] font-sans">{mq.a}</p>
@@ -1148,9 +1146,9 @@ return (
         )}
 
         {/* BOTTOM CURRICULUM FOOTER */}
-        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
           <div>
-            <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
+            <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
               DevOps & SRE Track • Module 2 Complete
             </span>
             <h3 className="text-2xl font-black text-white mt-1">
@@ -1176,7 +1174,7 @@ return (
             </button>
             <button
               onClick={() => navigate("/learning/devops/docker")}
-              className="rounded-xl bg-orange-500 px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-orange-600 transition flex items-center gap-1.5"
+              className="rounded-xl bg-[#111111] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#111111] transition flex items-center gap-1.5"
             >
               <span>Next: Module 3 — Docker</span>
               <ArrowRight size={14} />

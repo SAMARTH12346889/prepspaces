@@ -5,9 +5,9 @@ export default function DataEngineeringModelingSections() {
   return (
     <div className="space-y-10">
       {/* MODULE OVERVIEW & LEARNING OBJECTIVES */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Course Roadmap
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Executive Summary</span>
@@ -25,9 +25,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 1: Introduction to Data Modeling */"}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 1
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Foundations</span>
@@ -110,9 +110,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 2: Conceptual, Logical, and Physical Data Models */"}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 2
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Modeling Layers</span>
@@ -122,9 +122,9 @@ export default function DataEngineeringModelingSections() {
         </h2>
         <div className="space-y-4 text-[#555555] leading-relaxed text-sm sm:text-base">
           <p>Data modeling is generally performed at three levels: conceptual, logical, and physical.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>medium.com</span></div>
-            <a href="https://medium.com/towards-data-engineering/a-guide-to-dbt-dry-runs-safe-simulation-for-data-engineers-7e480ce5dcf7?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://medium.com/towards-data-engineering/a-guide-to-dbt-dry-runs-safe-simulation-for-data-engineers-7e480ce5dcf7?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">A. Conceptual Data Model</h3>
           <p>A conceptual model provides a high-level view of the data required by a business.</p>
@@ -178,7 +178,7 @@ export default function DataEngineeringModelingSections() {
           <p>Partitioning.</p>
           <p>Storage-related decisions.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE customers ( customer_id BIGINT PRIMARY KEY, customer_name VARCHAR(100) NOT NULL, email VARCHAR(255) UNIQUE, phone VARCHAR(20) ); CREATE TABLE orders ( order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, order_date TIMESTAMP NOT NULL, order_status VARCHAR(30), CONSTRAINT fk_customer FOREIGN KEY (customer_id) REFERENCES customers(customer_id) );`}</code>
             </pre>
@@ -212,15 +212,15 @@ export default function DataEngineeringModelingSections() {
           <p>No</p>
           <p>No</p>
           <p>Yes</p>
-          <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4 text-xs sm:text-sm text-orange-950 leading-relaxed my-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs sm:text-sm text-[#111111] leading-relaxed my-4">
             Remember: Conceptual means what data is needed, logical means how the data is organized, and physical means how the design is implemented.
           </div>
         </div>
       </section>
       {"/* SECTION 3: Entity Relationship Diagrams (ERDs) */"}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 3
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">ERD Design</span>
@@ -231,9 +231,9 @@ export default function DataEngineeringModelingSections() {
         <div className="space-y-4 text-[#555555] leading-relaxed text-sm sm:text-base">
           <p>An Entity Relationship Diagram (ERD) is a visual representation of entities, their attributes, and the relationships between them.</p>
           <p>It helps database designers understand how information is connected before implementing tables.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>dba.stackexchange.com</span></div>
-            <a href="https://dba.stackexchange.com/questions/311026/is-this-er-diagram-correct?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://dba.stackexchange.com/questions/311026/is-this-er-diagram-correct?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Main components of an ERD</p>
           <p>Entity: A real-world object or concept about which information is stored.</p>
@@ -270,9 +270,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 4: Entities, Attributes, and Relationships */"}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 4
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Entities & Attributes</span>
@@ -320,9 +320,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 5: Primary Keys and Foreign Keys */"}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 5
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Keys & Uniqueness</span>
@@ -354,7 +354,7 @@ export default function DataEngineeringModelingSections() {
           <p>Should remain stable.</p>
           <p>A table has one primary key constraint, which can consist of one or multiple columns.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE students ( student_id INT PRIMARY KEY, name VARCHAR(100), email VARCHAR(255) );`}</code>
             </pre>
@@ -362,7 +362,7 @@ export default function DataEngineeringModelingSections() {
           <p>Foreign Key</p>
           <p>A foreign key is a column or group of columns that references a candidate key, usually the primary key, in another table.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE orders ( order_id INT PRIMARY KEY, customer_id INT, order_date DATE, FOREIGN KEY (customer_id) REFERENCES customers(customer_id) );`}</code>
             </pre>
@@ -383,9 +383,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 6: Composite and Surrogate Keys */"}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 6
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Key Architectures</span>
@@ -412,7 +412,7 @@ export default function DataEngineeringModelingSections() {
           <p>2026-01-12</p>
           <p>Neither student_id nor course_id alone uniquely identifies an enrollment.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Together, they can form a composite primary key:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE enrollments ( student_id INT, course_id INT, enrollment_date DATE, PRIMARY KEY (student_id, course_id) );`}</code>
             </pre>
@@ -433,7 +433,7 @@ export default function DataEngineeringModelingSections() {
           <p>102</p>
           <p>501</p>
           <p>Here, enrollment_id is a surrogate key.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE enrollments ( enrollment_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_id INT NOT NULL, course_id INT NOT NULL, enrollment_date DATE );`}</code>
             </pre>
@@ -462,9 +462,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 7: Database Normalization */"}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 7
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Normalization Principles</span>
@@ -521,9 +521,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 8: First, Second, and Third Normal Forms */"}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 8
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Normal Forms (1NF–3NF)</span>
@@ -694,15 +694,15 @@ export default function DataEngineeringModelingSections() {
           <p>1NF + no partial dependency on a candidate key</p>
           <p>3NF</p>
           <p>2NF + no inappropriate transitive dependency</p>
-          <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4 text-xs sm:text-sm text-orange-950 leading-relaxed my-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs sm:text-sm text-[#111111] leading-relaxed my-4">
             Important: 2NF and 3NF are defined in relation to candidate keys and functional dependencies, not merely whether a table has a composite or single-column primary key.
           </div>
         </div>
       </section>
       {"/* SECTION 9: Boyce-Codd Normal Form (BCNF) */"}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 9
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">BCNF Decomposition</span>
@@ -760,9 +760,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 10: Database Denormalization */"}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Denormalization & Performance</span>
@@ -787,7 +787,7 @@ export default function DataEngineeringModelingSections() {
           <p>101</p>
           <p>65800</p>
           <p>To retrieve order information along with customer names, a database needs to perform a JOIN.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT o.order_id, c.name, o.total FROM orders o JOIN customers c ON o.customer_id = c.customer_id;`}</code>
             </pre>
@@ -831,9 +831,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 11: Referential Integrity and Constraints */"}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Integrity & Constraints</span>
@@ -846,28 +846,28 @@ export default function DataEngineeringModelingSections() {
           <p>Constraints are rules enforced by the database to prevent invalid or inconsistent data.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">A. NOT NULL</h3>
           <p>Ensures a column cannot contain NULL values.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE students ( student_id INT PRIMARY KEY, student_name VARCHAR(100) NOT NULL );`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">B. UNIQUE</h3>
           <p>Ensures that a column or combination of columns contains unique values.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE users ( user_id INT PRIMARY KEY, email VARCHAR(255) UNIQUE );`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">C. CHECK</h3>
           <p>Enforces a condition on column values.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE products ( product_id INT PRIMARY KEY, product_name VARCHAR(100), price DECIMAL(10,2) CHECK (price >= 0) );`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">D. DEFAULT</h3>
           <p>Provides a default value when an insert does not specify a value for a column.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE orders ( order_id INT PRIMARY KEY, order_status VARCHAR(30) DEFAULT 'PENDING' );`}</code>
             </pre>
@@ -876,7 +876,7 @@ export default function DataEngineeringModelingSections() {
           <p>Uniquely identifies each record and does not permit NULL values.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">F. FOREIGN KEY</h3>
           <p>Enforces a valid reference to another table's key.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE orders ( order_id INT PRIMARY KEY, customer_id INT NOT NULL, FOREIGN KEY (customer_id) REFERENCES customers(customer_id) );`}</code>
             </pre>
@@ -888,7 +888,7 @@ export default function DataEngineeringModelingSections() {
           <p>ON DELETE RESTRICT: Prevents deletion while dependent records exist.</p>
           <p>ON DELETE SET DEFAULT: Sets the foreign key to its default value where supported.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE`}</code>
             </pre>
@@ -897,9 +897,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 12: Relational Schema Design */"}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Relational Blueprints</span>
@@ -912,25 +912,25 @@ export default function DataEngineeringModelingSections() {
           <p>It provides the blueprint for implementing a relational database.</p>
           <p>Consider an e-commerce application.</p>
           <p>Customer table</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE customers ( customer_id BIGINT PRIMARY KEY, customer_name VARCHAR(100) NOT NULL, email VARCHAR(255) UNIQUE, city VARCHAR(100) );`}</code>
             </pre>
           </div>
           <p>Product table</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE products ( product_id BIGINT PRIMARY KEY, product_name VARCHAR(150) NOT NULL, category VARCHAR(100), price DECIMAL(12,2) NOT NULL );`}</code>
             </pre>
           </div>
           <p>Orders table</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE orders ( order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, order_date TIMESTAMP NOT NULL, status VARCHAR(30), FOREIGN KEY (customer_id) REFERENCES customers(customer_id) );`}</code>
             </pre>
           </div>
           <p>Order Items table</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE order_items ( order_item_id BIGINT PRIMARY KEY, order_id BIGINT NOT NULL, product_id BIGINT NOT NULL, quantity INT NOT NULL CHECK (quantity > 0), unit_price DECIMAL(12,2) NOT NULL, FOREIGN KEY (order_id) REFERENCES orders(order_id), FOREIGN KEY (product_id) REFERENCES products(product_id) );`}</code>
             </pre>
@@ -940,9 +940,9 @@ export default function DataEngineeringModelingSections() {
           <p>One order can contain multiple order items.</p>
           <p>One product can appear in multiple order items.</p>
           <p>Each order item belongs to one order and one product.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>medium.com</span></div>
-            <a href="https://medium.com/%40athishhlelesh/building-a-business-analytics-pipeline-sql-analysis-to-power-bi-insights-22b7868cc135?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://medium.com/%40athishhlelesh/building-a-business-analytics-pipeline-sql-analysis-to-power-bi-insights-22b7868cc135?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Good relational schema design principles</h4>
           <p>Give every table a clear business purpose.</p>
@@ -968,9 +968,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 13: Dimensional Data Modeling */"}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Dimensional Analytics</span>
@@ -998,9 +998,9 @@ export default function DataEngineeringModelingSections() {
           <p>Date.</p>
           <p>Location.</p>
           <p>The model connects sales transactions to these descriptive dimensions.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>keboola.com</span></div>
-            <a href="https://www.keboola.com/blog/star-schema-vs-snowflake-schema?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.keboola.com/blog/star-schema-vs-snowflake-schema?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Operational database vs dimensional model</p>
           <p>Operational database</p>
@@ -1026,9 +1026,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 14: Fact Tables and Dimension Tables */"}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Facts, Dimensions & Grain</span>
@@ -1158,9 +1158,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 15: Star Schema Architecture */"}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Star Schema Pattern</span>
@@ -1171,9 +1171,9 @@ export default function DataEngineeringModelingSections() {
         <div className="space-y-4 text-[#555555] leading-relaxed text-sm sm:text-base">
           <p>A star schema is a dimensional modeling structure where a central fact table connects directly to multiple dimension tables.</p>
           <p>It is called a star schema because the resulting design resembles a star.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>hevodata.com</span></div>
-            <a href="https://hevodata.com/learn/star-schema-data-modelling/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://hevodata.com/learn/star-schema-data-modelling/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Example</p>
           <p>A retail business maintains a Sales fact table.</p>
@@ -1190,16 +1190,16 @@ export default function DataEngineeringModelingSections() {
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Dim_Customer</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Dim_Product ---- Fact_Sales ---- Dim_Date</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Dim_Store</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Dim_Promotion</span>
             </div>
           </div>
           <p>Star schema SQL example</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE dim_product ( product_key BIGINT PRIMARY KEY, product_id BIGINT, product_name VARCHAR(150), category VARCHAR(100) ); CREATE TABLE dim_customer ( customer_key BIGINT PRIMARY KEY, customer_id BIGINT, customer_name VARCHAR(100), city VARCHAR(100) ); CREATE TABLE fact_sales ( sales_id BIGINT PRIMARY KEY, product_key BIGINT, customer_key BIGINT, quantity INT, revenue DECIMAL(12,2), FOREIGN KEY (product_key) REFERENCES dim_product(product_key), FOREIGN KEY (customer_key) REFERENCES dim_customer(customer_key) );`}</code>
             </pre>
@@ -1216,7 +1216,7 @@ export default function DataEngineeringModelingSections() {
           <p>Maintaining historical changes requires proper design.</p>
           <p>Example analytical query</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Calculate total sales revenue by product category:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT p.category, SUM(f.revenue) AS total_revenue FROM fact_sales f JOIN dim_product p ON f.product_key = p.product_key GROUP BY p.category ORDER BY total_revenue DESC;`}</code>
             </pre>
@@ -1225,9 +1225,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 16: Snowflake Schema Architecture */"}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Snowflake Hierarchy</span>
@@ -1244,9 +1244,9 @@ export default function DataEngineeringModelingSections() {
           <p>Subcategory Name.</p>
           <p>Department Name.</p>
           <p>In a snowflake schema, these attributes may be separated into different tables.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>dev.to</span></div>
-            <a href="https://dev.to/charles_ndungu/the-backbone-of-power-bi-a-deep-dive-into-data-modeling-schemas-1o1l?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://dev.to/charles_ndungu/the-backbone-of-power-bi-a-deep-dive-into-data-modeling-schemas-1o1l?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Example</p>
           <p>Fact_Sales</p>
@@ -1263,11 +1263,11 @@ export default function DataEngineeringModelingSections() {
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Dim_Category</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Dim_Subcategory</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Dim_Customer ---- Fact_Sales ---- Dim_Product</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Dim_Date</span>
             </div>
           </div>
@@ -1308,9 +1308,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 17: Slowly Changing Dimensions (SCD) */"}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Slowly Changing Dimensions</span>
@@ -1387,7 +1387,7 @@ export default function DataEngineeringModelingSections() {
           <p>is_current identifies the active version.</p>
           <p>This approach preserves historical changes.</p>
           <p>Example SQL</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE dim_customer ( customer_key BIGINT PRIMARY KEY, customer_id BIGINT, customer_name VARCHAR(100), city VARCHAR(100), effective_from DATE, effective_to DATE, is_current BOOLEAN );`}</code>
             </pre>
@@ -1437,9 +1437,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 18: Historical Data Modeling */"}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Historical Tracking</span>
@@ -1514,7 +1514,7 @@ export default function DataEngineeringModelingSections() {
           </ol>
           <p>Stores state changes as a sequence of events rather than storing only the latest state.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">For example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CustomerRegistered CustomerAddressChanged CustomerEmailUpdated CustomerAccountDeactivated`}</code>
             </pre>
@@ -1533,9 +1533,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 19: Event-Based Data Modeling */"}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Event-Driven Modeling</span>
@@ -1551,19 +1551,19 @@ export default function DataEngineeringModelingSections() {
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Order Created</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Payment Completed</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Order Confirmed</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Order Shipped</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Order Delivered</span>
             </div>
           </div>
           <p>Each step generates an event.</p>
           <p>Example event structure</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`{ "event_id": "evt_1001", "event_type": "OrderPlaced", "customer_id": 101, "order_id": 5001, "event_timestamp": "2026-11-09T10:30:00Z", "source": "web_app", "payload": { "total_amount": 2500, "currency": "INR" } }`}</code>
             </pre>
@@ -1600,9 +1600,9 @@ export default function DataEngineeringModelingSections() {
           <p>Data lakes.</p>
           <p>Operational databases.</p>
           <p>Monitoring systems.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>conceptviz.app</span></div>
-            <a href="https://conceptviz.app/tools/software-architecture-diagram-generator?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://conceptviz.app/tools/software-architecture-diagram-generator?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Important concepts</p>
           <p>Event time: When the event actually happened.</p>
@@ -1615,9 +1615,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 20: Schema Evolution and Design Trade-offs */"}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 20
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Schema Evolution</span>
@@ -1639,7 +1639,7 @@ export default function DataEngineeringModelingSections() {
             <li value="1"><strong className="text-[#111111]">Adding a column</strong></li>
           </ol>
           <p>Example: Adding preferred_language to a customer table.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`ALTER TABLE customers ADD COLUMN preferred_language VARCHAR(50);`}</code>
             </pre>
@@ -1709,9 +1709,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 21: Practical Lab — Design an E-commerce Data Warehouse */"}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Capstone Project Lab</span>
@@ -1721,9 +1721,9 @@ export default function DataEngineeringModelingSections() {
         </h2>
         <div className="space-y-4 text-[#555555] leading-relaxed text-sm sm:text-base">
           <p>Now let's connect the entire module through one realistic data engineering project.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>medium.com</span></div>
-            <a href="https://medium.com/%40likkilaxminarayana/24-building-a-star-schema-using-dbt-5332405c8f23?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://medium.com/%40likkilaxminarayana/24-building-a-star-schema-using-dbt-5332405c8f23?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Project objective</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Design a data model for an e-commerce platform that can analyze:</h4>
@@ -1771,13 +1771,13 @@ export default function DataEngineeringModelingSections() {
           <p>Ensure historical sales continue referencing the correct customer dimension version.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Step 5 — Perform analytical queries</h4>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Calculate revenue by month:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT d.year, d.month, SUM(f.net_sales) AS monthly_revenue FROM fact_sales f JOIN dim_date d ON f.date_key = d.date_key GROUP BY d.year, d.month ORDER BY d.year, d.month;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Find the best-selling products:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT p.product_name, SUM(f.quantity) AS units_sold, SUM(f.net_sales) AS revenue FROM fact_sales f JOIN dim_product p ON f.product_key = p.product_key GROUP BY p.product_name ORDER BY units_sold DESC LIMIT 10;`}</code>
             </pre>
@@ -1796,9 +1796,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 22: Module 4 — Learning Outcomes and Assessment */"}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Outcomes & Self-Check</span>
@@ -1823,9 +1823,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 23: Recommended assignments */"}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Practical Assignments</span>
@@ -1871,9 +1871,9 @@ export default function DataEngineeringModelingSections() {
         </div>
       </section>
       {"/* SECTION 24: Recommended learning resources */"}
-      <section id="section-24" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 24
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Curated Literature & Roadmap</span>
@@ -1901,7 +1901,7 @@ export default function DataEngineeringModelingSections() {
           <p>SCD, snapshots, effective dating, and event-based modeling.</p>
           <p>Production data architecture</p>
           <p>Schema evolution, compatibility, data quality, and design trade-offs.</p>
-          <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4 text-xs sm:text-sm text-orange-950 leading-relaxed my-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs sm:text-sm text-[#111111] leading-relaxed my-4">
             My recommendation for PrepSpaces: Keep this module as a core part of the Data Engineering course. It bridges SQL and relational databases with data warehousing and modern analytical engineering. In particular, give practical importance to dimensional modeling, fact-table grain, SCD Type 2, and schema evolution because these concepts are central to building production-grade data platforms.
           </div>
           <p>and dont delete any information</p>

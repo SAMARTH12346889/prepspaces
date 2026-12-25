@@ -317,12 +317,12 @@ y = df["Revenue"].to_numpy()`;
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="pandas" />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles size={12} className="text-orange-600" />
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <Sparkles size={12} className="text-[#C2410C]" />
               Machine Learning Track &bull; Module 03
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono text-emerald-700 font-bold">
@@ -343,7 +343,7 @@ y = df["Revenue"].to_numpy()`;
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -355,7 +355,7 @@ y = df["Revenue"].to_numpy()`;
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -376,7 +376,7 @@ y = df["Revenue"].to_numpy()`;
                 onClick={() => setActiveWorkbenchTab("pipeline")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "pipeline"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -386,7 +386,7 @@ y = df["Revenue"].to_numpy()`;
                 onClick={() => setActiveWorkbenchTab("joins")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "joins"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -396,7 +396,7 @@ y = df["Revenue"].to_numpy()`;
                 onClick={() => setActiveWorkbenchTab("iqr")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "iqr"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -406,7 +406,7 @@ y = df["Revenue"].to_numpy()`;
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -416,11 +416,11 @@ y = df["Revenue"].to_numpy()`;
 
             {/* TAB 1: PIPELINE SIMULATOR */}
             {activeWorkbenchTab === "pipeline" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                      <Table size={20} className="text-orange-600" />
+                      <Table size={20} className="text-[#C2410C]" />
                       Live Interactive Pandas Data Cleaning Pipeline
                     </h3>
                     <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -447,12 +447,12 @@ y = df["Revenue"].to_numpy()`;
                   <button
                     onClick={() => setDedupedOrders(!dedupedOrders)}
                     className={`p-3 rounded-xl border text-xs font-semibold text-left transition-all cursor-pointer ${
-                      dedupedOrders ? "bg-orange-50 border-orange-300 text-orange-950" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
+                      dedupedOrders ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111]" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div className="font-bold flex items-center justify-between mb-1">
                       <span>1. drop_duplicates()</span>
-                      {dedupedOrders && <Check size={14} className="text-orange-600" />}
+                      {dedupedOrders && <Check size={14} className="text-[#C2410C]" />}
                     </div>
                     <span className="text-[11px] block font-normal">Purges redundant order O006</span>
                   </button>
@@ -460,12 +460,12 @@ y = df["Revenue"].to_numpy()`;
                   <button
                     onClick={() => setCleanedCities(!cleanedCities)}
                     className={`p-3 rounded-xl border text-xs font-semibold text-left transition-all cursor-pointer ${
-                      cleanedCities ? "bg-orange-50 border-orange-300 text-orange-950" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
+                      cleanedCities ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111]" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div className="font-bold flex items-center justify-between mb-1">
                       <span>2. .str.title()</span>
-                      {cleanedCities && <Check size={14} className="text-orange-600" />}
+                      {cleanedCities && <Check size={14} className="text-[#C2410C]" />}
                     </div>
                     <span className="text-[11px] block font-normal">Standardizes 'mumbai' to 'Mumbai'</span>
                   </button>
@@ -473,12 +473,12 @@ y = df["Revenue"].to_numpy()`;
                   <button
                     onClick={() => setImputedAges(!imputedAges)}
                     className={`p-3 rounded-xl border text-xs font-semibold text-left transition-all cursor-pointer ${
-                      imputedAges ? "bg-orange-50 border-orange-300 text-orange-950" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
+                      imputedAges ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111]" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div className="font-bold flex items-center justify-between mb-1">
                       <span>3. fillna(median)</span>
-                      {imputedAges && <Check size={14} className="text-orange-600" />}
+                      {imputedAges && <Check size={14} className="text-[#C2410C]" />}
                     </div>
                     <span className="text-[11px] block font-normal">Replaces null &amp; age 150 with 28</span>
                   </button>
@@ -486,12 +486,12 @@ y = df["Revenue"].to_numpy()`;
                   <button
                     onClick={() => setComputedRevenue(!computedRevenue)}
                     className={`p-3 rounded-xl border text-xs font-semibold text-left transition-all cursor-pointer ${
-                      computedRevenue ? "bg-orange-50 border-orange-300 text-orange-950" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
+                      computedRevenue ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111]" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     <div className="font-bold flex items-center justify-between mb-1">
                       <span>4. Derive Revenue</span>
-                      {computedRevenue && <Check size={14} className="text-orange-600" />}
+                      {computedRevenue && <Check size={14} className="text-[#C2410C]" />}
                     </div>
                     <span className="text-[11px] block font-normal">Quantity * Unit_Price</span>
                   </button>
@@ -516,7 +516,7 @@ y = df["Revenue"].to_numpy()`;
                 </div>
 
                 {/* Live Table */}
-                <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-[#F4F4F5] text-[#555555] font-bold border-b border-[#E5E5E5]">
                       <tr>
@@ -527,7 +527,7 @@ y = df["Revenue"].to_numpy()`;
                         <th className="p-3">Product</th>
                         <th className="p-3 text-right">Qty</th>
                         <th className="p-3 text-right">Unit Price</th>
-                        {computedRevenue && <th className="p-3 text-right text-orange-700 font-black">Revenue</th>}
+                        {computedRevenue && <th className="p-3 text-right text-[#C2410C] font-black">Revenue</th>}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E5E5E5] font-mono text-[#555555]">
@@ -553,7 +553,7 @@ y = df["Revenue"].to_numpy()`;
                           <td className="p-3 text-right">{row.qty}</td>
                           <td className="p-3 text-right">₹{row.price.toLocaleString()}</td>
                           {computedRevenue && (
-                            <td className="p-3 text-right text-orange-700 font-bold">
+                            <td className="p-3 text-right text-[#C2410C] font-bold">
                               ₹{(row.qty * row.price).toLocaleString()}
                             </td>
                           )}
@@ -575,10 +575,10 @@ y = df["Revenue"].to_numpy()`;
 
             {/* TAB 2: RELATIONAL JOINS VISUALIZER */}
             {activeWorkbenchTab === "joins" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                    <GitMerge size={20} className="text-orange-600" />
+                    <GitMerge size={20} className="text-[#C2410C]" />
                     Relational Merge &amp; Join Visualizer (pd.merge)
                   </h3>
                   <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -594,7 +594,7 @@ y = df["Revenue"].to_numpy()`;
                       onClick={() => setJoinType(type)}
                       className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                         joinType === type
-                          ? "bg-orange-600 text-white shadow-xs"
+                          ? "bg-[#111111] text-white"
                           : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
@@ -604,7 +604,7 @@ y = df["Revenue"].to_numpy()`;
                 </div>
 
                 {/* Output Merged Table */}
-                <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                   <table className="w-full text-left text-xs font-mono">
                     <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                       <tr>
@@ -620,7 +620,7 @@ y = df["Revenue"].to_numpy()`;
                       {mergedResults.map((r, i) => (
                         <tr key={i} className="hover:bg-[#FAFAFA]">
                           <td className="p-3">{r.orderId}</td>
-                          <td className="p-3 font-bold text-orange-700">{r.custId}</td>
+                          <td className="p-3 font-bold text-[#C2410C]">{r.custId}</td>
                           <td className="p-3">{r.amount}</td>
                           <td className="p-3">{r.name}</td>
                           <td className="p-3">{r.city}</td>
@@ -643,8 +643,8 @@ y = df["Revenue"].to_numpy()`;
                   </table>
                 </div>
 
-                <div className="bg-[#1c1917] p-4 rounded-2xl text-neutral-100 text-xs font-mono">
-                  <span className="text-orange-400 font-bold block mb-1"># Equivalent Python Code:</span>
+                <div className="bg-[#1c1917] p-4 rounded-xl text-neutral-100 text-xs font-mono">
+                  <span className="text-[#C2410C] font-bold block mb-1"># Equivalent Python Code:</span>
                   <div>result = pd.merge(orders, customers, on=<span className="text-emerald-300">"Customer_ID"</span>, how=<span className="text-emerald-300">"{joinType}"</span>, indicator=True)</div>
                 </div>
               </div>
@@ -652,10 +652,10 @@ y = df["Revenue"].to_numpy()`;
 
             {/* TAB 3: IQR OUTLIER INSPECTOR */}
             {activeWorkbenchTab === "iqr" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                    <Sliders size={20} className="text-orange-600" />
+                    <Sliders size={20} className="text-[#C2410C]" />
                     IQR Outlier Detection Workbench
                   </h3>
                   <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -664,7 +664,7 @@ y = df["Revenue"].to_numpy()`;
                 </div>
 
                 {/* Multiplier Slider */}
-                <div className="bg-[#FAFAFA] p-4 rounded-2xl border border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-bold text-[#111111] block">IQR Multiplier Factor (k)</span>
                     <span className="text-xs text-[#6B6B6B]">Standard rule is 1.5x (moderate), 3.0x (extreme).</span>
@@ -676,7 +676,7 @@ y = df["Revenue"].to_numpy()`;
                         onClick={() => setIqrMultiplier(val)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
                           iqrMultiplier === val
-                            ? "bg-orange-600 text-white"
+                            ? "bg-[#111111] text-white"
                             : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -707,7 +707,7 @@ y = df["Revenue"].to_numpy()`;
                 </div>
 
                 {/* Outlier Table */}
-                <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                   <table className="w-full text-left text-xs font-mono">
                     <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                       <tr>
@@ -745,11 +745,11 @@ y = df["Revenue"].to_numpy()`;
 
             {/* TAB 4: QUIZ ASSESSMENT */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-8">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
                   <div>
                     <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                      <HelpCircle size={20} className="text-orange-600" />
+                      <HelpCircle size={20} className="text-[#C2410C]" />
                       Module 3 Knowledge Assessment
                     </h3>
                     <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -761,7 +761,7 @@ y = df["Revenue"].to_numpy()`;
                       Answered: {Object.keys(selectedAnswers).length} / {quizQuestions.length}
                     </span>
                     {showResults && (
-                      <span className="px-3 py-1 bg-orange-100 text-orange-800 font-mono text-xs font-bold rounded-lg">
+                      <span className="px-3 py-1 bg-[#F4F4F5] text-[#555555] font-mono text-xs font-bold rounded-lg">
                         Score: {score} / {quizQuestions.length} ({Math.round((score / quizQuestions.length) * 100)}%)
                       </span>
                     )}
@@ -774,7 +774,7 @@ y = df["Revenue"].to_numpy()`;
                     const isCorrect = selectedAnswers[q.id] === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                      <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                         <h4 className="text-sm font-bold text-[#111111]">{q.question}</h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {q.options.map((opt, optIdx) => {
@@ -816,7 +816,7 @@ y = df["Revenue"].to_numpy()`;
                 <div className="flex items-center justify-between pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => setShowResults(!showResults)}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer"
                   >
                     {showResults ? "Hide Evaluation" : "Submit Assessment"}
                   </button>
@@ -836,7 +836,7 @@ y = df["Revenue"].to_numpy()`;
         )}
 
         {/* Bottom Nav: Previous Module / Next Step */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/numpy")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -847,7 +847,7 @@ y = df["Revenue"].to_numpy()`;
 
           <button
             onClick={() => navigate("/learning/machine-learning/eda")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer"
           >
             <span>Next: Module 4 &mdash; Exploratory Data Analysis &amp; Visualization</span>
             <ArrowRight size={16} />

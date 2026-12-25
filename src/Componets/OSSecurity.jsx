@@ -424,8 +424,7 @@ return (
       />
 
         {/* Hero Header Banner */}
-        <div className="relative rounded-xl bg-white border border-[#E5E5E5] p-6 sm:p-10 shadow-xs overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#C2410C]/10 via-orange-50/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="relative rounded-xl bg-white border border-[#E5E5E5] p-6 sm:p-10 overflow-hidden">
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
@@ -447,7 +446,7 @@ return (
                   const el = document.getElementById("capstone-lab");
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#555555] font-medium text-sm transition-colors shadow-xs"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#555555] font-medium text-sm transition-colors"
               >
                 <Terminal size={16} />
                 <span>Jump to Capstone Lab</span>
@@ -509,7 +508,7 @@ return (
                 onClick={() => setActiveLesson(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium whitespace-nowrap transition-all ${
                   active
-                    ? "bg-[#C2410C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white hover:bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
                 }`}
               >
@@ -537,7 +536,7 @@ return (
               </div>
 
               {/* SIMULATOR 1: Permissions, Capabilities & Privilege Escalation */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
                     <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
@@ -656,7 +655,7 @@ return (
                           onClick={() => toggleCap(item.cap)}
                           className={`p-2.5 rounded-xl border cursor-pointer text-xs transition-all ${
                             selectedCaps[item.cap]
-                              ? "bg-white border-[#C2410C] ring-1 ring-[#C2410C]/30 text-[#111111] shadow-xs"
+                              ? "bg-white border-[#C2410C] ring-1 ring-[#C2410C]/30 text-[#111111]"
                               : "bg-white/60 border-[#E5E5E5] text-[#555555] hover:bg-white"
                           }`}
                         >
@@ -733,7 +732,7 @@ return (
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-3">
+                <div className="rounded-xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-3">
                   <div className="text-neutral-400"># 1. Print current real, effective, and supplementary credentials</div>
                   <div className="text-emerald-400">$ id</div>
                   <div className="text-neutral-300">
@@ -780,7 +779,7 @@ return (
 
               {/* 2.1 Special Permission Bits Breakdown */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                   <div className="flex items-center gap-2 text-[#111111] font-bold text-base">
                     <ShieldAlert size={18} className="text-[#C2410C]" />
                     <span>setuid (Bit 4000)</span>
@@ -796,7 +795,7 @@ return (
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                   <div className="flex items-center gap-2 text-[#111111] font-bold text-base">
                     <Users size={18} className="text-[#111111]" />
                     <span>setgid (Bit 2000)</span>
@@ -812,7 +811,7 @@ return (
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                   <div className="flex items-center gap-2 text-[#111111] font-bold text-base">
                     <Lock size={18} className="text-emerald-600" />
                     <span>Sticky Bit (Bit 1000)</span>
@@ -836,7 +835,7 @@ return (
                   Traditional Unix permissions only permit 1 owner and 1 group. POSIX ACLs allow granting explicit permissions to named users and groups without altering group memberships.
                 </p>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-2">
+                <div className="rounded-xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-2">
                   <div className="text-neutral-400"># 1. Grant named user 'auditor' read-only access to private log</div>
                   <div className="text-emerald-400">$ setfacl -m u:auditor:r-- /var/log/app.log</div>
 
@@ -913,7 +912,7 @@ return (
               </div>
 
               {/* SIMULATOR 2: Sandbox Builder Simulator */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
                     <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
@@ -947,7 +946,7 @@ return (
                             key={ns.label}
                             onClick={() => ns.set(!ns.state)}
                             className={`w-full p-2 rounded-xl border text-xs font-medium text-left flex items-center justify-between ${
-                              ns.state ? "bg-white border-[#C2410C] text-[#111111] shadow-xs" : "bg-white/60 border-[#E5E5E5] text-[#6B6B6B]"
+                              ns.state ? "bg-white border-[#C2410C] text-[#111111]" : "bg-white/60 border-[#E5E5E5] text-[#6B6B6B]"
                             }`}
                           >
                             <span>{ns.label}</span>
@@ -1005,7 +1004,7 @@ return (
                             onClick={() => setSeccompFilter(f.id)}
                             className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
                               seccompFilter === f.id
-                                ? "bg-white border-[#C2410C] ring-1 ring-[#C2410C]/30 text-[#111111] shadow-xs"
+                                ? "bg-white border-[#C2410C] ring-1 ring-[#C2410C]/30 text-[#111111]"
                                 : "bg-white/60 border-[#E5E5E5] text-[#555555] hover:bg-white"
                             }`}
                           >
@@ -1082,7 +1081,7 @@ return (
               </div>
 
               {/* Chain of Trust Diagram */}
-              <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+              <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                 <h3 className="text-base font-bold text-[#111111]">The Cryptographic Chain of Trust</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                   {[
@@ -1155,7 +1154,7 @@ return (
               </div>
 
               {/* SIMULATOR 3: DoS & Resource Exhaustion Defense Lab */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
                     <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
@@ -1207,7 +1206,7 @@ return (
                       <button
                         onClick={() => setHasRateLimiter(!hasRateLimiter)}
                         className={`w-full p-2.5 rounded-xl border text-xs text-left font-medium flex items-center justify-between ${
-                          hasRateLimiter ? "bg-white border-[#C2410C] text-[#111111] shadow-xs" : "bg-white/60 border-[#E5E5E5] text-[#6B6B6B]"
+                          hasRateLimiter ? "bg-white border-[#C2410C] text-[#111111]" : "bg-white/60 border-[#E5E5E5] text-[#6B6B6B]"
                         }`}
                       >
                         <span>Token Bucket Rate Limiter</span>
@@ -1216,7 +1215,7 @@ return (
                       <button
                         onClick={() => setHasQueueLimit(!hasQueueLimit)}
                         className={`w-full p-2.5 rounded-xl border text-xs text-left font-medium flex items-center justify-between ${
-                          hasQueueLimit ? "bg-white border-[#C2410C] text-[#111111] shadow-xs" : "bg-white/60 border-[#E5E5E5] text-[#6B6B6B]"
+                          hasQueueLimit ? "bg-white border-[#C2410C] text-[#111111]" : "bg-white/60 border-[#E5E5E5] text-[#6B6B6B]"
                         }`}
                       >
                         <span>Bounded Queue (Backpressure)</span>
@@ -1318,7 +1317,7 @@ return (
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-2">
+                <div className="rounded-xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-2">
                   <div className="text-neutral-400"># 1. Inspect authentication failures in current boot session</div>
                   <div className="text-emerald-400">$ journalctl -u ssh -p err..warning --since "1 hour ago"</div>
 
@@ -1350,7 +1349,7 @@ return (
               </div>
 
               {/* SIMULATOR 4: STRIDE Threat Modeling Engine */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
                     <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
@@ -1373,7 +1372,7 @@ return (
                         onClick={() => setTargetWorkload(w.id)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                           targetWorkload === w.id
-                            ? "bg-[#C2410C] text-white"
+                            ? "bg-[#111111] text-white"
                             : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -1449,7 +1448,7 @@ return (
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
+                <div className="rounded-xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
                   <pre className="text-neutral-300">
 {`# /etc/systemd/system/hardened.service
 [Unit]
@@ -1530,7 +1529,7 @@ ExecStart=/usr/local/bin/appsvc`}
                 </div>
 
                 {showQuizResults && (
-                  <div className="px-4 py-2 rounded-2xl bg-[#111111] text-white font-mono text-sm flex items-center gap-2">
+                  <div className="px-4 py-2 rounded-xl bg-[#111111] text-white font-mono text-sm flex items-center gap-2">
                     <Award size={16} className="text-[#C2410C]" />
                     <span>Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)</span>
                   </div>
@@ -1544,7 +1543,7 @@ ExecStart=/usr/local/bin/appsvc`}
                   const isCorrect = userAnswer === q.correctAnswer;
 
                   return (
-                    <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
+                    <div key={q.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
                       <div className="font-bold text-sm text-[#111111]">
                         {idx + 1}. {q.question}
                       </div>
@@ -1604,7 +1603,7 @@ ExecStart=/usr/local/bin/appsvc`}
                 <button
                   onClick={() => setShowQuizResults(true)}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
+                  className="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs"
                 >
                   Check Answers
                 </button>
@@ -1641,7 +1640,7 @@ ExecStart=/usr/local/bin/appsvc`}
               <div
                 key={item.key}
                 onClick={() => toggleChecklist(item.key)}
-                className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer select-none transition-all ${
+                className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer select-none transition-all ${
                   checklist[item.key]
                     ? "bg-emerald-50/50 border-emerald-300 text-[#111111]"
                     : "bg-[#FAFAFA]/50 border-[#E5E5E5] text-[#555555] hover:bg-white"
@@ -1660,7 +1659,7 @@ ExecStart=/usr/local/bin/appsvc`}
         <div className="module-footer-nav pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/networking")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 19 (OS Networking & Network I/O)</span>
@@ -1668,7 +1667,7 @@ ExecStart=/usr/local/bin/appsvc`}
 
           <button
             onClick={() => navigate("/learning/os/advanced-sync")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors"
           >
             <span>Next: Module 21 (Advanced Synchronization & Multiprocessor)</span>
             <ArrowRight size={16} />

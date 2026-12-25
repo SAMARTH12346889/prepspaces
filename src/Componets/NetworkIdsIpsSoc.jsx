@@ -526,14 +526,14 @@ return (
         </div>
 
         {/* Title Card */}
-        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-8">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200 flex items-center gap-1.5">
                 <ShieldAlert size={14} />
                 Security Operations &amp; Threat Detection
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#C2410C] border border-orange-200">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#C2410C] border border-[#E5E5E5]">
                 Suricata · Snort 3 · Zeek · SIEM
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
@@ -558,7 +558,7 @@ return (
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -569,7 +569,7 @@ return (
               onClick={() => setActiveTab("simulators")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "simulators"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -580,7 +580,7 @@ return (
               onClick={() => setActiveTab("lab")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "lab"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -591,7 +591,7 @@ return (
               onClick={() => setActiveTab("quiz")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "quiz"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -602,7 +602,7 @@ return (
               onClick={() => setActiveTab("audit")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "audit"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -616,9 +616,9 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-8">
             {/* 20.1 IDS vs IPS */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 20.1
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Architectural Topologies</span>
@@ -631,7 +631,7 @@ return (
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="font-bold text-[#111111] text-sm">Pattern A: Passive IDS (Out-of-Band)</h4>
                     <span className="text-[10px] font-mono bg-[#F4F4F5] text-[#111111] px-2 py-0.5 rounded font-bold">TAP / SPAN</span>
@@ -645,7 +645,7 @@ return (
                   </ul>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="font-bold text-[#111111] text-sm">Pattern B: Inline IPS (Bump-in-the-Wire)</h4>
                     <span className="text-[10px] font-mono bg-rose-100 text-rose-800 px-2 py-0.5 rounded font-bold">Inline Bridge</span>
@@ -696,9 +696,9 @@ return (
             </div>
 
             {/* 20.2 Detection Strategies */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 20.2
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Detection Science</span>
@@ -711,7 +711,7 @@ return (
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono font-bold text-[#C2410C] mb-1">1. SIGNATURE-BASED</div>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Deterministic Pattern Matching</h4>
                   <p className="text-xs text-[#555555] leading-relaxed mb-2">
@@ -720,7 +720,7 @@ return (
                   <span className="text-[10px] text-[#555555] font-mono">High Precision · Vulnerable to encoding/zero-days</span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono font-bold text-[#111111] mb-1">2. ANOMALY-BASED</div>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Statistical Baseline Deviation</h4>
                   <p className="text-xs text-[#555555] leading-relaxed mb-2">
@@ -729,7 +729,7 @@ return (
                   <span className="text-[10px] text-[#555555] font-mono">Catches novel attacks · Susceptible to maintenance false alarms</span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono font-bold text-emerald-700 mb-1">3. BEHAVIOR-BASED</div>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Multi-Stage State Machine Sequences</h4>
                   <p className="text-xs text-[#555555] leading-relaxed mb-2">
@@ -738,8 +738,8 @@ return (
                   <span className="text-[10px] text-[#555555] font-mono">Context-aware · High confidence on complex attacks</span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-                  <div className="text-xs font-mono font-bold text-orange-700 mb-1">4. POLICY-BASED</div>
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="text-xs font-mono font-bold text-[#C2410C] mb-1">4. POLICY-BASED</div>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Approved Network Boundary Enforcement</h4>
                   <p className="text-xs text-[#555555] leading-relaxed mb-2">
                     Enforces enterprise structural constraints (e.g. IoT building sensors communicating directly with database servers, or cleartext HTTP on administrative subnets).
@@ -750,9 +750,9 @@ return (
             </div>
 
             {/* 20.3 Suricata and Snort 3 Engines */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 20.3
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Sensor Internals</span>
@@ -764,10 +764,10 @@ return (
                 Both Suricata and Snort 3 follow a multi-threaded, high-throughput pipeline designed to ingest multi-gigabit traffic streams with low latency:
               </p>
 
-              <div className="p-5 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs my-5 overflow-x-auto">
+              <div className="p-5 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs my-5 overflow-x-auto">
                 <div className="text-neutral-400 mb-3">// 5-Stage Packet Processing Pipeline</div>
                 <div className="space-y-2">
-                  <div>1. <span className="text-orange-400 font-bold">Packet Acquisition:</span> AF_PACKET, DPDK, or PF_RING captures frames with zero-copy ring buffers.</div>
+                  <div>1. <span className="text-[#C2410C] font-bold">Packet Acquisition:</span> AF_PACKET, DPDK, or PF_RING captures frames with zero-copy ring buffers.</div>
                   <div>2. <span className="text-neutral-300 font-bold">Protocol Decoding:</span> Parses Ethernet, 802.1Q, IPv4/IPv6, TCP/UDP headers and performs TCP flow stream reassembly.</div>
                   <div>3. <span className="text-[#FF8A57] font-bold">App-Layer Parsers:</span> Decodes application protocols (HTTP, TLS, DNS, SSH, SMB, DCERPC) into structured metadata buffers.</div>
                   <div>4. <span className="text-emerald-400 font-bold">Detection Engine:</span> Evaluates multi-pattern search algorithms (Aho-Corasick) to match thousands of rule fast-patterns simultaneously.</div>
@@ -781,9 +781,9 @@ return (
             </div>
 
             {/* 20.4 Anatomy of Detection Rules */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 20.4
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Detection Engineering</span>
@@ -795,7 +795,7 @@ return (
                 A rule is divided into two distinct components: the <strong>Rule Header</strong> (which defines who and what to inspect) and the <strong>Rule Options</strong> enclosed in parentheses (which define exact match criteria, metadata, and alert IDs):
               </p>
 
-              <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs my-4 leading-relaxed overflow-x-auto">
+              <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs my-4 leading-relaxed overflow-x-auto">
                 <span className="text-rose-400 font-bold">alert</span> <span className="text-neutral-300">tcp</span> <span className="text-emerald-400">$EXTERNAL_NET</span> any <span className="text-neutral-400">-&gt;</span> <span className="text-emerald-400">$HOME_NET</span> 80 ( <br />
                 &nbsp;&nbsp;msg:<span className="text-amber-300">&quot;ET EXPLOIT Apache Log4j RCE Attempt (CVE-2021-44228)&quot;</span>;<br />
                 &nbsp;&nbsp;flow:to_server,established;<br />
@@ -822,9 +822,9 @@ return (
             </div>
 
             {/* 20.5 Zeek Network Telemetry */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 20.5
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Network Telemetry Engine</span>
@@ -837,19 +837,19 @@ return (
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-5">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="font-bold text-[#111111] font-mono text-xs mb-1">conn.log</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Every TCP/UDP/ICMP connection: endpoints, duration, bytes in/out, protocol, service, and connection state (e.g. <code>SF</code> for normal completion, <code>S0</code> for unanswered probe).
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="font-bold text-[#111111] font-mono text-xs mb-1">dns.log</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Every DNS query, response code (<code>NOERROR</code>, <code>NXDOMAIN</code>), query type (A, AAAA, TXT), TTL, and returned IP address answers.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="font-bold text-[#111111] font-mono text-xs mb-1">http.log / ssl.log</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Decoded HTTP methods, URIs, User-Agents, status codes, and TLS certificate SNI, issuer, cipher suites, and validation states.
@@ -857,7 +857,7 @@ return (
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
+              <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto">
                 <div className="text-neutral-400 mb-2">// Querying Zeek Logs with zeek-cut:</div>
                 <div className="text-emerald-400">zeek-cut ts id.orig_h id.resp_h id.resp_p proto service conn_state &lt; conn.log | head -n 5</div>
                 <div className="text-neutral-400 mt-2 text-[11px]">
@@ -868,9 +868,9 @@ return (
             </div>
 
             {/* 20.6 Zeek and Suricata Complementary Fusion */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 20.6
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Sensor Fusion</span>
@@ -881,7 +881,7 @@ return (
               <p className="text-[#555555] leading-relaxed mb-4">
                 Suricata and Zeek are not competitors; they are complementary halves of a modern Network Security Monitoring (NSM) sensor:
               </p>
-              <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed space-y-3">
+              <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed space-y-3">
                 <div className="flex items-start gap-3">
                   <ShieldAlert className="text-rose-600 shrink-0 mt-0.5" size={16} />
                   <div>
@@ -898,9 +898,9 @@ return (
             </div>
 
             {/* 20.7 Indicators of Compromise & Correlation */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 20.7
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Threat Intelligence</span>
@@ -925,7 +925,7 @@ return (
                   <span>Network / Host Artifacts (User-Agents, C2 URIs)</span>
                   <span>Annoying to rewrite in tools</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-orange-50 border border-orange-200 flex justify-between items-center text-orange-950 font-bold">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex justify-between items-center text-[#111111] font-bold">
                   <span>Tools (Cobalt Strike, Mimikatz, Metasploit)</span>
                   <span>Challenging to rebuild custom alternatives</span>
                 </div>
@@ -937,9 +937,9 @@ return (
             </div>
 
             {/* 20.8 SIEM Integration & Alert Triage */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 20.8
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">SOC Operations</span>
@@ -972,9 +972,9 @@ return (
             </div>
 
             {/* 20.9 Incident Containment & Recovery */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 20.9
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Incident Response</span>
@@ -986,7 +986,7 @@ return (
                 Incident response must follow disciplined operational governance. The NIST SP 800-61 Rev 3 framework defines a continuous lifecycle:
               </p>
 
-              <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3 text-xs text-[#555555] leading-relaxed">
+              <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3 text-xs text-[#555555] leading-relaxed">
                 <div>
                   <strong className="text-[#111111]">Containment Strategy Decisions:</strong> Prior to isolating a host or executing firewall shuns, the analyst must evaluate:
                   <ul className="list-disc pl-5 mt-1 space-y-1">
@@ -1000,9 +1000,9 @@ return (
             </div>
 
             {/* 20.10 Detection Quality Engineering */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 20.10
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Metrics &amp; Tuning</span>
@@ -1015,17 +1015,17 @@ return (
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-5 text-xs font-mono">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-[#555555] font-bold block mb-1">PRECISION</span>
                   <div className="text-sm font-bold text-[#111111] mb-1">TP / (TP + FP)</div>
                   <span className="text-[#555555] font-sans">Measures how many triggered alerts are genuinely malicious. Low precision = alert fatigue!</span>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-[#555555] font-bold block mb-1">RECALL (SENSITIVITY)</span>
                   <div className="text-sm font-bold text-[#111111] mb-1">TP / (TP + FN)</div>
                   <span className="text-[#555555] font-sans">Measures what percentage of actual attacks were caught. Low recall = missed breaches!</span>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-[#555555] font-bold block mb-1">F1-SCORE</span>
                   <div className="text-sm font-bold text-[#111111] mb-1">2 &times; (P &times; R) / (P + R)</div>
                   <span className="text-[#555555] font-sans">The harmonic mean balancing precision and recall into a single score.</span>
@@ -1039,10 +1039,10 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-10">
             {/* SIMULATOR 1: Inline IPS vs Passive IDS */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 1
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1062,7 +1062,7 @@ return (
                         onClick={() => setSensorDeployment("passive")}
                         className={`py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                           sensorDeployment === "passive"
-                            ? "bg-[#C2410C] text-white shadow-sm"
+                            ? "bg-[#111111] text-white"
                             : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
@@ -1072,7 +1072,7 @@ return (
                         onClick={() => setSensorDeployment("inline")}
                         className={`py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                           sensorDeployment === "inline"
-                            ? "bg-[#C2410C] text-white shadow-sm"
+                            ? "bg-[#111111] text-white"
                             : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
@@ -1123,7 +1123,7 @@ return (
                   </button>
                 </div>
 
-                <div className="md:col-span-2 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="md:col-span-2 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-bold text-[#111111] mb-3">SENSOR HARDWARE &amp; TRAFFIC OUTCOME:</div>
                   {simRunResult ? (
                     <div className="space-y-3 font-mono text-xs">
@@ -1181,10 +1181,10 @@ return (
             </div>
 
             {/* SIMULATOR 2: Rule Builder & Regex Matcher */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 2
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1203,7 +1203,7 @@ return (
                           key={act}
                           onClick={() => setRuleAction(act)}
                           className={`py-1.5 rounded-xl text-xs font-bold uppercase transition cursor-pointer ${
-                            ruleAction === act ? "bg-[#C2410C] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
+                            ruleAction === act ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                           }`}
                         >
                           {act}
@@ -1241,7 +1241,7 @@ return (
                       id="nocaseCheck"
                       checked={ruleNocase}
                       onChange={(e) => setRuleNocase(e.target.checked)}
-                      className="accent-orange-600 cursor-pointer"
+                      className="accent-[#111111] cursor-pointer"
                     />
                     <label htmlFor="nocaseCheck" className="text-xs font-bold text-[#555555] cursor-pointer">
                       Enable nocase (Case-insensitive)
@@ -1300,10 +1300,10 @@ return (
             </div>
 
             {/* SIMULATOR 3: Zeek Telemetry & Multi-Log Correlation */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 3
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1329,7 +1329,7 @@ return (
               {/* Log Tabs / Sections */}
               <div className="space-y-4">
                 {/* conn.log */}
-                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-mono font-bold text-xs text-[#111111]">ZEEK conn.log (Session Records)</span>
                     <span className="text-[10px] text-[#555555] font-mono">{filteredConn.length} entries</span>
@@ -1368,7 +1368,7 @@ return (
 
                 {/* dns.log & http.log */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                  <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                     <div className="font-mono font-bold text-xs text-[#111111] mb-2">ZEEK dns.log (Naming Telemetry)</div>
                     {filteredDns.length > 0 ? (
                       <div className="space-y-2 text-[11px] font-mono">
@@ -1385,7 +1385,7 @@ return (
                     )}
                   </div>
 
-                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                  <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                     <div className="font-mono font-bold text-xs text-[#111111] mb-2">ZEEK http.log (Application Records)</div>
                     {filteredHttp.length > 0 ? (
                       <div className="space-y-2 text-[11px] font-mono">
@@ -1406,10 +1406,10 @@ return (
             </div>
 
             {/* SIMULATOR 4: SIEM Alert Triage Queue */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 4
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1429,7 +1429,7 @@ return (
                 {triageAlerts.map((al) => (
                   <div
                     key={al.id}
-                    className={`p-5 rounded-2xl border transition ${
+                    className={`p-5 rounded-xl border transition ${
                       al.status === "Resolved"
                         ? "bg-[#FAFAFA] border-[#D4D4D8] opacity-80"
                         : "bg-[#FAFAFA] border-[#E5E5E5]"
@@ -1437,7 +1437,7 @@ return (
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-[#C2410C] bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                        <span className="font-mono text-xs font-bold text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E5E5E5]">
                           {al.id}
                         </span>
                         <h4 className="font-bold text-[#111111] text-sm">{al.title}</h4>
@@ -1480,7 +1480,7 @@ return (
                           </button>
                           <button
                             onClick={() => handleTriageAction(al.id, "Escalated to Tier 2 P1 Incident")}
-                            className="px-2.5 py-1 bg-[#C2410C] hover:bg-orange-700 text-white text-xs font-bold rounded-lg transition cursor-pointer"
+                            className="px-2.5 py-1 bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold rounded-lg transition cursor-pointer"
                           >
                             Escalate Incident
                           </button>
@@ -1493,10 +1493,10 @@ return (
             </div>
 
             {/* SIMULATOR 5: Detection Quality & Confusion Matrix Calculator */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 5
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1519,7 +1519,7 @@ return (
                       step={10}
                       value={maliciousEvents}
                       onChange={(e) => setMaliciousEvents(Number(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
@@ -1535,7 +1535,7 @@ return (
                       step={100}
                       value={benignEvents}
                       onChange={(e) => setBenignEvents(Number(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
@@ -1562,7 +1562,7 @@ return (
 
                 <div className="md:col-span-2 space-y-4">
                   {/* Confusion Matrix Table */}
-                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                  <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                     <div className="text-xs font-bold text-[#111111] mb-2">2&times;2 CONTINGENCY MATRIX:</div>
                     <div className="grid grid-cols-2 gap-3 text-xs font-mono">
                       <div className="p-3 bg-white rounded-xl border border-emerald-300">
@@ -1634,10 +1634,10 @@ return (
 
         {/* TAB 3: HANDS-ON LAB 20.1 */}
         {activeTab === "lab" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-8">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   LAB 20.1
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1720,7 +1720,7 @@ return (
                 <div
                   key={item.id}
                   onClick={() => toggleCheck(item.id)}
-                  className={`p-4 rounded-2xl border transition cursor-pointer flex items-start gap-4 ${
+                  className={`p-4 rounded-xl border transition cursor-pointer flex items-start gap-4 ${
                     checkedItems[item.id]
                       ? "bg-emerald-50/50 border-emerald-300"
                       : "bg-[#FAFAFA] border-[#E5E5E5] hover:border-[#D4D4D8]"
@@ -1760,10 +1760,10 @@ return (
 
         {/* TAB 4: KNOWLEDGE CHECK (10 Questions) */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-8">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   ASSESSMENT
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1795,7 +1795,7 @@ return (
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
                   className={`px-5 py-2.5 rounded-xl text-xs font-bold transition ${
                     Object.keys(quizAnswers).length === quizQuestions.length
-                      ? "bg-[#C2410C] text-white hover:bg-orange-700 cursor-pointer"
+                      ? "bg-[#111111] text-white hover:bg-[#27272A] cursor-pointer"
                       : "bg-[#E5E5E5] text-[#555555] cursor-not-allowed"
                   }`}
                 >
@@ -1806,7 +1806,7 @@ return (
 
             <div className="space-y-6">
               {quizQuestions.map((q, idx) => (
-                <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="flex items-start gap-3 mb-3">
                     <span className="w-6 h-6 rounded-lg bg-[#111111] text-white text-xs font-mono font-bold flex items-center justify-center shrink-0">
                       {idx + 1}
@@ -1829,7 +1829,7 @@ return (
                           btnStyle = "bg-white/50 border-[#E5E5E5] text-[#555555] opacity-60";
                         }
                       } else if (isSelected) {
-                        btnStyle = "bg-orange-50 border-[#C2410C] text-[#C2410C] font-bold";
+                        btnStyle = "bg-[#F4F4F5] border-[#C2410C] text-[#C2410C] font-bold";
                       }
 
                       return (
@@ -1860,10 +1860,10 @@ return (
 
         {/* TAB 5: SRE INCIDENT REPORT DELIVERABLE */}
         {activeTab === "audit" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   DELIVERABLE TEMPLATE
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1876,7 +1876,7 @@ return (
 
               <button
                 onClick={() => handleCopy(socIncidentReport, "soc-report")}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
               >
                 {copiedKey === "soc-report" ? (
                   <>
@@ -1892,7 +1892,7 @@ return (
               </button>
             </div>
 
-            <div className="bg-[#111111] rounded-2xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+            <div className="bg-[#111111] rounded-xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
               {socIncidentReport}
             </div>
           </div>
@@ -1905,7 +1905,7 @@ return (
               navigate("/learning/networks/attacks-defenses");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 19 — Attacks &amp; Countermeasures</span>

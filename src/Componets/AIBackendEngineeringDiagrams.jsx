@@ -177,7 +177,7 @@ export function TokenBucketRateLimiterSimulator() {
           <span className="text-xs text-neutral-400 font-mono mb-2 uppercase tracking-wider">
             Token Reservoir
           </span>
-          <div className="w-32 h-44 border-2 border-[#3F3F46] rounded-b-2xl relative overflow-hidden bg-[#111111]/60 shadow-inner flex flex-col justify-end">
+          <div className="w-32 h-44 border-2 border-[#3F3F46] rounded-b-2xl relative overflow-hidden bg-[#111111]/60 flex flex-col justify-end">
             <div
               className={`w-full transition-all duration-200 ${
                 tokens < 1

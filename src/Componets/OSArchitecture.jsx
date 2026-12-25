@@ -183,8 +183,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] px-4 py-6 sm:px-8 sm:py-10 md:px-12 antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[130px]" />
-        <div className="absolute top-1/2 right-10 w-96 h-96 bg-amber-500/[0.04] rounded-full blur-[140px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl w-full">
@@ -195,9 +193,9 @@ return (
         />
 
         {/* Hero Header */}
-        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/80 p-6 sm:p-8  shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
               <Cpu size={13} />
               Operating Systems Master Course · Module 2
             </span>
@@ -277,11 +275,11 @@ return (
             onClick={() => setActiveTab("theory")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "theory"
-                ? "bg-[#111111] text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] border border-[#E5E5E5]/80 hover:bg-[#FAFAFA] hover:text-[#111111]"
             }`}
           >
-            <BookOpen size={16} className={activeTab === "theory" ? "text-orange-400" : "text-neutral-400"} />
+            <BookOpen size={16} className={activeTab === "theory" ? "text-[#C2410C]" : "text-neutral-400"} />
             <span>Architecture Deep Dive (§1–§8)</span>
           </button>
 
@@ -289,11 +287,11 @@ return (
             onClick={() => setActiveTab("interactive-lab")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "interactive-lab"
-                ? "bg-[#111111] text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] border border-[#E5E5E5]/80 hover:bg-[#FAFAFA] hover:text-[#111111]"
             }`}
           >
-            <Terminal size={16} className={activeTab === "interactive-lab" ? "text-orange-400" : "text-neutral-400"} />
+            <Terminal size={16} className={activeTab === "interactive-lab" ? "text-[#C2410C]" : "text-neutral-400"} />
             <span>Compilation & Tracing Lab (§9)</span>
           </button>
 
@@ -301,11 +299,11 @@ return (
             onClick={() => setActiveTab("checklist")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "checklist"
-                ? "bg-[#111111] text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] border border-[#E5E5E5]/80 hover:bg-[#FAFAFA] hover:text-[#111111]"
             }`}
           >
-            <ShieldCheck size={16} className={activeTab === "checklist" ? "text-orange-400" : "text-neutral-400"} />
+            <ShieldCheck size={16} className={activeTab === "checklist" ? "text-[#C2410C]" : "text-neutral-400"} />
             <span>Lab Report Checklist ({completedChecklistCount}/8)</span>
           </button>
 
@@ -313,11 +311,11 @@ return (
             onClick={() => setActiveTab("quiz")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "quiz"
-                ? "bg-[#111111] text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] border border-[#E5E5E5]/80 hover:bg-[#FAFAFA] hover:text-[#111111]"
             }`}
           >
-            <Award size={16} className={activeTab === "quiz" ? "text-orange-400" : "text-neutral-400"} />
+            <Award size={16} className={activeTab === "quiz" ? "text-[#C2410C]" : "text-neutral-400"} />
             <span>Architecture Assessment Quiz (8 Questions)</span>
           </button>
         </div>
@@ -328,7 +326,7 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* 1. CPU Execution: How a Program Actually Runs */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 1
@@ -345,7 +343,7 @@ return (
               </p>
 
               {/* 4-Stage Instruction Pipeline Visualization */}
-              <div className="my-6 p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+              <div className="my-6 p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555] mb-4 text-center">
                   Figure 1.1 — The Four Canonical Architectural Stages
                 </h3>
@@ -370,20 +368,20 @@ return (
                   </div>
 
                   <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white shadow-2xs">
-                    <span className="px-2 py-0.5 rounded bg-[#FFF4EE] text-[#C2410C] font-mono text-[10px] font-bold">Stage 4</span>
+                    <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#C2410C] font-mono text-[10px] font-bold">Stage 4</span>
                     <h4 className="font-bold text-[#111111] mt-1.5 text-sm">Commit</h4>
                     <p className="mt-1 text-[#555555]">Results retire in-order into architectural registers or cache, making changes permanent and visible to the OS.</p>
                   </div>
                 </div>
 
-                <div className="mt-4 p-3 rounded-xl bg-orange-50/70 border border-orange-200 text-xs text-orange-950">
+                <div className="mt-4 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111]">
                   <strong>OS Scheduler Link:</strong> When the OS switches a thread out, it must preserve this architectural execution state. The physical registers, stack pointer, and instruction pointer represent the thread's entire live identity.
                 </div>
               </div>
             </section>
 
             {/* 2. CPU Registers and Execution State */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 2
@@ -400,7 +398,7 @@ return (
               </p>
 
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#555555]">
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                     <Binary size={16} className="text-[#C2410C]" />
                     General-Purpose Registers (x86-64)
@@ -413,7 +411,7 @@ return (
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                     <Workflow size={16} className="text-[#C2410C]" />
                     Instruction & Stack Pointers
@@ -426,7 +424,7 @@ return (
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                     <Activity size={16} className="text-[#C2410C]" />
                     Flags & Status (RFLAGS)
@@ -436,18 +434,18 @@ return (
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/50">
-                  <h3 className="font-bold text-orange-950 text-sm flex items-center gap-2">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+                  <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                     <Lock size={16} className="text-[#C2410C]" />
                     Privileged Control Registers
                   </h3>
-                  <p className="mt-2 text-orange-900 leading-relaxed">
+                  <p className="mt-2 text-[#111111] leading-relaxed">
                     • <strong>CR0:</strong> Enables protected mode & paging.
                   </p>
-                  <p className="mt-1 text-orange-900 leading-relaxed">
+                  <p className="mt-1 text-[#111111] leading-relaxed">
                     • <strong>CR2:</strong> Stores the faulting linear virtual address on a page fault exception!
                   </p>
-                  <p className="mt-1 text-orange-900 leading-relaxed">
+                  <p className="mt-1 text-[#111111] leading-relaxed">
                     • <strong>CR3:</strong> Holds physical base address of PML4 (top-level page table). Context switches reload CR3 to swap address spaces!
                   </p>
                 </div>
@@ -455,7 +453,7 @@ return (
             </section>
 
             {/* 3. User Mode, Kernel Mode, and CPU Privilege Levels */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 3
@@ -475,7 +473,7 @@ return (
                 <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <h3 className="font-bold text-[#111111] text-sm">x86-64 Protection Rings</h3>
                   <div className="mt-3 space-y-1.5">
-                    <div className="p-2.5 rounded bg-orange-100 text-orange-900 font-mono font-bold flex justify-between">
+                    <div className="p-2.5 rounded bg-[#F4F4F5] text-[#111111] font-mono font-bold flex justify-between">
                       <span>Ring 0</span>
                       <span>Kernel / Supervisor Mode (Full Hardware Control)</span>
                     </div>
@@ -493,7 +491,7 @@ return (
                 <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <h3 className="font-bold text-[#111111] text-sm">ARM AArch64 Exception Levels</h3>
                   <div className="mt-3 space-y-1.5">
-                    <div className="p-2 rounded bg-[#FFF4EE] text-[#9A3412] font-mono text-[11px] flex justify-between">
+                    <div className="p-2 rounded bg-[#F4F4F5] text-[#9A3412] font-mono text-[11px] flex justify-between">
                       <span>EL3</span>
                       <span>Secure Monitor / Firmware (TrustZone)</span>
                     </div>
@@ -501,7 +499,7 @@ return (
                       <span>EL2</span>
                       <span>Hypervisor (KVM / Xen)</span>
                     </div>
-                    <div className="p-2 rounded bg-orange-100 text-orange-900 font-mono text-[11px] font-bold flex justify-between">
+                    <div className="p-2 rounded bg-[#F4F4F5] text-[#111111] font-mono text-[11px] font-bold flex justify-between">
                       <span>EL1</span>
                       <span>OS Kernel (Linux / Windows)</span>
                     </div>
@@ -519,7 +517,7 @@ return (
             </section>
 
             {/* 4. Interrupts, Exceptions, Traps, and Hardware Timers */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 4
@@ -572,7 +570,7 @@ return (
               </div>
 
               {/* Preemption Box */}
-              <div className="mt-6 p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+              <div className="mt-6 p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                 <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                   <Zap size={16} className="text-[#C2410C]" />
                   How Hardware Timers Enable Preemptive Multitasking
@@ -584,7 +582,7 @@ return (
             </section>
 
             {/* 5. Memory Hierarchy: Registers, Caches, RAM, and Persistent Storage */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 5
@@ -639,7 +637,7 @@ return (
                     <tr className="hover:bg-[#FAFAFA]">
                       <td className="p-3 font-bold text-[#111111]">Main Memory (DRAM)</td>
                       <td className="p-3">16–256 GB</td>
-                      <td className="p-3 font-mono font-bold text-orange-700">~60–100 ns (200 cycles)</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">~60–100 ns (200 cycles)</td>
                       <td className="p-3">OS Memory Subsystem / MMU</td>
                     </tr>
                     <tr className="hover:bg-[#FAFAFA]">
@@ -658,7 +656,7 @@ return (
             </section>
 
             {/* 6. The MMU, Page Tables, TLBs, and Address Translation */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 6
@@ -675,7 +673,7 @@ return (
               </p>
 
               {/* 4 KiB Translation Formula */}
-              <div className="my-6 p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+              <div className="my-6 p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555] mb-2">
                   Address Translation Mathematics (4 KiB Standard Page)
                 </h3>
@@ -684,8 +682,8 @@ return (
                 </p>
 
                 {/* Interactive Page Offset Calculator */}
-                <div className="p-4 rounded-xl border border-orange-200 bg-orange-50/50">
-                  <p className="font-bold text-xs text-orange-950 mb-2">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+                  <p className="font-bold text-xs text-[#111111] mb-2">
                     Interactive Page Offset Calculator (Worked Example: 0x12345)
                   </p>
                   <div className="flex flex-wrap items-center gap-2">
@@ -701,19 +699,19 @@ return (
 
                   {computedPageCalc && (
                     <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
-                      <div className="p-2 rounded bg-white border border-orange-200">
+                      <div className="p-2 rounded bg-white border border-[#E5E5E5]">
                         <span className="text-[10px] text-neutral-400 block">Input Address</span>
                         <span className="font-bold text-[#111111]">{computedPageCalc.hexInput}</span>
                       </div>
-                      <div className="p-2 rounded bg-white border border-orange-200">
+                      <div className="p-2 rounded bg-white border border-[#E5E5E5]">
                         <span className="text-[10px] text-neutral-400 block">Virtual Page No.</span>
                         <span className="font-bold text-[#C2410C]">{computedPageCalc.vpnHex} ({computedPageCalc.vpnDec})</span>
                       </div>
-                      <div className="p-2 rounded bg-white border border-orange-200">
+                      <div className="p-2 rounded bg-white border border-[#E5E5E5]">
                         <span className="text-[10px] text-neutral-400 block">Page Offset (12-bit)</span>
                         <span className="font-bold text-emerald-700">{computedPageCalc.offsetHex} ({computedPageCalc.offsetDec})</span>
                       </div>
-                      <div className="p-2 rounded bg-white border border-orange-200">
+                      <div className="p-2 rounded bg-white border border-[#E5E5E5]">
                         <span className="text-[10px] text-neutral-400 block">Translation Rule</span>
                         <span className="text-[#555555] text-[11px]">Physical = Frame + {computedPageCalc.offsetHex}</span>
                       </div>
@@ -723,7 +721,7 @@ return (
               </div>
 
               {/* Section 6 Knowledge Check */}
-              <div className="mt-6 p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+              <div className="mt-6 p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                 <p className="text-xs font-bold text-[#111111] mb-2">
                   Checkpoint Question: What is the primary difference between a TLB miss and a page fault?
                 </p>
@@ -758,7 +756,7 @@ return (
             </section>
 
             {/* 7. DMA, I/O Devices, and Device Controllers */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 7
@@ -805,7 +803,7 @@ return (
             </section>
 
             {/* 8. Boot Firmware, Bootloaders, and Kernel Startup */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 8
@@ -880,7 +878,7 @@ return (
         {/* ========================================================================= */}
         {activeTab === "interactive-lab" && (
           <div className="space-y-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
                 <div>
                   <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
@@ -932,7 +930,7 @@ return (
                     <button
                       key={cmd}
                       onClick={() => handleExecuteCommand(cmd)}
-                      className="px-2.5 py-1 rounded-lg bg-[#F4F4F5] hover:bg-orange-100 hover:text-[#C2410C] border border-[#E5E5E5] text-[#555555] font-mono text-[11px] transition cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#F4F4F5] hover:bg-[#F4F4F5] hover:text-[#C2410C] border border-[#E5E5E5] text-[#555555] font-mono text-[11px] transition cursor-pointer"
                     >
                       {cmd}
                     </button>
@@ -941,7 +939,7 @@ return (
               </div>
 
               {/* Simulated Linux Terminal Screen */}
-              <div className="rounded-2xl border border-[#111111] bg-[#121214] p-4 text-white font-mono text-xs shadow-xl">
+              <div className="rounded-xl border border-[#111111] bg-[#121214] p-4 text-white font-mono text-xs">
                 <div className="flex items-center justify-between border-b border-[#111111] pb-2 mb-3 text-[11px] text-neutral-400">
                   <div className="flex items-center gap-2">
                     <span className="h-3 w-3 rounded-full bg-rose-500 inline-block" />
@@ -956,7 +954,7 @@ return (
                 <div className="space-y-3 max-h-[460px] overflow-y-auto pr-1">
                   {terminalHistory.map((item, idx) => (
                     <div key={idx} className="space-y-1">
-                      <div className="flex items-center gap-2 text-orange-400 font-bold">
+                      <div className="flex items-center gap-2 text-[#C2410C] font-bold">
                         <span className="text-emerald-400">prepspaces@arch-lab:~$</span>
                         <span>{item.cmd}</span>
                       </div>
@@ -985,7 +983,7 @@ return (
                   />
                   <button
                     type="submit"
-                    className="px-3 py-1 rounded bg-[#C2410C] hover:bg-orange-600 text-white font-bold text-[11px] transition cursor-pointer"
+                    className="px-3 py-1 rounded bg-[#111111] hover:bg-[#111111] text-white font-bold text-[11px] transition cursor-pointer"
                   >
                     Run
                   </button>
@@ -1023,7 +1021,7 @@ return (
         {/* TAB 3: LAB REPORT CHECKLIST (§10)                                         */}
         {/* ========================================================================= */}
         {activeTab === "checklist" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
@@ -1100,7 +1098,7 @@ return (
                   <div
                     key={item.key}
                     onClick={() => toggleChecklist(item.key)}
-                    className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
+                    className={`p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3.5 ${
                       isChecked
                         ? "border-emerald-300 bg-emerald-50/50"
                         : "border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-[#FAFAFA]"
@@ -1151,7 +1149,7 @@ return (
         {/* TAB 4: KNOWLEDGE ASSESSMENT QUIZ (§11)                                    */}
         {/* ========================================================================= */}
         {activeTab === "quiz" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
@@ -1167,7 +1165,7 @@ return (
 
               <div className="flex items-center gap-3">
                 {quizSubmitted ? (
-                  <div className="flex items-center gap-3 p-2.5 rounded-xl bg-orange-50 border border-orange-200">
+                  <div className="flex items-center gap-3 p-2.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
                     <Award size={22} className="text-[#C2410C]" />
                     <div>
                       <p className="text-[11px] font-mono text-[#6B6B6B] uppercase">Final Score</p>
@@ -1180,9 +1178,9 @@ return (
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(quizAnswers).length < 8}
-                    className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer ${
+                    className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                       Object.keys(quizAnswers).length === 8
-                        ? "bg-[#C2410C] text-white hover:bg-orange-600 shadow-orange-500/20"
+                        ? "bg-[#111111] text-white hover:bg-[#111111]"
                         : "bg-[#E5E5E5] text-neutral-400 cursor-not-allowed"
                     }`}
                   >
@@ -1200,7 +1198,7 @@ return (
                 const isCorrect = selectedOption === q.correctIndex;
 
                 return (
-                  <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                  <div key={q.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
                         <span className="font-mono text-[#C2410C] mr-2">Q{idx + 1}.</span>
@@ -1231,7 +1229,7 @@ return (
                             btnStyle = "border-[#E5E5E5] bg-[#F4F4F5] text-neutral-400 opacity-60";
                           }
                         } else if (isThisSelected) {
-                          btnStyle = "border-orange-500 bg-orange-50 text-orange-950 font-bold";
+                          btnStyle = "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold";
                         }
 
                         return (
@@ -1286,7 +1284,7 @@ return (
         {/* ========================================================================= */}
         {/* SECTION 12: UNIVERSITY REFERENCES & NEXT MODULE PREVIEW                   */}
         {/* ========================================================================= */}
-        <section className="mt-8 rounded-xl border border-[#E5E5E5] bg-white/80 p-6 sm:p-8  shadow-xs">
+        <section className="mt-8 rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
           <div className="flex items-center gap-2 mb-2">
             <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
               Section 12
@@ -1300,7 +1298,7 @@ return (
           </h2>
 
           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#555555]">
-            <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
               <h3 className="font-bold text-[#111111] text-sm">MIT 6.1810 — Operating System Engineering</h3>
               <p className="mt-1 text-[#555555] leading-relaxed">
                 System calls, traps, virtual memory, page tables, interrupts, and RISC-V privileged execution in xv6.
@@ -1316,7 +1314,7 @@ return (
               </a>
             </div>
 
-            <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
               <h3 className="font-bold text-[#111111] text-sm">Computer Systems: A Programmer's Perspective (CS:APP)</h3>
               <p className="mt-1 text-[#555555] leading-relaxed">
                 By Randal E. Bryant and David R. O'Hallaron (Carnegie Mellon University). Machine-level execution, assembly, memory hierarchy, linking, and virtual memory.
@@ -1332,7 +1330,7 @@ return (
               </a>
             </div>
 
-            <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
               <h3 className="font-bold text-[#111111] text-sm">Intel® 64 and IA-32 Architectures Software Developer’s Manual</h3>
               <p className="mt-1 text-[#555555] leading-relaxed">
                 The definitive hardware reference for instruction behavior, privilege levels, exceptions, multi-level paging (PML4/PML5), interrupts, and processor control registers.
@@ -1348,7 +1346,7 @@ return (
               </a>
             </div>
 
-            <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
               <h3 className="font-bold text-[#111111] text-sm">Official Linux Kernel DMA & Memory Documentation</h3>
               <p className="mt-1 text-[#555555] leading-relaxed">
                 Kernel internals for memory management, DMA-mapping APIs, cache coherency, and device driver frameworks.
@@ -1366,7 +1364,7 @@ return (
           </div>
 
           {/* Module 2 Completion Criteria Banner */}
-          <div className="mt-6 p-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 text-xs text-emerald-950">
+          <div className="mt-6 p-4 rounded-xl border border-emerald-200 bg-emerald-50/60 text-xs text-emerald-950">
             <h4 className="font-bold flex items-center gap-1.5 text-sm text-emerald-900">
               <CheckCircle2 size={16} className="text-emerald-600" />
               Module 2 Completion Criteria

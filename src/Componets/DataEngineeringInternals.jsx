@@ -595,13 +595,13 @@ export default function DataEngineeringInternals() {
   }, [selectedAnswers]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-orange-500 selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-[#111111] selection:text-white overflow-x-hidden">
       {/* Universal Module Navigation */}
       <ModuleNav track="data-engineering" currentModuleId="internals" />
 
       {/* Mode & Switcher Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-xl p-2.5 sm:p-3 shadow-2xs">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
             <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
@@ -610,7 +610,7 @@ export default function DataEngineeringInternals() {
                 onClick={() => setActiveTab("curriculum")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "curriculum"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -621,7 +621,7 @@ export default function DataEngineeringInternals() {
                 onClick={() => setActiveTab("workbench")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "workbench"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -631,7 +631,7 @@ export default function DataEngineeringInternals() {
           </div>
 
           <div className="hidden md:flex items-center gap-2 text-xs font-mono text-neutral-500 pr-1">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] animate-pulse" />
             <span>Module 5 · Database Internals & Performance</span>
           </div>
         </div>
@@ -658,80 +658,80 @@ export default function DataEngineeringInternals() {
         ) : (
           <div className="space-y-8">
             {/* Workbench Navigation Pills */}
-            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-2xl border border-[#D4D4D8]/70">
+            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-xl border border-[#D4D4D8]/70">
               <button
                 onClick={() => setActiveWorkbench("buffer_pool")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "buffer_pool"
-                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    ? "bg-white text-[#111111] border border-[#D4D4D8]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <HardDrive size={14} className="text-orange-600" />
+                <HardDrive size={14} className="text-[#C2410C]" />
                 <span>1. Buffer Pool & Cache</span>
               </button>
               <button
                 onClick={() => setActiveWorkbench("index_internals")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "index_internals"
-                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    ? "bg-white text-[#111111] border border-[#D4D4D8]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <GitBranch size={14} className="text-orange-600" />
+                <GitBranch size={14} className="text-[#C2410C]" />
                 <span>2. B+ Tree / LSM / Hash</span>
               </button>
               <button
                 onClick={() => setActiveWorkbench("join_engine")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "join_engine"
-                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    ? "bg-white text-[#111111] border border-[#D4D4D8]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Cpu size={14} className="text-orange-600" />
+                <Cpu size={14} className="text-[#C2410C]" />
                 <span>3. Join Engine & CBO</span>
               </button>
               <button
                 onClick={() => setActiveWorkbench("mvcc")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "mvcc"
-                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    ? "bg-white text-[#111111] border border-[#D4D4D8]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Layers size={14} className="text-orange-600" />
+                <Layers size={14} className="text-[#C2410C]" />
                 <span>4. MVCC & Isolation</span>
               </button>
               <button
                 onClick={() => setActiveWorkbench("wal_recovery")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "wal_recovery"
-                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    ? "bg-white text-[#111111] border border-[#D4D4D8]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <ShieldCheck size={14} className="text-orange-600" />
+                <ShieldCheck size={14} className="text-[#C2410C]" />
                 <span>5. WAL Crash Recovery</span>
               </button>
               <button
                 onClick={() => setActiveWorkbench("tuning_quiz")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "tuning_quiz"
-                    ? "bg-white text-[#111111] shadow-xs border border-[#D4D4D8]"
+                    ? "bg-white text-[#111111] border border-[#D4D4D8]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Sliders size={14} className="text-orange-600" />
+                <Sliders size={14} className="text-[#C2410C]" />
                 <span>6. Tuning & Assessment</span>
               </button>
             </div>
 
             {/* WORKBENCH 1: Buffer Pool & Cache Simulator */}
             {activeWorkbench === "buffer_pool" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 1 · Memory Management
                   </div>
                   <h2 className="text-2xl font-bold text-[#111111]">Buffer Pool & 8KB Page Cache Simulator</h2>
@@ -790,7 +790,7 @@ export default function DataEngineeringInternals() {
                   </div>
                   <button
                     onClick={handlePageRequest}
-                    className="px-4 py-1.5 bg-[#FF6B2C] hover:bg-[#C2410C] text-white text-xs font-bold rounded-lg transition shadow-xs flex items-center gap-1 cursor-pointer"
+                    className="px-4 py-1.5 bg-[#111111] hover:bg-[#C2410C] text-white text-xs font-bold rounded-lg transition flex items-center gap-1 cursor-pointer"
                   >
                     <Play size={12} />
                     <span>Execute Request</span>
@@ -852,9 +852,9 @@ export default function DataEngineeringInternals() {
 
             {/* WORKBENCH 2: Index Internals Visualizer */}
             {activeWorkbench === "index_internals" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 2 · Storage & Indexing
                   </div>
                   <h2 className="text-2xl font-bold text-[#111111]">Index Internals: B+ Tree vs. LSM Tree vs. Hash</h2>
@@ -902,7 +902,7 @@ export default function DataEngineeringInternals() {
                   />
                   <button
                     onClick={handleIndexQuery}
-                    className="px-4 py-1.5 bg-[#FF6B2C] hover:bg-[#C2410C] text-white text-xs font-bold rounded-lg transition shadow-xs flex items-center gap-1 cursor-pointer"
+                    className="px-4 py-1.5 bg-[#111111] hover:bg-[#C2410C] text-white text-xs font-bold rounded-lg transition flex items-center gap-1 cursor-pointer"
                   >
                     <Play size={12} />
                     <span>Trace Key Lookup</span>
@@ -919,7 +919,7 @@ export default function DataEngineeringInternals() {
                       </div>
                       <div className="flex items-center gap-4 text-xs font-mono">
                         <div><span className="text-neutral-400">Complexity:</span> <strong className="text-emerald-700">{indexQueryResult.timeComplexity}</strong></div>
-                        <div><span className="text-neutral-400">I/O Overhead:</span> <strong className="text-orange-700">{indexQueryResult.ioCost}</strong></div>
+                        <div><span className="text-neutral-400">I/O Overhead:</span> <strong className="text-[#C2410C]">{indexQueryResult.ioCost}</strong></div>
                       </div>
                     </div>
 
@@ -941,9 +941,9 @@ export default function DataEngineeringInternals() {
 
             {/* WORKBENCH 3: Join Engine & CBO */}
             {activeWorkbench === "join_engine" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 3 · Query Engine
                   </div>
                   <h2 className="text-2xl font-bold text-[#111111]">Query Optimization & Join Algorithm Engine</h2>
@@ -975,7 +975,7 @@ export default function DataEngineeringInternals() {
                       step="4"
                       value={workMemMb}
                       onChange={(e) => setWorkMemMb(parseInt(e.target.value, 10))}
-                      className="w-full accent-orange-500 cursor-pointer"
+                      className="w-full accent-[#111111] cursor-pointer"
                     />
                     <div className="flex justify-between text-[10px] text-neutral-400 font-mono">
                       <span>4 MB</span>
@@ -1006,7 +1006,7 @@ export default function DataEngineeringInternals() {
                     </div>
                     <div className="text-right">
                       <span className="text-xs font-mono text-neutral-400 uppercase">Estimated CBO Cost</span>
-                      <div className="text-xl font-black text-orange-600 font-mono">{joinMetrics.estCost}</div>
+                      <div className="text-xl font-black text-[#C2410C] font-mono">{joinMetrics.estCost}</div>
                     </div>
                   </div>
 
@@ -1036,9 +1036,9 @@ export default function DataEngineeringInternals() {
 
             {/* WORKBENCH 4: MVCC & Concurrency Isolation */}
             {activeWorkbench === "mvcc" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 4 · Concurrency & ACID
                   </div>
                   <h2 className="text-2xl font-bold text-[#111111]">PostgreSQL MVCC & Isolation Level Tester</h2>
@@ -1082,7 +1082,7 @@ export default function DataEngineeringInternals() {
                   <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-sm text-[#111111]">Transaction T1 (Reader)</span>
-                      <span className="text-xs font-mono font-bold text-orange-600">{t1Status}</span>
+                      <span className="text-xs font-mono font-bold text-[#C2410C]">{t1Status}</span>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -1106,7 +1106,7 @@ export default function DataEngineeringInternals() {
                   <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-sm text-[#111111]">Transaction T2 (Writer)</span>
-                      <span className="text-xs font-mono font-bold text-orange-600">{t2Status}</span>
+                      <span className="text-xs font-mono font-bold text-[#C2410C]">{t2Status}</span>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -1210,9 +1210,9 @@ export default function DataEngineeringInternals() {
 
             {/* WORKBENCH 5: WAL & Checkpoint Crash Recovery Lab */}
             {activeWorkbench === "wal_recovery" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                     Workbench 5 · Durability & Recovery
                   </div>
                   <h2 className="text-2xl font-bold text-[#111111]">Write-Ahead Logging (WAL) & Crash Recovery Lab</h2>
@@ -1237,7 +1237,7 @@ export default function DataEngineeringInternals() {
                         }`}
                       >
                         <div className="flex items-center gap-3">
-                          <span className="font-bold text-orange-600">{item.lsn}</span>
+                          <span className="font-bold text-[#C2410C]">{item.lsn}</span>
                           <span className="font-bold">{item.txId}</span>
                           <span className="text-[#555555]">{item.op}</span>
                         </div>
@@ -1263,7 +1263,7 @@ export default function DataEngineeringInternals() {
                     <button
                       onClick={handleRunRecovery}
                       disabled={recoveryFinished}
-                      className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+                      className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
                     >
                       <RotateCcw size={14} />
                       <span>Simulate Crash & Run ARIES Recovery</span>
@@ -1299,9 +1299,9 @@ export default function DataEngineeringInternals() {
             {activeWorkbench === "tuning_quiz" && (
               <div className="space-y-8">
                 {/* Configuration Tuning Sandbox */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                   <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                       Part A · Configuration Sandbox
                     </div>
                     <h2 className="text-2xl font-bold text-[#111111]">PostgreSQL Memory & Connection Sizing Tuner</h2>
@@ -1319,7 +1319,7 @@ export default function DataEngineeringInternals() {
                         max="16"
                         value={sharedBuffersGb}
                         onChange={(e) => setSharedBuffersGb(parseInt(e.target.value, 10))}
-                        className="w-full accent-orange-500 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <span className="text-[10px] text-[#6B6B6B]">Dedicated page buffer cache (usually 25% RAM)</span>
                     </div>
@@ -1333,7 +1333,7 @@ export default function DataEngineeringInternals() {
                         step="4"
                         value={tuneWorkMemMb}
                         onChange={(e) => setTuneWorkMemMb(parseInt(e.target.value, 10))}
-                        className="w-full accent-orange-500 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <span className="text-[10px] text-[#6B6B6B]">Allocated per operation per backend</span>
                     </div>
@@ -1347,7 +1347,7 @@ export default function DataEngineeringInternals() {
                         step="10"
                         value={maxConnections}
                         onChange={(e) => setMaxConnections(parseInt(e.target.value, 10))}
-                        className="w-full accent-orange-500 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <span className="text-[10px] text-[#6B6B6B]">Client pool size (use PgBouncer for high counts)</span>
                     </div>
@@ -1361,7 +1361,7 @@ export default function DataEngineeringInternals() {
                         step="4"
                         value={effectiveCacheSizeGb}
                         onChange={(e) => setEffectiveCacheSizeGb(parseInt(e.target.value, 10))}
-                        className="w-full accent-orange-500 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <span className="text-[10px] text-[#6B6B6B]">Advisory planner estimate for OS filesystem cache</span>
                     </div>
@@ -1388,10 +1388,10 @@ export default function DataEngineeringInternals() {
                 </div>
 
                 {/* 15-Question Comprehensive Assessment */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                         Part B · Mastery Assessment
                       </div>
                       <h2 className="text-2xl font-bold text-[#111111]">Database Internals & Performance Quiz (15 Questions)</h2>
@@ -1428,7 +1428,7 @@ export default function DataEngineeringInternals() {
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                             {q.options.map((opt, optIdx) => {
                               const isSelected = userChoice === optIdx;
-                              let btnClass = "border-[#E5E5E5] bg-white text-[#111111] hover:border-orange-300";
+                              let btnClass = "border-[#E5E5E5] bg-white text-[#111111] hover:border-[#D4D4D8]";
 
                               if (isAnswered) {
                                 if (optIdx === q.correct) {

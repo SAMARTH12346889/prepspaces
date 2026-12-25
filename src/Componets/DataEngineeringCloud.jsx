@@ -576,7 +576,7 @@ export default function DataEngineeringCloud() {
       <ModuleNav currentModuleId="cloud-data-engineering" />
 
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Course Breadcrumbs & Header */}
         <div className="mb-6">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#6B6B6B] mb-2">
@@ -590,13 +590,13 @@ export default function DataEngineeringCloud() {
             <span>/</span>
             <span className="hover:text-[#111111]">Data Engineering Master Course</span>
             <span>/</span>
-            <span className="text-orange-600 font-semibold">Module 18: Cloud Data Engineering</span>
+            <span className="text-[#C2410C] font-semibold">Module 18: Cloud Data Engineering</span>
           </div>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-orange-100 text-orange-700 border border-orange-200">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
                   MODULE 18 · ADVANCED CLOUD PLATFORMS
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5]">
@@ -612,27 +612,27 @@ export default function DataEngineeringCloud() {
             </div>
 
             {/* Mode Switcher Pill Tabs */}
-            <div className="flex items-center gap-1 p-1 bg-[#E5E5E5]/80 rounded-xl border border-[#D4D4D8] shadow-inner self-start md:self-auto">
+            <div className="flex items-center gap-1 p-1 bg-[#E5E5E5]/80 rounded-xl border border-[#D4D4D8] self-start md:self-auto">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === "curriculum"
-                    ? "bg-white text-[#111111] shadow-sm border border-[#E5E5E5] font-bold"
+                    ? "bg-white text-[#111111] border border-[#E5E5E5] font-bold"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <BookOpen size={14} className={activeTab === "curriculum" ? "text-orange-600" : ""} />
+                <BookOpen size={14} className={activeTab === "curriculum" ? "text-[#C2410C]" : ""} />
                 <span>Specification & Blueprints (25)</span>
               </button>
               <button
                 onClick={() => setActiveTab("workbench")}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === "workbench"
-                    ? "bg-white text-[#111111] shadow-sm border border-[#E5E5E5] font-bold"
+                    ? "bg-white text-[#111111] border border-[#E5E5E5] font-bold"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Cpu size={14} className={activeTab === "workbench" ? "text-orange-600" : ""} />
+                <Cpu size={14} className={activeTab === "workbench" ? "text-[#C2410C]" : ""} />
                 <span>Interactive Workbenches (6)</span>
               </button>
             </div>
@@ -645,10 +645,10 @@ export default function DataEngineeringCloud() {
         {activeTab === "curriculum" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left Sidebar: Syllabus Navigator */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 shadow-sm space-y-4 sticky top-6">
+            <div className="lg:col-span-4 bg-white rounded-xl border border-[#E5E5E5] p-4 space-y-4 sticky top-6">
               <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
-                  <Layers size={16} className="text-orange-600" />
+                  <Layers size={16} className="text-[#C2410C]" />
                   <span className="font-bold text-sm text-[#111111]">Module 18 Syllabus</span>
                 </div>
                 <span className="text-[11px] font-mono text-[#6B6B6B]">
@@ -665,7 +665,7 @@ export default function DataEngineeringCloud() {
                     placeholder="Search sections or topics..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[#E5E5E5] text-xs bg-[#FAFAFA] text-[#111111] placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[#E5E5E5] text-xs bg-[#FAFAFA] text-[#111111] placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#111111]/15 focus:border-[#111111]"
                   />
                 </div>
 
@@ -696,14 +696,14 @@ export default function DataEngineeringCloud() {
                       onClick={() => setActiveSectionId(sec.id)}
                       className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-start gap-2.5 ${
                         isActive
-                          ? "bg-orange-50 text-orange-950 font-semibold border border-orange-200 shadow-sm"
+                          ? "bg-[#F4F4F5] text-[#111111] font-semibold border border-[#E5E5E5]"
                           : "hover:bg-[#FAFAFA] text-[#555555] border border-transparent"
                       }`}
                     >
                       <span
                         className={`w-5 h-5 rounded-md flex items-center justify-center font-mono text-[10px] shrink-0 mt-0.5 ${
                           isActive
-                            ? "bg-orange-600 text-white font-bold"
+                            ? "bg-[#111111] text-white font-bold"
                             : "bg-[#E5E5E5] text-[#555555]"
                         }`}
                       >
@@ -721,9 +721,9 @@ export default function DataEngineeringCloud() {
               </div>
 
               {/* Quick Workbench Shortcut Card */}
-              <div className="p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-xs">
-                <div className="font-semibold text-orange-900 flex items-center gap-1.5 mb-1">
-                  <Sparkles size={13} className="text-orange-600" />
+              <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs">
+                <div className="font-semibold text-[#111111] flex items-center gap-1.5 mb-1">
+                  <Sparkles size={13} className="text-[#C2410C]" />
                   <span>Hands-on Simulation Labs</span>
                 </div>
                 <p className="text-[#555555] text-[11px] leading-relaxed mb-2">
@@ -731,7 +731,7 @@ export default function DataEngineeringCloud() {
                 </p>
                 <button
                   onClick={() => setActiveTab("workbench")}
-                  className="w-full py-1.5 px-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1"
+                  className="w-full py-1.5 px-2 rounded-lg bg-[#111111] hover:bg-[#27272A] text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1"
                 >
                   <span>Launch Workbenches</span>
                   <ArrowRight size={12} />
@@ -740,7 +740,7 @@ export default function DataEngineeringCloud() {
             </div>
 
             {/* Right Main Content: Verbatim Section Viewer */}
-            <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+            <div className="lg:col-span-8 bg-white rounded-xl border border-[#E5E5E5] p-6">
               <CloudSection sectionId={activeSectionId} />
 
               {/* Prev / Next Section Controls */}
@@ -794,11 +794,11 @@ export default function DataEngineeringCloud() {
                     onClick={() => setActiveWorkbench(wb.id)}
                     className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
                       isCur
-                        ? "bg-[#111111] text-white shadow-sm border border-[#111111]"
+                        ? "bg-[#111111] text-white border border-[#111111]"
                         : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                     }`}
                   >
-                    <Icon size={14} className={isCur ? "text-orange-400" : "text-[#6B6B6B]"} />
+                    <Icon size={14} className={isCur ? "text-[#C2410C]" : "text-[#6B6B6B]"} />
                     <span>{wb.label}</span>
                   </button>
                 );
@@ -809,10 +809,10 @@ export default function DataEngineeringCloud() {
             {/* WORKBENCH 1: S3 Multi-Tier Data Lake & Lifecycle Simulator     */}
             {/* -------------------------------------------------------------- */}
             {activeWorkbench === "s3_lifecycle" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
+                    <span className="text-[11px] font-mono text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E5E5E5] font-semibold">
                       LABORATORY 1
                     </span>
                     <h2 className="text-xl font-bold text-[#111111]">
@@ -827,7 +827,7 @@ export default function DataEngineeringCloud() {
                 {/* S3 Data Lake 4-Zone Explorer */}
                 <div className="border border-[#E5E5E5] rounded-xl p-4 bg-[#FAFAFA]">
                   <div className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                    <Layers size={14} className="text-orange-600" />
+                    <Layers size={14} className="text-[#C2410C]" />
                     <span>Data Lake S3 Zone Architecture</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -870,12 +870,12 @@ export default function DataEngineeringCloud() {
                         onClick={() => setActiveZone(zone.id)}
                         className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                           activeZone === zone.id
-                            ? "bg-white border-orange-500 shadow-md ring-2 ring-orange-500/20"
+                            ? "bg-white border-[#111111] ring-2 ring-[#111111]/15"
                             : "bg-[#F4F4F5]/60 border-[#E5E5E5] hover:bg-white"
                         }`}
                       >
                         <div className="font-bold text-xs text-[#111111] mb-1">{zone.title}</div>
-                        <div className="text-[11px] font-mono text-orange-600 bg-orange-50/80 px-2 py-0.5 rounded border border-orange-100 truncate mb-2">
+                        <div className="text-[11px] font-mono text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E5E5E5] truncate mb-2">
                           {zone.bucket}
                         </div>
                         <p className="text-[11px] text-[#555555] leading-relaxed mb-2">{zone.desc}</p>
@@ -891,7 +891,7 @@ export default function DataEngineeringCloud() {
                 {/* S3 Lifecycle Transition Rule Simulator */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   <div className="lg:col-span-6 space-y-4">
-                    <div className="border border-[#E5E5E5] rounded-xl p-4 bg-white shadow-sm space-y-4">
+                    <div className="border border-[#E5E5E5] rounded-xl p-4 bg-white space-y-4">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-[#111111]">Simulate Object Age (Days)</span>
                         <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-[#F4F4F5] text-[#111111]">
@@ -905,7 +905,7 @@ export default function DataEngineeringCloud() {
                         step="5"
                         value={s3DaysOld}
                         onChange={(e) => setS3DaysOld(parseInt(e.target.value))}
-                        className="w-full accent-orange-600"
+                        className="w-full accent-[#111111]"
                       />
 
                       <div className="flex items-center justify-between pt-2">
@@ -921,7 +921,7 @@ export default function DataEngineeringCloud() {
                         step="5"
                         value={s3DataVolumeTB}
                         onChange={(e) => setS3DataVolumeTB(parseInt(e.target.value))}
-                        className="w-full accent-orange-600"
+                        className="w-full accent-[#111111]"
                       />
 
                       <div className="flex items-center justify-between pt-2 border-t border-[#E5E5E5]">
@@ -931,7 +931,7 @@ export default function DataEngineeringCloud() {
                             id="versioning"
                             checked={enableVersioning}
                             onChange={(e) => setEnableVersioning(e.target.checked)}
-                            className="accent-orange-600 rounded"
+                            className="accent-[#111111] rounded"
                           />
                           <label htmlFor="versioning" className="text-xs font-medium text-[#555555] cursor-pointer">
                             Enable S3 Bucket Versioning
@@ -960,9 +960,9 @@ export default function DataEngineeringCloud() {
                   </div>
 
                   {/* Cost Comparison Dashboard */}
-                  <div className="lg:col-span-6 border border-[#E5E5E5] rounded-xl p-5 bg-[#111111] text-neutral-100 space-y-4 shadow-md">
+                  <div className="lg:col-span-6 border border-[#E5E5E5] rounded-xl p-5 bg-[#111111] text-neutral-100 space-y-4">
                     <div className="flex items-center justify-between border-b border-[#111111] pb-3">
-                      <span className="text-xs font-mono uppercase text-orange-400 font-bold flex items-center gap-1.5">
+                      <span className="text-xs font-mono uppercase text-[#C2410C] font-bold flex items-center gap-1.5">
                         <DollarSign size={14} /> Monthly Cost Estimation ({s3DataVolumeTB} TB)
                       </span>
                       <span className="text-[11px] font-mono text-neutral-400">AWS US-East-1 Pricing</span>
@@ -986,16 +986,16 @@ export default function DataEngineeringCloud() {
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-lg bg-orange-950/40 border border-orange-800/60 flex items-center justify-between">
+                    <div className="p-3.5 rounded-lg bg-[#111111] border border-[#111111] flex items-center justify-between">
                       <div>
-                        <div className="text-xs font-bold text-orange-300">Projected Monthly Savings</div>
+                        <div className="text-xs font-bold text-[#6B6B6B]">Projected Monthly Savings</div>
                         <div className="text-[11px] text-orange-200/80 mt-0.5">
                           {s3DaysOld >= 365
                             ? "100% savings after complete expiration"
                             : `${(((parseFloat(s3StandardMonthlyCost) - parseFloat(s3OptimizedMonthlyCost)) / parseFloat(s3StandardMonthlyCost)) * 100).toFixed(1)}% cost reduction`}
                         </div>
                       </div>
-                      <div className="text-2xl font-extrabold font-mono text-orange-400">
+                      <div className="text-2xl font-extrabold font-mono text-[#C2410C]">
                         +${s3MonthlySavings}/mo
                       </div>
                     </div>
@@ -1028,10 +1028,10 @@ export default function DataEngineeringCloud() {
             {/* WORKBENCH 2: Athena Partition Pruner & Query Cost Calculator   */}
             {/* -------------------------------------------------------------- */}
             {activeWorkbench === "athena_pruner" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
+                    <span className="text-[11px] font-mono text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E5E5E5] font-semibold">
                       LABORATORY 2
                     </span>
                     <h2 className="text-xl font-bold text-[#111111]">
@@ -1053,7 +1053,7 @@ export default function DataEngineeringCloud() {
                           onClick={() => setAthenaTableFormat("csv_unpartitioned")}
                           className={`p-3 rounded-xl border text-left transition-all ${
                             athenaTableFormat === "csv_unpartitioned"
-                              ? "bg-white border-orange-500 shadow-sm ring-2 ring-orange-500/20"
+                              ? "bg-white border-[#111111] ring-2 ring-[#111111]/15"
                               : "bg-[#F4F4F5] border-[#E5E5E5] hover:bg-white"
                           }`}
                         >
@@ -1068,7 +1068,7 @@ export default function DataEngineeringCloud() {
                           onClick={() => setAthenaTableFormat("parquet_partitioned")}
                           className={`p-3 rounded-xl border text-left transition-all ${
                             athenaTableFormat === "parquet_partitioned"
-                              ? "bg-white border-orange-500 shadow-sm ring-2 ring-orange-500/20"
+                              ? "bg-white border-[#111111] ring-2 ring-[#111111]/15"
                               : "bg-[#F4F4F5] border-[#E5E5E5] hover:bg-white"
                           }`}
                         >
@@ -1092,7 +1092,7 @@ export default function DataEngineeringCloud() {
                           max="12"
                           value={athenaQueryMonths}
                           onChange={(e) => setAthenaQueryMonths(parseInt(e.target.value))}
-                          className="w-full accent-orange-600"
+                          className="w-full accent-[#111111]"
                         />
                         <div className="flex justify-between text-[10px] font-mono text-neutral-400 mt-0.5">
                           <span>1 Month (WHERE month='11')</span>
@@ -1103,7 +1103,7 @@ export default function DataEngineeringCloud() {
 
                     {/* SQL Query Preview */}
                     <div className="border border-[#111111] rounded-xl p-4 bg-[#111111] text-neutral-100 font-mono text-xs space-y-2">
-                      <div className="text-[10px] uppercase text-orange-400 font-bold flex items-center justify-between">
+                      <div className="text-[10px] uppercase text-[#C2410C] font-bold flex items-center justify-between">
                         <span>Amazon Athena SQL Editor</span>
                         <span className="text-neutral-400">Database: ecommerce</span>
                       </div>
@@ -1129,7 +1129,7 @@ LIMIT 10;
                       <button
                         onClick={runAthenaQuery}
                         disabled={isQueryRunning}
-                        className="w-full py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-sans font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow"
+                        className="w-full py-2 rounded-lg bg-[#111111] hover:bg-[#27272A] text-white font-sans font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow"
                       >
                         {isQueryRunning ? (
                           <>
@@ -1173,7 +1173,7 @@ LIMIT 10;
 
                           <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
                             <div className="text-[10px] font-mono text-neutral-400 uppercase">Athena Bill</div>
-                            <div className="text-lg font-bold font-mono text-orange-600 mt-0.5">
+                            <div className="text-lg font-bold font-mono text-[#C2410C] mt-0.5">
                               {lastQueryStats.costUSD}
                             </div>
                           </div>
@@ -1214,7 +1214,7 @@ LIMIT 10;
 
                         {/* Comparison Card */}
                         <div className="p-3 rounded-lg bg-[#111111] text-neutral-100 text-xs font-mono space-y-1">
-                          <div className="text-orange-400 font-bold text-[11px]">Athena Optimization Rule:</div>
+                          <div className="text-[#C2410C] font-bold text-[11px]">Athena Optimization Rule:</div>
                           <p className="text-neutral-300 text-[11px] font-sans">
                             Athena charges $5.00 per TB scanned. By partitioning by date and saving as Parquet, a company running 500 daily queries reduces monthly query spend from <strong>$7,500/mo</strong> down to <strong>$32/mo</strong>.
                           </p>
@@ -1234,10 +1234,10 @@ LIMIT 10;
             {/* WORKBENCH 3: AWS Glue Data Catalog & PySpark ETL Simulator     */}
             {/* -------------------------------------------------------------- */}
             {activeWorkbench === "glue_etl" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
+                    <span className="text-[11px] font-mono text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E5E5E5] font-semibold">
                       LABORATORY 3
                     </span>
                     <h2 className="text-xl font-bold text-[#111111]">
@@ -1253,7 +1253,7 @@ LIMIT 10;
                 <div className="border border-[#E5E5E5] rounded-xl p-4 bg-[#FAFAFA] space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-orange-600 text-white font-bold text-xs flex items-center justify-center font-mono">
+                      <span className="w-5 h-5 rounded-full bg-[#111111] text-white font-bold text-xs flex items-center justify-center font-mono">
                         1
                       </span>
                       <span className="text-xs font-bold text-[#111111] uppercase tracking-wide">
@@ -1291,9 +1291,9 @@ LIMIT 10;
                         </thead>
                         <tbody className="divide-y divide-[#E5E5E5]">
                           {discoveredSchema.map((col) => (
-                            <tr key={col.col} className="hover:bg-orange-50/30">
+                            <tr key={col.col} className="hover:bg-[#F4F4F5]">
                               <td className="py-1.5 px-3 font-mono font-medium text-[#111111]">{col.col}</td>
-                              <td className="py-1.5 px-3 font-mono text-orange-600">{col.type}</td>
+                              <td className="py-1.5 px-3 font-mono text-[#C2410C]">{col.type}</td>
                               <td className="py-1.5 px-3 font-mono text-[#555555]">
                                 {col.partitionKey ? (
                                   <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">
@@ -1310,7 +1310,7 @@ LIMIT 10;
                     </div>
                   ) : (
                     <div className="p-3 text-center text-xs text-[#6B6B6B] font-mono bg-white rounded-lg border border-dashed border-[#E5E5E5]">
-                      Glue Catalog Table <code className="text-orange-600 font-bold">ecommerce.orders</code> not yet created. Run crawler to discover schema.
+                      Glue Catalog Table <code className="text-[#C2410C] font-bold">ecommerce.orders</code> not yet created. Run crawler to discover schema.
                     </div>
                   )}
                 </div>
@@ -1320,7 +1320,7 @@ LIMIT 10;
                   <div className="lg:col-span-6 space-y-4">
                     <div className="border border-[#E5E5E5] rounded-xl p-4 bg-white space-y-3">
                       <div className="flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-full bg-orange-600 text-white font-bold text-xs flex items-center justify-center font-mono">
+                        <span className="w-5 h-5 rounded-full bg-[#111111] text-white font-bold text-xs flex items-center justify-center font-mono">
                           2
                         </span>
                         <span className="text-xs font-bold text-[#111111] uppercase tracking-wide">
@@ -1351,7 +1351,7 @@ LIMIT 10;
                             max="10"
                             value={glueWorkerCount}
                             onChange={(e) => setGlueWorkerCount(parseInt(e.target.value))}
-                            className="w-full accent-orange-600 mt-1"
+                            className="w-full accent-[#111111] mt-1"
                           />
                         </div>
                       </div>
@@ -1360,16 +1360,16 @@ LIMIT 10;
                         <span className="text-[#555555]">AWS Glue DPU-Hour Rate:</span>
                         <span className="font-bold text-[#111111]">$0.44 / DPU-hr</span>
                       </div>
-                      <div className="p-3 rounded-lg bg-orange-50 border border-orange-200 flex items-center justify-between text-xs font-mono">
-                        <span className="text-orange-900 font-semibold">Job Run Cost (est. ~3.5 min):</span>
-                        <span className="font-bold text-orange-700">${glueCostCalc}</span>
+                      <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between text-xs font-mono">
+                        <span className="text-[#111111] font-semibold">Job Run Cost (est. ~3.5 min):</span>
+                        <span className="font-bold text-[#C2410C]">${glueCostCalc}</span>
                       </div>
                     </div>
 
                     <button
                       onClick={runGlueJob}
                       disabled={isGlueRunning || !discoveredSchema}
-                      className="w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 disabled:opacity-40 text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 shadow"
+                      className="w-full py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] disabled:opacity-40 text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 shadow"
                     >
                       {isGlueRunning ? (
                         <>
@@ -1388,7 +1388,7 @@ LIMIT 10;
                   {/* PySpark Code & Pipeline Execution Stepper */}
                   <div className="lg:col-span-6 space-y-4">
                     <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
-                      <div className="text-[10px] uppercase text-orange-400 font-bold flex items-center justify-between">
+                      <div className="text-[10px] uppercase text-[#C2410C] font-bold flex items-center justify-between">
                         <span>Glue PySpark ETL Pipeline Script</span>
                         <span>Job: OrdersETLJob</span>
                       </div>
@@ -1424,7 +1424,7 @@ clean_orders.write.mode("overwrite") \\
                             glueJobStep > st.step
                               ? "bg-emerald-50 text-emerald-800 font-semibold"
                               : glueJobStep === st.step
-                              ? "bg-orange-100 text-orange-900 font-bold animate-pulse"
+                              ? "bg-[#F4F4F5] text-[#111111] font-bold animate-pulse"
                               : "text-neutral-400 bg-white"
                           }`}
                         >
@@ -1448,10 +1448,10 @@ clean_orders.write.mode("overwrite") \\
             {/* WORKBENCH 4: Amazon Redshift MPP Architecture Laboratory       */}
             {/* -------------------------------------------------------------- */}
             {activeWorkbench === "redshift_mpp" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
+                    <span className="text-[11px] font-mono text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E5E5E5] font-semibold">
                       LABORATORY 4
                     </span>
                     <h2 className="text-xl font-bold text-[#111111]">
@@ -1515,7 +1515,7 @@ clean_orders.write.mode("overwrite") \\
                       max="4"
                       value={clusterNodeCount}
                       onChange={(e) => setClusterNodeCount(parseInt(e.target.value))}
-                      className="w-full accent-orange-600 mt-2"
+                      className="w-full accent-[#111111] mt-2"
                     />
                     <button
                       onClick={executeRedshiftQuery}
@@ -1536,21 +1536,21 @@ clean_orders.write.mode("overwrite") \\
                 <div className="border border-[#E5E5E5] rounded-xl p-5 bg-white space-y-4">
                   <div className="text-xs font-mono font-bold text-[#111111] uppercase flex items-center justify-between">
                     <span>Redshift MPP Cluster Physical Topology</span>
-                    <span className="text-orange-600">1 Leader Node + {clusterNodeCount} Compute Nodes</span>
+                    <span className="text-[#C2410C]">1 Leader Node + {clusterNodeCount} Compute Nodes</span>
                   </div>
 
                   {/* Leader Node */}
-                  <div className="p-3.5 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-between">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Cpu size={16} className="text-orange-600" />
+                      <Cpu size={16} className="text-[#C2410C]" />
                       <div>
-                        <div className="text-xs font-bold text-orange-950 font-mono">Leader Node (Query Coordinator)</div>
-                        <div className="text-[11px] text-orange-800">
+                        <div className="text-xs font-bold text-[#111111] font-mono">Leader Node (Query Coordinator)</div>
+                        <div className="text-[11px] text-[#111111]">
                           Receives SQL query, compiles C++ execution plan, coordinates parallel dispatch
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white text-orange-700 border border-orange-200">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white text-[#C2410C] border border-[#E5E5E5]">
                       Client Endpoint :5439
                     </span>
                   </div>
@@ -1566,13 +1566,13 @@ clean_orders.write.mode("overwrite") \\
                         <div className="grid grid-cols-2 gap-2">
                           <div className="p-2 rounded bg-white border border-[#E5E5E5] text-center">
                             <div className="text-[10px] font-mono text-neutral-400">Slice {nIdx * 2}</div>
-                            <div className="text-xs font-bold font-mono text-orange-600 mt-0.5">
+                            <div className="text-xs font-bold font-mono text-[#C2410C] mt-0.5">
                               {redshiftDistStyle === "KEY" ? `Hash(cust) % ${clusterNodeCount*2} == ${nIdx*2}` : "Round-Robin"}
                             </div>
                           </div>
                           <div className="p-2 rounded bg-white border border-[#E5E5E5] text-center">
                             <div className="text-[10px] font-mono text-neutral-400">Slice {nIdx * 2 + 1}</div>
-                            <div className="text-xs font-bold font-mono text-orange-600 mt-0.5">
+                            <div className="text-xs font-bold font-mono text-[#C2410C] mt-0.5">
                               {redshiftDistStyle === "KEY" ? `Hash(cust) % ${clusterNodeCount*2} == ${nIdx*2+1}` : "Round-Robin"}
                             </div>
                           </div>
@@ -1585,7 +1585,7 @@ clean_orders.write.mode("overwrite") \\
                 {/* Query Telemetry Simulation Result */}
                 {redshiftQueryResult && (
                   <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
-                    <div className="text-orange-400 font-bold text-xs uppercase flex items-center justify-between">
+                    <div className="text-[#C2410C] font-bold text-xs uppercase flex items-center justify-between">
                       <span>Query Execution Plan: 50M Orders ⋈ 2M Customers</span>
                       <span>Total Time: {redshiftQueryResult.executionSec}s</span>
                     </div>
@@ -1613,10 +1613,10 @@ clean_orders.write.mode("overwrite") \\
             {/* WORKBENCH 5: Cross-Cloud Rosetta Stone (AWS vs Azure vs GCP)   */}
             {/* -------------------------------------------------------------- */}
             {activeWorkbench === "cross_cloud" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
+                    <span className="text-[11px] font-mono text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E5E5E5] font-semibold">
                       LABORATORY 5
                     </span>
                     <h2 className="text-xl font-bold text-[#111111]">
@@ -1641,7 +1641,7 @@ clean_orders.write.mode("overwrite") \\
                       onClick={() => setActiveCloudWorkload(wl.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                         activeCloudWorkload === wl.id
-                          ? "bg-orange-600 text-white shadow-sm"
+                          ? "bg-[#111111] text-white"
                           : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
@@ -1846,7 +1846,7 @@ clean_orders.write.mode("overwrite") \\
                     </thead>
                     <tbody className="divide-y divide-[#E5E5E5] font-mono">
                       {rosettaMatrix.map((r, i) => (
-                        <tr key={i} className="hover:bg-orange-50/20">
+                        <tr key={i} className="hover:bg-[#F4F4F5]">
                           <td className="py-2 px-3 font-medium text-[#111111] font-sans">{r.cap}</td>
                           <td className="py-2 px-3 text-[#555555]">{r.aws}</td>
                           <td className="py-2 px-3 text-[#555555]">{r.azure}</td>
@@ -1865,9 +1865,9 @@ clean_orders.write.mode("overwrite") \\
             {activeWorkbench === "iam_linter_quiz" && (
               <div className="space-y-6">
                 {/* Part A: IAM Least-Privilege Linter */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-4">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
+                    <span className="text-[11px] font-mono text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E5E5E5] font-semibold">
                       SECURITY LAB
                     </span>
                     <h2 className="text-xl font-bold text-[#111111]">
@@ -1919,11 +1919,11 @@ clean_orders.write.mode("overwrite") \\
                         rows={10}
                         value={policyInput}
                         onChange={(e) => setPolicyInput(e.target.value)}
-                        className="w-full p-3 rounded-xl border border-[#111111] bg-[#111111] text-emerald-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 [scrollbar-width:thin]"
+                        className="w-full p-3 rounded-xl border border-[#111111] bg-[#111111] text-emerald-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-[#111111]/15 [scrollbar-width:thin]"
                       />
                       <button
                         onClick={() => lintPolicy(policyInput)}
-                        className="py-2 px-4 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors shadow"
+                        className="py-2 px-4 rounded-lg bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs flex items-center gap-1.5 transition-colors shadow"
                       >
                         <ShieldCheck size={14} />
                         <span>Run Least-Privilege Security Scan</span>
@@ -1992,11 +1992,11 @@ clean_orders.write.mode("overwrite") \\
                 </div>
 
                 {/* Part B: 15-Question Curriculum Quiz */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-semibold">
+                        <span className="text-[11px] font-mono text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E5E5E5] font-semibold">
                           EXAM READINESS
                         </span>
                         <h2 className="text-xl font-bold text-[#111111]">
@@ -2028,7 +2028,7 @@ clean_orders.write.mode("overwrite") \\
                         <button
                           onClick={() => setShowQuizResults(true)}
                           disabled={Object.keys(quizAnswers).length === 0}
-                          className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 disabled:opacity-40 text-white font-bold text-xs transition-colors shadow"
+                          className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#27272A] disabled:opacity-40 text-white font-bold text-xs transition-colors shadow"
                         >
                           Submit & View Explanations
                         </button>
@@ -2077,7 +2077,7 @@ clean_orders.write.mode("overwrite") \\
                                   btnClass = "bg-white border-[#E5E5E5] opacity-60";
                                 }
                               } else if (isSelected) {
-                                btnClass = "bg-orange-50 border-orange-500 text-orange-950 font-bold ring-1 ring-orange-500";
+                                btnClass = "bg-[#F4F4F5] border-[#111111] text-[#111111] font-bold ring-1 ring-[#111111]/15";
                               }
 
                               return (

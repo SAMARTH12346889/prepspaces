@@ -40,16 +40,16 @@ export default function MachineLearningHyperparameterXAISections() {
   return (
     <div className="space-y-8">
       {/* PART 1: MODEL SELECTION & HYPERPARAMETER OPTIMIZATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Target size={14} />
           <span>Part 1 &bull; Model Selection &amp; Cross-Validation</span>
         </div>
         <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
           1. Model Selection Strategies &amp; Leak-Free Cross-Validation
         </h2>
-        <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-xs sm:text-sm text-orange-950 flex items-start gap-3">
-          <Sparkles className="text-orange-600 shrink-0 mt-0.5" size={16} />
+        <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] flex items-start gap-3">
+          <Sparkles className="text-[#C2410C] shrink-0 mt-0.5" size={16} />
           <div>
             <strong>Core Insight:</strong> Model selection chooses the optimal model family (e.g. Random Forest vs. XGBoost), while hyperparameter optimization configures that family. Robust evaluation requires isolating data splits and nesting cross-validation to prevent data leakage.
           </div>
@@ -59,7 +59,7 @@ export default function MachineLearningHyperparameterXAISections() {
           <h3 className="text-base font-bold text-[#111111]">1.1 Model Parameters vs. Hyperparameters</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-mono font-bold text-orange-700 text-xs uppercase">Model Parameters (Learned)</div>
+              <div className="font-mono font-bold text-[#C2410C] text-xs uppercase">Model Parameters (Learned)</div>
               <p className="text-xs text-[#555555]">
                 Coefficients and weights estimated automatically from training data via loss minimization.
               </p>
@@ -70,7 +70,7 @@ export default function MachineLearningHyperparameterXAISections() {
               </ul>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-mono font-bold text-orange-700 text-xs uppercase">Hyperparameters (Tuned)</div>
+              <div className="font-mono font-bold text-[#C2410C] text-xs uppercase">Hyperparameters (Tuned)</div>
               <p className="text-xs text-[#555555]">
                 Configuration knobs specified externally by the engineer to guide the training algorithm.
               </p>
@@ -125,8 +125,8 @@ export default function MachineLearningHyperparameterXAISections() {
       </section>
 
       {/* SECTION 2: HYPERPARAMETER OPTIMIZATION (GRID, RANDOM, BAYESIAN, OPTUNA) */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Sliders size={14} />
           <span>Section 02 &bull; Optimization Frameworks</span>
         </div>
@@ -138,7 +138,7 @@ export default function MachineLearningHyperparameterXAISections() {
           <p>
             Hyperparameter optimization searches for the optimal configuration &theta;<sup>*</sup> &isin; &Theta; maximizing validation performance:
           </p>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
             &theta;<sup>*</sup> = argmax<sub>&theta; &isin; &Theta;</sub> f(&theta;)
           </div>
 
@@ -150,7 +150,7 @@ export default function MachineLearningHyperparameterXAISections() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-mono font-bold text-orange-700 text-xs">GridSearchCV</div>
+              <div className="font-mono font-bold text-[#C2410C] text-xs">GridSearchCV</div>
               <pre className="bg-[#111111] text-neutral-100 p-3 rounded-lg text-[11px] font-mono overflow-x-auto">
 {`from sklearn.model_selection import GridSearchCV
 param_grid = {
@@ -163,7 +163,7 @@ grid.fit(X_train, y_train)`}
               </pre>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-mono font-bold text-orange-700 text-xs">RandomizedSearchCV</div>
+              <div className="font-mono font-bold text-[#C2410C] text-xs">RandomizedSearchCV</div>
               <pre className="bg-[#111111] text-neutral-100 p-3 rounded-lg text-[11px] font-mono overflow-x-auto">
 {`from sklearn.model_selection import RandomizedSearchCV
 from scipy.stats import randint
@@ -183,7 +183,7 @@ rand.fit(X_train, y_train)`}
             Bayesian optimization replaces blind search with a probabilistic surrogate model (e.g. Gaussian Process or Tree-structured Parzen Estimator, TPE) that learns the relationship between hyperparameters &theta; and metric f(&theta;). An <strong>acquisition function</strong> (such as Expected Improvement, EI) balances exploration of uncertain regions and exploitation of known high-performing areas.
           </p>
 
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-1">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-1">
             <div className="text-neutral-400"># Production Optuna Objective with TPE &amp; Pruning:</div>
             <div>import optuna</div>
             <div>from sklearn.ensemble import RandomForestClassifier</div>
@@ -205,13 +205,13 @@ rand.fit(X_train, y_train)`}
           <h3 className="text-base font-bold text-[#111111] pt-2">2.3 Successive Halving &amp; Early Stopping</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
-              <div className="font-bold text-orange-700 text-xs uppercase">Successive Halving (Tournament Search)</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">Successive Halving (Tournament Search)</div>
               <p className="text-xs text-[#555555]">
                 Starts with many candidate configurations evaluated on minimal resources (e.g. 500 samples). Top 1/factor candidates advance to the next round with factor &times; more resources. Implemented via Scikit-learn&rsquo;s <code>HalvingRandomSearchCV</code>.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
-              <div className="font-bold text-orange-700 text-xs uppercase">Early Stopping (Overfitting Termination)</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">Early Stopping (Overfitting Termination)</div>
               <p className="text-xs text-[#555555]">
                 Monitors validation loss across training epochs. Halts training when validation progress fails to improve for <code>patience</code> consecutive steps, restoring best weights.
               </p>
@@ -221,8 +221,8 @@ rand.fit(X_train, y_train)`}
       </section>
 
       {/* PART 2: MODEL CALIBRATION & DECISION OPTIMIZATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Activity size={14} />
           <span>Part 2 &bull; Reliability &amp; Thresholds</span>
         </div>
@@ -238,21 +238,21 @@ rand.fit(X_train, y_train)`}
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">Platt Scaling (Sigmoid)</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">Platt Scaling (Sigmoid)</div>
               <p className="text-xs text-[#555555] font-mono">P(Y=1|f) = 1 / (1 + exp(Af + B))</p>
               <p className="text-xs text-[#555555]">
                 Fits a 1D logistic regression over model decision values f. Parametric; ideal for small-to-medium calibration sets.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">Isotonic Regression</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">Isotonic Regression</div>
               <p className="text-xs text-[#555555] font-mono">Non-parametric monotonic step mapping</p>
               <p className="text-xs text-[#555555]">
                 Fits a non-decreasing piecewise-constant function. Extremely flexible; requires &ge;1,000 samples to prevent overfitting.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">Temperature Scaling</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">Temperature Scaling</div>
               <p className="text-xs text-[#555555] font-mono">Softmax(z<sub>k</sub> / T)</p>
               <p className="text-xs text-[#555555]">
                 Divides neural network logits by scalar T &gt; 0 before softmax. Softens overconfident deep neural network probabilities without altering top-1 ranking.
@@ -260,7 +260,7 @@ rand.fit(X_train, y_train)`}
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-1">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-1">
             <div className="text-neutral-400"># Scikit-learn CalibratedClassifierCV Implementation:</div>
             <div>from sklearn.calibration import CalibratedClassifierCV, CalibrationDisplay</div>
             <div>calibrated_model = CalibratedClassifierCV(estimator=base_model, method=&quot;sigmoid&quot;, cv=5)</div>
@@ -272,7 +272,7 @@ rand.fit(X_train, y_train)`}
           <p>
             By default, binary classifiers predict class 1 if P &ge; 0.5. However, in fraud detection, a False Negative (missing $10,000 fraud) is 50&times; more expensive than a False Positive ($20 review cost). The decision threshold t must minimize total expected business loss:
           </p>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
             Expected Cost(t) = C<sub>FP</sub> &middot; FP(t) + C<sub>FN</sub> &middot; FN(t)
           </div>
           <p className="text-xs text-[#555555]">
@@ -282,8 +282,8 @@ rand.fit(X_train, y_train)`}
       </section>
 
       {/* PART 3: EXPLAINABLE MACHINE LEARNING (XAI) */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Eye size={14} />
           <span>Part 3 &bull; Explainability (XAI)</span>
         </div>
@@ -294,14 +294,14 @@ rand.fit(X_train, y_train)`}
         <div className="space-y-4 text-xs sm:text-sm text-[#555555] leading-relaxed">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-mono font-bold text-orange-700 text-xs uppercase">Global Interpretability</div>
+              <div className="font-mono font-bold text-[#C2410C] text-xs uppercase">Global Interpretability</div>
               <p className="text-xs text-[#555555]">
                 Explains model behavior across the entire population. Answers: Which features drive predictions on average? What global nonlinear relationships has the model synthesized?
               </p>
               <div className="text-[11px] text-[#6B6B6B] font-mono">Tools: Permutation Importance, PDP, SHAP summary plots</div>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-mono font-bold text-orange-700 text-xs uppercase">Local Interpretability</div>
+              <div className="font-mono font-bold text-[#C2410C] text-xs uppercase">Local Interpretability</div>
               <p className="text-xs text-[#555555]">
                 Explains an individual prediction for a specific instance. Answers: Why was Jane Doe&rsquo;s loan application denied? Which specific features pushed the score past the rejection threshold?
               </p>
@@ -313,18 +313,18 @@ rand.fit(X_train, y_train)`}
           <p>
             Permutation importance randomly shuffles feature column j on the validation/test set, destroying its relationship with target y, and measures the decrease in score:
           </p>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
             Importance<sub>j</sub> = Score<sub>baseline</sub> &minus; Score<sub>permuted, j</sub>
           </div>
-          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+          <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
             <strong>Pitfall with Correlated Features:</strong> If two features are collinear (e.g. annual salary and monthly salary), shuffling one leaves the other intact, causing the model to preserve accuracy and artificially under-reporting the true importance of both features!
           </div>
         </div>
       </section>
 
       {/* SECTION 9 & 10: PDP, ICE, SHAP */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Brain size={14} />
           <span>Sections 9 &amp; 10 &bull; PDP, ICE &amp; SHAP</span>
         </div>
@@ -337,7 +337,7 @@ rand.fit(X_train, y_train)`}
           <p>
             PDP shows the marginal effect of feature X<sub>j</sub> on predicted outcome f(X) by averaging predictions across all instances:
           </p>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
             PD(X<sub>j</sub>) = &Eopf;<sub>X<sub>&minus;j</sub></sub>[f(X<sub>j</sub>, X<sub>&minus;j</sub>)]
           </div>
           <p>
@@ -348,7 +348,7 @@ rand.fit(X_train, y_train)`}
           <p>
             Rooted in Lloyd Shapley&rsquo;s 1953 cooperative game theory (Nobel Prize), SHAP distributes the payout (model prediction f(x) &minus; base rate &phi;<sub>0</sub>) among players (features) according to their average marginal contribution across all possible coalitions S &sube; F \ &#123;i&#125;:
           </p>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-1">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-1">
             <div>&phi;<sub>i</sub> = &sum;<sub>S &sube; F \ &#123;i&#125;</sub> [ |S|! (|F| &minus; |S| &minus; 1)! / |F|! ] &middot; [ f(S &cup; &#123;i&#125;) &minus; f(S) ]</div>
             <div className="text-neutral-400 text-[11px]">Additive Property: f(x) = &phi;<sub>0</sub> + &sum;<sub>i=1..M</sub> &phi;<sub>i</sub></div>
           </div>
@@ -375,8 +375,8 @@ rand.fit(X_train, y_train)`}
       </section>
 
       {/* PART 4: MODEL DEBUGGING & RESPONSIBLE ML */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <ShieldAlert size={14} />
           <span>Part 4 &bull; Responsible ML &amp; Auditing</span>
         </div>
@@ -429,7 +429,7 @@ rand.fit(X_train, y_train)`}
             </table>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-1">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-1">
             <div className="text-neutral-400"># Fairlearn MetricFrame Audit:</div>
             <div>from fairlearn.metrics import MetricFrame, selection_rate, false_positive_rate</div>
             <div>from sklearn.metrics import accuracy_score</div>
@@ -442,8 +442,8 @@ rand.fit(X_train, y_train)`}
       </section>
 
       {/* PART 5: COMPLETE END-TO-END PROJECT & SUMMARY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <FlaskConical size={14} />
           <span>Part 5 &bull; Capstone &amp; Track Synthesis</span>
         </div>
@@ -501,7 +501,7 @@ rand.fit(X_train, y_train)`}
             <li><strong>Blinded fairness fallacy:</strong> Simply deleting protected columns leaves proxy features that preserve demographic bias.</li>
           </ul>
 
-          <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-xs sm:text-sm text-[#111111] leading-relaxed mt-4">
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] leading-relaxed mt-4">
             <strong>Module Summary:</strong> High accuracy alone does not guarantee a safe, reliable machine learning system. Production excellence requires hyperparameter optimization (Optuna, Bayesian search), reliable calibrated probabilities, cost-optimal decision thresholds, interpretability (SHAP, PDP, Permutation importance), rigorous slice error analysis, and fairness auditing.
           </div>
         </div>

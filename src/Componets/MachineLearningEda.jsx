@@ -311,12 +311,12 @@ plt.show()`;
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="eda" />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles size={12} className="text-orange-600" />
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <Sparkles size={12} className="text-[#C2410C]" />
               Machine Learning Track &bull; Module 04
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono text-emerald-700 font-bold">
@@ -337,7 +337,7 @@ plt.show()`;
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -349,7 +349,7 @@ plt.show()`;
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -370,7 +370,7 @@ plt.show()`;
                 onClick={() => setActiveWorkbenchTab("distributions")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "distributions"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -380,7 +380,7 @@ plt.show()`;
                 onClick={() => setActiveWorkbenchTab("correlation")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "correlation"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -390,7 +390,7 @@ plt.show()`;
                 onClick={() => setActiveWorkbenchTab("outliers")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "outliers"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -400,7 +400,7 @@ plt.show()`;
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -410,10 +410,10 @@ plt.show()`;
 
             {/* TAB 1: DISTRIBUTION & SKEWNESS EXPLORER */}
             {activeWorkbenchTab === "distributions" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                    <BarChart2 size={20} className="text-orange-600" />
+                    <BarChart2 size={20} className="text-[#C2410C]" />
                     Live Distribution &amp; Skewness Simulator
                   </h3>
                   <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -434,7 +434,7 @@ plt.show()`;
                       onClick={() => setDistType(mode.id)}
                       className={`p-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         distType === mode.id
-                          ? "bg-orange-600 text-white shadow-xs"
+                          ? "bg-[#111111] text-white"
                           : "bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
@@ -444,12 +444,12 @@ plt.show()`;
                 </div>
 
                 {/* Simulated Histogram Visualization */}
-                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl p-6">
+                <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-6">
                   <div className="flex items-end justify-between gap-2 h-44 border-b border-[#D4D4D8] pb-2">
                     {distStats.bins.map((val, idx) => (
                       <div key={idx} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
                         <div
-                          className="w-full rounded-t-md transition-all duration-300 bg-orange-500 hover:bg-orange-600"
+                          className="w-full rounded-t-md transition-all duration-300 bg-[#F4F4F5] hover:bg-[#111111]"
                           style={{ height: `${(val / 95) * 100}%` }}
                         />
                         <span className="text-[10px] font-mono text-[#6B6B6B]">B{idx + 1}</span>
@@ -479,7 +479,7 @@ plt.show()`;
                   </div>
                   <div className="bg-white p-3 rounded-xl border border-[#E5E5E5]">
                     <span className="text-[#6B6B6B] block mb-1">Skewness Metric</span>
-                    <span className="font-bold text-orange-700 text-sm">{distStats.skew}</span>
+                    <span className="font-bold text-[#C2410C] text-sm">{distStats.skew}</span>
                   </div>
                 </div>
               </div>
@@ -487,10 +487,10 @@ plt.show()`;
 
             {/* TAB 2: CORRELATION MATRIX & HEATMAP */}
             {activeWorkbenchTab === "correlation" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                    <TrendingUp size={20} className="text-orange-600" />
+                    <TrendingUp size={20} className="text-[#C2410C]" />
                     Interactive Feature Correlation Heatmap (df.corr)
                   </h3>
                   <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -499,7 +499,7 @@ plt.show()`;
                 </div>
 
                 {/* Interactive Matrix Grid */}
-                <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl p-4 bg-[#FAFAFA]">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl p-4 bg-[#FAFAFA]">
                   <table className="w-full text-center text-xs font-mono">
                     <thead>
                       <tr>
@@ -528,7 +528,7 @@ plt.show()`;
 
                 {/* Diagnostic Findings */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                  <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-950">
+                  <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111]">
                     <span className="font-bold block mb-1">Strong Predictor: Area &amp; Price (r = 0.84)</span>
                     <p className="text-[11px] leading-relaxed">
                       High positive correlation demonstrates that property area is the dominant linear predictor for price.
@@ -546,10 +546,10 @@ plt.show()`;
 
             {/* TAB 3: DUAL OUTLIER DETECTOR */}
             {activeWorkbenchTab === "outliers" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                    <Activity size={20} className="text-orange-600" />
+                    <Activity size={20} className="text-[#C2410C]" />
                     Outlier Detection Workbench: IQR vs Z-Score
                   </h3>
                   <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -562,7 +562,7 @@ plt.show()`;
                   <button
                     onClick={() => setOutlierMethod("iqr")}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      outlierMethod === "iqr" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
+                      outlierMethod === "iqr" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     1. IQR Method (Q3 + 1.5 * IQR)
@@ -570,7 +570,7 @@ plt.show()`;
                   <button
                     onClick={() => setOutlierMethod("zscore")}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      outlierMethod === "zscore" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
+                      outlierMethod === "zscore" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     2. Z-Score Method (|z| &gt; 3.0)
@@ -578,7 +578,7 @@ plt.show()`;
                 </div>
 
                 {/* Boundaries Summary */}
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs flex flex-wrap items-center justify-between gap-4">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs flex flex-wrap items-center justify-between gap-4">
                   {outlierMethod === "iqr" ? (
                     <>
                       <div><span className="text-[#6B6B6B]">Q1:</span> ₹54.0 L</div>
@@ -597,7 +597,7 @@ plt.show()`;
                 </div>
 
                 {/* Sample Table */}
-                <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                   <table className="w-full text-left text-xs font-mono">
                     <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                       <tr>
@@ -639,11 +639,11 @@ plt.show()`;
 
             {/* TAB 4: QUIZ ASSESSMENT */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-8">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
                   <div>
                     <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                      <HelpCircle size={20} className="text-orange-600" />
+                      <HelpCircle size={20} className="text-[#C2410C]" />
                       Module 4 Knowledge Assessment
                     </h3>
                     <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -655,7 +655,7 @@ plt.show()`;
                       Answered: {Object.keys(selectedAnswers).length} / {quizQuestions.length}
                     </span>
                     {showResults && (
-                      <span className="px-3 py-1 bg-orange-100 text-orange-800 font-mono text-xs font-bold rounded-lg">
+                      <span className="px-3 py-1 bg-[#F4F4F5] text-[#555555] font-mono text-xs font-bold rounded-lg">
                         Score: {score} / {quizQuestions.length} ({Math.round((score / quizQuestions.length) * 100)}%)
                       </span>
                     )}
@@ -668,7 +668,7 @@ plt.show()`;
                     const isCorrect = selectedAnswers[q.id] === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                      <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                         <h4 className="text-sm font-bold text-[#111111]">{q.question}</h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {q.options.map((opt, optIdx) => {
@@ -710,7 +710,7 @@ plt.show()`;
                 <div className="flex items-center justify-between pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => setShowResults(!showResults)}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer"
                   >
                     {showResults ? "Hide Evaluation" : "Submit Assessment"}
                   </button>
@@ -730,7 +730,7 @@ plt.show()`;
         )}
 
         {/* Bottom Nav: Previous Module / Next Step */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/pandas")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -741,7 +741,7 @@ plt.show()`;
 
           <button
             onClick={() => navigate("/learning/machine-learning/regression")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer"
           >
             <span>Next: Module 5 &mdash; Regression Analysis &amp; Linear Models</span>
             <ArrowRight size={16} />

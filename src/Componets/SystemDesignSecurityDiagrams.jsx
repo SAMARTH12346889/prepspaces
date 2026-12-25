@@ -95,10 +95,10 @@ const result = await tenantDb.query(
   const curr = strategies[selectedStrategy];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Architecture Topology Comparison
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -117,7 +117,7 @@ const result = await tenantDb.query(
               onClick={() => setSelectedStrategy(tab.id)}
               className={`px-3 py-1.5 rounded-lg font-bold transition cursor-pointer ${
                 selectedStrategy === tab.id
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -131,7 +131,7 @@ const result = await tenantDb.query(
       <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] mb-4 space-y-2">
         <div className="flex items-center justify-between">
           <h5 className="font-bold text-[#111111] text-sm">{curr.name}</h5>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-bold">
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-bold">
             Isolation: {curr.isolationLevel}
           </span>
         </div>
@@ -150,7 +150,7 @@ const result = await tenantDb.query(
         </div>
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <span className="text-[10px] text-neutral-400 block uppercase">Cross-Tenant Risk</span>
-          <span className="text-xs font-bold text-orange-700">{curr.risk}</span>
+          <span className="text-xs font-bold text-[#C2410C]">{curr.risk}</span>
         </div>
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <span className="text-[10px] text-neutral-400 block uppercase">Backup &amp; Restore</span>
@@ -162,7 +162,7 @@ const result = await tenantDb.query(
       <div className="rounded-xl bg-[#111111] text-neutral-200 p-4 font-mono text-xs overflow-x-auto">
         <div className="flex items-center justify-between text-neutral-400 pb-2 mb-2 border-b border-[#111111] text-[11px]">
           <span>SQL Implementation Blueprint</span>
-          <span className="text-orange-400">PostgreSQL Engine</span>
+          <span className="text-[#C2410C]">PostgreSQL Engine</span>
         </div>
         <pre className="text-emerald-400 leading-relaxed">{curr.sqlSnippet}</pre>
       </div>
@@ -197,10 +197,10 @@ export function PostgresRlsDiagram() {
     : rawDbTable;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Database Security Simulator
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -213,7 +213,7 @@ export function PostgresRlsDiagram() {
               type="checkbox"
               checked={rlsEnabled}
               onChange={(e) => setRlsEnabled(e.target.checked)}
-              className="accent-orange-600 cursor-pointer"
+              className="accent-[#111111] cursor-pointer"
             />
             <span>ENABLE ROW LEVEL SECURITY</span>
           </label>
@@ -224,7 +224,7 @@ export function PostgresRlsDiagram() {
       <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] mb-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-bold text-[#111111]">
-            Current Authenticated Session Context (<code className="font-mono text-orange-700">SET LOCAL app.tenant_id</code>):
+            Current Authenticated Session Context (<code className="font-mono text-[#C2410C]">SET LOCAL app.tenant_id</code>):
           </span>
           <div className="flex items-center gap-2">
             {[
@@ -238,7 +238,7 @@ export function PostgresRlsDiagram() {
                 onClick={() => setActiveSessionTenant(t.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition cursor-pointer ${
                   activeSessionTenant === t.id
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                 }`}
               >
@@ -372,10 +372,10 @@ export function IdorDefenseDiagram() {
   }
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             OWASP API Security Top 10 Defense
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -409,8 +409,8 @@ export function IdorDefenseDiagram() {
         {/* Left: Attacker Request Box */}
         <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-3">
           <span className="font-bold text-[#111111] block flex items-center gap-1.5">
-            <User size={14} className="text-orange-600" />
-            Authenticated User: Alice (Tenant: <code className="text-orange-700 font-mono">company_A</code>)
+            <User size={14} className="text-[#C2410C]" />
+            Authenticated User: Alice (Tenant: <code className="text-[#C2410C] font-mono">company_A</code>)
           </span>
 
           <div className="space-y-1">

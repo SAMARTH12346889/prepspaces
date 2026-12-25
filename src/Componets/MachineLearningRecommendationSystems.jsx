@@ -323,7 +323,7 @@ export default function MachineLearningRecommendationSystems() {
         course="machine-learning"
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8 flex-1">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8 flex-1">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="text-xs font-mono text-[#6B6B6B] flex items-center gap-2">
           <button onClick={() => navigate("/")} className="hover:text-[#111111] transition-colors">
@@ -342,10 +342,10 @@ export default function MachineLearningRecommendationSystems() {
         </nav>
 
         {/* Hero Card */}
-        <header className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <header className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="relative z-10 space-y-4 max-w-4xl">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800 border border-orange-200">
+              <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
                 MODULE 18
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555]">
@@ -376,12 +376,12 @@ export default function MachineLearningRecommendationSystems() {
 
         {/* Primary View Toggle: Curriculum vs Interactive Workbench */}
         <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
-          <div className="flex items-center gap-2 p-1 bg-[#E5E5E5]/60 rounded-2xl">
+          <div className="flex items-center gap-2 p-1 bg-[#E5E5E5]/60 rounded-xl">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-white text-[#111111] shadow-xs border border-[#E5E5E5]/80"
+                  ? "bg-white text-[#111111] border border-[#E5E5E5]/80"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -392,7 +392,7 @@ export default function MachineLearningRecommendationSystems() {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-white text-[#111111] shadow-xs border border-[#E5E5E5]/80"
+                  ? "bg-white text-[#111111] border border-[#E5E5E5]/80"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -411,12 +411,12 @@ export default function MachineLearningRecommendationSystems() {
         {activeTab === "workbench" && (
           <div className="space-y-6">
             {/* Workbench Navigation Sub-Tabs */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-white rounded-2xl border border-[#E5E5E5] shadow-xs">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-white rounded-xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveWorkbenchTab("content_sim")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "content_sim"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -427,7 +427,7 @@ export default function MachineLearningRecommendationSystems() {
                 onClick={() => setActiveWorkbenchTab("collaborative_lab")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "collaborative_lab"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -438,7 +438,7 @@ export default function MachineLearningRecommendationSystems() {
                 onClick={() => setActiveWorkbenchTab("matrix_factorization")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "matrix_factorization"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -449,7 +449,7 @@ export default function MachineLearningRecommendationSystems() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -460,9 +460,9 @@ export default function MachineLearningRecommendationSystems() {
 
             {/* LAB 1: CONTENT-BASED TF-IDF & COSINE SIMILARITY */}
             {activeWorkbenchTab === "content_sim" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 1</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 1</span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Content-Based TF-IDF &amp; Cosine Similarity Simulator
                   </h2>
@@ -482,9 +482,9 @@ export default function MachineLearningRecommendationSystems() {
                         <button
                           key={movie.id}
                           onClick={() => setSelectedMovieIndex(movie.id)}
-                          className={`w-full text-left p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                          className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
                             selectedMovieIndex === movie.id
-                              ? "bg-orange-50/80 border-orange-300 ring-2 ring-orange-400/20"
+                              ? "bg-[#F4F4F5] border-[#E5E5E5] ring-2 ring-[#111111]/15"
                               : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                           }`}
                         >
@@ -499,7 +499,7 @@ export default function MachineLearningRecommendationSystems() {
                       ))}
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
                       <span className="font-bold text-[#111111]">Target Feature Vector</span>
                       <div className="flex flex-wrap gap-1 font-mono">
                         {["SciFi", "Action", "Drama", "Romance", "Animation"].map((feat, idx) => (
@@ -524,11 +524,11 @@ export default function MachineLearningRecommendationSystems() {
                       {contentSimilarities.map((item, rank) => (
                         <div
                           key={item.id}
-                          className={`p-4 rounded-2xl border transition-all flex items-center justify-between ${
+                          className={`p-4 rounded-xl border transition-all flex items-center justify-between ${
                             item.isSelf
                               ? "bg-[#F4F4F5]/70 border-dashed border-[#D4D4D8] opacity-60"
                               : rank === 1
-                              ? "bg-emerald-50/70 border-emerald-300 shadow-xs"
+                              ? "bg-emerald-50/70 border-emerald-300"
                               : "bg-white border-[#E5E5E5]"
                           }`}
                         >
@@ -566,7 +566,7 @@ export default function MachineLearningRecommendationSystems() {
                             </div>
                             <div className="w-24 bg-[#F4F4F5] h-2 rounded-full overflow-hidden mt-1 border border-[#E5E5E5]">
                               <div
-                                className={`h-full ${rank === 1 && !item.isSelf ? "bg-emerald-500" : "bg-orange-500"}`}
+                                className={`h-full ${rank === 1 && !item.isSelf ? "bg-emerald-500" : "bg-[#F4F4F5]"}`}
                                 style={{ width: `${Math.round(item.similarity * 100)}%` }}
                               />
                             </div>
@@ -575,8 +575,8 @@ export default function MachineLearningRecommendationSystems() {
                       ))}
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 text-orange-950 text-xs space-y-1">
-                      <span className="font-bold flex items-center gap-1 text-orange-800">
+                    <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs space-y-1">
+                      <span className="font-bold flex items-center gap-1 text-[#111111]">
                         <Sparkles size={14} /> Content-Based Inference Insight
                       </span>
                       <p className="leading-relaxed">
@@ -590,9 +590,9 @@ export default function MachineLearningRecommendationSystems() {
 
             {/* LAB 2: COLLABORATIVE FILTERING & NEIGHBORHOOD EXPLORER */}
             {activeWorkbenchTab === "collaborative_lab" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 2</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 2</span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Collaborative Filtering &amp; Neighborhood Explorer
                   </h2>
@@ -602,7 +602,7 @@ export default function MachineLearningRecommendationSystems() {
                 </div>
 
                 {/* Controls */}
-                <div className="flex flex-wrap items-center gap-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                <div className="flex flex-wrap items-center gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
                   <div>
                     <label className="font-bold text-[#555555] block mb-1">Target Active User:</label>
                     <select
@@ -624,7 +624,7 @@ export default function MachineLearningRecommendationSystems() {
                       max="3"
                       value={neighborK}
                       onChange={(e) => setNeighborK(Number(e.target.value))}
-                      className="w-32 accent-orange-600 cursor-pointer"
+                      className="w-32 accent-[#111111] cursor-pointer"
                     />
                   </div>
 
@@ -634,7 +634,7 @@ export default function MachineLearningRecommendationSystems() {
                 </div>
 
                 {/* Rating Matrix Grid */}
-                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                   <table className="w-full text-xs text-left">
                     <thead className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider">
                       <tr>
@@ -648,12 +648,12 @@ export default function MachineLearningRecommendationSystems() {
                       {initialRatings.map((row, uIdx) => (
                         <tr
                           key={usersList[uIdx]}
-                          className={uIdx === targetUserId ? "bg-orange-50/80 font-bold text-[#111111]" : "hover:bg-[#FAFAFA]"}
+                          className={uIdx === targetUserId ? "bg-[#F4F4F5] font-bold text-[#111111]" : "hover:bg-[#FAFAFA]"}
                         >
                           <td className="p-3 flex items-center gap-2">
                             <span>{usersList[uIdx]}</span>
                             {uIdx === targetUserId && (
-                              <span className="text-[10px] bg-orange-600 text-white px-1.5 py-0.5 rounded font-mono">
+                              <span className="text-[10px] bg-[#111111] text-white px-1.5 py-0.5 rounded font-mono">
                                 Target
                               </span>
                             )}
@@ -665,7 +665,7 @@ export default function MachineLearningRecommendationSystems() {
                                   {val}.0 &#9733;
                                 </span>
                               ) : uIdx === targetUserId ? (
-                                <span className="inline-block px-2 py-1 rounded bg-orange-200 text-orange-950 font-black border border-orange-300">
+                                <span className="inline-block px-2 py-1 rounded bg-[#F4F4F5] text-[#111111] font-black border border-[#E5E5E5]">
                                   ? &rarr; {cfPredictions.predictions[itIdx].predicted.toFixed(1)} &#9733;
                                 </span>
                               ) : (
@@ -681,7 +681,7 @@ export default function MachineLearningRecommendationSystems() {
 
                 {/* Neighbor Weights & Predictions Breakdown */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <span className="text-xs font-bold text-[#111111] uppercase tracking-wider block">
                       Neighbor Similarity Weights to {usersList[targetUserId]}
                     </span>
@@ -689,7 +689,7 @@ export default function MachineLearningRecommendationSystems() {
                       {cfPredictions.userSims.map((n, idx) => (
                         <div key={n.name} className="flex items-center justify-between p-2 rounded-xl bg-white border border-[#E5E5E5]">
                           <span>{n.name} {idx < neighborK ? "(Selected K-Neighbor)" : "(Excluded)"}</span>
-                          <span className={`font-bold ${idx < neighborK ? "text-orange-600" : "text-neutral-400"}`}>
+                          <span className={`font-bold ${idx < neighborK ? "text-[#C2410C]" : "text-neutral-400"}`}>
                             Sim: {n.sim.toFixed(3)}
                           </span>
                         </div>
@@ -697,13 +697,13 @@ export default function MachineLearningRecommendationSystems() {
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <span className="text-xs font-bold text-[#111111] uppercase tracking-wider block">
                       Generated Recommendations for Unrated Items
                     </span>
                     <div className="space-y-1.5 text-xs">
                       {cfPredictions.predictions.filter((p) => !p.isKnown).map((p) => (
-                        <div key={p.item} className="p-2.5 rounded-xl bg-white border border-orange-200 flex items-center justify-between">
+                        <div key={p.item} className="p-2.5 rounded-xl bg-white border border-[#E5E5E5] flex items-center justify-between">
                           <div>
                             <span className="font-bold text-[#111111] block">{p.item}</span>
                             <span className="text-[11px] text-[#6B6B6B] font-mono">
@@ -711,7 +711,7 @@ export default function MachineLearningRecommendationSystems() {
                             </span>
                           </div>
                           <div className="text-right">
-                            <span className="text-sm font-black font-mono text-orange-600">
+                            <span className="text-sm font-black font-mono text-[#C2410C]">
                               {p.predicted.toFixed(2)} &#9733;
                             </span>
                           </div>
@@ -725,9 +725,9 @@ export default function MachineLearningRecommendationSystems() {
 
             {/* LAB 3: MATRIX FACTORIZATION & SVD PREDICTOR */}
             {activeWorkbenchTab === "matrix_factorization" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 3</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 3</span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Latent Factor Matrix Factorization &amp; Bias Predictor
                   </h2>
@@ -741,7 +741,7 @@ export default function MachineLearningRecommendationSystems() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
                     <span className="font-bold text-[#111111] uppercase tracking-wider block">
                       User Latent Parameters
                     </span>
@@ -758,7 +758,7 @@ export default function MachineLearningRecommendationSystems() {
                         step="0.1"
                         value={latentFactor1}
                         onChange={(e) => setLatentFactor1(parseFloat(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
@@ -774,7 +774,7 @@ export default function MachineLearningRecommendationSystems() {
                         step="0.1"
                         value={latentFactor2}
                         onChange={(e) => setLatentFactor2(parseFloat(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
@@ -790,7 +790,7 @@ export default function MachineLearningRecommendationSystems() {
                         step="0.05"
                         value={userBias}
                         onChange={(e) => setUserBias(parseFloat(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
@@ -815,7 +815,7 @@ export default function MachineLearningRecommendationSystems() {
                       {mfPredictions.map((item) => (
                         <div
                           key={item.name}
-                          className="p-4 rounded-2xl bg-white border border-[#E5E5E5] flex items-center justify-between text-xs"
+                          className="p-4 rounded-xl bg-white border border-[#E5E5E5] flex items-center justify-between text-xs"
                         >
                           <div>
                             <span className="font-bold text-[#111111] text-sm block">{item.name}</span>
@@ -832,7 +832,7 @@ export default function MachineLearningRecommendationSystems() {
 
                             <div>
                               <span className="text-neutral-400 block text-[10px]">Predicted r&#770;</span>
-                              <span className="text-base font-black text-orange-600">{item.pred.toFixed(2)} &#9733;</span>
+                              <span className="text-base font-black text-[#C2410C]">{item.pred.toFixed(2)} &#9733;</span>
                             </div>
 
                             <div>
@@ -850,10 +850,10 @@ export default function MachineLearningRecommendationSystems() {
 
             {/* LAB 4: CERTIFICATION ASSESSMENT */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-mono font-bold text-orange-600 uppercase">Assessment Lab 4</span>
+                    <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Assessment Lab 4</span>
                     <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                       Recommendation Systems Mastery Certification
                     </h2>
@@ -864,7 +864,7 @@ export default function MachineLearningRecommendationSystems() {
                   {showResults && (
                     <div className="text-right">
                       <span className="text-xs font-mono text-[#6B6B6B] uppercase">Score</span>
-                      <div className="text-2xl font-black font-mono text-orange-600">
+                      <div className="text-2xl font-black font-mono text-[#C2410C]">
                         {quizScore} / {quizQuestions.length}
                       </div>
                     </div>
@@ -873,9 +873,9 @@ export default function MachineLearningRecommendationSystems() {
 
                 <div className="space-y-6">
                   {quizQuestions.map((q, idx) => (
-                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-800 font-mono text-xs flex items-center justify-center font-bold">
+                        <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-mono text-xs flex items-center justify-center font-bold">
                           {idx + 1}
                         </span>
                         <h3 className="font-bold text-[#111111] text-sm leading-snug">{q.question}</h3>
@@ -891,7 +891,7 @@ export default function MachineLearningRecommendationSystems() {
                             if (isCorrect) btnStyle = "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold";
                             else if (isSelected && !isCorrect) btnStyle = "bg-red-50 border-red-300 text-red-950";
                           } else if (isSelected) {
-                            btnStyle = "bg-orange-50 border-orange-400 text-orange-950 font-bold";
+                            btnStyle = "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold";
                           }
 
                           return (
@@ -937,7 +937,7 @@ export default function MachineLearningRecommendationSystems() {
                   </button>
                   <button
                     onClick={() => setShowResults(true)}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs cursor-pointer shadow-xs"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs cursor-pointer"
                   >
                     Submit &amp; Evaluate Answers
                   </button>
@@ -948,7 +948,7 @@ export default function MachineLearningRecommendationSystems() {
         )}
 
         {/* Bottom Navigation: Previous Module / Overview */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/anomaly-detection")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -959,7 +959,7 @@ export default function MachineLearningRecommendationSystems() {
 
           <button
             onClick={() => navigate("/learning/machine-learning/time-series-forecasting")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs transition-colors"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer transition-colors"
           >
             <span>Next: Module 19 &mdash; Time Series Analysis &amp; Forecasting</span>
             <ArrowRight size={16} />

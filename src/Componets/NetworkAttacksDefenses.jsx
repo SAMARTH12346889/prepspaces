@@ -475,14 +475,14 @@ return (
         </div>
 
         {/* Title and High-Level Metadata */}
-        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-8">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200 flex items-center gap-1.5">
                 <ShieldAlert size={14} />
                 Network Security Engineering
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#C2410C] border border-orange-200">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#C2410C] border border-[#E5E5E5]">
                 RFC 826 / RFC 4987 / RFC 4033 / BCP 38
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
@@ -507,7 +507,7 @@ return (
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -518,7 +518,7 @@ return (
               onClick={() => setActiveTab("simulators")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "simulators"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -529,7 +529,7 @@ return (
               onClick={() => setActiveTab("lab")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "lab"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -540,7 +540,7 @@ return (
               onClick={() => setActiveTab("quiz")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "quiz"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -551,7 +551,7 @@ return (
               onClick={() => setActiveTab("audit")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "audit"
-                  ? "bg-[#C2410C] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -565,9 +565,9 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-8">
             {/* 19.1 Threat Landscape & Protocol Vulnerability Primitives */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 19.1
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Theoretical Foundations</span>
@@ -580,21 +580,21 @@ return (
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-xs font-mono font-bold text-rose-700 block mb-1">LAYER 2 (DATA LINK)</span>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Implicit Address Discovery</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     ARP (RFC 826) unconditionally trusts any station claiming an IP address. Ethernet switches forward frames based on unauthenticated MAC source learning tables.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-xs font-mono font-bold text-amber-700 block mb-1">LAYER 3 (NETWORK)</span>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Stateless Header Forgery</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     IPv4 headers permit any sender with raw socket access (<code>SOCK_RAW</code>) to populate the 32-bit Source IP field arbitrarily, enabling reflection and asymmetric denial of service.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-xs font-mono font-bold text-[#111111] block mb-1">LAYER 4 (TRANSPORT)</span>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Asymmetric State Allocation</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
@@ -603,7 +603,7 @@ return (
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
+              <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
                 <AlertTriangle className="text-amber-600 shrink-0 mt-0.5" size={16} />
                 <div>
                   <span className="font-bold">The Core Security Axiom:</span> Modern network defense operates on the principle of <em>Zero Implicit Trust</em>. Every protocol exchange that crosses a layer boundary must either be cryptographically validated or policed by deterministic hardware state engines (such as DAI, uRPF, and SYN cookies).
@@ -612,9 +612,9 @@ return (
             </div>
 
             {/* 19.2 ARP Poisoning & Dynamic ARP Inspection (DAI) */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 19.2
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Layer 2 Exploitation &amp; Defense</span>
@@ -626,7 +626,7 @@ return (
                 The Address Resolution Protocol (RFC 826) operates without state tracking. When host A needs to communicate with host B on the same broadcast domain, it sends an ARP Request broadcast: <em>"Who has IP 192.168.1.1? Tell 192.168.1.50."</em> Host B responds with a unicast ARP Reply. However, most operating systems update their ARP cache even when receiving an <strong>unsolicited Gratuitous ARP (GARP)</strong> reply that was never requested.
               </p>
 
-              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs my-5 overflow-x-auto">
+              <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs my-5 overflow-x-auto">
                 <div className="text-neutral-400 mb-2">// Wire-Level Mechanics of an ARP Poisoning Attack</div>
                 <div>1. Attacker transmits Gratuitous ARP to Victim (192.168.1.50):</div>
                 <div className="text-rose-400 pl-4">&gt; Opcode: ARP Reply (2) | Sender IP: 192.168.1.1 (Gateway) | Sender MAC: 00:0c:29:cc:55:66 (ATTACKER)</div>
@@ -649,9 +649,9 @@ return (
             </div>
 
             {/* 19.3 DNS Spoofing, Cache Poisoning & DNSSEC */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 19.3
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Naming Infrastructure</span>
@@ -664,7 +664,7 @@ return (
               </p>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 my-6">
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <h4 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
                     <Flame className="text-rose-600" size={16} />
                     The Dan Kaminsky Flaw (2008)
@@ -677,7 +677,7 @@ return (
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-emerald-200 bg-emerald-50/50">
+                <div className="p-5 rounded-xl border border-emerald-200 bg-emerald-50/50">
                   <h4 className="font-bold text-emerald-950 text-sm mb-2 flex items-center gap-2">
                     <ShieldCheck className="text-emerald-600" size={16} />
                     Defenses: Port Randomization &amp; DNSSEC
@@ -698,9 +698,9 @@ return (
             </div>
 
             {/* 19.4 IP Spoofing & Source Address Validation (uRPF & BCP 38) */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 19.4
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Edge Routing Architecture</span>
@@ -773,9 +773,9 @@ return (
             </div>
 
             {/* 19.5 TCP SYN Floods & Cryptographic SYN Cookie Resilience */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 19.5
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Transport Layer Resilience</span>
@@ -787,8 +787,8 @@ return (
                 During standard TCP 3-way handshakes, upon receiving a <code>SYN</code> packet, the server allocates kernel memory for a <strong>Transmission Control Block (TCB)</strong> and places the socket into the half-open backlog queue (<code>SYN_RECV</code> state). An attacker flooding thousands of forged SYN packets with randomized source IPs will exhaust the finite backlog buffer (e.g. 512–2048 slots) within seconds, dropping all subsequent legitimate connection attempts.
               </p>
 
-              <div className="p-5 rounded-2xl bg-[#111111] text-neutral-200 border border-[#111111] my-5">
-                <h4 className="text-xs font-mono font-bold text-orange-400 mb-2 uppercase">
+              <div className="p-5 rounded-xl bg-[#111111] text-neutral-200 border border-[#111111] my-5">
+                <h4 className="text-xs font-mono font-bold text-[#C2410C] mb-2 uppercase">
                   RFC 4987: Mathematical Construction of a TCP SYN Cookie
                 </h4>
                 <p className="text-xs text-neutral-300 leading-relaxed mb-3">
@@ -810,9 +810,9 @@ return (
             </div>
 
             {/* 19.6 VLAN Hopping & Layer 2 Exploits */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 19.6
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Switch Security</span>
@@ -825,7 +825,7 @@ return (
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <h4 className="font-bold text-[#111111] text-sm mb-2">1. Switch Spoofing (DTP Exploitation)</h4>
                   <p className="text-xs text-[#555555] leading-relaxed mb-3">
                     Many switches ship with ports defaulting to <code>dynamic auto</code> or <code>dynamic desirable</code> mode using the proprietary Dynamic Trunking Protocol (DTP).
@@ -835,7 +835,7 @@ return (
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <h4 className="font-bold text-[#111111] text-sm mb-2">2. Double Tagging (802.1Q Native VLAN Strip)</h4>
                   <p className="text-xs text-[#555555] leading-relaxed mb-3">
                     By 802.1Q standard specification, frames on the <strong>Native VLAN</strong> traversing a trunk are transmitted <em>untagged</em>.
@@ -846,7 +846,7 @@ return (
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs">
+              <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs">
                 <div className="text-emerald-400 font-bold mb-2">// Mandatory Switch Hardening Baseline (Cisco IOS-XE / EOS):</div>
                 <div>Switch(config-if)# switchport mode access          <span className="text-neutral-400"># Enforce static access mode</span></div>
                 <div>Switch(config-if)# switchport nonegotiate          <span className="text-neutral-400"># Permanently disable DTP frames</span></div>
@@ -856,9 +856,9 @@ return (
             </div>
 
             {/* 19.7 Rogue DHCP & Evil Twin Wireless Attacks */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 19.7
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Wireless &amp; Host Configuration</span>
@@ -870,7 +870,7 @@ return (
                 When a new device connects to a network, it broadcasts a <code>DHCPDISCOVER</code> message. Because DHCP operates over broadcast UDP (ports 67 and 68), any host on the segment can respond with a <code>DHCPOFFER</code>.
               </p>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 my-5">
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <h4 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
                     <Server className="text-[#C2410C]" size={16} />
                     Rogue DHCP Server Attack
@@ -887,7 +887,7 @@ return (
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <h4 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
                     <Radio className="text-[#C2410C]" size={16} />
                     Evil Twin &amp; Deauth Attacks
@@ -903,9 +903,9 @@ return (
             </div>
 
             {/* 19.8 Network Segmentation & Blast-Radius Containment */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 19.8
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Microsegmentation Architecture</span>
@@ -918,19 +918,19 @@ return (
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-5">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="font-bold text-[#111111] text-sm mb-1">East-West Microsegmentation</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Deploying host firewalls (Linux nftables, Windows Defender Firewall) and Private VLANs (PVLANs) so workstations within the same subnet cannot speak to each other directly.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Out-of-Band (OOB) Management</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Isolating all switch consoles, BMCs (IPMI, iLO, iDRAC), and router control planes on dedicated physical or cryptographic management networks unreachable from general user subnets.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Zero Trust Architecture</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     NIST SP 800-207 compliant enforcement: Network location (IP or VLAN) does not confer trust. Every service invocation requires mutual TLS (mTLS) authentication and short-lived tokens.
@@ -940,9 +940,9 @@ return (
             </div>
 
             {/* 19.9 Behavioral Detection & Telemetry Correlation */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 19.9
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Security Operations &amp; Telemetry</span>
@@ -954,7 +954,7 @@ return (
                 Signature-based detection alone cannot reliably catch zero-day attacks or stealthy lateral movement. Network engineers implement behavioral baselining using NetFlow/IPFIX and protocol-aware network security monitoring (NSM) engines:
               </p>
               <div className="space-y-3 my-5">
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                   <div className="flex items-center justify-between font-bold text-[#111111] text-sm mb-1">
                     <span>1. Unsolicited Inbound Ratio Shift (SYN/ACK Asymmetry)</span>
                     <span className="text-xs font-mono text-rose-600">DDoS Indicator</span>
@@ -963,7 +963,7 @@ return (
                     Normal TCP workloads maintain a balanced ratio between SYN and ACK packets (~1:1 to 1:1.2). A sudden jump to 500:1 SYN-to-ACK ratio indicates an ongoing SYN flood or horizontal scanning probe.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                   <div className="flex items-center justify-between font-bold text-[#111111] text-sm mb-1">
                     <span>2. DNS Query Entropy &amp; NXDOMAIN Spikes</span>
                     <span className="text-xs font-mono text-amber-600">Kaminsky / Tunneling Indicator</span>
@@ -972,7 +972,7 @@ return (
                     Sudden surges in high-entropy subdomains resulting in <code>NXDOMAIN</code> errors suggest DNS tunneling (exfiltration) or an active cache poisoning brute force attempt.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                   <div className="flex items-center justify-between font-bold text-[#111111] text-sm mb-1">
                     <span>3. Duplicate Gratuitous ARP Rate Limit Trigger</span>
                     <span className="text-xs font-mono text-rose-600">DAI Alarm</span>
@@ -985,9 +985,9 @@ return (
             </div>
 
             {/* 19.10 SRE Incident Response Playbook */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SECTION 19.10
                 </span>
                 <span className="text-xs font-semibold text-[#555555]">Incident Response Lifecycle</span>
@@ -999,28 +999,28 @@ return (
                 When a security breach or volumetric flood occurs, structured SRE and SOC response follows the NIST SP 800-61 lifecycle:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-5">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono font-bold text-[#C2410C] mb-1">STAGE 1</div>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Identification</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Correlate SIEM alerts, switch drop counters, and flow logs to isolate the exact rogue MAC, switchport, and spoofed IP ranges.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono font-bold text-[#C2410C] mb-1">STAGE 2</div>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Containment</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Isolate compromised endpoints via 802.1X Quarantine VLAN or administrative port shutdown (<code>shutdown</code>). Engage BGP Blackholing or Anycast scrubbing.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono font-bold text-[#C2410C] mb-1">STAGE 3</div>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Eradication &amp; Patch</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Flush poisoned ARP/DNS caches, configure DAI and uRPF filters, and remediate infected endpoints before restoring network connectivity.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono font-bold text-[#C2410C] mb-1">STAGE 4</div>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Post-Mortem &amp; Audit</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
@@ -1036,10 +1036,10 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-10">
             {/* SIMULATOR 1: ARP Poisoning vs DAI */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 1
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1057,7 +1057,7 @@ return (
 
               {/* Topology Grid */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-bold text-[#111111]">VICTIM HOST (PC-1)</span>
                     <span className="text-[10px] font-mono bg-[#E5E5E5] px-2 py-0.5 rounded text-[#555555]">Port Gi0/5</span>
@@ -1081,9 +1081,9 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 border border-[#111111]">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 border border-[#111111]">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-orange-400">MANAGED ACCESS SWITCH</span>
+                    <span className="text-xs font-bold text-[#C2410C]">MANAGED ACCESS SWITCH</span>
                     <span className="text-[10px] font-mono bg-[#262626] px-2 py-0.5 rounded text-neutral-400">Layer 2 ASIC</span>
                   </div>
                   <div className="space-y-3">
@@ -1108,7 +1108,7 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-bold text-[#111111]">ATTACKER (KALI)</span>
                     <span className="text-[10px] font-mono bg-rose-100 text-rose-800 px-2 py-0.5 rounded">Port Gi0/8 (Untrusted)</span>
@@ -1136,7 +1136,7 @@ return (
               </div>
 
               {/* Event Log Console */}
-              <div className="bg-[#111111] rounded-2xl p-4 border border-[#111111] font-mono text-xs">
+              <div className="bg-[#111111] rounded-xl p-4 border border-[#111111] font-mono text-xs">
                 <div className="text-neutral-400 mb-2 flex items-center justify-between text-[11px]">
                   <span>SWITCH ARP SECURITY AUDIT CONSOLE</span>
                   <span className="text-[#6B6B6B]">REALTIME EVENT STREAM</span>
@@ -1163,10 +1163,10 @@ return (
             </div>
 
             {/* SIMULATOR 2: DNS Cache Poisoning vs DNSSEC */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 2
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1204,7 +1204,7 @@ return (
                       step={10}
                       value={attackerBurstSize}
                       onChange={(e) => setAttackerBurstSize(Number(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                     <div className="flex justify-between text-[10px] text-[#555555]">
                       <span>10 packets</span>
@@ -1221,7 +1221,7 @@ return (
                   </button>
                 </div>
 
-                <div className="md:col-span-2 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="md:col-span-2 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-bold text-[#111111] mb-2">ENTROPY &amp; VALIDATION ENGINE:</div>
                   <div className="grid grid-cols-2 gap-3 mb-4 text-xs font-mono">
                     <div className="bg-white p-3 rounded-xl border border-[#E5E5E5]">
@@ -1266,10 +1266,10 @@ return (
             </div>
 
             {/* SIMULATOR 3: uRPF Strict vs Loose Mode */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 3
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1291,7 +1291,7 @@ return (
                           onClick={() => setUrpfMode(mode)}
                           className={`py-2 rounded-xl text-xs font-bold capitalize transition cursor-pointer ${
                             urpfMode === mode
-                              ? "bg-[#C2410C] text-white"
+                              ? "bg-[#111111] text-white"
                               : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                           }`}
                         >
@@ -1322,7 +1322,7 @@ return (
                   </div>
                 </div>
 
-                <div className="md:col-span-2 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="md:col-span-2 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-xs font-bold text-[#111111]">FORWARDING &amp; SOURCE VALIDATION PIPELINE</span>
                     <span
@@ -1349,10 +1349,10 @@ return (
             </div>
 
             {/* SIMULATOR 4: TCP SYN Flood & SYN Cookie Resilience */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 4
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1408,7 +1408,7 @@ return (
                   </button>
                 </div>
 
-                <div className="md:col-span-2 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="md:col-span-2 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-bold text-[#111111] mb-3">SERVER NETWORK STACK TELEMETRY:</div>
 
                   <div className="grid grid-cols-3 gap-3 mb-4 text-xs font-mono">
@@ -1439,10 +1439,10 @@ return (
             </div>
 
             {/* SIMULATOR 5: Switch Hardening & VLAN Hopping */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 5
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1511,7 +1511,7 @@ return (
                   </div>
                 </div>
 
-                <div className="md:col-span-2 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="md:col-span-2 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-bold text-[#111111] mb-2">LAYER 2 FRAME DISSECTION &amp; REACTION:</div>
                   {vlanAttackResult ? (
                     <div
@@ -1542,10 +1542,10 @@ return (
 
         {/* TAB 3: HANDS-ON LAB 19.1 */}
         {activeTab === "lab" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-8">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   LAB 19.1
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1622,7 +1622,7 @@ return (
                 <div
                   key={item.id}
                   onClick={() => toggleCheck(item.id)}
-                  className={`p-4 rounded-2xl border transition cursor-pointer flex items-start gap-4 ${
+                  className={`p-4 rounded-xl border transition cursor-pointer flex items-start gap-4 ${
                     checkedItems[item.id]
                       ? "bg-emerald-50/50 border-emerald-300"
                       : "bg-[#FAFAFA] border-[#E5E5E5] hover:border-[#D4D4D8]"
@@ -1662,10 +1662,10 @@ return (
 
         {/* TAB 4: KNOWLEDGE CHECK (10 Questions) */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-8">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   ASSESSMENT
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1697,7 +1697,7 @@ return (
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
                   className={`px-5 py-2.5 rounded-xl text-xs font-bold transition ${
                     Object.keys(quizAnswers).length === quizQuestions.length
-                      ? "bg-[#C2410C] text-white hover:bg-orange-700 cursor-pointer"
+                      ? "bg-[#111111] text-white hover:bg-[#27272A] cursor-pointer"
                       : "bg-[#E5E5E5] text-[#555555] cursor-not-allowed"
                   }`}
                 >
@@ -1708,7 +1708,7 @@ return (
 
             <div className="space-y-6">
               {quizQuestions.map((q, idx) => (
-                <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="flex items-start gap-3 mb-3">
                     <span className="w-6 h-6 rounded-lg bg-[#111111] text-white text-xs font-mono font-bold flex items-center justify-center shrink-0">
                       {idx + 1}
@@ -1731,7 +1731,7 @@ return (
                           btnStyle = "bg-white/50 border-[#E5E5E5] text-[#555555] opacity-60";
                         }
                       } else if (isSelected) {
-                        btnStyle = "bg-orange-50 border-[#C2410C] text-[#C2410C] font-bold";
+                        btnStyle = "bg-[#F4F4F5] border-[#C2410C] text-[#C2410C] font-bold";
                       }
 
                       return (
@@ -1762,10 +1762,10 @@ return (
 
         {/* TAB 5: SRE INCIDENT DELIVERABLE */}
         {activeTab === "audit" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   DELIVERABLE TEMPLATE
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1778,7 +1778,7 @@ return (
 
               <button
                 onClick={() => handleCopy(incidentAuditReport, "incident-report")}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
               >
                 {copiedKey === "incident-report" ? (
                   <>
@@ -1794,7 +1794,7 @@ return (
               </button>
             </div>
 
-            <div className="bg-[#111111] rounded-2xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+            <div className="bg-[#111111] rounded-xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
               {incidentAuditReport}
             </div>
           </div>
@@ -1807,7 +1807,7 @@ return (
               navigate("/learning/networks/packet-analysis");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 18 — Packet Analysis &amp; Recon</span>

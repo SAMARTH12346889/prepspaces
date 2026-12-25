@@ -246,16 +246,16 @@ return (
         />
 
         {/* Module Header Card */}
-        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs text-[#111111]">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8 text-[#111111]">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
               <Network size={12} className="text-[#FF6B2C]" />
               Course: Computer Networks & Internet Engineering
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white/80 px-2.5 py-1 text-[11px] font-bold text-[#555555]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#555555]">
               Module 1 of 24
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white/80 px-2.5 py-1 text-[11px] font-bold text-[#555555]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#555555]">
               University Level · MIT / Stanford / Berkeley / CMU / Princeton
             </span>
           </div>
@@ -274,8 +274,8 @@ return (
             onClick={() => setActiveTab("theory")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "theory"
-                ? "bg-[#111111] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <BookOpen size={14} />
@@ -286,8 +286,8 @@ return (
             onClick={() => setActiveTab("delay-calculator")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "delay-calculator"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Gauge size={14} />
@@ -298,8 +298,8 @@ return (
             onClick={() => setActiveTab("packet-tracer")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "packet-tracer"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Workflow size={14} />
@@ -310,8 +310,8 @@ return (
             onClick={() => setActiveTab("diagnostics")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "diagnostics"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Terminal size={14} />
@@ -322,8 +322,8 @@ return (
             onClick={() => setActiveTab("quiz")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "quiz"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Award size={14} />
@@ -337,7 +337,7 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Section 1.1: Networking Fundamentals */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Network size={14} />
                 <span>1.1 — Networking Fundamentals</span>
@@ -379,8 +379,8 @@ return (
                 ].map((item, i) => {
                   const Icon = item.icon;
                   return (
-                    <div key={i} className="rounded-2xl border border-[#E5E5E5]/70 bg-[#FAFAFA]/70 p-4">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-[#C2410C] mb-2">
+                    <div key={i} className="rounded-xl border border-[#E5E5E5]/70 bg-[#FAFAFA]/70 p-4">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#C2410C] mb-2">
                         <Icon size={18} />
                       </div>
                       <h4 className="text-xs font-bold text-[#111111]">{item.title}</h4>
@@ -390,26 +390,26 @@ return (
                 })}
               </div>
 
-              <div className="mt-6 rounded-2xl border border-orange-200/80 bg-orange-50/50 p-4">
-                <h4 className="text-xs font-bold text-orange-950 flex items-center gap-1.5">
+              <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4">
+                <h4 className="text-xs font-bold text-[#111111] flex items-center gap-1.5">
                   <Sparkles size={14} className="text-[#C2410C]" />
                   <span>The Four Essential Characteristics of Effective Communication</span>
                 </h4>
                 <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs text-[#555555]">
                   <div>
-                    <strong className="text-orange-900 block">1. Delivery & Addressing:</strong>
+                    <strong className="text-[#111111] block">1. Delivery & Addressing:</strong>
                     Data must arrive at the precise intended destination interface and application socket.
                   </div>
                   <div>
-                    <strong className="text-orange-900 block">2. Accuracy & Integrity:</strong>
+                    <strong className="text-[#111111] block">2. Accuracy & Integrity:</strong>
                     Bits must not be altered, inverted, or lost in transit without detection (CRC, checksums).
                   </div>
                   <div>
-                    <strong className="text-orange-900 block">3. Timeliness:</strong>
+                    <strong className="text-[#111111] block">3. Timeliness:</strong>
                     Data must be delivered within bounded latency without excessive jitter or starvation.
                   </div>
                   <div>
-                    <strong className="text-orange-900 block">4. Reliability & Availability:</strong>
+                    <strong className="text-[#111111] block">4. Reliability & Availability:</strong>
                     Networks must gracefully recover from link cuts and hardware failures without corrupting state.
                   </div>
                 </div>
@@ -417,7 +417,7 @@ return (
             </section>
 
             {/* Section 1.2: Types of Computer Networks */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Globe size={14} />
                 <span>1.2 — Types of Computer Networks</span>
@@ -481,19 +481,19 @@ return (
               </div>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-4 text-xs">
                   <h4 className="font-bold text-[#111111]">Intranet</h4>
                   <p className="mt-1 text-[#6B6B6B]">
                     A strictly private, authenticated enterprise network accessible only to verified corporate employees and internal microservices.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-4 text-xs">
                   <h4 className="font-bold text-[#111111]">Extranet</h4>
                   <p className="mt-1 text-[#6B6B6B]">
                     A controlled private network extending access to authorized partners, vendors, and trusted external clients through secure VPN tunnels or mTLS.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-4 text-xs">
                   <h4 className="font-bold text-[#111111]">Internet</h4>
                   <p className="mt-1 text-[#6B6B6B]">
                     The worldwide decentralized network of networks, interconnected via public Internet Exchange Points (IXPs) and Autonomous Systems using BGP.
@@ -503,7 +503,7 @@ return (
             </section>
 
             {/* Section 1.3: Network Devices and Their Responsibilities */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <RouterIcon size={14} />
                 <span>1.3 — Network Devices and Responsibilities</span>
@@ -548,10 +548,10 @@ return (
                     desc: "Enforces security trust boundaries via stateful packet inspection (SPI), TCP session tracking, deep packet inspection (DPI), and zero-trust policies.",
                   },
                 ].map((dev, idx) => (
-                  <div key={idx} className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                  <div key={idx} className="rounded-xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-xs font-bold text-[#111111]">{dev.name}</span>
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-orange-100 text-[#C2410C]">
+                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#C2410C]">
                         {dev.layer}
                       </span>
                     </div>
@@ -562,7 +562,7 @@ return (
             </section>
 
             {/* Section 1.5: Packet Switching vs Circuit Switching */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Workflow size={14} />
                 <span>1.5 — Packet Switching versus Circuit Switching</span>
@@ -575,7 +575,7 @@ return (
               </p>
 
               <div className="mt-5 grid gap-6 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-sm font-bold text-[#111111]">Packet Switching (The Modern Internet)</h3>
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
@@ -602,7 +602,7 @@ return (
                   </ul>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-sm font-bold text-[#111111]">Circuit Switching (Legacy PSTN Telecom)</h3>
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#E5E5E5] text-[#555555]">
@@ -632,7 +632,7 @@ return (
             </section>
 
             {/* Section 1.6: Network Topologies & Architectures */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Boxes size={14} />
                 <span>1.6 — Topologies & Data Center Architectures</span>
@@ -642,19 +642,19 @@ return (
               </h2>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <h4 className="text-xs font-bold text-[#111111]">Star Topology (Standard Office/LAN)</h4>
                   <p className="mt-1 text-[11px] text-[#555555]">
                     All devices connect to a central switch. Single link failure affects only one host. If the central switch dies, the entire subnet fails.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <h4 className="text-xs font-bold text-[#111111]">Mesh Topology (WAN Core & Backbone)</h4>
                   <p className="mt-1 text-[11px] text-[#555555]">
                     High redundancy. Full mesh formula: N(N - 1) / 2 physical links. Partial mesh is used across Internet transit providers to balance cost and fault tolerance.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <h4 className="text-xs font-bold text-[#111111]">Leaf-Spine Fabric (Modern Cloud DC)</h4>
                   <p className="mt-1 text-[11px] text-[#555555]">
                     Every Leaf switch connects to every Spine switch. Eliminates STP blocking, provides uniform 2-hop server-to-server latency, and utilizes ECMP across all paths.
@@ -664,7 +664,7 @@ return (
             </section>
 
             {/* Section 1.7: Communication Models (OSI vs TCP/IP) */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Layers size={14} />
                 <span>1.7 — Network Communication Models: OSI vs TCP/IP</span>
@@ -684,7 +684,7 @@ return (
                     pdu: "Data / Message",
                     role: "HTTP/3, DNS, SSH, gRPC, TLS",
                     desc: "Exposes networking services to user software.",
-                    color: "border-orange-500 bg-orange-50/70",
+                    color: "border-[#111111] bg-[#F4F4F5]",
                   },
                   {
                     osi: "6. Presentation",
@@ -692,7 +692,7 @@ return (
                     pdu: "Data",
                     role: "JSON, Protobuf, TLS encryption, gzip",
                     desc: "Data serialization, encoding, compression, and encryption.",
-                    color: "border-orange-400 bg-orange-50/50",
+                    color: "border-[#E5E5E5] bg-[#F4F4F5]",
                   },
                   {
                     osi: "5. Session",
@@ -700,7 +700,7 @@ return (
                     pdu: "Data",
                     role: "RPC session state, WebSockets",
                     desc: "Coordinates dialog establishment and synchronization checkpoints.",
-                    color: "border-orange-300 bg-orange-50/30",
+                    color: "border-[#E5E5E5] bg-[#F4F4F5]",
                   },
                   {
                     osi: "4. Transport",
@@ -748,7 +748,7 @@ return (
                       <span className="font-mono text-[10px] bg-white border border-[#E5E5E5] px-2 py-0.5 rounded text-[#555555]">
                         {layer.pdu}
                       </span>
-                      <span className="font-mono text-[10px] font-bold text-[#C2410C] bg-orange-100/80 px-2 py-0.5 rounded">
+                      <span className="font-mono text-[10px] font-bold text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded">
                         {layer.role}
                       </span>
                     </div>
@@ -758,7 +758,7 @@ return (
             </section>
 
             {/* Section 1.8: Performance Metrics */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Gauge size={14} />
                 <span>1.8 — Network Performance & Metrics</span>
@@ -774,25 +774,25 @@ return (
               </div>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
                   <h4 className="font-bold text-[#111111]">1. Processing Delay (d_proc)</h4>
                   <p className="mt-1 text-[#6B6B6B]">
                     Time router takes to inspect packet header, verify CRC checksum, and perform routing table lookup. Typically microseconds (&lt; 5 µs).
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
                   <h4 className="font-bold text-[#111111]">2. Queueing Delay (d_queue)</h4>
                   <p className="mt-1 text-[#6B6B6B]">
                     Time packet waits in router FIFO buffers for link transmission. Depends heavily on link traffic intensity (L × a / R). If intensity &gt; 1, packet loss occurs.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
                   <h4 className="font-bold text-[#111111]">3. Transmission Delay (d_trans)</h4>
                   <p className="mt-1 text-[#6B6B6B]">
                     Time to push all L bits of packet onto link of bandwidth R: d_trans = L / R. Function of packet length and wire speed.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
                   <h4 className="font-bold text-[#111111]">4. Propagation Delay (d_prop)</h4>
                   <p className="mt-1 text-[#6B6B6B]">
                     Time a bit takes to travel physical distance d at propagation speed s (speed of light in medium, ≈ 200,000 km/s): d_prop = d / s.
@@ -802,7 +802,7 @@ return (
             </section>
 
             {/* Section 1.10: Network Security Connections */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <ShieldCheck size={14} />
                 <span>1.10 — Network Security Connections</span>
@@ -811,7 +811,7 @@ return (
                 Network Attack Surface & Defensive Engineering
               </h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-red-200/80 bg-red-50/40 p-4 text-xs">
+                <div className="rounded-xl border border-red-200/80 bg-red-50/40 p-4 text-xs">
                   <h4 className="font-bold text-red-950 flex items-center gap-1.5">
                     <AlertTriangle size={14} className="text-red-600" />
                     <span>Inherent Vulnerabilities of Base Protocols</span>
@@ -824,7 +824,7 @@ return (
                   </ul>
                 </div>
 
-                <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-4 text-xs">
+                <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-4 text-xs">
                   <h4 className="font-bold text-emerald-950 flex items-center gap-1.5">
                     <Shield size={14} className="text-emerald-700" />
                     <span>Defense-in-Depth Engineering Controls</span>
@@ -845,7 +845,7 @@ return (
         {/* TAB 2: INTERACTIVE DELAY & BDP CALCULATOR                          */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "delay-calculator" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Gauge size={14} />
@@ -860,7 +860,7 @@ return (
             </div>
 
             {/* Slider Controls */}
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               {/* Packet Size Slider */}
               <div>
                 <div className="flex justify-between text-xs font-bold text-[#111111] mb-1">
@@ -972,7 +972,7 @@ return (
 
             {/* Calculated Results Display */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                 <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold">Total Transmission Delay</span>
                 <div className="text-xl font-extrabold text-[#C2410C] font-mono mt-1">
                   {delayCalculations.totalTransmissionMs} ms
@@ -982,7 +982,7 @@ return (
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                 <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold">Total Propagation Delay</span>
                 <div className="text-xl font-extrabold text-[#111111] font-mono mt-1">
                   {delayCalculations.totalPropDelayMs} ms
@@ -992,7 +992,7 @@ return (
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                 <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold">Total One-Way Latency</span>
                 <div className="text-xl font-extrabold text-[#111111] font-mono mt-1">
                   {delayCalculations.totalEndToEndMs} ms
@@ -1002,7 +1002,7 @@ return (
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                 <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold">Bandwidth-Delay Product</span>
                 <div className="text-xl font-extrabold text-emerald-600 font-mono mt-1">
                   {delayCalculations.bdpKBytes} KB
@@ -1019,7 +1019,7 @@ return (
         {/* TAB 3: INTERACTIVE 8-STEP PACKET TRACER                            */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "packet-tracer" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Workflow size={14} />
@@ -1041,7 +1041,7 @@ return (
                   onClick={() => setTraceStep(idx)}
                   className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                     traceStep === idx
-                      ? "bg-[#C2410C] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
@@ -1051,12 +1051,12 @@ return (
             </div>
 
             {/* Active Step Card */}
-            <div className="rounded-2xl border border-orange-200 bg-orange-50/40 p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-orange-200/80 pb-3">
+            <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <span className="text-sm font-black text-[#111111] font-mono">
                   {packetTraceSteps[traceStep].title}
                 </span>
-                <span className="text-xs font-bold text-orange-900 bg-orange-200/80 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-[#111111] bg-[#F4F4F5] px-2.5 py-0.5 rounded-full">
                   {packetTraceSteps[traceStep].device}
                 </span>
               </div>
@@ -1067,7 +1067,7 @@ return (
                 </p>
                 <p>
                   <strong>Protocol Data Unit (PDU):</strong>{" "}
-                  <span className="font-mono font-bold text-orange-800">{packetTraceSteps[traceStep].pdu}</span>
+                  <span className="font-mono font-bold text-[#111111]">{packetTraceSteps[traceStep].pdu}</span>
                 </p>
                 <p>
                   <strong>Layer / Forwarding Level:</strong>{" "}
@@ -1075,7 +1075,7 @@ return (
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-3 font-mono text-xs text-orange-300">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-3 font-mono text-xs text-[#6B6B6B]">
                 <div className="text-[10px] text-neutral-400 uppercase font-bold mb-1">Header & Framing Payload Snapshot:</div>
                 {packetTraceSteps[traceStep].headerInfo}
               </div>
@@ -1095,7 +1095,7 @@ return (
                 <button
                   disabled={traceStep === packetTraceSteps.length - 1}
                   onClick={() => setTraceStep((p) => Math.min(packetTraceSteps.length - 1, p + 1))}
-                  className="px-3 py-1.5 rounded-lg bg-[#C2410C] text-xs font-bold text-white disabled:opacity-40 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#111111] text-xs font-bold text-white disabled:opacity-40 cursor-pointer"
                 >
                   Next Step
                 </button>
@@ -1108,7 +1108,7 @@ return (
         {/* TAB 4: CLI DIAGNOSTIC TOOLKIT                                      */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "diagnostics" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Terminal size={14} />
@@ -1130,7 +1130,7 @@ return (
                   onClick={() => setActiveCliCommand(key)}
                   className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
                     activeCliCommand === key
-                      ? "bg-[#111111] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
@@ -1140,7 +1140,7 @@ return (
             </div>
 
             {/* Terminal Window */}
-            <div className="rounded-2xl border border-[#111111] bg-[#111111] p-5 font-mono text-xs shadow-lg text-neutral-200 space-y-4">
+            <div className="rounded-xl border border-[#111111] bg-[#111111] p-5 font-mono text-xs text-neutral-200 space-y-4">
               <div className="flex items-center justify-between border-b border-[#111111] pb-3">
                 <div className="flex items-center gap-2 text-neutral-400">
                   <span className="h-3 w-3 rounded-full bg-red-500 inline-block" />
@@ -1166,11 +1166,11 @@ return (
 
             {/* Engineering Evaluation Grid */}
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/50 text-xs">
+              <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 text-xs">
                 <span className="font-bold text-emerald-900 block mb-1">What This Result Conclusively Proves:</span>
                 <p className="text-[#555555] leading-relaxed">{cliCommandsData[activeCliCommand].proves}</p>
               </div>
-              <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/50 text-xs">
+              <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/50 text-xs">
                 <span className="font-bold text-amber-900 block mb-1">What This Result Does NOT Prove:</span>
                 <p className="text-[#555555] leading-relaxed">{cliCommandsData[activeCliCommand].doesNotProve}</p>
               </div>
@@ -1182,7 +1182,7 @@ return (
         {/* TAB 5: ASSESSMENT & QUIZ (10 QUESTIONS)                            */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Award size={14} />
@@ -1203,7 +1203,7 @@ return (
                 const isCorrect = selectedOpt === q.correctIndex;
 
                 return (
-                  <div key={q.id} className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 p-5 space-y-3">
+                  <div key={q.id} className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 p-5 space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <span className="text-xs font-black text-[#111111]">
                         {idx + 1}. {q.question}
@@ -1222,7 +1222,7 @@ return (
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
                         const isSelected = selectedOpt === optIdx;
-                        let optionStyle = "border-[#E5E5E5] bg-white hover:border-orange-300";
+                        let optionStyle = "border-[#E5E5E5] bg-white hover:border-[#D4D4D8]";
 
                         if (quizSubmitted) {
                           if (optIdx === q.correctIndex) {
@@ -1233,7 +1233,7 @@ return (
                             optionStyle = "border-[#E5E5E5] bg-white opacity-60";
                           }
                         } else if (isSelected) {
-                          optionStyle = "border-[#C2410C] bg-orange-50/70 font-semibold text-orange-950";
+                          optionStyle = "border-[#C2410C] bg-[#F4F4F5] font-semibold text-[#111111]";
                         }
 
                         return (
@@ -1252,8 +1252,8 @@ return (
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-3 p-3 rounded-xl bg-orange-50 border border-orange-200/80 text-xs text-[#555555]">
-                        <strong className="text-orange-950 block mb-0.5">Engineering Explanation:</strong>
+                      <div className="mt-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#555555]">
+                        <strong className="text-[#111111] block mb-0.5">Engineering Explanation:</strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1284,7 +1284,7 @@ return (
                 <button
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
                   onClick={() => setQuizSubmitted(true)}
-                  className="px-6 py-3 rounded-xl bg-[#C2410C] text-white text-xs font-bold shadow-md hover:bg-[#C2410C] disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] disabled:opacity-50 cursor-pointer"
                 >
                   Submit Assessment ({Object.keys(quizAnswers).length} / {quizQuestions.length} Answered)
                 </button>
@@ -1297,7 +1297,7 @@ return (
         <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning")}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>All Learning Tracks</span>
@@ -1309,7 +1309,7 @@ return (
             </span>
             <button
               onClick={() => navigate("/learning/networks/models")}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C2410C] text-xs font-bold text-white hover:bg-[#C2410C] shadow-xs cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-xs font-bold text-white hover:bg-[#C2410C] cursor-pointer"
             >
               <span>Module 2: Network Models</span>
               <ArrowRight size={16} />

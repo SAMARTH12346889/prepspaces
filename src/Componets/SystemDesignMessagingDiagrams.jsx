@@ -91,10 +91,10 @@ export function TransactionalOutboxDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Architectural Pattern Visualizer
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -107,7 +107,7 @@ export function TransactionalOutboxDiagram() {
             onClick={() => handleModeChange("dual-write")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               mode === "dual-write"
-                ? "bg-red-600 text-white shadow-xs"
+                ? "bg-red-600 text-white"
                 : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
@@ -118,7 +118,7 @@ export function TransactionalOutboxDiagram() {
             onClick={() => handleModeChange("outbox")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               mode === "outbox"
-                ? "bg-emerald-600 text-white shadow-xs"
+                ? "bg-emerald-600 text-white"
                 : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
@@ -157,7 +157,7 @@ export function TransactionalOutboxDiagram() {
             type="button"
             onClick={() => setStep((prev) => Math.min(activeSteps.length - 1, prev + 1))}
             disabled={step === activeSteps.length - 1}
-            className="px-2.5 py-1 rounded-lg bg-[#FF6B2C] text-white text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-[#C2410C]"
+            className="px-2.5 py-1 rounded-lg bg-[#111111] text-white text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-[#C2410C]"
           >
             Next
           </button>
@@ -170,7 +170,7 @@ export function TransactionalOutboxDiagram() {
         <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
             <span className="font-bold text-xs text-[#111111]">Application Database</span>
-            <Database size={15} className="text-orange-600" />
+            <Database size={15} className="text-[#C2410C]" />
           </div>
           <span className="text-[11px] text-[#6B6B6B] block">Interviews Table:</span>
           <span className="font-mono text-xs font-bold text-[#111111] block mb-2">
@@ -218,7 +218,7 @@ export function TransactionalOutboxDiagram() {
         >
           <div className="flex items-center justify-between mb-2">
             <span className="font-bold text-xs text-[#111111]">Message Broker (Kafka)</span>
-            <Radio size={15} className={current.hasError ? "text-red-500" : "text-orange-600"} />
+            <Radio size={15} className={current.hasError ? "text-red-500" : "text-[#C2410C]"} />
           </div>
           <span className="text-[11px] text-[#6B6B6B] block">Topic: interview.completed</span>
           <span
@@ -279,10 +279,10 @@ export function KafkaPartitionsDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Partitioning &amp; Parallelism
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -298,7 +298,7 @@ export function KafkaPartitionsDiagram() {
               onClick={() => setConsumerCount(cnt)}
               className={`px-2.5 py-1 rounded-lg text-xs font-bold font-mono transition cursor-pointer ${
                 consumerCount === cnt
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -326,7 +326,7 @@ export function KafkaPartitionsDiagram() {
           return (
             <div key={p.id} className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-xs font-bold text-orange-700">
+                <span className="font-mono text-xs font-bold text-[#C2410C]">
                   Partition #{p.id}
                 </span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-[#F4F4F5] text-[#555555]">
@@ -400,10 +400,10 @@ export function StreamWindowingDiagram() {
   const [watermarkDelay, setWatermarkDelay] = useState(2); // in minutes
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Stream Processing Windows
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -416,7 +416,7 @@ export function StreamWindowingDiagram() {
             onClick={() => setWindowType("tumbling")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               windowType === "tumbling"
-                ? "bg-[#FF6B2C] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
@@ -427,7 +427,7 @@ export function StreamWindowingDiagram() {
             onClick={() => setWindowType("sliding")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               windowType === "sliding"
-                ? "bg-[#FF6B2C] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
@@ -437,7 +437,7 @@ export function StreamWindowingDiagram() {
       </div>
 
       {/* Conceptual Scenario */}
-      <div className="mb-4 p-3 rounded-xl border border-orange-200 bg-orange-50/60 text-xs text-[#555555] leading-relaxed">
+      <div className="mb-4 p-3 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] text-xs text-[#555555] leading-relaxed">
         <strong>The Delayed Event Hazard:</strong> A candidate submits interview at <strong>10:04 (Event Time)</strong>,
         but network delay causes the event to reach the analytics consumer at <strong>10:09 (Processing Time)</strong>.
         Using processing time wrongly dumps this completion into the 10:05–10:10 window! Flink uses watermarks
@@ -454,8 +454,8 @@ export function StreamWindowingDiagram() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono">
             {windowType === "tumbling" ? (
               <>
-                <div className="p-3 rounded-lg border border-orange-300 bg-orange-50 text-[#111111]">
-                  <span className="font-bold text-orange-700 block text-[10px]">WINDOW 1</span>
+                <div className="p-3 rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] text-[#111111]">
+                  <span className="font-bold text-[#C2410C] block text-[10px]">WINDOW 1</span>
                   <span>10:00:00 → 10:04:59</span>
                   <span className="text-[10px] text-[#6B6B6B] block mt-1">Contains Event 10:04</span>
                 </div>
@@ -472,13 +472,13 @@ export function StreamWindowingDiagram() {
               </>
             ) : (
               <>
-                <div className="p-3 rounded-lg border border-orange-300 bg-orange-50 text-[#111111]">
-                  <span className="font-bold text-orange-700 block text-[10px]">SLIDING 1</span>
+                <div className="p-3 rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] text-[#111111]">
+                  <span className="font-bold text-[#C2410C] block text-[10px]">SLIDING 1</span>
                   <span>10:00:00 → 10:09:59</span>
                   <span className="text-[10px] text-[#6B6B6B] block mt-1">Full 10-min range</span>
                 </div>
-                <div className="p-3 rounded-lg border border-orange-300 bg-orange-50 text-[#111111]">
-                  <span className="font-bold text-orange-700 block text-[10px]">SLIDING 2</span>
+                <div className="p-3 rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] text-[#111111]">
+                  <span className="font-bold text-[#C2410C] block text-[10px]">SLIDING 2</span>
                   <span>10:05:00 → 10:14:59</span>
                   <span className="text-[10px] text-[#6B6B6B] block mt-1">Overlaps Sliding 1</span>
                 </div>
@@ -495,7 +495,7 @@ export function StreamWindowingDiagram() {
         {/* Watermark Status */}
         <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-2">
-            <Clock size={16} className="text-orange-600" />
+            <Clock size={16} className="text-[#C2410C]" />
             <div>
               <span className="text-xs font-bold text-[#111111] block">
                 Watermark Progress Horizon: <code>currentEventTime - {watermarkDelay}min</code>
@@ -514,7 +514,7 @@ export function StreamWindowingDiagram() {
             >
               -1m
             </button>
-            <span className="font-bold text-orange-600">{watermarkDelay} min</span>
+            <span className="font-bold text-[#C2410C]">{watermarkDelay} min</span>
             <button
               type="button"
               onClick={() => setWatermarkDelay((prev) => prev + 1)}

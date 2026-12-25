@@ -320,7 +320,7 @@ export default function OSDesignTesting() {
 return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#C2410C]/15">
       {/* Top Header & Navigation */}
-      <header className="sticky top-0 z-40 bg-[#FAFAFA]/90  border-b border-[#E5E5E5] px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-[#FAFAFA]/90 border-b border-[#E5E5E5] px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate("/learning")}
@@ -330,7 +330,7 @@ return (
             <ArrowLeft size={18} />
           </button>
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#C2410C] flex items-center justify-center text-white shadow-xs">
+            <div className="w-8 h-8 rounded-xl bg-[#111111] flex items-center justify-center text-white">
               <Microscope size={18} />
             </div>
             <div>
@@ -338,7 +338,7 @@ return (
                 <span className="text-xs font-bold tracking-wider uppercase text-[#C2410C]">
                   Operating Systems Master Course · Module 22
                 </span>
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-orange-100 text-[#C2410C] border border-orange-200/60">
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#C2410C] border border-[#E5E5E5]">
                   Reliability &amp; Verification
                 </span>
               </div>
@@ -364,10 +364,9 @@ return (
       />
 
         {/* Module Hero Banner */}
-        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs relative overflow-hidden">
-          <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-orange-500/5 blur-3xl pointer-events-none" />
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 relative overflow-hidden">
           <div className="space-y-4 max-w-4xl relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/70 text-[#C2410C] text-xs font-bold border border-orange-200/80">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#C2410C] text-xs font-bold border border-[#E5E5E5]">
               <ShieldCheck size={13} />
               <span>Advanced Operating Systems · Reliability Engineering · Research Methods</span>
             </div>
@@ -382,19 +381,19 @@ return (
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Design &amp; Contracts</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">Invariants &amp; Pre/Post</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Fault Testing</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">Injected Failures</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Concurrency Sanitizer</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">ThreadSanitizer (TSAN)</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Crash Investigation</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">kdump &amp; Kernel Panics</div>
               </div>
@@ -422,7 +421,7 @@ return (
               onClick={() => setActiveLesson(tab.id)}
               className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                 activeLesson === tab.id
-                  ? "bg-[#C2410C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5] hover:border-[#D4D4D8]"
               }`}
             >
@@ -449,7 +448,7 @@ return (
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
                 <span className="font-bold text-sm text-[#111111]">1.1 Functional Requirements</span>
                 <p className="text-[#555555] leading-relaxed">
                   Describe what the component must explicitly do. For a process scheduler:
@@ -462,7 +461,7 @@ return (
                 </ul>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
                 <span className="font-bold text-sm text-[#111111]">1.2 Non-Functional Requirements</span>
                 <p className="text-[#555555] leading-relaxed">
                   Describe constraints on operational behavior. Must be accompanied by verification methods:
@@ -541,7 +540,7 @@ return (
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">System Invariants</span>
                 <p className="text-[#555555] leading-relaxed">
                   For a bounded queue with capacity \(C\):
@@ -552,7 +551,7 @@ return (
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">Pre / Post Contracts</span>
                 <p className="text-[#555555] leading-relaxed">
                   <strong>Precondition:</strong> Pointer valid, queue initialized.
@@ -563,7 +562,7 @@ return (
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">Opaque Modularity</span>
                 <p className="text-[#555555] leading-relaxed">
                   Expose only pointers to incomplete struct types (e.g. <code className="font-mono text-[#C2410C]">struct bounded_queue;</code>).
@@ -574,7 +573,7 @@ return (
 
             <div className="space-y-2">
               <div className="text-xs font-bold text-[#555555]">Opaque C Interface (bounded_queue.h)</div>
-              <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner leading-relaxed">
+              <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
                 <div className="text-[#6B6B6B]">// Opaque definition hides internal storage and locks from caller</div>
                 <div><span className="text-neutral-300">struct</span> bounded_queue;</div>
                 <br />
@@ -626,9 +625,9 @@ return (
                   desc: "Guided mutation of inputs to trigger edge-case parser overflows and unexpected kernel crash paths.",
                 },
               ].map((item) => (
-                <div key={item.layer} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                <div key={item.layer} className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                   <div className="font-bold text-sm text-[#111111]">{item.layer}</div>
-                  <span className="text-[10px] uppercase font-semibold text-[#C2410C] px-2 py-0.5 rounded-full bg-orange-100">
+                  <span className="text-[10px] uppercase font-semibold text-[#C2410C] px-2 py-0.5 rounded-full bg-[#F4F4F5]">
                     {item.scope}
                   </span>
                   <p className="text-xs text-[#555555] leading-relaxed pt-1">{item.desc}</p>
@@ -636,7 +635,7 @@ return (
               ))}
             </div>
 
-            <div className="p-4 rounded-2xl bg-amber-50/50 border border-amber-200 text-xs text-[#555555] space-y-1">
+            <div className="p-4 rounded-xl bg-amber-50/50 border border-amber-200 text-xs text-[#555555] space-y-1">
               <span className="font-bold text-amber-950">User-Space Harnessing vs Hardware Testing:</span>
               <p className="leading-relaxed">
                 Developing and unit-testing systems algorithms in user space allows rapid iteration with Valgrind
@@ -664,7 +663,7 @@ return (
             </div>
 
             {/* Interactive Simulator: State Machine Invariant Verifier */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
@@ -792,7 +791,7 @@ return (
             </div>
 
             {/* Interactive Simulator: Controlled Allocation Failure Harness */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
@@ -831,7 +830,7 @@ return (
 
                   <button
                     onClick={runAllocationHarness}
-                    className="px-3.5 py-1.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white text-xs font-bold shadow-2xs"
+                    className="px-3.5 py-1.5 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white text-xs font-bold shadow-2xs"
                   >
                     Execute Harness
                   </button>
@@ -871,7 +870,7 @@ return (
             </div>
 
             {/* Test Reproducibility Requirements */}
-            <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
               <span className="font-bold text-[#111111] text-sm">Logging for Intermittent Concurrency Reproduction</span>
               <p className="text-[#555555] leading-relaxed">
                 When randomized or stress tests trigger an intermittent failure, engineers must record the exact
@@ -902,7 +901,7 @@ return (
             </div>
 
             {/* Interactive Simulator: Concurrency Race & TSAN Diagnostic */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
@@ -924,7 +923,7 @@ return (
                       onClick={() => runConcurrencySim(btn.id)}
                       className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
                         concurrencyMode === btn.id
-                          ? "bg-[#C2410C] text-white shadow-2xs"
+                          ? "bg-[#111111] text-white shadow-2xs"
                           : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#FAFAFA]"
                       }`}
                     >
@@ -1020,7 +1019,7 @@ return (
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">Kernel Panic Triggers</span>
                 <p className="text-[#555555] leading-relaxed">
                   Null pointer dereference in kernel space (<code className="font-mono text-[#C2410C]">CR2: 00000000</code>),
@@ -1028,7 +1027,7 @@ return (
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">kdump &amp; kexec Mechanism</span>
                 <p className="text-[#555555] leading-relaxed">
                   When a panic occurs, kdump uses <code className="font-mono text-[#C2410C]">kexec</code> to boot into
@@ -1037,7 +1036,7 @@ return (
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">Diagnostic Commands</span>
                 <p className="text-[#555555] leading-relaxed font-mono text-[11px]">
                   journalctl -k -b -1<br />
@@ -1048,7 +1047,7 @@ return (
             </div>
 
             {/* Crash Analysis Workflow */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3 text-xs">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3 text-xs">
               <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
                 <Stethoscope size={16} className="text-[#C2410C]" />
                 <span>Disciplined 7-Step Crash Investigation Workflow</span>
@@ -1083,7 +1082,7 @@ return (
             </div>
 
             {/* Interactive Simulator: Regression Gate Calculator */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="space-y-0.5">
                 <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
                   <Gauge size={16} className="text-[#C2410C]" />
@@ -1208,7 +1207,7 @@ return (
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">7-Point Paper Evaluation Framework</span>
                 <ul className="list-disc pl-4 space-y-1 text-[#555555] leading-relaxed">
                   <li><strong>Problem:</strong> What fundamental limitation does the paper address?</li>
@@ -1221,7 +1220,7 @@ return (
                 </ul>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">Premier Systems Conferences</span>
                 <div className="space-y-2 pt-1 text-[#555555]">
                   <div>
@@ -1232,7 +1231,7 @@ return (
                     <strong className="text-[#111111]">EuroSys &amp; USENIX ATC:</strong> Practical implementations,
                     virtualization, storage engines, and container internals.
                   </div>
-                  <div className="p-2.5 rounded-lg bg-orange-50 border border-orange-200 text-orange-950 font-medium">
+                  <div className="p-2.5 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-medium">
                     Deliverable: Choose one paper relevant to synchronization or testing and prepare an
                     evidence-based evaluation review.
                   </div>
@@ -1318,7 +1317,7 @@ int main(void) {
                 </button>
               </div>
 
-              <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner leading-relaxed">
+              <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
                 <div className="text-[#6B6B6B]">// Reproduction Command: gcc -O1 -g -fsanitize=thread -pthread race_demo.c -o race_demo_tsan</div>
                 <div className="text-[#FF8A57]">#include &lt;pthread.h&gt;</div>
                 <div className="text-[#FF8A57]">#include &lt;stdint.h&gt;</div>
@@ -1340,7 +1339,7 @@ int main(void) {
             </div>
 
             {/* Benchmark Comparison Table */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
               <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
                 <BarChart2 size={16} className="text-[#C2410C]" />
                 <span>Empirical Benchmark Results (8 Threads, 8,000,000 Total Ops)</span>
@@ -1428,7 +1427,7 @@ int main(void) {
                   <span>{copiedSnippet === "test_plan_template" ? "Copied" : "Copy Template"}</span>
                 </button>
               </div>
-              <div className="bg-[#111111] text-neutral-300 p-4 rounded-2xl font-mono text-xs leading-relaxed max-h-60 overflow-y-auto">
+              <div className="bg-[#111111] text-neutral-300 p-4 rounded-xl font-mono text-xs leading-relaxed max-h-60 overflow-y-auto">
                 <div className="text-[#FF8A57] font-bold"># Systems Component Test Plan</div>
                 <div>## 1. Component &amp; Scope</div>
                 <div>- Component: Shared Concurrent Counter</div>
@@ -1466,7 +1465,7 @@ int main(void) {
                 const isCorrect = userAns === q.correct;
 
                 return (
-                  <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-start gap-3">
                       <span className="w-6 h-6 rounded-full bg-white border border-[#E5E5E5] text-[#555555] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                         {idx + 1}
@@ -1486,7 +1485,7 @@ int main(void) {
                             btnStyle =
                               showQuizResults && !isCorrect
                                 ? "bg-red-50 border-red-400 text-red-900 font-bold"
-                                : "bg-orange-50 border-[#C2410C] text-orange-950 font-bold";
+                                : "bg-[#F4F4F5] border-[#C2410C] text-[#111111] font-bold";
                           }
                         }
 
@@ -1531,7 +1530,7 @@ int main(void) {
               <button
                 onClick={() => setShowQuizResults(true)}
                 disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
+                className="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs"
               >
                 Check Answers
               </button>
@@ -1569,7 +1568,7 @@ int main(void) {
               <div
                 key={item.key}
                 onClick={() => toggleChecklist(item.key)}
-                className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer select-none transition-all ${
+                className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer select-none transition-all ${
                   checklist[item.key]
                     ? "bg-emerald-50/50 border-emerald-300 text-[#111111]"
                     : "bg-[#FAFAFA]/50 border-[#E5E5E5] text-[#555555] hover:bg-white"
@@ -1592,7 +1591,7 @@ int main(void) {
         <div className="module-footer-nav pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/advanced-sync")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 21 (Advanced Synchronization &amp; Multiprocessor)</span>
@@ -1600,7 +1599,7 @@ int main(void) {
 
           <button
             onClick={() => navigate("/learning/os/capstone")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors"
           >
             <span>Next: Module 23 (Capstone: xv6 RISC-V Component)</span>
             <ArrowRight size={16} />

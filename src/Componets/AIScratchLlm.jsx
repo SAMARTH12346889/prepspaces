@@ -118,10 +118,10 @@ export default function AIScratchLlm() {
       <ModuleNav track="ai" currentModuleId="scratch-slm" />
 
       {/* Hero Header */}
-      <header className="relative border-b border-[#E5E5E5] bg-white/70  px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
+      <header className="relative border-b border-[#E5E5E5] bg-white/70 px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+            <span className="rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
               {scratchLlmMeta.badge}
             </span>
             <span className="flex items-center gap-1.5 text-xs text-neutral-400">
@@ -146,27 +146,27 @@ export default function AIScratchLlm() {
 
           {/* Quick Stats Grid */}
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white shadow-xs p-3">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-3">
               <div className="text-xs font-medium text-[#6B6B6B]">Curriculum</div>
-              <div className="mt-1 text-xl font-bold text-orange-700">12 Units</div>
+              <div className="mt-1 text-xl font-bold text-[#C2410C]">12 Units</div>
             </div>
-            <div className="rounded-xl border border-[#E5E5E5] bg-white shadow-xs p-3">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-3">
               <div className="text-xs font-medium text-[#6B6B6B]">Interactive Tools</div>
               <div className="mt-1 text-xl font-bold text-[#FF8A57]">5 Simulators</div>
             </div>
-            <div className="rounded-xl border border-[#E5E5E5] bg-white shadow-xs p-3">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-3">
               <div className="text-xs font-medium text-[#6B6B6B]">Guided Labs</div>
               <div className="mt-1 text-xl font-bold text-amber-400">6 Practical Labs</div>
             </div>
-            <div className="rounded-xl border border-[#E5E5E5] bg-white shadow-xs p-3">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-3">
               <div className="text-xs font-medium text-[#6B6B6B]">Coding Tasks</div>
               <div className="mt-1 text-xl font-bold text-emerald-400">18 Exercises</div>
             </div>
-            <div className="rounded-xl border border-[#E5E5E5] bg-white shadow-xs p-3">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-3">
               <div className="text-xs font-medium text-[#6B6B6B]">Theory Mastery</div>
               <div className="mt-1 text-xl font-bold text-neutral-300">30 Q&As</div>
             </div>
-            <div className="rounded-xl border border-[#E5E5E5] bg-white shadow-xs p-3">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-3">
               <div className="text-xs font-medium text-[#6B6B6B]">Exam Questions</div>
               <div className="mt-1 text-xl font-bold text-rose-400">12 Evaluation Qs</div>
             </div>
@@ -175,8 +175,8 @@ export default function AIScratchLlm() {
       </header>
 
       {/* Tabs Navigation */}
-      <div className="sticky top-0 z-30 border-b border-[#E5E5E5] bg-[#FAFAFA]/95 ">
-        <div className="mx-auto flex max-w-7xl overflow-x-auto px-4 py-2 sm:px-6 lg:px-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden touch-pan-x min-w-0">
+      <div className="sticky top-0 z-30 border-b border-[#E5E5E5] bg-[#FAFAFA]/95">
+        <div className="mx-auto flex max-w-6xl overflow-x-auto px-4 py-2 sm:px-6 lg:px-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden touch-pan-x min-w-0">
           <div className="flex space-x-1 sm:space-x-2 shrink-0">
             {[
               { id: "curriculum", label: "Curriculum", icon: BookOpen },
@@ -197,8 +197,8 @@ export default function AIScratchLlm() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all ${
                     isActive
-                      ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
-                      : "bg-white/80 text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] border border-[#E5E5E5]"
+                      ? "bg-[#111111] text-white font-bold"
+                      : "bg-white text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] border border-[#E5E5E5]"
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -211,13 +211,13 @@ export default function AIScratchLlm() {
       </div>
 
       {/* Main Content Area */}
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         {/* 1. CURRICULUM TAB */}
         {activeTab === "curriculum" && (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Sidebar Navigator */}
             <div className="lg:col-span-4">
-              <div className="relative lg:sticky lg:top-20 rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-4">
+              <div className="relative lg:sticky lg:top-20 rounded-xl border border-[#E5E5E5] bg-white p-4">
                 <div className="mb-3 text-xs font-bold uppercase tracking-wider text-neutral-400">
                   Course Units (12 Modules)
                 </div>
@@ -228,7 +228,7 @@ export default function AIScratchLlm() {
                       onClick={() => setSelectedUnitIdx(idx)}
                       className={`w-full text-left rounded-xl p-3 text-xs font-semibold transition-all flex items-start gap-2.5 ${
                         selectedUnitIdx === idx
-                          ? "bg-orange-50 text-orange-950 border border-orange-200 shadow-2xs font-bold"
+                          ? "bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5] shadow-2xs font-bold"
                           : "text-[#555555] hover:bg-[#FAFAFA] border border-transparent"
                       }`}
                     >
@@ -246,9 +246,9 @@ export default function AIScratchLlm() {
             {/* Main Reading View */}
             <div className="lg:col-span-8">
               {curriculumUnits[selectedUnitIdx] && (
-                <div className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6 sm:p-8">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
-                    <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-semibold text-[#C2410C]">
+                    <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-semibold text-[#C2410C]">
                       Unit {curriculumUnits[selectedUnitIdx].number} · {curriculumUnits[selectedUnitIdx].tag}
                     </span>
                     <span className="flex items-center gap-1.5 text-xs text-neutral-400">
@@ -315,7 +315,7 @@ export default function AIScratchLlm() {
                     <button
                       onClick={() => setSelectedUnitIdx(Math.max(0, selectedUnitIdx - 1))}
                       disabled={selectedUnitIdx === 0}
-                      className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-4 py-2.5 text-xs font-semibold text-[#555555] hover:bg-[#faf8f4] disabled:opacity-30 shadow-xs cursor-pointer"
+                      className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-4 py-2.5 text-xs font-semibold text-[#555555] hover:bg-[#faf8f4] disabled:opacity-30 cursor-pointer"
                     >
                       <ArrowLeft className="h-4 w-4" /> Previous Unit
                     </button>
@@ -324,7 +324,7 @@ export default function AIScratchLlm() {
                         setSelectedUnitIdx(Math.min(curriculumUnits.length - 1, selectedUnitIdx + 1))
                       }
                       disabled={selectedUnitIdx === curriculumUnits.length - 1}
-                      className="flex items-center gap-2 rounded-xl bg-[#262626] px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-indigo-950/50 hover:bg-[#3F3F46] disabled:opacity-30"
+                      className="flex items-center gap-2 rounded-xl bg-[#262626] px-4 py-2.5 text-xs font-semibold text-white shadow-indigo-950/50 hover:bg-[#3F3F46] disabled:opacity-30"
                     >
                       Next Unit <ArrowRight className="h-4 w-4" />
                     </button>
@@ -369,7 +369,7 @@ export default function AIScratchLlm() {
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {guidedLabs.map((lab) => (
-                <div key={lab.id} className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6 flex flex-col justify-between">
+                <div key={lab.id} className="rounded-xl border border-[#E5E5E5] bg-white p-6 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between text-xs font-semibold">
                       <span className="rounded-full bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 text-amber-400 font-mono">
@@ -388,7 +388,7 @@ export default function AIScratchLlm() {
                       </div>
                       <div>
                         <span className="font-semibold text-[#555555]">Deliverable: </span>
-                        <code className="text-orange-700 font-mono text-[11px]">{lab.deliverable}</code>
+                        <code className="text-[#C2410C] font-mono text-[11px]">{lab.deliverable}</code>
                       </div>
                     </div>
                   </div>
@@ -407,8 +407,8 @@ export default function AIScratchLlm() {
         {/* 4. CAPSTONE PROJECT TAB */}
         {activeTab === "capstone" && (
           <div className="space-y-8">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6 sm:p-8">
-              <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-semibold text-orange-700">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
+              <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-semibold text-[#555555]">
                 {capstoneProject.tag}
               </span>
               <h2 className="mt-3 text-2xl font-bold text-[#111111] sm:text-3xl">
@@ -430,12 +430,12 @@ export default function AIScratchLlm() {
             </div>
 
             {/* Milestones Stepper */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6 sm:p-8">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <h3 className="text-xl font-bold text-[#111111]">Project Implementation Milestones</h3>
               <div className="mt-6 space-y-4">
                 {capstoneProject.milestones.map((m) => (
                   <div key={m.step} className="flex gap-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FF6B2C] font-mono text-xs font-bold text-white shadow-xs">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#111111] font-mono text-xs font-bold text-white">
                       0{m.step}
                     </div>
                     <div>
@@ -463,10 +463,10 @@ export default function AIScratchLlm() {
 
             <div className="space-y-4">
               {codingAssignments.map((task) => (
-                <div key={task.id} className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-5">
+                <div key={task.id} className="rounded-xl border border-[#E5E5E5] bg-white p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-orange-700">{task.id}</span>
+                      <span className="font-mono text-xs font-bold text-[#C2410C]">{task.id}</span>
                       <h3 className="text-base font-bold text-[#111111]">{task.title}</h3>
                     </div>
                     <div className="flex items-center gap-2">
@@ -499,7 +499,7 @@ export default function AIScratchLlm() {
                   <div className="mt-3">
                     <button
                       onClick={() => toggleTaskSolution(task.id)}
-                      className="text-xs font-semibold text-orange-700 hover:text-neutral-300 flex items-center gap-1"
+                      className="text-xs font-semibold text-[#C2410C] hover:text-neutral-300 flex items-center gap-1"
                     >
                       {expandedTaskSol[task.id] ? "Hide Solution" : "Reveal Solution"}
                     </button>
@@ -555,8 +555,8 @@ export default function AIScratchLlm() {
                     onClick={() => setTheoryCategory(cat)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition-all ${
                       theoryCategory === cat
-                        ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
-                        : "bg-white text-[#555555] border border-[#E5E5E5] hover:border-orange-300 hover:text-[#111111]"
+                        ? "bg-[#111111] text-white font-bold"
+                        : "bg-white text-[#555555] border border-[#E5E5E5] hover:border-[#D4D4D8] hover:text-[#111111]"
                     }`}
                   >
                     {cat}
@@ -568,9 +568,9 @@ export default function AIScratchLlm() {
             {/* Questions List */}
             <div className="space-y-4">
               {filteredTheory.map((item, idx) => (
-                <div key={item.id} className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6">
+                <div key={item.id} className="rounded-xl border border-[#E5E5E5] bg-white p-6">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-mono text-orange-700 font-bold">Q{idx + 1}</span>
+                    <span className="font-mono text-[#C2410C] font-bold">Q{idx + 1}</span>
                     <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-2.5 py-0.5 text-[#555555]">
                       {item.category}
                     </span>
@@ -602,14 +602,14 @@ export default function AIScratchLlm() {
                 {showQuizResults ? (
                   <button
                     onClick={handleResetQuiz}
-                    className="flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-white px-4 py-2 text-xs font-semibold text-[#555555] hover:bg-[#faf8f4] shadow-xs cursor-pointer"
+                    className="flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-white px-4 py-2 text-xs font-semibold text-[#555555] hover:bg-[#faf8f4] cursor-pointer"
                   >
                     <RotateCcw className="h-4 w-4" /> Retake Examination
                   </button>
                 ) : (
                   <button
                     onClick={() => setShowQuizResults(true)}
-                    className="rounded-xl bg-[#FF6B2C] px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-orange-600 cursor-pointer"
+                    className="rounded-xl bg-[#111111] px-5 py-2 text-xs font-bold text-white hover:bg-[#111111] cursor-pointer"
                   >
                     Submit Examination
                   </button>
@@ -619,9 +619,9 @@ export default function AIScratchLlm() {
 
             {/* Score Banner if completed */}
             {showQuizResults && (
-              <div className="rounded-2xl border border-orange-200 bg-orange-50/70 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
-                  <div className="text-xs uppercase tracking-wider text-orange-700 font-bold">
+                  <div className="text-xs uppercase tracking-wider text-[#C2410C] font-bold">
                     Official Exam Results
                   </div>
                   <div className="mt-1 text-3xl font-black text-[#111111]">
@@ -639,8 +639,8 @@ export default function AIScratchLlm() {
             {/* Questions List */}
             <div className="space-y-6">
               {quizQuestions.map((q, qIdx) => (
-                <div key={q.id} className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6">
-                  <div className="text-xs font-mono font-bold text-orange-700">
+                <div key={q.id} className="rounded-xl border border-[#E5E5E5] bg-white p-6">
+                  <div className="text-xs font-mono font-bold text-[#C2410C]">
                     Question {qIdx + 1} of {quizQuestions.length}
                   </div>
                   <h3 className="mt-2 text-base font-bold text-[#111111]">{q.question}</h3>
@@ -649,7 +649,7 @@ export default function AIScratchLlm() {
                     {q.options.map((opt, optIdx) => {
                       const isSelected = userAnswers[q.id] === optIdx;
                       const isCorrect = q.correctIndex === optIdx;
-                      let btnStyle = "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-orange-300 hover:bg-orange-50/30";
+                      let btnStyle = "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-[#D4D4D8] hover:bg-[#F4F4F5]";
 
                       if (showQuizResults) {
                         if (isCorrect) {
@@ -658,7 +658,7 @@ export default function AIScratchLlm() {
                           btnStyle = "border-rose-500 bg-rose-50 text-rose-900";
                         }
                       } else if (isSelected) {
-                        btnStyle = "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold shadow-xs";
+                        btnStyle = "border-[#FF6B2C] bg-[#F4F4F5] text-[#111111] font-bold shadow-xs";
                       }
 
                       return (
@@ -679,7 +679,7 @@ export default function AIScratchLlm() {
                   {/* Explanation Card */}
                   {showQuizResults && (
                     <div className="mt-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs text-[#555555] leading-relaxed">
-                      <span className="font-bold text-orange-700">Pedagogical Explanation: </span>
+                      <span className="font-bold text-[#C2410C]">Pedagogical Explanation: </span>
                       {q.explanation}
                     </div>
                   )}
@@ -702,10 +702,10 @@ export default function AIScratchLlm() {
             </div>
 
             {/* Progress Bar */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex justify-between text-xs font-semibold">
                 <span className="text-neutral-300">Competency Progress:</span>
-                <span className="text-orange-700">{competencyProgress}% Completed</span>
+                <span className="text-[#C2410C]">{competencyProgress}% Completed</span>
               </div>
               <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#E5E5E5]">
                 <div
@@ -723,10 +723,10 @@ export default function AIScratchLlm() {
                   <div
                     key={comp.id}
                     onClick={() => toggleCompetency(comp.id)}
-                    className={`cursor-pointer rounded-2xl border p-4 transition-all flex items-start gap-3.5 ${
+                    className={`cursor-pointer rounded-xl border p-4 transition-all flex items-start gap-3.5 ${
                       isChecked
                         ? "border-emerald-400 bg-emerald-50/80 text-emerald-950"
-                        : "border-[#E5E5E5] bg-white text-[#555555] hover:border-orange-300"
+                        : "border-[#E5E5E5] bg-white text-[#555555] hover:border-[#D4D4D8]"
                     }`}
                   >
                     <div
@@ -770,14 +770,14 @@ export default function AIScratchLlm() {
                   href={res.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-5 hover:border-[#3F3F46]/50 hover:bg-[#F4F4F5] transition-all flex flex-col justify-between group"
+                  className="rounded-xl border border-[#E5E5E5] bg-white p-5 hover:border-[#3F3F46]/50 hover:bg-[#F4F4F5] transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between text-xs font-semibold">
                       <span className="rounded-full bg-[#262626] px-2.5 py-0.5 text-neutral-400">
                         {res.type}
                       </span>
-                      <ExternalLink className="h-3.5 w-3.5 text-[#6B6B6B] group-hover:text-orange-700" />
+                      <ExternalLink className="h-3.5 w-3.5 text-[#6B6B6B] group-hover:text-[#C2410C]" />
                     </div>
                     <h3 className="mt-3 text-base font-bold text-[#111111] group-hover:text-neutral-300">
                       {res.title}
@@ -791,7 +791,7 @@ export default function AIScratchLlm() {
             </div>
 
             {/* Mathematical Cheat Sheet */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6 sm:p-8 font-mono text-xs text-neutral-300 space-y-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 font-mono text-xs text-neutral-300 space-y-4">
               <h3 className="text-lg font-bold text-[#111111] font-sans">
                 Transformer Mathematical Cheat Sheet
               </h3>

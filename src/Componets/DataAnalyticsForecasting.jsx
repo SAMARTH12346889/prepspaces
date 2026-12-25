@@ -258,9 +258,9 @@ export default function DataAnalyticsForecasting() {
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
         {/* Header */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-orange-700">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#555555]">
               DA M15 &middot; Data Analytics &amp; Business Intelligence
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono text-emerald-700 font-bold">
@@ -280,7 +280,7 @@ export default function DataAnalyticsForecasting() {
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -292,7 +292,7 @@ export default function DataAnalyticsForecasting() {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -311,7 +311,7 @@ export default function DataAnalyticsForecasting() {
                 onClick={() => setActiveWorkbenchTab("pillars")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "pillars"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -321,7 +321,7 @@ export default function DataAnalyticsForecasting() {
                 onClick={() => setActiveWorkbenchTab("lab")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "lab"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -331,7 +331,7 @@ export default function DataAnalyticsForecasting() {
                 onClick={() => setActiveWorkbenchTab("reference")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "reference"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -341,7 +341,7 @@ export default function DataAnalyticsForecasting() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -356,9 +356,9 @@ export default function DataAnalyticsForecasting() {
                     <button
                       key={pillar.id}
                       onClick={() => setSelectedPillar(pillar.id)}
-                      className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                      className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer ${
                         selectedPillar === pillar.id
-                          ? "bg-white border-[#FF6B2C] shadow-xs ring-2 ring-orange-100"
+                          ? "bg-white border-[#111111] ring-2 ring-[#111111]/15"
                           : "bg-white/60 border-[#E5E5E5] hover:bg-white"
                       }`}
                     >
@@ -371,8 +371,8 @@ export default function DataAnalyticsForecasting() {
                   ))}
                 </div>
 
-                <div className="lg:col-span-7 bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-4">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-bold">
+                <div className="lg:col-span-7 bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold">
                     <Database size={14} />
                     <span>Core Pillar Breakdown</span>
                   </div>
@@ -391,7 +391,7 @@ export default function DataAnalyticsForecasting() {
             )}
 
             {activeWorkbenchTab === "lab" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <h3 className="text-xl font-extrabold text-[#111111] flex items-center gap-2">
@@ -414,7 +414,7 @@ export default function DataAnalyticsForecasting() {
                       <button
                         key={task.id}
                         onClick={() => toggleChecklist(task.id)}
-                        className={`w-full text-left p-4 rounded-2xl border transition-all flex items-start gap-3 cursor-pointer ${
+                        className={`w-full text-left p-4 rounded-xl border transition-all flex items-start gap-3 cursor-pointer ${
                           checked
                             ? "bg-emerald-50/70 border-emerald-300 text-emerald-950"
                             : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-white text-[#111111]"
@@ -433,7 +433,7 @@ export default function DataAnalyticsForecasting() {
             )}
 
             {activeWorkbenchTab === "reference" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-4">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
                 <div className="flex items-center gap-2 text-[#111111]">
                   <Code2 size={20} className="text-[#FF6B2C]" />
                   <h3 className="text-xl font-extrabold">Statsmodels Smoothing &amp; Forecast Evaluation Reference</h3>
@@ -441,14 +441,14 @@ export default function DataAnalyticsForecasting() {
                 <p className="text-xs sm:text-sm text-[#555555]">
                   Compares Naive, SES, Holt, and Holt-Winters forecasts on a chronological test split using MAE, RMSE, MAPE, WAPE, and Bias.
                 </p>
-                <pre className="bg-[#111111] text-neutral-100 p-4 sm:p-6 rounded-2xl overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed">
+                <pre className="bg-[#111111] text-neutral-100 p-4 sm:p-6 rounded-xl overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed">
                   {FORECAST_REFERENCE_SNIPPET}
                 </pre>
               </div>
             )}
 
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h3 className="text-xl font-extrabold text-[#111111] flex items-center gap-2">
@@ -469,7 +469,7 @@ export default function DataAnalyticsForecasting() {
                     {!showResults ? (
                       <button
                         onClick={handleSubmitQuiz}
-                        className="px-5 py-2.5 rounded-xl bg-[#FF6B2C] text-white text-xs sm:text-sm font-bold hover:bg-orange-600 transition-colors cursor-pointer"
+                        className="px-5 py-2.5 rounded-xl bg-[#111111] text-white text-xs sm:text-sm font-bold hover:bg-[#111111] transition-colors cursor-pointer"
                       >
                         Submit answers
                       </button>
@@ -490,7 +490,7 @@ export default function DataAnalyticsForecasting() {
                     const isCorrect = userChoice === q.correctIndex;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA]/70 border border-[#E5E5E5] space-y-3">
+                      <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA]/70 border border-[#E5E5E5] space-y-3">
                         <p className="font-bold text-sm sm:text-base text-[#111111]">
                           {qIdx + 1}. {q.question}
                         </p>
@@ -506,7 +506,7 @@ export default function DataAnalyticsForecasting() {
                                 btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
                               }
                             } else if (selected) {
-                              btnStyle = "border-[#FF6B2C] bg-orange-50 text-[#111111] font-semibold";
+                              btnStyle = "border-[#FF6B2C] bg-[#F4F4F5] text-[#111111] font-semibold";
                             }
 
                             return (
@@ -559,7 +559,7 @@ export default function DataAnalyticsForecasting() {
 
           <button
             onClick={() => navigate("/learning/data-analytics/business-intelligence-architecture-analytics-systems")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs sm:text-sm font-semibold cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] text-white hover:bg-[#111111] text-xs sm:text-sm font-semibold cursor-pointer"
           >
             <span>Next: DA M16 — BI Architecture &amp; Analytics Systems</span>
             <ArrowRight size={16} />

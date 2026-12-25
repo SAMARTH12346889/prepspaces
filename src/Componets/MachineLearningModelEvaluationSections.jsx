@@ -31,9 +31,9 @@ export default function MachineLearningModelEvaluationSections() {
   return (
     <div className="space-y-12">
       {/* SECTION 1: INTRODUCTION TO MODEL EVALUATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 01
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Validation Foundations</span>
@@ -46,9 +46,9 @@ export default function MachineLearningModelEvaluationSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]/80">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]/80">
             <h3 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
-              <ShieldCheck size={16} className="text-orange-600" />
+              <ShieldCheck size={16} className="text-[#C2410C]" />
               The Production Dilemma: Fraud Detection
             </h3>
             <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
@@ -56,7 +56,7 @@ export default function MachineLearningModelEvaluationSections() {
             </p>
           </div>
 
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]/80">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]/80">
             <h3 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
               <Cpu size={16} className="text-emerald-600" />
               End-to-End Evaluation Workflow
@@ -69,9 +69,9 @@ export default function MachineLearningModelEvaluationSections() {
       </section>
 
       {/* SECTION 2 & 3: SPLITTING STRATEGY & DATA LEAKAGE */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 02 &amp; 03
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Data Hygiene &amp; Partitioning</span>
@@ -85,7 +85,7 @@ export default function MachineLearningModelEvaluationSections() {
 
         {/* 3 Split Cards */}
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="text-neutral-400 uppercase text-[10px] block">1. Training Set (70% &ndash; 80%)</span>
             <span className="font-bold text-[#111111] text-sm font-sans block mt-1">Parameter Learning</span>
             <p className="text-[#555555] font-sans text-[11px] mt-2 leading-relaxed">
@@ -93,15 +93,15 @@ export default function MachineLearningModelEvaluationSections() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-orange-50/60 border border-orange-200">
-            <span className="text-orange-700 uppercase text-[10px] block">2. Validation Set (10% &ndash; 15%)</span>
-            <span className="font-bold text-orange-950 text-sm font-sans block mt-1">Hyperparameter Tuning</span>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <span className="text-[#C2410C] uppercase text-[10px] block">2. Validation Set (10% &ndash; 15%)</span>
+            <span className="font-bold text-[#111111] text-sm font-sans block mt-1">Hyperparameter Tuning</span>
             <p className="text-[#555555] font-sans text-[11px] mt-2 leading-relaxed">
               Used during active development to compare candidate algorithms, tune hyperparameters (C, max_depth), and pick feature subsets.
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+          <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
             <span className="text-emerald-700 uppercase text-[10px] block">3. Test Set (10% &ndash; 15%)</span>
             <span className="font-bold text-emerald-950 text-sm font-sans block mt-1">Final Generalization Audit</span>
             <p className="text-[#555555] font-sans text-[11px] mt-2 leading-relaxed">
@@ -111,7 +111,7 @@ export default function MachineLearningModelEvaluationSections() {
         </div>
 
         {/* Data Leakage Warning */}
-        <div className="mt-6 p-5 rounded-2xl bg-rose-50/50 border border-rose-200">
+        <div className="mt-6 p-5 rounded-xl bg-rose-50/50 border border-rose-200">
           <h3 className="font-bold text-rose-950 text-sm mb-2 flex items-center gap-2">
             <AlertTriangle size={16} className="text-rose-600" />
             The Silent Killer: Data Leakage in Preprocessing
@@ -132,9 +132,9 @@ export default function MachineLearningModelEvaluationSections() {
       </section>
 
       {/* SECTION 4 TO 10: REGRESSION EVALUATION METRICS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 04 &ndash; 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Continuous Error Formulations</span>
@@ -148,7 +148,7 @@ export default function MachineLearningModelEvaluationSections() {
 
         {/* Metric Cards Grid */}
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="text-neutral-400 uppercase text-[10px] block">Mean Absolute Error</span>
             <span className="font-bold text-[#111111] text-sm font-sans block mt-1">MAE = (1/N) &Sigma; |yᵢ - &ycirc;ᵢ|</span>
             <p className="text-[#555555] font-sans text-[11px] mt-2 leading-relaxed">
@@ -156,7 +156,7 @@ export default function MachineLearningModelEvaluationSections() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="text-neutral-400 uppercase text-[10px] block">Mean Squared Error</span>
             <span className="font-bold text-[#111111] text-sm font-sans block mt-1">MSE = (1/N) &Sigma; (yᵢ - &ycirc;ᵢ)&sup2;</span>
             <p className="text-[#555555] font-sans text-[11px] mt-2 leading-relaxed">
@@ -164,15 +164,15 @@ export default function MachineLearningModelEvaluationSections() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-orange-50/60 border border-orange-200">
-            <span className="text-orange-700 uppercase text-[10px] block">Root Mean Squared Error</span>
-            <span className="font-bold text-orange-950 text-sm font-sans block mt-1">RMSE = &radic;MSE</span>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <span className="text-[#C2410C] uppercase text-[10px] block">Root Mean Squared Error</span>
+            <span className="font-bold text-[#111111] text-sm font-sans block mt-1">RMSE = &radic;MSE</span>
             <p className="text-[#555555] font-sans text-[11px] mt-2 leading-relaxed">
               Gold standard. Penalizes large errors heavily while restoring original target units.
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="text-neutral-400 uppercase text-[10px] block">Coeff. of Determination</span>
             <span className="font-bold text-[#111111] text-sm font-sans block mt-1">R&sup2; = 1 - (SS_res / SS_tot)</span>
             <p className="text-[#555555] font-sans text-[11px] mt-2 leading-relaxed">
@@ -182,7 +182,7 @@ export default function MachineLearningModelEvaluationSections() {
         </div>
 
         {/* Adjusted R2 Formula */}
-        <div className="mt-6 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
+        <div className="mt-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
           <h4 className="font-bold text-[#111111]">Adjusted R&sup2; (Penalizing Feature Bloat):</h4>
           <div className="font-mono bg-white p-2.5 rounded-lg border border-[#E5E5E5] text-[#111111] text-xs">
             R&sup2;<sub>adj</sub> = 1 - (1 - R&sup2;) &middot; [(N - 1) / (N - p - 1)]
@@ -194,9 +194,9 @@ export default function MachineLearningModelEvaluationSections() {
       </section>
 
       {/* SECTION 11 TO 17: CLASSIFICATION METRICS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 11 &ndash; 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Categorical Discrimination</span>
@@ -214,7 +214,7 @@ export default function MachineLearningModelEvaluationSections() {
             <thead>
               <tr className="border-b border-[#E5E5E5] bg-[#FAFAFA]">
                 <th className="p-3 text-left font-bold text-[#555555]">Actual \ Predicted</th>
-                <th className="p-3 font-bold text-orange-700">Predicted Positive (Fraud)</th>
+                <th className="p-3 font-bold text-[#C2410C]">Predicted Positive (Fraud)</th>
                 <th className="p-3 font-bold text-[#555555]">Predicted Negative (Legit)</th>
               </tr>
             </thead>
@@ -247,7 +247,7 @@ export default function MachineLearningModelEvaluationSections() {
 
         {/* Formulas Grid */}
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="text-[#6B6B6B] uppercase block mb-1">Precision</span>
             <span className="text-base font-bold text-[#111111] font-sans block">TP / (TP + FP)</span>
             <p className="text-[#555555] font-sans text-[11px] mt-1">
@@ -255,7 +255,7 @@ export default function MachineLearningModelEvaluationSections() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="text-[#6B6B6B] uppercase block mb-1">Recall (Sensitivity)</span>
             <span className="text-base font-bold text-[#111111] font-sans block">TP / (TP + FN)</span>
             <p className="text-[#555555] font-sans text-[11px] mt-1">
@@ -263,9 +263,9 @@ export default function MachineLearningModelEvaluationSections() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-orange-50/60 border border-orange-200">
-            <span className="text-orange-700 uppercase block mb-1">F1-Score (Harmonic Mean)</span>
-            <span className="text-base font-bold text-orange-950 font-sans block">2 &middot; (P &middot; R) / (P + R)</span>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <span className="text-[#C2410C] uppercase block mb-1">F1-Score (Harmonic Mean)</span>
+            <span className="text-base font-bold text-[#111111] font-sans block">2 &middot; (P &middot; R) / (P + R)</span>
             <p className="text-[#555555] font-sans text-[11px] mt-1">
               Harmonic mean heavily penalizes extreme imbalances between Precision and Recall.
             </p>
@@ -274,9 +274,9 @@ export default function MachineLearningModelEvaluationSections() {
       </section>
 
       {/* SECTION 18 & 19: ROC-AUC VS PR-AUC */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 18 &amp; 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Ranking Curves</span>
@@ -316,7 +316,7 @@ export default function MachineLearningModelEvaluationSections() {
               <tr>
                 <td className="p-3 font-bold text-[#111111]">Optimal Use Case</td>
                 <td className="p-3">Balanced classification &amp; overall discriminative ranking</td>
-                <td className="p-3 font-semibold text-orange-700">Heavily imbalanced rare positive detection</td>
+                <td className="p-3 font-semibold text-[#C2410C]">Heavily imbalanced rare positive detection</td>
               </tr>
             </tbody>
           </table>
@@ -324,9 +324,9 @@ export default function MachineLearningModelEvaluationSections() {
       </section>
 
       {/* SECTION 21 TO 26: CROSS-VALIDATION ARCHITECTURES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 21 &ndash; 26
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Resampling &amp; Nested CV</span>
@@ -339,28 +339,28 @@ export default function MachineLearningModelEvaluationSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="font-bold text-[#111111] block font-sans text-sm mb-1">1. Stratified K-Fold</span>
             <p className="text-[#555555] font-sans leading-relaxed">
               Maintains identical class proportions in every fold. Mandatory default for classification tasks with imbalanced target labels.
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="font-bold text-[#111111] block font-sans text-sm mb-1">2. Group K-Fold</span>
             <p className="text-[#555555] font-sans leading-relaxed">
               Ensures multiple records from the same patient, device, or user never cross between training and validation folds, eliminating identity leakage.
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="font-bold text-[#111111] block font-sans text-sm mb-1">3. TimeSeriesSplit</span>
             <p className="text-[#555555] font-sans leading-relaxed">
               Enforces strict temporal forward-chaining (train on past, validate on future). Random shuffling in time-series data is fatal data snooping.
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="font-bold text-[#111111] block font-sans text-sm mb-1">4. Bootstrap Validation (.632 Rule)</span>
             <p className="text-[#555555] font-sans leading-relaxed">
               Samples with replacement. Approximately 63.2% of original samples appear in the training set; 36.8% act as Out-of-Bag (OOB) validation.
@@ -369,8 +369,8 @@ export default function MachineLearningModelEvaluationSections() {
         </div>
 
         {/* Nested CV Explanation */}
-        <div className="mt-6 bg-[#1c1917] p-5 rounded-2xl border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
-          <div className="text-orange-400 font-bold"># Nested Cross-Validation (Eliminating Hyperparameter Selection Bias)</div>
+        <div className="mt-6 bg-[#1c1917] p-5 rounded-xl border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+          <div className="text-[#C2410C] font-bold"># Nested Cross-Validation (Eliminating Hyperparameter Selection Bias)</div>
           <div className="text-neutral-300">
             inner_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42) &nbsp;&nbsp;<span className="text-[#6B6B6B]"># Tunes hyperparameters</span><br />
             outer_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=101) &nbsp;<span className="text-[#6B6B6B]"># Evaluates generalization</span><br />
@@ -383,9 +383,9 @@ export default function MachineLearningModelEvaluationSections() {
       </section>
 
       {/* SECTION 27: LEARNING CURVES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 27
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Empirical Diagnostics</span>
@@ -398,7 +398,7 @@ export default function MachineLearningModelEvaluationSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="text-[#6B6B6B] font-bold uppercase block mb-1">High Bias (Underfitting)</span>
             <span className="text-sm font-bold text-[#111111] font-sans block mb-2">Both Curves Plateau Low</span>
             <p className="text-[#555555] font-sans text-[11px] leading-relaxed">
@@ -406,7 +406,7 @@ export default function MachineLearningModelEvaluationSections() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="text-[#6B6B6B] font-bold uppercase block mb-1">High Variance (Overfitting)</span>
             <span className="text-sm font-bold text-[#111111] font-sans block mb-2">Massive Generalization Gap</span>
             <p className="text-[#555555] font-sans text-[11px] leading-relaxed">
@@ -414,7 +414,7 @@ export default function MachineLearningModelEvaluationSections() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+          <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
             <span className="text-emerald-700 font-bold uppercase block mb-1">Optimal Generalization</span>
             <span className="text-sm font-bold text-emerald-950 font-sans block mb-2">Tight High Convergence</span>
             <p className="text-[#555555] font-sans text-[11px] leading-relaxed">
@@ -425,9 +425,9 @@ export default function MachineLearningModelEvaluationSections() {
       </section>
 
       {/* SECTION 36: INTERVIEW PREPARATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 36
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Technical Interview Q&amp;A</span>
@@ -462,7 +462,7 @@ export default function MachineLearningModelEvaluationSections() {
               a: "Use GroupKFold when samples are non-independent because they come from repeated observations of the same entity (e.g., multiple medical images per patient). Use TimeSeriesSplit when observations have chronological order, ensuring the training set strictly precedes the validation fold to avoid future leakage.",
             },
           ].map((item, idx) => (
-            <div key={idx} className="p-4 sm:p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <div key={idx} className="p-4 sm:p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <h3 className="font-bold text-[#111111] text-sm mb-2">{item.q}</h3>
               <p className="text-xs sm:text-sm text-[#555555] leading-relaxed font-sans">{item.a}</p>
             </div>
@@ -471,9 +471,9 @@ export default function MachineLearningModelEvaluationSections() {
       </section>
 
       {/* SECTION 37: MASTERY CHECKLIST */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 37
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Core Competency Audit</span>

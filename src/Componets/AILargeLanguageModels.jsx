@@ -95,10 +95,10 @@ export default function AILargeLanguageModels() {
       <ModuleNav track="ai" currentModuleId="llms" />
 
       {/* Hero Header */}
-      <header className="border-b border-[#E5E5E5] bg-white/70  pt-8 pb-6 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto">
+      <header className="border-b border-[#E5E5E5] bg-white/70 pt-8 pb-6 px-4 sm:px-8">
+        <div className="max-w-6xl mx-auto">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-orange-100 text-orange-800 border border-orange-200">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
               Module 07
             </span>
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
@@ -125,7 +125,7 @@ export default function AILargeLanguageModels() {
             </div>
             <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]/80 shadow-2xs">
               <div className="text-[10px] text-[#6B6B6B] uppercase font-bold tracking-wider">Interactive Simulators</div>
-              <div className="text-xl font-black text-orange-600 font-mono mt-0.5">5 Simulators</div>
+              <div className="text-xl font-black text-[#C2410C] font-mono mt-0.5">5 Simulators</div>
               <div className="text-[11px] text-[#6B6B6B]">KV Cache, Decoding, BPE</div>
             </div>
             <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]/80 shadow-2xs">
@@ -160,8 +160,8 @@ export default function AILargeLanguageModels() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-3.5 py-2.5 rounded-t-xl text-xs font-bold transition border-b-2 cursor-pointer ${
                     isActive
-                      ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
-                      : "bg-white/80 text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] border border-[#E5E5E5]"
+                      ? "bg-[#111111] text-white font-bold"
+                      : "bg-white text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] border border-[#E5E5E5]"
                   }`}
                 >
                   <Icon size={14} className={isActive ? "text-white" : "text-neutral-400"} />
@@ -174,17 +174,17 @@ export default function AILargeLanguageModels() {
       </header>
 
       {/* Main Content Body */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-8 py-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-8 py-8">
         {/* ========================================================
             TAB 1: CURRICULUM EXPLORER
         ======================================================== */}
         {activeTab === "curriculum" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Sidebar Unit Selector */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 shadow-sm space-y-2 relative lg:sticky lg:top-6">
+            <div className="lg:col-span-4 bg-white rounded-xl border border-[#E5E5E5] p-4 space-y-2 relative lg:sticky lg:top-6">
               <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3 mb-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B]">Course Roadmap</span>
-                <span className="text-xs font-mono font-semibold text-orange-600">Unit {selectedUnitIdx + 1} of 10</span>
+                <span className="text-xs font-mono font-semibold text-[#C2410C]">Unit {selectedUnitIdx + 1} of 10</span>
               </div>
 
               <div className="space-y-1.5 max-h-72 sm:max-h-96 lg:max-h-[70vh] overflow-y-auto pr-1">
@@ -196,7 +196,7 @@ export default function AILargeLanguageModels() {
                       onClick={() => setSelectedUnitIdx(idx)}
                       className={`w-full text-left p-3 rounded-xl text-xs transition border cursor-pointer ${
                         isSelected
-                          ? "bg-orange-50 border-orange-300 text-orange-950 font-bold shadow-2xs"
+                          ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold shadow-2xs"
                           : "bg-white border-transparent text-[#555555] hover:bg-[#FAFAFA] hover:border-[#E5E5E5]"
                       }`}
                     >
@@ -219,10 +219,10 @@ export default function AILargeLanguageModels() {
 
             {/* Active Unit Deep-Dive Content */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                   <div>
-                    <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                    <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                       Unit {activeUnit.unitNumber.toString().padStart(2, "0")} Deep Dive
                     </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -234,22 +234,22 @@ export default function AILargeLanguageModels() {
                       <Clock size={12} className="inline mr-1 text-neutral-400" />
                       {activeUnit.duration}
                     </span>
-                    <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-800 border border-orange-200">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
                       {activeUnit.level}
                     </span>
                   </div>
                 </div>
 
                 {/* Core Concept Pills */}
-                <div className="mb-6 p-4 rounded-xl bg-orange-50/60 border border-orange-200/70">
-                  <div className="text-xs font-bold text-orange-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <Target size={14} className="text-orange-600" />
+                <div className="mb-6 p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                  <div className="text-xs font-bold text-[#111111] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <Target size={14} className="text-[#C2410C]" />
                     Key Learning Objectives
                   </div>
                   <ul className="space-y-1.5 text-xs text-[#555555]">
                     {activeUnit.coreConcepts.map((concept, cIdx) => (
                       <li key={cIdx} className="flex items-start gap-2">
-                        <CheckCircle2 size={13} className="text-orange-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 size={13} className="text-[#C2410C] shrink-0 mt-0.5" />
                         <span>{concept}</span>
                       </li>
                     ))}
@@ -275,7 +275,7 @@ export default function AILargeLanguageModels() {
                     }
                     if (para.startsWith("> ")) {
                       return (
-                        <div key={pIdx} className="p-3.5 rounded-xl bg-[#F4F4F5] border-l-4 border-orange-600 text-[#111111] italic text-xs leading-relaxed">
+                        <div key={pIdx} className="p-3.5 rounded-xl bg-[#F4F4F5] border-l-4 border-[#111111] text-[#111111] italic text-xs leading-relaxed">
                           {para.replace("> ", "")}
                         </div>
                       );
@@ -319,7 +319,7 @@ export default function AILargeLanguageModels() {
                   <div className="mt-8 rounded-xl border border-[#111111] bg-[#111111] p-4 text-emerald-400 font-mono text-xs overflow-x-auto relative">
                     <div className="flex items-center justify-between border-b border-[#111111] pb-2 mb-3 text-neutral-400">
                       <span className="flex items-center gap-1.5 text-[11px] font-bold">
-                        <FileCode size={13} className="text-orange-400" />
+                        <FileCode size={13} className="text-[#C2410C]" />
                         PyTorch Architecture Implementation
                       </span>
                       <button
@@ -371,7 +371,7 @@ export default function AILargeLanguageModels() {
                   <button
                     disabled={selectedUnitIdx === LLM_CURRICULUM_UNITS.length - 1}
                     onClick={() => setSelectedUnitIdx((prev) => Math.min(LLM_CURRICULUM_UNITS.length - 1, prev + 1))}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white disabled:opacity-40 transition cursor-pointer"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#111111] hover:bg-[#27272A] text-white disabled:opacity-40 transition cursor-pointer"
                   >
                     Next Unit
                     <ArrowRight size={14} />
@@ -400,16 +400,16 @@ export default function AILargeLanguageModels() {
         ======================================================== */}
         {activeTab === "labs" && (
           <div className="space-y-6">
-            <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-xs text-[#555555] leading-relaxed">
-              <span className="font-bold text-orange-950">8 University Laboratory Experiments:</span> From Pre-LN causal masking and BPE subwords to shifted sequence cross-entropy, MiniGPT training, and local open-weight inference profiling.
+            <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
+              <span className="font-bold text-[#111111]">8 University Laboratory Experiments:</span> From Pre-LN causal masking and BPE subwords to shifted sequence cross-entropy, MiniGPT training, and local open-weight inference profiling.
             </div>
 
             <div className="grid grid-cols-1 gap-6">
               {LLM_PRACTICAL_LABS.map((lab, lIdx) => (
-                <div key={lab.id} className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+                <div key={lab.id} className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-7 h-7 rounded-lg bg-orange-100 text-orange-700 font-mono font-bold flex items-center justify-center text-xs">
+                      <span className="w-7 h-7 rounded-lg bg-[#F4F4F5] text-[#555555] font-mono font-bold flex items-center justify-center text-xs">
                         {lab.labNumber}
                       </span>
                       <h3 className="text-base font-bold text-[#111111]">{lab.title}</h3>
@@ -440,7 +440,7 @@ export default function AILargeLanguageModels() {
                   {/* Runnable PyTorch Code */}
                   <div className="rounded-xl border border-[#111111] bg-[#111111] p-4 text-emerald-400 font-mono text-xs overflow-x-auto relative">
                     <div className="flex items-center justify-between border-b border-[#111111] pb-2 mb-3 text-neutral-400">
-                      <span className="text-[10px] font-bold text-orange-400">Executable Laboratory Script</span>
+                      <span className="text-[10px] font-bold text-[#C2410C]">Executable Laboratory Script</span>
                       <button
                         onClick={() => handleCopyCode(lab.code, `lab-${lIdx}`)}
                         className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#262626] hover:bg-[#3F3F46] text-neutral-300 text-[10px] transition cursor-pointer"
@@ -476,17 +476,17 @@ export default function AILargeLanguageModels() {
         ======================================================== */}
         {activeTab === "project" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
                 <div>
-                  <span className="text-xs font-bold font-mono text-orange-600 uppercase tracking-wider">
+                  <span className="text-xs font-bold font-mono text-[#C2410C] uppercase tracking-wider">
                     Section 19 • Mandatory Capstone Project
                   </span>
                   <h2 className="text-2xl font-extrabold text-[#111111] mt-1">
                     {LLM_CAPSTONE_PROJECT.title}
                   </h2>
                 </div>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800 border border-orange-200">
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
                   {LLM_CAPSTONE_PROJECT.duration}
                 </span>
               </div>
@@ -503,8 +503,8 @@ export default function AILargeLanguageModels() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {LLM_CAPSTONE_PROJECT.phases.map((phase) => (
                     <div key={phase.phaseNumber} className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
-                      <div className="flex items-center gap-2 text-xs font-bold text-orange-700">
-                        <span className="w-5 h-5 rounded-full bg-orange-200 text-orange-900 flex items-center justify-center text-[10px]">
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C]">
+                        <span className="w-5 h-5 rounded-full bg-[#F4F4F5] text-[#111111] flex items-center justify-center text-[10px]">
                           {phase.phaseNumber}
                         </span>
                         <span>Phase {phase.phaseNumber}: {phase.title}</span>
@@ -533,7 +533,7 @@ export default function AILargeLanguageModels() {
                       {LLM_CAPSTONE_PROJECT.rubric.map((r, rIdx) => (
                         <tr key={rIdx} className="hover:bg-[#FAFAFA]">
                           <td className="p-3 font-semibold text-[#111111]">{r.component}</td>
-                          <td className="p-3 font-mono font-bold text-orange-600">{r.marks} Marks</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">{r.marks} Marks</td>
                           <td className="p-3 text-[#555555]">{r.criteria}</td>
                         </tr>
                       ))}
@@ -551,9 +551,9 @@ export default function AILargeLanguageModels() {
         {activeTab === "exercises" && (
           <div className="space-y-8">
             {/* Assignment B: Mathematical Problems */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-3">
-                <span className="text-xs font-mono font-bold text-orange-600 uppercase">Assignment B</span>
+                <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Assignment B</span>
                 <h3 className="text-lg font-bold text-[#111111] mt-0.5">Mathematical Problems with Worked Solutions</h3>
                 <p className="text-xs text-[#6B6B6B]">Derive parameter storage, Softmax probabilities, cross-entropy, context budgets, KV cache, and 6ND compute</p>
               </div>
@@ -563,7 +563,7 @@ export default function AILargeLanguageModels() {
                   <div key={prob.problemNumber} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-center justify-between text-xs font-bold text-[#111111] border-b border-[#E5E5E5] pb-2">
                       <span>Problem {prob.problemNumber}: {prob.title}</span>
-                      <span className="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-mono text-[10px]">Mathematical</span>
+                      <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-mono text-[10px]">Mathematical</span>
                     </div>
                     <p className="text-xs text-[#555555] leading-relaxed">{prob.description}</p>
                     
@@ -572,7 +572,7 @@ export default function AILargeLanguageModels() {
                       {prob.solutionSteps.map((step, sIdx) => (
                         <div key={sIdx} className="text-[#555555]">{step}</div>
                       ))}
-                      <div className="pt-2 border-t border-[#E5E5E5] text-orange-700 font-bold">
+                      <div className="pt-2 border-t border-[#E5E5E5] text-[#C2410C] font-bold">
                         Result: {prob.finalAnswer}
                       </div>
                     </div>
@@ -582,9 +582,9 @@ export default function AILargeLanguageModels() {
             </div>
 
             {/* Assignment A: 30 Conceptual Questions */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-4">
               <div className="border-b border-[#E5E5E5] pb-3">
-                <span className="text-xs font-mono font-bold text-orange-600 uppercase">Assignment A</span>
+                <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Assignment A</span>
                 <h3 className="text-lg font-bold text-[#111111] mt-0.5">30 Core Conceptual Questions</h3>
                 <p className="text-xs text-[#6B6B6B]">Essential university-grade theoretical questions spanning LLM architecture and systems engineering</p>
               </div>
@@ -602,9 +602,9 @@ export default function AILargeLanguageModels() {
             </div>
 
             {/* Assignment C: 15 Programming Challenges */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-4">
               <div className="border-b border-[#E5E5E5] pb-3">
-                <span className="text-xs font-mono font-bold text-orange-600 uppercase">Assignment C</span>
+                <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Assignment C</span>
                 <h3 className="text-lg font-bold text-[#111111] mt-0.5">15 Independent Programming Challenges</h3>
                 <p className="text-xs text-[#6B6B6B]">PyTorch, tokenization, inference engines, and benchmarking implementations</p>
               </div>
@@ -612,7 +612,7 @@ export default function AILargeLanguageModels() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#555555]">
                 {LLM_ASSIGNMENTS.programmingChallenges.map((challenge, cIdx) => (
                   <div key={cIdx} className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-2">
-                    <Code2 size={14} className="text-orange-600 shrink-0 mt-0.5" />
+                    <Code2 size={14} className="text-[#C2410C] shrink-0 mt-0.5" />
                     <span className="leading-relaxed">{challenge}</span>
                   </div>
                 ))}
@@ -625,10 +625,10 @@ export default function AILargeLanguageModels() {
             TAB 6: EXAMINATION (10 QUESTIONS)
         ======================================================== */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
               <div>
-                <span className="text-xs font-mono font-bold text-orange-600 uppercase">Section 22</span>
+                <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Section 22</span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-0.5">
                   Module 07 Examination: LLM Engineering Assessment
                 </h2>
@@ -638,7 +638,7 @@ export default function AILargeLanguageModels() {
               {quizSubmitted ? (
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-bold">
-                    Score: <span className="font-mono text-orange-600 text-base">{calculateQuizScore()}</span> / 10
+                    Score: <span className="font-mono text-[#C2410C] text-base">{calculateQuizScore()}</span> / 10
                   </span>
                   <button
                     onClick={() => {
@@ -655,7 +655,7 @@ export default function AILargeLanguageModels() {
                 <button
                   disabled={Object.keys(quizAnswers).length < LLM_EXAMINATION_QUESTIONS.length}
                   onClick={() => setQuizSubmitted(true)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white disabled:opacity-40 transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold bg-[#111111] hover:bg-[#27272A] text-white disabled:opacity-40 transition cursor-pointer"
                 >
                   Submit Examination ({Object.keys(quizAnswers).length}/10 answered)
                 </button>
@@ -678,7 +678,7 @@ export default function AILargeLanguageModels() {
                       {q.options.map((opt, optIdx) => {
                         let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                         if (selectedOpt === optIdx) {
-                          btnStyle = "bg-orange-100 border-orange-400 text-orange-950 font-bold";
+                          btnStyle = "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold";
                         }
                         if (quizSubmitted) {
                           if (optIdx === q.correctAnswer) {
@@ -719,10 +719,10 @@ export default function AILargeLanguageModels() {
             TAB 7: COMPETENCY TRACKER
         ======================================================== */}
         {activeTab === "tracker" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
               <div>
-                <span className="text-xs font-mono font-bold text-orange-600 uppercase">Section 23</span>
+                <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Section 23</span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-0.5">
                   Module 07 Competency Tracker (19 Checkpoints)
                 </h2>
@@ -730,7 +730,7 @@ export default function AILargeLanguageModels() {
               </div>
 
               <div className="text-right">
-                <div className="text-2xl font-black text-orange-600 font-mono">
+                <div className="text-2xl font-black text-[#C2410C] font-mono">
                   {((completedCompetencies.size / LLM_COMPETENCY_CHECKLIST.length) * 100).toFixed(0)}%
                 </div>
                 <div className="text-[11px] text-[#6B6B6B]">
@@ -778,9 +778,9 @@ export default function AILargeLanguageModels() {
             TAB 8: ACADEMIC RESOURCES
         ======================================================== */}
         {activeTab === "resources" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
-              <span className="text-xs font-mono font-bold text-orange-600 uppercase">Section 21</span>
+              <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Section 21</span>
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-0.5">
                 University-Level Learning Resources & Academic Papers
               </h2>
@@ -794,19 +794,19 @@ export default function AILargeLanguageModels() {
                   href={res.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-orange-50/50 hover:border-orange-300 transition group flex flex-col justify-between"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] hover:border-[#E5E5E5] transition group flex flex-col justify-between"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-start justify-between gap-2">
-                      <h4 className="text-sm font-bold text-[#111111] group-hover:text-orange-700 transition leading-snug">
+                      <h4 className="text-sm font-bold text-[#111111] group-hover:text-[#C2410C] transition leading-snug">
                         {res.title}
                       </h4>
-                      <ExternalLink size={14} className="text-neutral-400 group-hover:text-orange-600 shrink-0 mt-0.5" />
+                      <ExternalLink size={14} className="text-neutral-400 group-hover:text-[#C2410C] shrink-0 mt-0.5" />
                     </div>
                     <div className="text-[11px] font-mono text-[#6B6B6B] font-semibold">{res.authors}</div>
                     <p className="text-xs text-[#555555] leading-relaxed">{res.description}</p>
                   </div>
-                  <span className="text-[11px] font-bold text-orange-600 mt-3 flex items-center gap-1">
+                  <span className="text-[11px] font-bold text-[#C2410C] mt-3 flex items-center gap-1">
                     Explore Research Paper / Guide &rarr;
                   </span>
                 </a>

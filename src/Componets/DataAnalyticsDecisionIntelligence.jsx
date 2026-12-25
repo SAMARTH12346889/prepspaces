@@ -47,7 +47,7 @@ export default function DataAnalyticsDecisionIntelligence() {
         </div>
 
         {/* Hero Header */}
-        <header className="bg-white rounded-2xl border border-[#E5E5E5] p-5 sm:p-8 shadow-sm">
+        <header className="bg-white rounded-xl border border-[#E5E5E5] p-5 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             {module27Data.badges?.map((badge, idx) => (
               <span
@@ -103,7 +103,7 @@ export default function DataAnalyticsDecisionIntelligence() {
         )}
 
         {/* Capstone Completion Banner */}
-        <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3">
+        <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 flex items-start gap-3">
           <CheckCircle2 className="text-emerald-700 shrink-0 mt-0.5" size={20} />
           <div className="text-xs sm:text-sm text-emerald-950">
             <p className="font-bold">Module 27 Capstone — NovaRetail Technologies Board Recommendation</p>

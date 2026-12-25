@@ -540,7 +540,7 @@ int main(void) {
     return <ModuleErrorState track="os" currentModuleId="memory" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#111111] selection:text-[#111111]">
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Module Navigation Header */}
         <ModuleNav
@@ -549,11 +549,11 @@ return (
         />
 
         {/* Hero Section */}
-        <section className="bg-white rounded-2xl border border-[#E5E5E5]/80 p-6 sm:p-8 shadow-xs mb-8 transition-all">
+        <section className="bg-white rounded-xl border border-[#E5E5E5]/80 p-6 sm:p-8 mb-8 transition-all">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555]">
                   <Database className="w-3.5 h-3.5" />
                   Module 9 of 15
                 </span>
@@ -594,7 +594,7 @@ return (
               onClick={() => setActiveTab("theory")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "theory"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -605,7 +605,7 @@ return (
               onClick={() => setActiveTab("interactive-lab")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "interactive-lab"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -616,7 +616,7 @@ return (
               onClick={() => setActiveTab("checklist")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "checklist"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -627,7 +627,7 @@ return (
               onClick={() => setActiveTab("quiz")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "quiz"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -642,9 +642,9 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Learning Outcomes Box */}
-            <div className="bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border border-orange-200 rounded-2xl p-6 sm:p-7">
+            <div className="bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border border-[#E5E5E5] rounded-xl p-6 sm:p-7">
               <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2 mb-3">
-                <Sparkles className="w-5 h-5 text-orange-600" />
+                <Sparkles className="w-5 h-5 text-[#C2410C]" />
                 Module 9 Learning Outcomes
               </h3>
               <p className="text-[#555555] text-sm leading-relaxed mb-4">
@@ -687,8 +687,8 @@ return (
             </div>
 
             {/* LESSON 1: ADDRESS SPACES & STORAGE LIFETIME */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-2">
                 Lesson 1
               </div>
               <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
@@ -742,8 +742,8 @@ return (
             </article>
 
             {/* LESSON 2: ALLOCATION FUNDAMENTALS */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-2">
                 Lesson 2
               </div>
               <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
@@ -755,7 +755,7 @@ return (
                 </p>
 
                 {/* Storage Duration Table */}
-                <div className="overflow-x-auto my-4 border border-[#E5E5E5] rounded-xl shadow-xs">
+                <div className="overflow-x-auto my-4 border border-[#E5E5E5] rounded-xl">
                   <table className="min-w-full text-left text-sm">
                     <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#111111] font-semibold">
                       <tr>
@@ -805,8 +805,8 @@ return (
             </article>
 
             {/* LESSON 3: FRAGMENTATION & ALGORITHMS */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-2">
                 Lesson 3
               </div>
               <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
@@ -830,7 +830,7 @@ return (
 
                 <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 text-center font-mono text-sm my-2">
                   <span className="font-bold text-[#111111]">External Fragmentation Indicator: </span>
-                  <code className="text-orange-700 font-bold">F_ext = 1.0 - (Largest Free Block / Total Free Capacity)</code>
+                  <code className="text-[#C2410C] font-bold">F_ext = 1.0 - (Largest Free Block / Total Free Capacity)</code>
                 </div>
 
                 <h3 className="text-lg font-bold text-[#111111] mt-6 mb-2">
@@ -866,8 +866,8 @@ return (
             </article>
 
             {/* LESSON 4: MEMORY SAFETY & GC */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-2">
                 Lesson 4
               </div>
               <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
@@ -896,8 +896,8 @@ return (
             </article>
 
             {/* LESSON 5: LOCALITY & MEMORY PERFORMANCE */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-2">
                 Lesson 5
               </div>
               <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
@@ -914,7 +914,7 @@ return (
                     <div className="bg-emerald-100 text-emerald-950 p-1.5 rounded">CPU Registers: ~0.5 ns (Tens of registers)</div>
                     <div className="bg-emerald-50 text-emerald-900 p-1.5 rounded">L1 Cache: ~1.2 ns (48 KiB per core, 64-byte line size)</div>
                     <div className="bg-[#FAFAFA] text-[#111111] p-1.5 rounded">L2 Cache: ~4 ns (1.25 MiB per core)</div>
-                    <div className="bg-[#FFF4EE] text-[#9A3412] p-1.5 rounded">L3 Cache: ~15 ns (24+ MiB shared)</div>
+                    <div className="bg-[#F4F4F5] text-[#9A3412] p-1.5 rounded">L3 Cache: ~15 ns (24+ MiB shared)</div>
                     <div className="bg-amber-50 text-amber-900 p-1.5 rounded">Main Memory (DRAM): ~60–100 ns (Gigabytes)</div>
                     <div className="bg-rose-50 text-rose-900 p-1.5 rounded">NVMe SSD / Disk: ~10,000–100,000 ns (Terabytes)</div>
                   </div>
@@ -930,8 +930,8 @@ return (
             </article>
 
             {/* LESSON 6: PRACTICAL ALLOCATOR LAB */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-2">
                 Lesson 6 & Capstone Lab
               </div>
               <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
@@ -945,7 +945,7 @@ return (
                 <div className="relative rounded-xl overflow-hidden border border-[#111111] bg-[#111111] text-neutral-200 font-mono text-xs my-4">
                   <div className="flex items-center justify-between px-4 py-2 bg-[#111111] border-b border-[#111111] text-neutral-400">
                     <span className="flex items-center gap-2">
-                      <FileCode className="w-4 h-4 text-orange-500" />
+                      <FileCode className="w-4 h-4 text-[#C2410C]" />
                       allocator_lab.c — Complete Free-List Allocator Implementation
                     </span>
                     <button
@@ -978,11 +978,11 @@ return (
         {activeTab === "interactive-lab" && (
           <div className="space-y-8">
             {/* TOOL 1: ALLOCATION STRATEGY VISUALIZER */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                   <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                    <Boxes className="w-5 h-5 text-orange-600" />
+                    <Boxes className="w-5 h-5 text-[#C2410C]" />
                     Interactive Free-List Allocation Policy Simulator
                   </h3>
                   <p className="text-[#555555] text-sm mt-1">
@@ -994,7 +994,7 @@ return (
                     onClick={() => setAllocPolicy("first-fit")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       allocPolicy === "first-fit"
-                        ? "bg-orange-600 text-white shadow-xs"
+                        ? "bg-[#111111] text-white"
                         : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
@@ -1004,7 +1004,7 @@ return (
                     onClick={() => setAllocPolicy("best-fit")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       allocPolicy === "best-fit"
-                        ? "bg-[#262626] text-white shadow-xs"
+                        ? "bg-[#262626] text-white"
                         : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
@@ -1014,7 +1014,7 @@ return (
                     onClick={() => setAllocPolicy("worst-fit")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       allocPolicy === "worst-fit"
-                        ? "bg-[#C2410C] text-white shadow-xs"
+                        ? "bg-[#111111] text-white"
                         : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
@@ -1034,7 +1034,7 @@ return (
                 <div className="md:col-span-2">
                   <div className="flex justify-between items-center text-xs font-bold text-[#111111] mb-1">
                     <span>Incoming Allocation Request:</span>
-                    <span className="font-mono text-orange-600 text-sm">{requestSize} Bytes</span>
+                    <span className="font-mono text-[#C2410C] text-sm">{requestSize} Bytes</span>
                   </div>
                   <input
                     type="range"
@@ -1043,7 +1043,7 @@ return (
                     step="10"
                     value={requestSize}
                     onChange={(e) => setRequestSize(parseInt(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] text-[#6B6B6B] mt-0.5">
                     <span>50 Bytes (Small)</span>
@@ -1055,7 +1055,7 @@ return (
                 <div>
                   <button
                     onClick={performAllocation}
-                    className="w-full py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-lg text-xs font-bold transition shadow-xs cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full py-2.5 bg-[#111111] hover:bg-[#27272A] text-white rounded-lg text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <Play className="w-3.5 h-3.5 fill-white" />
                     Allocate {requestSize}B with {allocPolicy}
@@ -1119,7 +1119,7 @@ return (
                 </div>
                 <div className="p-3 rounded-xl border border-[#E5E5E5] bg-white text-center">
                   <div className="text-[11px] text-[#6B6B6B] uppercase font-semibold">External Fragmentation (F_ext)</div>
-                  <div className="text-2xl font-bold font-mono text-orange-600 mt-0.5">
+                  <div className="text-2xl font-bold font-mono text-[#C2410C] mt-0.5">
                     {fragmentationStats.fExt}
                   </div>
                 </div>
@@ -1147,7 +1147,7 @@ return (
             </div>
 
             {/* TOOL 2: CACHE LOCALITY & MATRIX TRAVERSAL VISUALIZER */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                   <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
@@ -1166,7 +1166,7 @@ return (
                     }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       traversalMode === "row-major"
-                        ? "bg-emerald-600 text-white shadow-xs"
+                        ? "bg-emerald-600 text-white"
                         : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
@@ -1179,7 +1179,7 @@ return (
                     }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       traversalMode === "col-major"
-                        ? "bg-rose-600 text-white shadow-xs"
+                        ? "bg-rose-600 text-white"
                         : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
@@ -1188,7 +1188,7 @@ return (
                   <button
                     disabled={isTraversing}
                     onClick={runTraversalSimulation}
-                    className="px-4 py-1.5 bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-1.5 bg-[#111111] hover:bg-[#27272A] disabled:opacity-50 text-white rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
                   >
                     <Play className="w-3.5 h-3.5 fill-white" />
                     Play Animation
@@ -1213,8 +1213,8 @@ return (
                         className={`h-9 rounded flex items-center justify-center font-mono text-[10px] font-bold transition-all duration-75 ${
                           isActive
                             ? traversalMode === "row-major"
-                              ? "bg-emerald-500 text-white scale-110 shadow-md ring-2 ring-emerald-300"
-                              : "bg-rose-500 text-white scale-110 shadow-md ring-2 ring-rose-300"
+                              ? "bg-emerald-500 text-white scale-110 ring-2 ring-emerald-300"
+                              : "bg-rose-500 text-white scale-110 ring-2 ring-rose-300"
                             : "bg-white border border-[#E5E5E5] text-neutral-400"
                         }`}
                       >
@@ -1241,10 +1241,10 @@ return (
             </div>
 
             {/* TOOL 3: INTERACTIVE TERMINAL SANDBOX */}
-            <div className="bg-[#111111] rounded-2xl border border-[#111111] overflow-hidden shadow-xl text-neutral-200 font-mono text-xs">
+            <div className="bg-[#111111] rounded-xl border border-[#111111] overflow-hidden text-neutral-200 font-mono text-xs">
               <div className="flex items-center justify-between px-4 py-3 bg-[#111111] border-b border-[#111111]">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-orange-500" />
+                  <Terminal className="w-4 h-4 text-[#C2410C]" />
                   <span className="font-bold text-neutral-300">Linux Memory Allocator & Sanitizer Sandbox</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1267,7 +1267,7 @@ return (
               <div className="p-4 space-y-3 max-h-80 overflow-y-auto">
                 {terminalHistory.map((item, idx) => (
                   <div key={idx} className="space-y-1">
-                    <div className="flex items-center gap-2 text-orange-400 font-bold">
+                    <div className="flex items-center gap-2 text-[#C2410C] font-bold">
                       <span>$</span>
                       <span>{item.command}</span>
                     </div>
@@ -1289,7 +1289,7 @@ return (
               {/* Command Input & Quick Buttons */}
               <div className="p-3 bg-[#111111] border-t border-[#111111] space-y-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-orange-400 font-bold">$</span>
+                  <span className="text-[#C2410C] font-bold">$</span>
                   <input
                     type="text"
                     value={customCommand}
@@ -1300,7 +1300,7 @@ return (
                   />
                   <button
                     onClick={() => executeTerminalCommand(customCommand)}
-                    className="px-3 py-1 bg-orange-600 hover:bg-orange-500 text-white rounded font-bold transition cursor-pointer"
+                    className="px-3 py-1 bg-[#111111] hover:bg-[#27272A] text-white rounded font-bold transition cursor-pointer"
                   >
                     Run
                   </button>
@@ -1340,7 +1340,7 @@ return (
 
         {/* TAB 3: CAPSTONE CHECKLIST */}
         {activeTab === "checklist" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
                 <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
@@ -1370,7 +1370,7 @@ return (
 Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                     copyToClipboard(report, "checklist-rep9");
                   }}
-                  className="px-3.5 py-1.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-3.5 py-1.5 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
                 >
                   {copiedCodeId === "checklist-rep9" ? (
                     <>
@@ -1448,7 +1448,7 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                     type="checkbox"
                     checked={checklist[item.key]}
                     onChange={() => {}}
-                    className="mt-1 h-4 w-4 rounded text-orange-600 accent-orange-600 cursor-pointer"
+                    className="mt-1 h-4 w-4 rounded text-[#C2410C] accent-[#111111] cursor-pointer"
                   />
                   <div>
                     <div className={`text-sm font-bold ${checklist[item.key] ? "text-emerald-900" : "text-[#111111]"}`}>
@@ -1464,11 +1464,11 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
 
         {/* TAB 4: KNOWLEDGE ASSESSMENT (QUIZ) */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
                 <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                  <Award className="w-5 h-5 text-orange-600" />
+                  <Award className="w-5 h-5 text-[#C2410C]" />
                   Module 9 Knowledge Assessment
                 </h3>
                 <p className="text-[#555555] text-sm mt-1">
@@ -1526,7 +1526,7 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                                   ? "bg-rose-100 text-rose-900 line-through border border-rose-300"
                                   : "bg-white text-[#6B6B6B] border border-[#E5E5E5]"
                                 : isThisChosen
-                                ? "bg-orange-100 text-orange-900 font-semibold border border-orange-300"
+                                ? "bg-[#F4F4F5] text-[#111111] font-semibold border border-[#E5E5E5]"
                                 : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                             }`}
                           >
@@ -1555,7 +1555,7 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
                 <button
                   onClick={handleQuizSubmit}
                   disabled={Object.keys(quizAnswers).length === 0}
-                  className="px-6 py-2.5 bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white rounded-xl text-sm font-bold transition shadow-xs cursor-pointer"
+                  className="px-6 py-2.5 bg-[#111111] hover:bg-[#27272A] disabled:opacity-50 text-white rounded-xl text-sm font-bold transition cursor-pointer"
                 >
                   Submit Assessment
                 </button>
@@ -1575,7 +1575,7 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
           </button>
           <button
             onClick={() => navigate("/learning/os/virtual-memory")}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-xl transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#111111] hover:bg-[#27272A] rounded-xl transition cursor-pointer"
           >
             Next: Module 10 (Virtual Memory & Paging)
             <ArrowRight className="w-4 h-4" />

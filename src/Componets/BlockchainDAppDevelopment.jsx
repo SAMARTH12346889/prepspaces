@@ -782,8 +782,8 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
   return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] pb-28 sm:pb-36 overflow-x-hidden">
       {/* TOP HEADER */}
-      <div className="bg-white border-b border-[#E5E5E5] sticky top-0 z-30 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div className="bg-white border-b border-[#E5E5E5] sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#C2410C] mb-1">
@@ -804,7 +804,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                 onClick={() => setActiveTab("interactive")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "interactive"
-                    ? "bg-[#C2410C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
@@ -815,7 +815,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                 onClick={() => setActiveTab("theory")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "theory"
-                    ? "bg-[#C2410C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
@@ -826,7 +826,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                 onClick={() => setActiveTab("lab")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "lab"
-                    ? "bg-[#C2410C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
@@ -837,7 +837,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                 onClick={() => setActiveTab("assessment")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "assessment"
-                    ? "bg-[#C2410C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
@@ -848,7 +848,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                 onClick={() => setActiveTab("tracker")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "tracker"
-                    ? "bg-[#C2410C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
@@ -861,17 +861,17 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
       </div>
 
       {/* MODULE NAVIGATION BAR */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
         <ModuleNav currentModuleId="dapp-development" />
       </div>
 
       {/* MAIN CONTENT AREA */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         
       {/* TAB 1: INTERACTIVE SIMULATORS */}
       {activeTab === "interactive" && (
         <div className="space-y-10">
-          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
@@ -891,7 +891,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                   onClick={() => setSimulatorTab("voting")}
                   className={`px-3 py-1.5 rounded-lg transition-all ${
                     simulatorTab === "voting"
-                      ? "bg-[#C2410C] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "text-[#27272a] hover:text-[#C2410C]"
                   }`}
                 >
@@ -901,7 +901,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                   onClick={() => setSimulatorTab("siwe")}
                   className={`px-3 py-1.5 rounded-lg transition-all ${
                     simulatorTab === "siwe"
-                      ? "bg-[#C2410C] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "text-[#27272a] hover:text-[#C2410C]"
                   }`}
                 >
@@ -911,7 +911,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                   onClick={() => setSimulatorTab("thegraph")}
                   className={`px-3 py-1.5 rounded-lg transition-all ${
                     simulatorTab === "thegraph"
-                      ? "bg-[#C2410C] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "text-[#27272a] hover:text-[#C2410C]"
                   }`}
                 >
@@ -921,7 +921,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                   onClick={() => setSimulatorTab("storage")}
                   className={`px-3 py-1.5 rounded-lg transition-all ${
                     simulatorTab === "storage"
-                      ? "bg-[#C2410C] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "text-[#27272a] hover:text-[#C2410C]"
                   }`}
                 >
@@ -933,7 +933,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
             {/* SIMULATOR 1: FULL-STACK VOTING DAPP */}
             {simulatorTab === "voting" && (
               <div className="mt-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#fbfaf8] border border-[#E5E5E5]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-[#fbfaf8] border border-[#E5E5E5]">
                   <div>
                     <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider block">Wallet Connection &amp; Network</span>
                     <div className="flex items-center gap-2 mt-1">
@@ -974,9 +974,9 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                     return (
                       <div
                         key={c.id}
-                        className={`p-5 rounded-2xl border transition-all ${
+                        className={`p-5 rounded-xl border transition-all ${
                           selectedCandidateId === c.id
-                            ? "border-[#C2410C] bg-[#C2410C]/5 shadow-xs"
+                            ? "border-[#C2410C] bg-[#C2410C]/5"
                             : "border-[#E5E5E5] bg-white hover:border-[#D4D4D8]"
                         }`}
                       >
@@ -999,7 +999,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                               hasUserVoted
                                 ? "bg-[#E5E5E5] text-[#6B6B6B] cursor-not-allowed"
                                 : selectedCandidateId === c.id
-                                ? "bg-[#C2410C] text-white hover:bg-[#c2410c]"
+                                ? "bg-[#111111] text-white hover:bg-[#c2410c]"
                                 : "bg-[#FAFAFA] hover:bg-[#E5E5E5] text-[#111111]"
                             }`}
                           >
@@ -1013,7 +1013,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
 
                 {/* Status & Lifecycle Banner */}
                 {votingTxStage !== "idle" && (
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-xs uppercase tracking-wider text-[#C2410C]">
                         Transaction Lifecycle State:
@@ -1042,7 +1042,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
             {/* SIMULATOR 2: SIWE CRYPTOGRAPHIC FLOW */}
             {simulatorTab === "siwe" && (
               <div className="mt-8 space-y-6">
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#fbfaf8] border border-[#E5E5E5]">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl bg-[#fbfaf8] border border-[#E5E5E5]">
                   <div>
                     <h3 className="font-bold text-sm text-[#111111]">Sign-In with Ethereum (EIP-4361) Step-by-Step Visualizer</h3>
                     <p className="text-xs text-[#52525b]">
@@ -1110,7 +1110,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                         className={`w-full py-2 px-4 rounded-xl font-bold text-xs transition-all ${
                           siweStep >= 5
                             ? "bg-[#E5E5E5] text-[#6B6B6B] cursor-not-allowed"
-                            : "bg-[#C2410C] text-white hover:bg-[#c2410c]"
+                            : "bg-[#111111] text-white hover:bg-[#c2410c]"
                         }`}
                       >
                         {siweStep === 0 && "Step 1: Request Nonce from Server"}
@@ -1129,7 +1129,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
             {/* SIMULATOR 3: THE GRAPH GRAPHQL PLAYGROUND */}
             {simulatorTab === "thegraph" && (
               <div className="mt-8 space-y-6">
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#fbfaf8] border border-[#E5E5E5]">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl bg-[#fbfaf8] border border-[#E5E5E5]">
                   <div>
                     <h3 className="font-bold text-sm text-[#111111]">The Graph Protocol Subgraph Query Playground</h3>
                     <p className="text-xs text-[#52525b]">
@@ -1156,7 +1156,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                       <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">GraphQL Query Editor</span>
                       <button
                         onClick={handleExecuteGraphQuery}
-                        className="px-3 py-1 bg-[#C2410C] text-white rounded-lg font-bold text-xs hover:bg-[#c2410c] transition-colors"
+                        className="px-3 py-1 bg-[#111111] text-white rounded-lg font-bold text-xs hover:bg-[#c2410c] transition-colors"
                       >
                         Run Query
                       </button>
@@ -1184,7 +1184,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
             {/* SIMULATOR 4: STORAGE ARCHITECTURE MATRIX */}
             {simulatorTab === "storage" && (
               <div className="mt-8 space-y-6">
-                <div className="p-4 rounded-2xl bg-[#fbfaf8] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#fbfaf8] border border-[#E5E5E5]">
                   <h3 className="font-bold text-sm text-[#111111]">On-Chain vs Off-Chain Storage Architecture Decision Matrix</h3>
                   <p className="text-xs text-[#52525b] mt-1">
                     Select a Web3 data entity to inspect its optimal storage tier, gas cost implications, query latency, and censorship-resistance trade-offs.
@@ -1208,7 +1208,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
                 </div>
 
                 {activeStorageDetail && (
-                  <div className="p-6 rounded-2xl border border-[#E5E5E5] bg-white shadow-xs space-y-4 text-xs sm:text-sm">
+                  <div className="p-6 rounded-xl border border-[#E5E5E5] bg-white space-y-4 text-xs sm:text-sm">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                       <div>
                         <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider block">Target Tier Recommendation</span>
@@ -1257,7 +1257,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
   {/* THEORY SECTION: PARTS 1 - 15 */}
 
   {/* PART 1: DECENTRALIZED APPLICATION ARCHITECTURE */}
-  <div id="part-1" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-1" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 1</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Decentralized Application Architecture</h2>
@@ -1368,7 +1368,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
   </div>
 
   {/* PART 2: FRONTEND VS BACKEND RESPONSIBILITIES */}
-  <div id="part-2" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-2" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 2</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Frontend vs. Backend Responsibilities</h2>
@@ -1377,7 +1377,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
     <div className="space-y-6 text-[#27272a] text-sm sm:text-base leading-relaxed">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Frontend Responsibilities */}
-        <div className="p-5 bg-[#fbfaf8] rounded-2xl border border-[#E5E5E5]">
+        <div className="p-5 bg-[#fbfaf8] rounded-xl border border-[#E5E5E5]">
           <h3 className="font-bold text-base text-[#111111] mb-3 flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#C2410C]"></span>
             2.1 Frontend Responsibilities (Client Tier)
@@ -1400,7 +1400,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
         </div>
 
         {/* Backend Responsibilities */}
-        <div className="p-5 bg-[#fbfaf8] rounded-2xl border border-[#E5E5E5]">
+        <div className="p-5 bg-[#fbfaf8] rounded-xl border border-[#E5E5E5]">
           <h3 className="font-bold text-base text-[#111111] mb-3 flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#262626]"></span>
             2.2 Backend Responsibilities (Service Tier)
@@ -1435,7 +1435,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
   </div>
 
   {/* PART 3: REACT FUNDAMENTALS FOR WEB3 */}
-  <div id="part-3" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-3" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 3</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">React Fundamentals for Web3 Engineering</h2>
@@ -1484,7 +1484,7 @@ Expiration Time: 2026-11-08T10:10:00.000Z`;
   </div>
 
   {/* PART 4: TYPESCRIPT FOR DAPP DEVELOPMENT */}
-  <div id="part-4" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-4" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 4</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">TypeScript for Web3 Development</h2>
@@ -1539,7 +1539,7 @@ const voter: EthereumAddress = "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045";`}</
   </div>
 
   {/* PART 5: WALLET CONNECTION */}
-  <div id="part-5" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-5" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 5</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Wallet Connection &amp; EIP-1193 Lifecycle</h2>
@@ -1607,7 +1607,7 @@ useEffect(() => {
   </div>
 
   {/* PART 6: SMART CONTRACT INTEGRATION */}
-  <div id="part-6" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-6" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 6</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Smart Contract Integration with Viem</h2>
@@ -1660,7 +1660,7 @@ console.log("Broadcasted Tx Hash:", hash);`}</pre>
   </div>
 
   {/* PART 7: TRANSACTION UI DESIGN */}
-  <div id="part-7" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-7" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 7</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Transaction UI Design &amp; UX Best Practices</h2>
@@ -1734,7 +1734,7 @@ export function TransactionStatusView({ status, hash }: TransactionStatusProps) 
   </div>
 
   {/* PART 8: WALLET AUTHENTICATION WITH SIWE */}
-  <div id="part-8" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-8" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 8</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Wallet Authentication with SIWE (EIP-4361)</h2>
@@ -1800,7 +1800,7 @@ export function TransactionStatusView({ status, hash }: TransactionStatusProps) 
   </div>
 
   {/* PART 9: BLOCKCHAIN EVENT INDEXING */}
-  <div id="part-9" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-9" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 9</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Blockchain Event Indexing</h2>
@@ -1845,7 +1845,7 @@ export function TransactionStatusView({ status, hash }: TransactionStatusProps) 
   </div>
 
   {/* PART 10: BACKEND SERVICES FOR WEB3 */}
-  <div id="part-10" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-10" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 10</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Backend Services for Web3</h2>
@@ -1877,7 +1877,7 @@ async function fetchCandidates() {
   </div>
 
   {/* PART 11: THE GRAPH PROTOCOL FUNDAMENTALS */}
-  <div id="part-11" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-11" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 11</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">The Graph Protocol Fundamentals</h2>
@@ -1919,7 +1919,7 @@ async function fetchCandidates() {
   </div>
 
   {/* PART 12: ON-CHAIN AND OFF-CHAIN DATA */}
-  <div id="part-12" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-12" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 12</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">On-Chain vs. Off-Chain Storage Architecture</h2>
@@ -1960,7 +1960,7 @@ async function fetchCandidates() {
   </div>
 
   {/* PART 13: APPLICATION STATE MANAGEMENT */}
-  <div id="part-13" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-13" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 13</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Application State Management in Web3</h2>
@@ -1998,7 +1998,7 @@ async function fetchCandidates() {
   </div>
 
   {/* PART 14: ERROR HANDLING AND UX */}
-  <div id="part-14" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-14" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 14</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Error Handling and User Experience</h2>
@@ -2032,7 +2032,7 @@ async function fetchCandidates() {
   </div>
 
   {/* PART 15: DAPP DEPLOYMENT */}
-  <div id="part-15" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-15" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 15</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Production DApp Deployment Architecture</h2>
@@ -2088,7 +2088,7 @@ async function fetchCandidates() {
           
 <section className="space-y-12">
   {/* PRACTICAL LAB: DECENTRALIZED VOTING APPLICATION */}
-  <div id="practical-lab" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="practical-lab" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Practical Lab</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Build a Complete Decentralized Voting Application</h2>
@@ -2463,7 +2463,7 @@ export default function App() {
   </div>
 
   {/* ADVANCED ASSIGNMENTS */}
-  <div id="advanced-assignments" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="advanced-assignments" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Extensions</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Advanced Engineering Assignments</h2>
@@ -2501,7 +2501,7 @@ export default function App() {
   </div>
 
   {/* 100-MARK EVALUATION RUBRIC */}
-  <div id="evaluation-rubric" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="evaluation-rubric" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Grading</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Practical Assessment Evaluation Rubric (100 Marks Total)</h2>
@@ -2539,7 +2539,7 @@ export default function App() {
           
 <section id="assessment-section" className="space-y-12">
   {/* SECTION HEADER */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Assessment</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Knowledge Assessment &amp; Senior Architect Scenarios</h2>
@@ -2550,7 +2550,7 @@ export default function App() {
   </div>
 
   {/* 20 MULTIPLE CHOICE QUESTIONS */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
       <div>
         <h3 className="text-lg sm:text-xl font-bold text-[#111111]">Part 1: Conceptual Knowledge Quiz (20 Questions)</h3>
@@ -2641,7 +2641,7 @@ export default function App() {
   </div>
 
   {/* 14 SENIOR WEB3 ARCHITECT INTERVIEW SCENARIOS */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="mb-6 pb-6 border-b border-[#E5E5E5]">
       <h3 className="text-lg sm:text-xl font-bold text-[#111111]">
         Part 2: Senior Web3 Full-Stack Architect Interview Scenarios (14 Real-World Case Studies)
@@ -2709,7 +2709,7 @@ export default function App() {
           
 <section id="tracker-section" className="space-y-12">
   {/* MODULE SUMMARY */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Summary</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Module Summary &amp; Key Architectural Principles</h2>
@@ -2756,7 +2756,7 @@ export default function App() {
   </div>
 
   {/* 26-OBJECTIVE COMPLETION TRACKER */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
       <div>
         <h3 className="text-lg sm:text-xl font-bold text-[#111111]">Module 14 Mastery Checklist (26 Core Objectives)</h3>
@@ -2823,7 +2823,7 @@ export default function App() {
   </div>
 
   {/* OFFICIAL DOCUMENTATION & LEARNING RESOURCES */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <h3 className="text-lg sm:text-xl font-bold text-[#111111] mb-4">Official Documentation &amp; Learning Resources</h3>
     <p className="text-xs sm:text-sm text-[#52525b] mb-6">
       Deepen your mastery with official specifications, frameworks, and developer guides:
@@ -2916,11 +2916,11 @@ export default function App() {
       </main>
 
       {/* BOTTOM PREV / NEXT NAVIGATION BAR */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-[#E5E5E5]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-[#E5E5E5]">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/blockchain/web3-libraries")}
-            className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] font-bold text-sm text-[#27272a] flex items-center justify-center gap-2 shadow-xs transition-colors"
+            className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] font-bold text-sm text-[#27272a] flex items-center justify-center gap-2 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 text-[#C2410C]" />
             <span>Previous: Module 13 — Web3.js, Ethers.js &amp; Viem</span>
@@ -2928,7 +2928,7 @@ export default function App() {
 
           <button
             onClick={() => navigate("/learning/blockchain/ipfs-storage")}
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#C2410C] hover:bg-[#c2410c] font-bold text-sm text-white flex items-center justify-center gap-2 shadow-sm transition-colors"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#111111] hover:bg-[#c2410c] font-bold text-sm text-white flex items-center justify-center gap-2 transition-colors"
           >
             <span>Next: Module 15 — IPFS & Decentralized Storage</span>
             <ArrowRight className="w-4 h-4" />

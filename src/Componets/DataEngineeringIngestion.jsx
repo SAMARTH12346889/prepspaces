@@ -445,19 +445,18 @@ export default function DataEngineeringIngestion() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-orange-100 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-[#F4F4F5] selection:text-[#111111]">
       {/* Sticky Universal Course Navigation */}
       <ModuleNav track="data-engineering" currentModuleId="ingestion-cdc" />
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Module Header Card */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-sm relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-orange-100/50 via-amber-50/30 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
 
           <div className="relative z-10 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
                 <Database size={13} className="text-[#FF6B2C]" />
                 <span>Data Engineering Master Course · Module 9</span>
               </div>
@@ -475,12 +474,12 @@ export default function DataEngineeringIngestion() {
             </p>
 
             {/* Mode Switcher Tabs */}
-            <div className="flex items-center gap-2 pt-4 border-t border-[#E5E5E5]">
+            <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[#E5E5E5]">
               <button
                 onClick={() => setActiveTab("curriculum")}
                 className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === "curriculum"
-                    ? "bg-[#FF6B2C] text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                 }`}
               >
@@ -492,7 +491,7 @@ export default function DataEngineeringIngestion() {
                 onClick={() => setActiveTab("workbench")}
                 className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === "workbench"
-                    ? "bg-[#FF6B2C] text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                 }`}
               >
@@ -518,12 +517,12 @@ export default function DataEngineeringIngestion() {
         {activeTab === "workbench" && (
           <div className="space-y-8">
             {/* Workbench Navigation Sub-Pills */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-2xl border border-[#E5E5E5]">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveWorkbench("cdc_stream")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "cdc_stream"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -535,7 +534,7 @@ export default function DataEngineeringIngestion() {
                 onClick={() => setActiveWorkbench("extraction_modes")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "extraction_modes"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -547,7 +546,7 @@ export default function DataEngineeringIngestion() {
                 onClick={() => setActiveWorkbench("api_rate_limits")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "api_rate_limits"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -559,7 +558,7 @@ export default function DataEngineeringIngestion() {
                 onClick={() => setActiveWorkbench("idempotent_merge")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "idempotent_merge"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -571,7 +570,7 @@ export default function DataEngineeringIngestion() {
                 onClick={() => setActiveWorkbench("dlq_manager")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "dlq_manager"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -583,7 +582,7 @@ export default function DataEngineeringIngestion() {
                 onClick={() => setActiveWorkbench("kafka_quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "kafka_quiz"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -594,10 +593,10 @@ export default function DataEngineeringIngestion() {
 
             {/* WORKBENCH 1: REAL-TIME LOG-BASED CDC STREAM */}
             {activeWorkbench === "cdc_stream" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 1 · Change Data Capture
                     </span>
                     <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -620,7 +619,7 @@ export default function DataEngineeringIngestion() {
                     </select>
                     <button
                       onClick={handleExecuteCdcAction}
-                      className="px-4 py-1.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-lg transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-1.5 bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <Play size={14} />
                       <span>Execute SQL & Emit CDC</span>
@@ -663,10 +662,10 @@ export default function DataEngineeringIngestion() {
 
             {/* WORKBENCH 2: EXTRACTION MODES & WATERMARKS */}
             {activeWorkbench === "extraction_modes" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 2 · Extraction Engine
                     </span>
                     <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -690,8 +689,8 @@ export default function DataEngineeringIngestion() {
                       onClick={() => setExtractionMode(m.id)}
                       className={`p-4 rounded-xl border text-left transition cursor-pointer ${
                         extractionMode === m.id
-                          ? "bg-orange-50 border-orange-500 shadow-xs"
-                          : "bg-[#FAFAFA] border-[#E5E5E5] hover:border-orange-300"
+                          ? "bg-[#F4F4F5] border-[#111111]"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] hover:border-[#D4D4D8]"
                       }`}
                     >
                       <h4 className="font-bold text-[#111111] text-sm">{m.label}</h4>
@@ -702,12 +701,12 @@ export default function DataEngineeringIngestion() {
 
                 {/* Metrics Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="p-3.5 rounded-xl bg-orange-50 border border-orange-200">
-                    <span className="text-[11px] font-mono text-orange-700 font-bold uppercase block">Rows Extracted</span>
-                    <span className="text-xl sm:text-2xl font-black text-orange-950 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#C2410C] font-bold uppercase block">Rows Extracted</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       {extractionMetrics.rowsScanned}
                     </span>
-                    <span className="text-[10px] text-orange-700 block mt-0.5">{extractionMetrics.dataTransferredMb}</span>
+                    <span className="text-[10px] text-[#C2410C] block mt-0.5">{extractionMetrics.dataTransferredMb}</span>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
@@ -744,10 +743,10 @@ export default function DataEngineeringIngestion() {
 
             {/* WORKBENCH 3: REST API INGESTION & RATE LIMITS */}
             {activeWorkbench === "api_rate_limits" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 3 · API Reliability
                     </span>
                     <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -761,7 +760,7 @@ export default function DataEngineeringIngestion() {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={handleSimulateApiCall}
-                      className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <Send size={14} />
                       <span>Fetch Next API Page</span>
@@ -796,10 +795,10 @@ export default function DataEngineeringIngestion() {
 
             {/* WORKBENCH 4: IDEMPOTENT UPSERT & DEDUPLICATION */}
             {activeWorkbench === "idempotent_merge" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 4 · Fault Tolerance
                     </span>
                     <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -823,7 +822,7 @@ export default function DataEngineeringIngestion() {
                     </button>
                     <button
                       onClick={() => setReplayAttempts(prev => prev + 1)}
-                      className="px-4 py-1.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-lg transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-1.5 bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <RotateCcw size={14} />
                       <span>Replay Ingestion Batch (Simulate Retry)</span>
@@ -833,12 +832,12 @@ export default function DataEngineeringIngestion() {
 
                 {/* Integrity Comparison Metrics */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="p-3.5 rounded-xl bg-orange-50 border border-orange-200">
-                    <span className="text-[11px] font-mono text-orange-700 font-bold uppercase block">Destination Table Rows</span>
-                    <span className="text-xl sm:text-2xl font-black text-orange-950 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#C2410C] font-bold uppercase block">Destination Table Rows</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       {idempotentMetrics.tableRows.toLocaleString()} rows
                     </span>
-                    <span className="text-[10px] text-orange-700 block mt-0.5">Duplicates: {idempotentMetrics.duplicateCount}</span>
+                    <span className="text-[10px] text-[#C2410C] block mt-0.5">Duplicates: {idempotentMetrics.duplicateCount}</span>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
@@ -873,9 +872,9 @@ WHEN NOT MATCHED THEN INSERT *;`}
 
             {/* WORKBENCH 5: DEAD-LETTER QUEUE (DLQ) MANAGER */}
             {activeWorkbench === "dlq_manager" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="border-b border-[#E5E5E5] pb-4">
-                  <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+                  <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
                     Workbench 5 · Error Isolation
                   </span>
                   <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -910,7 +909,7 @@ WHEN NOT MATCHED THEN INSERT *;`}
                         <div className="flex justify-end">
                           <button
                             onClick={() => handleResolveDlq(item.id)}
-                            className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition shadow-xs cursor-pointer flex items-center gap-1.5 text-xs"
+                            className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5 text-xs"
                           >
                             <CheckCircle size={14} />
                             <span>Fix Payload & Replay Event</span>
@@ -927,9 +926,9 @@ WHEN NOT MATCHED THEN INSERT *;`}
             {activeWorkbench === "kafka_quiz" && (
               <div className="space-y-8">
                 {/* Part A: Kafka Partitioning & Backpressure Tuner */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                       Part A · Scalability Engine
                     </div>
                     <h2 className="text-2xl font-bold text-[#111111]">Kafka Partitioning & Backpressure Tuner</h2>
@@ -942,7 +941,7 @@ WHEN NOT MATCHED THEN INSERT *;`}
                     <div>
                       <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                         <span>Producer Throughput</span>
-                        <span className="text-orange-600">{producerThroughput.toLocaleString()} evt/sec</span>
+                        <span className="text-[#C2410C]">{producerThroughput.toLocaleString()} evt/sec</span>
                       </div>
                       <input
                         type="range"
@@ -951,14 +950,14 @@ WHEN NOT MATCHED THEN INSERT *;`}
                         step={2500}
                         value={producerThroughput}
                         onChange={(e) => setProducerThroughput(Number(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
                     <div>
                       <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                         <span>Topic Partitions</span>
-                        <span className="text-orange-600">{topicPartitions} partitions</span>
+                        <span className="text-[#C2410C]">{topicPartitions} partitions</span>
                       </div>
                       <input
                         type="range"
@@ -966,14 +965,14 @@ WHEN NOT MATCHED THEN INSERT *;`}
                         max={12}
                         value={topicPartitions}
                         onChange={(e) => setTopicPartitions(Number(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
                     <div>
                       <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                         <span>Consumer Workers</span>
-                        <span className="text-orange-600">{consumerWorkers} workers</span>
+                        <span className="text-[#C2410C]">{consumerWorkers} workers</span>
                       </div>
                       <input
                         type="range"
@@ -981,7 +980,7 @@ WHEN NOT MATCHED THEN INSERT *;`}
                         max={12}
                         value={consumerWorkers}
                         onChange={(e) => setConsumerWorkers(Number(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
                   </div>
@@ -1009,10 +1008,10 @@ WHEN NOT MATCHED THEN INSERT *;`}
                 </div>
 
                 {/* Part B: 12-Question Mastery Assessment */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                         Part B · Mastery Assessment
                       </div>
                       <h2 className="text-2xl font-bold text-[#111111]">Module 9 Knowledge Test (12 Questions)</h2>
@@ -1049,7 +1048,7 @@ WHEN NOT MATCHED THEN INSERT *;`}
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                             {q.options.map((opt, optIdx) => {
                               const isSelected = userChoice === optIdx;
-                              let btnClass = "border-[#E5E5E5] bg-white text-[#111111] hover:border-orange-300";
+                              let btnClass = "border-[#E5E5E5] bg-white text-[#111111] hover:border-[#D4D4D8]";
 
                               if (isAnswered) {
                                 if (optIdx === q.correct) {

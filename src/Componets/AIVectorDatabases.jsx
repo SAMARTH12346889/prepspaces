@@ -88,10 +88,10 @@ export default function AIVectorDatabases() {
       <ModuleNav track="ai" currentModuleId="vector-databases" />
 
       {/* Hero Header */}
-      <header className="relative border-b border-[#E5E5E5]/80 bg-white/70  px-4 sm:px-6 py-8 sm:py-12">
+      <header className="relative border-b border-[#E5E5E5]/80 bg-white/70 px-4 sm:px-6 py-8 sm:py-12">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="rounded-full bg-orange-100 border border-orange-200 px-3 py-0.5 text-xs font-mono font-bold uppercase text-orange-800">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-0.5 text-xs font-mono font-bold uppercase text-[#555555]">
               Module {VECTOR_DB_MODULE_OVERVIEW.moduleNumber}
             </span>
             <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-0.5 text-xs font-mono font-bold text-[#555555]">
@@ -125,7 +125,7 @@ export default function AIVectorDatabases() {
       </header>
 
       {/* Navigation Tabs */}
-      <nav className="sticky top-0 z-30 border-b border-[#E5E5E5]/90 bg-white/90  px-4 sm:px-6 overflow-x-auto">
+      <nav className="sticky top-0 z-30 border-b border-[#E5E5E5]/90 bg-white px-4 sm:px-6 overflow-x-auto">
         <div className="mx-auto max-w-6xl flex gap-1 sm:gap-2 py-2">
           {[
             { id: "curriculum", label: "Curriculum Units", icon: BookOpen },
@@ -145,7 +145,7 @@ export default function AIVectorDatabases() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                   isActive
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                 }`}
               >
@@ -176,12 +176,12 @@ export default function AIVectorDatabases() {
                       onClick={() => setSelectedUnitIdx(idx)}
                       className={`w-full text-left rounded-xl p-3 text-xs transition border cursor-pointer ${
                         isSelected
-                          ? "bg-white border-orange-400 shadow-xs text-[#111111]"
+                          ? "bg-white border-[#E5E5E5] text-[#111111]"
                           : "bg-white/60 border-[#E5E5E5]/70 hover:bg-white text-[#555555]"
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="font-mono text-[10px] font-bold uppercase text-orange-600">
+                        <span className="font-mono text-[10px] font-bold uppercase text-[#C2410C]">
                           Unit {unit.unitNumber}
                         </span>
                         <span className="font-mono text-[10px] text-neutral-400">{unit.readTime}</span>
@@ -195,16 +195,16 @@ export default function AIVectorDatabases() {
             </aside>
 
             {/* Selected Unit Content */}
-            <article className="lg:col-span-8 rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <article className="lg:col-span-8 rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-6">
                 <div>
-                  <span className="rounded-full bg-orange-100 border border-orange-200 px-3 py-0.5 text-xs font-mono font-bold text-orange-800">
+                  <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-0.5 text-xs font-mono font-bold text-[#555555]">
                     Unit {activeUnit.unitNumber}
                   </span>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-2">
                     {activeUnit.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-orange-700 font-semibold mt-1">
+                  <p className="text-xs sm:text-sm text-[#C2410C] font-semibold mt-1">
                     {activeUnit.tagline}
                   </p>
                 </div>
@@ -276,10 +276,10 @@ export default function AIVectorDatabases() {
 
                 {/* Code Snippet Box */}
                 {activeUnit.codeSnippet && (
-                  <div className="mt-6 rounded-xl border border-[#111111] bg-[#111111] overflow-hidden shadow-md">
+                  <div className="mt-6 rounded-xl border border-[#111111] bg-[#111111] overflow-hidden">
                     <div className="flex items-center justify-between bg-[#111111] px-4 py-2 text-xs font-mono text-neutral-400 border-b border-[#111111]">
                       <div className="flex items-center gap-2">
-                        <FileCode size={14} className="text-orange-400" />
+                        <FileCode size={14} className="text-[#C2410C]" />
                         <span>{activeUnit.codeSnippet.filename}</span>
                       </div>
                       <button
@@ -332,7 +332,7 @@ export default function AIVectorDatabases() {
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                     selectedUnitIdx === VECTOR_DB_CURRICULUM_UNITS.length - 1
                       ? "text-neutral-300 cursor-not-allowed"
-                      : "bg-orange-600 text-white hover:bg-orange-700 cursor-pointer"
+                      : "bg-[#111111] text-white hover:bg-[#27272A] cursor-pointer"
                   }`}
                 >
                   Next Unit <ArrowRight size={14} />
@@ -345,7 +345,7 @@ export default function AIVectorDatabases() {
         {/* TAB 2: INTERACTIVE SIMULATORS */}
         {activeTab === "interactive-tools" && (
           <div className="space-y-8">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white/80 p-5 ">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
               <h2 className="text-lg sm:text-xl font-bold text-[#111111] mb-1">
                 Interactive Embeddings & Vector Indexing Simulators
               </h2>
@@ -365,7 +365,7 @@ export default function AIVectorDatabases() {
         {/* TAB 3: PRACTICAL LABS */}
         {activeTab === "labs" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white/80 p-5 ">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
               <h2 className="text-lg sm:text-xl font-bold text-[#111111] mb-1">
                 6 Hands-On Vector Retrieval Laboratories
               </h2>
@@ -378,11 +378,11 @@ export default function AIVectorDatabases() {
               {VECTOR_DB_PRACTICAL_LABS.map((lab) => (
                 <div
                   key={lab.id}
-                  className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs flex flex-col justify-between"
+                  className="rounded-xl border border-[#E5E5E5] bg-white p-5 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="rounded-full bg-orange-100 border border-orange-200 px-2.5 py-0.5 text-[11px] font-mono font-bold text-orange-800">
+                      <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-2.5 py-0.5 text-[11px] font-mono font-bold text-[#555555]">
                         {lab.difficulty}
                       </span>
                       <span className="text-xs font-mono text-neutral-400 flex items-center gap-1">
@@ -419,13 +419,13 @@ export default function AIVectorDatabases() {
         {/* TAB 4: CAPSTONE PROJECT */}
         {activeTab === "project" && (
           <div className="space-y-8">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2.5 mb-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-600 text-white shadow-md">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111111] text-white">
                   <Award size={20} />
                 </div>
                 <div>
-                  <span className="text-xs font-mono font-bold uppercase text-orange-600">
+                  <span className="text-xs font-mono font-bold uppercase text-[#C2410C]">
                     Capstone Engineering Project
                   </span>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111]">
@@ -450,7 +450,7 @@ export default function AIVectorDatabases() {
                       className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60"
                     >
                       <div className="flex items-center gap-2 mb-1.5">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-200 text-orange-800 text-xs font-mono font-bold">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-mono font-bold">
                           {phase.phaseNumber}
                         </span>
                         <h4 className="font-bold text-[#111111] text-xs sm:text-sm">{phase.name}</h4>
@@ -482,14 +482,14 @@ export default function AIVectorDatabases() {
                       {VECTOR_DB_CAPSTONE_PROJECT.rubric.map((item, idx) => (
                         <tr key={idx} className="hover:bg-[#FAFAFA]/50">
                           <td className="px-4 py-2 font-medium text-[#111111]">{item.component}</td>
-                          <td className="px-4 py-2 text-right font-mono font-bold text-orange-600">
+                          <td className="px-4 py-2 text-right font-mono font-bold text-[#C2410C]">
                             {item.marks}
                           </td>
                         </tr>
                       ))}
                       <tr className="bg-[#FAFAFA] font-bold text-[#111111]">
                         <td className="px-4 py-2.5">Total Cumulative Marks</td>
-                        <td className="px-4 py-2.5 text-right font-mono text-orange-700">100</td>
+                        <td className="px-4 py-2.5 text-right font-mono text-[#C2410C]">100</td>
                       </tr>
                     </tbody>
                   </table>
@@ -503,9 +503,9 @@ export default function AIVectorDatabases() {
         {activeTab === "exercises" && (
           <div className="space-y-8">
             {/* Math Problems */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <h2 className="text-lg sm:text-xl font-bold text-[#111111] mb-1 flex items-center gap-2">
-                <Calculator size={20} className="text-orange-600" />
+                <Calculator size={20} className="text-[#C2410C]" />
                 Mathematical Problems with Worked Solutions
               </h2>
               <p className="text-xs text-[#555555] mb-6">
@@ -519,7 +519,7 @@ export default function AIVectorDatabases() {
                     <p className="text-xs text-[#555555] mb-3 font-sans leading-relaxed">
                       <strong>Problem:</strong> {item.problem}
                     </p>
-                    <div className="p-2.5 rounded-lg bg-orange-50 border border-orange-200/70 text-xs font-mono text-orange-950">
+                    <div className="p-2.5 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-xs font-mono text-[#111111]">
                       <strong>Worked Solution:</strong> {item.solution}
                     </div>
                   </div>
@@ -528,7 +528,7 @@ export default function AIVectorDatabases() {
             </div>
 
             {/* Conceptual Questions */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <h2 className="text-lg sm:text-xl font-bold text-[#111111] mb-1 flex items-center gap-2">
                 <HelpCircle size={20} className="text-[#111111]" />
                 15 Conceptual Questions
@@ -539,7 +539,7 @@ export default function AIVectorDatabases() {
               <div className="grid gap-2 sm:grid-cols-2 text-xs text-[#555555]">
                 {VECTOR_DB_ASSIGNMENTS.conceptualQuestions.map((q, idx) => (
                   <div key={idx} className="p-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA]/50 flex gap-2">
-                    <span className="font-mono font-bold text-orange-600 shrink-0">{idx + 1}.</span>
+                    <span className="font-mono font-bold text-[#C2410C] shrink-0">{idx + 1}.</span>
                     <span>{q}</span>
                   </div>
                 ))}
@@ -547,7 +547,7 @@ export default function AIVectorDatabases() {
             </div>
 
             {/* Programming Challenges */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <h2 className="text-lg sm:text-xl font-bold text-[#111111] mb-1 flex items-center gap-2">
                 <Code2 size={20} className="text-emerald-600" />
                 10 Practical Programming Challenges
@@ -570,7 +570,7 @@ export default function AIVectorDatabases() {
         {/* TAB 6: MODULE EXAMINATION */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
                   <h2 className="text-xl font-bold text-[#111111]">
@@ -594,7 +594,7 @@ export default function AIVectorDatabases() {
                   <button
                     disabled={Object.keys(userAnswers).length === 0}
                     onClick={() => setShowQuizResults(true)}
-                    className="px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition shadow-xs disabled:opacity-50 cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer"
                   >
                     Submit Examination
                   </button>
@@ -602,10 +602,10 @@ export default function AIVectorDatabases() {
               </div>
 
               {showQuizResults && (
-                <div className="mb-6 p-4 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-between">
+                <div className="mb-6 p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between">
                   <div>
-                    <div className="text-xs font-bold text-orange-900 uppercase">Assessment Score</div>
-                    <div className="text-2xl font-black text-orange-700 font-mono">
+                    <div className="text-xs font-bold text-[#111111] uppercase">Assessment Score</div>
+                    <div className="text-2xl font-black text-[#C2410C] font-mono">
                       {calculateScore()} / {VECTOR_DB_EXAMINATION_QUESTIONS.length} (
                       {Math.round((calculateScore() / VECTOR_DB_EXAMINATION_QUESTIONS.length) * 100)}%)
                     </div>
@@ -629,7 +629,7 @@ export default function AIVectorDatabases() {
                       className="p-5 rounded-xl border border-[#E5E5E5] bg-white space-y-3"
                     >
                       <div className="flex items-start gap-2.5">
-                        <span className="font-mono text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                        <span className="font-mono text-xs font-bold text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E5E5E5]">
                           Q{idx + 1}
                         </span>
                         <div className="font-bold text-sm text-[#111111] leading-snug">
@@ -651,7 +651,7 @@ export default function AIVectorDatabases() {
                               optStyle = "border-[#E5E5E5] text-neutral-400 opacity-60";
                             }
                           } else if (isSelected) {
-                            optStyle = "border-orange-500 bg-orange-50/80 text-orange-950 font-semibold";
+                            optStyle = "border-[#111111] bg-[#F4F4F5] text-[#111111] font-semibold";
                           }
 
                           return (
@@ -684,7 +684,7 @@ export default function AIVectorDatabases() {
 
         {/* TAB 7: COMPETENCY TRACKER */}
         {activeTab === "tracker" && (
-          <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
                 <h2 className="text-xl font-bold text-[#111111]">
@@ -695,7 +695,7 @@ export default function AIVectorDatabases() {
                 </p>
               </div>
               <div className="text-right">
-                <span className="font-mono text-xl font-bold text-orange-600">
+                <span className="font-mono text-xl font-bold text-[#C2410C]">
                   {completedCompetenciesCount} / {VECTOR_DB_COMPETENCY_CHECKLIST.length}
                 </span>
                 <span className="block text-[11px] text-neutral-400">({progressPercent}% Complete)</span>
@@ -705,7 +705,7 @@ export default function AIVectorDatabases() {
             {/* Progress Bar */}
             <div className="w-full bg-[#F4F4F5] rounded-full h-2.5 overflow-hidden">
               <div
-                className="bg-orange-600 h-2.5 rounded-full transition-all duration-300"
+                className="bg-[#111111] h-2.5 rounded-full transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
@@ -743,7 +743,7 @@ export default function AIVectorDatabases() {
         {/* TAB 8: UNIVERSITY RESOURCES */}
         {activeTab === "resources" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white/80 p-5 ">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
               <h2 className="text-lg sm:text-xl font-bold text-[#111111] mb-1">
                 Academic & Primary Research Bibliography
               </h2>
@@ -759,20 +759,20 @@ export default function AIVectorDatabases() {
                   href={res.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-5 rounded-2xl border border-[#E5E5E5] bg-white hover:border-orange-300 hover:shadow-sm transition flex flex-col justify-between"
+                  className="group p-5 rounded-xl border border-[#E5E5E5] bg-white hover:border-[#E5E5E5] transition flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-2">
-                      <span className="font-bold text-orange-600">Reference #{idx + 1}</span>
-                      <ExternalLink size={14} className="group-hover:text-orange-600 transition" />
+                      <span className="font-bold text-[#C2410C]">Reference #{idx + 1}</span>
+                      <ExternalLink size={14} className="group-hover:text-[#C2410C] transition" />
                     </div>
-                    <h3 className="font-bold text-[#111111] text-sm mb-1 group-hover:text-orange-600 transition">
+                    <h3 className="font-bold text-[#111111] text-sm mb-1 group-hover:text-[#C2410C] transition">
                       {res.title}
                     </h3>
                     <p className="text-xs text-[#6B6B6B] font-mono mb-2">{res.authors}</p>
                     <p className="text-xs text-[#555555] leading-relaxed">{res.description}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] text-[11px] font-mono text-orange-600 font-semibold">
+                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] text-[11px] font-mono text-[#C2410C] font-semibold">
                     Access Research Paper / Documentation &rarr;
                   </div>
                 </a>

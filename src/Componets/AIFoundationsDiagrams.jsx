@@ -65,8 +65,8 @@ export function AITaxonomyDiagram() {
     genai: {
       title: "Generative AI & Foundation Models",
       subtitle: "New Content Synthesis via Transformers & Diffusion",
-      color: "border-orange-300 bg-orange-50 text-orange-900",
-      accent: "bg-orange-600",
+      color: "border-[#E5E5E5] bg-[#F4F4F5] text-[#111111]",
+      accent: "bg-[#111111]",
       badge: "Next-Token Prediction & Diffusion",
       desc: "Models trained on massive internet-scale corpora that generate novel, coherent, and contextually rich outputs across text, code, audio, images, and video.",
       mathOrLogic: "Autoregressive token probability: P(x_1, ..., x_T) = \u220F P(x_t | x_<t); Multi-Head Self-Attention: Softmax(QK^T / \u221Ad_k)V.",
@@ -78,10 +78,10 @@ export function AITaxonomyDiagram() {
   const active = categories[selectedCategory];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 1
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -96,7 +96,7 @@ export function AITaxonomyDiagram() {
               onClick={() => setSelectedCategory(catKey)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold font-mono transition cursor-pointer uppercase ${
                 selectedCategory === catKey
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -111,10 +111,10 @@ export function AITaxonomyDiagram() {
         <div className="md:col-span-5 flex flex-col items-center justify-center p-3">
           <div
             onClick={() => setSelectedCategory("ai")}
-            className={`w-full max-w-[280px] p-2.5 rounded-2xl border-2 transition cursor-pointer text-center ${
+            className={`w-full max-w-[280px] p-2.5 rounded-xl border-2 transition cursor-pointer text-center ${
               selectedCategory === "ai"
-                ? "border-[#C2410C] bg-[#FFF4EE] shadow-md scale-102"
-                : "border-[#FFD4C0] bg-[#FFF4EE]/70 hover:bg-[#FFF4EE]/60"
+                ? "border-[#C2410C] bg-[#F4F4F5] scale-102"
+                : "border-[#E5E5E5] bg-[#F4F4F5] hover:bg-[#F4F4F5]"
             }`}
           >
             <span className="font-bold text-[11px] text-[#9A3412] block">Artificial Intelligence (AI)</span>
@@ -125,7 +125,7 @@ export function AITaxonomyDiagram() {
               }}
               className={`mt-2 p-2 rounded-xl border-2 transition text-center ${
                 selectedCategory === "ml"
-                  ? "border-[#3F3F46] bg-[#F4F4F5] shadow-md"
+                  ? "border-[#3F3F46] bg-[#F4F4F5]"
                   : "border-[#D4D4D8] bg-[#FAFAFA]/70 hover:bg-[#F4F4F5]/60"
               }`}
             >
@@ -137,7 +137,7 @@ export function AITaxonomyDiagram() {
                 }}
                 className={`mt-2 p-2 rounded-lg border-2 transition text-center ${
                   selectedCategory === "dl"
-                    ? "border-emerald-600 bg-emerald-100 shadow-md"
+                    ? "border-emerald-600 bg-emerald-100"
                     : "border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100/60"
                 }`}
               >
@@ -149,11 +149,11 @@ export function AITaxonomyDiagram() {
                   }}
                   className={`mt-1.5 p-1.5 rounded-md border-2 transition text-center ${
                     selectedCategory === "genai"
-                      ? "border-orange-600 bg-orange-100 shadow-sm"
-                      : "border-orange-300 bg-orange-50/80 hover:bg-orange-100"
+                      ? "border-[#111111] bg-[#F4F4F5]"
+                      : "border-[#E5E5E5] bg-[#F4F4F5] hover:bg-[#F4F4F5]"
                   }`}
                 >
-                  <span className="font-extrabold text-[9px] text-orange-950 block">Generative AI</span>
+                  <span className="font-extrabold text-[9px] text-[#111111] block">Generative AI</span>
                 </div>
               </div>
             </div>
@@ -241,10 +241,10 @@ export function IntelligentAgentDiagram() {
   const active = stages[currentStage - 1];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 2
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -259,7 +259,7 @@ export function IntelligentAgentDiagram() {
               onClick={() => setCurrentStage(num)}
               className={`w-7 h-7 rounded-lg font-bold transition cursor-pointer ${
                 currentStage === num
-                  ? "bg-orange-600 text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -283,7 +283,7 @@ export function IntelligentAgentDiagram() {
           <div
             onClick={() => setCurrentStage(2)}
             className={`p-3 rounded-xl border transition cursor-pointer ${
-              currentStage === 2 ? "border-[#FF6B2C] bg-[#FFF4EE] font-bold text-[#9A3412]" : "border-[#E5E5E5] bg-white text-[#555555]"
+              currentStage === 2 ? "border-[#111111] bg-[#F4F4F5] font-bold text-[#9A3412]" : "border-[#E5E5E5] bg-white text-[#555555]"
             }`}
           >
             <span className="block text-[11px]">2. Reasoning</span>
@@ -351,9 +351,9 @@ export function VectorizationBenchmarkTool() {
   }, [arraySize]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="border-b border-[#E5E5E5] pb-3 mb-5">
-        <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+        <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
           Interactive Systems Tool 1
         </span>
         <h3 className="text-lg font-bold text-[#111111]">
@@ -367,7 +367,7 @@ export function VectorizationBenchmarkTool() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label className="text-xs font-bold text-[#555555] block mb-1">
-            Array Size (n elements): <span className="text-orange-600 font-mono">{arraySize.toLocaleString()}</span>
+            Array Size (n elements): <span className="text-[#C2410C] font-mono">{arraySize.toLocaleString()}</span>
           </label>
           <input
             type="range"
@@ -376,7 +376,7 @@ export function VectorizationBenchmarkTool() {
             step="10000"
             value={arraySize}
             onChange={(e) => setArraySize(Number(e.target.value))}
-            className="w-full accent-orange-600"
+            className="w-full accent-[#111111]"
           />
           <span className="text-[10px] text-neutral-400 font-mono block mt-1">
             10,000 to 1,000,000 elements ({benchmarkStats.memoryMB} MB raw float64 array)
@@ -443,9 +443,9 @@ export function NormalizationSimulatorTool() {
   }, [val1, val2, val3, val4, val5]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="border-b border-[#E5E5E5] pb-3 mb-5">
-        <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+        <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
           Interactive Systems Tool 2
         </span>
         <h3 className="text-lg font-bold text-[#111111]">
@@ -468,14 +468,14 @@ export function NormalizationSimulatorTool() {
           ].map((item, idx) => (
             <div key={idx} className="p-2.5 rounded-lg border border-[#E5E5E5] bg-[#faf8f4]">
               <span className="font-mono text-[10px] text-neutral-400 block uppercase">{item.label} Value</span>
-              <strong className="text-orange-600 font-mono text-sm block">{item.val}</strong>
+              <strong className="text-[#C2410C] font-mono text-sm block">{item.val}</strong>
               <input
                 type="range"
                 min="0"
                 max="100"
                 value={item.val}
                 onChange={(e) => item.set(Number(e.target.value))}
-                className="w-full accent-orange-600 mt-1"
+                className="w-full accent-[#111111] mt-1"
               />
             </div>
           ))}
@@ -532,10 +532,10 @@ export function AIEngineeringPipelineDiagram() {
   const [pipelineMode, setPipelineMode] = useState("predictive"); // "predictive" | "genai"
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 3
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -548,7 +548,7 @@ export function AIEngineeringPipelineDiagram() {
             onClick={() => setPipelineMode("predictive")}
             className={`px-3 py-1 rounded-md transition cursor-pointer ${
               pipelineMode === "predictive"
-                ? "bg-white text-orange-600 shadow-xs font-bold"
+                ? "bg-white text-[#C2410C] font-bold"
                 : "text-[#555555] hover:text-[#111111]"
             }`}
           >
@@ -559,7 +559,7 @@ export function AIEngineeringPipelineDiagram() {
             onClick={() => setPipelineMode("genai")}
             className={`px-3 py-1 rounded-md transition cursor-pointer ${
               pipelineMode === "genai"
-                ? "bg-white text-orange-600 shadow-xs font-bold"
+                ? "bg-white text-[#C2410C] font-bold"
                 : "text-[#555555] hover:text-[#111111]"
             }`}
           >
@@ -583,8 +583,8 @@ export function AIEngineeringPipelineDiagram() {
             { step: "10", title: "Model Deployment", detail: "FastAPI, Docker, microservice" },
             { step: "11", title: "Continuous Monitoring", detail: "Data drift & model drift" },
           ].map((s) => (
-            <div key={s.step} className="p-2.5 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] hover:border-orange-300 transition">
-              <span className="font-bold text-orange-600 text-[10px] block">PHASE {s.step}</span>
+            <div key={s.step} className="p-2.5 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] hover:border-[#E5E5E5] transition">
+              <span className="font-bold text-[#C2410C] text-[10px] block">PHASE {s.step}</span>
               <strong className="text-[#111111] text-xs block mt-0.5">{s.title}</strong>
               <span className="text-[10px] text-[#6B6B6B] block mt-1">{s.detail}</span>
             </div>
@@ -602,8 +602,8 @@ export function AIEngineeringPipelineDiagram() {
             { step: "07", title: "Guardrails & Safety", detail: "Prompt injection & toxicity scan" },
             { step: "08", title: "LLMOps & Tracing", detail: "Token latency, cost & feedback" },
           ].map((s) => (
-            <div key={s.step} className="p-2.5 rounded-xl border border-orange-200 bg-orange-50/50 hover:border-orange-400 transition">
-              <span className="font-bold text-orange-700 text-[10px] block">GEN-AI STAGE {s.step}</span>
+            <div key={s.step} className="p-2.5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] hover:border-[#E5E5E5] transition">
+              <span className="font-bold text-[#C2410C] text-[10px] block">GEN-AI STAGE {s.step}</span>
               <strong className="text-[#111111] text-xs block mt-0.5">{s.title}</strong>
               <span className="text-[10px] text-[#555555] block mt-1">{s.detail}</span>
             </div>

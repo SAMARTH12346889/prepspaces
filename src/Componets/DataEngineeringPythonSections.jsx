@@ -5,9 +5,9 @@ export default function DataEngineeringPythonSections() {
   return (
     <div className="space-y-10">
       {/* MODULE OVERVIEW & LEARNING OBJECTIVES */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Course Roadmap
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Executive Summary</span>
@@ -55,9 +55,9 @@ export default function DataEngineeringPythonSections() {
         </div>
       </section>
       {"/* SECTION 1: Python Fundamentals and Syntax */"}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 1
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Language Fundamentals</span>
@@ -95,28 +95,28 @@ export default function DataEngineeringPythonSections() {
           <p>Python source code is executed by a Python implementation.</p>
           <p>A commonly used implementation is CPython.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A simplified view of the process is:</h4>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>linkedin.com</span></div>
-            <a href="https://www.linkedin.com/pulse/inside-python-virtual-machine-kuldeep-pal-wkx4c?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.linkedin.com/pulse/inside-python-virtual-machine-kuldeep-pal-wkx4c?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <div className="my-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Python Source Code</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Lexing and Parsing</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Python Code Objects</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Python Virtual Machine</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Program Execution</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Output</span>
             </div>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Consider:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`print("Hello, Data Engineering!")`}</code>
             </pre>
@@ -132,14 +132,14 @@ export default function DataEngineeringPythonSections() {
           <p>Multi-paradigm: Python supports procedural, object-oriented, and functional programming styles.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">1.3 Your first Python program</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create a file called:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`first_program.py
 print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming" print("Student:", name) print("Course:", course)`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Run it:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python first_program.py`}</code>
             </pre>
@@ -149,7 +149,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Understanding Python syntax</p>
           <p>Python uses indentation to define code blocks.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`age = 22 if age >= 18: print("Eligible") else: print("Not eligible")`}</code>
             </pre>
@@ -161,7 +161,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Comments explain code and are ignored during normal execution.</p>
           <p># Calculate the total order amount price = 500 quantity = 3 total = price * quantity print(total)</p>
           <p>For longer functions and modules, documentation strings (docstrings) describe their purpose.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def calculate_total(price, quantity): """Calculate the total value of an order.""" return price * quantity`}</code>
             </pre>
@@ -169,9 +169,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 2: Variables, Data Types, and Operators */"}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 2
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Data Types & Memory</span>
@@ -220,7 +220,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Stores text.</p>
           <p>customer_name = "Rahul" city = "Pune"</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">String operations:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`name = "data engineering" print(name.upper()) print(name.title()) print(name.replace("data", "cloud")) print(len(name))`}</code>
             </pre>
@@ -279,7 +279,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Creates a set</p>
           <p>dict()</p>
           <p>Creates a dictionary when given suitable input</p>
-          <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4 text-xs sm:text-sm text-orange-950 leading-relaxed my-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs sm:text-sm text-[#111111] leading-relaxed my-4">
             Important: type conversion can fail.
           </div>
           <p>amount = int("twenty")</p>
@@ -349,9 +349,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 3: Conditional Statements and Loops */"}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 3
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Control Flow</span>
@@ -428,9 +428,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 4: Functions and Modular Programming */"}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 4
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Modular Architecture</span>
@@ -445,7 +445,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example without a function:</h4>
           <p>price1 = 500 quantity1 = 2 total1 = price1 * quantity1 price2 = 1000 quantity2 = 3 total2 = price2 * quantity2</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A better approach:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def calculate_total(price, quantity): return price * quantity total1 = calculate_total(500, 2) total2 = calculate_total(1000, 3) print(total1) print(total2)`}</code>
             </pre>
@@ -453,7 +453,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Output:</h4>
           <p>1000 3000</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">4.2 Function structure</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def function_name(parameters): # Function body return result`}</code>
             </pre>
@@ -467,14 +467,14 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">4.3 Parameters and arguments</h3>
           <p>Parameters are the names defined in the function.</p>
           <p>Arguments are the actual values supplied during a function call.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def calculate_revenue(price, quantity): return price * quantity revenue = calculate_revenue(500, 4)`}</code>
             </pre>
           </div>
           <p>Here price and quantity are parameters. 500 and 4 are arguments.</p>
           <p>Positional arguments</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def introduce(name, age): print(name, age) introduce("Rahul", 22)`}</code>
             </pre>
@@ -482,7 +482,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Keyword arguments</p>
           <p>introduce(age=22, name="Rahul")</p>
           <p>Default arguments</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def calculate_tax(amount, tax_rate=0.18): return amount * tax_rate print(calculate_tax(1000))`}</code>
             </pre>
@@ -491,20 +491,20 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>180.0</p>
           <p>Variable-length arguments</p>
           <p>*args accepts multiple positional arguments.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def calculate_total(*amounts): return sum(amounts) print(calculate_total(100, 200, 300))`}</code>
             </pre>
           </div>
           <p>**kwargs accepts multiple keyword arguments.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def display_customer(**details): for key, value in details.items(): print(key, value) display_customer( name="Rahul", city="Pune", age=22 )`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">4.4 Return values</h3>
           <p>A function can return data to its caller.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def validate_amount(amount): if amount <= 0: return False return True result = validate_amount(500) print(result)`}</code>
             </pre>
@@ -512,7 +512,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>A function without an explicit return statement returns None.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">4.5 Type hints</h3>
           <p>Type hints describe the expected types of function inputs and outputs.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def calculate_total( price: float, quantity: int ) -> float: return price * quantity`}</code>
             </pre>
@@ -542,9 +542,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 5: Lists, Dictionaries, Sets, and Tuples */"}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 5
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Collections & Hashing</span>
@@ -623,7 +623,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>A dictionary stores key-value pairs.</p>
           <p>customer = &#123; "customer_id": 101, "name": "Rahul", "city": "Pune", "age": 22 &#125;</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Access values:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`print(customer["name"])`}</code>
             </pre>
@@ -672,9 +672,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 6: List Comprehensions and Generators */"}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 6
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Memory Efficient Sequences</span>
@@ -710,7 +710,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Creating a second complete list of all transformed records may require substantial additional memory.</p>
           <p>A generator lets the application consume records incrementally.</p>
           <p>Generator using yield</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def generate_orders(): for order_id in range(1, 6): yield { "order_id": order_id, "amount": order_id * 100 } for order in generate_orders(): print(order)`}</code>
             </pre>
@@ -718,7 +718,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>The yield statement produces a value and suspends the generator's execution state.</p>
           <p>When the next value is requested, execution resumes.</p>
           <p>Difference between return and yield</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`return ends the function and supplies a result.`}</code>
             </pre>
@@ -731,7 +731,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">6.3 Processing large files with generators</h3>
           <p>Suppose we have a large CSV file containing millions of rows.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A generator can process each record:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import csv def read_orders(file_path): with open( file_path, "r", encoding="utf-8", newline="" ) as file: reader = csv.DictReader(file) for row in reader: yield row for order in read_orders("orders.csv"): print(order["order_id"])`}</code>
             </pre>
@@ -741,9 +741,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 7: Object-Oriented Programming (OOP) */"}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 7
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">OOP Pipeline Patterns</span>
@@ -767,7 +767,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>A class is a blueprint that defines the attributes and methods an object can have.</p>
           <p>An object is an instance created from a class.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`class Customer: def __init__(self, name, city): self.name = name self.city = city def display_details(self): print(self.name, self.city) customer1 = Customer("Rahul", "Pune") customer2 = Customer("Priya", "Mumbai") customer1.display_details() customer2.display_details()`}</code>
             </pre>
@@ -775,7 +775,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Output:</h4>
           <p>Rahul Pune Priya Mumbai</p>
           <p>Understanding each component</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`class Customer`}</code>
             </pre>
@@ -795,7 +795,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Attributes represent an object's data.</p>
           <p>Methods represent its behavior.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Consider a data extraction component:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`class DataExtractor: def __init__(self, source_name): self.source_name = source_name def extract(self): print(f"Extracting from {self.source_name}") extractor = DataExtractor("PostgreSQL") extractor.extract()`}</code>
             </pre>
@@ -806,7 +806,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">7.3 Instance attributes and class attributes</h3>
           <p>Instance attributes belong to individual objects.</p>
           <p>Class attributes are shared through the class unless an instance overrides them.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`class Pipeline: platform = "Python Data Platform" def __init__(self, name): self.name = name pipeline1 = Pipeline("Sales Pipeline") pipeline2 = Pipeline("Customer Pipeline") print(pipeline1.platform) print(pipeline2.platform) print(pipeline1.name) print(pipeline2.name)`}</code>
             </pre>
@@ -836,7 +836,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>__exit__()</p>
           <p>Support context manager cleanup</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">For example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`class Dataset: def __init__(self, name, row_count): self.name = name self.row_count = row_count def __repr__(self): return ( f"Dataset(name={self.name!r}, " f"row_count={self.row_count})" ) dataset = Dataset("orders", 10000) print(dataset)`}</code>
             </pre>
@@ -851,7 +851,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>A. Encapsulation</p>
           <p>Encapsulation means organizing data and related behavior together and controlling how internal state is accessed or modified.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`class BankAccount: def __init__(self, balance): self.__balance = balance def deposit(self, amount): if amount <= 0: raise ValueError("Amount must be positive") self.__balance += amount def get_balance(self): return self.__balance account = BankAccount(10000) account.deposit(5000) print(account.get_balance())`}</code>
             </pre>
@@ -863,7 +863,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>B. Inheritance</p>
           <p>Inheritance allows one class to derive behavior from another class.</p>
           <p>Consider a general data source and two specialized sources.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`class DataSource: def __init__(self, source_name): self.source_name = source_name def connect(self): print(f"Connecting to {self.source_name}") class DatabaseSource(DataSource): def extract(self): print("Extracting database records") class APIDataSource(DataSource): def extract(self): print("Extracting API records") database = DatabaseSource("PostgreSQL") api = APIDataSource("Payment API") database.connect() database.extract() api.connect() api.extract()`}</code>
             </pre>
@@ -871,7 +871,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Both child classes reuse the parent class's connection behavior but implement their own extraction behavior.</p>
           <p>C. Polymorphism</p>
           <p>Polymorphism allows different objects to respond to the same method interface in their own ways.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`class CSVExtractor: def extract(self): print("Reading CSV data") class JSONExtractor: def extract(self): print("Reading JSON data") class XMLExtractor: def extract(self): print("Reading XML data") extractors = [ CSVExtractor(), JSONExtractor(), XMLExtractor() ] for extractor in extractors: extractor.extract()`}</code>
             </pre>
@@ -882,7 +882,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>D. Abstraction</p>
           <p>Abstraction exposes essential functionality while hiding implementation details.</p>
           <p>Python supports abstraction through the abc module.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`from abc import ABC, abstractmethod class Extractor(ABC): @abstractmethod def extract(self): pass class CSVExtractor(Extractor): def extract(self): print("Extracting CSV data") extractor = CSVExtractor() extractor.extract()`}</code>
             </pre>
@@ -896,9 +896,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 8: Exception Handling and Custom Exceptions */"}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 8
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Defensive Engineering</span>
@@ -951,7 +951,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">8.2 try and except</h3>
           <p>The try block contains code that may raise an exception.</p>
           <p>The except block handles matching exceptions.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`try: amount = int("invalid") except ValueError: print("Invalid amount received")`}</code>
             </pre>
@@ -959,7 +959,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Output:</h4>
           <p>Invalid amount received</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">8.3 Handling multiple exceptions</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`try: amount = float("invalid") result = 1000 / amount except ValueError: print("Amount conversion failed") except ZeroDivisionError: print("Division by zero is not allowed")`}</code>
             </pre>
@@ -968,7 +968,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">8.4 else and finally</h3>
           <p>The else block runs when the try block completes without an exception.</p>
           <p>The finally block runs when control leaves the try statement, whether or not an exception occurred.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`try: amount = float("5000") except ValueError: print("Invalid data") else: print("Successfully processed:", amount) finally: print("Processing operation finished")`}</code>
             </pre>
@@ -976,7 +976,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>finally is useful for cleanup operations, although context managers are often better for file and connection resource management.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">8.5 Raising exceptions</h3>
           <p>Use raise when your application identifies an invalid condition.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def validate_amount(amount): if amount <= 0: raise ValueError( "Transaction amount must be positive" ) return amount`}</code>
             </pre>
@@ -993,13 +993,13 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Failed transformation.</p>
           <p>Failed loading.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create custom exceptions:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`class PipelineError(Exception): """Base exception for pipeline errors.""" class ExtractionError(PipelineError): """Raised when data extraction fails.""" class ValidationError(PipelineError): """Raised when incoming data is invalid.""" class LoadingError(PipelineError): """Raised when data loading fails."""`}</code>
             </pre>
           </div>
           <p>Now the application can raise meaningful exceptions.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def extract_data(source): if source is None: raise ExtractionError( "Data source is not configured" ) return "Data extracted successfully" try: result = extract_data(None) except ExtractionError as error: print(f"Extraction failed: {error}")`}</code>
             </pre>
@@ -1022,14 +1022,14 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Record failure and investigate</p>
           <p>Never use a broad exception handler that silently hides every problem.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Bad example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`try: process_data() except: pass`}</code>
             </pre>
           </div>
           <p>This makes failures invisible.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A better approach:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`try: process_data() except ValueError: logger.exception("Invalid input data") raise except ConnectionError: logger.exception("Source connection failed") raise`}</code>
             </pre>
@@ -1038,7 +1038,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">8.8 Retry with exponential backoff</h3>
           <p>Many external services temporarily fail.</p>
           <p>Instead of retrying immediately in a tight loop, introduce increasing delays.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import time def retry_operation(operation, max_attempts=3): for attempt in range(max_attempts): try: return operation() except ConnectionError: if attempt == max_attempts - 1: raise delay = 2 ** attempt print(f"Retrying after {delay} seconds") time.sleep(delay)`}</code>
             </pre>
@@ -1053,9 +1053,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 9: File Handling and File Processing */"}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 9
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">File I/O & Buffering</span>
@@ -1110,7 +1110,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>with open("output.txt", "a", encoding="utf-8") as file: file.write("Additional records\n")</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">9.5 Working with file paths</h3>
           <p>Use pathlib rather than manually constructing operating-system-specific paths.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`from pathlib import Path data_directory = Path("data") input_file = data_directory / "orders.csv" if input_file.exists(): print("File found:", input_file) else: print("File missing")`}</code>
             </pre>
@@ -1121,9 +1121,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 10: Working with CSV, JSON, and XML */"}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Data Serialization</span>
@@ -1145,7 +1145,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Analytics datasets.</p>
           <p>Reading CSV using Python</p>
           <p>Python provides the built-in csv module.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import csv with open( "orders.csv", "r", encoding="utf-8", newline="" ) as file: reader = csv.DictReader(file) for row in reader: print(row)`}</code>
             </pre>
@@ -1155,7 +1155,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Notice that the values are initially strings.</p>
           <p>You must convert them into the required data types.</p>
           <p>Writing CSV</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import csv orders = [ { "order_id": 101, "customer": "Rahul", "amount": 2000 }, { "order_id": 102, "customer": "Priya", "amount": 3000 } ] with open( "output.csv", "w", encoding="utf-8", newline="" ) as file: writer = csv.DictWriter( file, fieldnames=[ "order_id", "customer", "amount" ] ) writer.writeheader() writer.writerows(orders)`}</code>
             </pre>
@@ -1174,13 +1174,13 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Null values.</p>
           <p>Reading JSON</p>
           <p>Python has a built-in json module.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import json with open( "orders.json", "r", encoding="utf-8" ) as file: data = json.load(file) print(data["order_id"]) print(data["customer"]["name"])`}</code>
             </pre>
           </div>
           <p>Converting JSON text into Python objects</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import json json_data = '{"order_id":101,"amount":2500}' data = json.loads(json_data) print(data["amount"])`}</code>
             </pre>
@@ -1197,7 +1197,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>json.dumps()</p>
           <p>Converts Python objects to JSON text</p>
           <p>Writing JSON</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import json order = { "order_id": 101, "amount": 2500, "status": "SUCCESS" } with open( "output.json", "w", encoding="utf-8" ) as file: json.dump( order, file, indent=4 )`}</code>
             </pre>
@@ -1230,13 +1230,13 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>SOAP-based web services.</p>
           <p>Reading XML using ElementTree</p>
           <p>Python provides the xml.etree.ElementTree module.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import xml.etree.ElementTree as ET tree = ET.parse("orders.xml") root = tree.getroot() for order in root.findall("order"): order_id = order.findtext("order_id") customer = order.findtext("customer") amount = order.findtext("amount") print(order_id, customer, amount)`}</code>
             </pre>
           </div>
           <p>Creating XML</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import xml.etree.ElementTree as ET root = ET.Element("orders") order = ET.SubElement(root, "order") ET.SubElement(order, "order_id").text = "101" ET.SubElement(order, "customer").text = "Rahul" ET.SubElement(order, "amount").text = "2500" tree = ET.ElementTree(root) tree.write( "output.xml", encoding="utf-8", xml_declaration=True )`}</code>
             </pre>
@@ -1270,9 +1270,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 11: Python Iterators and Generators for Large Datasets */"}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Streaming Iterators</span>
@@ -1305,7 +1305,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>1000 2000 3000</p>
           <p>Calling next() again after the values are exhausted raises StopIteration.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">11.3 Creating a custom iterator</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`class OrderIterator: def __init__(self, orders): self.orders = orders self.index = 0 def __iter__(self): return self def __next__(self): if self.index >= len(self.orders): raise StopIteration order = self.orders[self.index] self.index += 1 return order orders = [101, 102, 103] iterator = OrderIterator(orders) for order in iterator: print(order)`}</code>
             </pre>
@@ -1322,7 +1322,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">11.5 Chunk processing</h3>
           <p>Sometimes pipelines need to process a fixed number of records at a time.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import csv def read_csv_in_batches(file_path, batch_size=1000): with open( file_path, "r", encoding="utf-8", newline="" ) as file: reader = csv.DictReader(file) batch = [] for row in reader: batch.append(row) if len(batch) == batch_size: yield batch batch = [] if batch: yield batch`}</code>
             </pre>
@@ -1364,9 +1364,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 12: Regular Expressions (Regex) */"}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Pattern Matching</span>
@@ -1386,7 +1386,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Structured text fields.</p>
           <p>Python provides the re module.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">12.1 Basic matching</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import re text = "Order ID: 10245" match = re.search(r"\d+", text) if match: print(match.group())`}</code>
             </pre>
@@ -1429,7 +1429,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Capturing group</p>
           <p>Use raw strings, such as r"\d+", to make backslash patterns easier to read.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">12.3 Extracting email addresses</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import re text = """ Contact: rahul@example.com Support: support@company.in Invalid: rahul@ """ pattern = r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" emails = re.findall(pattern, text) print(emails)`}</code>
             </pre>
@@ -1438,13 +1438,13 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>['rahul@example.com', 'support@company.in']</p>
           <p>This is useful for basic extraction, but regex alone does not prove that an email address is deliverable or belongs to a real user.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">12.4 Extracting transaction IDs from logs</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import re log = """ Payment completed. Transaction ID: TXN-2026-1001 Transaction ID: TXN-2026-1002 """ pattern = r"TXN-\d{4}-\d+" transaction_ids = re.findall(pattern, log) print(transaction_ids)`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">12.5 Replacing text</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import re phone = "987-654-3210" cleaned_phone = re.sub( r"\D", "", phone ) print(cleaned_phone)`}</code>
             </pre>
@@ -1463,9 +1463,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 13: Virtual Environments and Package Management */"}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Packaging & Environments</span>
@@ -1493,7 +1493,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create a project:</h4>
           <p>mkdir data-engineering cd data-engineering</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create the environment:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python -m venv .venv`}</code>
             </pre>
@@ -1506,13 +1506,13 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>deactivate</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">13.3 Installing packages</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Use pip:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python -m pip install pandas requests sqlalchemy pytest`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Check installed packages:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python -m pip list`}</code>
             </pre>
@@ -1520,7 +1520,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">13.4 requirements.txt</h3>
           <p>A requirements file records dependencies for a project.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Generate one:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python -m pip freeze > requirements.txt`}</code>
             </pre>
@@ -1528,7 +1528,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">The file might contain:</h4>
           <p>pandas==... requests==... SQLAlchemy==... pytest==...</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Install dependencies on another machine:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python -m pip install -r requirements.txt`}</code>
             </pre>
@@ -1541,9 +1541,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 14: Python Logging and Configuration Management */"}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Telemetry & Observability</span>
@@ -1564,7 +1564,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">14.1 What is logging?</h3>
           <p>Logging records information about an application's execution.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import logging logging.basicConfig( level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s" ) logging.info("Pipeline started") logging.warning("Missing records detected") logging.error("Database connection failed")`}</code>
             </pre>
@@ -1583,13 +1583,13 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>CRITICAL</p>
           <p>Severe failure affecting the application</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import logging logger = logging.getLogger(__name__) logger.debug("Debugging information") logger.info("Records extracted successfully") logger.warning("Some rows were rejected") logger.error("Database insert failed") logger.critical("Pipeline cannot continue")`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">14.3 Logging to a file</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import logging logging.basicConfig( filename="pipeline.log", level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s" ) logging.info("Data extraction started") logging.info("Data extraction completed")`}</code>
             </pre>
@@ -1597,7 +1597,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>A pipeline can maintain historical execution logs for debugging and auditing.</p>
           <p>For larger production applications, configure handlers explicitly, including console and rotating file handlers where appropriate.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">14.4 Why use logging instead of print?</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`print()`}</code>
             </pre>
@@ -1620,7 +1620,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Avoid hardcoding these settings inside multiple Python files.</p>
           <p>Instead, load them from configuration files or environment variables.</p>
           <p>Example using environment variables</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import os API_URL = os.getenv("API_URL") DATABASE_HOST = os.getenv("DATABASE_HOST") BATCH_SIZE = int(os.getenv("BATCH_SIZE", "1000")) if not API_URL: raise ValueError("API_URL is not configured")`}</code>
             </pre>
@@ -1629,13 +1629,13 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
           <p>API_URL=https://api.example.com/orders DATABASE_HOST=localhost BATCH_SIZE=1000</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Install:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python -m pip install python-dotenv`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Read it:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`from dotenv import load_dotenv import os load_dotenv() api_url = os.getenv("API_URL")`}</code>
             </pre>
@@ -1644,9 +1644,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 15: API Integration Using Python */"}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Network Ingestion</span>
@@ -1713,14 +1713,14 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Gateway timeout</p>
           <p>Data Engineers should distinguish temporary failures from permanent request errors.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">15.4 Install Requests</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python -m pip install requests`}</code>
             </pre>
           </div>
           <p>Requests is a popular Python library for HTTP communication.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">15.5 Sending a GET request</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import requests url = "https://api.example.com/orders" response = requests.get( url, timeout=15 ) response.raise_for_status() data = response.json() print(data)`}</code>
             </pre>
@@ -1734,7 +1734,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Validate the returned data.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">15.6 Sending query parameters</h3>
           <p>Many APIs support pagination and filtering through query parameters.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import requests url = "https://api.example.com/orders" params = { "page": 1, "limit": 100, "status": "SUCCESS" } response = requests.get( url, params=params, timeout=15 ) response.raise_for_status() data = response.json()`}</code>
             </pre>
@@ -1742,7 +1742,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">15.7 Authentication</h3>
           <p>Some APIs require authentication.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A token may be passed through an HTTP header:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import os import requests token = os.getenv("API_TOKEN") if not token: raise ValueError("API_TOKEN is missing") headers = { "Authorization": f"Bearer {token}" } response = requests.get( "https://api.example.com/orders", headers=headers, timeout=15 ) response.raise_for_status()`}</code>
             </pre>
@@ -1754,7 +1754,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
           <p>Page 1: Orders 1–100 Page 2: Orders 101–200 Page 3: Orders 201–300</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A simplified page-based implementation:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import requests def fetch_all_orders(base_url): page = 1 all_orders = [] while True: response = requests.get( base_url, params={ "page": page, "limit": 100 }, timeout=15 ) response.raise_for_status() payload = response.json() orders = payload.get("orders", []) if not orders: break all_orders.extend(orders) page += 1 return all_orders`}</code>
             </pre>
@@ -1772,7 +1772,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Avoid sending uncontrolled requests.</p>
           <p>Preserve ingestion progress.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">15.10 Building an API ingestion component</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import requests class APIExtractor: def __init__(self, base_url, token=None): self.base_url = base_url self.session = requests.Session() if token: self.session.headers.update({ "Authorization": f"Bearer {token}" }) def extract(self, params=None): response = self.session.get( self.base_url, params=params, timeout=15 ) response.raise_for_status() return response.json()`}</code>
             </pre>
@@ -1782,9 +1782,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 16: Database Connectivity Using Python */"}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">RDBMS & ORM</span>
@@ -1812,14 +1812,14 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">16.2 Connecting to SQLite</h3>
           <p>SQLite is useful for learning because it can store a database in a local file.</p>
           <p>It is included in Python's standard library.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import sqlite3 connection = sqlite3.connect("sales.db") cursor = connection.cursor() cursor.execute(""" CREATE TABLE IF NOT EXISTS orders ( order_id INTEGER PRIMARY KEY, customer TEXT, amount REAL ) """) connection.commit() connection.close()`}</code>
             </pre>
           </div>
           <p>This creates a local database file and an orders table.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">16.3 Inserting records</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import sqlite3 connection = sqlite3.connect("sales.db") cursor = connection.cursor() orders = [ (101, "Rahul", 2000), (102, "Priya", 3000), (103, "Amit", 1500) ] cursor.executemany( """ INSERT OR IGNORE INTO orders (order_id, customer, amount) VALUES (?, ?, ?) """, orders ) connection.commit() connection.close()`}</code>
             </pre>
@@ -1827,20 +1827,20 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Using parameterized SQL keeps values separate from the SQL statement.</p>
           <p>This is important for preventing SQL injection.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">16.4 Reading records</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import sqlite3 connection = sqlite3.connect("sales.db") cursor = connection.cursor() cursor.execute(""" SELECT order_id, customer, amount FROM orders """) records = cursor.fetchall() for record in records: print(record) connection.close()`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">16.5 Updating records</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import sqlite3 connection = sqlite3.connect("sales.db") cursor = connection.cursor() cursor.execute( """ UPDATE orders SET amount = ? WHERE order_id = ? """, (2500, 101) ) connection.commit() connection.close()`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">16.6 Using transactions</h3>
           <p>A transaction groups related database operations into a unit of work.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import sqlite3 connection = sqlite3.connect("sales.db") try: cursor = connection.cursor() cursor.execute( """ UPDATE orders SET amount = ? WHERE order_id = ? """, (4000, 102) ) connection.commit() except sqlite3.DatabaseError: connection.rollback() raise finally: connection.close()`}</code>
             </pre>
@@ -1851,13 +1851,13 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>SQLAlchemy is a popular Python SQL toolkit and Object Relational Mapper (ORM).</p>
           <p>It provides a higher-level interface for database connections and SQL execution.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Install:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python -m pip install sqlalchemy`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example using SQLite:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`from sqlalchemy import create_engine, text engine = create_engine("sqlite:///sales.db") with engine.connect() as connection: result = connection.execute( text("SELECT * FROM orders") ) for row in result: print(row)`}</code>
             </pre>
@@ -1879,15 +1879,15 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">External API</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Python Extraction</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Data Validation</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Transformation</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">SQLAlchemy</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">PostgreSQL</span>
             </div>
           </div>
@@ -1906,9 +1906,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 17: Data Manipulation Using Pandas and Polars */"}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Vectorized Engines</span>
@@ -1946,19 +1946,19 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">17.2 Pandas introduction</h3>
           <p>Pandas is a widely used Python library for data manipulation and analysis.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Install:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python -m pip install pandas`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Import:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import pandas as pd`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">17.3 Creating a DataFrame</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import pandas as pd data = { "order_id": [101, 102, 103], "customer": ["Rahul", "Priya", "Amit"], "amount": [2000, 3000, 1500] } df = pd.DataFrame(data) print(df)`}</code>
             </pre>
@@ -1966,7 +1966,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Output:</h4>
           <p>order_id customer amount 0 101 Rahul 2000 1 102 Priya 3000 2 103 Amit 1500</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">17.4 Reading CSV files</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import pandas as pd df = pd.read_csv("orders.csv") print(df.head())`}</code>
             </pre>
@@ -1976,13 +1976,13 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>df.tail() df.shape df.columns df.dtypes df.info() df.describe()</p>
           <p>These help inspect incoming data before transformation.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">17.5 Selecting columns</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`df["customer"]`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Select multiple columns:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`df[["order_id", "amount"]]`}</code>
             </pre>
@@ -1990,7 +1990,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">17.6 Filtering records</h3>
           <p>high_value_orders = df[ df["amount"] &gt; 2000 ] print(high_value_orders)</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">17.7 Adding new columns</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`df["tax"] = df["amount"] * 0.18 df["total_amount"] = ( df["amount"] + df["tax"] )`}</code>
             </pre>
@@ -2001,17 +2001,17 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Remove rows with missing values:</h4>
           <p>df.dropna()</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Fill missing values:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`df["amount"] = df["amount"].fillna(0)`}</code>
             </pre>
           </div>
-          <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4 text-xs sm:text-sm text-orange-950 leading-relaxed my-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs sm:text-sm text-[#111111] leading-relaxed my-4">
             Important: filling a missing value with zero is a business decision, not a universal cleaning rule.
           </div>
           <p>For example, a missing order amount should not automatically be treated as a zero-value order.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">17.9 Removing duplicates</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`df = df.drop_duplicates( subset=["order_id"] )`}</code>
             </pre>
@@ -2031,7 +2031,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>This combines customer and order information using the shared identifier.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">17.12 Reading large files in chunks</h3>
           <p>Pandas supports chunked CSV processing.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import pandas as pd for chunk in pd.read_csv( "large_orders.csv", chunksize=10000 ): processed = chunk[ chunk["amount"] > 0 ] print(len(processed))`}</code>
             </pre>
@@ -2047,25 +2047,25 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Lazy query execution.</p>
           <p>CSV, Parquet, and other file integrations.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Install:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python -m pip install polars`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Import:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import polars as pl`}</code>
             </pre>
           </div>
           <p>Creating a DataFrame</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import polars as pl df = pl.DataFrame({ "order_id": [101, 102, 103], "customer": ["Rahul", "Priya", "Amit"], "amount": [2000, 3000, 1500] }) print(df)`}</code>
             </pre>
           </div>
           <p>Reading CSV</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`df = pl.read_csv("orders.csv") print(df.head())`}</code>
             </pre>
@@ -2075,7 +2075,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Selecting columns</p>
           <p>result = df.select( ["order_id", "amount"] )</p>
           <p>Creating a new column</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`df = df.with_columns( ( pl.col("amount") * 0.18 ).alias("tax") )`}</code>
             </pre>
@@ -2086,7 +2086,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>An important Polars capability is lazy execution.</p>
           <p>Instead of executing every operation immediately, the engine can construct a query plan and optimize it before collecting the results.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import polars as pl result = ( pl.scan_csv("large_orders.csv") .filter(pl.col("amount") > 1000) .group_by("customer") .agg( pl.col("amount").sum().alias("revenue") ) .collect() )`}</code>
             </pre>
@@ -2133,9 +2133,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 18: Unit Testing Using Pytest */"}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Automated QA</span>
@@ -2162,7 +2162,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">18.2 What is unit testing?</h3>
           <p>Unit testing verifies a small individual component, such as a function or method, independently.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def calculate_total(price, quantity): return price * quantity`}</code>
             </pre>
@@ -2173,7 +2173,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">18.3 What is Pytest?</h3>
           <p>Pytest is a Python testing framework used to write and execute automated tests.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Install:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python -m pip install pytest`}</code>
             </pre>
@@ -2182,19 +2182,19 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Project structure:</h4>
           <p>python_project/ │ ├── calculation.py │ └── tests/ └── test_calculation.py</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">calculation.py:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def calculate_total(price, quantity): return price * quantity`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">tests/test_calculation.py:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`from calculation import calculate_total def test_calculate_total(): result = calculate_total(100, 2) assert result == 200`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Run:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python -m pytest`}</code>
             </pre>
@@ -2203,14 +2203,14 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>1 passed</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">18.5 Understanding assert</h3>
           <p>The assert statement verifies whether a condition is true.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`assert calculate_total(100, 2) == 200`}</code>
             </pre>
           </div>
           <p>If the expression is false, the test fails.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">18.6 Testing different inputs</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`from calculation import calculate_total def test_small_order(): assert calculate_total(100, 2) == 200 def test_large_order(): assert calculate_total(1000, 5) == 5000 def test_zero_quantity(): assert calculate_total(500, 0) == 0`}</code>
             </pre>
@@ -2218,13 +2218,13 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>A good test suite covers more than just normal input.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">18.7 Testing exceptions</h3>
           <p>Suppose you want to reject negative prices.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def calculate_total(price, quantity): if price < 0: raise ValueError("Price cannot be negative") if quantity < 0: raise ValueError("Quantity cannot be negative") return price * quantity`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Test:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import pytest from calculation import calculate_total def test_negative_price(): with pytest.raises(ValueError): calculate_total(-100, 2) def test_negative_quantity(): with pytest.raises(ValueError): calculate_total(100, -2)`}</code>
             </pre>
@@ -2232,7 +2232,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Pytest verifies that the expected exception is raised.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">18.8 Parameterized testing</h3>
           <p>When the same test needs to run with multiple inputs, use pytest.mark.parametrize.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import pytest from calculation import calculate_total @pytest.mark.parametrize( "price, quantity, expected", [ (100, 2, 200), (500, 3, 1500), (1000, 1, 1000), (0, 5, 0) ] ) def test_calculate_total( price, quantity, expected ): assert calculate_total( price, quantity ) == expected`}</code>
             </pre>
@@ -2241,13 +2241,13 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">18.9 Testing data transformations</h3>
           <p>Suppose a pipeline removes invalid records.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">transformation.py:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def clean_orders(orders): return [ order for order in orders if ( order.get("order_id") is not None and order.get("amount", 0) > 0 ) ]`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Test:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`from transformation import clean_orders def test_clean_orders(): orders = [ {"order_id": 1, "amount": 1000}, {"order_id": 2, "amount": -500}, {"order_id": None, "amount": 2000}, {"order_id": 3, "amount": 500} ] result = clean_orders(orders) assert len(result) == 2 assert result == [ {"order_id": 1, "amount": 1000}, {"order_id": 3, "amount": 500} ]`}</code>
             </pre>
@@ -2277,13 +2277,13 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">API</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Extraction</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Validation</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Transformation</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Database</span>
             </div>
           </div>
@@ -2297,9 +2297,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 19: Writing Production-Quality Python Code */"}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Production Standards</span>
@@ -2323,13 +2323,13 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>PEP 8 is the Python style guide.</p>
           <p>It provides recommendations for writing consistent Python code.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example of poorly structured code:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def calc(a,b): x=a*b return x`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Improved code:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def calculate_total(price, quantity): """Calculate the total order amount.""" total = price * quantity return total`}</code>
             </pre>
@@ -2343,7 +2343,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Docstrings for important functions.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">19.2 Type hints</h3>
           <p>Type hints make expected data structures and function behavior clearer.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def calculate_revenue( price: float, quantity: int ) -> float: return price * quantity`}</code>
             </pre>
@@ -2357,7 +2357,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Iterator</p>
           <p>Iterable</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`from typing import Iterator def generate_orders() -> Iterator[dict]: for order_id in range(1, 4): yield { "order_id": order_id, "amount": order_id * 100 }`}</code>
             </pre>
@@ -2366,7 +2366,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">19.3 Separation of concerns</h3>
           <p>Each component should have a clear responsibility.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Bad architecture:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`def process_everything(): # Read files # Connect database # Call API # Clean records # Calculate revenue # Insert into database # Generate logs # Send alerts pass`}</code>
             </pre>
@@ -2378,7 +2378,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Bad example:</h4>
           <p>database_host = "production-db.company.com" password = "mypassword123"</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Better:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import os database_host = os.getenv("DATABASE_HOST") database_password = os.getenv("DATABASE_PASSWORD")`}</code>
             </pre>
@@ -2400,7 +2400,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Processing checkpoints.</p>
           <p>Deduplication.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example using SQLite:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`INSERT INTO orders ( order_id, customer, amount ) VALUES ( 101, 'Rahul', 2500 ) ON CONFLICT(order_id) DO UPDATE SET customer = excluded.customer, amount = excluded.amount;`}</code>
             </pre>
@@ -2411,7 +2411,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Suppose your pipeline must update two related database tables.</p>
           <p>If the first update succeeds but the second fails, the database could become inconsistent.</p>
           <p>Transactions help maintain consistency.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`try: connection.execute(update_customer) connection.execute(update_order) connection.commit() except Exception: connection.rollback() raise`}</code>
             </pre>
@@ -2465,17 +2465,17 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Create feature branch</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Write Python code</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Add automated tests</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Run linting and type checks</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Create pull request</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Code review</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Merge and deploy</span>
             </div>
           </div>
@@ -2512,9 +2512,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 20: Complete Practical Project — Build a Python Data Engineering Pipeline */"}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 20
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Capstone Project</span>
@@ -2542,27 +2542,27 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Logs execution details.</p>
           <p>Runs automated tests.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.1 Project architecture</h3>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>medium.com</span></div>
-            <a href="https://medium.com/%40nigadepriyanka/a-production-ready-etl-pipeline-pattern-using-car-inventory-as-an-example-76e910b824ee?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://medium.com/%40nigadepriyanka/a-production-ready-etl-pipeline-pattern-using-car-inventory-as-an-example-76e910b824ee?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <div className="my-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">orders.csv</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Python Extractor</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Data Validation | +-----+-----+ |</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">v Valid Data Rejected Data |</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">v Transformation Error Report</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Revenue Calculation</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">SQLite DB</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Revenue Report</span>
             </div>
           </div>
@@ -2573,7 +2573,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>order_id,customer_id,product,quantity,price,status 101,1,Laptop,1,50000,SUCCESS 102,2,Mobile,2,20000,SUCCESS 103,3,Keyboard,3,1000,SUCCESS 104,1,Mouse,2,500,FAILED 105,2,Monitor,1,12000,SUCCESS 106,3,Headphones,2,1500,SUCCESS</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.4 Configure the project</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create config.py:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`from pathlib import Path BASE_DIR = Path(__file__).resolve().parent INPUT_FILE = BASE_DIR / "data" / "orders.csv" OUTPUT_DIR = BASE_DIR / "output" LOG_DIR = BASE_DIR / "logs" DATABASE_FILE = BASE_DIR / "sales.db"`}</code>
             </pre>
@@ -2581,7 +2581,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Centralized configuration makes file locations easier to manage.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.5 Build the extractor</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create src/extractor.py:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import csv import logging logger = logging.getLogger(__name__) def extract_orders(file_path): logger.info("Starting order extraction") records = [] try: with open( file_path, "r", encoding="utf-8", newline="" ) as file: reader = csv.DictReader(file) required_columns = { "order_id", "customer_id", "product", "quantity", "price", "status" } if reader.fieldnames is None: raise ValueError("CSV header is missing") missing = required_columns - set( reader.fieldnames ) if missing: raise ValueError( f"Missing columns: {sorted(missing)}" ) for row in reader: records.append(row) except OSError: logger.exception("Failed to read input file") raise logger.info( "Extracted %s rows", len(records) ) return records`}</code>
             </pre>
@@ -2589,7 +2589,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>This component is responsible only for extracting records.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.6 Build the validator</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create src/validator.py:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import logging logger = logging.getLogger(__name__) def validate_orders(records): valid_records = [] rejected_records = [] seen_order_ids = set() allowed_statuses = { "SUCCESS", "FAILED", "PENDING" } for row_number, record in enumerate( records, start=2 ): try: order_id = int(record["order_id"]) customer_id = int(record["customer_id"]) quantity = int(record["quantity"]) price = float(record["price"]) product = record["product"].strip() status = record["status"].strip().upper() if order_id <= 0: raise ValueError("Invalid order ID") if customer_id <= 0: raise ValueError("Invalid customer ID") if quantity <= 0: raise ValueError("Invalid quantity") if price < 0: raise ValueError("Negative price") if not product: raise ValueError("Product is missing") if status not in allowed_statuses: raise ValueError("Invalid status") if order_id in seen_order_ids: raise ValueError("Duplicate order ID") seen_order_ids.add(order_id) valid_records.append({ "order_id": order_id, "customer_id": customer_id, "product": product, "quantity": quantity, "price": price, "status": status }) except (KeyError, TypeError, ValueError) as error: rejected_records.append({ "row_number": row_number, "record": record, "reason": str(error) }) logger.info( "Valid records: %s | Rejected records: %s", len(valid_records), len(rejected_records) ) return valid_records, rejected_records`}</code>
             </pre>
@@ -2602,7 +2602,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>For a production implementation, duplicate detection may need to happen across previously processed files as well, not just within the current batch.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.7 Build the transformer</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create src/transformer.py:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import logging logger = logging.getLogger(__name__) def transform_orders(records): transformed_records = [] for record in records: if record["status"] != "SUCCESS": continue total_amount = ( record["quantity"] * record["price"] ) transformed_records.append({ **record, "total_amount": total_amount }) logger.info( "Transformed %s successful orders", len(transformed_records) ) return transformed_records`}</code>
             </pre>
@@ -2610,7 +2610,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>This component calculates the total value and excludes unsuccessful payments from the successful sales dataset.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.8 Build the database loader</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create src/loader.py:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import sqlite3 import logging logger = logging.getLogger(__name__) def load_orders(records, database_file): logger.info("Starting database loading") with sqlite3.connect(database_file) as connection: connection.execute(""" CREATE TABLE IF NOT EXISTS orders ( order_id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL, product TEXT NOT NULL, quantity INTEGER NOT NULL, price REAL NOT NULL, status TEXT NOT NULL, total_amount REAL NOT NULL ) """) connection.executemany( """ INSERT INTO orders ( order_id, customer_id, product, quantity, price, status, total_amount ) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(order_id) DO UPDATE SET customer_id = excluded.customer_id, product = excluded.product, quantity = excluded.quantity, price = excluded.price, status = excluded.status, total_amount = excluded.total_amount """, [ ( record["order_id"], record["customer_id"], record["product"], record["quantity"], record["price"], record["status"], record["total_amount"] ) for record in records ] ) logger.info( "Loaded %s records", len(records) )`}</code>
             </pre>
@@ -2624,21 +2624,21 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>In this demonstration, each batch is loaded into one SQLite transaction through the connection context manager.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.9 Build the pipeline orchestrator</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create src/pipeline.py:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import csv import logging from src.extractor import extract_orders from src.validator import validate_orders from src.transformer import transform_orders from src.loader import load_orders logger = logging.getLogger(__name__) def save_rejected_records(records, output_file): with open( output_file, "w", encoding="utf-8", newline="" ) as file: writer = csv.DictWriter( file, fieldnames=[ "row_number", "reason", "record" ] ) writer.writeheader() for item in records: writer.writerow({ "row_number": item["row_number"], "reason": item["reason"], "record": str(item["record"]) }) def run_pipeline( input_file, database_file, output_directory ): logger.info("Pipeline execution started") raw_records = extract_orders(input_file) valid_records, rejected_records = ( validate_orders(raw_records) ) transformed_records = transform_orders( valid_records ) load_orders( transformed_records, database_file ) output_directory.mkdir( parents=True, exist_ok=True ) rejected_file = ( output_directory / "rejected_orders.csv" ) save_rejected_records( rejected_records, rejected_file ) logger.info("Pipeline execution completed") return { "extracted": len(raw_records), "valid": len(valid_records), "rejected": len(rejected_records), "loaded": len(transformed_records) }`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.10 Create the application entry point</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create main.py:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import logging from config import ( INPUT_FILE, OUTPUT_DIR, DATABASE_FILE, LOG_DIR ) from src.pipeline import run_pipeline def main(): LOG_DIR.mkdir( parents=True, exist_ok=True ) logging.basicConfig( filename=LOG_DIR / "pipeline.log", level=logging.INFO, format=( "%(asctime)s | " "%(levelname)s | " "%(name)s | " "%(message)s" ) ) logger = logging.getLogger(__name__) try: result = run_pipeline( INPUT_FILE, DATABASE_FILE, OUTPUT_DIR ) print("Pipeline completed") print(result) except Exception: logger.exception("Pipeline failed") raise if __name__ == "__main__": main()`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.11 Execute the project</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Activate your virtual environment and run:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python main.py`}</code>
             </pre>
@@ -2675,9 +2675,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 21: Advanced Engineering Practices to Explore */"}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Advanced Patterns</span>
@@ -2702,7 +2702,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>Retry behavior.</p>
           <p>Caching.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import time def measure_time(function): def wrapper(*args, **kwargs): start = time.perf_counter() result = function(*args, **kwargs) elapsed = time.perf_counter() - start print( f"Execution time: {elapsed:.4f} seconds" ) return result return wrapper @measure_time def process_data(): total = sum(range(1_000_000)) return total process_data()`}</code>
             </pre>
@@ -2723,7 +2723,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>These methods can express transformations concisely, although readable comprehensions are often preferable.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">21.4 Dataclasses</h3>
           <p>Dataclasses help define classes intended primarily to store structured information.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`from dataclasses import dataclass @dataclass class Order: order_id: int customer_id: int amount: float order = Order( order_id=101, customer_id=25, amount=2500 ) print(order)`}</code>
             </pre>
@@ -2733,7 +2733,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">21.5 Working with timestamps</h3>
           <p>Data pipelines often process information from different time zones and sources.</p>
           <p>Python's datetime module is essential.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`from datetime import datetime, timezone current_time = datetime.now(timezone.utc) print(current_time)`}</code>
             </pre>
@@ -2748,7 +2748,7 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
           <p>cProfile</p>
           <p>tracemalloc</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`import time start = time.perf_counter() total = sum(range(1_000_000)) end = time.perf_counter() print(f"Elapsed: {end - start:.4f} seconds")`}</code>
             </pre>
@@ -2757,9 +2757,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 22: Practical Assignments and Independent Exercises */"}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Hands-on Assignments</span>
@@ -2854,19 +2854,19 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">External API</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Python Requests</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Raw JSON Data</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Validation</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Transformation</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Pandas/Polars</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">PostgreSQL</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Revenue Reports</span>
             </div>
           </div>
@@ -2874,9 +2874,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 23: Module Assessment — Test Your Python Knowledge */"}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Knowledge Assessment</span>
@@ -2967,9 +2967,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 24: Data Engineering Interview Questions */"}
-      <section id="section-24" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 24
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Interview Mastery</span>
@@ -3048,9 +3048,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 25: Recommended Learning Resources */"}
-      <section id="section-25" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-25" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 25
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Curated Resources</span>
@@ -3080,9 +3080,9 @@ print("Welcome to Data Engineering") name = "Rahul" course = "Python Programming
         </div>
       </section>
       {"/* SECTION 26: Module 2 — Final Revision and Key Takeaways */"}
-      <section id="section-26" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-26" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 26
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Module Revision</span>

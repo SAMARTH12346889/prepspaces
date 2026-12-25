@@ -410,9 +410,9 @@ return (
         </div>
 
         {/* Hero Section */}
-        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-8">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-semibold">
               <Cloud size={14} />
               <span>Advanced Architecture &amp; Cloud Engineering</span>
             </div>
@@ -434,19 +434,19 @@ return (
 
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#E5E5E5] text-xs font-mono">
-            <div className="bg-[#FAFAFA] p-3 rounded-2xl border border-[#E5E5E5]">
+            <div className="bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E5E5]">
               <span className="text-[#555555] block text-[11px]">DATA CENTER FABRIC</span>
               <span className="font-bold text-[#111111]">Leaf-Spine &amp; ECMP</span>
             </div>
-            <div className="bg-[#FAFAFA] p-3 rounded-2xl border border-[#E5E5E5]">
+            <div className="bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E5E5]">
               <span className="text-[#555555] block text-[11px]">OVERLAY ENCAPSULATION</span>
               <span className="font-bold text-[#111111]">VXLAN (24-bit VNI)</span>
             </div>
-            <div className="bg-[#FAFAFA] p-3 rounded-2xl border border-[#E5E5E5]">
+            <div className="bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E5E5]">
               <span className="text-[#555555] block text-[11px]">CLOUD VIRTUAL NETWORKS</span>
               <span className="font-bold text-[#111111]">3-Tier Multi-AZ VPC</span>
             </div>
-            <div className="bg-[#FAFAFA] p-3 rounded-2xl border border-[#E5E5E5]">
+            <div className="bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E5E5]">
               <span className="text-[#555555] block text-[11px]">SECURITY PARADIGM</span>
               <span className="font-bold text-[#C2410C]">NIST Zero Trust (ZTA)</span>
             </div>
@@ -470,7 +470,7 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? "bg-[#111111] text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -487,8 +487,8 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-8">
             {/* Section 16.1 & 16.2: Modern Enterprise & Architecture */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
-              <div className="flex items-center gap-2 text-orange-600 text-xs font-mono font-bold mb-2">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
+              <div className="flex items-center gap-2 text-[#C2410C] text-xs font-mono font-bold mb-2">
                 <Network size={16} />
                 <span>SECTION 16.1 — 16.2</span>
               </div>
@@ -500,7 +500,7 @@ return (
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h3 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
                     <Layers size={16} className="text-[#C2410C]" />
                     <span>Campus 3-Tier Hierarchical Design</span>
@@ -512,7 +512,7 @@ return (
                   </ul>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h3 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
                     <Globe size={16} className="text-[#C2410C]" />
                     <span>Branch Offices &amp; SD-WAN Edge</span>
@@ -526,24 +526,24 @@ return (
               </div>
 
               {/* Data Center Leaf-Spine */}
-              <div className="p-5 rounded-2xl bg-orange-50/50 border border-orange-200 mb-6">
+              <div className="p-5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] mb-6">
                 <h3 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
-                  <Server size={16} className="text-orange-600" />
+                  <Server size={16} className="text-[#C2410C]" />
                   <span>Data Center Leaf-Spine (Clos) Architecture</span>
                 </h3>
                 <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-3">
                   Traditional 3-tier tree designs suffer from STP link blocking and severe oversubscription for modern east-west server-to-server traffic (e.g., distributed databases, Hadoop/Spark, Kubernetes microservices).
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <div className="bg-white p-3 rounded-xl border border-orange-200">
+                  <div className="bg-white p-3 rounded-xl border border-[#E5E5E5]">
                     <span className="font-bold text-[#111111] block mb-1">Every Leaf Connects to Every Spine</span>
                     <span className="text-[#555555]">No leaf-to-leaf or spine-to-spine connections. East-west traffic is strictly 2 hops away.</span>
                   </div>
-                  <div className="bg-white p-3 rounded-xl border border-orange-200">
+                  <div className="bg-white p-3 rounded-xl border border-[#E5E5E5]">
                     <span className="font-bold text-[#111111] block mb-1">Non-Blocking ECMP Fabric</span>
                     <span className="text-[#555555]">Equal-Cost Multi-Path distributes flows across all spines simultaneously. STP is completely disabled.</span>
                   </div>
-                  <div className="bg-white p-3 rounded-xl border border-orange-200">
+                  <div className="bg-white p-3 rounded-xl border border-[#E5E5E5]">
                     <span className="font-bold text-[#111111] block mb-1">Horizontal Linear Scale</span>
                     <span className="text-[#555555]">Add leaf switches to add server racks; add spine switches to increase total east-west bandwidth.</span>
                   </div>
@@ -552,8 +552,8 @@ return (
             </div>
 
             {/* Section 16.3: Redundancy, High Availability & Failover */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
-              <div className="flex items-center gap-2 text-orange-600 text-xs font-mono font-bold mb-2">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
+              <div className="flex items-center gap-2 text-[#C2410C] text-xs font-mono font-bold mb-2">
                 <Activity size={16} />
                 <span>SECTION 16.3 — 16.4</span>
               </div>
@@ -599,7 +599,7 @@ return (
               </div>
 
               {/* RTO vs RPO */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 <div>
                   <h4 className="font-bold text-[#111111] text-sm mb-1">Recovery Time Objective (RTO)</h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
@@ -616,8 +616,8 @@ return (
             </div>
 
             {/* Section 16.5: Load Balancing & Reverse Proxies */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
-              <div className="flex items-center gap-2 text-orange-600 text-xs font-mono font-bold mb-2">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
+              <div className="flex items-center gap-2 text-[#C2410C] text-xs font-mono font-bold mb-2">
                 <Sliders size={16} />
                 <span>SECTION 16.5</span>
               </div>
@@ -629,7 +629,7 @@ return (
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h3 className="font-bold text-[#111111] text-sm mb-2">Layer 4 Load Balancing (Transport)</h3>
                   <ul className="text-xs text-[#555555] space-y-1.5 leading-relaxed">
                     <li>Operates strictly at Layer 4 (TCP/UDP, IP 5-tuple).</li>
@@ -639,7 +639,7 @@ return (
                   </ul>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h3 className="font-bold text-[#111111] text-sm mb-2">Layer 7 Load Balancing (Application)</h3>
                   <ul className="text-xs text-[#555555] space-y-1.5 leading-relaxed">
                     <li>Operates at Layer 7 (HTTP/HTTPS, gRPC, WebSockets).</li>
@@ -651,7 +651,7 @@ return (
               </div>
 
               {/* Shallow vs Deep Health Checks */}
-              <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
                 <h3 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
                   <AlertTriangle size={16} className="text-amber-600" />
                   <span>The Pitfall of Shallow vs. Deep Health Checks</span>
@@ -673,8 +673,8 @@ return (
             </div>
 
             {/* Section 16.6: Cloud Virtual Networks */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
-              <div className="flex items-center gap-2 text-orange-600 text-xs font-mono font-bold mb-2">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
+              <div className="flex items-center gap-2 text-[#C2410C] text-xs font-mono font-bold mb-2">
                 <Cloud size={16} />
                 <span>SECTION 16.6 — 16.7</span>
               </div>
@@ -686,19 +686,19 @@ return (
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h3 className="font-bold text-[#111111] text-xs mb-2">Route Tables vs Firewalls</h3>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     A route table only specifies <em>where packets should go</em> (next hop: Internet Gateway, NAT Gateway, Transit Gateway, or Peering Connection). It does <strong>not</strong> grant security authorization. Traffic must also be explicitly permitted by security group filters.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h3 className="font-bold text-[#111111] text-xs mb-2">Stateful Security Groups</h3>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Attached directly to elastic network interfaces (ENIs). If an inbound connection is allowed (e.g. TCP 443), return outbound traffic is automatically tracked and allowed regardless of outbound rules. Evaluated at the hypervisor.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h3 className="font-bold text-[#111111] text-xs mb-2">Stateless Network ACLs</h3>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Evaluated at the subnet boundary. Operates statelessly: outbound ephemeral return ports (1024–65535) must be explicitly permitted in both directions. Functions as a secondary defense-in-depth barrier.
@@ -707,7 +707,7 @@ return (
               </div>
 
               {/* Cloud Egress Architecture */}
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 <h3 className="font-bold text-[#111111] text-sm mb-2">Controlled Outbound Egress (NAT Gateways &amp; Private Endpoints)</h3>
                 <p className="text-xs text-[#555555] leading-relaxed mb-3">
                   Private workloads frequently require outbound access for operating system security updates, external API calls, or container image pulls. Direct internet access is strictly forbidden by least-privilege principles.
@@ -726,8 +726,8 @@ return (
             </div>
 
             {/* Section 16.8: Overlays, Tunnels and VXLAN */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
-              <div className="flex items-center gap-2 text-orange-600 text-xs font-mono font-bold mb-2">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
+              <div className="flex items-center gap-2 text-[#C2410C] text-xs font-mono font-bold mb-2">
                 <Zap size={16} />
                 <span>SECTION 16.8</span>
               </div>
@@ -739,7 +739,7 @@ return (
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h3 className="font-bold text-[#111111] text-sm mb-2">Core VXLAN Concepts</h3>
                   <ul className="text-xs text-[#555555] space-y-2 leading-relaxed">
                     <li><strong>VTEP (VXLAN Tunnel Endpoint):</strong> The component (hypervisor virtual switch or physical switch ASIC) that encapsulates outgoing frames and decapsulates incoming packets.</li>
@@ -749,7 +749,7 @@ return (
                   </ul>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h3 className="font-bold text-[#111111] text-sm mb-2">Encapsulation &amp; MTU Overhead</h3>
                   <p className="text-xs text-[#555555] leading-relaxed mb-2">
                     VXLAN adds a fixed 50 bytes of overhead to every frame:
@@ -759,7 +759,7 @@ return (
                     <div>Outer IPv4 Header:     20 bytes</div>
                     <div>Outer UDP Header:      8 bytes (Dst Port: 4789)</div>
                     <div>VXLAN Header:          8 bytes (contains 24-bit VNI)</div>
-                    <div className="text-orange-400 font-bold border-t border-[#3F3F46] pt-1">Total Overhead: 50 bytes</div>
+                    <div className="text-[#C2410C] font-bold border-t border-[#3F3F46] pt-1">Total Overhead: 50 bytes</div>
                   </div>
                   <p className="text-[11px] text-amber-700 mt-2 font-medium">
                     Critical requirement: If tenant workloads transmit 1500-byte packets, physical switch ports must be configured for an underlay MTU of at least 1550 bytes (or 9000-byte Jumbo frames) to prevent silent drops or fragmentation!
@@ -769,8 +769,8 @@ return (
             </div>
 
             {/* Section 16.9: Zero Trust Architecture */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
-              <div className="flex items-center gap-2 text-orange-600 text-xs font-mono font-bold mb-2">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
+              <div className="flex items-center gap-2 text-[#C2410C] text-xs font-mono font-bold mb-2">
                 <Shield size={16} />
                 <span>SECTION 16.9</span>
               </div>
@@ -782,19 +782,19 @@ return (
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="font-bold text-[#111111] block text-xs mb-1">1. Verify Explicitly</span>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Always authenticate and authorize based on all available data points: user identity, device health posture, geolocation, and behavioral anomalies.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="font-bold text-[#111111] block text-xs mb-1">2. Use Least-Privilege Access</span>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Limit user and service access with Just-In-Time (JIT) and Just-Enough-Access (JEA) models, using short-lived credentials and role-based policies.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="font-bold text-[#111111] block text-xs mb-1">3. Assume Breach</span>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     Minimize blast radius by segmenting access by network, user, devices, and application awareness. Encrypt all sessions in transit and verify integrity.
@@ -811,10 +811,10 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* SIMULATOR 1: Leaf-Spine & ECMP Fabric */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-semibold mb-2">
                     <Server size={14} />
                     <span>SIMULATOR 1</span>
                   </div>
@@ -850,10 +850,10 @@ return (
               </div>
 
               {/* Topology Graphic */}
-              <div className="p-5 rounded-2xl bg-[#111111] text-white mb-4">
+              <div className="p-5 rounded-xl bg-[#111111] text-white mb-4">
                 <div className="text-[11px] font-mono text-neutral-400 mb-3 flex items-center justify-between">
                   <span>DATA CENTER CLOS TOPOLOGY (2 SPINES, 3 LEAVES)</span>
-                  <span className="text-orange-400">LATENCY: STRICTLY 2 HOPS</span>
+                  <span className="text-[#C2410C]">LATENCY: STRICTLY 2 HOPS</span>
                 </div>
 
                 {/* Spines Row */}
@@ -942,9 +942,9 @@ return (
             </div>
 
             {/* SIMULATOR 2: Cloud VPC Subnet & Route Table Engine */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="mb-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-semibold mb-2">
                   <Cloud size={14} />
                   <span>SIMULATOR 2</span>
                 </div>
@@ -964,7 +964,7 @@ return (
                     onClick={() => setSelectedVpcTest(key)}
                     className={`p-3 rounded-xl text-left border text-xs transition cursor-pointer ${
                       selectedVpcTest === key
-                        ? "bg-orange-50/70 border-orange-300 font-bold text-[#111111] shadow-xs"
+                        ? "bg-[#F4F4F5] border-[#E5E5E5] font-bold text-[#111111]"
                         : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
@@ -989,7 +989,7 @@ return (
                 const active = vpcTestScenarios[selectedVpcTest];
                 return (
                   <div
-                    className={`p-5 rounded-2xl border ${
+                    className={`p-5 rounded-xl border ${
                       active.result === "ALLOWED"
                         ? "bg-emerald-50/50 border-emerald-200"
                         : "bg-rose-50/50 border-rose-200"
@@ -1032,10 +1032,10 @@ return (
             </div>
 
             {/* SIMULATOR 3: L4 vs L7 Load Balancing & Health Checks */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-semibold mb-2">
                     <Sliders size={14} />
                     <span>SIMULATOR 3</span>
                   </div>
@@ -1048,7 +1048,7 @@ return (
                 </div>
                 <button
                   onClick={sendLbRequest}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-700 transition cursor-pointer"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#27272A] transition cursor-pointer"
                 >
                   <Play size={14} />
                   <span>Send Test Request</span>
@@ -1056,7 +1056,7 @@ return (
               </div>
 
               {/* Controls Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
                 <div>
                   <label className="block text-[#555555] font-bold mb-1">Balancing Mode</label>
                   <select
@@ -1114,7 +1114,7 @@ return (
                 {backends.map((b) => (
                   <div
                     key={b.id}
-                    className={`p-4 rounded-2xl border text-xs ${
+                    className={`p-4 rounded-xl border text-xs ${
                       b.healthy
                         ? "bg-emerald-50/50 border-emerald-200"
                         : "bg-rose-50/60 border-rose-200"
@@ -1148,7 +1148,7 @@ return (
               {/* Request Trace Log */}
               <div>
                 <h4 className="text-xs font-bold text-[#111111] uppercase font-mono mb-2">Real-Time Load Balancer Request Dispatch Log</h4>
-                <div className="bg-[#111111] rounded-2xl p-4 font-mono text-[11px] text-neutral-300 max-h-48 overflow-y-auto space-y-1">
+                <div className="bg-[#111111] rounded-xl p-4 font-mono text-[11px] text-neutral-300 max-h-48 overflow-y-auto space-y-1">
                   {requestLog.length === 0 ? (
                     <span className="text-[#555555]">Click &apos;Send Test Request&apos; above to generate simulated HTTP requests...</span>
                   ) : (
@@ -1169,9 +1169,9 @@ return (
             </div>
 
             {/* SIMULATOR 4: VXLAN Overlay & MTU Inspector */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="mb-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-semibold mb-2">
                   <Zap size={14} />
                   <span>SIMULATOR 4</span>
                 </div>
@@ -1184,7 +1184,7 @@ return (
               </div>
 
               {/* Controls */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6 text-xs">
                 <div>
                   <label className="block text-[#555555] font-bold mb-1">
                     Physical Underlay Switch MTU: <span className="font-mono text-[#C2410C]">{underlayMtu} bytes</span>
@@ -1196,7 +1196,7 @@ return (
                     step="50"
                     value={underlayMtu}
                     onChange={(e) => setUnderlayMtu(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <div className="flex justify-between text-[10px] text-[#555555] mt-1 font-mono">
                     <span>1500 (Standard)</span>
@@ -1216,7 +1216,7 @@ return (
                     step="20"
                     value={tenantPayload}
                     onChange={(e) => setTenantPayload(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <div className="flex justify-between text-[10px] text-[#555555] mt-1 font-mono">
                     <span>500 (Small)</span>
@@ -1227,22 +1227,22 @@ return (
               </div>
 
               {/* Encapsulation Structure */}
-              <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs mb-4">
+              <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs mb-4">
                 <div className="text-[10px] text-neutral-400 mb-3 uppercase">Encapsulated Wire Frame Dissection</div>
                 <div className="flex flex-wrap items-center gap-1.5 text-[11px] mb-3">
                   <span className="p-2 bg-[#111111]/80 rounded border border-[#3F3F46]">Outer Eth (14B)</span>
                   <span>+</span>
                   <span className="p-2 bg-[#111111]/80 rounded border border-[#3F3F46]">Outer IP (20B)</span>
                   <span>+</span>
-                  <span className="p-2 bg-[#9A3412]/80 rounded border border-[#FF6B2C]">UDP Port 4789 (8B)</span>
+                  <span className="p-2 bg-[#9A3412]/80 rounded border border-[#111111]">UDP Port 4789 (8B)</span>
                   <span>+</span>
-                  <span className="p-2 bg-orange-900/80 rounded border border-orange-500">VXLAN VNI: 10420 (8B)</span>
+                  <span className="p-2 bg-[#111111] rounded border border-[#111111]">VXLAN VNI: 10420 (8B)</span>
                   <span>+</span>
                   <span className="p-2 bg-[#3F3F46] rounded border border-[#6B6B6B]">
                     Inner Frame ({vxlanCalculations.innerFrameSize}B)
                   </span>
                   <span>=</span>
-                  <span className="p-2 bg-[#262626] rounded font-bold text-orange-400">
+                  <span className="p-2 bg-[#262626] rounded font-bold text-[#C2410C]">
                     {vxlanCalculations.totalOverlayPacket} Bytes Total
                   </span>
                 </div>
@@ -1250,7 +1250,7 @@ return (
 
               {/* Status Alert */}
               <div
-                className={`p-4 rounded-2xl border text-xs font-mono flex items-start gap-3 ${
+                className={`p-4 rounded-xl border text-xs font-mono flex items-start gap-3 ${
                   vxlanCalculations.isExceeded
                     ? "bg-rose-50 border-rose-300 text-rose-800"
                     : "bg-emerald-50 border-emerald-300 text-emerald-800"
@@ -1267,10 +1267,10 @@ return (
             </div>
 
             {/* SIMULATOR 5: Zero-Trust Bastion & Posture Sandbox */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-semibold mb-2">
                     <Shield size={14} />
                     <span>SIMULATOR 5</span>
                   </div>
@@ -1291,7 +1291,7 @@ return (
               </div>
 
               {/* Inputs Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
                 <div>
                   <label className="block text-[#555555] font-bold mb-1">Corporate MDM Posture</label>
                   <button
@@ -1350,7 +1350,7 @@ return (
               {/* Real-time Zero Trust Log */}
               <div>
                 <h4 className="text-xs font-bold text-[#111111] uppercase font-mono mb-2">Zero-Trust Identity-Aware Bastion Audit Trail</h4>
-                <div className="bg-[#111111] rounded-2xl p-4 font-mono text-[11px] text-neutral-300 max-h-48 overflow-y-auto space-y-1">
+                <div className="bg-[#111111] rounded-xl p-4 font-mono text-[11px] text-neutral-300 max-h-48 overflow-y-auto space-y-1">
                   {ztLog.length === 0 ? (
                     <span className="text-[#555555]">Click &apos;Evaluate Access Request&apos; above to simulate an access verification...</span>
                   ) : (
@@ -1382,10 +1382,10 @@ return (
         {/* ========================================================= */}
         {activeTab === "lab" && (
           <div className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-semibold mb-2">
                     <Terminal size={14} />
                     <span>LAB 16.1</span>
                   </div>
@@ -1523,7 +1523,7 @@ return (
               </div>
 
               {/* Validation Checklist (0/8) */}
-              <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                     <CheckCircle2 size={16} className="text-[#C2410C]" />
@@ -1545,13 +1545,13 @@ return (
                   ].map((task, idx) => (
                     <label
                       key={idx}
-                      className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#E5E5E5] cursor-pointer hover:border-orange-300 transition"
+                      className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#E5E5E5] cursor-pointer hover:border-[#E5E5E5] transition"
                     >
                       <input
                         type="checkbox"
                         checked={!!checkedItems[idx]}
                         onChange={() => toggleCheck(idx)}
-                        className="mt-0.5 rounded text-orange-600 focus:ring-orange-500"
+                        className="mt-0.5 rounded text-[#C2410C] focus:ring-[#111111]/15"
                       />
                       <span className={checkedItems[idx] ? "line-through text-[#555555]" : "text-[#555555]"}>
                         {task}
@@ -1569,10 +1569,10 @@ return (
         {/* ========================================================= */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-semibold mb-2">
                     <HelpCircle size={14} />
                     <span>ASSESSMENT</span>
                   </div>
@@ -1582,7 +1582,7 @@ return (
                 </div>
                 {quizSubmitted && (
                   <div className="flex items-center gap-3">
-                    <span className="text-sm font-bold font-mono px-3 py-1.5 rounded-xl bg-orange-100 text-orange-800">
+                    <span className="text-sm font-bold font-mono px-3 py-1.5 rounded-xl bg-[#F4F4F5] text-[#555555]">
                       SCORE: {calculateScore()} / {quizQuestions.length} ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                     </span>
                     <button
@@ -1603,7 +1603,7 @@ return (
                   const isCorrect = selected === q.correct;
 
                   return (
-                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="flex items-start justify-between gap-2 mb-3">
                         <span className="font-bold text-[#111111] text-sm">
                           {qIdx + 1}. {q.question}
@@ -1654,7 +1654,7 @@ return (
                       </div>
 
                       {quizSubmitted && (
-                        <div className="p-3 rounded-xl bg-orange-50/70 border border-orange-200 text-xs text-[#111111] leading-relaxed font-sans">
+                        <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111] leading-relaxed font-sans">
                           <strong>Rationale:</strong> {q.explanation}
                         </div>
                       )}
@@ -1668,7 +1668,7 @@ return (
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(quizAnswers).length === 0}
-                    className="px-6 py-2.5 rounded-xl bg-[#C2410C] text-white font-bold text-sm hover:bg-orange-700 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] text-white font-bold text-sm hover:bg-[#27272A] transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Submit All 10 Answers
                   </button>
@@ -1683,10 +1683,10 @@ return (
         {/* ========================================================= */}
         {activeTab === "audit" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-semibold mb-2">
                     <Shield size={14} />
                     <span>SRE PRODUCTION DELIVERABLE</span>
                   </div>
@@ -1707,7 +1707,7 @@ return (
                 Use this portfolio-grade SRE cloud audit template for enterprise architecture reviews, SOC2 compliance audits, and security sign-offs.
               </p>
 
-              <div className="bg-[#111111] rounded-2xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+              <div className="bg-[#111111] rounded-xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
                 {cloudAuditReportTemplate}
               </div>
             </div>
@@ -1721,7 +1721,7 @@ return (
               navigate("/learning/networks/firewalls");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 15 — Network Services, Firewalls &amp; Access Control</span>
@@ -1732,7 +1732,7 @@ return (
               navigate("/learning/networks/threat-modeling");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-xs font-bold text-white hover:bg-orange-600 transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-xs font-bold text-white hover:bg-[#111111] transition cursor-pointer"
           >
             <span>Next: Module 17 — Security &amp; Threat Modeling</span>
             <ArrowRight size={16} />

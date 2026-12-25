@@ -35,10 +35,10 @@ export function PromptStructureAndRolePlayground() {
   const queryId = useId();
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-700">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#555555]">
             <Layers size={18} />
           </div>
           <div>
@@ -50,7 +50,7 @@ export function PromptStructureAndRolePlayground() {
             </p>
           </div>
         </div>
-        <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 font-mono text-xs font-bold text-orange-700">
+        <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 font-mono text-xs font-bold text-[#555555]">
           ~{tokenCount} Tokens
         </span>
       </div>
@@ -65,7 +65,7 @@ export function PromptStructureAndRolePlayground() {
               onClick={() => setRoleMode("developer")}
               className={`flex-1 p-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
                 roleMode === "developer"
-                  ? "bg-orange-50 border-orange-400 text-orange-900"
+                  ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111]"
                   : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -75,7 +75,7 @@ export function PromptStructureAndRolePlayground() {
               onClick={() => setRoleMode("system")}
               className={`flex-1 p-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
                 roleMode === "system"
-                  ? "bg-orange-50 border-orange-400 text-orange-900"
+                  ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111]"
                   : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -99,7 +99,7 @@ export function PromptStructureAndRolePlayground() {
                 onClick={() => setDelimiterType(d.id)}
                 className={`flex-1 p-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
                   delimiterType === d.id
-                    ? "bg-orange-50 border-orange-400 text-orange-900"
+                    ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111]"
                     : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -119,7 +119,7 @@ export function PromptStructureAndRolePlayground() {
           rows={2}
           value={userQuery}
           onChange={(e) => setUserQuery(e.target.value)}
-          className="w-full rounded-xl border border-[#D4D4D8] p-2.5 text-xs font-mono focus:border-orange-500 focus:outline-none"
+          className="w-full rounded-xl border border-[#D4D4D8] p-2.5 text-xs font-mono focus:border-[#111111] focus:outline-none"
         />
       </div>
 
@@ -129,7 +129,7 @@ export function PromptStructureAndRolePlayground() {
           <span>Role: {roleMode.toUpperCase()}</span>
           <span className="text-emerald-400 font-bold">Trusted Application Scope</span>
         </div>
-        <div className="text-orange-300">{devInstructions}</div>
+        <div className="text-[#6B6B6B]">{devInstructions}</div>
 
         <div className="flex items-center justify-between text-neutral-400 border-b border-[#111111] pt-2 pb-1 text-[11px]">
           <span>Role: USER</span>
@@ -178,7 +178,7 @@ export function FewShotDemonstrationSimulator() {
   const curr = strategyData[shotStrategy];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#111111]">
@@ -209,7 +209,7 @@ export function FewShotDemonstrationSimulator() {
             onClick={() => setShotStrategy(s.id)}
             className={`p-3 rounded-xl border text-xs font-bold transition cursor-pointer flex flex-col items-center gap-1 ${
               shotStrategy === s.id
-                ? "bg-[#FAFAFA] border-[#D4D4D8] text-[#111111] shadow-xs"
+                ? "bg-[#FAFAFA] border-[#D4D4D8] text-[#111111]"
                 : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
@@ -233,7 +233,7 @@ export function FewShotDemonstrationSimulator() {
 
         <div className="p-3 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
           <div className="text-[#6B6B6B] text-[11px]">Average Latency</div>
-          <div className="text-base font-bold text-orange-600 mt-0.5">{curr.latency}</div>
+          <div className="text-base font-bold text-[#C2410C] mt-0.5">{curr.latency}</div>
           <div className="text-[10px] text-neutral-400 mt-1">TTFT + completion</div>
         </div>
 
@@ -291,10 +291,10 @@ export function ChainOfThoughtAndSelfConsistencyVisualizer() {
   const kSamplesId = useId();
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF4EE] text-[#C2410C]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#C2410C]">
             <Vote size={18} />
           </div>
           <div>
@@ -306,14 +306,14 @@ export function ChainOfThoughtAndSelfConsistencyVisualizer() {
             </p>
           </div>
         </div>
-        <span className="rounded-full bg-[#FFF4EE] border border-[#FFD4C0] px-3 py-1 font-mono text-xs font-bold text-[#C2410C]">
+        <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 font-mono text-xs font-bold text-[#C2410C]">
           Consensus: {topScore}/10 ({confidencePct}%)
         </span>
       </div>
 
       <div className="mb-5">
         <label htmlFor={kSamplesId} className="block text-xs font-semibold text-[#555555] mb-1.5">
-          Sampled Reasoning Paths (\(k\)): <span className="font-mono text-orange-700 font-bold">{kSamples} Candidates</span>
+          Sampled Reasoning Paths (\(k\)): <span className="font-mono text-[#C2410C] font-bold">{kSamples} Candidates</span>
         </label>
         <input
           id={kSamplesId}
@@ -323,7 +323,7 @@ export function ChainOfThoughtAndSelfConsistencyVisualizer() {
           step={2}
           value={kSamples}
           onChange={(e) => setKSamples(Number(e.target.value))}
-          className="w-full accent-orange-600"
+          className="w-full accent-[#111111]"
         />
       </div>
 
@@ -333,7 +333,7 @@ export function ChainOfThoughtAndSelfConsistencyVisualizer() {
             key={c.id}
             className={`p-2.5 rounded-lg border flex items-center justify-between ${
               c.score === Number(topScore)
-                ? "bg-[#FFF4EE]/70 border-[#FFD4C0] text-[#9A3412] font-medium"
+                ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#9A3412] font-medium"
                 : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555]"
             }`}
           >
@@ -348,7 +348,7 @@ export function ChainOfThoughtAndSelfConsistencyVisualizer() {
         ))}
       </div>
 
-      <div className="p-3 rounded-lg bg-[#FFF4EE]/80 border border-[#FFD4C0]/60 text-xs text-[#9A3412] flex items-start gap-2.5">
+      <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#FFD4C0]/60 text-xs text-[#9A3412] flex items-start gap-2.5">
         <Info size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           <strong>Self-Consistency Insight:</strong> By sampling {kSamples} reasoning chains and computing the mode ({topScore}/10 with {topCount}/{kSamples} votes), we eliminate random outliers from individual paths and improve answer robustness.
@@ -423,7 +423,7 @@ export function PydanticSchemaAndValidationSandbox() {
   }
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
@@ -551,7 +551,7 @@ export function PromptInjectionDefenseTester() {
   const currAttack = attacks[attackVector];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 text-red-700">
@@ -591,7 +591,7 @@ export function PromptInjectionDefenseTester() {
             onClick={() => setAttackVector(a.id)}
             className={`p-2.5 rounded-xl border text-xs font-bold transition cursor-pointer ${
               attackVector === a.id
-                ? "bg-red-50 border-red-400 text-red-900 shadow-xs"
+                ? "bg-red-50 border-red-400 text-red-900"
                 : "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >

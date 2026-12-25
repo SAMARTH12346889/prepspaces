@@ -5,9 +5,9 @@ export default function DataEngineeringSqlSections() {
   return (
     <div className="space-y-10">
       {/* MODULE OVERVIEW & LEARNING OBJECTIVES */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Course Roadmap
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Executive Summary</span>
@@ -68,9 +68,9 @@ export default function DataEngineeringSqlSections() {
         </div>
       </section>
       {"/* SECTION 1: Introduction to Relational Database Systems */"}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 1
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">RDBMS Architecture</span>
@@ -159,9 +159,9 @@ export default function DataEngineeringSqlSections() {
           <p>Lightweight embedded relational database that does not require a separate database server process.[Website](https://sqlite.org/?utm_source=chatgpt.com)</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">1.3 How does a relational database work?</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A simplified relational database architecture looks like this:</h4>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>info-comp.ru</span></div>
-            <a href="https://info-comp.ru/architecture-of-sql-query-processing?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://info-comp.ru/architecture-of-sql-query-processing?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">The main components are:</h4>
           <ol className="list-decimal list-inside space-y-1.5 text-[#555555] text-sm sm:text-base my-3 pl-2">
@@ -174,7 +174,7 @@ export default function DataEngineeringSqlSections() {
           </ol>
           <p>The parser checks whether the SQL statement follows the database's syntax and converts it into an internal representation.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM customers WHERE city = 'Pune';`}</code>
             </pre>
@@ -268,9 +268,9 @@ export default function DataEngineeringSqlSections() {
         </div>
       </section>
       {"/* SECTION 2: Relational Data Models */"}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 2
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Data Modeling & Normalization</span>
@@ -315,7 +315,7 @@ export default function DataEngineeringSqlSections() {
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">2.2 Primary key</h3>
           <p>A primary key uniquely identifies every row in a table.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE customers ( customer_id INTEGER PRIMARY KEY, customer_name VARCHAR(100), email VARCHAR(150) );`}</code>
             </pre>
@@ -334,7 +334,7 @@ export default function DataEngineeringSqlSections() {
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">2.3 Foreign key</h3>
           <p>A foreign key establishes a relationship between tables.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE orders ( order_id INTEGER PRIMARY KEY, customer_id INTEGER, amount NUMERIC(12, 2), FOREIGN KEY (customer_id) REFERENCES customers(customer_id) );`}</code>
             </pre>
@@ -351,7 +351,7 @@ export default function DataEngineeringSqlSections() {
           <p>One is chosen as the primary key.</p>
           <p>Other candidate keys are alternate keys, often enforced using UNIQUE constraints.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE users ( user_id INTEGER PRIMARY KEY, email VARCHAR(150) UNIQUE, phone_number VARCHAR(20) UNIQUE );`}</code>
             </pre>
@@ -373,7 +373,7 @@ export default function DataEngineeringSqlSections() {
           <p>101</p>
           <p>3</p>
           <p>The combination of order_id and product_id might uniquely identify a product line within an order.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE order_items ( order_id INTEGER, product_id INTEGER, quantity INTEGER, PRIMARY KEY (order_id, product_id) );`}</code>
             </pre>
@@ -387,7 +387,7 @@ export default function DataEngineeringSqlSections() {
           <p>users | | 1:1 | user_profiles</p>
           <p>A user may have one separate profile record.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A unique foreign key can enforce the relationship:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE user_profiles ( profile_id INTEGER PRIMARY KEY, user_id INTEGER UNIQUE REFERENCES users(user_id), biography TEXT );`}</code>
             </pre>
@@ -404,16 +404,16 @@ export default function DataEngineeringSqlSections() {
           <p>Students | | student_courses | | Courses</p>
           <p>One student may enroll in many courses, and one course may have many students.</p>
           <p>A junction table stores the relationship.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE student_courses ( student_id INTEGER REFERENCES students(student_id), course_id INTEGER REFERENCES courses(course_id), enrollment_date DATE, PRIMARY KEY (student_id, course_id) );`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">2.7 Entity Relationship Diagrams (ERDs)</h3>
           <p>An Entity Relationship Diagram represents entities, attributes, and their relationships.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>top-sql.com</span></div>
-            <a href="https://top-sql.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://top-sql.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">For an e-commerce database:</h4>
           <p>CUSTOMERS ----------- customer_id PK name email city 1 | | places | N ORDERS ----------- order_id PK customer_id FK order_date status 1 | | contains | N ORDER_ITEMS ----------- order_item_id PK order_id FK product_id FK quantity unit_price N | | references | 1 PRODUCTS ----------- product_id PK product_name category_id FK price</p>
@@ -503,9 +503,9 @@ export default function DataEngineeringSqlSections() {
         </div>
       </section>
       {"/* SECTION 3: Database Schemas and Table Structures */"}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 3
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Schema Engineering & Keys</span>
@@ -518,7 +518,7 @@ export default function DataEngineeringSqlSections() {
           <p>Good schema design is essential because it affects query performance, consistency, and maintainability.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">3.1 Creating a database</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">PostgreSQL example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE DATABASE ecommerce_db;`}</code>
             </pre>
@@ -526,13 +526,13 @@ export default function DataEngineeringSqlSections() {
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Connect to the database through psql:</h4>
           <p>\c ecommerce_db</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create a schema:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE SCHEMA sales;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create a table inside the schema:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE sales.customers ( customer_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, customer_name VARCHAR(100) NOT NULL, email VARCHAR(150) UNIQUE NOT NULL, city VARCHAR(80), created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP );`}</code>
             </pre>
@@ -611,7 +611,7 @@ export default function DataEngineeringSqlSections() {
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">3.4 Creating an e-commerce schema</h3>
           <p>We will use a common dataset throughout the remaining module.</p>
           <p>Execute the following PostgreSQL SQL in a new practice database.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE SCHEMA IF NOT EXISTS ecommerce; CREATE TABLE ecommerce.customers ( customer_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, customer_name VARCHAR(100) NOT NULL, email VARCHAR(150) UNIQUE NOT NULL, city VARCHAR(80), registration_date DATE NOT NULL DEFAULT CURRENT_DATE ); CREATE TABLE ecommerce.categories ( category_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, category_name VARCHAR(100) NOT NULL UNIQUE ); CREATE TABLE ecommerce.products ( product_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, product_name VARCHAR(150) NOT NULL, category_id BIGINT REFERENCES ecommerce.categories(category_id), price NUMERIC(12,2) NOT NULL CHECK (price >= 0), stock_quantity INTEGER NOT NULL DEFAULT 0 CHECK (stock_quantity >= 0) ); CREATE TABLE ecommerce.orders ( order_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, customer_id BIGINT NOT NULL REFERENCES ecommerce.customers(customer_id), order_date TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP, status VARCHAR(30) NOT NULL DEFAULT 'PENDING', total_amount NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (total_amount >= 0) ); CREATE TABLE ecommerce.order_items ( order_item_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, order_id BIGINT NOT NULL REFERENCES ecommerce.orders(order_id), product_id BIGINT NOT NULL REFERENCES ecommerce.products(product_id), quantity INTEGER NOT NULL CHECK (quantity > 0), unit_price NUMERIC(12,2) NOT NULL CHECK (unit_price >= 0) ); CREATE TABLE ecommerce.payments ( payment_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, order_id BIGINT NOT NULL REFERENCES ecommerce.orders(order_id), payment_date TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP, payment_method VARCHAR(30), payment_status VARCHAR(30) NOT NULL, amount NUMERIC(12,2) NOT NULL CHECK (amount >= 0) );`}</code>
             </pre>
@@ -625,7 +625,7 @@ export default function DataEngineeringSqlSections() {
           <p>Payments reference orders, allowing a separate payment history.</p>
           <p>For a more advanced real-world payment model, multiple payment attempts, partial payments, refunds, and payment-provider transaction IDs should also be modeled.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">3.5 Insert sample data</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`INSERT INTO ecommerce.customers (customer_name, email, city) VALUES ('Rahul', 'rahul@example.com', 'Pune'), ('Priya', 'priya@example.com', 'Mumbai'), ('Amit', 'amit@example.com', 'Delhi'), ('Neha', 'neha@example.com', 'Hyderabad'), ('Ananya', 'ananya@example.com', 'Pune'); INSERT INTO ecommerce.categories (category_name) VALUES ('Electronics'), ('Accessories'), ('Computers'); INSERT INTO ecommerce.products (product_name, category_id, price, stock_quantity) VALUES ('Laptop', 3, 50000, 25), ('Mobile', 1, 20000, 50), ('Keyboard', 2, 1500, 100), ('Mouse', 2, 700, 150), ('Monitor', 1, 12000, 30), ('Headphones', 1, 2500, 80); INSERT INTO ecommerce.orders (customer_id, order_date, status, total_amount) VALUES (1, '2026-11-01 10:00:00+05:30', 'COMPLETED', 51500), (2, '2026-11-02 11:30:00+05:30', 'COMPLETED', 20000), (1, '2026-11-03 15:00:00+05:30', 'COMPLETED', 2200), (3, '2026-11-04 12:00:00+05:30', 'PENDING', 2500), (4, '2026-11-05 16:00:00+05:30', 'COMPLETED', 12000), (5, '2026-11-06 09:00:00+05:30', 'CANCELLED', 2500); INSERT INTO ecommerce.order_items (order_id, product_id, quantity, unit_price) VALUES (1, 1, 1, 50000), (1, 3, 1, 1500), (2, 2, 1, 20000), (3, 4, 1, 700), (3, 3, 1, 1500), (4, 6, 1, 2500), (5, 5, 1, 12000), (6, 6, 1, 2500); INSERT INTO ecommerce.payments (order_id, payment_method, payment_status, amount) VALUES (1, 'CARD', 'SUCCESS', 51500), (2, 'UPI', 'SUCCESS', 20000), (3, 'CARD', 'SUCCESS', 2200), (4, 'UPI', 'PENDING', 2500), (5, 'NETBANKING', 'SUCCESS', 12000), (6, 'UPI', 'REFUNDED', 2500);`}</code>
             </pre>
@@ -635,9 +635,9 @@ export default function DataEngineeringSqlSections() {
         </div>
       </section>
       {"/* SECTION 4: DDL, DML, DQL, and DCL */"}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 4
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">SQL Language Categories</span>
@@ -663,7 +663,7 @@ export default function DataEngineeringSqlSections() {
           <p>TRUNCATE.</p>
           <p>CREATE</p>
           <p>Creates database objects such as schemas, tables, views, and indexes.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE ecommerce.suppliers ( supplier_id BIGINT PRIMARY KEY, supplier_name VARCHAR(100) NOT NULL, contact_email VARCHAR(150) );`}</code>
             </pre>
@@ -671,31 +671,31 @@ export default function DataEngineeringSqlSections() {
           <p>ALTER</p>
           <p>Changes an existing database object's structure.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Add a column:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`ALTER TABLE ecommerce.products ADD COLUMN description TEXT;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Change a column's data type:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`ALTER TABLE ecommerce.products ALTER COLUMN product_name TYPE VARCHAR(200);`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Rename a column:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`ALTER TABLE ecommerce.products RENAME COLUMN description TO product_description;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Add a constraint:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`ALTER TABLE ecommerce.products ADD CONSTRAINT positive_price CHECK (price >= 0);`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Remove a column:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`ALTER TABLE ecommerce.products DROP COLUMN product_description;`}</code>
             </pre>
@@ -703,13 +703,13 @@ export default function DataEngineeringSqlSections() {
           <p>Schema changes in production should be planned carefully because they can affect applications, locks, and downstream pipelines.</p>
           <p>DROP</p>
           <p>Removes a database object.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`DROP TABLE ecommerce.suppliers;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">To avoid an error when the table does not exist:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`DROP TABLE IF EXISTS ecommerce.suppliers;
 DROP removes the object itself, including its stored data.`}</code>
@@ -722,7 +722,7 @@ DROP removes the object itself, including its stored data.`}</code>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
           <p>TRUNCATE TABLE ecommerce.order_items RESTART IDENTITY;</p>
           <p>This empties the table and resets owned identity sequences.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`DROP vs TRUNCATE vs DELETE`}</code>
             </pre>
@@ -761,19 +761,19 @@ DROP removes the object itself, including its stored data.`}</code>
           <p>MERGE (supported with dialect-specific capabilities).</p>
           <p>INSERT</p>
           <p>Adds new records.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`INSERT INTO ecommerce.customers ( customer_name, email, city ) VALUES ( 'Karan', 'karan@example.com', 'Bengaluru' );`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Insert multiple records:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`INSERT INTO ecommerce.customers (customer_name, email, city) VALUES ('Riya', 'riya@example.com', 'Chennai'), ('Arjun', 'arjun@example.com', 'Jaipur'), ('Meera', 'meera@example.com', 'Kochi');`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Insert records from another query:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`INSERT INTO ecommerce.customers (customer_name, email, city) SELECT name, email, city FROM staging_customers WHERE email IS NOT NULL;`}</code>
             </pre>
@@ -781,22 +781,22 @@ DROP removes the object itself, including its stored data.`}</code>
           <p>This pattern is frequently used in data ingestion.</p>
           <p>UPDATE</p>
           <p>Modifies existing records.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`UPDATE ecommerce.products SET price = 55000 WHERE product_id = 1;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Update multiple columns:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`UPDATE ecommerce.products SET price = 52000, stock_quantity = 30 WHERE product_id = 1;`}</code>
             </pre>
           </div>
-          <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4 text-xs sm:text-sm text-orange-950 leading-relaxed my-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs sm:text-sm text-[#111111] leading-relaxed my-4">
             Important: Without a WHERE condition, an UPDATE can modify every row.
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`UPDATE ecommerce.products SET price = price * 1.10;`}</code>
             </pre>
@@ -805,7 +805,7 @@ DROP removes the object itself, including its stored data.`}</code>
           <p>Always check the target records before executing large updates.</p>
           <p>DELETE</p>
           <p>Deletes records.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`DELETE FROM ecommerce.customers WHERE customer_id = 5;`}</code>
             </pre>
@@ -817,7 +817,7 @@ DROP removes the object itself, including its stored data.`}</code>
           <p>It is useful for synchronization and upsert workflows.</p>
           <p>PostgreSQL supports MERGE in current versions.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`MERGE INTO ecommerce.products AS target USING ( VALUES (1, 'Laptop', 53000::NUMERIC, 28) ) AS source ( product_id, product_name, price, stock_quantity ) ON target.product_id = source.product_id WHEN MATCHED THEN UPDATE SET product_name = source.product_name, price = source.price, stock_quantity = source.stock_quantity WHEN NOT MATCHED THEN INSERT ( product_id, product_name, price, stock_quantity ) VALUES ( source.product_id, source.product_name, source.price, source.stock_quantity );`}</code>
             </pre>
@@ -828,13 +828,13 @@ DROP removes the object itself, including its stored data.`}</code>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">The primary command is:</h4>
           <p>SELECT</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.customers;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Select specific fields:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, customer_name, city FROM ecommerce.customers;`}</code>
             </pre>
@@ -848,21 +848,21 @@ DROP removes the object itself, including its stored data.`}</code>
           <p>REVOKE.</p>
           <p>GRANT</p>
           <p>Provides permissions to a database user or role.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`GRANT SELECT ON ecommerce.customers TO analyst_role;`}</code>
             </pre>
           </div>
           <p>This gives the role permission to read customer records.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Grant permissions on multiple objects:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`GRANT SELECT, INSERT ON ecommerce.orders TO pipeline_role;`}</code>
             </pre>
           </div>
           <p>REVOKE</p>
           <p>Removes previously granted permissions.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`REVOKE INSERT ON ecommerce.orders FROM pipeline_role;`}</code>
             </pre>
@@ -913,9 +913,9 @@ DROP removes the object itself, including its stored data.`}</code>
         </div>
       </section>
       {"/* SECTION 5: SELECT, INSERT, UPDATE, and DELETE */"}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 5
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">CRUD Data Manipulation</span>
@@ -928,19 +928,19 @@ DROP removes the object itself, including its stored data.`}</code>
           <p>A Data Engineer must understand not just their syntax but also how to execute them safely and efficiently.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">5.1 SELECT — Retrieving data</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Basic syntax:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT column1, column2 FROM table_name;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT product_id, product_name, price FROM ecommerce.products;`}</code>
             </pre>
           </div>
           <p>Selecting all columns</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.products;`}</code>
             </pre>
@@ -948,27 +948,27 @@ DROP removes the object itself, including its stored data.`}</code>
           <p>This is useful during initial exploration but should be avoided in performance-sensitive queries when not all columns are required.</p>
           <p>DISTINCT</p>
           <p>Returns distinct combinations of selected columns.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT DISTINCT city FROM ecommerce.customers;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Find distinct order statuses:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT DISTINCT status FROM ecommerce.orders;`}</code>
             </pre>
           </div>
           <p>LIMIT</p>
           <p>Restricts how many records are returned.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders LIMIT 5;`}</code>
             </pre>
           </div>
           <p>For large tables, pagination often requires a stable ordering.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders ORDER BY order_id LIMIT 10 OFFSET 20;`}</code>
             </pre>
@@ -976,7 +976,7 @@ DROP removes the object itself, including its stored data.`}</code>
           <p>This skips the first 20 records and returns the next 10.</p>
           <p>For deep pagination over large datasets, keyset pagination using indexed columns can perform better than increasingly large OFFSET values.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders WHERE order_id > 5000 ORDER BY order_id LIMIT 100;`}</code>
             </pre>
@@ -985,7 +985,7 @@ DROP removes the object itself, including its stored data.`}</code>
           <p>You have already seen individual and multi-row inserts.</p>
           <p>Another important pattern is INSERT ... RETURNING.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">PostgreSQL example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`INSERT INTO ecommerce.customers (customer_name, email, city) VALUES ('Sahil', 'sahil@example.com', 'Pune') RETURNING customer_id, customer_name;`}</code>
             </pre>
@@ -994,30 +994,30 @@ DROP removes the object itself, including its stored data.`}</code>
           <p>It is useful when a Python application needs the generated database identifier.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">5.3 UPDATE — Modifying data</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`UPDATE ecommerce.orders SET status = 'COMPLETED' WHERE order_id = 4;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Update values using another table:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`UPDATE ecommerce.products AS p SET stock_quantity = stock_quantity - oi.quantity FROM ecommerce.order_items AS oi WHERE p.product_id = oi.product_id AND oi.order_id = 1;`}</code>
             </pre>
           </div>
           <p>This illustrates updating product inventory based on an order.</p>
-          <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4 text-xs sm:text-sm text-orange-950 leading-relaxed my-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs sm:text-sm text-[#111111] leading-relaxed my-4">
             Important: This example is appropriate only when the order-processing workflow is designed to handle inventory deductions exactly once. Repeating the statement may deduct stock repeatedly.
           </div>
           <p>Production inventory logic needs transaction boundaries and an idempotent order-fulfillment design.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">5.4 DELETE — Removing data</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`DELETE FROM ecommerce.orders WHERE order_id = 6;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Use RETURNING to inspect deleted records:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`DELETE FROM ecommerce.orders WHERE status = 'CANCELLED' RETURNING order_id, status;`}</code>
             </pre>
@@ -1027,19 +1027,19 @@ DROP removes the object itself, including its stored data.`}</code>
           <p>Hard delete: Removes the database record.</p>
           <p>Soft delete: Marks a record as inactive or deleted without physically removing it.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`ALTER TABLE ecommerce.customers ADD COLUMN deleted_at TIMESTAMPTZ;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Soft-delete a customer:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`UPDATE ecommerce.customers SET deleted_at = CURRENT_TIMESTAMP WHERE customer_id = 4;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Query active customers:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.customers WHERE deleted_at IS NULL;`}</code>
             </pre>
@@ -1048,9 +1048,9 @@ DROP removes the object itself, including its stored data.`}</code>
         </div>
       </section>
       {"/* SECTION 6: Filtering, Sorting, and Aggregation */"}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 6
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Aggregation & Slicing</span>
@@ -1061,20 +1061,20 @@ DROP removes the object itself, including its stored data.`}</code>
         <div className="space-y-4 text-[#555555] leading-relaxed text-sm sm:text-base">
           <p>SQL becomes particularly powerful when retrieving only relevant information and summarizing it.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">6.1 WHERE clause</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WHERE filters records according to a condition.`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.products WHERE price > 10000;`}</code>
             </pre>
           </div>
           <p>This returns products costing more than ₹10,000.</p>
           <p>Multiple conditions</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.products WHERE price > 1000 AND stock_quantity > 20;
 OR
@@ -1082,21 +1082,21 @@ SELECT * FROM ecommerce.customers WHERE city = 'Pune' OR city = 'Mumbai';`}</cod
             </pre>
           </div>
           <p>BETWEEN</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.products WHERE price BETWEEN 1000 AND 20000;`}</code>
             </pre>
           </div>
           <p>BETWEEN includes both boundary values.</p>
           <p>IN</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders WHERE status IN ('COMPLETED', 'PENDING');`}</code>
             </pre>
           </div>
           <p>LIKE</p>
           <p>Search using patterns.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.customers WHERE customer_name LIKE 'R%';`}</code>
             </pre>
@@ -1114,7 +1114,7 @@ SELECT * FROM ecommerce.customers WHERE city = 'Pune' OR city = 'Mumbai';`}</cod
           <p>'_a%'</p>
           <p>Second character is a</p>
           <p>PostgreSQL also supports ILIKE for case-insensitive pattern matching.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.customers WHERE customer_name ILIKE 'r%';`}</code>
             </pre>
@@ -1123,27 +1123,27 @@ SELECT * FROM ecommerce.customers WHERE city = 'Pune' OR city = 'Mumbai';`}</cod
           <p>NULL represents missing or unknown information.</p>
           <p>It does not mean zero or an empty string.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A common mistake is:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.customers WHERE city = NULL;`}</code>
             </pre>
           </div>
           <p>This is incorrect for NULL testing.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Use:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.customers WHERE city IS NULL;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">To find non-NULL values:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.customers WHERE city IS NOT NULL;`}</code>
             </pre>
           </div>
           <p>COALESCE</p>
           <p>COALESCE returns the first non-NULL value.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_name, COALESCE(city, 'Unknown') AS city FROM ecommerce.customers;`}</code>
             </pre>
@@ -1151,7 +1151,7 @@ SELECT * FROM ecommerce.customers WHERE city = 'Pune' OR city = 'Mumbai';`}</cod
           <p>NULLIF</p>
           <p>NULLIF(a, b) returns NULL when both arguments are equal.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT revenue / NULLIF(order_count, 0) AS average_order_value FROM sales_summary;`}</code>
             </pre>
@@ -1160,32 +1160,32 @@ SELECT * FROM ecommerce.customers WHERE city = 'Pune' OR city = 'Mumbai';`}</cod
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">6.3 ORDER BY</h3>
           <p>Sort records.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Ascending:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.products ORDER BY price ASC;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Descending:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.products ORDER BY price DESC;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Sort by multiple columns:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.products ORDER BY category_id ASC, price DESC;`}</code>
             </pre>
           </div>
           <p>This sorts by category first, then by price within each category.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">6.4 GROUP BY</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`GROUP BY combines records into groups according to one or more attributes.`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, COUNT(*) AS total_orders FROM ecommerce.orders GROUP BY customer_id;`}</code>
             </pre>
@@ -1207,7 +1207,7 @@ SELECT * FROM ecommerce.customers WHERE city = 'Pune' OR city = 'Mumbai';`}</cod
           <p>COUNT(DISTINCT ...)</p>
           <p>Count unique non-NULL values</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT COUNT(*) AS total_orders, SUM(total_amount) AS total_revenue, AVG(total_amount) AS average_order_value, MIN(total_amount) AS minimum_order, MAX(total_amount) AS maximum_order FROM ecommerce.orders;`}</code>
             </pre>
@@ -1218,19 +1218,19 @@ SELECT * FROM ecommerce.customers WHERE city = 'Pune' OR city = 'Mumbai';`}</cod
           <p>COUNT(column_name)</p>
           <p>counts non-NULL values in that column.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">6.5 HAVING</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`HAVING filters groups after aggregation.`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, COUNT(*) AS total_orders FROM ecommerce.orders GROUP BY customer_id HAVING COUNT(*) >= 2;`}</code>
             </pre>
           </div>
           <p>This returns customers who have at least two orders.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WHERE vs HAVING
 WHERE`}</code>
@@ -1244,7 +1244,7 @@ WHERE`}</code>
           <p>Commonly used with ordinary conditions</p>
           <p>Commonly used with aggregate conditions</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example combining both:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, SUM(total_amount) AS spending FROM ecommerce.orders WHERE status = 'COMPLETED' GROUP BY customer_id HAVING SUM(total_amount) > 5000;`}</code>
             </pre>
@@ -1253,7 +1253,7 @@ WHERE`}</code>
           <p>The order in which SQL is written is not the logical order in which its query clauses are processed.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A simplified logical processing order for a SELECT query is:</h4>
           <p>Logical SQL query processing</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`FROM / JOIN`}</code>
             </pre>
@@ -1278,9 +1278,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 7: SQL Joins — Inner, Outer, Cross, and Self Joins */"}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 7
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Relational Joins & Fanout</span>
@@ -1327,12 +1327,12 @@ WHERE`}</code>
           <p>Neha has not placed an order.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">7.1 INNER JOIN</h3>
           <p>Returns records with matching values in both tables.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>medium.com</span></div>
-            <a href="https://medium.com/%40skillstack2025/%EF%B8%8F-master-sql-in-30-days-day-11-the-concept-of-joins-inner-vs-outer-joins-visual-guide-a261fd68b49a?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://medium.com/%40skillstack2025/%EF%B8%8F-master-sql-in-30-days-day-11-the-concept-of-joins-inner-vs-outer-joins-visual-guide-a261fd68b49a?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT c.customer_id, c.customer_name, o.order_id, o.amount FROM ecommerce.customers AS c INNER JOIN ecommerce.orders AS o ON c.customer_id = o.customer_id;`}</code>
             </pre>
@@ -1361,12 +1361,12 @@ WHERE`}</code>
           <p>Building integrated analytical tables.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">7.2 LEFT JOIN</h3>
           <p>Returns all records from the left table and matching records from the right table.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>tableplus.com</span></div>
-            <a href="https://tableplus.com/blog/2018/09/a-beginners-guide-to-seven-types-of-sql-joins.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://tableplus.com/blog/2018/09/a-beginners-guide-to-seven-types-of-sql-joins.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT c.customer_name, o.order_id, o.amount FROM ecommerce.customers AS c LEFT JOIN ecommerce.orders AS o ON c.customer_id = o.customer_id;`}</code>
             </pre>
@@ -1374,7 +1374,7 @@ WHERE`}</code>
           <p>Neha appears even though she has no order.</p>
           <p>Her order columns contain NULL.</p>
           <p>Find customers without orders</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT c.customer_id, c.customer_name FROM ecommerce.customers AS c LEFT JOIN ecommerce.orders AS o ON c.customer_id = o.customer_id WHERE o.order_id IS NULL;`}</code>
             </pre>
@@ -1382,7 +1382,7 @@ WHERE`}</code>
           <p>This is a very common analytical pattern.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">7.3 RIGHT JOIN</h3>
           <p>Returns all rows from the right table and matching rows from the left table.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT c.customer_name, o.order_id, o.amount FROM ecommerce.customers AS c RIGHT JOIN ecommerce.orders AS o ON c.customer_id = o.customer_id;`}</code>
             </pre>
@@ -1394,12 +1394,12 @@ WHERE`}</code>
           <p>Matching rows.</p>
           <p>Unmatched rows from the left table.</p>
           <p>Unmatched rows from the right table.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>stratascratch.com</span></div>
-            <a href="https://www.stratascratch.com/blog/different-types-of-sql-joins-that-you-must-know?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.stratascratch.com/blog/different-types-of-sql-joins-that-you-must-know?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT c.customer_name, o.order_id FROM ecommerce.customers AS c FULL OUTER JOIN ecommerce.orders AS o ON c.customer_id = o.customer_id;`}</code>
             </pre>
@@ -1413,7 +1413,7 @@ WHERE`}</code>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">The result contains:</h4>
           <p>\[ 3 \times 4 = 12 \text&#123; rows&#125; \]</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT c.customer_name, p.product_name FROM ecommerce.customers AS c CROSS JOIN ecommerce.products AS p;`}</code>
             </pre>
@@ -1446,7 +1446,7 @@ WHERE`}</code>
           <p>2</p>
           <p>Here, manager_id points to another employee in the same table.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Query:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT employee.employee_name AS employee, manager.employee_name AS manager FROM employees AS employee LEFT JOIN employees AS manager ON employee.manager_id = manager.employee_id;`}</code>
             </pre>
@@ -1466,7 +1466,7 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">7.7 Multiple-table joins</h3>
           <p>Real data engineering queries often combine more than two tables.</p>
           <p>Example: Show customer names, order IDs, product names, quantities, and item revenue.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT c.customer_name, o.order_id, p.product_name, oi.quantity, oi.quantity * oi.unit_price AS item_revenue FROM ecommerce.customers AS c INNER JOIN ecommerce.orders AS o ON c.customer_id = o.customer_id INNER JOIN ecommerce.order_items AS oi ON o.order_id = oi.order_id INNER JOIN ecommerce.products AS p ON oi.product_id = p.product_id ORDER BY o.order_id;`}</code>
             </pre>
@@ -1483,7 +1483,7 @@ WHERE`}</code>
           <p>This can incorrectly multiply revenue if you aggregate after the join.</p>
           <p>A common solution is to aggregate each child table to the required grain before joining.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH item_totals AS ( SELECT order_id, SUM(quantity * unit_price) AS item_revenue FROM ecommerce.order_items GROUP BY order_id ), payment_totals AS ( SELECT order_id, SUM(amount) AS payment_amount FROM ecommerce.payments WHERE payment_status = 'SUCCESS' GROUP BY order_id ) SELECT o.order_id, it.item_revenue, pt.payment_amount FROM ecommerce.orders AS o LEFT JOIN item_totals AS it ON o.order_id = it.order_id LEFT JOIN payment_totals AS pt ON o.order_id = pt.order_id;`}</code>
             </pre>
@@ -1515,9 +1515,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 8: Subqueries and Correlated Subqueries */"}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 8
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Nested Subqueries</span>
@@ -1532,7 +1532,7 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">8.1 What is a subquery?</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
           <p>Find products that cost more than the average product price.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT product_id, product_name, price FROM ecommerce.products WHERE price > ( SELECT AVG(price) FROM ecommerce.products );`}</code>
             </pre>
@@ -1543,7 +1543,7 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">8.2 Scalar subquery</h3>
           <p>A scalar subquery returns one value.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT product_name, price, ( SELECT AVG(price) FROM ecommerce.products ) AS average_price FROM ecommerce.products;`}</code>
             </pre>
@@ -1551,7 +1551,7 @@ WHERE`}</code>
           <p>The average product price is displayed alongside each product.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">8.3 Subquery with IN</h3>
           <p>Find customers who have placed at least one order.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, customer_name FROM ecommerce.customers WHERE customer_id IN ( SELECT customer_id FROM ecommerce.orders );`}</code>
             </pre>
@@ -1560,19 +1560,19 @@ WHERE`}</code>
           <p>The outer query selects customers whose IDs appear in that result.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">8.4 Subquery with NOT IN</h3>
           <p>Find customers who have not placed an order.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, customer_name FROM ecommerce.customers WHERE customer_id NOT IN ( SELECT customer_id FROM ecommerce.orders );`}</code>
             </pre>
           </div>
-          <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4 text-xs sm:text-sm text-orange-950 leading-relaxed my-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs sm:text-sm text-[#111111] leading-relaxed my-4">
             Important: NOT IN can produce surprising results if the subquery contains NULL.
           </div>
           <p>For anti-join logic, NOT EXISTS is often safer.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">8.5 Subquery with EXISTS</h3>
           <p>EXISTS checks whether a subquery returns at least one row.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT c.customer_id, c.customer_name FROM ecommerce.customers AS c WHERE EXISTS ( SELECT 1 FROM ecommerce.orders AS o WHERE o.customer_id = c.customer_id );`}</code>
             </pre>
@@ -1583,7 +1583,7 @@ WHERE`}</code>
           <p>A correlated subquery references a column from the outer query.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
           <p>Find products that cost more than the average price of their own category.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT p.product_name, p.category_id, p.price FROM ecommerce.products AS p WHERE p.price > ( SELECT AVG(p2.price) FROM ecommerce.products AS p2 WHERE p2.category_id = p.category_id );`}</code>
             </pre>
@@ -1597,7 +1597,7 @@ WHERE`}</code>
           <p>A subquery can act as a derived table.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
           <p>Calculate total spending for each customer, then filter customers who spent more than ₹10,000.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ( SELECT customer_id, SUM(total_amount) AS spending FROM ecommerce.orders WHERE status = 'COMPLETED' GROUP BY customer_id ) AS customer_summary WHERE spending > 10000;`}</code>
             </pre>
@@ -1620,9 +1620,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 9: Common Table Expressions (CTEs) */"}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 9
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">CTE Pipeline Patterns</span>
@@ -1637,7 +1637,7 @@ WHERE`}</code>
           <p>CTE stands for Common Table Expression.</p>
           <p>It is defined using the WITH clause.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH customer_revenue AS ( SELECT customer_id, SUM(total_amount) AS total_spending FROM ecommerce.orders WHERE status = 'COMPLETED' GROUP BY customer_id ) SELECT * FROM customer_revenue WHERE total_spending > 10000;`}</code>
             </pre>
@@ -1656,7 +1656,7 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">9.3 Multiple CTEs</h3>
           <p>You can define multiple CTEs in one query.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH completed_orders AS ( SELECT * FROM ecommerce.orders WHERE status = 'COMPLETED' ), customer_revenue AS ( SELECT customer_id, SUM(total_amount) AS revenue FROM completed_orders GROUP BY customer_id ), high_value_customers AS ( SELECT * FROM customer_revenue WHERE revenue >= 10000 ) SELECT c.customer_name, h.revenue FROM high_value_customers AS h INNER JOIN ecommerce.customers AS c ON h.customer_id = c.customer_id ORDER BY h.revenue DESC;`}</code>
             </pre>
@@ -1668,7 +1668,7 @@ WHERE`}</code>
           <p>CTE</p>
           <p>Subquery</p>
           <p>Definition</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH clause`}</code>
             </pre>
@@ -1691,14 +1691,14 @@ WHERE`}</code>
           <p>A CTE is not automatically faster than a subquery.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">9.5 CTE with aggregation</h3>
           <p>Calculate monthly revenue.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH monthly_sales AS ( SELECT DATE_TRUNC('month', order_date) AS sales_month, SUM(total_amount) AS revenue FROM ecommerce.orders WHERE status = 'COMPLETED' GROUP BY DATE_TRUNC('month', order_date) ) SELECT sales_month, revenue FROM monthly_sales ORDER BY sales_month;`}</code>
             </pre>
           </div>
           <p>This is useful for analytical reporting.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">9.6 CTE with JOIN</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH product_sales AS ( SELECT product_id, SUM(quantity) AS total_quantity FROM ecommerce.order_items GROUP BY product_id ) SELECT p.product_name, COALESCE(ps.total_quantity, 0) AS units_sold FROM ecommerce.products AS p LEFT JOIN product_sales AS ps ON p.product_id = ps.product_id ORDER BY units_sold DESC;`}</code>
             </pre>
@@ -1707,9 +1707,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 10: Recursive CTEs */"}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Hierarchical Graph Trees</span>
@@ -1761,26 +1761,26 @@ WHERE`}</code>
           <p>Recursive member.</p>
           <p>Termination condition.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">General structure:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH RECURSIVE hierarchy AS ( -- Anchor member SELECT ... UNION ALL -- Recursive member SELECT ... FROM source_table JOIN hierarchy ON ... ) SELECT * FROM hierarchy;`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">10.3 Build an employee hierarchy</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create the example table:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE employees ( employee_id INTEGER PRIMARY KEY, employee_name VARCHAR(100), manager_id INTEGER REFERENCES employees(employee_id) );`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Insert employees in order:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`INSERT INTO employees VALUES (1, 'CEO', NULL), (2, 'Rahul', 1), (3, 'Priya', 1), (4, 'Amit', 2), (5, 'Neha', 2), (6, 'Arjun', 4);`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Recursive query:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH RECURSIVE employee_hierarchy AS ( -- Anchor: start with the CEO SELECT employee_id, employee_name, manager_id, 1 AS hierarchy_level FROM employees WHERE manager_id IS NULL UNION ALL -- Recursive member SELECT e.employee_id, e.employee_name, e.manager_id, h.hierarchy_level + 1 FROM employees AS e INNER JOIN employee_hierarchy AS h ON e.manager_id = h.employee_id ) SELECT * FROM employee_hierarchy ORDER BY hierarchy_level, employee_id;`}</code>
             </pre>
@@ -1808,7 +1808,7 @@ WHERE`}</code>
           <p>The process stops when the recursive member produces no additional records.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">10.4 Tracking hierarchical paths</h3>
           <p>We can also build a textual path showing the employee's reporting hierarchy.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH RECURSIVE employee_hierarchy AS ( SELECT employee_id, employee_name, manager_id, employee_name::TEXT AS hierarchy_path FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.employee_id, e.employee_name, e.manager_id, h.hierarchy_path || ' -> ' || e.employee_name FROM employees AS e JOIN employee_hierarchy AS h ON e.manager_id = h.employee_id ) SELECT * FROM employee_hierarchy;`}</code>
             </pre>
@@ -1830,9 +1830,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 11: Window Functions */"}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Window Partitions & Frames</span>
@@ -1876,7 +1876,7 @@ WHERE`}</code>
           <p>8000</p>
           <p>We want to calculate department-wise average sales.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Using GROUP BY:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT department, AVG(sales) AS average_sales FROM employee_sales GROUP BY department;`}</code>
             </pre>
@@ -1891,7 +1891,7 @@ WHERE`}</code>
           <p>This produces one row per department.</p>
           <p>But what if we want to display each employee's sales alongside their department's average?</p>
           <p>Use a window function.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT employee, department, sales, AVG(sales) OVER ( PARTITION BY department ) AS department_average FROM employee_sales;`}</code>
             </pre>
@@ -1935,7 +1935,7 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">11.3 PARTITION BY</h3>
           <p>PARTITION BY divides records into groups.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, order_id, total_amount, SUM(total_amount) OVER ( PARTITION BY customer_id ) AS customer_total FROM ecommerce.orders;`}</code>
             </pre>
@@ -1945,7 +1945,7 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">11.4 ORDER BY inside a window</h3>
           <p>The ordering determines the sequence used by the window calculation.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT order_id, customer_id, order_date, total_amount, SUM(total_amount) OVER ( PARTITION BY customer_id ORDER BY order_date, order_id ) AS running_spending FROM ecommerce.orders;`}</code>
             </pre>
@@ -1981,9 +1981,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 12: Ranking and Analytical Functions */"}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Analytical Ranking</span>
@@ -1998,7 +1998,7 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">12.1 ROW_NUMBER()</h3>
           <p>Assigns a unique sequential number to each row inside a window.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, order_id, total_amount, ROW_NUMBER() OVER ( PARTITION BY customer_id ORDER BY total_amount DESC, order_id ) AS row_num FROM ecommerce.orders;`}</code>
             </pre>
@@ -2010,7 +2010,7 @@ WHERE`}</code>
           <p>Selecting the highest-value transaction.</p>
           <p>Choosing the most recent status record.</p>
           <p>Finding the latest order per customer</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH ranked_orders AS ( SELECT customer_id, order_id, order_date, total_amount, ROW_NUMBER() OVER ( PARTITION BY customer_id ORDER BY order_date DESC, order_id DESC ) AS row_num FROM ecommerce.orders ) SELECT * FROM ranked_orders WHERE row_num = 1;`}</code>
             </pre>
@@ -2036,7 +2036,7 @@ WHERE`}</code>
           <p>8000</p>
           <p>4</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Query:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT employee, sales, RANK() OVER ( ORDER BY sales DESC ) AS sales_rank FROM employee_sales;`}</code>
             </pre>
@@ -2059,7 +2059,7 @@ WHERE`}</code>
           <p>8000</p>
           <p>3</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT employee, sales, DENSE_RANK() OVER ( ORDER BY sales DESC ) AS sales_rank FROM employee_sales;`}</code>
             </pre>
@@ -2076,7 +2076,7 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">12.4 NTILE()</h3>
           <p>Divides records into a specified number of approximately equal-sized groups.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, total_amount, NTILE(4) OVER ( ORDER BY total_amount DESC ) AS spending_quartile FROM ecommerce.orders;`}</code>
             </pre>
@@ -2090,14 +2090,14 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">12.5 LAG()</h3>
           <p>LAG() retrieves a value from a previous row in the ordered window.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT order_id, order_date, total_amount, LAG(total_amount) OVER ( ORDER BY order_date, order_id ) AS previous_order_amount FROM ecommerce.orders;`}</code>
             </pre>
           </div>
           <p>This helps compare each order with the previous order.</p>
           <p>Calculating changes</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH order_comparison AS ( SELECT order_id, total_amount, LAG(total_amount) OVER ( ORDER BY order_date, order_id ) AS previous_amount FROM ecommerce.orders ) SELECT order_id, total_amount, previous_amount, total_amount - previous_amount AS amount_difference FROM order_comparison;`}</code>
             </pre>
@@ -2105,7 +2105,7 @@ WHERE`}</code>
           <p>This is useful for time-series and transaction comparisons.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">12.6 LEAD()</h3>
           <p>LEAD() retrieves a value from a following row.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT order_id, order_date, total_amount, LEAD(total_amount) OVER ( ORDER BY order_date, order_id ) AS next_order_amount FROM ecommerce.orders;`}</code>
             </pre>
@@ -2114,13 +2114,13 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">12.7 FIRST_VALUE() and LAST_VALUE()</h3>
           <p>These functions retrieve the first or last value within a window frame.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, order_id, order_date, total_amount, FIRST_VALUE(total_amount) OVER ( PARTITION BY customer_id ORDER BY order_date, order_id ) AS first_order_amount FROM ecommerce.orders;`}</code>
             </pre>
           </div>
           <p>To get the actual last row's value in the entire partition with LAST_VALUE(), specify the window frame explicitly:</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, order_id, order_date, total_amount, LAST_VALUE(total_amount) OVER ( PARTITION BY customer_id ORDER BY order_date, order_id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING ) AS last_order_amount FROM ecommerce.orders;`}</code>
             </pre>
@@ -2133,7 +2133,7 @@ WHERE`}</code>
           <p>PERCENT_RANK()</p>
           <p>Calculates relative rank using a formula based on rank and partition size.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT product_name, price, CUME_DIST() OVER ( ORDER BY price ) AS cumulative_distribution, PERCENT_RANK() OVER ( ORDER BY price ) AS relative_rank FROM ecommerce.products;`}</code>
             </pre>
@@ -2185,7 +2185,7 @@ WHERE`}</code>
           <p>user2@example.com</p>
           <p>Nov 5</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Query:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH ranked_customers AS ( SELECT *, ROW_NUMBER() OVER ( PARTITION BY customer_id ORDER BY updated_at DESC ) AS row_num FROM staging_customers ) SELECT * FROM ranked_customers WHERE row_num = 1;`}</code>
             </pre>
@@ -2194,9 +2194,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 13: Set Operations */"}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Set Algebra</span>
@@ -2215,7 +2215,7 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">13.1 UNION</h3>
           <p>Combines results and removes duplicate rows.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT city FROM customer_addresses UNION SELECT city FROM supplier_addresses;`}</code>
             </pre>
@@ -2223,7 +2223,7 @@ WHERE`}</code>
           <p>This produces a list of distinct cities appearing in either table.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">13.2 UNION ALL</h3>
           <p>Combines results without removing duplicates.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT city FROM customer_addresses UNION ALL SELECT city FROM supplier_addresses;`}</code>
             </pre>
@@ -2233,7 +2233,7 @@ WHERE`}</code>
           <p>It is commonly used when combining historical or partitioned datasets.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">13.3 INTERSECT</h3>
           <p>Returns rows that appear in both query results.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id FROM website_customers INTERSECT SELECT customer_id FROM mobile_app_customers;`}</code>
             </pre>
@@ -2241,7 +2241,7 @@ WHERE`}</code>
           <p>This identifies customers present in both systems.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">13.4 EXCEPT</h3>
           <p>Returns rows from the first query that do not appear in the second query.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id FROM website_customers EXCEPT SELECT customer_id FROM mobile_app_customers;`}</code>
             </pre>
@@ -2268,7 +2268,7 @@ WHERE`}</code>
           <p>The same number of output columns.</p>
           <p>Corresponding compatible data types.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, customer_name FROM ecommerce.customers UNION ALL SELECT customer_id, supplier_name FROM ecommerce.suppliers;`}</code>
             </pre>
@@ -2290,9 +2290,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 14: Views and Materialized Views */"}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Virtual & Materialized Views</span>
@@ -2308,13 +2308,13 @@ WHERE`}</code>
           <p>It normally does not store a separate copy of its query results.</p>
           <p>Instead, PostgreSQL executes the underlying query when the view is queried.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE VIEW ecommerce.completed_orders AS SELECT order_id, customer_id, order_date, total_amount FROM ecommerce.orders WHERE status = 'COMPLETED';`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Query:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.completed_orders;`}</code>
             </pre>
@@ -2327,13 +2327,13 @@ WHERE`}</code>
           <p>Security: A view can expose only approved columns or rows, when combined with appropriate permissions.</p>
           <p>Consistency: Reporting teams can use a standardized definition of a dataset.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">14.3 Joining multiple tables inside a view</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE VIEW ecommerce.order_details AS SELECT o.order_id, c.customer_name, o.order_date, p.product_name, oi.quantity, oi.unit_price, oi.quantity * oi.unit_price AS item_revenue FROM ecommerce.orders AS o JOIN ecommerce.customers AS c ON o.customer_id = c.customer_id JOIN ecommerce.order_items AS oi ON o.order_id = oi.order_id JOIN ecommerce.products AS p ON oi.product_id = p.product_id;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Now:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.order_details;`}</code>
             </pre>
@@ -2341,7 +2341,7 @@ WHERE`}</code>
           <p>provides an integrated result.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">14.4 Updating a view</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">In PostgreSQL:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE OR REPLACE VIEW ecommerce.completed_orders AS SELECT order_id, customer_id, order_date, total_amount FROM ecommerce.orders WHERE status = 'COMPLETED';`}</code>
             </pre>
@@ -2352,13 +2352,13 @@ WHERE`}</code>
           <p>A materialized view stores the result of a query physically.</p>
           <p>Instead of recalculating an expensive query every time it is requested, a materialized view can serve previously computed data.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE MATERIALIZED VIEW ecommerce.monthly_revenue AS SELECT DATE_TRUNC('month', order_date) AS sales_month, SUM(total_amount) AS revenue FROM ecommerce.orders WHERE status = 'COMPLETED' GROUP BY DATE_TRUNC('month', order_date);`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Query:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.monthly_revenue;`}</code>
             </pre>
@@ -2372,7 +2372,7 @@ WHERE`}</code>
           <p>REFRESH MATERIALIZED VIEW CONCURRENTLY ecommerce.monthly_revenue;</p>
           <p>However, concurrent refresh requires an appropriate qualifying unique index on the materialized view.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">For our example, one could create:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE UNIQUE INDEX idx_monthly_revenue_month ON ecommerce.monthly_revenue(sales_month);`}</code>
             </pre>
@@ -2415,9 +2415,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 15: Stored Procedures and Functions */"}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Procedural Logic</span>
@@ -2433,13 +2433,13 @@ WHERE`}</code>
           <p>A function accepts inputs, performs operations, and returns a result or a set of results.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
           <p>Create a function to calculate customer spending.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE OR REPLACE FUNCTION ecommerce.customer_total_spending( p_customer_id BIGINT ) RETURNS NUMERIC LANGUAGE SQL AS $$ SELECT COALESCE( SUM(total_amount), 0 ) FROM ecommerce.orders WHERE customer_id = p_customer_id AND status = 'COMPLETED'; $$;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Call the function:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT ecommerce.customer_total_spending(1);`}</code>
             </pre>
@@ -2453,13 +2453,13 @@ WHERE`}</code>
           <p>Exception handling.</p>
           <p>SQL statements.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE OR REPLACE FUNCTION ecommerce.calculate_discount( p_amount NUMERIC ) RETURNS NUMERIC LANGUAGE plpgsql AS $$ DECLARE discount NUMERIC; BEGIN IF p_amount >= 10000 THEN discount := p_amount * 0.10; ELSIF p_amount >= 5000 THEN discount := p_amount * 0.05; ELSE discount := 0; END IF; RETURN discount; END; $$;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Execute:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT ecommerce.calculate_discount(12000);`}</code>
             </pre>
@@ -2470,7 +2470,7 @@ WHERE`}</code>
           <p>A procedure is a database routine designed to perform an operation.</p>
           <p>Unlike a function, a procedure is invoked using CALL.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE OR REPLACE PROCEDURE ecommerce.update_product_price( p_product_id BIGINT, p_new_price NUMERIC ) LANGUAGE plpgsql AS $$ BEGIN IF p_new_price < 0 THEN RAISE EXCEPTION 'Price cannot be negative'; END IF; UPDATE ecommerce.products SET price = p_new_price WHERE product_id = p_product_id; END; $$;`}</code>
             </pre>
@@ -2482,7 +2482,7 @@ WHERE`}</code>
           <p>Function</p>
           <p>Procedure</p>
           <p>Invocation</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT or other permitted expression contexts`}</code>
             </pre>
@@ -2514,9 +2514,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 16: Triggers */"}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Database Triggers</span>
@@ -2548,13 +2548,13 @@ WHERE`}</code>
           <p>INSTEAD OF the event, for eligible view operations.</p>
           <p>They can operate at row level or statement level.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">16.3 Create an audit table</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE ecommerce.product_price_audit ( audit_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, product_id BIGINT, old_price NUMERIC(12,2), new_price NUMERIC(12,2), changed_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP );`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">16.4 Create a trigger function</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE OR REPLACE FUNCTION ecommerce.log_product_price_change() RETURNS TRIGGER LANGUAGE plpgsql AS $$ BEGIN IF OLD.price IS DISTINCT FROM NEW.price THEN INSERT INTO ecommerce.product_price_audit ( product_id, old_price, new_price, changed_at ) VALUES ( OLD.product_id, OLD.price, NEW.price, CURRENT_TIMESTAMP ); END IF; RETURN NEW; END; $$;`}</code>
             </pre>
@@ -2564,20 +2564,20 @@ WHERE`}</code>
           <p>NEW represents the new row.</p>
           <p>IS DISTINCT FROM compares values safely even when NULL is involved.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">16.5 Create the trigger</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TRIGGER product_price_update_trigger AFTER UPDATE ON ecommerce.products FOR EACH ROW EXECUTE FUNCTION ecommerce.log_product_price_change();`}</code>
             </pre>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">16.6 Test the trigger</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Update a product price:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`UPDATE ecommerce.products SET price = 54000 WHERE product_id = 1;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Check the audit table:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.product_price_audit;`}</code>
             </pre>
@@ -2608,9 +2608,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 17: Transactions and ACID Properties */"}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">ACID Integrity</span>
@@ -2632,7 +2632,7 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">17.1 What is a transaction?</h3>
           <p>A transaction groups one or more SQL operations into a logical unit.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`BEGIN; UPDATE bank_accounts SET balance = balance - 5000 WHERE account_id = 101; UPDATE bank_accounts SET balance = balance + 5000 WHERE account_id = 102; COMMIT;`}</code>
             </pre>
@@ -2648,9 +2648,9 @@ WHERE`}</code>
           <p>Consistency.</p>
           <p>Isolation.</p>
           <p>Durability.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>designgurus.substack.com</span></div>
-            <a href="https://designgurus.substack.com/p/the-distributed-transaction-guide?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://designgurus.substack.com/p/the-distributed-transaction-guide?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>A. Atomicity</p>
           <p>Atomicity means that a transaction behaves as one indivisible unit.</p>
@@ -2661,7 +2661,7 @@ WHERE`}</code>
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Deduct ₹5,000 from Account A</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Add ₹5,000 to Account B</span>
             </div>
           </div>
@@ -2676,7 +2676,7 @@ WHERE`}</code>
           <p>CHECK constraints must be satisfied.</p>
           <p>Suppose an account cannot have a negative balance.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A constraint could enforce:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE bank_accounts ( account_id INTEGER PRIMARY KEY, balance NUMERIC(12,2) NOT NULL CHECK (balance >= 0) );`}</code>
             </pre>
@@ -2702,19 +2702,19 @@ WHERE`}</code>
           <p>WAL supports crash recovery and other database features.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">17.3 Practical transaction example</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create a bank account table:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE bank_accounts ( account_id INTEGER PRIMARY KEY, customer_name VARCHAR(100), balance NUMERIC(12,2) CHECK (balance >= 0) );`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Insert accounts:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`INSERT INTO bank_accounts VALUES (101, 'Rahul', 20000), (102, 'Priya', 10000);`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Execute a transfer:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`BEGIN; UPDATE bank_accounts SET balance = balance - 5000 WHERE account_id = 101 AND balance >= 5000; UPDATE bank_accounts SET balance = balance + 5000 WHERE account_id = 102; COMMIT;`}</code>
             </pre>
@@ -2724,7 +2724,7 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">17.4 SAVEPOINT</h3>
           <p>A savepoint creates a point within a transaction to which you can roll back without cancelling the entire transaction.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`BEGIN; INSERT INTO ecommerce.customers (customer_name, email, city) VALUES ('Customer A', 'a@example.com', 'Pune'); SAVEPOINT customer_saved; INSERT INTO ecommerce.customers (customer_name, email, city) VALUES ('Customer B', 'b@example.com', 'Mumbai'); ROLLBACK TO SAVEPOINT customer_saved; COMMIT;`}</code>
             </pre>
@@ -2747,9 +2747,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 18: Isolation Levels and Concurrency */"}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Concurrency & MVCC</span>
@@ -2789,7 +2789,7 @@ WHERE`}</code>
           <p>A transaction repeats a query and receives a different set of matching rows because another transaction has inserted, deleted, or modified rows that change the query result.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Transaction A executes:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders WHERE total_amount > 10000;`}</code>
             </pre>
@@ -2810,7 +2810,7 @@ WHERE`}</code>
           <p>A transaction sees committed data according to the database's statement-level snapshot behavior.</p>
           <p>In PostgreSQL, each statement receives a new snapshot.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`BEGIN TRANSACTION ISOLATION LEVEL READ COMMITTED; SELECT * FROM bank_accounts WHERE account_id = 101; -- Other transaction changes and commits SELECT * FROM bank_accounts WHERE account_id = 101; COMMIT;`}</code>
             </pre>
@@ -2850,13 +2850,13 @@ WHERE`}</code>
           <p>Prevented</p>
           <p>These are the SQL-standard distinctions with PostgreSQL behavior noted. Database implementations can differ.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">18.5 Setting an isolation level in PostgreSQL</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ; SELECT * FROM ecommerce.orders; COMMIT;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">For Serializable:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE; SELECT customer_id, SUM(total_amount) FROM ecommerce.orders GROUP BY customer_id; COMMIT;`}</code>
             </pre>
@@ -2866,9 +2866,9 @@ WHERE`}</code>
           <p>MVCC stands for Multi-Version Concurrency Control.</p>
           <p>It allows database transactions to work with different versions of records, depending on their visibility rules.</p>
           <p>PostgreSQL uses MVCC.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>wasilzafar.com</span></div>
-            <a href="https://www.wasilzafar.com/pages/series/database-mastery/database-mastery-transactions-concurrency.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.wasilzafar.com/pages/series/database-mastery/database-mastery-transactions-concurrency.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Consider a customer record.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Original state:</h4>
@@ -2889,7 +2889,7 @@ WHERE`}</code>
           <p>Row-level locks: Protect specific rows against conflicting operations.</p>
           <p>Table-level locks: Protect a table against certain conflicting operations.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`BEGIN; SELECT * FROM ecommerce.products WHERE product_id = 1 FOR UPDATE; UPDATE ecommerce.products SET stock_quantity = stock_quantity - 1 WHERE product_id = 1; COMMIT;`}</code>
             </pre>
@@ -2901,9 +2901,9 @@ WHERE`}</code>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
           <p>Transaction A: Locks Row 1 Requests Row 2 Transaction B: Locks Row 2 Requests Row 1</p>
           <p>Neither transaction can proceed.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>medium.com</span></div>
-            <a href="https://medium.com/%40harshiljani2002/deadlocks-while-bulk-updating-in-postgresql-4af4161b7ff8?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://medium.com/%40harshiljani2002/deadlocks-while-bulk-updating-in-postgresql-4af4161b7ff8?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Databases such as PostgreSQL detect deadlocks and abort one transaction to break the cycle.</p>
           <p>How to reduce deadlocks</p>
@@ -2920,9 +2920,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 19: Indexing Fundamentals */"}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Index Internals (B-Tree/GIN/BRIN)</span>
@@ -2940,13 +2940,13 @@ WHERE`}</code>
           <p>Without an index, finding a particular topic requires checking pages one by one.</p>
           <p>With an index, you can look up the topic and jump to the relevant page.</p>
           <p>A database index serves a similar purpose.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>yugabyte.com</span></div>
-            <a href="https://www.yugabyte.com/blog/a-busy-developers-guide-to-database-storage-engines-the-basics/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.yugabyte.com/blog/a-busy-developers-guide-to-database-storage-engines-the-basics/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Suppose a customer table contains 10 million rows.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Query:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.customers WHERE email = 'rahul@example.com';`}</code>
             </pre>
@@ -2954,14 +2954,14 @@ WHERE`}</code>
           <p>Without a suitable index, the database may need to inspect many rows.</p>
           <p>With an appropriate index, the database can potentially locate the matching record much faster.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">19.2 Creating an index</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE INDEX idx_customers_email ON ecommerce.customers(email);`}</code>
             </pre>
           </div>
           <p>The index is created on the email column.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Query:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.customers WHERE email = 'rahul@example.com';`}</code>
             </pre>
@@ -2988,13 +2988,13 @@ WHERE`}</code>
           <p>Ordered access.</p>
           <p>MIN and MAX operations in appropriate plans.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE INDEX idx_orders_order_date ON ecommerce.orders(order_date);`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Queries that may benefit:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders WHERE order_date >= '2026-11-01' AND order_date < '2026-12-01';`}</code>
             </pre>
@@ -3003,7 +3003,7 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">19.5 Hash indexes</h3>
           <p>Hash indexes are designed primarily for equality comparisons.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE INDEX idx_customers_city_hash ON ecommerce.customers USING HASH(city);`}</code>
             </pre>
@@ -3013,13 +3013,13 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">19.6 Composite indexes</h3>
           <p>A composite index uses multiple columns.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE INDEX idx_orders_customer_date ON ecommerce.orders(customer_id, order_date);`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">This index may help queries such as:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders WHERE customer_id = 101 ORDER BY order_date DESC;`}</code>
             </pre>
@@ -3036,7 +3036,7 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">19.7 Unique indexes</h3>
           <p>A unique index prevents duplicate indexed key values, subject to NULL semantics and index definition.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE UNIQUE INDEX idx_unique_customer_email ON ecommerce.customers(email);`}</code>
             </pre>
@@ -3047,14 +3047,14 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">19.8 Partial indexes</h3>
           <p>A partial index indexes only rows matching a condition.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE INDEX idx_pending_orders ON ecommerce.orders(order_date) WHERE status = 'PENDING';`}</code>
             </pre>
           </div>
           <p>This index only includes pending orders.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A query such as:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders WHERE status = 'PENDING' AND order_date >= '2026-11-01';`}</code>
             </pre>
@@ -3064,13 +3064,13 @@ WHERE`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">19.9 Expression indexes</h3>
           <p>An expression index indexes the result of an expression rather than just a raw column.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE INDEX idx_customers_lower_email ON ecommerce.customers(LOWER(email));`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Then:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.customers WHERE LOWER(email) = 'rahul@example.com';`}</code>
             </pre>
@@ -3081,13 +3081,13 @@ WHERE`}</code>
           <p>A covering index contains all the columns needed by a particular query.</p>
           <p>PostgreSQL supports INCLUDE columns in B-tree indexes.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE INDEX idx_orders_customer_covering ON ecommerce.orders(customer_id) INCLUDE (order_date, total_amount);`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">This may permit an index-only scan for a query such as:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT order_date, total_amount FROM ecommerce.orders WHERE customer_id = 101;`}</code>
             </pre>
@@ -3112,25 +3112,25 @@ WHERE`}</code>
           <p>Certain partitioned search structures</p>
           <p>GIN example with JSONB</p>
           <p>Suppose a products table contains JSONB metadata.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`ALTER TABLE ecommerce.products ADD COLUMN metadata JSONB;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example data:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`UPDATE ecommerce.products SET metadata = '{"brand":"Example","color":"Black"}' WHERE product_id = 1;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create an index:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE INDEX idx_products_metadata ON ecommerce.products USING GIN(metadata);`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Query:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.products WHERE metadata @> '{"brand":"Example"}';`}</code>
             </pre>
@@ -3141,7 +3141,7 @@ WHERE`}</code>
           <p>It summarizes values over ranges of physical table pages.</p>
           <p>It is useful for very large tables where values correlate with physical storage order.</p>
           <p>For example, a massive event table where records are mostly inserted chronologically.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE INDEX idx_events_timestamp_brin ON events USING BRIN(event_timestamp);`}</code>
             </pre>
@@ -3158,9 +3158,9 @@ WHERE`}</code>
         </div>
       </section>
       {"/* SECTION 20: Query Execution Plans */"}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 20
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">EXPLAIN ANALYZE Plans</span>
@@ -3185,14 +3185,14 @@ WHERE`}</code>
           <p>Sorting.</p>
           <p>Aggregation.</p>
           <p>Filtering.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>medium.com</span></div>
-            <a href="https://medium.com/%401nick1patel1/7-postgres-plan-reads-every-ai-engineer-should-master-d4d81b58e3bc?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://medium.com/%401nick1patel1/7-postgres-plan-reads-every-ai-engineer-should-master-d4d81b58e3bc?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.2 EXPLAIN</h3>
           <p>PostgreSQL uses EXPLAIN to display the estimated execution plan.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`EXPLAIN SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
             </pre>
@@ -3202,7 +3202,7 @@ WHERE`}</code>
           <p>This shows the database planning to use an index scan.</p>
           <p>However, your actual output depends on the schema, available indexes, database statistics, data volume, and PostgreSQL version.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.3 EXPLAIN ANALYZE</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`EXPLAIN ANALYZE executes the query and reports actual execution information in addition to the plan.
 EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
@@ -3219,7 +3219,7 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>Index Scan using orders_customer_idx (cost=0.15..8.20 rows=3 width=...) (actual time=0.020..0.030 rows=2 loops=1)</p>
           <p>The numbers above are illustrative.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Important warning</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`EXPLAIN ANALYZE actually executes the SQL statement.`}</code>
             </pre>
@@ -3229,7 +3229,7 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.4 Sequential scan</h3>
           <p>A sequential scan reads the table's pages to examine rows.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders;`}</code>
             </pre>
@@ -3240,7 +3240,7 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.5 Index scan</h3>
           <p>An index scan uses an index to identify matching rows and then accesses the corresponding table rows.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
             </pre>
@@ -3249,13 +3249,13 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.6 Index-only scan</h3>
           <p>An index-only scan retrieves the required data from the index without needing to read the table for every matching row, provided the index contains the required columns and PostgreSQL's visibility information permits it.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE INDEX idx_orders_customer_amount ON ecommerce.orders(customer_id) INCLUDE (total_amount);`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Query:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`EXPLAIN ANALYZE SELECT total_amount FROM ecommerce.orders WHERE customer_id = 1;`}</code>
             </pre>
@@ -3271,9 +3271,9 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Outer table</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">For each row</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Search inner table using index</span>
             </div>
           </div>
@@ -3308,7 +3308,7 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>If estimated rows differ significantly from actual rows, table statistics or data distribution assumptions may be inaccurate.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">20.10 EXPLAIN with buffers</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Use:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
             </pre>
@@ -3335,9 +3335,9 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
         </div>
       </section>
       {"/* SECTION 21: Advanced SQL Optimization */"}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Query Optimization & SARGability</span>
@@ -3358,13 +3358,13 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>Affect application workloads.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">21.1 Avoid SELECT *</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Less efficient for a narrow workload:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Better:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT order_id, customer_id, total_amount FROM ecommerce.orders;`}</code>
             </pre>
@@ -3380,14 +3380,14 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">21.2 Filter as early as practical</h3>
           <p>Suppose you need to calculate revenue from completed orders.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Potentially unnecessary approach:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders;`}</code>
             </pre>
           </div>
           <p>Then filter the records in Python.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Better:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, SUM(total_amount) AS revenue FROM ecommerce.orders WHERE status = 'COMPLETED' GROUP BY customer_id;`}</code>
             </pre>
@@ -3397,13 +3397,13 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>The optimizer can also push eligible predicates toward the data source in complex queries.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">21.3 Use appropriate indexes</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Consider:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders WHERE customer_id = 101;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">An index could be useful:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE INDEX idx_orders_customer ON ecommerce.orders(customer_id);`}</code>
             </pre>
@@ -3414,14 +3414,14 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">21.4 Avoid functions on indexed columns when a range predicate can be used</h3>
           <p>Suppose we want orders placed on November 9.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Potentially less efficient:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders WHERE DATE(order_date) = DATE '2026-11-09';`}</code>
             </pre>
           </div>
           <p>The expression transforms the indexed column.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A better range-based query is:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders WHERE order_date >= TIMESTAMPTZ '2026-11-09 00:00:00+05:30' AND order_date < TIMESTAMPTZ '2026-11-10 00:00:00+05:30';`}</code>
             </pre>
@@ -3432,20 +3432,20 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">21.5 Understand SARGability</h3>
           <p>SARGability refers to whether a search condition can be used effectively with an index.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Consider a numeric column:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WHERE salary = 50000`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">This is typically more index-friendly than:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WHERE salary + 1000 = 51000`}</code>
             </pre>
           </div>
           <p>The second condition applies an expression to the column.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">It can be rewritten as:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WHERE salary = 50000`}</code>
             </pre>
@@ -3453,7 +3453,7 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>Not every expression prevents index usage. PostgreSQL supports expression indexes, but the indexed expression must be compatible with the query.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">21.6 Avoid unnecessary DISTINCT</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT DISTINCT customer_id FROM ecommerce.orders;`}</code>
             </pre>
@@ -3465,7 +3465,7 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>Those aren't necessarily duplicates.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">21.7 Use EXISTS for existence checks</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT c.customer_id, c.customer_name FROM ecommerce.customers AS c WHERE EXISTS ( SELECT 1 FROM ecommerce.orders AS o WHERE o.customer_id = c.customer_id );`}</code>
             </pre>
@@ -3483,7 +3483,7 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>Database-specific bulk loading utilities.</p>
           <p>PostgreSQL's COPY command is particularly useful for high-volume data ingestion.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`COPY ecommerce.orders ( customer_id, order_date, status, total_amount ) FROM '/path/to/orders.csv' WITH (FORMAT CSV, HEADER TRUE);`}</code>
             </pre>
@@ -3502,14 +3502,14 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>Inspect the join algorithm chosen by the optimizer.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Potentially problematic query:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.customers AS c JOIN ecommerce.orders AS o ON c.customer_id = o.customer_id JOIN ecommerce.order_items AS oi ON o.order_id = oi.order_id JOIN ecommerce.products AS p ON oi.product_id = p.product_id;`}</code>
             </pre>
           </div>
           <p>If you only need the customer's total spending, joining the product table is unnecessary.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Better:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT c.customer_id, c.customer_name, SUM(o.total_amount) AS total_spending FROM ecommerce.customers AS c JOIN ecommerce.orders AS o ON c.customer_id = o.customer_id WHERE o.status = 'COMPLETED' GROUP BY c.customer_id, c.customer_name;`}</code>
             </pre>
@@ -3517,7 +3517,7 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">21.10 Optimize GROUP BY and aggregations</h3>
           <p>Aggregation can consume significant memory and processing time.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Consider:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, SUM(total_amount) FROM ecommerce.orders GROUP BY customer_id;`}</code>
             </pre>
@@ -3531,7 +3531,7 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>Ensure statistics are up to date.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">21.11 Use LIMIT for exploration</h3>
           <p>When exploring a large table, avoid retrieving everything unnecessarily.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.orders LIMIT 20;`}</code>
             </pre>
@@ -3559,13 +3559,13 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>Partitioning divides a large logical table into smaller physical pieces.</p>
           <p>This can improve data management and query performance when queries can eliminate irrelevant partitions.</p>
           <p>Example: A massive orders table partitioned by month.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE monthly_orders ( order_id BIGINT, customer_id BIGINT, order_date DATE NOT NULL, total_amount NUMERIC(12,2) ) PARTITION BY RANGE (order_date);`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create a November partition:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE monthly_orders_november PARTITION OF monthly_orders FOR VALUES FROM ('2026-11-01') TO ('2026-12-01');`}</code>
             </pre>
@@ -3591,7 +3591,7 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>Creating a new database connection for every query can be expensive.</p>
           <p>Connection pooling maintains reusable database connections.</p>
           <p>For example, SQLAlchemy provides connection pooling through its engine.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`from sqlalchemy import create_engine engine = create_engine( "postgresql+psycopg://user:password@localhost:5432/ecommerce_db", pool_size=10, max_overflow=5, pool_pre_ping=True )`}</code>
             </pre>
@@ -3620,9 +3620,9 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
         </div>
       </section>
       {"/* SECTION 22: Complete Real-World Case Study — E-commerce Database Engineering */"}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Production Case Study</span>
@@ -3654,9 +3654,9 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>What percentage of customers purchase repeatedly?</p>
           <p>Why are analytical queries taking too long?</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">22.2 Database architecture</h3>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>inettutor.com</span></div>
-            <a href="https://www.inettutor.com/diagrams/ecommerce-entity-relationship-diagram/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.inettutor.com/diagrams/ecommerce-entity-relationship-diagram/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">The operational database consists of:</h4>
           <p>ecommerce_db │ ├── customers │ ├── products │ ├── categories │ ├── orders │ ├── order_items │ └── payments</p>
@@ -3664,14 +3664,14 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">22.3 Problem 1 — Calculate total revenue</h3>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Requirement:</h4>
           <p>Calculate total revenue from completed orders.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT SUM(total_amount) AS total_revenue FROM ecommerce.orders WHERE status = 'COMPLETED';`}</code>
             </pre>
           </div>
           <p>This query calculates the total completed-order value.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">22.4 Problem 2 — Calculate customer-wise revenue</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT c.customer_id, c.customer_name, SUM(o.total_amount) AS total_spending, COUNT(o.order_id) AS total_orders FROM ecommerce.customers AS c INNER JOIN ecommerce.orders AS o ON c.customer_id = o.customer_id WHERE o.status = 'COMPLETED' GROUP BY c.customer_id, c.customer_name ORDER BY total_spending DESC;`}</code>
             </pre>
@@ -3681,28 +3681,28 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>How many completed orders did they place?</p>
           <p>How much revenue did each customer generate?</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">22.5 Problem 3 — Find the top five products</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT p.product_id, p.product_name, SUM(oi.quantity) AS units_sold, SUM( oi.quantity * oi.unit_price ) AS total_revenue FROM ecommerce.products AS p JOIN ecommerce.order_items AS oi ON p.product_id = oi.product_id JOIN ecommerce.orders AS o ON oi.order_id = o.order_id WHERE o.status = 'COMPLETED' GROUP BY p.product_id, p.product_name ORDER BY total_revenue DESC LIMIT 5;`}</code>
             </pre>
           </div>
           <p>The output identifies the five products generating the highest sales revenue.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">22.6 Problem 4 — Calculate category-wise revenue</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT cat.category_name, SUM( oi.quantity * oi.unit_price ) AS category_revenue FROM ecommerce.categories AS cat JOIN ecommerce.products AS p ON cat.category_id = p.category_id JOIN ecommerce.order_items AS oi ON p.product_id = oi.product_id JOIN ecommerce.orders AS o ON oi.order_id = o.order_id WHERE o.status = 'COMPLETED' GROUP BY cat.category_id, cat.category_name ORDER BY category_revenue DESC;`}</code>
             </pre>
           </div>
           <p>This helps management understand which product categories generate more sales.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">22.7 Problem 5 — Find customers who have never purchased</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT c.customer_id, c.customer_name, c.city FROM ecommerce.customers AS c WHERE NOT EXISTS ( SELECT 1 FROM ecommerce.orders AS o WHERE o.customer_id = c.customer_id );`}</code>
             </pre>
           </div>
           <p>This is useful for marketing campaigns targeting registered customers who have never ordered.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">22.8 Problem 6 — Identify each customer's latest order</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH latest_orders AS ( SELECT order_id, customer_id, order_date, total_amount, ROW_NUMBER() OVER ( PARTITION BY customer_id ORDER BY order_date DESC, order_id DESC ) AS row_num FROM ecommerce.orders ) SELECT * FROM latest_orders WHERE row_num = 1;`}</code>
             </pre>
@@ -3715,14 +3715,14 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>Filtering.</p>
           <p>This combination is particularly common in real-world Data Engineering.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">22.9 Problem 7 — Monthly revenue trends</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT DATE_TRUNC('month', order_date) AS month, SUM(total_amount) AS monthly_revenue, COUNT(*) AS total_orders, AVG(total_amount) AS average_order_value FROM ecommerce.orders WHERE status = 'COMPLETED' GROUP BY DATE_TRUNC('month', order_date) ORDER BY month;`}</code>
             </pre>
           </div>
           <p>This produces the monthly revenue dataset that can power a business intelligence dashboard.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">22.10 Problem 8 — Calculate revenue growth</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`WITH monthly_revenue AS ( SELECT DATE_TRUNC('month', order_date) AS month, SUM(total_amount) AS revenue FROM ecommerce.orders WHERE status = 'COMPLETED' GROUP BY DATE_TRUNC('month', order_date) ), revenue_comparison AS ( SELECT month, revenue, LAG(revenue) OVER ( ORDER BY month ) AS previous_month_revenue FROM monthly_revenue ) SELECT month, revenue, previous_month_revenue, ROUND( ( (revenue - previous_month_revenue) / NULLIF(previous_month_revenue, 0) ) * 100, 2 ) AS growth_percentage FROM revenue_comparison ORDER BY month;`}</code>
             </pre>
@@ -3733,11 +3733,11 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>LAG().</p>
           <p>NULLIF().</p>
           <p>Arithmetic expressions.</p>
-          <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4 text-xs sm:text-sm text-orange-950 leading-relaxed my-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs sm:text-sm text-[#111111] leading-relaxed my-4">
             Important: Growth should be interpreted only when a valid previous-period value exists. A missing previous month should not be treated as zero growth.
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">22.11 Problem 9 — Identify payment failures</h3>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT p.payment_id, p.order_id, c.customer_name, p.payment_method, p.payment_status, p.amount FROM ecommerce.payments AS p JOIN ecommerce.orders AS o ON p.order_id = o.order_id JOIN ecommerce.customers AS c ON o.customer_id = c.customer_id WHERE p.payment_status = 'FAILED';`}</code>
             </pre>
@@ -3745,13 +3745,13 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>The business can use this dataset to investigate unsuccessful payment activity.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">22.12 Problem 10 — Create an analytical reporting view</h3>
           <p>Instead of maintaining the same query repeatedly, create a reusable view.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE OR REPLACE VIEW ecommerce.customer_sales_summary AS SELECT c.customer_id, c.customer_name, c.city, COUNT(o.order_id) AS total_orders, COALESCE( SUM(o.total_amount), 0 ) AS total_revenue FROM ecommerce.customers AS c LEFT JOIN ecommerce.orders AS o ON c.customer_id = o.customer_id AND o.status = 'COMPLETED' GROUP BY c.customer_id, c.customer_name, c.city;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Now the reporting application can query:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM ecommerce.customer_sales_summary ORDER BY total_revenue DESC;`}</code>
             </pre>
@@ -3760,13 +3760,13 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">22.13 Problem 11 — Optimize the customer sales query</h3>
           <p>Suppose the customer reporting query becomes slow as the orders table grows.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">First inspect the execution plan:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`EXPLAIN (ANALYZE, BUFFERS) SELECT customer_id, SUM(total_amount) FROM ecommerce.orders WHERE status = 'COMPLETED' GROUP BY customer_id;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Consider a partial index:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE INDEX idx_completed_customer_orders ON ecommerce.orders(customer_id) INCLUDE (total_amount) WHERE status = 'COMPLETED';`}</code>
             </pre>
@@ -3804,9 +3804,9 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
         </div>
       </section>
       {"/* SECTION 23: Practical Lab — Advanced SQL Engineering */"}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Advanced Engineering Labs</span>
@@ -3826,46 +3826,46 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>psql command line.</p>
           <p>A SQL editor for executing and explaining queries.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Official resources:</h4>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>Download PostgreSQL</span></div>
-            <a href="https://www.postgresql.org/download/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.postgresql.org/download/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>Download pgAdmin</span></div>
-            <a href="https://www.pgadmin.org/download/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.pgadmin.org/download/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>Download DBeaver</span></div>
-            <a href="https://dbeaver.io/download/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://dbeaver.io/download/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Lab 1 — Database creation</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create a database:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE DATABASE student_management;`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create these tables:</h4>
           <p>students</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE students ( student_id INTEGER PRIMARY KEY, student_name VARCHAR(100) NOT NULL, email VARCHAR(150) UNIQUE, department_id INTEGER, age INTEGER CHECK (age >= 16) );`}</code>
             </pre>
           </div>
           <p>departments</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE departments ( department_id INTEGER PRIMARY KEY, department_name VARCHAR(100) NOT NULL );`}</code>
             </pre>
           </div>
           <p>courses</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE courses ( course_id INTEGER PRIMARY KEY, course_name VARCHAR(100), credits INTEGER CHECK (credits > 0) );`}</code>
             </pre>
           </div>
           <p>enrollments</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE enrollments ( enrollment_id INTEGER PRIMARY KEY, student_id INTEGER REFERENCES students(student_id), course_id INTEGER REFERENCES courses(course_id), enrollment_date DATE DEFAULT CURRENT_DATE, marks NUMERIC(5,2) CHECK (marks BETWEEN 0 AND 100) );`}</code>
             </pre>
@@ -3934,9 +3934,9 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
         </div>
       </section>
       {"/* SECTION 24: Major Project — Build a SQL-Based E-commerce Analytics System */"}
-      <section id="section-24" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 24
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Capstone Analytics System</span>
@@ -4053,9 +4053,9 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
         </div>
       </section>
       {"/* SECTION 25: Module Assessment — Test Your SQL Knowledge */"}
-      <section id="section-25" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-25" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 25
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Knowledge Assessment</span>
@@ -4146,9 +4146,9 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
         </div>
       </section>
       {"/* SECTION 26: SQL and Database Engineering Interview Questions */"}
-      <section id="section-26" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-26" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 26
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Interview Mastery (50+ Qs)</span>
@@ -4248,9 +4248,9 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
         </div>
       </section>
       {"/* SECTION 27: Recommended Learning Resources */"}
-      <section id="section-27" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-27" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 27
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Curated Resources</span>
@@ -4272,39 +4272,39 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
           <p>Official technical documentation</p>
           <p>Resource</p>
           <p>What to study</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>PostgreSQL</span></div>
-            <a href="https://www.postgresql.org/docs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.postgresql.org/docs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>SQL, transactions, indexes, execution plans</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>PostgreSQL EXPLAIN</span></div>
-            <a href="https://www.postgresql.org/docs/current/using-explain.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.postgresql.org/docs/current/using-explain.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Query plan interpretation</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>PostgreSQL Indexes</span></div>
-            <a href="https://www.postgresql.org/docs/current/indexes.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.postgresql.org/docs/current/indexes.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Index types and design</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>PostgreSQL Transactions</span></div>
-            <a href="https://www.postgresql.org/docs/current/transaction-iso.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.postgresql.org/docs/current/transaction-iso.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Isolation and concurrency</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>PostgreSQL CTEs</span></div>
-            <a href="https://www.postgresql.org/docs/current/queries-with.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.postgresql.org/docs/current/queries-with.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Ordinary and recursive CTEs</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>SQLBolt</span></div>
-            <a href="https://sqlbolt.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://sqlbolt.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Interactive SQL exercises</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>PostgreSQL Exercises</span></div>
-            <a href="https://pgexercises.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://pgexercises.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Practical PostgreSQL queries</p>
           <p>Recommended books</p>
@@ -4316,9 +4316,9 @@ EXPLAIN ANALYZE SELECT * FROM ecommerce.orders WHERE customer_id = 1;`}</code>
         </div>
       </section>
       {"/* SECTION 28: Module 3 — Final Revision */"}
-      <section id="section-28" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-28" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 28
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Module Revision</span>

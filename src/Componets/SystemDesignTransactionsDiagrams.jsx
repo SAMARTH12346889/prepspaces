@@ -42,10 +42,10 @@ export function TwoPhaseCommitDiagram() {
   const isAllYes = db1Vote === "YES" && db2Vote === "YES";
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Atomic Distributed Protocol
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -58,7 +58,7 @@ export function TwoPhaseCommitDiagram() {
             onClick={() => setPhase(1)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               phase === 1
-                ? "bg-[#FF6B2C] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
@@ -69,7 +69,7 @@ export function TwoPhaseCommitDiagram() {
             onClick={() => setPhase(2)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               phase === 2
-                ? "bg-emerald-600 text-white shadow-xs"
+                ? "bg-emerald-600 text-white"
                 : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
@@ -80,7 +80,7 @@ export function TwoPhaseCommitDiagram() {
             onClick={() => setPhase(3)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               phase === 3
-                ? "bg-red-600 text-white shadow-xs"
+                ? "bg-red-600 text-white"
                 : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
@@ -120,12 +120,12 @@ export function TwoPhaseCommitDiagram() {
           className={`p-4 rounded-xl border transition ${
             phase === 3
               ? "border-red-300 bg-red-50/50"
-              : "border-orange-300 bg-orange-50/40"
+              : "border-[#E5E5E5] bg-[#F4F4F5]"
           }`}
         >
           <div className="flex items-center justify-between mb-2">
             <span className="font-bold text-xs text-[#111111]">Transaction Coordinator</span>
-            <Workflow size={16} className={phase === 3 ? "text-red-600" : "text-orange-600"} />
+            <Workflow size={16} className={phase === 3 ? "text-red-600" : "text-[#C2410C]"} />
           </div>
           <span className="text-[11px] text-[#6B6B6B] block">Status:</span>
           <span className="font-mono text-xs font-bold text-[#111111] block mb-2">
@@ -256,10 +256,10 @@ export function SagaWorkflowDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Distributed Saga State Machine
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -279,7 +279,7 @@ export function SagaWorkflowDiagram() {
             <button
               type="button"
               onClick={handleRunCompensation}
-              className="px-3 py-1.5 rounded-lg bg-orange-600 text-white text-xs font-bold transition hover:bg-orange-700 cursor-pointer animate-pulse"
+              className="px-3 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-bold transition hover:bg-[#27272A] cursor-pointer animate-pulse"
             >
               Execute Compensations
             </button>
@@ -306,7 +306,7 @@ export function SagaWorkflowDiagram() {
           <strong
             className={`font-mono uppercase ${
               sagaState === "running"
-                ? "text-orange-600"
+                ? "text-[#C2410C]"
                 : sagaState === "failed"
                 ? "text-red-600 font-black"
                 : "text-emerald-700 font-bold"
@@ -382,10 +382,10 @@ export function IdempotencyKeyLifecycleDiagram() {
   const [responseDropped, setResponseDropped] = useState(true);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Client-Server Failure Boundary
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -398,7 +398,7 @@ export function IdempotencyKeyLifecycleDiagram() {
             onClick={() => setAttempt(1)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               attempt === 1
-                ? "bg-[#FF6B2C] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
@@ -409,7 +409,7 @@ export function IdempotencyKeyLifecycleDiagram() {
             onClick={() => setAttempt(2)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               attempt === 2
-                ? "bg-emerald-600 text-white shadow-xs"
+                ? "bg-emerald-600 text-white"
                 : "border border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
@@ -423,7 +423,7 @@ export function IdempotencyKeyLifecycleDiagram() {
         <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
             <span className="font-bold text-xs text-[#111111]">Candidate Browser / Client</span>
-            <Send size={15} className="text-orange-600" />
+            <Send size={15} className="text-[#C2410C]" />
           </div>
           <span className="text-[11px] text-[#6B6B6B] block mb-1">HTTP Request:</span>
           <pre className="p-2 rounded bg-[#faf8f4] border border-[#E5E5E5] font-mono text-[10px] text-[#111111] overflow-x-auto">

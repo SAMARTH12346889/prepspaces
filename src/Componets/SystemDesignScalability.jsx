@@ -134,8 +134,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       {/* Ambient background lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-12 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 right-10 w-96 h-96 bg-amber-500/[0.04] rounded-full blur-[150px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl w-full px-4 sm:px-6 md:px-8 pt-6">
@@ -146,10 +144,10 @@ return (
         />
 
         {/* Hero Section */}
-        <div className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8  shadow-xs">
+        <div className="mb-8 rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-orange-700 mb-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#555555] mb-2">
                 <TrendingUp size={13} className="text-[#FF6B2C]" />
                 <span>System Design Masterclass · Module 15</span>
               </div>
@@ -168,7 +166,7 @@ return (
               <span className="px-3 py-1.5 rounded-xl bg-[#faf8f4] border border-[#E5E5E5] font-bold text-[#555555]">
                 Duration: 2 Weeks (30–40 hrs)
               </span>
-              <span className="px-3 py-1.5 rounded-xl bg-orange-50 border border-orange-200 font-bold text-orange-700">
+              <span className="px-3 py-1.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] font-bold text-[#555555]">
                 Core: Little&apos;s Law · Capacity Math · Profiling
               </span>
             </div>
@@ -176,28 +174,28 @@ return (
 
           {/* Quick Stats Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
-            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
               <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Capacity Sizing
               </span>
               <span className="text-sm font-bold text-[#111111] mt-0.5 block">Peak RPS &amp; Bandwidth</span>
               <span className="text-[11px] text-[#6B6B6B]">Formulas &amp; Data Volume</span>
             </div>
-            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
               <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Little&apos;s Law
               </span>
               <span className="text-sm font-bold text-[#111111] mt-0.5 block">\(L = \lambda W\)</span>
               <span className="text-[11px] text-[#6B6B6B]">In-Flight Concurrency</span>
             </div>
-            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
               <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Queueing Theory
               </span>
               <span className="text-sm font-bold text-[#111111] mt-0.5 block">Utilization Knee</span>
               <span className="text-[11px] text-[#6B6B6B]">Exponential Latency Above 80%</span>
             </div>
-            <div className="p-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
+            <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
               <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">
                 Bottleneck Profiling
               </span>
@@ -208,7 +206,7 @@ return (
         </div>
 
         {/* Navigation Tabs Bar */}
-        <div className="mb-8 flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-[#E5E5E5] bg-white/80 p-1.5 shadow-2xs ">
+        <div className="mb-8 flex items-center gap-1.5 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white p-1.5 shadow-2xs">
           {[
             { id: "curriculum", label: "Curriculum & Lessons", icon: BookOpen },
             { id: "simulators", label: "Interactive Simulators", icon: Zap },
@@ -226,7 +224,7 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                 }`}
               >
@@ -288,7 +286,7 @@ return (
                     onClick={() => setActiveLesson(l.id)}
                     className={`p-2.5 rounded-xl border text-left text-xs font-bold transition cursor-pointer ${
                       activeLesson === l.id
-                        ? "border-[#FF6B2C] bg-orange-50 text-orange-900"
+                        ? "border-[#111111] bg-[#F4F4F5] text-[#111111]"
                         : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
@@ -310,7 +308,7 @@ return (
                     onClick={() => setActiveLesson(l.id)}
                     className={`p-2.5 rounded-xl border text-left text-xs font-bold transition cursor-pointer ${
                       activeLesson === l.id
-                        ? "border-[#FF6B2C] bg-orange-50 text-orange-900"
+                        ? "border-[#111111] bg-[#F4F4F5] text-[#111111]"
                         : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                     }`}
                   >
@@ -320,12 +318,12 @@ return (
             </div>
 
             {/* ACTIVE LESSON VIEWPORT */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               {/* LESSON 15.1 */}
               {activeLesson === "15.1" && (
                 <div className="space-y-5">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+                    <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                       Lesson 15.1 · Architectural Foundations
                     </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -354,15 +352,15 @@ return (
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-orange-200 bg-orange-50/60 space-y-2">
-                      <div className="flex items-center gap-2 font-bold text-xs text-orange-950">
-                        <Layers size={16} className="text-orange-600" />
+                    <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] space-y-2">
+                      <div className="flex items-center gap-2 font-bold text-xs text-[#111111]">
+                        <Layers size={16} className="text-[#C2410C]" />
                         <span>Horizontal Scaling (Scale Out)</span>
                       </div>
-                      <p className="text-xs text-orange-900 leading-relaxed">
+                      <p className="text-xs text-[#111111] leading-relaxed">
                         Add more machines or application instances and distribute requests between them via load balancers.
                       </p>
-                      <ul className="text-xs text-orange-900 space-y-1 list-disc list-inside font-mono">
+                      <ul className="text-xs text-[#111111] space-y-1 list-disc list-inside font-mono">
                         <li>Pros: Near-infinite scale ceiling; high fault tolerance; cost-effective commodity instances.</li>
                         <li>Cons: Requires stateless servers, external session storage, distributed data consistency, and operational complexity.</li>
                       </ul>
@@ -375,7 +373,7 @@ return (
               {activeLesson === "15.2" && (
                 <div className="space-y-5">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+                    <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                       Lesson 15.2 · Practical Evolution
                     </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -398,7 +396,7 @@ return (
                       { step: 7, title: "Autoscaling, Observability & Admission Control", desc: "Implement Kubernetes HPA based on queue age, Prometheus alerting, and token-bucket rate limits." },
                     ].map((s) => (
                       <div key={s.step} className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] flex items-start gap-3">
-                        <span className="h-5 w-5 rounded-full bg-orange-600 text-white flex items-center justify-center font-bold text-[10px] shrink-0">
+                        <span className="h-5 w-5 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-[10px] shrink-0">
                           {s.step}
                         </span>
                         <div>
@@ -415,7 +413,7 @@ return (
               {activeLesson === "15.3" && (
                 <div className="space-y-5">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+                    <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                       Lesson 15.3 · Performance Metrics
                     </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -441,10 +439,10 @@ return (
                       <span className="text-xs text-[#6B6B6B]">95% of requests finish in &le; 250ms</span>
                     </div>
 
-                    <div className="p-3.5 rounded-xl border border-orange-200 bg-orange-50/60">
-                      <span className="text-[10px] font-mono font-bold text-orange-800 uppercase block">p99 (Tail Latency)</span>
-                      <span className="text-lg font-extrabold text-orange-950 font-mono mt-1 block">900 ms</span>
-                      <span className="text-xs text-orange-700">1% of requests take up to 900ms!</span>
+                    <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+                      <span className="text-[10px] font-mono font-bold text-[#111111] uppercase block">p99 (Tail Latency)</span>
+                      <span className="text-lg font-extrabold text-[#111111] font-mono mt-1 block">900 ms</span>
+                      <span className="text-xs text-[#C2410C]">1% of requests take up to 900ms!</span>
                     </div>
                   </div>
 
@@ -464,7 +462,7 @@ return (
               {activeLesson === "15.4" && (
                 <div className="space-y-5">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+                    <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                       Lesson 15.4 · Capacity Math
                     </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -482,7 +480,7 @@ return (
                       <div className="p-3 rounded-lg bg-[#111111] text-neutral-100 font-mono text-xs">
                         Daily Requests = 100,000 DAU &times; 120 reqs/day = 12,000,000 requests<br />
                         Average RPS = 12,000,000 / 86,400s &approx; <strong>139 RPS</strong><br />
-                        Peak RPS (5x multiplier) = 139 &times; 5 = <strong className="text-orange-400">695 Peak RPS</strong>
+                        Peak RPS (5x multiplier) = 139 &times; 5 = <strong className="text-[#C2410C]">695 Peak RPS</strong>
                       </div>
                     </div>
 
@@ -514,7 +512,7 @@ return (
               {activeLesson === "15.5" && (
                 <div className="space-y-5">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+                    <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                       Lesson 15.5 · Queueing Math
                     </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -526,8 +524,8 @@ return (
                     Little&apos;s Law is one of the most powerful theorems in operations research and system design:
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
-                    <div className="text-orange-400 font-bold text-sm">// Little&apos;s Law: L = \lambda \times W</div>
+                  <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
+                    <div className="text-[#C2410C] font-bold text-sm">// Little&apos;s Law: L = \lambda \times W</div>
                     <div className="text-neutral-300">
                       Where:<br />
                       &nbsp;&nbsp;<strong>L</strong> = Average number of concurrent requests in flight.<br />
@@ -555,7 +553,7 @@ return (
               {activeLesson === "15.6" && (
                 <div className="space-y-5">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+                    <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                       Lesson 15.6 · Diagnostics
                     </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -625,7 +623,7 @@ return (
               {activeLesson === "15.7" && (
                 <div className="space-y-5">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+                    <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                       Lesson 15.7 · Queueing Theory
                     </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -639,8 +637,8 @@ return (
                     towards infinity as utilization approaches 100%!
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2">
-                    <div className="text-orange-400 font-bold text-sm">// M/M/1 Response Time Formula</div>
+                  <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+                    <div className="text-[#C2410C] font-bold text-sm">// M/M/1 Response Time Formula</div>
                     <div className="text-neutral-300">
                       W = S / (1 - ρ)<br />
                       Where S is base service time and ρ = Arrival Rate / Service Capacity.
@@ -658,7 +656,7 @@ return (
               {activeLesson === "15.8" && (
                 <div className="space-y-5">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+                    <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                       Lesson 15.8 · Verification
                     </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -710,7 +708,7 @@ return (
               {activeLesson === "15.9" && (
                 <div className="space-y-5">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+                    <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                       Lesson 15.9 · Real-World Architecture
                     </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -741,7 +739,7 @@ return (
               {activeLesson === "15.10" && (
                 <div className="space-y-5">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+                    <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                       Lesson 15.10 · Cost Engineering
                     </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -780,10 +778,10 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* SIMULATOR 1: CAPACITY & CONCURRENCY MODELER */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
                     Interactive Simulator 1
                   </span>
                   <h3 className="text-lg sm:text-xl font-extrabold text-[#111111]">
@@ -800,7 +798,7 @@ return (
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span className="text-[#555555]">Daily Active Users (DAU):</span>
-                    <span className="font-mono text-orange-600">{simDau.toLocaleString()}</span>
+                    <span className="font-mono text-[#C2410C]">{simDau.toLocaleString()}</span>
                   </div>
                   <input
                     type="range"
@@ -809,14 +807,14 @@ return (
                     step="50000"
                     value={simDau}
                     onChange={(e) => setSimDau(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span className="text-[#555555]">Requests / User / Day:</span>
-                    <span className="font-mono text-orange-600">{simReqsPerUser}</span>
+                    <span className="font-mono text-[#C2410C]">{simReqsPerUser}</span>
                   </div>
                   <input
                     type="range"
@@ -825,14 +823,14 @@ return (
                     step="10"
                     value={simReqsPerUser}
                     onChange={(e) => setSimReqsPerUser(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span className="text-[#555555]">Average Latency (W):</span>
-                    <span className="font-mono text-orange-600">{simLatencyMs} ms</span>
+                    <span className="font-mono text-[#C2410C]">{simLatencyMs} ms</span>
                   </div>
                   <input
                     type="range"
@@ -841,7 +839,7 @@ return (
                     step="50"
                     value={simLatencyMs}
                     onChange={(e) => setSimLatencyMs(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                 </div>
               </div>
@@ -858,7 +856,7 @@ return (
 
                 <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
                   <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Peak Traffic</span>
-                  <span className="text-2xl font-extrabold text-orange-600 font-mono mt-1 block">
+                  <span className="text-2xl font-extrabold text-[#C2410C] font-mono mt-1 block">
                     {capacityOutput.peakRps} RPS
                   </span>
                   <span className="text-[11px] text-[#6B6B6B]">{capacityOutput.avgRps} Avg RPS</span>
@@ -872,12 +870,12 @@ return (
                   <span className="text-[11px] text-[#6B6B6B] font-mono">{capacityOutput.bandwidthMbps} Mbps wire rate</span>
                 </div>
 
-                <div className="p-4 rounded-xl border border-orange-200 bg-orange-50/60">
-                  <span className="text-[10px] font-mono uppercase text-orange-800 font-bold block">In-Flight Concurrency</span>
-                  <span className="text-2xl font-extrabold text-orange-950 font-mono mt-1 block">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+                  <span className="text-[10px] font-mono uppercase text-[#111111] font-bold block">In-Flight Concurrency</span>
+                  <span className="text-2xl font-extrabold text-[#111111] font-mono mt-1 block">
                     {capacityOutput.concurrency} reqs
                   </span>
-                  <span className="text-[11px] text-orange-700">Little&apos;s Law \(L = \lambda W\)</span>
+                  <span className="text-[11px] text-[#C2410C]">Little&apos;s Law \(L = \lambda W\)</span>
                 </div>
               </div>
             </div>
@@ -896,7 +894,7 @@ return (
         {activeTab === "qa" && (
           <div className="space-y-6">
             <div className="border-b border-[#E5E5E5] pb-4 mb-4">
-              <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+              <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                 Principal &amp; Staff Interview Prep
               </span>
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -973,7 +971,7 @@ return (
               return (
                 <div
                   key={qa.id}
-                  className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-2xs transition"
+                  className="rounded-xl border border-[#E5E5E5] bg-white p-5 shadow-2xs transition"
                 >
                   <button
                     type="button"
@@ -981,7 +979,7 @@ return (
                     className="flex w-full items-start justify-between gap-4 text-left cursor-pointer"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-orange-100 font-mono text-xs font-bold text-orange-700">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">
                         ?
                       </span>
                       <h3 className="font-bold text-[#111111] text-sm sm:text-base">{qa.q}</h3>
@@ -1008,7 +1006,7 @@ return (
         {activeTab === "assignments" && (
           <div className="space-y-6">
             <div className="border-b border-[#E5E5E5] pb-4 mb-4">
-              <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+              <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                 Practical Engineering Exercises
               </span>
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -1020,9 +1018,9 @@ return (
             </div>
 
             {/* Assignment 1 */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs space-y-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 space-y-4">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 font-mono font-bold text-xs">
+                <span className="px-2.5 py-1 rounded-lg bg-[#F4F4F5] text-[#555555] font-mono font-bold text-xs">
                   Assignment 1
                 </span>
                 <h3 className="font-extrabold text-[#111111] text-base">
@@ -1035,7 +1033,7 @@ return (
               </p>
 
               <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2">
-                <div className="text-orange-400 font-bold">// Canonical Mathematical Solution:</div>
+                <div className="text-[#C2410C] font-bold">// Canonical Mathematical Solution:</div>
                 <div>1. Daily Requests = 200,000 DAU &times; 80 reqs = <strong>16,000,000 requests/day</strong></div>
                 <div>2. Average RPS = 16,000,000 / 86,400s &approx; <strong>185.2 RPS</strong></div>
                 <div>3. Peak RPS = 185.2 &times; 4 = <strong className="text-emerald-400">740.7 Peak RPS</strong></div>
@@ -1044,9 +1042,9 @@ return (
             </div>
 
             {/* Assignment 2 */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs space-y-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 space-y-4">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 font-mono font-bold text-xs">
+                <span className="px-2.5 py-1 rounded-lg bg-[#F4F4F5] text-[#555555] font-mono font-bold text-xs">
                   Assignment 2
                 </span>
                 <h3 className="font-extrabold text-[#111111] text-base">
@@ -1068,9 +1066,9 @@ return (
             </div>
 
             {/* Assignment 3 */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs space-y-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 space-y-4">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 font-mono font-bold text-xs">
+                <span className="px-2.5 py-1 rounded-lg bg-[#F4F4F5] text-[#555555] font-mono font-bold text-xs">
                   Assignment 3
                 </span>
                 <h3 className="font-extrabold text-[#111111] text-base">
@@ -1102,7 +1100,7 @@ return (
         {activeTab === "assessment" && (
           <div className="space-y-6">
             <div className="border-b border-[#E5E5E5] pb-4 mb-4">
-              <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+              <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                 Verification &amp; Mastery
               </span>
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -1123,7 +1121,7 @@ return (
                 return (
                   <div
                     key={q.id}
-                    className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs"
+                    className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6"
                   >
                     <div className="flex items-start gap-3 mb-4">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#111111] font-mono text-xs font-bold text-white">
@@ -1173,12 +1171,12 @@ return (
             </div>
 
             {/* Submit / Reset Actions */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs flex items-center justify-between flex-wrap gap-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 flex items-center justify-between flex-wrap gap-4">
               <div>
                 {quizSubmitted ? (
                   <div className="text-xs sm:text-sm font-bold text-[#111111]">
                     Your Score:{" "}
-                    <span className="text-orange-600 font-mono text-base">
+                    <span className="text-[#C2410C] font-mono text-base">
                       {calculateScore()} / {quizQuestions.length}
                     </span>{" "}
                     ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
@@ -1204,7 +1202,7 @@ return (
                     type="button"
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                    className="px-5 py-2.5 rounded-xl bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer disabled:opacity-50"
                   >
                     Submit Answers
                   </button>
@@ -1220,7 +1218,7 @@ return (
         {activeTab === "reading" && (
           <div className="space-y-6">
             <div className="border-b border-[#E5E5E5] pb-4 mb-4">
-              <span className="text-[11px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+              <span className="text-[11px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                 Academic &amp; Industry Literature
               </span>
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -1287,19 +1285,19 @@ return (
                   href={paper.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-5 rounded-2xl border border-[#E5E5E5] bg-white hover:border-orange-300 hover:shadow-xs transition group flex flex-col justify-between"
+                  className="p-5 rounded-xl border border-[#E5E5E5] bg-white hover:border-[#E5E5E5] transition group flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between text-[10px] font-mono text-[#6B6B6B] mb-2">
-                      <span className="font-bold text-orange-600">Resource {paper.id}</span>
+                      <span className="font-bold text-[#C2410C]">Resource {paper.id}</span>
                       <span>{paper.source}</span>
                     </div>
-                    <h4 className="font-bold text-sm text-[#111111] group-hover:text-orange-600 transition">
+                    <h4 className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] transition">
                       {paper.title}
                     </h4>
                     <p className="text-xs text-[#555555] mt-2 leading-relaxed">{paper.focus}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-orange-600">
+                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-[#C2410C]">
                     <span>Read Paper / Resource</span>
                     <ExternalLink size={13} />
                   </div>
@@ -1308,9 +1306,9 @@ return (
             </div>
 
             {/* What Comes Next Banner */}
-            <div className="mt-8 rounded-2xl border border-orange-200 bg-orange-50/70 p-5 flex items-center justify-between flex-wrap gap-4">
+            <div className="mt-8 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5 flex items-center justify-between flex-wrap gap-4">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
                   What You Mastered in Module 15
                 </span>
                 <span className="text-sm font-bold text-[#111111] block mt-0.5">
@@ -1324,7 +1322,7 @@ return (
                 <button
                   type="button"
                   onClick={() => navigate("/learning/system-design/traffic")}
-                  className="flex items-center gap-1.5 rounded-xl border border-orange-300 bg-white px-3.5 py-2 text-xs font-bold text-orange-700 hover:bg-orange-50 transition cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-2 text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                 >
                   <ArrowLeft size={14} />
                   <span>Back to Module 14 (Traffic)</span>
@@ -1332,7 +1330,7 @@ return (
                 <button
                   type="button"
                   onClick={() => navigate("/learning/system-design/multi-region")}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-white hover:bg-[#C2410C] transition cursor-pointer"
                 >
                   <span>Advance to Module 16 (Multi-Region &amp; DR)</span>
                   <ArrowRight size={14} />

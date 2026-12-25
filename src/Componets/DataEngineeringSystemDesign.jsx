@@ -461,13 +461,13 @@ export default function DataEngineeringSystemDesign() {
       <ModuleNav currentCourseId="data-engineering" currentModuleId="system-design-capstone" />
 
       {/* Main Container */}
-      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         {/* Module Header Card */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono uppercase tracking-wider font-semibold text-orange-600 bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-200">
+                <span className="text-xs font-mono uppercase tracking-wider font-semibold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-0.5 rounded-full border border-[#E5E5E5]">
                   Data Engineering · Module 23 (Final Capstone)
                 </span>
                 <span className="text-xs font-mono text-[#6B6B6B]">
@@ -485,7 +485,7 @@ export default function DataEngineeringSystemDesign() {
             {/* Back Button */}
             <button
               onClick={goBack}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono font-medium rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5] hover:border-[#6B6B6B] transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono font-medium rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5] hover:border-[#6B6B6B] transition-colors"
             >
               <ArrowLeft size={14} /> Back to Catalog
             </button>
@@ -498,22 +498,22 @@ export default function DataEngineeringSystemDesign() {
                 onClick={() => setActiveTab("curriculum")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${
                   activeTab === "curriculum"
-                    ? "bg-white text-[#111111] shadow-sm border border-[#E5E5E5]/60"
+                    ? "bg-white text-[#111111] border border-[#E5E5E5]/60"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <BookOpen size={14} className="text-orange-600" />
+                <BookOpen size={14} className="text-[#C2410C]" />
                 <span>Specification & Blueprints (27 Sections)</span>
               </button>
               <button
                 onClick={() => setActiveTab("workbench")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${
                   activeTab === "workbench"
-                    ? "bg-white text-[#111111] shadow-sm border border-[#E5E5E5]/60"
+                    ? "bg-white text-[#111111] border border-[#E5E5E5]/60"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
-                <Trophy size={14} className="text-orange-600" />
+                <Trophy size={14} className="text-[#C2410C]" />
                 <span>Interactive Workbenches (6)</span>
               </button>
             </div>
@@ -528,11 +528,11 @@ export default function DataEngineeringSystemDesign() {
         {activeTab === "curriculum" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Sidebar Syllabus Navigator */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 shadow-sm space-y-4 sticky top-6 max-h-[85vh] flex flex-col">
+            <div className="lg:col-span-4 bg-white rounded-xl border border-[#E5E5E5] p-4 space-y-4 sticky top-6 max-h-[85vh] flex flex-col">
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono font-semibold text-[#555555]">
                   <span className="flex items-center gap-1.5">
-                    <Layers size={13} className="text-orange-600" />
+                    <Layers size={13} className="text-[#C2410C]" />
                     <span>Curriculum Syllabus</span>
                   </span>
                   <span className="text-[11px] text-[#555555]">27 Sections</span>
@@ -546,7 +546,7 @@ export default function DataEngineeringSystemDesign() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search sections..."
-                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#E5E5E5] focus:outline-none focus:border-orange-500 font-mono bg-[#FAFAFA]"
+                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#E5E5E5] focus:outline-none focus:border-[#111111] font-mono bg-[#FAFAFA]"
                   />
                 </div>
 
@@ -558,7 +558,7 @@ export default function DataEngineeringSystemDesign() {
                       onClick={() => setSelectedCategory(cat)}
                       className={`text-[10px] font-mono px-2 py-0.5 rounded-md whitespace-nowrap transition-colors ${
                         selectedCategory === cat
-                          ? "bg-orange-600 text-white font-semibold"
+                          ? "bg-[#111111] text-white font-semibold"
                           : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
@@ -576,14 +576,14 @@ export default function DataEngineeringSystemDesign() {
                     onClick={() => setActiveSectionId(sec.id)}
                     className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-start gap-2.5 ${
                       activeSectionId === sec.id
-                        ? "bg-orange-50 border border-orange-200 text-orange-950 font-semibold shadow-xs"
+                        ? "bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-semibold"
                         : "hover:bg-[#FAFAFA] border border-transparent text-[#555555]"
                     }`}
                   >
                     <span
                       className={`text-[10px] font-mono mt-0.5 px-1.5 py-0.5 rounded ${
                         activeSectionId === sec.id
-                          ? "bg-orange-200 text-orange-900 font-bold"
+                          ? "bg-[#F4F4F5] text-[#111111] font-bold"
                           : "bg-[#F4F4F5] text-[#6B6B6B] font-medium"
                       }`}
                     >
@@ -601,7 +601,7 @@ export default function DataEngineeringSystemDesign() {
             </div>
 
             {/* Main Content Area */}
-            <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+            <div className="lg:col-span-8 bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <SystemDesignSection sectionId={activeSectionId} />
 
               {/* Bottom Pagination Controls */}
@@ -619,7 +619,7 @@ export default function DataEngineeringSystemDesign() {
                 <button
                   disabled={activeSectionId === systemDesignSectionsMeta.length - 1}
                   onClick={() => setActiveSectionId((prev) => Math.min(systemDesignSectionsMeta.length - 1, prev + 1))}
-                  className="px-3.5 py-2 rounded-xl border border-[#E5E5E5] bg-orange-600 text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-orange-700 transition-colors flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl border border-[#E5E5E5] bg-[#111111] text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#27272A] transition-colors flex items-center gap-1.5"
                 >
                   Next Section <ArrowRight size={13} />
                 </button>
@@ -637,7 +637,7 @@ export default function DataEngineeringSystemDesign() {
                 onClick={() => setActiveWorkbench("architecture_estimator_lab")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                   activeWorkbench === "architecture_estimator_lab"
-                    ? "bg-orange-600 text-white shadow-sm font-semibold"
+                    ? "bg-[#111111] text-white font-semibold"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -649,7 +649,7 @@ export default function DataEngineeringSystemDesign() {
                 onClick={() => setActiveWorkbench("batch_vs_streaming_lab")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                   activeWorkbench === "batch_vs_streaming_lab"
-                    ? "bg-orange-600 text-white shadow-sm font-semibold"
+                    ? "bg-[#111111] text-white font-semibold"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -661,7 +661,7 @@ export default function DataEngineeringSystemDesign() {
                 onClick={() => setActiveWorkbench("cdc_debezium_lab")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                   activeWorkbench === "cdc_debezium_lab"
-                    ? "bg-orange-600 text-white shadow-sm font-semibold"
+                    ? "bg-[#111111] text-white font-semibold"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -673,7 +673,7 @@ export default function DataEngineeringSystemDesign() {
                 onClick={() => setActiveWorkbench("lakehouse_partitioning_lab")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                   activeWorkbench === "lakehouse_partitioning_lab"
-                    ? "bg-orange-600 text-white shadow-sm font-semibold"
+                    ? "bg-[#111111] text-white font-semibold"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -685,7 +685,7 @@ export default function DataEngineeringSystemDesign() {
                 onClick={() => setActiveWorkbench("shopsphere_capstone_dashboard")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                   activeWorkbench === "shopsphere_capstone_dashboard"
-                    ? "bg-orange-600 text-white shadow-sm font-semibold"
+                    ? "bg-[#111111] text-white font-semibold"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -697,7 +697,7 @@ export default function DataEngineeringSystemDesign() {
                 onClick={() => setActiveWorkbench("technical_review_quiz")}
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                   activeWorkbench === "technical_review_quiz"
-                    ? "bg-orange-600 text-white shadow-sm font-semibold"
+                    ? "bg-[#111111] text-white font-semibold"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -710,10 +710,10 @@ export default function DataEngineeringSystemDesign() {
             {/* WORKBENCH 1: Architecture Sizing Calculator                      */}
             {/* ================================================================ */}
             {activeWorkbench === "architecture_estimator_lab" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-                    <Gauge className="text-orange-600" size={18} />
+                    <Gauge className="text-[#C2410C]" size={18} />
                     Data Platform Throughput & Storage Sizing Calculator
                   </h3>
                   <p className="text-xs text-[#555555] mt-1">
@@ -740,7 +740,7 @@ export default function DataEngineeringSystemDesign() {
                         step="0.1"
                         value={dailyOrdersMillions}
                         onChange={(e) => setDailyOrdersMillions(Number(e.target.value))}
-                        className="w-full accent-orange-600"
+                        className="w-full accent-[#111111]"
                       />
                     </div>
 
@@ -756,7 +756,7 @@ export default function DataEngineeringSystemDesign() {
                         step="0.1"
                         value={avgRecordSizeKb}
                         onChange={(e) => setAvgRecordSizeKb(Number(e.target.value))}
-                        className="w-full accent-orange-600"
+                        className="w-full accent-[#111111]"
                       />
                     </div>
 
@@ -772,7 +772,7 @@ export default function DataEngineeringSystemDesign() {
                         step="1"
                         value={peakSurgeMultiplier}
                         onChange={(e) => setPeakSurgeMultiplier(Number(e.target.value))}
-                        className="w-full accent-orange-600"
+                        className="w-full accent-[#111111]"
                       />
                     </div>
 
@@ -787,7 +787,7 @@ export default function DataEngineeringSystemDesign() {
                         max="10"
                         value={retentionYears}
                         onChange={(e) => setRetentionYears(Number(e.target.value))}
-                        className="w-full accent-orange-600"
+                        className="w-full accent-[#111111]"
                       />
                     </div>
 
@@ -803,7 +803,7 @@ export default function DataEngineeringSystemDesign() {
                         step="5"
                         value={parquetCompressionPct}
                         onChange={(e) => setParquetCompressionPct(Number(e.target.value))}
-                        className="w-full accent-orange-600"
+                        className="w-full accent-[#111111]"
                       />
                     </div>
                   </div>
@@ -821,10 +821,10 @@ export default function DataEngineeringSystemDesign() {
 
                       <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                         <span className="text-[11px] text-[#6B6B6B] block">Peak Surge Rate</span>
-                        <span className="text-xl font-bold text-orange-600 mt-1 block">
+                        <span className="text-xl font-bold text-[#C2410C] mt-1 block">
                           {capacityEstimates.peakOrdersPerSec.toLocaleString()} / sec
                         </span>
-                        <span className="text-[10px] text-orange-700 font-bold">Kafka partition sizing</span>
+                        <span className="text-[10px] text-[#C2410C] font-bold">Kafka partition sizing</span>
                       </div>
 
                       <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
@@ -846,7 +846,7 @@ export default function DataEngineeringSystemDesign() {
 
                     {/* Medallion Storage Breakdown Card */}
                     <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-3 border border-[#111111]">
-                      <div className="text-[11px] font-semibold text-orange-400 uppercase tracking-wider flex items-center gap-1.5">
+                      <div className="text-[11px] font-semibold text-[#C2410C] uppercase tracking-wider flex items-center gap-1.5">
                         <Database size={13} /> {retentionYears}-Year Medallion Architecture Capacity Allocation
                       </div>
 
@@ -882,10 +882,10 @@ export default function DataEngineeringSystemDesign() {
             {/* WORKBENCH 2: Batch vs Streaming Decision Engine                  */}
             {/* ================================================================ */}
             {activeWorkbench === "batch_vs_streaming_lab" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-                    <Split className="text-orange-600" size={18} />
+                    <Split className="text-[#C2410C]" size={18} />
                     Batch vs. Streaming Architecture Decision Engine
                   </h3>
                   <p className="text-xs text-[#555555] mt-1">
@@ -910,7 +910,7 @@ export default function DataEngineeringSystemDesign() {
                         onClick={() => setSelectedScenario(sc.id)}
                         className={`w-full p-2.5 rounded-lg text-left border transition-all ${
                           selectedScenario === sc.id
-                            ? "bg-orange-600 text-white border-orange-600 font-bold shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111] font-bold"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -923,7 +923,7 @@ export default function DataEngineeringSystemDesign() {
                   <div className="md:col-span-2 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                     <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                       <div>
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold bg-orange-100 px-2 py-0.5 rounded">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold bg-[#F4F4F5] px-2 py-0.5 rounded">
                           ARCHITECTURAL RECOMMENDATION
                         </span>
                         <h4 className="text-base font-bold text-[#111111] mt-1">{scenarioDecision.title}</h4>
@@ -937,7 +937,7 @@ export default function DataEngineeringSystemDesign() {
                       </div>
                       <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
                         <span className="text-[10px] text-[#6B6B6B] block">Required Latency</span>
-                        <span className="font-bold text-orange-600 mt-1 block">{scenarioDecision.latencyTarget}</span>
+                        <span className="font-bold text-[#C2410C] mt-1 block">{scenarioDecision.latencyTarget}</span>
                       </div>
                       <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
                         <span className="text-[10px] text-[#6B6B6B] block">Primary Stack</span>
@@ -958,10 +958,10 @@ export default function DataEngineeringSystemDesign() {
             {/* WORKBENCH 3: CDC & Debezium Ingestion Lab                        */}
             {/* ================================================================ */}
             {activeWorkbench === "cdc_debezium_lab" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-                    <Terminal className="text-orange-600" size={18} />
+                    <Terminal className="text-[#C2410C]" size={18} />
                     Change Data Capture (CDC) & Write-Ahead Log (WAL) Simulator
                   </h3>
                   <p className="text-xs text-[#555555] mt-1">
@@ -1009,7 +1009,7 @@ export default function DataEngineeringSystemDesign() {
                   <div className="md:col-span-2 space-y-2">
                     <div className="flex items-center justify-between font-mono text-xs text-[#555555] font-semibold px-1">
                       <span>KAFKA TOPIC: ecommerce.orders (Debezium Change Stream)</span>
-                      <span className="text-orange-600">Showing last {cdcEvents.length} events</span>
+                      <span className="text-[#C2410C]">Showing last {cdcEvents.length} events</span>
                     </div>
 
                     <div className="space-y-2">
@@ -1019,7 +1019,7 @@ export default function DataEngineeringSystemDesign() {
                           className="p-3 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-[11px] border border-neutral-800 overflow-x-auto"
                         >
                           <div className="flex items-center justify-between text-neutral-400 border-b border-neutral-800 pb-1 mb-1.5">
-                            <span className="text-orange-400 font-bold">{evt.id} · Table: {evt.table}</span>
+                            <span className="text-[#C2410C] font-bold">{evt.id} · Table: {evt.table}</span>
                             <span>Operation: <strong className={evt.op === "c" ? "text-emerald-400" : evt.op === "u" ? "text-amber-400" : "text-rose-400"}>
                               {evt.op === "c" ? "CREATE" : evt.op === "u" ? "UPDATE" : "DELETE"}
                             </strong></span>
@@ -1037,10 +1037,10 @@ export default function DataEngineeringSystemDesign() {
             {/* WORKBENCH 4: Lakehouse Partition Pruning Lab                     */}
             {/* ================================================================ */}
             {activeWorkbench === "lakehouse_partitioning_lab" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-                    <Database className="text-orange-600" size={18} />
+                    <Database className="text-[#C2410C]" size={18} />
                     Lakehouse Storage & Partition Pruning Simulator (Apache Iceberg)
                   </h3>
                   <p className="text-xs text-[#555555] mt-1">
@@ -1053,7 +1053,7 @@ export default function DataEngineeringSystemDesign() {
                   <button
                     onClick={() => setPartitionStrategy("date_pruned")}
                     className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                      partitionStrategy === "date_pruned" ? "bg-emerald-600 text-white shadow-sm" : "text-[#555555] hover:text-[#111111]"
+                      partitionStrategy === "date_pruned" ? "bg-emerald-600 text-white" : "text-[#555555] hover:text-[#111111]"
                     }`}
                   >
                     Optimized Date Partitioning
@@ -1061,7 +1061,7 @@ export default function DataEngineeringSystemDesign() {
                   <button
                     onClick={() => setPartitionStrategy("unpartitioned")}
                     className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                      partitionStrategy === "unpartitioned" ? "bg-amber-600 text-white shadow-sm" : "text-[#555555] hover:text-[#111111]"
+                      partitionStrategy === "unpartitioned" ? "bg-amber-600 text-white" : "text-[#555555] hover:text-[#111111]"
                     }`}
                   >
                     Unpartitioned (Full Scan)
@@ -1069,7 +1069,7 @@ export default function DataEngineeringSystemDesign() {
                   <button
                     onClick={() => setPartitionStrategy("over_partitioned")}
                     className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                      partitionStrategy === "over_partitioned" ? "bg-rose-600 text-white shadow-sm" : "text-[#555555] hover:text-[#111111]"
+                      partitionStrategy === "over_partitioned" ? "bg-rose-600 text-white" : "text-[#555555] hover:text-[#111111]"
                     }`}
                   >
                     Over-Partitioned (Small Files)
@@ -1087,7 +1087,7 @@ export default function DataEngineeringSystemDesign() {
 
                   <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-[11px] text-[#6B6B6B] block">Data Scanned (I/O)</span>
-                    <span className="text-xl font-bold text-orange-600 mt-1 block">
+                    <span className="text-xl font-bold text-[#C2410C] mt-1 block">
                       {partitionMetrics.scannedBytes}
                     </span>
                     <span className="text-[10px] text-emerald-700 font-bold">{partitionMetrics.ioReductionPct}</span>
@@ -1124,11 +1124,11 @@ export default function DataEngineeringSystemDesign() {
             {/* WORKBENCH 5: ShopSphere Capstone Production Monitor              */}
             {/* ================================================================ */}
             {activeWorkbench === "shopsphere_capstone_dashboard" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-                      <Rocket className="text-orange-600" size={18} />
+                      <Rocket className="text-[#C2410C]" size={18} />
                       ShopSphere Production Platform Operations Dashboard
                     </h3>
                     <p className="text-xs text-[#555555] mt-1">
@@ -1140,7 +1140,7 @@ export default function DataEngineeringSystemDesign() {
                     <button
                       onClick={() => setCapstoneTab("kpis")}
                       className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                        capstoneTab === "kpis" ? "bg-white text-[#111111] shadow-sm" : "text-[#555555]"
+                        capstoneTab === "kpis" ? "bg-white text-[#111111]" : "text-[#555555]"
                       }`}
                     >
                       Executive KPIs
@@ -1148,7 +1148,7 @@ export default function DataEngineeringSystemDesign() {
                     <button
                       onClick={() => setCapstoneTab("medallion")}
                       className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                        capstoneTab === "medallion" ? "bg-white text-[#111111] shadow-sm" : "text-[#555555]"
+                        capstoneTab === "medallion" ? "bg-white text-[#111111]" : "text-[#555555]"
                       }`}
                     >
                       Medallion Health
@@ -1156,7 +1156,7 @@ export default function DataEngineeringSystemDesign() {
                     <button
                       onClick={() => setCapstoneTab("airflow")}
                       className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                        capstoneTab === "airflow" ? "bg-white text-[#111111] shadow-sm" : "text-[#555555]"
+                        capstoneTab === "airflow" ? "bg-white text-[#111111]" : "text-[#555555]"
                       }`}
                     >
                       Airflow DAG Run
@@ -1180,7 +1180,7 @@ export default function DataEngineeringSystemDesign() {
 
                     <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <span className="text-[11px] text-[#6B6B6B] block">Average Order Value</span>
-                      <span className="text-2xl font-bold text-orange-600 mt-1 block">$29.63</span>
+                      <span className="text-2xl font-bold text-[#C2410C] mt-1 block">$29.63</span>
                       <span className="text-[10px] text-[#6B6B6B]">dbt mart computed</span>
                     </div>
 
@@ -1225,7 +1225,7 @@ export default function DataEngineeringSystemDesign() {
 
                 {capstoneTab === "airflow" && (
                   <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-3 border border-[#111111]">
-                    <div className="flex items-center justify-between text-orange-400 font-bold border-b border-[#111111] pb-2">
+                    <div className="flex items-center justify-between text-[#C2410C] font-bold border-b border-[#111111] pb-2">
                       <span>AIRFLOW DAG: shopsphere_daily_lakehouse_pipeline</span>
                       <span className="text-emerald-400">EXECUTION: SUCCESS (00:03:42)</span>
                     </div>
@@ -1259,11 +1259,11 @@ export default function DataEngineeringSystemDesign() {
             {activeWorkbench === "technical_review_quiz" && (
               <div className="space-y-6">
                 {/* 10-Point Technical Architecture Checklist */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
                   <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
                     <div>
                       <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-                        <CheckSquare className="text-orange-600" size={18} />
+                        <CheckSquare className="text-[#C2410C]" size={18} />
                         Production Technical Architecture Review Checklist (10 Points)
                       </h3>
                       <p className="text-xs text-[#555555] mt-1">
@@ -1294,11 +1294,11 @@ export default function DataEngineeringSystemDesign() {
                 </div>
 
                 {/* 15-Question Final Certification Quiz */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <h3 className="text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-                        <Trophy className="text-orange-600" size={18} />
+                        <Trophy className="text-[#C2410C]" size={18} />
                         Module 23 Comprehensive Certification Quiz (15 Questions)
                       </h3>
                       <p className="text-xs text-[#555555] mt-1">
@@ -1308,7 +1308,7 @@ export default function DataEngineeringSystemDesign() {
 
                     {showQuizResults ? (
                       <div className="flex items-center gap-3">
-                        <span className="text-sm font-mono font-bold text-orange-600">
+                        <span className="text-sm font-mono font-bold text-[#C2410C]">
                           Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)
                         </span>
                         <button
@@ -1325,7 +1325,7 @@ export default function DataEngineeringSystemDesign() {
                       <button
                         onClick={() => setShowQuizResults(true)}
                         disabled={Object.keys(quizAnswers).length === 0}
-                        className="px-4 py-2 rounded-xl bg-orange-600 text-white font-mono text-xs font-bold hover:bg-orange-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed shadow-sm"
+                        className="px-4 py-2 rounded-xl bg-[#111111] text-white font-mono text-xs font-bold hover:bg-[#27272A] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                       >
                         Submit Answers ({Object.keys(quizAnswers).length}/{quizQuestions.length})
                       </button>
@@ -1351,7 +1351,7 @@ export default function DataEngineeringSystemDesign() {
                           }`}
                         >
                           <div className="flex items-start gap-2.5">
-                            <span className="font-mono font-bold text-orange-600 text-sm mt-0.5">
+                            <span className="font-mono font-bold text-[#C2410C] text-sm mt-0.5">
                               {q.id}.
                             </span>
                             <div className="flex-1 font-semibold text-[#111111] leading-relaxed text-sm">
@@ -1374,7 +1374,7 @@ export default function DataEngineeringSystemDesign() {
                                   btnStyle = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                                 }
                               } else if (isThisSelected) {
-                                btnStyle = "bg-orange-50 border-orange-500 text-orange-950 font-semibold shadow-xs";
+                                btnStyle = "bg-[#F4F4F5] border-[#111111] text-[#111111] font-semibold shadow-xs";
                               }
 
                               return (

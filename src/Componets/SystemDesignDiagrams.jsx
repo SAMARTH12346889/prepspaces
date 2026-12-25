@@ -23,7 +23,7 @@ export function TenDesignAreasDiagram() {
       question: "What must the system accomplish, and what are its boundaries?",
       deliverable: "PRD, Functional Specs, measurable non-functional SLOs.",
       risk: "Building the wrong system or over-engineering for unneeded scale.",
-      color: "border-orange-300 bg-orange-50/70 text-orange-900",
+      color: "border-[#E5E5E5] bg-[#F4F4F5] text-[#111111]",
       accent: "bg-[#C2410C]",
     },
     {
@@ -112,7 +112,7 @@ export function TenDesignAreasDiagram() {
   const current = areas[selectedArea];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -135,7 +135,7 @@ export function TenDesignAreasDiagram() {
             className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
               selectedArea === idx
                 ? `${a.color} font-bold shadow-xs scale-[1.02]`
-                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:bg-[#FAFAFA] hover:border-orange-200"
+                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:bg-[#FAFAFA] hover:border-[#D4D4D8]"
             }`}
           >
             <span className="block text-xs font-bold truncate">{a.title}</span>
@@ -145,7 +145,7 @@ export function TenDesignAreasDiagram() {
       </div>
 
       {/* Detailed Selected Area Inspector */}
-      <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4 sm:p-5">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3 mb-3 border-b border-[#E5E5E5] pb-3">
           <div className="flex items-center gap-2">
             <span className={`h-3 w-3 rounded-full ${current.accent}`} />
@@ -158,7 +158,7 @@ export function TenDesignAreasDiagram() {
 
         <div className="grid gap-3 sm:grid-cols-3 text-xs">
           <div className="rounded-xl bg-white border border-[#E5E5E5] p-3">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
               Core Question Answered
             </span>
             <p className="text-[#555555] leading-relaxed font-medium">"{current.question}"</p>
@@ -190,7 +190,7 @@ export function RequirementsMatrixDiagram() {
   const [activeTab, setActiveTab] = useState("matrix"); // 'matrix' | 'sre'
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -206,7 +206,7 @@ export function RequirementsMatrixDiagram() {
             type="button"
             onClick={() => setActiveTab("matrix")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              activeTab === "matrix" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              activeTab === "matrix" ? "bg-white text-[#111111]" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Requirements Comparison
@@ -215,7 +215,7 @@ export function RequirementsMatrixDiagram() {
             type="button"
             onClick={() => setActiveTab("sre")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              activeTab === "sre" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              activeTab === "sre" ? "bg-white text-[#111111]" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             SLI / SLO / SLA Pyramid
@@ -226,7 +226,7 @@ export function RequirementsMatrixDiagram() {
       {activeTab === "matrix" ? (
         <div className="grid gap-4 md:grid-cols-2">
           {/* Functional Requirements */}
-          <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 p-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/40 p-4">
             <div className="flex items-center gap-2 mb-3">
               <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#262626] text-white font-mono text-xs font-bold">
                 FR
@@ -253,9 +253,9 @@ export function RequirementsMatrixDiagram() {
           </div>
 
           {/* Non-Functional Requirements */}
-          <div className="rounded-2xl border border-orange-200 bg-orange-50/40 p-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4">
             <div className="flex items-center gap-2 mb-3">
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#C2410C] text-white font-mono text-xs font-bold">
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#111111] text-white font-mono text-xs font-bold">
                 NFR
               </span>
               <div>
@@ -264,16 +264,16 @@ export function RequirementsMatrixDiagram() {
               </div>
             </div>
             <div className="space-y-2 text-xs text-[#555555]">
-              <div className="rounded-xl bg-white border border-orange-100 p-2.5">
-                <span className="font-bold text-orange-950 block mb-0.5">p95 Latency &lt; 300 ms</span>
+              <div className="rounded-xl bg-white border border-[#E5E5E5] p-2.5">
+                <span className="font-bold text-[#111111] block mb-0.5">p95 Latency &lt; 300 ms</span>
                 <span>95% of course API read requests complete within 300ms at the backend boundary.</span>
               </div>
-              <div className="rounded-xl bg-white border border-orange-100 p-2.5">
-                <span className="font-bold text-orange-950 block mb-0.5">99.9% Monthly Availability</span>
+              <div className="rounded-xl bg-white border border-[#E5E5E5] p-2.5">
+                <span className="font-bold text-[#111111] block mb-0.5">99.9% Monthly Availability</span>
                 <span>Max allowed monthly unexpected downtime: 43 minutes and 48 seconds.</span>
               </div>
-              <div className="rounded-xl bg-white border border-orange-100 p-2.5">
-                <span className="font-bold text-orange-950 block mb-0.5">Zero Data Loss Durability</span>
+              <div className="rounded-xl bg-white border border-[#E5E5E5] p-2.5">
+                <span className="font-bold text-[#111111] block mb-0.5">Zero Data Loss Durability</span>
                 <span>Acknowledged assignment records are replicated synchronously across multiple AZs.</span>
               </div>
             </div>
@@ -281,7 +281,7 @@ export function RequirementsMatrixDiagram() {
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs">
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="rounded-xl bg-white border border-[#E5E5E5] p-3">
                 <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-400 block mb-1">
@@ -293,8 +293,8 @@ export function RequirementsMatrixDiagram() {
                 </p>
               </div>
 
-              <div className="rounded-xl bg-white border border-orange-200 p-3">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-orange-600 block mb-1">
+              <div className="rounded-xl bg-white border border-[#E5E5E5] p-3">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                   2. SLO (Objective)
                 </span>
                 <span className="text-xs font-bold text-[#111111] block mb-1">Internal engineering target</span>
@@ -380,7 +380,7 @@ export function HighLevelArchitectureDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -396,7 +396,7 @@ export function HighLevelArchitectureDiagram() {
             type="button"
             onClick={() => setActiveMode("topology")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              activeMode === "topology" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              activeMode === "topology" ? "bg-white text-[#111111]" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             System Topology View
@@ -405,7 +405,7 @@ export function HighLevelArchitectureDiagram() {
             type="button"
             onClick={() => setActiveMode("sequence")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              activeMode === "sequence" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              activeMode === "sequence" ? "bg-white text-[#111111]" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Request Sequence Journey
@@ -416,18 +416,18 @@ export function HighLevelArchitectureDiagram() {
       {activeMode === "topology" ? (
         <div className="space-y-4">
           {/* Visual Topology Diagram */}
-          <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4 sm:p-5 overflow-x-auto">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 sm:p-5 overflow-x-auto">
             <div className="min-w-[580px] flex flex-col gap-4">
               {/* Row 1: Clients */}
               <div className="flex items-center justify-center gap-3">
-                <div className="rounded-xl border border-[#D4D4D8] bg-white px-4 py-2.5 text-center shadow-xs">
+                <div className="rounded-xl border border-[#D4D4D8] bg-white px-4 py-2.5 text-center">
                   <span className="font-mono text-[10px] text-neutral-400 font-bold block uppercase">Client Tier</span>
                   <span className="text-xs font-bold text-[#111111]">Web Browser & Mobile App</span>
                 </div>
               </div>
 
               {/* Arrow */}
-              <div className="flex justify-center text-orange-500 font-bold text-xs">
+              <div className="flex justify-center text-[#C2410C] font-bold text-xs">
                 <span>↓ HTTPS / TLS 1.3</span>
               </div>
 
@@ -439,22 +439,22 @@ export function HighLevelArchitectureDiagram() {
                   <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Static asset cache & TLS edge</span>
                 </div>
 
-                <div className="rounded-xl border border-orange-200 bg-orange-50/80 p-3 text-center">
-                  <span className="font-mono text-[10px] text-orange-700 font-bold block uppercase">Gateway Tier</span>
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3 text-center">
+                  <span className="font-mono text-[10px] text-[#C2410C] font-bold block uppercase">Gateway Tier</span>
                   <span className="text-xs font-bold text-[#111111]">Load Balancer (ALB)</span>
                   <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Rate limiting & reverse proxy</span>
                 </div>
               </div>
 
               {/* Arrow */}
-              <div className="flex justify-center text-orange-500 font-bold text-xs">
+              <div className="flex justify-center text-[#C2410C] font-bold text-xs">
                 <span>↓ Internal VPC Subnets</span>
               </div>
 
               {/* Row 3: Application Tier */}
-              <div className="rounded-2xl border border-[#D4D4D8] bg-white p-4 max-w-2xl mx-auto w-full shadow-xs">
+              <div className="rounded-xl border border-[#D4D4D8] bg-white p-4 max-w-2xl mx-auto w-full">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-orange-600">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
                     Application Logic Tier
                   </span>
                   <span className="text-[10px] font-mono bg-[#F4F4F5] px-2 py-0.5 rounded text-[#555555]">
@@ -475,7 +475,7 @@ export function HighLevelArchitectureDiagram() {
               </div>
 
               {/* Arrow */}
-              <div className="flex justify-center text-orange-500 font-bold text-xs">
+              <div className="flex justify-center text-[#C2410C] font-bold text-xs">
                 <span>↓ Persistence & Worker Subsystems</span>
               </div>
 
@@ -493,7 +493,7 @@ export function HighLevelArchitectureDiagram() {
                   <span className="text-[10px] text-[#6B6B6B] block">Video files & uploads</span>
                 </div>
 
-                <div className="rounded-xl border border-[#FFD4C0] bg-[#FFF4EE]/80 p-3 text-center">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3 text-center">
                   <Zap size={16} className="mx-auto text-[#C2410C] mb-1" />
                   <span className="text-xs font-bold text-[#111111] block">Redis & Job Queue</span>
                   <span className="text-[10px] text-[#6B6B6B] block">Async notification worker</span>
@@ -508,7 +508,7 @@ export function HighLevelArchitectureDiagram() {
           <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
             <span className="text-xs font-bold text-[#555555]">
               Step {activeStep + 1} of {sequenceSteps.length}:{" "}
-              <span className="text-orange-600">{sequenceSteps[activeStep].actor}</span>
+              <span className="text-[#C2410C]">{sequenceSteps[activeStep].actor}</span>
             </span>
             <div className="flex gap-2">
               <button
@@ -523,7 +523,7 @@ export function HighLevelArchitectureDiagram() {
                 type="button"
                 disabled={activeStep === sequenceSteps.length - 1}
                 onClick={() => setActiveStep((prev) => Math.min(sequenceSteps.length - 1, prev + 1))}
-                className="px-3 py-1 text-xs font-bold rounded-lg bg-[#FF6B2C] text-white hover:bg-[#C2410C] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                className="px-3 py-1 text-xs font-bold rounded-lg bg-[#111111] text-white hover:bg-[#C2410C] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >
                 Next Step
               </button>
@@ -531,12 +531,12 @@ export function HighLevelArchitectureDiagram() {
           </div>
 
           {/* Active Step Details */}
-          <div className="rounded-2xl border border-orange-200 bg-orange-50/60 p-4 sm:p-5">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2 mb-2">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-orange-700">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                 {sequenceSteps[activeStep].action}
               </span>
-              <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white border border-orange-200 text-orange-950">
+              <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white border border-[#E5E5E5] text-[#111111]">
                 Elapsed: {sequenceSteps[activeStep].timing}
               </span>
             </div>
@@ -558,8 +558,8 @@ export function HighLevelArchitectureDiagram() {
                 onClick={() => setActiveStep(idx)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold whitespace-nowrap transition cursor-pointer ${
                   activeStep === idx
-                    ? "bg-[#FF6B2C] text-white"
-                    : "bg-[#faf8f4] border border-[#E5E5E5] text-[#555555] hover:border-orange-300"
+                    ? "bg-[#111111] text-white"
+                    : "bg-[#faf8f4] border border-[#E5E5E5] text-[#555555] hover:border-[#D4D4D8]"
                 }`}
               >
                 {idx + 1}. {s.actor}
@@ -617,7 +617,7 @@ export function ArchitecturalStylesComparisonDiagram() {
   const current = styles[styleMode];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -633,7 +633,7 @@ export function ArchitecturalStylesComparisonDiagram() {
             type="button"
             onClick={() => setStyleMode("monolith")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              styleMode === "monolith" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              styleMode === "monolith" ? "bg-white text-[#111111]" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Monolith
@@ -642,7 +642,7 @@ export function ArchitecturalStylesComparisonDiagram() {
             type="button"
             onClick={() => setStyleMode("modular")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              styleMode === "modular" ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              styleMode === "modular" ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Modular Monolith ⭐
@@ -651,7 +651,7 @@ export function ArchitecturalStylesComparisonDiagram() {
             type="button"
             onClick={() => setStyleMode("microservices")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              styleMode === "microservices" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              styleMode === "microservices" ? "bg-white text-[#111111]" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Microservices
@@ -660,14 +660,14 @@ export function ArchitecturalStylesComparisonDiagram() {
       </div>
 
       {/* Structural Card */}
-      <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5 mb-4">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5 mb-4">
         <div className="flex items-center justify-between mb-3 border-b border-[#E5E5E5] pb-2">
           <div>
             <h5 className="font-bold text-base text-[#111111]">{current.name}</h5>
             <span className="text-xs text-[#6B6B6B] font-medium">{current.subtitle}</span>
           </div>
           {styleMode === "modular" && (
-            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">
+            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
               Recommended Starting Baseline
             </span>
           )}
@@ -722,7 +722,7 @@ export function ArchitecturalStylesComparisonDiagram() {
         </div>
       </div>
 
-      <div className="rounded-xl bg-orange-50 border border-orange-200 p-3 text-xs text-orange-950 flex items-center gap-2">
+      <div className="rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] p-3 text-xs text-[#111111] flex items-center gap-2">
         <Sparkles size={16} className="text-[#FF6B2C] shrink-0" />
         <span>
           <strong>Senior Architect Principle:</strong> Do not adopt microservices to solve code-organization problems. Use a modular monolith first; split out independent services only when scaling metrics or organizational boundaries demand it.
@@ -739,7 +739,7 @@ export function ScalingArchitectureDiagram() {
   const [scalingType, setScalingType] = useState("horizontal"); // 'vertical' | 'horizontal'
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -755,7 +755,7 @@ export function ScalingArchitectureDiagram() {
             type="button"
             onClick={() => setScalingType("vertical")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              scalingType === "vertical" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              scalingType === "vertical" ? "bg-white text-[#111111]" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Vertical Scaling (Scale Up)
@@ -764,7 +764,7 @@ export function ScalingArchitectureDiagram() {
             type="button"
             onClick={() => setScalingType("horizontal")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              scalingType === "horizontal" ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              scalingType === "horizontal" ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Horizontal Scaling (Scale Out) ⭐
@@ -773,7 +773,7 @@ export function ScalingArchitectureDiagram() {
       </div>
 
       {scalingType === "vertical" ? (
-        <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h5 className="font-bold text-sm sm:text-base text-[#111111]">Vertical Scaling: Upgrading Single Node</h5>
@@ -790,16 +790,16 @@ export function ScalingArchitectureDiagram() {
               <Server size={20} className="mx-auto text-[#555555] my-1" />
               <span className="text-[11px] font-bold text-[#111111]">2 vCPU / 4GB</span>
             </div>
-            <ArrowRight size={20} className="text-orange-500 hidden sm:block" />
-            <ArrowDown size={20} className="text-orange-500 sm:hidden" />
-            <div className="rounded-xl border border-[#6B6B6B] bg-white p-3 text-center w-36 shadow-xs">
+            <ArrowRight size={20} className="text-[#C2410C] hidden sm:block" />
+            <ArrowDown size={20} className="text-[#C2410C] sm:hidden" />
+            <div className="rounded-xl border border-[#6B6B6B] bg-white p-3 text-center w-36">
               <span className="font-mono text-[10px] text-neutral-400 block font-bold">Medium</span>
               <Server size={24} className="mx-auto text-[#111111] my-1" />
               <span className="text-xs font-bold text-[#111111]">8 vCPU / 32GB</span>
             </div>
-            <ArrowRight size={20} className="text-orange-500 hidden sm:block" />
-            <ArrowDown size={20} className="text-orange-500 sm:hidden" />
-            <div className="rounded-xl border-2 border-rose-400 bg-white p-4 text-center w-44 shadow-sm">
+            <ArrowRight size={20} className="text-[#C2410C] hidden sm:block" />
+            <ArrowDown size={20} className="text-[#C2410C] sm:hidden" />
+            <div className="rounded-xl border-2 border-rose-400 bg-white p-4 text-center w-44">
               <span className="font-mono text-[10px] text-rose-600 block font-bold">Hardware Ceiling</span>
               <Server size={32} className="mx-auto text-rose-600 my-1" />
               <span className="text-xs font-black text-rose-950">64 vCPU / 256GB</span>
@@ -823,7 +823,7 @@ export function ScalingArchitectureDiagram() {
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl border border-orange-200 bg-orange-50/40 p-5">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h5 className="font-bold text-sm sm:text-base text-[#111111]">Horizontal Scaling: Stateless Clustered Pool</h5>
@@ -836,13 +836,13 @@ export function ScalingArchitectureDiagram() {
 
           <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 mb-4">
             <div className="flex items-center justify-center gap-2 mb-3">
-              <div className="rounded-lg bg-orange-100 border border-orange-300 px-4 py-1.5 text-center">
-                <span className="font-mono text-[10px] text-orange-800 font-bold block uppercase">Load Balancer</span>
+              <div className="rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] px-4 py-1.5 text-center">
+                <span className="font-mono text-[10px] text-[#111111] font-bold block uppercase">Load Balancer</span>
                 <span className="text-xs font-bold text-[#111111]">ALB / Nginx (Round-Robin)</span>
               </div>
             </div>
 
-            <div className="flex justify-center text-orange-500 font-bold text-xs mb-3">
+            <div className="flex justify-center text-[#C2410C] font-bold text-xs mb-3">
               <span>↓↓↓ Health-Checked Traffic Distribution ↓↓↓</span>
             </div>
 
@@ -879,7 +879,7 @@ export function ScalingArchitectureDiagram() {
 /* -------------------------------------------------------------------------- */
 export function CapacityFlowDiagram({ setActiveTab }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -894,7 +894,7 @@ export function CapacityFlowDiagram({ setActiveTab }) {
           <button
             type="button"
             onClick={() => setActiveTab("interactive")}
-            className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
           >
             <span>Open Interactive Sizing Tool</span>
             <ArrowRight size={13} />
@@ -921,10 +921,10 @@ export function CapacityFlowDiagram({ setActiveTab }) {
           <span className="text-[11px] text-[#6B6B6B]">579 Peak (5× Surge)</span>
         </div>
 
-        <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-3">
-          <span className="font-mono text-[10px] text-orange-700 font-bold block uppercase">Bandwidth</span>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3">
+          <span className="font-mono text-[10px] text-[#C2410C] font-bold block uppercase">Bandwidth</span>
           <span className="text-base font-black text-[#C2410C] font-mono mt-1 block">50 GB/day</span>
-          <span className="text-[11px] text-orange-900">5 KB avg payload</span>
+          <span className="text-[11px] text-[#111111]">5 KB avg payload</span>
         </div>
 
         <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
@@ -944,7 +944,7 @@ export function BottleneckAnalysisDiagram() {
   const [optimized, setOptimized] = useState(false);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -960,8 +960,8 @@ export function BottleneckAnalysisDiagram() {
           onClick={() => setOptimized(!optimized)}
           className={`flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold transition border cursor-pointer ${
             optimized
-              ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
-              : "bg-[#faf8f4] text-[#555555] border-[#E5E5E5] hover:border-orange-300"
+              ? "bg-emerald-600 text-white border-emerald-600"
+              : "bg-[#faf8f4] text-[#555555] border-[#E5E5E5] hover:border-[#D4D4D8]"
           }`}
         >
           <RefreshCw size={12} className={optimized ? "rotate-180" : ""} />
@@ -1053,7 +1053,7 @@ export function FailureResilienceDiagram() {
   const [activeFailureTab, setActiveFailureTab] = useState("circuit"); // 'circuit' | 'idempotency'
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1069,7 +1069,7 @@ export function FailureResilienceDiagram() {
             type="button"
             onClick={() => setActiveFailureTab("circuit")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              activeFailureTab === "circuit" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              activeFailureTab === "circuit" ? "bg-white text-[#111111]" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Circuit Breaker States
@@ -1078,7 +1078,7 @@ export function FailureResilienceDiagram() {
             type="button"
             onClick={() => setActiveFailureTab("idempotency")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              activeFailureTab === "idempotency" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              activeFailureTab === "idempotency" ? "bg-white text-[#111111]" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Idempotent Retries
@@ -1119,8 +1119,8 @@ export function FailureResilienceDiagram() {
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-orange-600 block mb-1">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
             Idempotency Flow: Preventing Double Submissions
           </span>
           <p className="text-[#555555] leading-relaxed mb-3">
@@ -1128,7 +1128,7 @@ export function FailureResilienceDiagram() {
           </p>
           <div className="space-y-2 font-mono text-[11px]">
             <div className="rounded-lg bg-white border border-[#E5E5E5] p-2.5">
-              1. Client sends POST with header: <span className="text-orange-600 font-bold">Idempotency-Key: c9d7-4b2a</span>
+              1. Client sends POST with header: <span className="text-[#C2410C] font-bold">Idempotency-Key: c9d7-4b2a</span>
             </div>
             <div className="rounded-lg bg-white border border-[#E5E5E5] p-2.5">
               2. Backend records unique key in DB / Redis with status <span className="text-[#111111] font-bold">IN_PROGRESS</span>
@@ -1183,7 +1183,7 @@ export function C4ModelHierarchyDiagram() {
   const current = levels.find((l) => l.level === activeLevel);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1205,8 +1205,8 @@ export function C4ModelHierarchyDiagram() {
             onClick={() => setActiveLevel(l.level)}
             className={`p-2.5 rounded-xl border text-center transition cursor-pointer ${
               activeLevel === l.level
-                ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold shadow-xs"
-                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-orange-200"
+                ? "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold"
+                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-[#D4D4D8]"
             }`}
           >
             <span className="block text-xs font-bold font-mono">Level {l.level}</span>
@@ -1215,14 +1215,14 @@ export function C4ModelHierarchyDiagram() {
         ))}
       </div>
 
-      <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs">
         <div className="flex items-center justify-between mb-2">
           <span className="font-bold text-sm text-[#111111]">{current.name}</span>
           <span className="font-mono text-[11px] text-[#6B6B6B]">Audience: {current.audience}</span>
         </div>
         <p className="text-[#555555] leading-relaxed mb-3">{current.scope}</p>
         <div className="rounded-xl bg-white border border-[#E5E5E5] p-3 font-mono text-[11px] text-[#111111]">
-          <span className="text-orange-600 font-bold block mb-1">Architecture Example:</span>
+          <span className="text-[#C2410C] font-bold block mb-1">Architecture Example:</span>
           {current.example}
         </div>
       </div>
@@ -1251,7 +1251,7 @@ export function SystemDesignWorkflowDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1274,21 +1274,21 @@ export function SystemDesignWorkflowDiagram() {
             onClick={() => setSelectedStage(idx)}
             className={`shrink-0 rounded-xl px-3 py-2 text-left border transition cursor-pointer ${
               selectedStage === idx
-                ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold shadow-xs"
-                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-orange-200"
+                ? "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold"
+                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-[#D4D4D8]"
             }`}
           >
-            <span className="block font-mono text-[10px] text-orange-600">Stage {st.num}</span>
+            <span className="block font-mono text-[10px] text-[#C2410C]">Stage {st.num}</span>
             <span className="block text-xs font-bold whitespace-nowrap">{st.name}</span>
           </button>
         ))}
       </div>
 
-      <div className="rounded-2xl border border-orange-200 bg-orange-50/70 p-4 text-xs">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-orange-700 block mb-1">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
           Stage {stages[selectedStage].num}: {stages[selectedStage].name}
         </span>
-        <div className="rounded-xl bg-white border border-orange-200/80 p-3 mt-2">
+        <div className="rounded-xl bg-white border border-[#E5E5E5] p-3 mt-2">
           <span className="font-bold text-[#111111] block mb-1">Required Engineering Deliverable:</span>
           <p className="text-[#555555] leading-relaxed font-mono text-xs">
             {stages[selectedStage].deliverable}
@@ -1304,7 +1304,7 @@ export function SystemDesignWorkflowDiagram() {
 /* -------------------------------------------------------------------------- */
 export function LabArchitectureTopologyDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="mb-3 flex items-center justify-between border-b border-[#E5E5E5] pb-2">
         <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
           Lab Capstone: Reference Architecture Topology
@@ -1319,9 +1319,9 @@ export function LabArchitectureTopologyDiagram() {
           <span className="text-[10px] text-[#6B6B6B]">CloudFront CDN</span>
         </div>
 
-        <div className="rounded-xl border border-orange-200 bg-orange-50 p-3">
-          <span className="font-mono text-[10px] text-orange-700 font-bold block uppercase">Compute Tier</span>
-          <span className="text-xs font-bold text-orange-950 block mt-1">Modular App Process</span>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3">
+          <span className="font-mono text-[10px] text-[#C2410C] font-bold block uppercase">Compute Tier</span>
+          <span className="text-xs font-bold text-[#111111] block mt-1">Modular App Process</span>
           <span className="text-[10px] text-[#6B6B6B]">Node.js / Express</span>
         </div>
 

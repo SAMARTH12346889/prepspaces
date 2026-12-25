@@ -29,7 +29,7 @@ export function LoraLowRankMatrixDecompositionVisualizer() {
   const loraMemoryMb = (loraParameters * 2) / (1024 * 1024);
 
   return (
-    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-xl border border-[#111111] space-y-5">
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
           <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
@@ -150,7 +150,7 @@ export function LoraLowRankMatrixDecompositionVisualizer() {
 
           {/* Matrix A */}
           <div className="flex flex-col items-center">
-            <div className="w-28 h-8 rounded-lg bg-[#9A3412] border-2 border-[#FF6B2C] flex flex-col items-center justify-center text-center p-1 relative">
+            <div className="w-28 h-8 rounded-lg bg-[#9A3412] border-2 border-[#111111] flex flex-col items-center justify-center text-center p-1 relative">
               <span className="text-[#FFD4C0] font-bold">A</span>
               <span className="text-[9px] text-[#FF8A57]">{rank}&times;{dimension}</span>
               <span className="text-[8px] text-neutral-400 absolute right-1">N(0,&sigma;)</span>
@@ -243,7 +243,7 @@ export function FineTuningVsRagVsPromptMatrixComparator() {
   const current = scenarios[selectedScenarioIdx];
 
   return (
-    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-xl border border-[#111111] space-y-5">
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
           <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
@@ -264,7 +264,7 @@ export function FineTuningVsRagVsPromptMatrixComparator() {
             onClick={() => setSelectedScenarioIdx(idx)}
             className={`p-3 rounded-xl text-left border transition-all ${
               selectedScenarioIdx === idx
-                ? "bg-[#3F3F46]/20 border-[#3F3F46] text-neutral-100 font-semibold shadow-xs"
+                ? "bg-[#3F3F46]/20 border-[#3F3F46] text-neutral-100 font-semibold"
                 : "bg-[#111111] border-[#111111] text-neutral-400 hover:bg-[#1C1C1C]"
             }`}
           >
@@ -354,7 +354,7 @@ export function QloraMemorySavingsCalculator() {
   const qloraTotalGib = qloraWeightAndOptGib + qloraActivationsGib;
 
   return (
-    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-xl border border-[#111111] space-y-5">
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
           <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
@@ -516,7 +516,7 @@ export function TrainingValidationLossOverfittingCurve() {
   const isOverfitting = lastPoint.valLoss > 1.2 && lastPoint.trainLoss < 0.5;
 
   return (
-    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-xl border border-[#111111] space-y-5">
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
           <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
@@ -684,7 +684,7 @@ export function LoRaModelMergeAndUnloadSimulator() {
   ];
 
   return (
-    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-xl border border-[#111111] space-y-5">
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
           <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
@@ -702,7 +702,7 @@ export function LoRaModelMergeAndUnloadSimulator() {
               onClick={() => setCurrentStage(s)}
               className={`w-7 h-7 rounded-lg font-mono text-xs font-bold transition-all ${
                 currentStage === s
-                  ? "bg-emerald-500 text-[#111111] shadow-md"
+                  ? "bg-emerald-500 text-[#111111]"
                   : "bg-[#262626] text-neutral-400 hover:bg-[#3F3F46]"
               }`}
             >

@@ -41,9 +41,9 @@ export default function DataEngineeringDistributedSections() {
   return (
     <div className="space-y-10">
       {/* SECTION 0: Module 15: Distributed Systems for Data Engineers Overview & Roadmap */}
-      <section id="overview" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="overview" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Roadmap
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Course Roadmap</span>
@@ -99,9 +99,9 @@ export default function DataEngineeringDistributedSections() {
       </section>
 
       {/* SECTION 1: 1. Introduction to Distributed Systems */}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 1
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Foundations &amp; Architecture</span>
@@ -162,7 +162,7 @@ export default function DataEngineeringDistributedSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Each worker handles part of the workload.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, suppose a company needs to process 90 million records.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It can divide the dataset into three partitions:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -212,7 +212,7 @@ export default function DataEngineeringDistributedSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Data engineering systems frequently process much more data than one machine can efficiently handle.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider different data engineering workloads:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -265,9 +265,9 @@ export default function DataEngineeringDistributedSections() {
       </section>
 
       {/* SECTION 2: 2. Distributed Computing Architecture */}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 2
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Client-Server, Multi-Tier &amp; Microservices</span>
@@ -339,7 +339,7 @@ export default function DataEngineeringDistributedSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A company wants to calculate total sales for an entire year using 12 monthly datasets.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The master assigns:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -364,8 +364,8 @@ export default function DataEngineeringDistributedSections() {
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Each worker calculates its subtotal.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The master combines the results:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Annual\ Revenue = R_1+R_2+R_3+R_4</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Annual\ Revenue = R_1+R_2+R_3+R_4</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This is a useful conceptual model for understanding distributed task scheduling.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The term master is also being replaced by alternatives such as coordinator, controller, or primary in many modern systems. Architectures differ in how much work the coordinator performs and whether it can become a bottleneck.</p>
@@ -416,7 +416,7 @@ export default function DataEngineeringDistributedSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">One worker to four workers.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Four Kafka brokers to eight brokers.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Three database nodes to six nodes.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -448,9 +448,9 @@ export default function DataEngineeringDistributedSections() {
       </section>
 
       {/* SECTION 3: 3. Distributed Processes and Communication */}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 3
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · IPC, Sync vs Async, Latency &amp; Throughput</span>
@@ -549,7 +549,7 @@ export default function DataEngineeringDistributedSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>3.5 Synchronous versus asynchronous communication</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -612,7 +612,7 @@ export default function DataEngineeringDistributedSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">That system has high throughput but relatively high per-event latency.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A different system might respond to each request in 5 milliseconds but handle only 100 requests per second.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">That system has low latency but much lower throughput.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -642,9 +642,9 @@ export default function DataEngineeringDistributedSections() {
       </section>
 
       {/* SECTION 4: 4. Client-Server Architecture and Remote Procedure Calls (RPC) */}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 4
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · gRPC, Protobuf &amp; REST Differences</span>
@@ -815,7 +815,7 @@ export default function DataEngineeringDistributedSections() {
             <span>4.5 RPC versus REST API</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Both RPC and REST can facilitate communication between distributed services, but they have different design philosophies.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -887,9 +887,9 @@ export default function DataEngineeringDistributedSections() {
       </section>
 
       {/* SECTION 5: 5. Network Communication and Serialization */}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 5
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · JSON, Avro, Protobuf, Parquet &amp; TCP/UDP</span>
@@ -1014,7 +1014,7 @@ export default function DataEngineeringDistributedSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>5.4 Comparing serialization formats</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1069,7 +1069,7 @@ export default function DataEngineeringDistributedSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>5.6 TCP versus UDP</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1101,12 +1101,12 @@ export default function DataEngineeringDistributedSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose a worker must send 10 million records to another worker.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">If each record occupies 1 KB in JSON, the uncompressed payload is approximately:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">10,000,000 \times 1\text&#123; KB&#125; \approx 10\text&#123; GB&#125;</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">10,000,000 \times 1\text&#123; KB&#125; \approx 10\text&#123; GB&#125;</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">If a more compact binary representation reduces average record size to 200 bytes, the payload becomes approximately:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">10,000,000 \times 200\text&#123; bytes&#125; \approx 2\text&#123; GB&#125;</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">10,000,000 \times 200\text&#123; bytes&#125; \approx 2\text&#123; GB&#125;</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This is a fivefold reduction in approximate payload size, before considering compression, framing, and protocol overhead.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Smaller serialized data can reduce network transfer time and resource usage.</p>
@@ -1116,9 +1116,9 @@ export default function DataEngineeringDistributedSections() {
       </section>
 
       {/* SECTION 6: 6. Distributed Storage Systems */}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 6
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · HDFS, S3 Object Storage &amp; Distributed DBs</span>
@@ -1142,7 +1142,7 @@ export default function DataEngineeringDistributedSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Limited scaling.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A distributed storage system spreads the data across multiple storage nodes.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1277,7 +1277,7 @@ DataNodes store the actual data blocks.`}</code>
             <span>6.7 Distributed storage versus distributed computing</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These concepts are related but different.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1306,9 +1306,9 @@ DataNodes store the actual data blocks.`}</code>
       </section>
 
       {/* SECTION 7: 7. Data Partitioning */}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 7
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Range, Hash, List, Sharding &amp; Skew Management</span>
@@ -1358,7 +1358,7 @@ DataNodes store the actual data blocks.`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Vertical partitioning divides columns into separate groups.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Original table:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1376,7 +1376,7 @@ DataNodes store the actual data blocks.`}</code>
             </table>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Partition A:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1394,7 +1394,7 @@ DataNodes store the actual data blocks.`}</code>
             </table>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Partition B:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1444,8 +1444,8 @@ CREATE TABLE orders_2026_11 PARTITION OF orders FOR VALUES FROM ('2026-11-01') T
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Hash partitioning uses a hash function to distribute records across partitions.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Conceptually:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Partition = Hash(Key) \bmod N</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Partition = Hash(Key) \bmod N</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Where:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Key is a partitioning key.</p>
@@ -1508,9 +1508,9 @@ CREATE TABLE orders_2026_11 PARTITION OF orders FOR VALUES FROM ('2026-11-01') T
       </section>
 
       {/* SECTION 8: 8. Data Replication */}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 8
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Sync vs Async, Replication Factor &amp; Backups</span>
@@ -1593,7 +1593,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>8.5 Synchronous versus asynchronous replication</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1632,7 +1632,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span>8.7 Replication versus backup</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These are not interchangeable.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1662,9 +1662,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 9: 9. Leader and Follower Architecture */}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 9
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Primary-Replica, Failover &amp; Split-Brain</span>
@@ -1783,9 +1783,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 10: 10. Consistency Models */}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Strong, Eventual, Read-Your-Writes &amp; Monotonic</span>
@@ -1873,7 +1873,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>10.7 Consistency levels comparison</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1905,9 +1905,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 11: 11. Strong Consistency and Eventual Consistency in Practice */}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Practical Business Trade-offs</span>
@@ -1947,7 +1947,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>11.3 Choosing the correct consistency model</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1981,9 +1981,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 12: 12. CAP Theorem */}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 6 · Consistency, Availability, Partition Tolerance &amp; PACELC</span>
@@ -2078,9 +2078,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 13: 13. Quorum-Based Systems */}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 6 · Quorum Formula (R+W&gt;N), Majority Voting &amp; Cassandra</span>
@@ -2111,20 +2111,20 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">\(W\) = Number of replicas that must acknowledge a write.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">\(R\) = Number of replicas consulted for a read.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A common quorum design aims to satisfy:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">R+W&gt;N</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">R+W&gt;N</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This ensures that the read and write replica sets overlap, assuming the replicas are part of the same relevant replication set and the system maintains suitable version and ordering information.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">N=3,\quad W=2,\quad R=2</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">N=3,\quad W=2,\quad R=2</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Then:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">R+W=2+2=4</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">R+W=2+2=4</span>
           </div>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">4&gt;3</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">4&gt;3</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The read and write sets must overlap.</p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2132,7 +2132,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span>13.3 Quorum example</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Imagine three replicas:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2160,12 +2160,12 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span>13.4 Majority quorum</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For an odd number of nodes, a majority quorum is:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Q=\left\lfloor\frac&#123;N&#125;&#123;2&#125;\right\rfloor+1</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Q=\left\lfloor\frac&#123;N&#125;&#123;2&#125;\right\rfloor+1</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For five nodes:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Q=\lfloor5/2\rfloor+1=3</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Q=\lfloor5/2\rfloor+1=3</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">At least three nodes are required for a majority.</p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2185,7 +2185,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>13.6 Quorum trade-offs</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2221,9 +2221,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 14: 14. Fault Tolerance */}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 7 · Checkpointing, Redundancy &amp; High Availability</span>
@@ -2314,7 +2314,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span>14.5 Fault tolerance versus high availability</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These concepts are related but different.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2341,9 +2341,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 15: 15. Failure Detection */}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 7 · Heartbeats, Adaptive Timeouts &amp; Liveness Checks</span>
@@ -2417,9 +2417,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 16: 16. Consensus Fundamentals */}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 8 · Agreement, Raft Protocol &amp; Paxos Comparison</span>
@@ -2521,7 +2521,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>16.8 Raft versus Paxos</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2549,9 +2549,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 17: 17. Distributed Coordination */}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 8 · Distributed Locks, Leases, Fencing Tokens &amp; etcd</span>
@@ -2626,9 +2626,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 18: 18. Retry Mechanisms and Idempotency */}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 9 · Exponential Backoff, Jitter &amp; Upserts</span>
@@ -2682,11 +2682,11 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Exponential backoff increases the delay between retry attempts.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A common formula is:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Delay = InitialDelay \times 2^&#123;Attempt&#125;</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Delay = InitialDelay \times 2^&#123;Attempt&#125;</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2740,8 +2740,8 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Idempotency means that repeating the same operation produces the same intended final effect as performing it once.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Mathematically:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">f(f(x))=f(x)</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">f(f(x))=f(x)</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, setting a customer's account status to active is naturally idempotent when repeated.</p>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -2822,9 +2822,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 19: 19. Backpressure */}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 9 · Flow Control, Buffering &amp; Kafka Consumer Lag</span>
@@ -2876,18 +2876,18 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span>19.3 Backpressure example</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose the producer generates:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">100,000\ events/sec</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">100,000\ events/sec</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The consumer processes:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">20,000\ events/sec</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">20,000\ events/sec</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The producer must be controlled, more processing capacity must be added, or the backlog must be managed safely.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">One strategy reduces the producer's output.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Another adds more consumer instances, provided the messaging system can distribute work effectively.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2920,7 +2920,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">If consumers cannot keep up, consumer lag increases.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consumer lag is the difference between the latest available offset and the consumer's current processing position, subject to how lag is measured.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2966,7 +2966,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>19.6 Backpressure versus buffering</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3003,9 +3003,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 20: 20. Message Delivery Guarantees */}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 20
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 10 · At-Most-Once, At-Least-Once &amp; Exactly-Once</span>
@@ -3080,7 +3080,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>20.4 Comparing delivery guarantees</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3149,9 +3149,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 21: 21. Distributed System Reliability */}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 10 · 99.999% Nines, Circuit Breakers, RPO/RTO &amp; SLAs</span>
@@ -3177,25 +3177,25 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span>21.2 Availability calculation</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A simplified availability formula is:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Availability = \frac&#123;Uptime&#125;&#123;Uptime+Downtime&#125;\times100</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Availability = \frac&#123;Uptime&#125;&#123;Uptime+Downtime&#125;\times100</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider a service operating for 30 days.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It experiences 30 minutes of downtime.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Total time:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">30\times24\times60 = 43,200\text&#123; minutes&#125;</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">30\times24\times60 = 43,200\text&#123; minutes&#125;</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Availability:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">\frac&#123;43,200-30&#125;&#123;43,200&#125;\times100 \approx99.93\%</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">\frac&#123;43,200-30&#125;&#123;43,200&#125;\times100 \approx99.93\%</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>21.3 Understanding availability targets</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Organizations often describe availability targets using nines.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3359,9 +3359,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 22: 22. Putting Everything Together: Real-World Distributed Data Engineering Architecture */}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 11 · Complete Enterprise Kafka &amp; Stream Pipeline</span>
@@ -3462,7 +3462,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>22.4 Mapping this architecture to Module 15</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3533,9 +3533,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 23: 23. Practical Laboratory — Distributed Systems */}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Labs · 4 Hands-On Distributed Systems Laboratories</span>
@@ -3601,7 +3601,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Objective: Understand how producers and consumers exchange messages through a distributed broker.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">dev.to</span>
-            <a href="https://dev.to/alamfatima1999/all-things-kafka-3cdb?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://dev.to/alamfatima1999/all-things-kafka-3cdb?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3699,7 +3699,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Project: Distributed E-commerce Event Processing Platform</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Objective: Build a miniature architecture capable of processing order events across multiple workers while handling failures and duplicate messages.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Required components</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3759,7 +3759,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Performance experiments</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Run the same workload using different numbers of consumers.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3796,9 +3796,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 24: 24. Common Mistakes in Distributed Systems */}
-      <section id="section-24" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 24
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Architecture · 15 Production Fallacies &amp; Pitfalls</span>
@@ -3808,77 +3808,77 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
             <span className="font-medium">Assuming that a distributed system is automatically faster.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Communication, coordination, and network overhead can make small workloads slower.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
             <span className="font-medium">Assuming network communication never fails.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Every remote operation must account for timeouts, connection failures, and delayed responses.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
             <span className="font-medium">Assuming that replication guarantees consistency.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Replicas can temporarily contain different data, depending on the replication policy.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
             <span className="font-medium">Treating retries as harmless.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Retried operations can create duplicates, duplicate payments, and incorrect financial records.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
             <span className="font-medium">Ignoring idempotency.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Pipelines must be able to recover safely after failures and retries.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
             <span className="font-medium">Assuming a timeout proves a server has failed.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It may simply be slow or temporarily unreachable.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
             <span className="font-medium">Treating CAP as a permanent choice of any two properties.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The fundamental consistency-availability trade-off applies during network partitions.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">8</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">8</span>
             <span className="font-medium">Using too many partitions without considering overhead.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Excessive partitions can increase metadata, scheduling, and operational costs.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">9</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">9</span>
             <span className="font-medium">Ignoring data skew.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Uneven partition sizes can cause one worker to become a bottleneck.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">10</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">10</span>
             <span className="font-medium">Increasing consumers without considering partition limits.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For a Kafka consumer group, no more consumers can actively consume distinct partitions concurrently than the number of partitions assigned to that group.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">11</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">11</span>
             <span className="font-medium">Assuming exactly-once delivery across every external system.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Exactly-once guarantees have boundaries. External database operations and APIs require their own transactional or idempotency mechanisms.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">12</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">12</span>
             <span className="font-medium">Ignoring backpressure.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An overloaded consumer can accumulate an unbounded processing backlog.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">13</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">13</span>
             <span className="font-medium">Confusing replication with backup.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Replication protects against certain node failures, but it does not necessarily protect against accidental deletion or corrupted writes.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">14</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">14</span>
             <span className="font-medium">Implementing distributed locks without fencing.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An expired lock holder might resume and write after another worker has acquired ownership.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">15</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">15</span>
             <span className="font-medium">Ignoring observability.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Distributed systems are difficult to troubleshoot without centralized logs, metrics, traces, and correlation identifiers.</p>
@@ -3886,9 +3886,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 25: 25. Important Interview Questions and Answers */}
-      <section id="section-25" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-25" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 25
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Interview · 30 Core Questions &amp; System Design Scenarios</span>
@@ -3899,152 +3899,152 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These concepts are particularly important for data engineering, big-data, backend, and distributed systems interviews.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q1. What is a distributed system?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A distributed system is a collection of independent computers that communicate through a network and coordinate their activities to provide a unified service.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q2. Why do we use distributed computing in data engineering?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Distributed computing allows large datasets and workloads to be divided across multiple machines, providing greater processing capacity, storage scalability, and fault tolerance.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q3. What is horizontal scaling?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Horizontal scaling means increasing system capacity by adding more machines or computing nodes instead of increasing the resources of one machine.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q4. What is RPC?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">RPC is a communication mechanism that allows a program to invoke an operation running in another process or machine through a network.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q5. What is serialization?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Serialization converts data structures or objects into a format suitable for transmission or storage. Deserialization converts them back into usable data structures.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q6. What is the difference between JSON, Avro, and Protobuf?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">JSON is a human-readable text format. Avro is a schema-based binary serialization system commonly used in data pipelines. Protobuf is a schema-based binary format commonly used with gRPC and inter-service communication.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q7. What is distributed storage?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Distributed storage stores data across multiple machines, allowing systems to handle large datasets and maintain redundant copies.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q8. What is partitioning?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Partitioning divides a dataset into smaller parts that can be stored or processed independently.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q9. What is sharding?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Sharding is distributing database partitions across multiple database servers or nodes.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q10. What is replication?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Replication maintains multiple copies of data across different nodes to improve redundancy, availability, and read scalability.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q11. What is the difference between synchronous and asynchronous replication?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Synchronous replication waits for required replica confirmations before acknowledging a write. Asynchronous replication acknowledges writes without waiting for all replicas, meaning temporary replication lag can occur.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q12. What is leader-follower architecture?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Leader-follower architecture uses a primary coordinating node and one or more followers that maintain replicated state.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q13. What is replication lag?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Replication lag is the delay between an update being applied on the primary node and becoming available on a replica.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q14. What is eventual consistency?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Eventual consistency allows replicas to temporarily contain different values but expects them to converge when no new updates occur and replication succeeds.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q15. What is the CAP theorem?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The CAP theorem states that during a network partition, a distributed system cannot guarantee both linearizable consistency and availability for every request.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q16. What is quorum?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A quorum is a required number of node confirmations for a distributed operation. It is commonly used for replica reads, writes, and leader election.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q17. What is fault tolerance?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Fault tolerance is the ability of a system to continue functioning despite failures in individual components.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q18. What are heartbeats?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Heartbeats are periodic signals used by distributed nodes to indicate that they are functioning and communicating.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q19. What is consensus?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consensus is the process through which distributed nodes agree on a decision or ordered sequence of operations.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q20. What is the Raft algorithm?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Raft is a distributed consensus algorithm that uses leader election and replicated logs to coordinate agreement among nodes.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q21. What is distributed coordination?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Distributed coordination manages activities between independent nodes, such as leader election, lock ownership, and task assignment.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q22. What is idempotency?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Idempotency means repeating an operation produces the same intended final effect as executing it once.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q23. What is exponential backoff?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Exponential backoff is a retry strategy where the waiting time increases exponentially between successive failed attempts.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q24. What is backpressure?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Backpressure controls incoming data flow when downstream consumers cannot process data at the incoming rate.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q25. What is the difference between at-most-once and at-least-once delivery?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">At-most-once delivery allows a message to be delivered zero or one times. At-least-once delivery retries until acknowledgement or another defined stopping condition, so duplicates may occur.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q26. How does Kafka handle fault tolerance?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Kafka uses partition replication, broker coordination, leader and replica roles, and configurable acknowledgement and recovery mechanisms to handle failures.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q27. What is the difference between replication and sharding?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Replication creates additional copies of the same data. Sharding distributes different portions of a dataset across multiple nodes.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q28. What is the difference between a circuit breaker and retry?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Retry attempts a failed operation again. A circuit breaker temporarily blocks calls to a failing dependency to prevent additional overload.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q29. What are RPO and RTO?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">RPO specifies the maximum acceptable data-loss interval. RTO specifies the maximum acceptable service-recovery time.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q30. How would you design a reliable data pipeline?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">I would use partitioned workloads, durable message storage, replication, validation, idempotent writes, controlled retries, checkpointing, backpressure, monitoring, and a recovery strategy. The final design would depend on the required consistency and delivery guarantees.</p>
@@ -4052,9 +4052,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 26: 26. Recommended Learning Resources */}
-      <section id="section-26" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-26" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 26
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Reference · Documentation, Standards &amp; Formal Papers</span>
@@ -4064,7 +4064,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
         </h2>
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These official resources will help you move from conceptual understanding to practical implementation.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -4106,9 +4106,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 27: 27. Final Revision — Module 15 */}
-      <section id="section-27" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-27" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 27
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Revision · Comprehensive Distributed Systems Matrix</span>
@@ -4117,7 +4117,7 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
           27. Final Revision — Module 15
         </h2>
         <div className="space-y-3">
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -4197,9 +4197,9 @@ Database Write | v Primary Node | +-------+-------+ | | v v Replica 1 Replica 2`
       </section>
 
       {/* SECTION 28: 28. How Module 15 Connects to Other Data Engineering Modules */}
-      <section id="section-28" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-28" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 28
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Synthesis · Progression to Kafka, Spark &amp; Data Lakehouses</span>

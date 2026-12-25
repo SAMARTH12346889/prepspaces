@@ -21,9 +21,9 @@ export default function MachineLearningRegressionSections() {
   return (
     <div className="space-y-12">
       {/* SECTION 1: LEARNING OBJECTIVES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 01
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Core Competencies</span>
@@ -59,9 +59,9 @@ export default function MachineLearningRegressionSections() {
       </section>
 
       {/* SECTION 2 & 3: MATHEMATICAL PREREQUISITES & WHAT IS REGRESSION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 02 &amp; 03
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Foundations &amp; Scope</span>
@@ -74,7 +74,7 @@ export default function MachineLearningRegressionSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]">
             <h3 className="text-sm font-bold text-[#111111] mb-2">Linear Regression</h3>
             <p className="text-xs text-[#555555] mb-3">Predicts an open-ended continuous numerical magnitude.</p>
             <ul className="text-xs font-mono text-[#555555] space-y-1.5">
@@ -85,7 +85,7 @@ export default function MachineLearningRegressionSections() {
             </ul>
           </div>
 
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]">
             <h3 className="text-sm font-bold text-[#111111] mb-2">Classification</h3>
             <p className="text-xs text-[#555555] mb-3">Predicts discrete categorical labels or class probabilities.</p>
             <ul className="text-xs font-mono text-[#555555] space-y-1.5">
@@ -97,17 +97,17 @@ export default function MachineLearningRegressionSections() {
           </div>
         </div>
 
-        <div className="mt-6 bg-[#1c1917] p-4 rounded-2xl border border-[#111111] text-neutral-100 font-mono text-xs space-y-1">
-          <div className="text-orange-400 font-bold"># Vector Formulation of Linear Prediction:</div>
+        <div className="mt-6 bg-[#1c1917] p-4 rounded-xl border border-[#111111] text-neutral-100 font-mono text-xs space-y-1">
+          <div className="text-[#C2410C] font-bold"># Vector Formulation of Linear Prediction:</div>
           <div className="text-emerald-300">ŷ = Xβ = β₀ + β₁x₁ + β₂x₂ + ··· + βₚxₚ</div>
           <div className="text-neutral-400 mt-1"># Target: y ∈ R^n &nbsp;|&nbsp; Design Matrix: X ∈ R^(n x (p+1)) &nbsp;|&nbsp; Coefficients: β ∈ R^(p+1)</div>
         </div>
       </section>
 
       {/* SECTION 4: REGRESSION PROBLEM FORMULATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 04
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Problem Formulation</span>
@@ -119,7 +119,7 @@ export default function MachineLearningRegressionSections() {
           Formulating a regression task requires defining independent features X, the dependent target y, the observation grain, and strictly eliminating temporal or target leakage.
         </p>
 
-        <div className="mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex items-start gap-3">
+        <div className="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex items-start gap-3">
           <AlertTriangle size={18} className="text-amber-700 shrink-0 mt-0.5" />
           <div>
             <strong>Strict Target Leakage Safeguard:</strong> Never include features created from or correlated with events occurring after the prediction point. For property valuation, including "negotiated closing rebate" or "final agreement timestamp" leaks future target information, creating an unrealistically high R² that collapses in production.
@@ -128,9 +128,9 @@ export default function MachineLearningRegressionSections() {
       </section>
 
       {/* SECTION 5: SIMPLE LINEAR REGRESSION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 05
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Univariate Modeling</span>
@@ -161,8 +161,8 @@ export default function MachineLearningRegressionSections() {
               <div>x̄ = 2.0, ȳ = 10/3 ≈ 3.333</div>
               <div>Numerator = (1-2)(2-3.33) + (2-2)(3-3.33) + (3-2)(5-3.33) = 1.333 + 1.667 = 3.0</div>
               <div>Denominator = (1-2)² + (2-2)² + (3-2)² = 1 + 0 + 1 = 2.0</div>
-              <div className="text-orange-700 font-bold">Slope b₁ = 3 / 2 = 1.5</div>
-              <div className="text-orange-700 font-bold">Intercept b₀ = 3.333 - 1.5(2.0) = 0.333 = 1/3</div>
+              <div className="text-[#C2410C] font-bold">Slope b₁ = 3 / 2 = 1.5</div>
+              <div className="text-[#C2410C] font-bold">Intercept b₀ = 3.333 - 1.5(2.0) = 0.333 = 1/3</div>
               <div className="text-emerald-700 font-bold">Equation: ŷ = 0.333 + 1.5x</div>
             </div>
           </div>
@@ -170,9 +170,9 @@ export default function MachineLearningRegressionSections() {
       </section>
 
       {/* SECTION 6 & 7: MULTIPLE REGRESSION & OLS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 06 &amp; 07
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Matrix Formulation &amp; OLS</span>
@@ -184,9 +184,9 @@ export default function MachineLearningRegressionSections() {
           Multiple linear regression estimates conditional associations while holding other covariates constant. OLS minimizes the Residual Sum of Squares (RSS).
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-3">
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-3">
           <div>
-            <span className="text-orange-400 font-bold"># Closed-Form Normal Equation:</span><br />
+            <span className="text-[#C2410C] font-bold"># Closed-Form Normal Equation:</span><br />
             β̂ = (XᵀX)⁻¹ Xᵀy
           </div>
           <div className="text-neutral-300">
@@ -205,9 +205,9 @@ export default function MachineLearningRegressionSections() {
       </section>
 
       {/* SECTION 8 & 9: RESIDUAL ANALYSIS & ASSUMPTIONS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 08 &amp; 09
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Diagnostics &amp; Gauss-Markov</span>
@@ -265,9 +265,9 @@ export default function MachineLearningRegressionSections() {
       </section>
 
       {/* SECTION 10: COST FUNCTIONS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Evaluation Metrics</span>
@@ -279,34 +279,34 @@ export default function MachineLearningRegressionSections() {
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs font-mono">
           <div className="bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
             <span className="font-bold text-[#111111] block mb-1">Mean Absolute Error</span>
-            <div className="text-orange-700 font-bold mb-2">MAE = (1/n) Σ |yᵢ - ŷᵢ|</div>
+            <div className="text-[#C2410C] font-bold mb-2">MAE = (1/n) Σ |yᵢ - ŷᵢ|</div>
             <p className="text-[#555555] font-sans text-[11px]">Robust against large outliers; direct interpretation in original target units.</p>
           </div>
 
           <div className="bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
             <span className="font-bold text-[#111111] block mb-1">Mean Squared Error</span>
-            <div className="text-orange-700 font-bold mb-2">MSE = (1/n) Σ (yᵢ - ŷᵢ)²</div>
+            <div className="text-[#C2410C] font-bold mb-2">MSE = (1/n) Σ (yᵢ - ŷᵢ)²</div>
             <p className="text-[#555555] font-sans text-[11px]">Smooth differentiable loss; heavily penalizes large mistakes.</p>
           </div>
 
           <div className="bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
             <span className="font-bold text-[#111111] block mb-1">Root Mean Squared Error</span>
-            <div className="text-orange-700 font-bold mb-2">RMSE = √(MSE)</div>
+            <div className="text-[#C2410C] font-bold mb-2">RMSE = √(MSE)</div>
             <p className="text-[#555555] font-sans text-[11px]">Penalizes large errors while remaining in the original target currency/unit.</p>
           </div>
 
           <div className="bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
             <span className="font-bold text-[#111111] block mb-1">Adjusted R-squared</span>
-            <div className="text-orange-700 font-bold mb-2">R²_adj = 1 - (1 - R²) · (n - 1) / (n - p - 1)</div>
+            <div className="text-[#C2410C] font-bold mb-2">R²_adj = 1 - (1 - R²) · (n - 1) / (n - p - 1)</div>
             <p className="text-[#555555] font-sans text-[11px]">Penalizes adding uninformative features that artificially inflate raw R².</p>
           </div>
         </div>
       </section>
 
       {/* SECTION 12: REGRESSION DIAGNOSTICS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Model Health</span>
@@ -318,7 +318,7 @@ export default function MachineLearningRegressionSections() {
           Diagnostics investigate whether residual distributions obey homoscedasticity and check for multi-collinearity or high-leverage influential observations:
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
           <div className="text-neutral-400"># Variance Inflation Factor (VIF) Calculation</div>
           <div className="text-emerald-300">
             from statsmodels.stats.outliers_influence import variance_inflation_factor<br />
@@ -332,9 +332,9 @@ export default function MachineLearningRegressionSections() {
       </section>
 
       {/* SECTION 14: COMPLETE HOUSING PROJECT */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">End-to-End Pipeline</span>
@@ -346,8 +346,8 @@ export default function MachineLearningRegressionSections() {
           Walk through the complete 17-step Scikit-learn pipeline: numerical median imputation, categorical one-hot encoding with <code>drop="first"</code>, OLS training, baseline benchmarking, and model serialization with Joblib:
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-3 overflow-x-auto">
-          <div className="text-orange-400 font-bold"># Complete Verified Scikit-Learn Regression Pipeline Script</div>
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-3 overflow-x-auto">
+          <div className="text-[#C2410C] font-bold"># Complete Verified Scikit-Learn Regression Pipeline Script</div>
           <div className="text-neutral-300">
             from sklearn.model_selection import train_test_split<br />
             from sklearn.impute import SimpleImputer<br />
@@ -385,9 +385,9 @@ export default function MachineLearningRegressionSections() {
       </section>
 
       {/* SECTION 15: STATSMODELS OLS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Statistical Inference</span>
@@ -399,7 +399,7 @@ export default function MachineLearningRegressionSections() {
           While Scikit-learn focuses on prediction metrics (MAE, RMSE), Statsmodels provides full inferential summaries, standard errors, and hypothesis tests:
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
           <div className="text-neutral-400"># Formula-based OLS in Statsmodels</div>
           <div className="text-emerald-300">
             import statsmodels.formula.api as smf<br />
@@ -410,9 +410,9 @@ export default function MachineLearningRegressionSections() {
       </section>
 
       {/* SECTION 21: CHECKLIST */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Verification Rubric</span>

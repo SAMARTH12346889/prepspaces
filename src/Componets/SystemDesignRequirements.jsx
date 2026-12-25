@@ -585,8 +585,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[130px]" />
-        <div className="absolute top-1/2 right-10 w-96 h-96 bg-amber-500/[0.04] rounded-full blur-[140px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-6 sm:px-6 md:px-8">
@@ -597,10 +595,10 @@ return (
         />
 
         {/* Course & Module Hero Banner */}
-        <div className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
+        <div className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C] mb-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C] mb-3">
                 <Network size={13} className="text-[#FF6B2C]" />
                 <span>System Design Masterclass · Module 2</span>
               </div>
@@ -614,17 +612,17 @@ return (
 
             {/* Quick Metadata Stats */}
             <div className="flex flex-wrap gap-2.5 sm:gap-3">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] px-4 py-2.5 text-center">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] px-4 py-2.5 text-center">
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400">Duration</span>
                 <span className="text-xs sm:text-sm font-bold text-[#111111]">2 Weeks (30-40 hrs)</span>
               </div>
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] px-4 py-2.5 text-center">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] px-4 py-2.5 text-center">
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400">Prerequisite</span>
                 <span className="text-xs sm:text-sm font-bold text-[#111111]">Module 1 (Arch Thinking)</span>
               </div>
-              <div className="rounded-2xl border border-orange-200 bg-orange-50/80 px-4 py-2.5 text-center">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-orange-600">Curricula</span>
-                <span className="text-xs sm:text-sm font-bold text-orange-800">Penn State / SRE / ISO 29148</span>
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2.5 text-center">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">Curricula</span>
+                <span className="text-xs sm:text-sm font-bold text-[#111111]">Penn State / SRE / ISO 29148</span>
               </div>
             </div>
           </div>
@@ -666,10 +664,10 @@ return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`shrink-0 whitespace-nowrap flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition cursor-pointer ${
                   isActive
-                    ? "bg-[#FF6B2C] text-white shadow-orange-500/20"
-                    : "bg-white/80 text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] border border-[#E5E5E5]"
+                    ? "bg-[#111111] text-white"
+                    : "bg-white text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] border border-[#E5E5E5]"
                 }`}
               >
                 <Icon size={16} />
@@ -695,16 +693,16 @@ return (
                     <button
                       key={topic.id}
                       onClick={() => setSelectedTopic(topic.id)}
-                      className={`w-full flex items-center gap-3 rounded-2xl p-3.5 text-left text-xs sm:text-sm font-semibold transition border cursor-pointer ${
+                      className={`w-full flex items-center gap-3 rounded-xl p-3.5 text-left text-xs sm:text-sm font-semibold transition border cursor-pointer ${
                         isSelected
-                          ? "border-[#FF6B2C] bg-orange-50/90 text-orange-950 shadow-xs"
-                          : "border-[#E5E5E5] bg-white/70 text-[#555555] hover:border-orange-200 hover:bg-white"
+                          ? "border-[#111111] bg-[#F4F4F5] text-[#111111]"
+                          : "border-[#E5E5E5] bg-white/70 text-[#555555] hover:border-[#D4D4D8] hover:bg-white"
                       }`}
                     >
                       <div
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
                           isSelected
-                            ? "bg-[#FF6B2C] text-white"
+                            ? "bg-[#111111] text-white"
                             : "bg-[#F4F4F5] text-[#555555]"
                         }`}
                       >
@@ -724,7 +722,7 @@ return (
 
             {/* Main Lesson Content Area */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8  shadow-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
                 {/* Lesson Header */}
                 <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
                   <div>
@@ -738,8 +736,8 @@ return (
                 </div>
 
                 {/* Summary Callout */}
-                <div className="mb-6 rounded-2xl border border-orange-200/90 bg-orange-50/80 p-4 text-xs sm:text-sm leading-relaxed text-orange-950 font-medium">
-                  <div className="flex items-center gap-2 font-bold text-orange-800 mb-1">
+                <div className="mb-6 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs sm:text-sm leading-relaxed text-[#111111] font-medium">
+                  <div className="flex items-center gap-2 font-bold text-[#111111] mb-1">
                     <Lightbulb size={16} className="text-[#FF6B2C]" />
                     <span>Architectural Core Insight</span>
                   </div>
@@ -766,7 +764,7 @@ return (
                 {activeTopic.tables && (
                   <div className="mt-8 space-y-6">
                     {activeTopic.tables.map((tbl, idx) => (
-                      <div key={idx} className="overflow-hidden rounded-2xl border border-[#E5E5E5]">
+                      <div key={idx} className="overflow-hidden rounded-xl border border-[#E5E5E5]">
                         <div className="bg-[#FAFAFA] px-4 py-2.5 font-bold text-xs uppercase tracking-wider text-[#555555] border-b border-[#E5E5E5]">
                           {tbl.title}
                         </div>
@@ -783,7 +781,7 @@ return (
                             </thead>
                             <tbody className="divide-y divide-[#E5E5E5]/70">
                               {tbl.rows.map((r, ri) => (
-                                <tr key={ri} className="hover:bg-orange-50/30 transition">
+                                <tr key={ri} className="hover:bg-[#F4F4F5] transition">
                                   {r.map((cell, ci) => (
                                     <td key={ci} className={`p-3 ${ci === 0 ? "font-bold text-[#111111]" : "text-[#555555]"}`}>
                                       {cell}
@@ -800,7 +798,7 @@ return (
                 )}
 
                 {/* Key Takeaways */}
-                <div className="mt-8 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+                <div className="mt-8 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
                   <h3 className="font-bold text-[#111111] text-sm mb-3 flex items-center gap-2">
                     <CheckCircle2 size={16} className="text-[#FF6B2C]" />
                     <span>Key Architectural Principles</span>
@@ -817,8 +815,8 @@ return (
 
                 {/* Architect Decision Box */}
                 {activeTopic.architectDecision && (
-                  <div className="mt-6 rounded-2xl border border-[#111111] bg-[#111111] p-5 text-white">
-                    <div className="flex items-center gap-2 text-orange-400 font-bold text-xs uppercase tracking-wider mb-2">
+                  <div className="mt-6 rounded-xl border border-[#111111] bg-[#111111] p-5 text-white">
+                    <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                       <Sparkles size={15} />
                       <span>Production Architect Decision</span>
                     </div>
@@ -836,7 +834,7 @@ return (
         {activeTab === "interactive" && (
           <div className="space-y-8">
             {/* Calculator 1: Sizing Simulator */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8  shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="mb-6">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                   End-to-End Sizing Engine
@@ -852,10 +850,10 @@ return (
               {/* Sliders Grid */}
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-8">
                 {/* DAU */}
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold text-[#555555] mb-2">
                     <span>Daily Active Users (DAU)</span>
-                    <span className="text-orange-600 font-mono">{calcDau.toLocaleString()}</span>
+                    <span className="text-[#C2410C] font-mono">{calcDau.toLocaleString()}</span>
                   </div>
                   <input
                     type="range"
@@ -864,7 +862,7 @@ return (
                     step="25000"
                     value={calcDau}
                     onChange={(e) => setCalcDau(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] text-neutral-400 mt-1">
                     <span>50k</span>
@@ -874,10 +872,10 @@ return (
                 </div>
 
                 {/* Requests per user */}
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold text-[#555555] mb-2">
                     <span>Requests / User / Day</span>
-                    <span className="text-orange-600 font-mono">{calcRequestsPerUser}</span>
+                    <span className="text-[#C2410C] font-mono">{calcRequestsPerUser}</span>
                   </div>
                   <input
                     type="range"
@@ -886,7 +884,7 @@ return (
                     step="5"
                     value={calcRequestsPerUser}
                     onChange={(e) => setCalcRequestsPerUser(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] text-neutral-400 mt-1">
                     <span>20</span>
@@ -896,10 +894,10 @@ return (
                 </div>
 
                 {/* Peak Multiplier */}
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold text-[#555555] mb-2">
                     <span>Peak Surge Multiplier</span>
-                    <span className="text-orange-600 font-mono">{calcPeakMultiplier}×</span>
+                    <span className="text-[#C2410C] font-mono">{calcPeakMultiplier}×</span>
                   </div>
                   <input
                     type="range"
@@ -908,7 +906,7 @@ return (
                     step="1"
                     value={calcPeakMultiplier}
                     onChange={(e) => setCalcPeakMultiplier(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] text-neutral-400 mt-1">
                     <span>2×</span>
@@ -918,10 +916,10 @@ return (
                 </div>
 
                 {/* Tested Instance RPS */}
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold text-[#555555] mb-2">
                     <span>Tested Benchmark RPS / Instance</span>
-                    <span className="text-orange-600 font-mono">{calcInstanceRps} RPS</span>
+                    <span className="text-[#C2410C] font-mono">{calcInstanceRps} RPS</span>
                   </div>
                   <input
                     type="range"
@@ -930,7 +928,7 @@ return (
                     step="50"
                     value={calcInstanceRps}
                     onChange={(e) => setCalcInstanceRps(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] text-neutral-400 mt-1">
                     <span>100</span>
@@ -940,10 +938,10 @@ return (
                 </div>
 
                 {/* Design Utilization Headroom */}
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold text-[#555555] mb-2">
                     <span>Design Utilization Target</span>
-                    <span className="text-orange-600 font-mono">{calcDesignUtilPercent}%</span>
+                    <span className="text-[#C2410C] font-mono">{calcDesignUtilPercent}%</span>
                   </div>
                   <input
                     type="range"
@@ -952,7 +950,7 @@ return (
                     step="5"
                     value={calcDesignUtilPercent}
                     onChange={(e) => setCalcDesignUtilPercent(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] text-neutral-400 mt-1">
                     <span>40% (Safe)</span>
@@ -962,10 +960,10 @@ return (
                 </div>
 
                 {/* Payload size */}
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold text-[#555555] mb-2">
                     <span>Combined Payload Size</span>
-                    <span className="text-orange-600 font-mono">{calcPayloadKb} KB</span>
+                    <span className="text-[#C2410C] font-mono">{calcPayloadKb} KB</span>
                   </div>
                   <input
                     type="range"
@@ -974,7 +972,7 @@ return (
                     step="5"
                     value={calcPayloadKb}
                     onChange={(e) => setCalcPayloadKb(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] text-neutral-400 mt-1">
                     <span>5 KB</span>
@@ -986,7 +984,7 @@ return (
 
               {/* Calculated Outputs Dashboard */}
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 mb-6">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 text-center shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 text-center">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">
                     Daily Total Requests
                   </span>
@@ -996,7 +994,7 @@ return (
                   <span className="text-[11px] text-[#6B6B6B]">{totalDailyRequests.toLocaleString()} reqs</span>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 text-center shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 text-center">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">
                     Average Demand
                   </span>
@@ -1006,17 +1004,17 @@ return (
                   <span className="text-[11px] text-[#6B6B6B]">86.4k sec/day</span>
                 </div>
 
-                <div className="rounded-2xl border border-orange-300 bg-orange-50/80 p-4 text-center shadow-xs">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-center">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
                     Design Peak RPS
                   </span>
                   <span className="text-xl sm:text-2xl font-black text-[#C2410C] font-mono mt-1 block">
                     {peakRps} RPS
                   </span>
-                  <span className="text-[11px] text-orange-800 font-medium">{calcPeakMultiplier}× surge</span>
+                  <span className="text-[11px] text-[#111111] font-medium">{calcPeakMultiplier}× surge</span>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 text-center shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 text-center">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">
                     Daily Egress
                   </span>
@@ -1026,7 +1024,7 @@ return (
                   <span className="text-[11px] text-[#6B6B6B]">Peak: {peakTransferMBs} MB/s</span>
                 </div>
 
-                <div className="rounded-2xl border-2 border-emerald-400 bg-emerald-50/70 p-4 text-center shadow-xs">
+                <div className="rounded-xl border-2 border-emerald-400 bg-emerald-50/70 p-4 text-center">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block">
                     N+1 Resilient Fleet
                   </span>
@@ -1046,7 +1044,7 @@ return (
             </div>
 
             {/* Calculator 2: Background Queue Sizer */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8  shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="mb-6">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                   Asynchronous Compute Sizing
@@ -1060,10 +1058,10 @@ return (
               </div>
 
               <div className="grid gap-6 sm:grid-cols-3 mb-6">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold text-[#555555] mb-2">
                     <span>Job Arrival Rate (Jobs/sec)</span>
-                    <span className="text-orange-600 font-mono">{queueArrivalRps} jobs/s</span>
+                    <span className="text-[#C2410C] font-mono">{queueArrivalRps} jobs/s</span>
                   </div>
                   <input
                     type="range"
@@ -1072,14 +1070,14 @@ return (
                     step="1"
                     value={queueArrivalRps}
                     onChange={(e) => setQueueArrivalRps(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold text-[#555555] mb-2">
                     <span>Avg Execution Duration (Sec)</span>
-                    <span className="text-orange-600 font-mono">{queueDurationSec}s</span>
+                    <span className="text-[#C2410C] font-mono">{queueDurationSec}s</span>
                   </div>
                   <input
                     type="range"
@@ -1088,14 +1086,14 @@ return (
                     step="0.5"
                     value={queueDurationSec}
                     onChange={(e) => setQueueDurationSec(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold text-[#555555] mb-2">
                     <span>Worker Max Target Utilization</span>
-                    <span className="text-orange-600 font-mono">{queueUtilPercent}%</span>
+                    <span className="text-[#C2410C] font-mono">{queueUtilPercent}%</span>
                   </div>
                   <input
                     type="range"
@@ -1104,14 +1102,14 @@ return (
                     step="5"
                     value={queueUtilPercent}
                     onChange={(e) => setQueueUtilPercent(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white flex flex-wrap items-center justify-between gap-6">
+              <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white flex flex-wrap items-center justify-between gap-6">
                 <div>
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-400">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Queue Worker Sizing Derivation
                   </span>
                   <div className="text-xl sm:text-2xl font-black font-mono mt-1">
@@ -1126,7 +1124,7 @@ return (
             </div>
 
             {/* Calculator 3: Compound Growth Forecaster */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8  shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="mb-6">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                   Traffic Projection Engine
@@ -1140,10 +1138,10 @@ return (
               </div>
 
               <div className="grid gap-6 sm:grid-cols-3 mb-6">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold text-[#555555] mb-2">
                     <span>Baseline Requests / Day</span>
-                    <span className="text-orange-600 font-mono">{growthInitialReqs}M / day</span>
+                    <span className="text-[#C2410C] font-mono">{growthInitialReqs}M / day</span>
                   </div>
                   <input
                     type="range"
@@ -1152,14 +1150,14 @@ return (
                     step="5"
                     value={growthInitialReqs}
                     onChange={(e) => setGrowthInitialReqs(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold text-[#555555] mb-2">
                     <span>Monthly Growth Rate (%)</span>
-                    <span className="text-orange-600 font-mono">{growthRateMonthly}%</span>
+                    <span className="text-[#C2410C] font-mono">{growthRateMonthly}%</span>
                   </div>
                   <input
                     type="range"
@@ -1168,14 +1166,14 @@ return (
                     step="1"
                     value={growthRateMonthly}
                     onChange={(e) => setGrowthRateMonthly(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold text-[#555555] mb-2">
                     <span>Planning Horizon (Months)</span>
-                    <span className="text-orange-600 font-mono">{growthHorizonMonths} Months</span>
+                    <span className="text-[#C2410C] font-mono">{growthHorizonMonths} Months</span>
                   </div>
                   <input
                     type="range"
@@ -1184,13 +1182,13 @@ return (
                     step="3"
                     value={growthHorizonMonths}
                     onChange={(e) => setGrowthHorizonMonths(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">
                     Compound Growth Factor
                   </span>
@@ -1200,14 +1198,14 @@ return (
                   <span className="text-xs text-[#6B6B6B]">Growth multiplier after {growthHorizonMonths} months</span>
                 </div>
 
-                <div className="rounded-2xl border border-orange-200 bg-orange-50/80 p-4">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
                     Projected Daily Traffic
                   </span>
                   <span className="text-2xl font-black text-[#C2410C] font-mono mt-1 block">
                     {projectedDailyReqs} Million Reqs / day
                   </span>
-                  <span className="text-xs text-orange-900">Requires updating cloud quotas and DB read replicas</span>
+                  <span className="text-xs text-[#111111]">Requires updating cloud quotas and DB read replicas</span>
                 </div>
               </div>
             </div>
@@ -1216,7 +1214,7 @@ return (
 
         {/* TAB 3: INTERVIEW Q&A */}
         {activeTab === "qa" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8  shadow-xs">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
             <div className="mb-6 border-b border-[#E5E5E5] pb-4">
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                 Senior Engineering Preparation
@@ -1231,9 +1229,9 @@ return (
 
             <div className="space-y-6">
               {systemDesignTopics.flatMap((t) => t.interviewQuestions || []).map((item, idx) => (
-                <div key={idx} className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+                <div key={idx} className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF6B2C] text-[11px] font-bold text-white mt-0.5">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111111] text-[11px] font-bold text-white mt-0.5">
                       Q
                     </span>
                     <div className="flex-1">
@@ -1264,7 +1262,7 @@ return (
 
         {/* TAB 4: ASSESSMENT / KNOWLEDGE CHECK (6 Questions from prompt) */}
         {activeTab === "assessment" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8  shadow-xs">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
             <div className="mb-6 border-b border-[#E5E5E5] pb-4 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1279,8 +1277,8 @@ return (
               </div>
 
               {submittedQuiz && (
-                <div className="rounded-2xl border border-orange-300 bg-orange-50 px-5 py-3 text-center">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] px-5 py-3 text-center">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
                     Your Score
                   </span>
                   <span className="text-2xl font-black text-[#C2410C] font-mono">
@@ -1299,7 +1297,7 @@ return (
                 return (
                   <div
                     key={q.id}
-                    className={`rounded-2xl border p-5 transition ${
+                    className={`rounded-xl border p-5 transition ${
                       submittedQuiz
                         ? isCorrect
                           ? "border-emerald-300 bg-emerald-50/40"
@@ -1314,7 +1312,7 @@ return (
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
                         const isChosen = selected === optIdx;
-                        let optionStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:border-orange-300";
+                        let optionStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:border-[#D4D4D8]";
 
                         if (submittedQuiz) {
                           if (optIdx === q.correct) {
@@ -1323,7 +1321,7 @@ return (
                             optionStyle = "border-rose-500 bg-rose-100 text-rose-900 line-through";
                           }
                         } else if (isChosen) {
-                          optionStyle = "border-[#FF6B2C] bg-orange-50 text-orange-950 font-semibold shadow-xs";
+                          optionStyle = "border-[#FF6B2C] bg-[#F4F4F5] text-[#111111] font-semibold shadow-xs";
                         }
 
                         return (
@@ -1337,7 +1335,7 @@ return (
                             <div
                               className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                                 isChosen
-                                  ? "border-[#FF6B2C] bg-[#FF6B2C] text-white"
+                                  ? "border-[#111111] bg-[#111111] text-white"
                                   : "border-[#D4D4D8] bg-white"
                               }`}
                             >
@@ -1368,7 +1366,7 @@ return (
                 <button
                   type="button"
                   onClick={handleCheckQuiz}
-                  className="flex items-center gap-2 rounded-2xl bg-[#FF6B2C] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-[#C2410C] transition active:scale-95 cursor-pointer"
+                  className="flex items-center gap-2 rounded-xl bg-[#111111] px-6 py-3 text-xs sm:text-sm font-bold text-white hover:bg-[#C2410C] transition active:scale-95 cursor-pointer"
                 >
                   <CheckSquare size={16} />
                   <span>Check my answers</span>
@@ -1377,7 +1375,7 @@ return (
                 <button
                   type="button"
                   onClick={handleResetQuiz}
-                  className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-6 py-3 text-xs sm:text-sm font-bold text-[#555555] shadow-xs hover:border-orange-300 hover:text-[#FF6B2C] transition active:scale-95 cursor-pointer"
+                  className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-6 py-3 text-xs sm:text-sm font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition active:scale-95 cursor-pointer"
                 >
                   <RefreshCw size={16} />
                   <span>Retake Quiz</span>
@@ -1390,7 +1388,7 @@ return (
         {/* TAB 5: PRACTICAL CAPSTONE PROJECT */}
         {activeTab === "lab" && (
           <div className="space-y-8">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8  shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="mb-6">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                   Hands-On Capstone Assignment
@@ -1455,9 +1453,9 @@ return (
                     ],
                   },
                 ].map((sec, idx) => (
-                  <div key={idx} className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+                  <div key={idx} className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
                     <h3 className="font-bold text-sm sm:text-base text-[#111111] mb-3 flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#FF6B2C] text-white font-mono text-xs font-bold">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#111111] text-white font-mono text-xs font-bold">
                         {idx + 1}
                       </span>
                       <span>{sec.phase}</span>
@@ -1479,7 +1477,7 @@ return (
 
         {/* TAB 6: UNIVERSITY SYLLABUS & READING LIST */}
         {activeTab === "reading" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8  shadow-xs">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
             <div className="mb-6 border-b border-[#E5E5E5] pb-4">
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                 Foundational Literature
@@ -1564,19 +1562,19 @@ return (
                   href={res.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex flex-col justify-between rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5 transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-sm"
+                  className="group flex flex-col justify-between rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5 transition hover:-translate-y-1 hover:border-[#E5E5E5]"
                 >
                   <div>
                     <div className="flex items-center justify-between text-[11px] font-bold text-[#6B6B6B] mb-1">
                       <span>{res.institution}</span>
-                      <span className="font-mono text-orange-600">{res.code}</span>
+                      <span className="font-mono text-[#C2410C]">{res.code}</span>
                     </div>
                     <h3 className="font-bold text-[#111111] text-sm group-hover:text-[#FF6B2C] transition-colors">
                       {res.title}
                     </h3>
                     <p className="mt-2 text-xs text-[#555555] leading-relaxed">{res.focus}</p>
                   </div>
-                  <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-orange-700 pt-3 border-t border-[#E5E5E5]">
+                  <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-[#C2410C] pt-3 border-t border-[#E5E5E5]">
                     <span>{res.linkText}</span>
                     <ExternalLink size={13} />
                   </div>
@@ -1585,9 +1583,9 @@ return (
             </div>
 
             {/* Next Module Preview */}
-            <div className="mt-8 rounded-2xl border border-orange-200 bg-orange-50/80 p-5 flex items-center justify-between flex-wrap gap-4">
+            <div className="mt-8 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5 flex items-center justify-between flex-wrap gap-4">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
                   What Comes Next
                 </span>
                 <span className="text-sm font-bold text-[#111111] block mt-0.5">
@@ -1601,14 +1599,14 @@ return (
                 <button
                   type="button"
                   onClick={() => setActiveTab("assessment")}
-                  className="flex items-center gap-1.5 rounded-xl border border-orange-300 bg-white px-3.5 py-2 text-xs font-bold text-orange-700 hover:bg-orange-50 transition cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-2 text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                 >
                   <span>Take Module 2 Quiz</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate("/learning/system-design/networking")}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-white hover:bg-[#C2410C] transition cursor-pointer"
                 >
                   <span>Start Module 3</span>
                   <ArrowRight size={14} />

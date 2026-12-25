@@ -551,11 +551,11 @@ return (
         <ModuleNav track="networks" currentModuleId="security-architecture" />
 
         {/* Course Header Banner */}
-        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-6">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] mb-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   MODULE 23 &bull; ADVANCED NETWORKING
                 </span>
                 <span className="text-xs font-mono text-[#555555] bg-[#F4F4F5] px-2.5 py-1 rounded-md">
@@ -594,7 +594,7 @@ return (
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     isActive
-                      ? "bg-[#111111] text-white shadow-sm"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
@@ -610,9 +610,9 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-6">
             {/* 23.1 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   1
                 </div>
                 <div>
@@ -647,9 +647,9 @@ return (
             </div>
 
             {/* 23.2 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   2
                 </div>
                 <div>
@@ -666,7 +666,7 @@ return (
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <h4 className="text-xs font-mono font-bold text-[#111111] uppercase mb-1">
                       Policy Decision Point (PDP):
                     </h4>
@@ -675,7 +675,7 @@ return (
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <h4 className="text-xs font-mono font-bold text-[#111111] uppercase mb-1">
                       Policy Enforcement Point (PEP):
                     </h4>
@@ -685,7 +685,7 @@ return (
                   </div>
                 </div>
 
-                <div className="bg-orange-50/50 rounded-2xl p-4 border border-orange-200">
+                <div className="bg-[#F4F4F5] rounded-xl p-4 border border-[#E5E5E5]">
                   <h4 className="text-xs font-mono font-bold text-[#C2410C] uppercase mb-1">
                     Key Distinctions in Zero Trust:
                   </h4>
@@ -700,9 +700,9 @@ return (
             </div>
 
             {/* 23.3 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   3
                 </div>
                 <div>
@@ -766,9 +766,9 @@ return (
             </div>
 
             {/* 23.4 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   4
                 </div>
                 <div>
@@ -799,7 +799,7 @@ return (
                   </div>
                 </div>
 
-                <div className="bg-[#FAFAFA] rounded-2xl p-4 border border-[#E5E5E5] space-y-2">
+                <div className="bg-[#FAFAFA] rounded-xl p-4 border border-[#E5E5E5] space-y-2">
                   <h4 className="text-xs font-mono font-bold text-[#111111] uppercase">Certificate Lifecycle Architecture:</h4>
                   <p className="text-xs text-[#555555]">
                     1. <strong>Inventory:</strong> Continuously scan all internal/external endpoints. &bull; 2. <strong>Issuance:</strong> Automated ACME/Vault enrollment. &bull; 3. <strong>Deployment:</strong> Restrict private key read permissions (0400). &bull; 4. <strong>Monitoring:</strong> Alert at 30, 14, and 7 days prior to expiry. &bull; 5. <strong>Renewal &amp; Revocation:</strong> Automate CRL / OCSP Stapling validation.
@@ -809,9 +809,9 @@ return (
             </div>
 
             {/* 23.5 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   5
                 </div>
                 <div>
@@ -828,14 +828,14 @@ return (
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <h4 className="text-xs font-mono font-bold text-[#111111] uppercase">IPsec (RFC 4301):</h4>
                     <p className="text-xs text-[#555555]">
                       Standardized for enterprise site-to-site connectivity. Uses Internet Key Exchange (IKEv2) to negotiate Security Associations (SAs). Encapsulating Security Payload (ESP) handles encryption. Complex state negotiation; large attack surface (~400,000 LOC).
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <h4 className="text-xs font-mono font-bold text-[#111111] uppercase">WireGuard:</h4>
                     <p className="text-xs text-[#555555]">
                       Modern cryptographic protocol (~4,000 LOC) based on the Noise protocol framework, ChaCha20-Poly1305, Curve25519, and BLAKE2s. Uses <strong>Cryptokey Routing</strong>: every peer is bound to a public key and an explicit <code>AllowedIPs</code> range, performing ingress address validation automatically.
@@ -846,9 +846,9 @@ return (
             </div>
 
             {/* 23.6 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   6
                 </div>
                 <div>
@@ -864,8 +864,8 @@ return (
                   In dynamic Kubernetes environments, pods are ephemeral and IP addresses rotate continuously. Security policies must bind to cryptographic workload identities and declarative label selectors rather than static IP subnets.
                 </p>
 
-                <div className="bg-[#111111] text-neutral-100 p-4 rounded-2xl font-mono text-xs overflow-x-auto">
-                  <span className="text-orange-400"># Production Kubernetes Ingress Isolation Policy</span><br />
+                <div className="bg-[#111111] text-neutral-100 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+                  <span className="text-[#C2410C]"># Production Kubernetes Ingress Isolation Policy</span><br />
                   apiVersion: networking.k8s.io/v1<br />
                   kind: NetworkPolicy<br />
                   metadata:<br />
@@ -889,9 +889,9 @@ return (
             </div>
 
             {/* 23.7 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   7
                 </div>
                 <div>
@@ -925,9 +925,9 @@ return (
             </div>
 
             {/* 23.8 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   8
                 </div>
                 <div>
@@ -943,7 +943,7 @@ return (
                   Security architecture reviews quantify risks using likelihood and impact scoring:
                 </p>
 
-                <div className="bg-[#FAFAFA] rounded-2xl p-4 border border-[#E5E5E5]">
+                <div className="bg-[#FAFAFA] rounded-xl p-4 border border-[#E5E5E5]">
                   <h4 className="text-xs font-mono font-bold text-[#111111] uppercase mb-2">
                     Risk Calculation Formula:
                   </h4>
@@ -966,10 +966,10 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* SIMULATOR 1: Zero Trust PDP / PEP */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 1
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1074,17 +1074,17 @@ return (
                 </div>
               </div>
 
-              <div className="bg-[#111111] rounded-2xl p-4 text-neutral-200 font-mono text-xs">
-                <span className="text-orange-400 font-bold">POLICY DECISION ENGINE OUTPUT:</span>
+              <div className="bg-[#111111] rounded-xl p-4 text-neutral-200 font-mono text-xs">
+                <span className="text-[#C2410C] font-bold">POLICY DECISION ENGINE OUTPUT:</span>
                 <p className="mt-1 text-white">{pdpDecision.reason}</p>
               </div>
             </div>
 
             {/* SIMULATOR 2: Microsegmentation & Blast Radius */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 2
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1131,7 +1131,7 @@ return (
                         onClick={() => setSelectedProbe(p.id)}
                         className={`w-full text-left p-3 rounded-xl border text-xs transition cursor-pointer ${
                           selectedProbe === p.id
-                            ? "bg-orange-50 border-orange-300 text-[#C2410C] font-bold"
+                            ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#C2410C] font-bold"
                             : "bg-[#FAFAFA] border-[#E5E5E5] text-[#111111] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -1154,9 +1154,9 @@ return (
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-300 flex flex-col justify-between">
+                <div className="p-5 rounded-xl bg-[#111111] font-mono text-xs text-neutral-300 flex flex-col justify-between">
                   <div>
-                    <span className="text-orange-400 font-bold">SEGMENTATION TRAFFIC EVALUATION:</span>
+                    <span className="text-[#C2410C] font-bold">SEGMENTATION TRAFFIC EVALUATION:</span>
                     <div className={`text-base mt-2 ${probeResults.style}`}>
                       {probeResults.status}
                     </div>
@@ -1173,10 +1173,10 @@ return (
             </div>
 
             {/* SIMULATOR 3: TLS 1.3 & Cert Validation */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 3
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1245,8 +1245,8 @@ return (
                 </div>
               </div>
 
-              <div className="bg-[#111111] rounded-2xl p-4 text-neutral-200 font-mono text-xs">
-                <span className="text-orange-400 font-bold">CLIENT TLS ENGINE LOG:</span>
+              <div className="bg-[#111111] rounded-xl p-4 text-neutral-200 font-mono text-xs">
+                <span className="text-[#C2410C] font-bold">CLIENT TLS ENGINE LOG:</span>
                 <p className="mt-1 text-white">{tlsValidationResult.alert}</p>
                 <div className="mt-2 text-[11px] text-neutral-400">
                   Diagnostic CLI: <code className="text-emerald-400">openssl s_client -connect api.enterprise.internal:443 -servername api.enterprise.internal -verify_return_error</code>
@@ -1255,10 +1255,10 @@ return (
             </div>
 
             {/* SIMULATOR 4: VPN Comparator (IPsec vs WireGuard) */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 4
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1273,7 +1273,7 @@ return (
                   <button
                     onClick={() => setVpnType("wireguard")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      vpnType === "wireguard" ? "bg-[#C2410C] text-white" : "bg-[#F4F4F5] text-[#555555]"
+                      vpnType === "wireguard" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     WireGuard
@@ -1281,7 +1281,7 @@ return (
                   <button
                     onClick={() => setVpnType("ipsec")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      vpnType === "ipsec" ? "bg-[#C2410C] text-white" : "bg-[#F4F4F5] text-[#555555]"
+                      vpnType === "ipsec" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     IPsec (IKEv2)
@@ -1322,9 +1322,9 @@ return (
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-300 flex flex-col justify-between">
+                <div className="p-5 rounded-xl bg-[#111111] font-mono text-xs text-neutral-300 flex flex-col justify-between">
                   <div>
-                    <span className="text-orange-400 font-bold">TUNNEL ROUTING VERDICT:</span>
+                    <span className="text-[#C2410C] font-bold">TUNNEL ROUTING VERDICT:</span>
                     <div className={`mt-2 font-bold ${vpnRoutingVerdict.badge}`}>
                       {vpnRoutingVerdict.action}
                     </div>
@@ -1341,10 +1341,10 @@ return (
             </div>
 
             {/* SIMULATOR 5: Kubernetes NetworkPolicy Simulator */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 5
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1413,9 +1413,9 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-200 flex flex-col justify-between">
+                <div className="p-4 rounded-xl bg-[#111111] font-mono text-xs text-neutral-200 flex flex-col justify-between">
                   <div>
-                    <span className="text-orange-400 font-bold">CNI PACKET FILTER VERDICT:</span>
+                    <span className="text-[#C2410C] font-bold">CNI PACKET FILTER VERDICT:</span>
                     <p className="mt-2 text-white text-xs leading-relaxed">
                       {k8sPacketEvaluation.reason}
                     </p>
@@ -1434,10 +1434,10 @@ return (
 
         {/* TAB 3: HANDS-ON LAB 23.1 */}
         {activeTab === "lab" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   PRACTICAL LAB 23.1
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1510,7 +1510,7 @@ return (
                 return (
                   <div
                     key={item.id}
-                    className={`p-5 rounded-2xl border transition ${
+                    className={`p-5 rounded-xl border transition ${
                       isDone ? "bg-emerald-50/50 border-emerald-200" : "bg-[#FAFAFA] border-[#E5E5E5]"
                     }`}
                   >
@@ -1547,10 +1547,10 @@ return (
 
         {/* TAB 4: EVALUATED QUIZ */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   EVALUATED ASSESSMENT
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1582,7 +1582,7 @@ return (
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     Object.keys(quizAnswers).length === quizQuestions.length
-                      ? "bg-[#C2410C] text-white hover:bg-orange-700"
+                      ? "bg-[#111111] text-white hover:bg-[#27272A]"
                       : "bg-[#E5E5E5] text-[#555555] cursor-not-allowed"
                   }`}
                 >
@@ -1599,7 +1599,7 @@ return (
                 return (
                   <div
                     key={q.id}
-                    className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3"
+                    className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3"
                   >
                     <div className="flex items-start gap-3">
                       <span className="w-6 h-6 rounded-full bg-[#E5E5E5] text-[#111111] flex items-center justify-center text-xs font-bold shrink-0">
@@ -1620,7 +1620,7 @@ return (
                             btnStyle = "border-red-300 bg-red-50 text-red-900 font-semibold";
                           }
                         } else if (isSelected) {
-                          btnStyle = "border-orange-300 bg-orange-50 text-[#C2410C] font-semibold";
+                          btnStyle = "border-[#E5E5E5] bg-[#F4F4F5] text-[#C2410C] font-semibold";
                         }
 
                         return (
@@ -1653,10 +1653,10 @@ return (
 
         {/* TAB 5: ARCHITECTURE REVIEW DELIVERABLE */}
         {activeTab === "audit" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   DELIVERABLE TEMPLATE
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1669,7 +1669,7 @@ return (
 
               <button
                 onClick={() => handleCopy(architectureReviewTemplate, "arch-review")}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
               >
                 {copiedKey === "arch-review" ? (
                   <>
@@ -1685,7 +1685,7 @@ return (
               </button>
             </div>
 
-            <div className="bg-[#111111] rounded-2xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+            <div className="bg-[#111111] rounded-xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
               {architectureReviewTemplate}
             </div>
           </div>
@@ -1698,7 +1698,7 @@ return (
               navigate("/learning/networks/advanced-routing");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 22 — Advanced Routing &amp; Troubleshooting</span>

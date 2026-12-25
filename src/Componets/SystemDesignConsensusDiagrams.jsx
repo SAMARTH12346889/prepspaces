@@ -42,10 +42,10 @@ export function SplitBrainHazardDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Architectural Hazard Visualizer
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -69,7 +69,7 @@ export function SplitBrainHazardDiagram() {
             onClick={() => setFencingEnabled(!fencingEnabled)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition border cursor-pointer ${
               fencingEnabled
-                ? "bg-orange-50 border-orange-300 text-orange-700"
+                ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#555555]"
                 : "bg-[#F4F4F5] border-[#D4D4D8] text-[#555555]"
             }`}
           >
@@ -92,7 +92,7 @@ export function SplitBrainHazardDiagram() {
         <div
           className={`p-4 rounded-xl border flex flex-col justify-between transition ${
             partitionActive
-              ? "border-red-300 bg-red-50/50 shadow-xs"
+              ? "border-red-300 bg-red-50/50"
               : "border-[#E5E5E5] bg-white"
           }`}
         >
@@ -152,7 +152,7 @@ export function SplitBrainHazardDiagram() {
         <div
           className={`p-4 rounded-xl border flex flex-col justify-between transition ${
             partitionActive
-              ? "border-emerald-300 bg-emerald-50/40 shadow-xs"
+              ? "border-emerald-300 bg-emerald-50/40"
               : "border-[#E5E5E5] bg-white"
           }`}
         >
@@ -190,7 +190,7 @@ export function SplitBrainHazardDiagram() {
       {/* Shared Storage / Database Target */}
       <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-lg bg-orange-100 text-orange-700">
+          <div className="p-2.5 rounded-lg bg-[#F4F4F5] text-[#555555]">
             <Database size={20} />
           </div>
           <div>
@@ -280,9 +280,9 @@ export function RaftStateLifecycleDiagram() {
   const current = roleDetails[activeRole];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
           Consensus Protocol State Machine
         </span>
         <h4 className="font-extrabold text-[#111111] text-sm">
@@ -309,14 +309,14 @@ export function RaftStateLifecycleDiagram() {
               onClick={() => setActiveRole(item.id)}
               className={`p-3 rounded-xl border text-left transition cursor-pointer flex items-center justify-between ${
                 isActive
-                  ? "border-[#FF6B2C] bg-white shadow-xs text-[#111111]"
+                  ? "border-[#111111] bg-white text-[#111111]"
                   : "border-[#E5E5E5] bg-white/70 text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
               <div className="flex items-center gap-2">
                 <div
                   className={`p-1.5 rounded-lg ${
-                    isActive ? "bg-orange-100 text-orange-700" : "bg-[#F4F4F5] text-[#6B6B6B]"
+                    isActive ? "bg-[#F4F4F5] text-[#555555]" : "bg-[#F4F4F5] text-[#6B6B6B]"
                   }`}
                 >
                   <Icon size={16} />
@@ -358,7 +358,7 @@ export function RaftStateLifecycleDiagram() {
                 <button
                   type="button"
                   onClick={() => setActiveRole(trig.next)}
-                  className="inline-flex items-center gap-1 font-bold text-orange-600 hover:text-orange-700 cursor-pointer text-[11px]"
+                  className="inline-flex items-center gap-1 font-bold text-[#C2410C] hover:text-[#C2410C] cursor-pointer text-[11px]"
                 >
                   <span>Transition to {trig.next}</span>
                   <ArrowRight size={12} />
@@ -376,7 +376,7 @@ export function RaftStateLifecycleDiagram() {
           <ul className="space-y-1.5 text-xs text-[#555555]">
             {current.rules.map((rule, idx) => (
               <li key={idx} className="flex items-start gap-2">
-                <CheckCircle2 size={13} className="text-orange-500 shrink-0 mt-0.5" />
+                <CheckCircle2 size={13} className="text-[#C2410C] shrink-0 mt-0.5" />
                 <span>{rule}</span>
               </li>
             ))}
@@ -443,10 +443,10 @@ export function RaftLogReplicationDiagram() {
   const current = steps[step];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Raft Replicated State Machine
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -462,14 +462,14 @@ export function RaftLogReplicationDiagram() {
           >
             Prev
           </button>
-          <span className="text-xs font-mono font-bold text-orange-600">
+          <span className="text-xs font-mono font-bold text-[#C2410C]">
             Step {step + 1} of {steps.length}
           </span>
           <button
             type="button"
             onClick={() => setStep((prev) => Math.min(steps.length - 1, prev + 1))}
             disabled={step === steps.length - 1}
-            className="px-2.5 py-1 rounded-lg bg-[#FF6B2C] text-white text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-[#C2410C]"
+            className="px-2.5 py-1 rounded-lg bg-[#111111] text-white text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-[#C2410C]"
           >
             Next
           </button>
@@ -484,7 +484,7 @@ export function RaftLogReplicationDiagram() {
         </div>
       </div>
 
-      <div className="mb-4 p-3 rounded-xl border border-orange-200 bg-orange-50/60">
+      <div className="mb-4 p-3 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
         <h5 className="font-bold text-[#111111] text-xs">{current.title}</h5>
         <p className="text-xs text-[#555555] mt-0.5">{current.desc}</p>
       </div>
@@ -495,7 +495,7 @@ export function RaftLogReplicationDiagram() {
         <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
-              <span className="p-1 rounded bg-orange-100 text-orange-700 font-bold text-[10px]">
+              <span className="p-1 rounded bg-[#F4F4F5] text-[#555555] font-bold text-[10px]">
                 LEADER
               </span>
               <span className="font-bold text-xs text-[#111111]">Node A (Term 2)</span>
@@ -674,10 +674,10 @@ export function FencingTokenSequenceDiagram() {
   const current = steps[activeStep - 1];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Martin Kleppmann Fencing Protocol
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -692,7 +692,7 @@ export function FencingTokenSequenceDiagram() {
               onClick={() => setActiveStep(s)}
               className={`h-7 w-7 rounded-lg text-xs font-bold transition cursor-pointer ${
                 activeStep === s
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -705,7 +705,7 @@ export function FencingTokenSequenceDiagram() {
       <div className="mb-4 p-3 rounded-xl border border-[#E5E5E5] bg-white">
         <div className="flex items-center justify-between mb-1">
           <span className="text-xs font-bold text-[#111111]">{current.title}</span>
-          <span className="text-[11px] font-mono text-orange-600 font-bold">
+          <span className="text-[11px] font-mono text-[#C2410C] font-bold">
             Step {current.num} / 5
           </span>
         </div>
@@ -726,7 +726,7 @@ export function FencingTokenSequenceDiagram() {
         >
           <div className="flex items-center justify-between mb-2">
             <span className="font-bold text-xs text-[#111111]">Worker A (Old Owner)</span>
-            <Lock size={14} className={activeStep === 1 ? "text-orange-600" : "text-neutral-400"} />
+            <Lock size={14} className={activeStep === 1 ? "text-[#C2410C]" : "text-neutral-400"} />
           </div>
           <span className="text-[11px] text-[#6B6B6B] block">Status:</span>
           <span className="font-mono text-xs font-bold text-[#111111] block">
@@ -765,7 +765,7 @@ export function FencingTokenSequenceDiagram() {
         <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
             <span className="font-bold text-xs text-[#111111]">Storage Service (Enforcer)</span>
-            <Database size={14} className="text-orange-600" />
+            <Database size={14} className="text-[#C2410C]" />
           </div>
           <span className="text-[11px] text-[#6B6B6B] block">highestToken accepted:</span>
           <span className="font-mono text-xs font-bold text-[#111111] block">

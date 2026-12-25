@@ -363,16 +363,16 @@ export default function BlockchainBitcoin() {
       <ModuleNav track="blockchain" currentModuleId="bitcoin-utxo" />
 
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 sm:pb-36">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 sm:pb-36">
         
         {/* Module Header Banner */}
-        <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 mb-8 shadow-sm">
+        <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
               <span className="px-3 py-1 bg-amber-100 text-amber-900 border border-amber-300 rounded-full text-xs font-bold uppercase tracking-wider">
                 Module 4 • Advanced Core Module
               </span>
-              <span className="px-3 py-1 bg-orange-100 text-orange-800 border border-orange-200 rounded-full text-xs font-semibold">
+              <span className="px-3 py-1 bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] rounded-full text-xs font-semibold">
                 18–22 Hours Est.
               </span>
               <span className="px-3 py-1 bg-neutral-100 text-neutral-700 border border-neutral-300 rounded-full text-xs font-medium">
@@ -381,7 +381,7 @@ export default function BlockchainBitcoin() {
             </div>
             <button
               onClick={() => navigate("/courses/blockchain")}
-              className="text-xs font-medium text-neutral-600 hover:text-orange-600 transition flex items-center gap-1"
+              className="text-xs font-medium text-neutral-600 hover:text-[#C2410C] transition flex items-center gap-1"
             >
               Curriculum Overview <ChevronRight size={14} />
             </button>
@@ -402,7 +402,7 @@ export default function BlockchainBitcoin() {
             </div>
             <div className="p-3 bg-[#fbfaf7] rounded-xl border border-[#ece8de]">
               <div className="text-xs text-neutral-500 font-medium">Practical Lab</div>
-              <div className="text-lg font-bold text-orange-600">14-Step Regtest</div>
+              <div className="text-lg font-bold text-[#C2410C]">14-Step Regtest</div>
             </div>
             <div className="p-3 bg-[#fbfaf7] rounded-xl border border-[#ece8de]">
               <div className="text-xs text-neutral-500 font-medium">Engineering Capstone</div>
@@ -421,7 +421,7 @@ export default function BlockchainBitcoin() {
             onClick={() => setActiveTab("theory")}
             className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "theory"
-                ? "bg-orange-600 text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#E5E5E5]"
             }`}
           >
@@ -431,7 +431,7 @@ export default function BlockchainBitcoin() {
             onClick={() => setActiveTab("interactive-tools")}
             className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "interactive-tools"
-                ? "bg-orange-600 text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#E5E5E5]"
             }`}
           >
@@ -441,7 +441,7 @@ export default function BlockchainBitcoin() {
             onClick={() => setActiveTab("labs-code")}
             className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "labs-code"
-                ? "bg-orange-600 text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#E5E5E5]"
             }`}
           >
@@ -451,7 +451,7 @@ export default function BlockchainBitcoin() {
             onClick={() => setActiveTab("quiz")}
             className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "quiz"
-                ? "bg-orange-600 text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#E5E5E5]"
             }`}
           >
@@ -461,7 +461,7 @@ export default function BlockchainBitcoin() {
             onClick={() => setActiveTab("capstone-checklist")}
             className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "capstone-checklist"
-                ? "bg-orange-600 text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#E5E5E5]"
             }`}
           >
@@ -476,8 +476,8 @@ export default function BlockchainBitcoin() {
           <div className="space-y-12">
             
             {/* 4.1 Section 1: Bitcoin History and Design Philosophy */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 1 • Foundations
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -536,62 +536,62 @@ export default function BlockchainBitcoin() {
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">1976</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">1976</td>
                           <td className="p-3 font-semibold">Diffie & Hellman</td>
                           <td className="p-3">Asymmetric public-key cryptography and key exchange</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">1991</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">1991</td>
                           <td className="p-3 font-semibold">Haber & Stornetta</td>
                           <td className="p-3">Cryptographic timestamping using chained hash pointers and Merkle trees</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">1997</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">1997</td>
                           <td className="p-3 font-semibold">Adam Back (Hashcash)</td>
                           <td className="p-3">Proof of Work computational puzzle to prevent email spam / DoS</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">1998</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">1998</td>
                           <td className="p-3 font-semibold">Wei Dai (b-money)</td>
                           <td className="p-3">Anonymous, distributed electronic cash scheme with PoW issuance</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">1998</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">1998</td>
                           <td className="p-3 font-semibold">Nick Szabo (Bit Gold)</td>
                           <td className="p-3">Decentralized chain of PoW puzzle solutions and timestamped registry</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2008</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2008</td>
                           <td className="p-3 font-semibold">Satoshi Nakamoto</td>
                           <td className="p-3">Published <em>Bitcoin: A Peer-to-Peer Electronic Cash System</em> whitepaper</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2009</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2009</td>
                           <td className="p-3 font-semibold">Bitcoin Network Genesis</td>
                           <td className="p-3">Genesis Block mined on Jan 3, 2009 with newspaper headline embedded</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2010</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2010</td>
                           <td className="p-3 font-semibold">First Commercial Purchase</td>
                           <td className="p-3">10,000 BTC paid for two Papa John's pizzas by Laszlo Hanyecz</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2012 / 2016 / 2020</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2012 / 2016 / 2020</td>
                           <td className="p-3 font-semibold">Halvings 1, 2, 3</td>
                           <td className="p-3">Block subsidy reduced from 50 to 25, then 12.5, then 6.25 BTC</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2017</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2017</td>
                           <td className="p-3 font-semibold">Segregated Witness (SegWit)</td>
                           <td className="p-3">BIP 141 activated; solved transaction malleability & enabled Lightning</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2021</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2021</td>
                           <td className="p-3 font-semibold">Taproot Upgrade</td>
                           <td className="p-3">BIPs 340, 341, 342; Schnorr signatures and Merkleized Alternative Script Trees (MAST)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2024</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2024</td>
                           <td className="p-3 font-semibold">Fourth Bitcoin Halving</td>
                           <td className="p-3">Block 840,000 mined on April 20, 2024; subsidy reduced to 3.125 BTC</td>
                         </tr>
@@ -604,7 +604,7 @@ export default function BlockchainBitcoin() {
                       href="https://bitcoin.org/bitcoin.pdf"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-orange-600 font-bold hover:underline inline-flex items-center gap-1"
+                      className="text-[#C2410C] font-bold hover:underline inline-flex items-center gap-1"
                     >
                       Bitcoin: A Peer-to-Peer Electronic Cash System (Satoshi Nakamoto, 2008) <ExternalLink size={12} />
                     </a>
@@ -746,8 +746,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.2 Section 2: Bitcoin Network Architecture */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 2 • Topology & Nodes
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -898,27 +898,27 @@ export default function BlockchainBitcoin() {
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">version</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">version</td>
                           <td className="p-3">Initiates peer handshake; exchanges protocol version, services, IP, timestamp, and block height.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">verack</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">verack</td>
                           <td className="p-3">Acknowledges a received version packet; completes bidirectional connection handshake.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">inv (Inventory)</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">inv (Inventory)</td>
                           <td className="p-3">Announces new available transactions or blocks to peers by transmitting 32-byte hashes.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">getdata</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">getdata</td>
                           <td className="p-3">Requests the full data for specific items announced in an <code className="font-mono">inv</code> packet.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">tx / block</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">tx / block</td>
                           <td className="p-3">Transfers a full serialized raw Bitcoin transaction or raw block in response to <code className="font-mono">getdata</code>.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">getheaders / headers</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">getheaders / headers</td>
                           <td className="p-3">Requests and transfers up to 2,000 80-byte block headers for rapid blockchain synchronization.</td>
                         </tr>
                       </tbody>
@@ -938,7 +938,7 @@ export default function BlockchainBitcoin() {
 
                 <div>
                   <h3 className="text-lg font-bold text-neutral-900 mb-2">4.2.5 Consensus Rules vs Node Relay Policy</h3>
-                  <div className="p-4 bg-orange-50 border border-orange-200 rounded-xl text-sm text-neutral-800 space-y-2">
+                  <div className="p-4 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl text-sm text-neutral-800 space-y-2">
                     <p>
                       <strong>Consensus Rules:</strong> Hard protocol invariants enforced by all nodes. Violating a consensus rule (e.g. creating 100 BTC in a coinbase, spending non-existent UTXOs, or invalid signatures) causes the block or transaction to be permanently rejected. Disagreements in consensus rules result in a hard fork.
                     </p>
@@ -951,8 +951,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.3 Section 3: Bitcoin Blockchain Data Structure */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 3 • Data Structures
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -988,44 +988,44 @@ export default function BlockchainBitcoin() {
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">Version</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">Version</td>
                           <td className="p-3 font-mono">4 bytes</td>
                           <td className="p-3">int32_t</td>
                           <td className="p-3">Signals protocol version and soft-fork readiness (BIP 9 versionbits)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">Previous Block Hash</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">Previous Block Hash</td>
                           <td className="p-3 font-mono">32 bytes</td>
                           <td className="p-3">char[32]</td>
                           <td className="p-3">Double-SHA256 hash of the previous block's 80-byte header</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">Merkle Root Hash</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">Merkle Root Hash</td>
                           <td className="p-3 font-mono">32 bytes</td>
                           <td className="p-3">char[32]</td>
                           <td className="p-3">Double-SHA256 root commitment of all transactions in this block</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">Timestamp</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">Timestamp</td>
                           <td className="p-3 font-mono">4 bytes</td>
                           <td className="p-3">uint32_t</td>
                           <td className="p-3">Unix epoch seconds when mining commenced (must be &gt; median past 11 blocks)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">nBits (Target)</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">nBits (Target)</td>
                           <td className="p-3 font-mono">4 bytes</td>
                           <td className="p-3">uint32_t</td>
                           <td className="p-3">Compact floating-point representation of the current Proof of Work target</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">Nonce</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">Nonce</td>
                           <td className="p-3 font-mono">4 bytes</td>
                           <td className="p-3">uint32_t</td>
                           <td className="p-3">32-bit arbitrary counter iterated by miners to discover valid target hash</td>
                         </tr>
                         <tr className="bg-[#fbfaf7] font-bold">
                           <td className="p-3">Total Header Size</td>
-                          <td className="p-3 font-mono text-orange-600">80 bytes</td>
+                          <td className="p-3 font-mono text-[#C2410C]">80 bytes</td>
                           <td className="p-3" colSpan={2}>Fixed protocol size regardless of transaction count or block weight</td>
                         </tr>
                       </tbody>
@@ -1069,8 +1069,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.4 Section 4: UTXO Model */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 4 • Core Accounting
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1108,7 +1108,7 @@ export default function BlockchainBitcoin() {
                   <p className="mb-3">
                     If the current network fee is <strong>0.001 BTC</strong>, the transaction creates two brand new outputs:
                   </p>
-                  <div className="p-4 bg-orange-50 border border-orange-200 rounded-xl font-mono text-sm space-y-1 text-neutral-900">
+                  <div className="p-4 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl font-mono text-sm space-y-1 text-neutral-900">
                     <div>Total Inputs: 0.500 BTC + 0.300 BTC = 0.800 BTC</div>
                     <div>Output 0 (Bob): 0.600 BTC</div>
                     <div>Output 1 (Alice Change): 0.199 BTC</div>
@@ -1153,8 +1153,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.5 Section 5: Bitcoin Transaction Structure */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 5 • Wire Serialization
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1181,7 +1181,7 @@ export default function BlockchainBitcoin() {
                       <div>9. nLockTime (4 bytes)</div>
                     </div>
 
-                    <div className="p-4 bg-orange-50 border border-orange-200 rounded-xl space-y-1">
+                    <div className="p-4 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-1">
                       <div className="font-bold text-neutral-900 mb-2">// SegWit Serialization (BIP 141)</div>
                       <div>1. nVersion (4 bytes)</div>
                       <div>2. Marker byte (0x00)</div>
@@ -1232,8 +1232,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.6 Section 6: Bitcoin Script */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 6 • Scripting & Smart Contracts
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1262,43 +1262,43 @@ export default function BlockchainBitcoin() {
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] text-xs font-mono">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">OP_DUP</td>
+                          <td className="p-3 font-bold text-[#C2410C]">OP_DUP</td>
                           <td className="p-3">0x76</td>
                           <td className="p-3">[x] -&gt; [x, x]</td>
                           <td className="p-3 font-sans">Duplicates the item currently on top of the stack.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">OP_HASH160</td>
+                          <td className="p-3 font-bold text-[#C2410C]">OP_HASH160</td>
                           <td className="p-3">0xa9</td>
                           <td className="p-3">[x] -&gt; [HASH160(x)]</td>
                           <td className="p-3 font-sans">Computes SHA-256 followed by RIPEMD-160 on the top item.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">OP_EQUALVERIFY</td>
+                          <td className="p-3 font-bold text-[#C2410C]">OP_EQUALVERIFY</td>
                           <td className="p-3">0x88</td>
                           <td className="p-3">[x1, x2] -&gt; []</td>
                           <td className="p-3 font-sans">Pops two items, compares equality, and aborts with failure if not identical.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">OP_CHECKSIG</td>
+                          <td className="p-3 font-bold text-[#C2410C]">OP_CHECKSIG</td>
                           <td className="p-3">0xac</td>
                           <td className="p-3">[sig, pubKey] -&gt; [bool]</td>
                           <td className="p-3 font-sans">Cryptographically verifies the digital signature against transaction sighash digest.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">OP_CHECKMULTISIG</td>
+                          <td className="p-3 font-bold text-[#C2410C]">OP_CHECKMULTISIG</td>
                           <td className="p-3">0xae</td>
                           <td className="p-3">[sigs..., keys...] -&gt; [bool]</td>
                           <td className="p-3 font-sans">Performs m-of-n multisignature validation.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">OP_CHECKLOCKTIMEVERIFY</td>
+                          <td className="p-3 font-bold text-[#C2410C]">OP_CHECKLOCKTIMEVERIFY</td>
                           <td className="p-3">0xb1</td>
                           <td className="p-3">[locktime] -&gt; [locktime]</td>
                           <td className="p-3 font-sans">Fails execution if transaction nLockTime has not passed specified target.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">OP_CHECKSEQUENCEVERIFY</td>
+                          <td className="p-3 font-bold text-[#C2410C]">OP_CHECKSEQUENCEVERIFY</td>
                           <td className="p-3">0xb2</td>
                           <td className="p-3">[sequence] -&gt; [sequence]</td>
                           <td className="p-3 font-sans">Fails execution if relative age of input does not satisfy required intervals.</td>
@@ -1312,7 +1312,7 @@ export default function BlockchainBitcoin() {
                   <h3 className="text-lg font-bold text-neutral-900 mb-2">4.6.4 Detailed Walkthrough: Pay-to-Public-Key-Hash (P2PKH)</h3>
                   <div className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl font-mono text-sm space-y-2 mb-3">
                     <div className="text-neutral-500">// Combined execution script:</div>
-                    <div className="text-orange-600 font-bold">&lt;sig&gt; &lt;pubKey&gt; OP_DUP OP_HASH160 &lt;pubKeyHash&gt; OP_EQUALVERIFY OP_CHECKSIG</div>
+                    <div className="text-[#C2410C] font-bold">&lt;sig&gt; &lt;pubKey&gt; OP_DUP OP_HASH160 &lt;pubKeyHash&gt; OP_EQUALVERIFY OP_CHECKSIG</div>
                     <div className="border-t border-[#ece8de] pt-2 space-y-1 text-xs text-neutral-700">
                       <div>1. &lt;sig&gt; and &lt;pubKey&gt; are pushed onto the stack: <span className="font-bold">[sig, pubKey]</span></div>
                       <div>2. OP_DUP duplicates top item: <span className="font-bold">[sig, pubKey, pubKey]</span></div>
@@ -1337,8 +1337,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.7 Section 7: Bitcoin Addresses */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 7 • Encodings & Formats
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1365,35 +1365,35 @@ export default function BlockchainBitcoin() {
                       <tbody className="divide-y divide-[#ece8de] text-xs">
                         <tr>
                           <td className="p-3 font-semibold text-neutral-900">Legacy (P2PKH)</td>
-                          <td className="p-3 font-mono font-bold text-orange-600">1...</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">1...</td>
                           <td className="p-3 font-mono">Base58Check</td>
                           <td className="p-3 font-mono">OP_DUP OP_HASH160 &lt;hash&gt; OP_EQUALVERIFY OP_CHECKSIG</td>
                           <td className="p-3 text-neutral-500">Baseline (Highest fee)</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-semibold text-neutral-900">Script Hash (P2SH)</td>
-                          <td className="p-3 font-mono font-bold text-orange-600">3...</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">3...</td>
                           <td className="p-3 font-mono">Base58Check</td>
                           <td className="p-3 font-mono">OP_HASH160 &lt;scriptHash&gt; OP_EQUAL</td>
                           <td className="p-3 text-neutral-500">Variable</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-semibold text-neutral-900">Native SegWit (P2WPKH)</td>
-                          <td className="p-3 font-mono font-bold text-orange-600">bc1q...</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">bc1q...</td>
                           <td className="p-3 font-mono">Bech32 (BIP 173)</td>
                           <td className="p-3 font-mono">OP_0 &lt;20-byte witness program&gt;</td>
                           <td className="p-3 font-bold text-emerald-600">~38% Fee Discount</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-semibold text-neutral-900">SegWit Script (P2WSH)</td>
-                          <td className="p-3 font-mono font-bold text-orange-600">bc1q... (62 char)</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">bc1q... (62 char)</td>
                           <td className="p-3 font-mono">Bech32 (BIP 173)</td>
                           <td className="p-3 font-mono">OP_0 &lt;32-byte witness SHA-256&gt;</td>
                           <td className="p-3 font-bold text-emerald-600">~45% Multisig Discount</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-semibold text-neutral-900">Taproot (P2TR)</td>
-                          <td className="p-3 font-mono font-bold text-orange-600">bc1p...</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">bc1p...</td>
                           <td className="p-3 font-mono">Bech32m (BIP 350)</td>
                           <td className="p-3 font-mono">OP_1 &lt;32-byte tweaked x-only pubkey&gt;</td>
                           <td className="p-3 font-bold text-emerald-600">Maximum Privacy &amp; Efficiency</td>
@@ -1412,7 +1412,7 @@ export default function BlockchainBitcoin() {
                         Removes visually confusing characters (0, O, I, l) from standard Base64 to prevent transcription typos. Appends a 4-byte double-SHA256 checksum to detect errors before network transmission.
                       </p>
                     </div>
-                    <div className="p-4 bg-orange-50 border border-orange-200 rounded-xl space-y-2">
+                    <div className="p-4 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-2">
                       <strong className="block text-neutral-900 font-bold">Bech32 / Bech32m (BIP 173 / BIP 350)</strong>
                       <p className="text-neutral-700">
                         Uses a 32-character alphabet and a BCH error-correcting polynomial code. It is entirely lowercase (ideal for QR codes) and guarantees detection of up to 4 character substitution errors anywhere in the address string.
@@ -1424,8 +1424,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.8 Section 8: Public Keys and Private Keys */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 8 • Asymmetric Cryptography
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1493,8 +1493,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.9 Section 9: Transaction Signing & PSBT */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 9 • Signatures & Workflows
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1519,25 +1519,25 @@ export default function BlockchainBitcoin() {
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] text-xs">
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">SIGHASH_ALL</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">SIGHASH_ALL</td>
                           <td className="p-3 font-mono">0x01</td>
                           <td className="p-3">Signs all inputs and all outputs.</td>
                           <td className="p-3">Standard payment; nothing in the transaction can be altered.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">SIGHASH_NONE</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">SIGHASH_NONE</td>
                           <td className="p-3 font-mono">0x02</td>
                           <td className="p-3">Signs all inputs, but none of the outputs.</td>
                           <td className="p-3">"Blank check"; whoever broadcasts the transaction can redirect outputs.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">SIGHASH_SINGLE</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">SIGHASH_SINGLE</td>
                           <td className="p-3 font-mono">0x03</td>
                           <td className="p-3">Signs all inputs, and exactly the output with matching input index.</td>
                           <td className="p-3">Crowdfunding and decentralized atomic swaps.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">ANYONECANPAY</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">ANYONECANPAY</td>
                           <td className="p-3 font-mono">0x80</td>
                           <td className="p-3">Modifies above flags to sign only the signer's current input.</td>
                           <td className="p-3">P2P CoinJoin pool coordination and open donation gathering.</td>
@@ -1565,8 +1565,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.10 Section 10: Bitcoin Mining and Block Creation */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 10 • Proof of Work
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1611,8 +1611,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.11 Section 11: Difficulty Adjustment */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 11 • Target Retargeting
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1633,7 +1633,7 @@ export default function BlockchainBitcoin() {
                 <div>
                   <h3 className="text-lg font-bold text-neutral-900 mb-2">4.11.3 Mathematical Retargeting Formula</h3>
                   <p className="mb-2">Every 2,016 blocks, every node independently evaluates the ratio of actual time elapsed versus expected time:</p>
-                  <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl font-mono text-center font-bold text-orange-600 text-sm mb-3">
+                  <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl font-mono text-center font-bold text-[#C2410C] text-sm mb-3">
                     NewTarget = OldTarget × (ActualTimespan / TargetTimespan)
                   </div>
                   <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1">
@@ -1644,8 +1644,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.12 Section 12: Mining Rewards and Halving */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 12 • Monetary Issuance
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1672,37 +1672,37 @@ export default function BlockchainBitcoin() {
                         <tr>
                           <td className="p-3 font-bold text-neutral-900">Genesis (2009)</td>
                           <td className="p-3">0 – 209,999</td>
-                          <td className="p-3 text-orange-600 font-bold">50.0 BTC</td>
+                          <td className="p-3 text-[#C2410C] font-bold">50.0 BTC</td>
                           <td className="p-3 text-neutral-500">Historical</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-bold text-neutral-900">1st Halving (2012)</td>
                           <td className="p-3">210,000 – 419,999</td>
-                          <td className="p-3 text-orange-600 font-bold">25.0 BTC</td>
+                          <td className="p-3 text-[#C2410C] font-bold">25.0 BTC</td>
                           <td className="p-3 text-neutral-500">Historical</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-bold text-neutral-900">2nd Halving (2016)</td>
                           <td className="p-3">420,000 – 629,999</td>
-                          <td className="p-3 text-orange-600 font-bold">12.5 BTC</td>
+                          <td className="p-3 text-[#C2410C] font-bold">12.5 BTC</td>
                           <td className="p-3 text-neutral-500">Historical</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-bold text-neutral-900">3rd Halving (2020)</td>
                           <td className="p-3">630,000 – 839,999</td>
-                          <td className="p-3 text-orange-600 font-bold">6.25 BTC</td>
+                          <td className="p-3 text-[#C2410C] font-bold">6.25 BTC</td>
                           <td className="p-3 text-neutral-500">Historical</td>
                         </tr>
-                        <tr className="bg-orange-50/50">
+                        <tr className="bg-[#F4F4F5]">
                           <td className="p-3 font-bold text-neutral-900">4th Halving (2024)</td>
                           <td className="p-3">840,000 – 1,049,999</td>
-                          <td className="p-3 text-orange-600 font-bold">3.125 BTC</td>
+                          <td className="p-3 text-[#C2410C] font-bold">3.125 BTC</td>
                           <td className="p-3 font-bold text-emerald-600">Active (2024–2028)</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-bold text-neutral-900">5th Halving (~2028)</td>
                           <td className="p-3">1,050,000 – 1,259,999</td>
-                          <td className="p-3 text-orange-600 font-bold">1.5625 BTC</td>
+                          <td className="p-3 text-[#C2410C] font-bold">1.5625 BTC</td>
                           <td className="p-3 text-neutral-400">Future</td>
                         </tr>
                       </tbody>
@@ -1717,8 +1717,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.13 Section 13: Mempool & Propagation */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 13 • Transaction Relay
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1742,7 +1742,7 @@ export default function BlockchainBitcoin() {
                         Sender signals that an unconfirmed transaction can be replaced by setting an input's <code className="font-mono">nSequence &lt; 0xFFFFFFFE</code>. If stuck, the sender broadcasts a new version spending the exact same UTXOs but offering a higher fee rate.
                       </p>
                     </div>
-                    <div className="p-4 bg-orange-50 border border-orange-200 rounded-xl space-y-2">
+                    <div className="p-4 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-2">
                       <strong className="block text-neutral-900 font-bold text-sm">Child Pays for Parent (CPFP)</strong>
                       <p className="text-neutral-700">
                         Used by a recipient or sender with a change output. The recipient creates a child transaction spending the unconfirmed parent output and attaches an extra-high fee rate. Miners evaluate the package fee rate and confirm both transactions simultaneously!
@@ -1754,8 +1754,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.14 Section 14: Fee Market Architecture */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 14 • Fee Economics
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1776,8 +1776,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.15 Section 15: Segregated Witness (SegWit) */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 15 • Protocol Upgrades
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1801,7 +1801,7 @@ export default function BlockchainBitcoin() {
                   <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl font-mono text-center font-bold text-neutral-900 text-sm mb-3">
                     Weight Units = 3 × BaseSize + TotalSize
                   </div>
-                  <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl font-mono text-center font-bold text-orange-600 text-sm mb-3">
+                  <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl font-mono text-center font-bold text-[#C2410C] text-sm mb-3">
                     Virtual Size (vsize) = ceil(Weight / 4)
                   </div>
                   <p className="text-sm">
@@ -1812,8 +1812,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.16 Section 16: Lightning Network */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 16 • Layer 2 Scaling
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1855,8 +1855,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.17 Section 17: Bitcoin Security & Limitations */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 17 • Threat Modeling
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1926,8 +1926,8 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* 4.19 Section 19: Advanced Assignments and Research */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 19 • Practical Engineering Problem Set
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -2021,7 +2021,7 @@ export default function BlockchainBitcoin() {
             </section>
 
             {/* Bottom Progression Bar */}
-            <div className="p-6 bg-white border border-[#E5E5E5] rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-6 bg-white border border-[#E5E5E5] rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
               <button
                 onClick={() => navigate("/learning/blockchain/consensus")}
                 className="w-full sm:w-auto px-5 py-2.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2"
@@ -2030,7 +2030,7 @@ export default function BlockchainBitcoin() {
               </button>
               <button
                 onClick={() => setActiveTab("interactive-tools")}
-                className="w-full sm:w-auto px-6 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 shadow-sm"
+                className="w-full sm:w-auto px-6 py-2.5 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
               >
                 Try Interactive Simulators <ArrowRight size={16} />
               </button>
@@ -2045,8 +2045,8 @@ export default function BlockchainBitcoin() {
           <div className="space-y-12">
             
             {/* Tool 1: Interactive UTXO Balance & Tx Builder */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Interactive Lab 1
               </div>
               <h2 className="text-xl font-bold text-neutral-900 mb-2">
@@ -2071,7 +2071,7 @@ export default function BlockchainBitcoin() {
                           onClick={() => toggleUtxoSelection(u.id)}
                           className={`p-4 rounded-xl border cursor-pointer transition flex items-center justify-between ${
                             isSelected
-                              ? "bg-amber-50/80 border-amber-300 shadow-sm"
+                              ? "bg-amber-50/80 border-amber-300"
                               : "bg-[#fbfaf7] border-[#ece8de] hover:border-neutral-300"
                           }`}
                         >
@@ -2117,7 +2117,7 @@ export default function BlockchainBitcoin() {
                         max="100"
                         value={feeRateSats}
                         onChange={(e) => setFeeRateSats(parseInt(e.target.value))}
-                        className="w-full accent-orange-600"
+                        className="w-full accent-[#111111]"
                       />
                     </div>
                   </div>
@@ -2127,7 +2127,7 @@ export default function BlockchainBitcoin() {
                 <div className="bg-[#fbfaf7] border border-[#ece8de] rounded-xl p-5 flex flex-col justify-between">
                   <div>
                     <h3 className="text-sm font-bold text-neutral-900 mb-4 flex items-center gap-2">
-                      <Binary size={16} className="text-orange-600" /> Transaction Balance Sheet:
+                      <Binary size={16} className="text-[#C2410C]" /> Transaction Balance Sheet:
                     </h3>
                     <div className="space-y-3 text-sm">
                       <div className="flex justify-between pb-2 border-b border-[#ece8de]">
@@ -2144,7 +2144,7 @@ export default function BlockchainBitcoin() {
                       </div>
                       <div className="flex justify-between pb-2 border-b border-[#ece8de]">
                         <span className="text-neutral-600">Miner Fee ({feeRateSats} sat/vB):</span>
-                        <span className="font-mono font-bold text-orange-600">{estimatedFeeBtc.toFixed(8)} BTC</span>
+                        <span className="font-mono font-bold text-[#C2410C]">{estimatedFeeBtc.toFixed(8)} BTC</span>
                       </div>
                       <div className="flex justify-between pb-2 border-b border-[#ece8de]">
                         <span className="text-neutral-600">Generated Change (Alice):</span>
@@ -2179,8 +2179,8 @@ export default function BlockchainBitcoin() {
             </div>
 
             {/* Tool 2: Bitcoin Script Stack Execution Engine */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Interactive Lab 2
               </div>
               <h2 className="text-xl font-bold text-neutral-900 mb-2">
@@ -2208,7 +2208,7 @@ export default function BlockchainBitcoin() {
                       <button
                         onClick={() => setScriptStep(Math.min(scriptSteps.length - 1, scriptStep + 1))}
                         disabled={scriptStep === scriptSteps.length - 1}
-                        className="px-3 py-1 bg-orange-600 text-white rounded-lg text-xs font-bold disabled:opacity-40"
+                        className="px-3 py-1 bg-[#111111] text-white rounded-lg text-xs font-bold disabled:opacity-40"
                       >
                         Next Step
                       </button>
@@ -2239,7 +2239,7 @@ export default function BlockchainBitcoin() {
                         onClick={() => setScriptStep(idx)}
                         className={`p-2 rounded-lg border text-left text-xs transition ${
                           scriptStep === idx
-                            ? "bg-orange-50 border-orange-400 text-orange-900 font-bold"
+                            ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold"
                             : "bg-[#fbfaf7] border-[#ece8de] text-neutral-600 hover:bg-white"
                         }`}
                       >
@@ -2261,7 +2261,7 @@ export default function BlockchainBitcoin() {
                       {scriptSteps[scriptStep].stack.map((item, i) => (
                         <div
                           key={i}
-                          className="p-3 bg-white border-2 border-orange-300 rounded-xl shadow-xs font-mono text-xs text-neutral-800 break-all"
+                          className="p-3 bg-white border-2 border-[#E5E5E5] rounded-xl font-mono text-xs text-neutral-800 break-all"
                         >
                           <div className="text-[10px] text-neutral-400 font-bold mb-0.5">
                             Stack Element [{i}] {i === scriptSteps[scriptStep].stack.length - 1 ? "(TOP)" : ""}
@@ -2280,8 +2280,8 @@ export default function BlockchainBitcoin() {
             </div>
 
             {/* Tool 3: Difficulty & Halving Calculator */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Interactive Lab 3
               </div>
               <h2 className="text-xl font-bold text-neutral-900 mb-2">
@@ -2303,7 +2303,7 @@ export default function BlockchainBitcoin() {
                       max="40"
                       value={simulatedTimespanDays}
                       onChange={(e) => setSimulatedTimespanDays(parseInt(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                     <div className="flex justify-between text-[11px] text-neutral-500 mt-1">
                       <span>Fast: 2 days</span>
@@ -2314,7 +2314,7 @@ export default function BlockchainBitcoin() {
 
                   <div className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl text-xs space-y-2">
                     <div className="font-bold text-neutral-900">Calculated Adjustment Result:</div>
-                    <div>Target Multiplier: <span className="font-mono font-bold text-orange-600">{calculatedTargetFactor.toFixed(3)}x</span></div>
+                    <div>Target Multiplier: <span className="font-mono font-bold text-[#C2410C]">{calculatedTargetFactor.toFixed(3)}x</span></div>
                     <div>
                       Difficulty Trend:{" "}
                       <span className="font-bold text-neutral-900">
@@ -2340,13 +2340,13 @@ export default function BlockchainBitcoin() {
                       step="10000"
                       value={currentBlockHeight}
                       onChange={(e) => setCurrentBlockHeight(parseInt(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
                   <div className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl text-xs space-y-2">
                     <div>Halving Epoch: <span className="font-bold text-neutral-900">{halvingEra} (Blocks {halvingEra * 210000} – {(halvingEra + 1) * 210000 - 1})</span></div>
-                    <div>Block Subsidy: <span className="font-mono font-bold text-orange-600">{blockSubsidy.toFixed(4)} BTC</span></div>
+                    <div>Block Subsidy: <span className="font-mono font-bold text-[#C2410C]">{blockSubsidy.toFixed(4)} BTC</span></div>
                     <div>Approximate Year: <span className="font-bold text-neutral-900">{2009 + Math.floor(currentBlockHeight / 52560)}</span></div>
                   </div>
                 </div>
@@ -2354,8 +2354,8 @@ export default function BlockchainBitcoin() {
             </div>
 
             {/* Tool 4: SegWit Weight & Virtual Size Calculator */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Interactive Lab 4
               </div>
               <h2 className="text-xl font-bold text-neutral-900 mb-2">
@@ -2387,7 +2387,7 @@ export default function BlockchainBitcoin() {
                       max="10"
                       value={calcInputs}
                       onChange={(e) => setCalcInputs(parseInt(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
                   <div>
@@ -2398,7 +2398,7 @@ export default function BlockchainBitcoin() {
                       max="6"
                       value={calcOutputs}
                       onChange={(e) => setCalcOutputs(parseInt(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
                 </div>
@@ -2415,7 +2415,7 @@ export default function BlockchainBitcoin() {
                     </div>
                     <div className="p-3 bg-white rounded-lg border border-[#ece8de]">
                       <div className="text-[11px] text-neutral-500">Virtual Size</div>
-                      <div className="text-lg font-bold text-orange-600">{weightStats.vsize} vB</div>
+                      <div className="text-lg font-bold text-[#C2410C]">{weightStats.vsize} vB</div>
                     </div>
                     <div className="p-3 bg-white rounded-lg border border-[#ece8de]">
                       <div className="text-[11px] text-neutral-500">Fee Savings</div>
@@ -2440,8 +2440,8 @@ export default function BlockchainBitcoin() {
           <div className="space-y-12">
             
             {/* 14-Step Regtest Terminal Walkthrough */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 18 • Core Hands-on Lab
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-2">
@@ -2540,7 +2540,7 @@ export default function BlockchainBitcoin() {
                 ].map((lab) => (
                   <div key={lab.step} className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-bold text-orange-600 uppercase tracking-wide">
+                      <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wide">
                         Lab {lab.step}: {lab.title}
                       </span>
                       <button
@@ -2568,9 +2568,9 @@ export default function BlockchainBitcoin() {
             </div>
 
             {/* Python 3 JSON-RPC Script Implementation */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-wide">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wide">
                   Python 3 Script • JSON-RPC Client
                 </span>
                 <button
@@ -2686,8 +2686,8 @@ if __name__ == "__main__":
           <div className="space-y-12">
             
             {/* Part A: MCQs */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 20 • Examination
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-2">
@@ -2725,7 +2725,7 @@ if __name__ == "__main__":
                               onClick={() => handleSelectAnswer(q.id, oIdx)}
                               className={`p-3 rounded-lg border text-left text-xs transition ${
                                 isOptionSelected
-                                  ? "bg-orange-600 text-white font-bold border-orange-600"
+                                  ? "bg-[#111111] text-white font-bold border-[#111111]"
                                   : "bg-white border-[#ece8de] text-neutral-700 hover:bg-neutral-100"
                               }`}
                             >
@@ -2754,14 +2754,14 @@ if __name__ == "__main__":
                 {!submittedQuiz ? (
                   <button
                     onClick={() => setSubmittedQuiz(true)}
-                    className="px-6 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-sm font-bold shadow-sm transition"
+                    className="px-6 py-2.5 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl text-sm font-bold transition"
                   >
                     Submit Exam &amp; View Score
                   </button>
                 ) : (
                   <div className="flex items-center gap-4">
                     <div className="text-base font-bold text-neutral-900">
-                      Your Score: <span className="text-orange-600">{calculateScore()} / {quizQuestions.length}</span> (
+                      Your Score: <span className="text-[#C2410C]">{calculateScore()} / {quizQuestions.length}</span> (
                       {Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                     </div>
                     <button
@@ -2779,7 +2779,7 @@ if __name__ == "__main__":
             </div>
 
             {/* Part B: Short-Answer Questions */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
               <h3 className="text-lg font-bold text-neutral-900 mb-4">
                 Part B: 10 Short-Answer Examination Questions
               </h3>
@@ -2828,7 +2828,7 @@ if __name__ == "__main__":
             </div>
 
             {/* Part C: In-Depth Technical Questions */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
               <h3 className="text-lg font-bold text-neutral-900 mb-4">
                 Part C: 8 In-Depth Technical Questions
               </h3>
@@ -2885,7 +2885,7 @@ if __name__ == "__main__":
             </div>
 
             {/* Part D: Practical Evaluation Grading Rubric */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
               <h3 className="text-lg font-bold text-neutral-900 mb-4">
                 Part D: 100-Mark Practical Examination Rubric
               </h3>
@@ -2902,27 +2902,27 @@ if __name__ == "__main__":
                     <tr>
                       <td className="p-3 font-semibold">Regtest Configuration &amp; Wallets</td>
                       <td className="p-3">Configuring bitcoind, creating descriptors, generating Bech32 addresses</td>
-                      <td className="p-3 font-bold text-orange-600">20%</td>
+                      <td className="p-3 font-bold text-[#C2410C]">20%</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold">UTXO Analysis &amp; Coin Selection</td>
                       <td className="p-3">Listing unspent outputs, calculating fees, and constructing funded PSBTs</td>
-                      <td className="p-3 font-bold text-orange-600">25%</td>
+                      <td className="p-3 font-bold text-[#C2410C]">25%</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold">PSBT Signing &amp; Finalization</td>
                       <td className="p-3">Signing with private keys, finalizing witness data, and decoding raw hex</td>
-                      <td className="p-3 font-bold text-orange-600">30%</td>
+                      <td className="p-3 font-bold text-[#C2410C]">30%</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold">Mempool Acceptance &amp; Mining</td>
                       <td className="p-3">Testing mempool policies, broadcasting, and mining confirmation blocks</td>
-                      <td className="p-3 font-bold text-orange-600">15%</td>
+                      <td className="p-3 font-bold text-[#C2410C]">15%</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold">Technical Architecture Documentation</td>
                       <td className="p-3">Explaining UTXO lifecycle, Script execution, and fee economics</td>
-                      <td className="p-3 font-bold text-orange-600">10%</td>
+                      <td className="p-3 font-bold text-[#C2410C]">10%</td>
                     </tr>
                   </tbody>
                 </table>
@@ -2938,8 +2938,8 @@ if __name__ == "__main__":
           <div className="space-y-12">
             
             {/* 4.21 Capstone Project Specification */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 21 • Final Capstone Project
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-2">
@@ -2983,8 +2983,8 @@ if __name__ == "__main__":
             </div>
 
             {/* 4.22 Recommended Learning Resources */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 22 • Academic References
               </div>
               <h2 className="text-xl font-bold text-neutral-900 mb-4">
@@ -2995,9 +2995,9 @@ if __name__ == "__main__":
                   href="https://developer.bitcoin.org/devguide/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-orange-500 transition group"
+                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-[#111111] transition group"
                 >
-                  <div className="font-bold text-neutral-900 group-hover:text-orange-600 mb-1 flex items-center justify-between">
+                  <div className="font-bold text-neutral-900 group-hover:text-[#C2410C] mb-1 flex items-center justify-between">
                     Bitcoin Developer Guide <ExternalLink size={12} />
                   </div>
                   <p className="text-neutral-500">Official technical documentation covering transactions, blocks, wallets, and P2P wire messages.</p>
@@ -3006,9 +3006,9 @@ if __name__ == "__main__":
                   href="https://github.com/bitcoin/bitcoin"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-orange-500 transition group"
+                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-[#111111] transition group"
                 >
-                  <div className="font-bold text-neutral-900 group-hover:text-orange-600 mb-1 flex items-center justify-between">
+                  <div className="font-bold text-neutral-900 group-hover:text-[#C2410C] mb-1 flex items-center justify-between">
                     Bitcoin Core Repository <ExternalLink size={12} />
                   </div>
                   <p className="text-neutral-500">The authoritative C++ reference implementation and consensus engine.</p>
@@ -3017,9 +3017,9 @@ if __name__ == "__main__":
                   href="https://github.com/bitcoin/bips"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-orange-500 transition group"
+                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-[#111111] transition group"
                 >
-                  <div className="font-bold text-neutral-900 group-hover:text-orange-600 mb-1 flex items-center justify-between">
+                  <div className="font-bold text-neutral-900 group-hover:text-[#C2410C] mb-1 flex items-center justify-between">
                     Bitcoin Improvement Proposals <ExternalLink size={12} />
                   </div>
                   <p className="text-neutral-500">Standards specifications for BIP 141 (SegWit), BIP 174 (PSBT), and BIP 340 (Schnorr).</p>
@@ -3028,9 +3028,9 @@ if __name__ == "__main__":
                   href="https://github.com/bitcoinbook/bitcoinbook"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-orange-500 transition group"
+                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-[#111111] transition group"
                 >
-                  <div className="font-bold text-neutral-900 group-hover:text-orange-600 mb-1 flex items-center justify-between">
+                  <div className="font-bold text-neutral-900 group-hover:text-[#C2410C] mb-1 flex items-center justify-between">
                     Mastering Bitcoin (3rd Ed) <ExternalLink size={12} />
                   </div>
                   <p className="text-neutral-500">Open-source textbook by Andreas Antonopoulos &amp; David Harding.</p>
@@ -3039,9 +3039,9 @@ if __name__ == "__main__":
                   href="https://github.com/lightning/bolts"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-orange-500 transition group"
+                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-[#111111] transition group"
                 >
-                  <div className="font-bold text-neutral-900 group-hover:text-orange-600 mb-1 flex items-center justify-between">
+                  <div className="font-bold text-neutral-900 group-hover:text-[#C2410C] mb-1 flex items-center justify-between">
                     Lightning Network BOLTs <ExternalLink size={12} />
                   </div>
                   <p className="text-neutral-500">Basis of Lightning Technology protocol specifications for payment channels.</p>
@@ -3050,9 +3050,9 @@ if __name__ == "__main__":
                   href="https://developer.bitcoin.org/examples/testing.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-orange-500 transition group"
+                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-[#111111] transition group"
                 >
-                  <div className="font-bold text-neutral-900 group-hover:text-orange-600 mb-1 flex items-center justify-between">
+                  <div className="font-bold text-neutral-900 group-hover:text-[#C2410C] mb-1 flex items-center justify-between">
                     Bitcoin Regtest Practical Guide <ExternalLink size={12} />
                   </div>
                   <p className="text-neutral-500">Official walkthrough for setting up private regression-test networks.</p>
@@ -3061,7 +3061,7 @@ if __name__ == "__main__":
             </div>
 
             {/* Interactive 19-Item Completion Checklist */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-xl font-bold text-neutral-900">
@@ -3083,11 +3083,11 @@ if __name__ == "__main__":
               <div className="mb-6">
                 <div className="flex justify-between text-xs font-bold mb-1">
                   <span>Student Learning Progress</span>
-                  <span className="text-orange-600">{progressPercent}% ({completedChecklistCount} of {checklistItems.length})</span>
+                  <span className="text-[#C2410C]">{progressPercent}% ({completedChecklistCount} of {checklistItems.length})</span>
                 </div>
                 <div className="w-full h-3 bg-neutral-100 rounded-full overflow-hidden border border-[#ece8de]">
                   <div
-                    className="h-full bg-orange-600 transition-all duration-300 rounded-full"
+                    className="h-full bg-[#111111] transition-all duration-300 rounded-full"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
@@ -3107,7 +3107,7 @@ if __name__ == "__main__":
                           : "bg-[#fbfaf7] border-[#ece8de] text-neutral-700 hover:bg-white"
                       }`}
                     >
-                      <button className="mt-0.5 text-orange-600">
+                      <button className="mt-0.5 text-[#C2410C]">
                         {isChecked ? <CheckSquare size={16} className="text-emerald-600" /> : <Square size={16} className="text-neutral-400" />}
                       </button>
                       <span className="text-xs leading-relaxed">{item.label}</span>
@@ -3118,7 +3118,7 @@ if __name__ == "__main__":
             </div>
 
             {/* Next Module Navigation */}
-            <div className="p-6 bg-white border border-[#E5E5E5] rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-6 bg-white border border-[#E5E5E5] rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
               <button
                 onClick={() => navigate("/learning/blockchain/consensus")}
                 className="w-full sm:w-auto px-5 py-2.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2"
@@ -3127,7 +3127,7 @@ if __name__ == "__main__":
               </button>
               <button
                 onClick={() => navigate("/learning/blockchain/ethereum-evm")}
-                className="w-full sm:w-auto px-6 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 shadow-sm"
+                className="w-full sm:w-auto px-6 py-2.5 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
               >
                 Next Module: 5. Ethereum, EVM &amp; Smart Contracts <ArrowRight size={16} />
               </button>

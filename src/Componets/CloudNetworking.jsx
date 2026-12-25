@@ -158,8 +158,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-10 left-1/3 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute bottom-10 right-10 w-[550px] h-[550px] bg-amber-500/[0.04] rounded-full blur-[150px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:px-8">
@@ -170,12 +168,11 @@ return (
         />
 
         {/* HERO BANNER */}
-        <div className="mb-8 overflow-hidden rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white shadow-2xl md:p-9 relative">
-          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
+        <div className="mb-8 overflow-hidden rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white md:p-9 relative">
 
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between relative z-10">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/30 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF6B2C] mb-3">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF6B2C] mb-3">
                 <Network size={13} />
                 <span>Cloud Networking & VPC/VNet Engineering</span>
               </div>
@@ -190,17 +187,17 @@ return (
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-4  text-center min-w-[120px]">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-center min-w-[120px]">
                 <div className="font-mono text-2xl font-black text-[#FF6B2C]">12</div>
                 <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">Deep Sections</div>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-4  text-center min-w-[120px]">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-center min-w-[120px]">
                 <div className="font-mono text-2xl font-black text-emerald-400">10.20/16</div>
                 <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">VPC Blueprint</div>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-4  text-center min-w-[120px]">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-center min-w-[120px]">
                 <div className="font-mono text-2xl font-black text-amber-400">7</div>
                 <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">Packet Scenarios</div>
               </div>
@@ -209,7 +206,7 @@ return (
         </div>
 
         {/* MAIN INTERACTIVE COURSE CONTAINER */}
-        <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white/80 shadow-sm ">
+        <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white">
           {/* TOP CONTROLS & MODULE TITLE */}
           <div className="border-b border-[#E5E5E5] bg-[#faf8f4]/70 px-6 py-5 md:px-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -223,11 +220,11 @@ return (
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs font-bold text-[#555555] shadow-sm">
+                <span className="rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs font-bold text-[#555555]">
                   Topic {topicNumber} / {networkingTopics.length}
                 </span>
 
-                <span className="rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-1.5 font-mono text-xs font-bold text-[#C2410C] shadow-sm">
+                <span className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] px-3.5 py-1.5 font-mono text-xs font-bold text-[#C2410C]">
                   {currentTopic.category}
                 </span>
               </div>
@@ -253,9 +250,9 @@ return (
                       key={topic.id}
                       type="button"
                       onClick={() => setSelectedTopic(index)}
-                      className={`group flex w-full items-start gap-3 rounded-2xl px-3.5 py-3 text-left transition-all ${
+                      className={`group flex w-full items-start gap-3 rounded-xl px-3.5 py-3 text-left transition-all ${
                         active
-                          ? "bg-[#FF6B2C] text-white font-bold shadow-[0_4px_16px_rgba(249,115,22,0.25)]"
+                          ? "bg-[#111111] text-white font-bold shadow-[0_4px_16px_rgba(249,115,22,0.25)]"
                           : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                       }`}
                     >
@@ -263,7 +260,7 @@ return (
                         className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl transition ${
                           active
                             ? "bg-white/20 text-white"
-                            : "bg-white text-[#555555] border border-[#E5E5E5] group-hover:border-orange-300 group-hover:text-[#C2410C]"
+                            : "bg-white text-[#555555] border border-[#E5E5E5] group-hover:border-[#D4D4D8] group-hover:text-[#C2410C]"
                         }`}
                       >
                         <Icon size={15} />
@@ -284,7 +281,7 @@ return (
                         </div>
                         <span
                           className={`mt-0.5 block text-[10px] truncate ${
-                            active ? "text-orange-100" : "text-neutral-400"
+                            active ? "text-[#6B6B6B]" : "text-neutral-400"
                           }`}
                         >
                           {topic.category}
@@ -299,7 +296,7 @@ return (
               <div className="mt-6 border-t border-[#E5E5E5] pt-4 px-2 space-y-2">
                 <button
                   onClick={() => setSelectedTopic(11)} // Packet Simulator Game
-                  className="flex w-full items-center justify-between rounded-xl border border-red-200 bg-red-50/70 p-2.5 text-xs font-bold text-red-800 hover:bg-red-100 transition shadow-sm"
+                  className="flex w-full items-center justify-between rounded-xl border border-red-200 bg-red-50/70 p-2.5 text-xs font-bold text-red-800 hover:bg-red-100 transition"
                 >
                   <span className="flex items-center gap-2">
                     <ShieldAlert size={14} className="text-red-600" />
@@ -310,7 +307,7 @@ return (
 
                 <button
                   onClick={() => setSelectedTopic(5)} // CIDR Math
-                  className="flex w-full items-center justify-between rounded-xl border border-amber-200 bg-amber-50/70 p-2.5 text-xs font-bold text-amber-800 hover:bg-amber-100 transition shadow-sm"
+                  className="flex w-full items-center justify-between rounded-xl border border-amber-200 bg-amber-50/70 p-2.5 text-xs font-bold text-amber-800 hover:bg-amber-100 transition"
                 >
                   <span className="flex items-center gap-2">
                     <Terminal size={14} className="text-amber-600" />
@@ -324,13 +321,13 @@ return (
             {/* MAIN CONTENT AREA */}
             <main className="min-w-0 p-5 md:p-8">
               {/* SUMMARY CARD */}
-              <div className="rounded-2xl border border-orange-200/80 bg-orange-50/50 p-5 ">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FF6B2C] text-white">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#111111] text-white">
                     <Lightbulb size={18} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-orange-800">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#111111]">
                       Core Networking Invariant
                     </h4>
                     <p className="mt-1 text-sm md:text-base leading-relaxed text-[#111111] font-medium">
@@ -361,7 +358,7 @@ return (
               </div>
 
               {/* IN-DEPTH THEORY SECTION */}
-              <section className="mt-8 rounded-2xl border border-[#E5E5E5] bg-white shadow-sm">
+              <section className="mt-8 rounded-xl border border-[#E5E5E5] bg-white">
                 <div className="border-b border-[#E5E5E5] px-6 py-4 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <BookOpen size={18} className="text-[#FF6B2C]" />
@@ -384,7 +381,7 @@ return (
               </section>
 
               {/* ARCHITECTURAL PRINCIPLES */}
-              <section className="mt-6 rounded-2xl border border-[#E5E5E5] bg-white shadow-sm overflow-hidden">
+              <section className="mt-6 rounded-xl border border-[#E5E5E5] bg-white overflow-hidden">
                 <div
                   onClick={() => setShowDetails((prev) => !prev)}
                   className="flex items-center justify-between border-b border-[#E5E5E5] px-6 py-4 cursor-pointer hover:bg-[#FAFAFA] transition"
@@ -412,7 +409,7 @@ return (
 
               {/* SENIOR ARCHITECT DECISION */}
               {currentTopic.architectDecision && (
-                <section className="mt-6 rounded-2xl border border-[#27272a] bg-[#111111] p-6 text-white shadow-xl">
+                <section className="mt-6 rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white">
                   <div className="flex items-center gap-2 text-[#FF6B2C] mb-2 font-mono text-xs font-bold uppercase tracking-wider">
                     <Shield size={16} />
                     <span>Senior Architect Decision Rationale</span>
@@ -425,7 +422,7 @@ return (
 
               {/* INTERVIEW QUESTIONS */}
               {currentTopic.interviewQuestions && currentTopic.interviewQuestions.length > 0 && (
-                <section className="mt-6 rounded-2xl border border-[#E5E5E5] bg-white shadow-sm p-6">
+                <section className="mt-6 rounded-xl border border-[#E5E5E5] bg-white p-6">
                   <div className="flex items-center gap-2 mb-4">
                     <MessageSquare size={18} className="text-[#FF6B2C]" />
                     <h3 className="font-bold text-[#111111]">
@@ -443,7 +440,7 @@ return (
                           <span className="text-[#C2410C] font-mono">Q:</span>
                           <span>{qa.q}</span>
                         </div>
-                        <div className="mt-2.5 flex items-start gap-2 text-xs md:text-sm leading-relaxed text-[#555555] pl-4 border-l-2 border-orange-300">
+                        <div className="mt-2.5 flex items-start gap-2 text-xs md:text-sm leading-relaxed text-[#555555] pl-4 border-l-2 border-[#E5E5E5]">
                           <span className="text-neutral-400 font-mono">A:</span>
                           <span>{qa.a}</span>
                         </div>
@@ -466,7 +463,7 @@ return (
                 <button
                   type="button"
                   onClick={previousTopic}
-                  className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-2.5 text-xs md:text-sm font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-sm"
+                  className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-2.5 text-xs md:text-sm font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition"
                 >
                   <ArrowLeft size={16} />
                   <span>Previous: {selectedTopic === 0 ? "Last Topic" : networkingTopics[selectedTopic - 1].shortTitle}</span>
@@ -475,7 +472,7 @@ return (
                 <button
                   type="button"
                   onClick={nextTopic}
-                  className="flex items-center gap-2 rounded-xl bg-[#FF6B2C] hover:bg-[#C2410C] px-6 py-2.5 text-xs md:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:scale-105 active:scale-95"
+                  className="flex items-center gap-2 rounded-xl bg-[#111111] hover:bg-[#C2410C] px-6 py-2.5 text-xs md:text-sm font-bold text-white transition hover:scale-105 active:scale-95"
                 >
                   <span>Next: {selectedTopic === networkingTopics.length - 1 ? "Overview" : networkingTopics[selectedTopic + 1].shortTitle}</span>
                   <ArrowRight size={16} />
@@ -584,7 +581,7 @@ function FullNetworkingFlowDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -604,7 +601,7 @@ function FullNetworkingFlowDiagram() {
             onClick={() => setActiveHop(idx)}
             className={`cursor-pointer rounded-xl border p-3 transition ${
               activeHop === idx
-                ? "border-orange-500 bg-orange-50 shadow-xs"
+                ? "border-[#111111] bg-[#F4F4F5]"
                 : "border-[#E5E5E5] bg-[#FAFAFA]/60 hover:bg-[#F4F4F5]"
             }`}
           >
@@ -619,7 +616,7 @@ function FullNetworkingFlowDiagram() {
         ))}
       </div>
 
-      <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4">
         <div className="flex items-center justify-between mb-1">
           <span className="font-mono text-xs font-bold text-[#C2410C]">{hops[activeHop].title}</span>
           <span className="font-mono text-[11px] text-[#6B6B6B]">Protocol: {hops[activeHop].proto}</span>
@@ -632,7 +629,7 @@ function FullNetworkingFlowDiagram() {
 
 function PacketEncapsulationDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -645,7 +642,7 @@ function PacketEncapsulationDiagram() {
       </div>
 
       {/* Nested Visual Boxes */}
-      <div className="rounded-2xl border-2 border-[#111111] bg-[#111111] p-4 text-white">
+      <div className="rounded-xl border-2 border-[#111111] bg-[#111111] p-4 text-white">
         <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-2">
           <span>Ethernet Frame (Link Layer)</span>
           <span>Source MAC: 00:1A:2B:3C:4D:5E → Next-Hop Router MAC</span>
@@ -695,7 +692,7 @@ function PacketEncapsulationDiagram() {
 
 function TcpHandshakeDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -746,7 +743,7 @@ function TcpHandshakeDiagram() {
         </div>
       </div>
 
-      <div className="mt-4 rounded-xl bg-orange-50 border border-orange-200 p-3 text-xs text-orange-950">
+      <div className="mt-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] p-3 text-xs text-[#111111]">
         <strong>Flow Control vs Congestion Control:</strong> Flow control protects the receiver from buffer overflow using the Receive Window (`rwnd`). Congestion control protects the physical internet pipes from bottleneck drops using the Congestion Window (`cwnd`).
       </div>
     </div>
@@ -755,7 +752,7 @@ function TcpHandshakeDiagram() {
 
 function DnsResolutionDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -802,7 +799,7 @@ function DnsResolutionDiagram() {
 
 function TlsHandshakeDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -815,7 +812,7 @@ function TlsHandshakeDiagram() {
       </div>
 
       <div className="space-y-3 text-xs font-mono">
-        <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-3">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3">
           <span className="font-bold text-[#C2410C] block">1. ClientHello (1-RTT begins):</span>
           <span>Supported Cipher Suites + Diffie-Hellman Key Share + SNI (shop.example.com)</span>
         </div>
@@ -838,7 +835,7 @@ function CidrCalculatorDiagram({ cidrInput, setCidrInput, cidrData }) {
   const commonCidrs = ["10.20.0.0/16", "10.20.0.0/20", "10.20.1.0/24", "10.20.10.0/28"];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -855,7 +852,7 @@ function CidrCalculatorDiagram({ cidrInput, setCidrInput, cidrData }) {
             type="text"
             value={cidrInput}
             onChange={(e) => setCidrInput(e.target.value)}
-            className="w-36 rounded-lg border border-orange-300 bg-orange-50 px-2.5 py-1 font-mono text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FF6B2C]"
+            className="w-36 rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-2.5 py-1 font-mono text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FF6B2C]"
             placeholder="10.20.0.0/20"
           />
         </div>
@@ -882,10 +879,10 @@ function CidrCalculatorDiagram({ cidrInput, setCidrInput, cidrData }) {
             <span className="text-[10px] text-neutral-400">2^{cidrData.hostBits} total blocks</span>
           </div>
 
-          <div className="rounded-xl border border-orange-300 bg-orange-50/70 p-3 text-center">
-            <span className="font-mono text-[10px] text-orange-700 uppercase block font-bold">Usable Host IPs</span>
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3 text-center">
+            <span className="font-mono text-[10px] text-[#C2410C] uppercase block font-bold">Usable Host IPs</span>
             <div className="text-lg font-black text-[#C2410C] font-mono mt-0.5">{cidrData.usableIps}</div>
-            <span className="text-[10px] text-orange-600">Minus 5 Cloud Reserved</span>
+            <span className="text-[10px] text-[#C2410C]">Minus 5 Cloud Reserved</span>
           </div>
 
           <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3 text-center">
@@ -917,7 +914,7 @@ function CidrCalculatorDiagram({ cidrInput, setCidrInput, cidrData }) {
 
 function RouteTableSimulatorDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -940,19 +937,19 @@ function RouteTableSimulatorDiagram() {
             </tr>
           </thead>
           <tbody className="divide-y divide-[#E5E5E5] text-[#111111]">
-            <tr className="hover:bg-orange-50/40">
+            <tr className="hover:bg-[#F4F4F5]">
               <td className="py-2.5 px-3 font-bold text-amber-700">10.20.10.0/24</td>
               <td className="py-2.5 px-3">vpc-peering-0812</td>
               <td className="py-2.5 px-3 font-bold text-emerald-600">Longest Match (/24)</td>
               <td className="py-2.5 px-3 font-sans text-[#555555]">Direct partner VPC microservice</td>
             </tr>
-            <tr className="hover:bg-orange-50/40">
+            <tr className="hover:bg-[#F4F4F5]">
               <td className="py-2.5 px-3 font-bold text-[#111111]">10.20.0.0/16</td>
               <td className="py-2.5 px-3">local</td>
               <td className="py-2.5 px-3">Medium (/16)</td>
               <td className="py-2.5 px-3 font-sans text-[#555555]">All internal VPC communication</td>
             </tr>
-            <tr className="hover:bg-orange-50/40">
+            <tr className="hover:bg-[#F4F4F5]">
               <td className="py-2.5 px-3 font-bold text-[#555555]">0.0.0.0/0</td>
               <td className="py-2.5 px-3">nat-gateway-01ab</td>
               <td className="py-2.5 px-3">Default (/0)</td>
@@ -967,7 +964,7 @@ function RouteTableSimulatorDiagram() {
 
 function SecurityGroupChainDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -999,17 +996,17 @@ function SecurityGroupChainDiagram() {
         </div>
 
         {/* Tier 2: App */}
-        <div className="rounded-xl border-2 border-orange-300 bg-orange-50/50 p-4">
+        <div className="rounded-xl border-2 border-[#E5E5E5] bg-[#F4F4F5] p-4">
           <div className="flex items-center justify-between mb-2">
             <span className="font-mono text-xs font-bold text-[#C2410C]">sg-app (Private Compute)</span>
             <span className="h-2 w-2 rounded-full bg-[#FF6B2C]" />
           </div>
           <div className="space-y-1.5 text-xs font-mono">
-            <div className="p-2 rounded bg-white border border-orange-200">
+            <div className="p-2 rounded bg-white border border-[#E5E5E5]">
               <span className="text-emerald-700 block">Inbound: Port 8080</span>
               <span className="text-[#6B6B6B] text-[10px]">Source: sg-alb ONLY</span>
             </div>
-            <div className="p-2 rounded bg-white border border-orange-200">
+            <div className="p-2 rounded bg-white border border-[#E5E5E5]">
               <span className="text-[#C2410C] block">Outbound: Port 5432</span>
               <span className="text-[#6B6B6B] text-[10px]">Target: sg-database</span>
             </div>
@@ -1040,7 +1037,7 @@ function SecurityGroupChainDiagram() {
 
 function LoadBalancerRoutingDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1053,7 +1050,7 @@ function LoadBalancerRoutingDiagram() {
       </div>
 
       <div className="flex flex-col items-center gap-3">
-        <div className="rounded-xl border-2 border-orange-400 bg-orange-50 px-6 py-2.5 text-center">
+        <div className="rounded-xl border-2 border-[#E5E5E5] bg-[#F4F4F5] px-6 py-2.5 text-center">
           <span className="font-mono text-xs font-bold text-[#C2410C] block">
             ALB Ingress Listener (shop.example.com:443)
           </span>
@@ -1083,7 +1080,7 @@ function LoadBalancerRoutingDiagram() {
 
 function HybridConnectivityDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1109,7 +1106,7 @@ function HybridConnectivityDiagram() {
           </div>
         </div>
 
-        <div className="rounded-xl border-2 border-orange-300 bg-orange-50/50 p-4">
+        <div className="rounded-xl border-2 border-[#E5E5E5] bg-[#F4F4F5] p-4">
           <div className="flex items-center justify-between mb-2">
             <span className="font-mono text-xs font-bold text-[#C2410C]">Dedicated Direct Connect / ExpressRoute</span>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Dedicated Circuit</span>
@@ -1117,7 +1114,7 @@ function HybridConnectivityDiagram() {
           <p className="text-xs text-[#555555] mb-3">
             Dedicated 1Gbps – 100Gbps physical cross-connect fiber. Ultra-low latency, zero internet jitter. NOT encrypted by default.
           </p>
-          <div className="text-[11px] font-mono text-[#555555] bg-white p-2 rounded border border-orange-200">
+          <div className="text-[11px] font-mono text-[#555555] bg-white p-2 rounded border border-[#E5E5E5]">
             On-Prem Router ──[Private Telecom Fiber Cross-Connect]──▶ Direct Connect Location
           </div>
         </div>
@@ -1157,7 +1154,7 @@ resource "aws_subnet" "db_az_a" {
 }`;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1170,7 +1167,7 @@ resource "aws_subnet" "db_az_a" {
 
         <button
           onClick={() => copyCode(terraformCode, "vpc-tf")}
-          className="flex items-center gap-1.5 rounded-lg border border-orange-300 bg-orange-50 px-3 py-1 text-xs font-mono font-bold text-[#C2410C]"
+          className="flex items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 text-xs font-mono font-bold text-[#C2410C]"
         >
           <Copy size={13} />
           {copiedCodeId === "vpc-tf" ? "Copied Terraform!" : "Copy Terraform"}
@@ -1179,7 +1176,7 @@ resource "aws_subnet" "db_az_a" {
 
       <div className="grid md:grid-cols-2 gap-4 mb-4">
         {/* AZ-A */}
-        <div className="rounded-xl border border-orange-300 bg-orange-50/40 p-4">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4">
           <span className="font-mono text-xs font-bold text-[#C2410C] block mb-2">
             Availability Zone A (us-east-1a)
           </span>
@@ -1237,7 +1234,7 @@ function PacketTroubleshootingGame({
   const historyForCurrent = packetHistory[currentScenario.id];
 
   return (
-    <div className="overflow-hidden rounded-2xl border-2 border-orange-300 bg-white p-5 md:p-6 shadow-md">
+    <div className="overflow-hidden rounded-xl border-2 border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C] flex items-center gap-1.5">
@@ -1250,7 +1247,7 @@ function PacketTroubleshootingGame({
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-mono font-bold text-[#C2410C]">
+          <div className="rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-mono font-bold text-[#C2410C]">
             Score: {packetScore} / 90
           </div>
 
@@ -1261,7 +1258,7 @@ function PacketTroubleshootingGame({
                 onClick={() => setPacketScenarioIndex(idx)}
                 className={`h-7 w-7 rounded-lg font-mono text-xs font-bold transition ${
                   packetScenarioIndex === idx
-                    ? "bg-[#FF6B2C] text-white"
+                    ? "bg-[#111111] text-white"
                     : packetHistory[s.id]
                     ? packetHistory[s.id].isCorrect
                       ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
@@ -1288,7 +1285,7 @@ function PacketTroubleshootingGame({
       <div className="space-y-2.5">
         {currentScenario.options.map((opt) => {
           const isSelected = historyForCurrent?.optionId === opt.id;
-          let btnStyle = "border-[#E5E5E5] hover:border-orange-300 bg-white";
+          let btnStyle = "border-[#E5E5E5] hover:border-[#D4D4D8] bg-white";
 
           if (isSelected) {
             btnStyle = opt.isCorrect
@@ -1340,7 +1337,7 @@ function PacketTroubleshootingGame({
         <button
           disabled={packetScenarioIndex === packetGameScenarios.length - 1}
           onClick={() => setPacketScenarioIndex((prev) => prev + 1)}
-          className="rounded-lg bg-[#FF6B2C] px-4 py-1.5 text-xs font-bold text-white shadow-xs disabled:opacity-40"
+          className="rounded-lg bg-[#111111] px-4 py-1.5 text-xs font-bold text-white disabled:opacity-40"
         >
           Next Scenario
         </button>

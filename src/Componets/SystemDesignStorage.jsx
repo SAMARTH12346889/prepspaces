@@ -278,21 +278,21 @@ export default function SystemDesignStorage() {
 
           <h4 className="font-bold text-[#111111] text-base mt-3">The Three Core Storage Paradigms</h4>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white shadow-xs">
+            <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
               <strong className="text-[#111111] block text-sm">1. Block Storage</strong>
               <span className="text-[#6B6B6B] font-mono text-[10px] block mt-1">EBS, Local NVMe, SAN</span>
               <p className="mt-2 text-[#555555] leading-normal">
                 Exposes raw unformatted blocks (4KB–64KB) over SCSI or NVMe-oF. Supports random byte-level writes. Essential for database engines (PostgreSQL, MySQL) and OS root volumes.
               </p>
             </div>
-            <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white shadow-xs">
+            <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
               <strong className="text-[#111111] block text-sm">2. File Storage</strong>
               <span className="text-[#6B6B6B] font-mono text-[10px] block mt-1">NFS, SMB, CephFS, EFS</span>
               <p className="mt-2 text-[#555555] leading-normal">
                 Organizes data into hierarchical trees of directories and files. Implements POSIX APIs (open, read, write, seek, lock). Shared across multiple compute instances concurrently.
               </p>
             </div>
-            <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white shadow-xs">
+            <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
               <strong className="text-[#111111] block text-sm">3. Object Storage</strong>
               <span className="text-[#6B6B6B] font-mono text-[10px] block mt-1">S3, MinIO, GCS, Azure Blob</span>
               <p className="mt-2 text-[#555555] leading-normal">
@@ -632,11 +632,11 @@ return (
         {/* Top Module Navigation Bar */}
       <ModuleNav track="system-design" currentModuleId="storage" />
 
-        <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs mb-8">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-mono font-bold text-orange-700">
+                <span className="rounded-full bg-[#F4F4F5] px-3 py-1 text-xs font-mono font-bold text-[#555555]">
                   SYSTEM DESIGN MASTERCLASS &bull; MODULE 8
                 </span>
                 <span className="rounded-full bg-[#F4F4F5] px-2.5 py-1 text-xs font-mono text-[#555555]">
@@ -663,7 +663,7 @@ return (
               <button
                 type="button"
                 onClick={() => navigate("/learning/system-design/distributed-systems")}
-                className="px-3.5 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition cursor-pointer flex items-center gap-1.5 shadow-xs"
+                className="px-3.5 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#27272A] transition cursor-pointer flex items-center gap-1.5"
               >
                 Module 9: Distributed Systems
                 <ArrowRight size={14} />
@@ -691,7 +691,7 @@ return (
             <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
               <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Final Capstone</span>
               <span className="text-xs sm:text-sm font-bold text-[#111111]">Searchable Data Platform</span>
-              <span className="text-[10px] text-orange-600 font-bold block">9 Production Deliverables</span>
+              <span className="text-[10px] text-[#C2410C] font-bold block">9 Production Deliverables</span>
             </div>
           </div>
         </div>
@@ -715,7 +715,7 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "border-orange-600 text-orange-600 bg-orange-50/50 rounded-t-xl"
+                    ? "border-[#111111] text-[#C2410C] bg-[#F4F4F5] rounded-t-xl"
                     : "border-transparent text-[#6B6B6B] hover:text-[#111111] hover:border-[#D4D4D8]"
                 }`}
               >
@@ -748,16 +748,16 @@ return (
                     onClick={() => setActiveUnit(u.id)}
                     className={`w-full text-left p-3.5 rounded-xl border transition cursor-pointer flex flex-col gap-1 ${
                       isSelected
-                        ? "border-orange-500 bg-white shadow-xs"
+                        ? "border-[#111111] bg-white"
                         : "border-[#E5E5E5] bg-[#faf8f4] hover:bg-white hover:border-[#D4D4D8]"
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-bold text-orange-600 uppercase">
+                      <span className="font-mono text-[10px] font-bold text-[#C2410C] uppercase">
                         Unit {u.unitNum}
                       </span>
                       {isSelected && (
-                        <span className="w-2 h-2 rounded-full bg-orange-600" />
+                        <span className="w-2 h-2 rounded-full bg-[#111111]" />
                       )}
                     </div>
                     <span className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
@@ -774,9 +774,9 @@ return (
             {/* Right Column: Active Unit Deep-Dive & Architecture Diagram */}
             <div className="lg:col-span-8 space-y-6">
               {/* Unit Content Card */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs space-y-4">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 space-y-4">
                 <div className="border-b border-[#E5E5E5] pb-4">
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">
                     Unit {currentUnitData.unitNum} of 9
                   </span>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -801,9 +801,9 @@ return (
         {activeTab === "calculators" && (
           <div className="space-y-8">
             {/* Tool 1 */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="border-b border-[#E5E5E5] pb-3 mb-5">
-                <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+                <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                   Interactive Systems Tool 1
                 </span>
                 <h3 className="text-lg font-bold text-[#111111]">
@@ -817,7 +817,7 @@ return (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
                   <label className="text-xs font-bold text-[#555555] block mb-1">
-                    Raw Storage Volume: <span className="text-orange-600">{storageVolumeTB} TB</span>
+                    Raw Storage Volume: <span className="text-[#C2410C]">{storageVolumeTB} TB</span>
                   </label>
                   <input
                     type="range"
@@ -825,14 +825,14 @@ return (
                     max="500"
                     value={storageVolumeTB}
                     onChange={(e) => setStorageVolumeTB(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <span className="text-[10px] text-neutral-400 font-mono block mt-1">1 TB to 500 TB scale</span>
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-[#555555] block mb-1">
-                    Monthly Read Rate: <span className="text-orange-600">{monthlyReadPcnt}% of data</span>
+                    Monthly Read Rate: <span className="text-[#C2410C]">{monthlyReadPcnt}% of data</span>
                   </label>
                   <input
                     type="range"
@@ -840,14 +840,14 @@ return (
                     max="100"
                     value={monthlyReadPcnt}
                     onChange={(e) => setMonthlyReadPcnt(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <span className="text-[10px] text-neutral-400 font-mono block mt-1">Access frequency per month</span>
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-[#555555] block mb-1">
-                    Internet Egress: <span className="text-orange-600">{egressTransferTB} TB</span>
+                    Internet Egress: <span className="text-[#C2410C]">{egressTransferTB} TB</span>
                   </label>
                   <input
                     type="range"
@@ -855,7 +855,7 @@ return (
                     max="50"
                     value={egressTransferTB}
                     onChange={(e) => setEgressTransferTB(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <span className="text-[10px] text-neutral-400 font-mono block mt-1">External egress bandwidth</span>
                 </div>
@@ -879,7 +879,7 @@ return (
                     Saves ${storageCostResults.savingsIA.toLocaleString()}/mo if reads &lt; 30%
                   </span>
                 </div>
-                <div className="p-4 rounded-xl border border-[#FFD4C0] bg-[#FFF4EE]/60">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
                   <span className="text-[#C2410C] font-bold block text-[10px] uppercase">Glacier Deep Archive</span>
                   <div className="text-xl font-extrabold text-[#9A3412] mt-1">
                     ${storageCostResults.glacierTotal.toLocaleString()} / mo
@@ -890,9 +890,9 @@ return (
             </div>
 
             {/* Tool 2 */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="border-b border-[#E5E5E5] pb-3 mb-5">
-                <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+                <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                   Interactive Systems Tool 2
                 </span>
                 <h3 className="text-lg font-bold text-[#111111]">
@@ -906,7 +906,7 @@ return (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
                   <label className="text-xs font-bold text-[#555555] block mb-1">
-                    Target Dataset: <span className="text-orange-600">{datasetSizeTB} TB</span>
+                    Target Dataset: <span className="text-[#C2410C]">{datasetSizeTB} TB</span>
                   </label>
                   <input
                     type="range"
@@ -915,14 +915,14 @@ return (
                     step="10"
                     value={datasetSizeTB}
                     onChange={(e) => setDatasetSizeTB(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <span className="text-[10px] text-neutral-400 font-mono block mt-1">Net useful user data</span>
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-[#555555] block mb-1">
-                    Data Chunks (k): <span className="text-orange-600">{ecDataChunksK}</span>
+                    Data Chunks (k): <span className="text-[#C2410C]">{ecDataChunksK}</span>
                   </label>
                   <input
                     type="range"
@@ -930,14 +930,14 @@ return (
                     max="16"
                     value={ecDataChunksK}
                     onChange={(e) => setEcDataChunksK(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <span className="text-[10px] text-neutral-400 font-mono block mt-1">Galois data vector size</span>
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-[#555555] block mb-1">
-                    Parity Chunks (m): <span className="text-orange-600">{ecParityChunksM}</span>
+                    Parity Chunks (m): <span className="text-[#C2410C]">{ecParityChunksM}</span>
                   </label>
                   <input
                     type="range"
@@ -945,7 +945,7 @@ return (
                     max="6"
                     value={ecParityChunksM}
                     onChange={(e) => setEcParityChunksM(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <span className="text-[10px] text-neutral-400 font-mono block mt-1">Simultaneous tolerated failures</span>
                 </div>
@@ -976,9 +976,9 @@ return (
             </div>
 
             {/* Tool 3 */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="border-b border-[#E5E5E5] pb-3 mb-5">
-                <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+                <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
                   Interactive Systems Tool 3
                 </span>
                 <h3 className="text-lg font-bold text-[#111111]">
@@ -992,7 +992,7 @@ return (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
                   <label className="text-xs font-bold text-[#555555] block mb-1">
-                    Term Occurrences in Doc (tf): <span className="text-orange-600">{bm25Tf}</span>
+                    Term Occurrences in Doc (tf): <span className="text-[#C2410C]">{bm25Tf}</span>
                   </label>
                   <input
                     type="range"
@@ -1000,14 +1000,14 @@ return (
                     max="20"
                     value={bm25Tf}
                     onChange={(e) => setBm25Tf(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <span className="text-[10px] text-neutral-400 font-mono block mt-1">Raw term frequency</span>
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-[#555555] block mb-1">
-                    Candidate Doc Length (|D|): <span className="text-orange-600">{bm25DocLen} words</span>
+                    Candidate Doc Length (|D|): <span className="text-[#C2410C]">{bm25DocLen} words</span>
                   </label>
                   <input
                     type="range"
@@ -1016,14 +1016,14 @@ return (
                     step="50"
                     value={bm25DocLen}
                     onChange={(e) => setBm25DocLen(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <span className="text-[10px] text-neutral-400 font-mono block mt-1">Candidate document word count</span>
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-[#555555] block mb-1">
-                    Average Corpus Doc Length (avgdl): <span className="text-orange-600">{bm25AvgDocLen} words</span>
+                    Average Corpus Doc Length (avgdl): <span className="text-[#C2410C]">{bm25AvgDocLen} words</span>
                   </label>
                   <input
                     type="range"
@@ -1032,7 +1032,7 @@ return (
                     step="50"
                     value={bm25AvgDocLen}
                     onChange={(e) => setBm25AvgDocLen(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <span className="text-[10px] text-neutral-400 font-mono block mt-1">Benchmark corpus average</span>
                 </div>
@@ -1041,7 +1041,7 @@ return (
               <div className="mt-6 p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
                 <div>
                   <span className="text-neutral-400 block text-[10px] uppercase">Calculated BM25 Relevance Score</span>
-                  <span className="text-2xl font-extrabold text-orange-600">{bm25Score.score}</span>
+                  <span className="text-2xl font-extrabold text-[#C2410C]">{bm25Score.score}</span>
                 </div>
                 <div className="text-[11px] text-[#555555] space-y-1">
                   <div>IDF Weight: <strong>{bm25Score.idf}</strong> &bull; Saturation Component: <strong>{bm25Score.tfComponent}</strong></div>
@@ -1058,7 +1058,7 @@ return (
         {activeTab === "qa" && (
           <div className="space-y-4">
             <div className="border-b border-[#E5E5E5] pb-3 mb-6">
-              <span className="text-xs font-mono font-bold text-orange-600 uppercase">
+              <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">
                 Staff Systems Architecture
               </span>
               <h3 className="text-xl font-bold text-[#111111] mt-1">
@@ -1074,7 +1074,7 @@ return (
               return (
                 <div
                   key={qa.id}
-                  className="rounded-2xl border border-[#E5E5E5] bg-white overflow-hidden shadow-xs transition"
+                  className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden transition"
                 >
                   <button
                     type="button"
@@ -1082,7 +1082,7 @@ return (
                     className="w-full text-left p-5 flex items-center justify-between gap-4 hover:bg-[#FAFAFA]/70 transition cursor-pointer"
                   >
                     <div>
-                      <span className="font-mono text-[10px] font-bold text-orange-600 uppercase block mb-1">
+                      <span className="font-mono text-[10px] font-bold text-[#C2410C] uppercase block mb-1">
                         Scenario: {qa.id.toUpperCase()}
                       </span>
                       <h4 className="text-sm sm:text-base font-bold text-[#111111]">
@@ -1097,8 +1097,8 @@ return (
 
                   <AccordionPanel isOpen={Boolean(isExpanded)}>
                     <div className="p-5 pt-0 border-t border-[#E5E5E5] bg-[#faf8f4] text-xs sm:text-sm text-[#555555] leading-relaxed">
-                      <div className="mt-3 bg-white p-4 rounded-xl border border-[#E5E5E5] shadow-xs">
-                        <strong className="text-[#111111] block mb-2 font-mono text-xs uppercase text-orange-700">
+                      <div className="mt-3 bg-white p-4 rounded-xl border border-[#E5E5E5]">
+                        <strong className="text-[#111111] block mb-2 font-mono text-xs uppercase text-[#C2410C]">
                           Senior Engineering Resolution:
                         </strong>
                         <p>{qa.answer}</p>
@@ -1116,10 +1116,10 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "project" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs space-y-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">
                     Portfolio Capstone Project
                   </span>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
@@ -1131,7 +1131,7 @@ return (
                 </div>
                 <div className="text-right">
                   <span className="text-[10px] font-mono text-neutral-400 uppercase block">Progress</span>
-                  <span className="text-xl font-extrabold text-orange-600 font-mono">
+                  <span className="text-xl font-extrabold text-[#C2410C] font-mono">
                     {completedCount} / 9 Complete
                   </span>
                 </div>
@@ -1140,7 +1140,7 @@ return (
               {/* Progress Bar */}
               <div className="w-full bg-[#F4F4F5] h-2.5 rounded-full overflow-hidden">
                 <div
-                  className="bg-orange-600 h-full transition-all duration-300"
+                  className="bg-[#111111] h-full transition-all duration-300"
                   style={{ width: `${(completedCount / 9) * 100}%` }}
                 />
               </div>
@@ -1202,7 +1202,7 @@ return (
                       className={`p-4 rounded-xl border transition cursor-pointer flex items-start gap-3 ${
                         isDone
                           ? "border-emerald-300 bg-emerald-50/50"
-                          : "border-[#E5E5E5] bg-white hover:border-orange-300 shadow-xs"
+                          : "border-[#E5E5E5] bg-white hover:border-[#E5E5E5]"
                       }`}
                     >
                       <div className="mt-0.5">
@@ -1244,10 +1244,10 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assessment" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs space-y-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">
                     Knowledge Assessment
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-1">
@@ -1275,7 +1275,7 @@ return (
                   <button
                     type="button"
                     onClick={() => setQuizSubmitted(true)}
-                    className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl shadow-xs transition cursor-pointer"
+                    className="px-4 py-2 bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold rounded-xl transition cursor-pointer"
                   >
                     Submit Answers
                   </button>
@@ -1291,7 +1291,7 @@ return (
                   return (
                     <div
                       key={q.id}
-                      className={`p-5 rounded-2xl border transition ${
+                      className={`p-5 rounded-xl border transition ${
                         quizSubmitted
                           ? isCorrect
                             ? "border-emerald-300 bg-emerald-50/30"
@@ -1300,7 +1300,7 @@ return (
                       }`}
                     >
                       <div className="flex items-start gap-2 mb-3">
-                        <span className="font-mono text-xs font-bold text-orange-600">
+                        <span className="font-mono text-xs font-bold text-[#C2410C]">
                           Q{idx + 1}.
                         </span>
                         <h4 className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
@@ -1315,7 +1315,7 @@ return (
                             "border-[#E5E5E5] bg-[#FAFAFA]/60 hover:bg-[#F4F4F5] text-[#555555]";
 
                           if (isOptSelected && !quizSubmitted) {
-                            optStyle = "border-orange-500 bg-orange-50 text-orange-950 font-bold";
+                            optStyle = "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold";
                           } else if (quizSubmitted) {
                             if (oIdx === q.correct) {
                               optStyle = "border-emerald-500 bg-emerald-100/70 text-emerald-950 font-bold";
@@ -1359,7 +1359,7 @@ return (
         {activeTab === "reading" && (
           <div className="space-y-4">
             <div className="border-b border-[#E5E5E5] pb-3 mb-6">
-              <span className="text-xs font-mono font-bold text-orange-600 uppercase">
+              <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">
                 Curriculum Foundation
               </span>
               <h3 className="text-xl font-bold text-[#111111] mt-1">
@@ -1417,17 +1417,17 @@ return (
               ].map((res, idx) => (
                 <div
                   key={idx}
-                  className="p-5 rounded-2xl border border-[#E5E5E5] bg-white shadow-xs space-y-2 hover:border-orange-300 transition"
+                  className="p-5 rounded-xl border border-[#E5E5E5] bg-white space-y-2 hover:border-[#E5E5E5] transition"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] text-orange-700 bg-orange-100 px-2.5 py-0.5 rounded-full font-bold">
+                    <span className="font-mono text-[10px] text-[#555555] bg-[#F4F4F5] px-2.5 py-0.5 rounded-full font-bold">
                       {res.badge}
                     </span>
                     <a
                       href={res.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-neutral-400 hover:text-orange-600 transition"
+                      className="text-neutral-400 hover:text-[#C2410C] transition"
                     >
                       <ExternalLink size={16} />
                     </a>

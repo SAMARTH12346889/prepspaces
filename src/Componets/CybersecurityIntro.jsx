@@ -235,7 +235,7 @@ export default function CybersecurityIntro() {
       letter: "D",
       title: "Denial of Service",
       concern: "Availability & Resilience",
-      color: "bg-orange-50 text-orange-700 border-orange-200",
+      color: "bg-[#F4F4F5] text-[#C2410C] border-[#E5E5E5]",
       description: "Exhausting server memory, CPU, database connections, or network bandwidth.",
       example: "Attacker floods report generation endpoint with 10,000 concurrent requests.",
       mitigation: "IP & user-based rate limiting, Cloudflare WAF, asynchronous queue workers (Redis/Celery).",
@@ -454,8 +454,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 right-12 w-[600px] h-[600px] bg-amber-500/[0.04] rounded-full blur-[160px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:px-8">
@@ -466,9 +464,9 @@ return (
         />
 
         {/* Hero Header Card */}
-        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
               <Shield size={12} className="text-[#FF6B2C]" />
               Course: Cybersecurity Masterclass
             </span>
@@ -491,19 +489,19 @@ return (
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Duration</span>
               <span className="text-sm font-bold text-[#111111]">10–12 Hours</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Track</span>
               <span className="text-sm font-bold text-[#111111]">Foundations</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Curriculum</span>
               <span className="text-sm font-bold text-[#111111]">MIT / Stanford Standard</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Interactive Labs</span>
               <span className="text-sm font-bold text-[#111111]">4 Simulation Sandboxes</span>
             </div>
@@ -526,7 +524,7 @@ return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
+                className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition cursor-pointer ${
                   isActive
                     ? "bg-[#111111] text-white shadow-stone-900/10"
                     : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
@@ -545,7 +543,7 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Quick In-Page Subtopic Navigation Bar */}
-            <div className="p-3 rounded-2xl bg-white border border-[#E5E5E5] shadow-2xs flex items-center gap-2 overflow-x-auto scrollbar-none">
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-2xs flex items-center gap-2 overflow-x-auto scrollbar-none">
               <span className="text-[11px] font-bold text-[#6B6B6B] uppercase font-mono px-2 shrink-0">
                 Jump to Part:
               </span>
@@ -565,16 +563,16 @@ return (
                 <a
                   key={sub.id}
                   href={`#${sub.id}`}
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#555555] hover:bg-orange-50 hover:text-[#C2410C] transition whitespace-nowrap border border-transparent hover:border-orange-200"
+                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#555555] hover:bg-[#F4F4F5] hover:text-[#C2410C] transition whitespace-nowrap border border-transparent hover:border-[#E5E5E5]"
                 >
                   {sub.label}
                 </a>
               ))}
             </div>
             {/* Overview Card: Learning Objectives */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C]">
                   <Sparkles size={13} />
                   Foundational Competencies
                 </span>
@@ -602,7 +600,7 @@ return (
                   "Conduct safe, non-destructive security observations in isolated lab environments.",
                   "Formulate structured vulnerability reports with actionable defensive mitigations.",
                 ].map((obj, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 rounded-2xl border border-[#E5E5E5]/70 bg-[#FAFAFA]/70 p-3.5">
+                  <div key={idx} className="flex items-start gap-2.5 rounded-xl border border-[#E5E5E5]/70 bg-[#FAFAFA]/70 p-3.5">
                     <CheckCircle2 size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                     <span className="text-xs text-[#555555] leading-relaxed font-medium">{obj}</span>
                   </div>
@@ -611,7 +609,7 @@ return (
             </section>
 
             {/* PART A: Understanding Cybersecurity */}
-            <section id="part-a" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section id="part-a" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Shield size={14} />
                 <span>Part A — Understanding Cybersecurity</span>
@@ -623,7 +621,7 @@ return (
                 <strong>Cybersecurity</strong> is the discipline of protecting digital systems, networks, applications, cloud infrastructure, hardware devices, and sensitive data from unauthorized access, misuse, modification, disruption, disclosure, or destruction. It is not merely a technical layer—it encompasses people, engineering processes, formal security policies, cryptography, and systemic risk governance.
               </p>
 
-              <div className="mt-6 rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-5">
+              <div className="mt-6 rounded-xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-5">
                 <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2">
                   <Database size={16} className="text-[#C2410C]" />
                   <span>The Holistic Banking Application Analogy</span>
@@ -744,7 +742,7 @@ return (
                       desc: "Architect defense-in-depth, configure complete mediation, ingest logs, and test recovery backups.",
                     },
                   ].map((card, i) => (
-                    <div key={i} className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-4">
+                    <div key={i} className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-4">
                       <h4 className="text-xs font-bold text-[#C2410C]">{card.q}</h4>
                       <p className="mt-1 text-xs text-[#555555] leading-normal">{card.desc}</p>
                     </div>
@@ -754,7 +752,7 @@ return (
             </section>
 
             {/* PART B: Core Security Principles (CIA Triad & Beyond) */}
-            <section id="part-b" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section id="part-b" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Lock size={14} />
                 <span>Part B — Core Security Principles & The CIA Triad</span>
@@ -767,7 +765,7 @@ return (
               </p>
 
               <div className="mt-6 grid gap-6 sm:grid-cols-3">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 p-5">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 p-5">
                   <div className="flex items-center gap-2 text-[#111111] font-bold text-sm mb-2">
                     <Lock size={16} />
                     <span>1. Confidentiality</span>
@@ -782,7 +780,7 @@ return (
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
+                <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-5">
                   <div className="flex items-center gap-2 text-amber-800 font-bold text-sm mb-2">
                     <ShieldCheck size={16} />
                     <span>2. Integrity</span>
@@ -797,7 +795,7 @@ return (
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5">
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-5">
                   <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm mb-2">
                     <Activity size={16} />
                     <span>3. Availability</span>
@@ -851,7 +849,7 @@ return (
                       desc: "Ensuring an executable binary, firmware image, or API response has not been forged or swapped by an adversary.",
                     },
                   ].map((prop, idx) => (
-                    <div key={idx} className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                    <div key={idx} className="rounded-xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
                       <h4 className="text-xs font-bold text-[#111111]">{prop.title}</h4>
                       <p className="text-[11px] text-[#C2410C] font-semibold">{prop.sub}</p>
                       <p className="mt-1.5 text-xs text-[#555555] leading-normal">{prop.desc}</p>
@@ -895,7 +893,7 @@ return (
             </section>
 
             {/* PART C: Assets, Threats, Vulnerabilities, and Risk */}
-            <section id="part-c" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section id="part-c" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <AlertTriangle size={14} />
                 <span>Part C — Assets, Threats, Vulnerabilities & Risk</span>
@@ -909,27 +907,27 @@ return (
 
               {/* Risk Chain Visual */}
               <div className="mt-6 grid gap-2 sm:grid-cols-5 text-center">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
                   <div className="text-[11px] font-bold uppercase text-[#6B6B6B] font-mono">1. Asset</div>
                   <div className="text-xs font-bold text-[#111111] mt-1">Valuable Target</div>
                   <p className="text-[11px] text-[#6B6B6B] mt-1">Student interview reports</p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
                   <div className="text-[11px] font-bold uppercase text-[#6B6B6B] font-mono">2. Threat</div>
                   <div className="text-xs font-bold text-red-600 mt-1">Potential Harm</div>
                   <p className="text-[11px] text-[#6B6B6B] mt-1">Adversary accessing data</p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
                   <div className="text-[11px] font-bold uppercase text-[#6B6B6B] font-mono">3. Vulnerability</div>
                   <div className="text-xs font-bold text-amber-600 mt-1">System Flaw</div>
                   <p className="text-[11px] text-[#6B6B6B] mt-1">API lacks ownership check</p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
                   <div className="text-[11px] font-bold uppercase text-[#6B6B6B] font-mono">4. Risk Scenario</div>
                   <div className="text-xs font-bold text-[#C2410C] mt-1">Threat Exploits Flaw</div>
                   <p className="text-[11px] text-[#6B6B6B] mt-1">Competitor views PII</p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
                   <div className="text-[11px] font-bold uppercase text-[#6B6B6B] font-mono">5. Defense Control</div>
                   <div className="text-xs font-bold text-emerald-600 mt-1">Reduces Risk</div>
                   <p className="text-[11px] text-[#6B6B6B] mt-1">Server-side authorization</p>
@@ -941,7 +939,7 @@ return (
                 <h3 className="text-sm sm:text-base font-bold text-[#111111] mb-2">
                   Lesson 3.2: Qualitative Security Risk Modeling
                 </h3>
-                <div className="rounded-2xl border border-orange-200/80 bg-orange-50/50 p-4 font-mono text-xs text-orange-950">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 font-mono text-xs text-[#111111]">
                   <p className="font-bold">Risk Priority ≈ Likelihood × Impact</p>
                   <p className="text-[11px] text-[#555555] mt-1 font-sans">
                     Risk is evaluated in business context. A critical vulnerability in a disposable sandbox with zero sensitive data carries much lower risk than an identical vulnerability on an internet-facing payment or student records database.
@@ -970,7 +968,7 @@ return (
             </section>
 
             {/* PART D: Threat Actors and the Threat Landscape */}
-            <section id="part-d" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section id="part-d" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <UserCheck size={14} />
                 <span>Part D — Threat Actors and the Threat Landscape</span>
@@ -1015,7 +1013,7 @@ return (
                     ex: "Automated scripts scanning the IPv4 internet for default admin passwords or exposed phpMyAdmin.",
                   },
                 ].map((actor, i) => (
-                  <div key={i} className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                  <div key={i} className="rounded-xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
                     <h4 className="text-xs font-bold text-[#111111]">{actor.type}</h4>
                     <p className="text-[11px] text-[#C2410C] font-semibold mt-0.5">Motivation: {actor.mot}</p>
                     <p className="mt-1.5 text-xs text-[#555555] leading-normal">{actor.ex}</p>
@@ -1025,7 +1023,7 @@ return (
             </section>
 
             {/* PART E: Attack Surfaces & Trust Boundaries */}
-            <section id="part-e" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section id="part-e" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Layers size={14} />
                 <span>Part E — Attack Surfaces, Entry Points & Trust Boundaries</span>
@@ -1038,8 +1036,8 @@ return (
               </p>
 
               {/* Architecture Diagram */}
-              <div className="mt-6 rounded-2xl border border-[#D4D4D8] bg-[#111111] p-5 text-white font-mono text-xs overflow-x-auto">
-                <div className="text-orange-400 font-bold mb-2">// ARCHITECTURAL TRUST BOUNDARIES (LearnSphere Example)</div>
+              <div className="mt-6 rounded-xl border border-[#D4D4D8] bg-[#111111] p-5 text-white font-mono text-xs overflow-x-auto">
+                <div className="text-[#C2410C] font-bold mb-2">// ARCHITECTURAL TRUST BOUNDARIES (LearnSphere Example)</div>
                 <pre className="text-neutral-300 leading-relaxed">
 {` [UNTRUSTED ZONE]                    [DMZ / EDGE TIER]                     [TRUSTED INTERNAL TIER]
  +------------------+                +-------------------+                 +----------------------+
@@ -1062,8 +1060,8 @@ return (
                 </pre>
               </div>
 
-              <div className="mt-6 rounded-2xl border border-orange-200/80 bg-orange-50/50 p-4">
-                <h4 className="text-xs font-bold text-orange-950 flex items-center gap-1.5">
+              <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4">
+                <h4 className="text-xs font-bold text-[#111111] flex items-center gap-1.5">
                   <Info size={14} className="text-[#C2410C]" />
                   <span>The Fundamental Principle of Trust Boundaries</span>
                 </h4>
@@ -1074,7 +1072,7 @@ return (
             </section>
 
             {/* PART F: Threat Modeling & STRIDE */}
-            <section id="part-f" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section id="part-f" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Workflow size={14} />
                 <span>Part F — Threat Modeling with the STRIDE Framework</span>
@@ -1088,7 +1086,7 @@ return (
 
               <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {strideCategories.map((cat, idx) => (
-                  <div key={idx} className={`rounded-2xl border p-4 ${cat.color}`}>
+                  <div key={idx} className={`rounded-xl border p-4 ${cat.color}`}>
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="font-black text-sm">{cat.letter} — {cat.title}</span>
                       <span className="text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded-full bg-white/70">
@@ -1106,7 +1104,7 @@ return (
             </section>
 
             {/* PART G: Fundamental Defensive Principles (Saltzer & Schroeder) */}
-            <section id="part-g" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section id="part-g" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <ShieldCheck size={14} />
                 <span>Part G — Fundamental Defensive Principles</span>
@@ -1119,63 +1117,63 @@ return (
               </p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-xs">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <h4 className="font-bold text-[#111111]">7.1 Least Privilege</h4>
                   <p className="text-[#555555] mt-1 leading-relaxed">
                     Every user, process, and microservice must possess only the minimum permissions required to perform authorized duties. Database services should not run as root.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <h4 className="font-bold text-[#111111]">7.2 Defense in Depth</h4>
                   <p className="text-[#555555] mt-1 leading-relaxed">
                     Deploy layered, overlapping safeguards so that the failure of any single control (e.g. WAF bypass) is mitigated by subsequent layers (e.g. server-side checks, DB encryption).
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <h4 className="font-bold text-[#111111]">7.3 Secure by Default</h4>
                   <p className="text-[#555555] mt-1 leading-relaxed">
                     Systems must ship in the most secure configuration out of the box. Users should not be required to manually discover and disable dangerous default settings.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <h4 className="font-bold text-[#111111]">7.4 Fail-Safe Defaults</h4>
                   <p className="text-[#555555] mt-1 leading-relaxed">
                     When an authorization or authentication check encounters an exception or fails, access must default to DENY, rather than defaulting to ALLOW.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <h4 className="font-bold text-[#111111]">7.5 Complete Mediation</h4>
                   <p className="text-[#555555] mt-1 leading-relaxed">
                     Every access attempt to every resource must be checked every time. Prior authentication must not be implicitly trusted across subsequent resource requests.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <h4 className="font-bold text-[#111111]">7.6 Separation of Duties</h4>
                   <p className="text-[#555555] mt-1 leading-relaxed">
                     High-impact administrative actions (such as publishing official exam certifications or transferring funds) require multiple distinct authorizations to prevent single-account abuse.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <h4 className="font-bold text-[#111111]">7.7 Attack Surface Minimization</h4>
                   <p className="text-[#555555] mt-1 leading-relaxed">
                     Disable unused network ports, decommission legacy API versions, strip unnecessary debugging endpoints, and uninstall unneeded dependencies.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <h4 className="font-bold text-[#111111]">7.8 Zero Trust Architecture</h4>
                   <p className="text-[#555555] mt-1 leading-relaxed">
                     <em>"Never trust, always verify."</em> Network location (e.g. being inside the corporate office or VPN) confers zero implicit trust. Every request must be authenticated, authorized, and encrypted.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <h4 className="font-bold text-[#111111]">7.9 Security vs. Usability</h4>
                   <p className="text-[#555555] mt-1 leading-relaxed">
                     Security controls that introduce impossible friction lead users to seek insecure workarounds. Good engineering designs intuitive controls (e.g. WebAuthn biometric passkeys).
@@ -1185,7 +1183,7 @@ return (
             </section>
 
             {/* PART H: Industry Frameworks (NIST CSF 2.0, OWASP Top 10, MITRE ATT&CK) */}
-            <section id="part-h" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section id="part-h" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Compass size={14} />
                 <span>Part H — Industry Security Frameworks</span>
@@ -1212,7 +1210,7 @@ return (
                     { fn: "RESPOND", color: "border-red-200 bg-red-50 text-red-900", desc: "Incident analysis, containment, mitigation, and stakeholder communication." },
                     { fn: "RECOVER", color: "border-cyan-200 bg-cyan-50 text-cyan-900", desc: "Restoration of operations, backups verification, and lessons learned." },
                   ].map((item, idx) => (
-                    <div key={idx} className={`rounded-2xl border p-3.5 ${item.color}`}>
+                    <div key={idx} className={`rounded-xl border p-3.5 ${item.color}`}>
                       <div className="font-black text-xs">{item.fn}</div>
                       <p className="mt-1 text-[11px] leading-relaxed opacity-90">{item.desc}</p>
                     </div>
@@ -1252,7 +1250,7 @@ return (
             </section>
 
             {/* PART I & J: Ethical Hacking, Law, & Ethics in India */}
-            <section id="part-i-j" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section id="part-i-j" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <FileCode size={14} />
                 <span>Part I & J — Ethical Hacking, Law & Responsible Disclosure</span>
@@ -1275,7 +1273,7 @@ return (
                   { step: "06", name: "Reporting", desc: "Actionable remediation steps" },
                   { step: "07", name: "Retest & Close", desc: "Validating fixes & closure" },
                 ].map((st, i) => (
-                  <div key={i} className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                  <div key={i} className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3">
                     <div className="text-sm font-black text-[#C2410C] font-mono">{st.step}</div>
                     <div className="text-xs font-bold text-[#111111] mt-1">{st.name}</div>
                     <p className="text-[10px] text-[#6B6B6B] mt-0.5">{st.desc}</p>
@@ -1284,7 +1282,7 @@ return (
               </div>
 
               {/* Legal Awareness for India */}
-              <div className="mt-8 rounded-2xl border border-red-200 bg-red-50/50 p-5">
+              <div className="mt-8 rounded-xl border border-red-200 bg-red-50/50 p-5">
                 <h3 className="text-sm font-bold text-red-950 flex items-center gap-2">
                   <AlertOctagon size={16} className="text-red-600" />
                   <span>Mandatory Legal Awareness for Learners in India</span>
@@ -1307,7 +1305,7 @@ return (
             </section>
 
             {/* PART K: Security Tools: Purpose Before Operation */}
-            <section id="part-k" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section id="part-k" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Terminal size={14} />
                 <span>Part K — Security Tools: Purpose Before Operation</span>
@@ -1378,7 +1376,7 @@ return (
               </div>
 
               {/* Danger of Tool-First Thinking Warning Box */}
-              <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-950">
+              <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-950">
                 <span className="font-bold flex items-center gap-1.5 text-amber-900 mb-1">
                   <AlertTriangle size={15} className="text-amber-600" />
                   The Danger of Tool-First Thinking & Automated Scanners:
@@ -1398,7 +1396,7 @@ return (
                   The internationally recognized gold standard for ethical web security learning is the <strong>OWASP Juice Shop</strong>. It simulates a modern e-commerce application with realistic architectural weaknesses in an authorized, instructor-guided sandbox:
                 </p>
 
-                <div className="mt-4 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs border border-[#111111]">
+                <div className="mt-4 p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs border border-[#111111]">
                   <div className="flex items-center justify-between text-neutral-400 pb-2 border-b border-[#111111] mb-2">
                     <span className="font-bold text-emerald-400">SAFE LOCALHOST DOCKER DEPLOYMENT</span>
                     <button
@@ -1415,7 +1413,7 @@ return (
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
+                <div className="mt-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
                   <span className="text-xs font-bold text-[#111111] block mb-2">
                     Prepspaces 7-Point Lab Safety Checklist (Before Any Exercise):
                   </span>
@@ -1454,7 +1452,7 @@ return (
             </section>
 
             {/* PART P: Recommended Learning Resources & Academic Citations */}
-            <section id="part-p" className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section id="part-p" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <BookOpen size={14} />
                 <span>Part P — Recommended University Resources & Standard Citations</span>
@@ -1511,7 +1509,7 @@ return (
                     url: "https://www.cert-in.org.in/RVDCP.jsp",
                   },
                 ].map((res, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 flex flex-col justify-between">
+                  <div key={idx} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 flex flex-col justify-between">
                     <div>
                       <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">{res.inst}</span>
                       <h3 className="text-xs font-extrabold text-[#111111] mt-1">{res.course}</h3>
@@ -1541,7 +1539,7 @@ return (
         {activeTab === "interactive-labs" && (
           <div className="space-y-8">
             {/* Lab 1: Asset Inventory Studio */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
@@ -1578,9 +1576,9 @@ return (
                       <div
                         key={asset.id}
                         onClick={() => setSelectedAsset(asset)}
-                        className={`p-3 rounded-2xl border transition-all cursor-pointer ${
+                        className={`p-3 rounded-xl border transition-all cursor-pointer ${
                           isSelected
-                            ? "border-[#C2410C] bg-orange-50/70 shadow-xs"
+                            ? "border-[#C2410C] bg-[#F4F4F5]"
                             : "border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-[#F4F4F5]/60"
                         }`}
                       >
@@ -1610,7 +1608,7 @@ return (
                 </div>
 
                 {/* Selected Asset Details */}
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-5 lg:col-span-2">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-5 lg:col-span-2">
                   <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                     <div>
                       <span className="font-mono text-xs font-bold text-[#C2410C]">{selectedAsset.id}</span>
@@ -1667,7 +1665,7 @@ return (
             </section>
 
             {/* Lab 2: STRIDE Matrix Studio */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Workflow size={14} />
                 <span>Lab 2: STRIDE Threat Modeling Matrix</span>
@@ -1683,7 +1681,7 @@ return (
                     onClick={() => setActiveStride(c)}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                       activeStride.letter === c.letter
-                        ? "bg-[#111111] text-white shadow-xs"
+                        ? "bg-[#111111] text-white"
                         : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
@@ -1692,23 +1690,23 @@ return (
                 ))}
               </div>
 
-              <div className={`p-6 rounded-2xl border ${activeStride.color}`}>
+              <div className={`p-6 rounded-xl border ${activeStride.color}`}>
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <h3 className="text-lg font-black">
                     {activeStride.letter} : {activeStride.title} Threat Analysis
                   </h3>
-                  <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-white/90">
+                  <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-white">
                     Primary Concern: {activeStride.concern}
                   </span>
                 </div>
                 <p className="mt-2 text-xs sm:text-sm leading-relaxed">{activeStride.description}</p>
 
                 <div className="mt-4 grid gap-4 sm:grid-cols-2 text-xs">
-                  <div className="p-4 rounded-xl bg-white/80 border border-black/10">
+                  <div className="p-4 rounded-xl bg-white border border-black/10">
                     <span className="font-bold text-red-700 block mb-1">Plausible Exploitation Scenario:</span>
                     <p className="text-[#555555] leading-relaxed">{activeStride.example}</p>
                   </div>
-                  <div className="p-4 rounded-xl bg-white/80 border border-black/10">
+                  <div className="p-4 rounded-xl bg-white border border-black/10">
                     <span className="font-bold text-emerald-800 block mb-1">Architectural Mitigation:</span>
                     <p className="text-[#555555] leading-relaxed">{activeStride.mitigation}</p>
                   </div>
@@ -1717,7 +1715,7 @@ return (
             </section>
 
             {/* Lab 3: Qualitative Risk Matrix & CVSS Calculator */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Gauge size={14} />
                 <span>Lab 3: Qualitative Risk Matrix & Treatment Engine</span>
@@ -1780,7 +1778,7 @@ return (
                 </div>
 
                 {/* Risk Calculation Scorecard */}
-                <div className={`p-6 rounded-2xl border ${riskTier.border} bg-[#FAFAFA]/80 flex flex-col justify-between`}>
+                <div className={`p-6 rounded-xl border ${riskTier.border} bg-[#FAFAFA]/80 flex flex-col justify-between`}>
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] font-mono">
@@ -1807,7 +1805,7 @@ return (
             </section>
 
             {/* Lab 4: Rules of Engagement Drafter */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
@@ -1825,7 +1823,7 @@ return (
                     setRoeCopied(true);
                     setTimeout(() => setRoeCopied(false), 2000);
                   }}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:border-orange-400 hover:text-[#C2410C] transition cursor-pointer"
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
                 >
                   {roeCopied ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{roeCopied ? "Copied RoE" : "Copy RoE Contract"}</span>
@@ -1879,7 +1877,7 @@ return (
                 </div>
 
                 {/* Formatted RoE Output */}
-                <div className="lg:col-span-2 rounded-2xl bg-[#111111] p-4 text-neutral-200 font-mono text-xs overflow-x-auto max-h-[380px]">
+                <div className="lg:col-span-2 rounded-xl bg-[#111111] p-4 text-neutral-200 font-mono text-xs overflow-x-auto max-h-[380px]">
                   <pre className="leading-relaxed whitespace-pre-wrap">{roeDocumentText}</pre>
                 </div>
               </div>
@@ -1892,7 +1890,7 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "observation-lab" && (
           <div className="space-y-8">
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Terminal size={14} />
                 <span>Lab 3: Security Observation in a Controlled Lab</span>
@@ -1960,9 +1958,9 @@ return (
               {/* HTTP Request & Response Viewer */}
               <div className="mt-4 grid gap-4 lg:grid-cols-2 font-mono text-xs">
                 {/* Outgoing HTTP Request */}
-                <div className="rounded-2xl bg-[#111111] p-4 text-neutral-200 border border-[#111111]">
+                <div className="rounded-xl bg-[#111111] p-4 text-neutral-200 border border-[#111111]">
                   <div className="flex items-center justify-between text-[11px] text-neutral-400 pb-2 border-b border-[#111111] mb-2">
-                    <span className="font-bold text-orange-400">OUTGOING HTTP REQUEST (DevTools / Proxy)</span>
+                    <span className="font-bold text-[#C2410C]">OUTGOING HTTP REQUEST (DevTools / Proxy)</span>
                     <span>Client: Bob (#1052)</span>
                   </div>
                   <pre className="whitespace-pre-wrap leading-relaxed text-neutral-300">
@@ -1971,7 +1969,7 @@ return (
                 </div>
 
                 {/* Incoming HTTP Response */}
-                <div className="rounded-2xl bg-[#111111] p-4 text-neutral-200 border border-[#111111]">
+                <div className="rounded-xl bg-[#111111] p-4 text-neutral-200 border border-[#111111]">
                   <div className="flex items-center justify-between text-[11px] text-neutral-400 pb-2 border-b border-[#111111] mb-2">
                     <span className={`font-bold ${activeSimulationMode === "vulnerable" ? "text-red-400" : "text-emerald-400"}`}>
                       {activeSimulationMode === "vulnerable" ? "VULNERABLE RESPONSE (Flawed)" : "PATCHED RESPONSE (Secure)"}
@@ -1988,12 +1986,12 @@ return (
 
               {/* Flaw Analysis & Remediation Box */}
               <div className="mt-6 space-y-4">
-                <div className="rounded-2xl border border-red-200 bg-red-50/70 p-4 text-xs text-red-950">
+                <div className="rounded-xl border border-red-200 bg-red-50/70 p-4 text-xs text-red-950">
                   <span className="font-bold block mb-1">Security Observation & Technical Root Cause:</span>
                   <p className="leading-relaxed">{observationEndpoints[simulatedEndpoint].flawAnalysis}</p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#111111] p-4 text-neutral-200 font-mono text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-4 text-neutral-200 font-mono text-xs">
                   <div className="flex items-center justify-between text-neutral-400 pb-2 border-b border-[#111111] mb-2">
                     <span className="font-bold text-emerald-400">DEFENSIVE REMEDIATION (Node.js / Express Example)</span>
                     <button
@@ -2018,7 +2016,7 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "case-study" && (
           <div className="space-y-8">
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <FileText size={14} />
                 <span>Part L — Comprehensive Applied Case Study</span>
@@ -2062,7 +2060,7 @@ return (
                     desc: "1. Contain: Temporarily disable report sharing endpoint. 2. Preserve: Snapshot API access logs for forensic review. 3. Scope: Identify all report IDs accessed by unauthorized user IDs. 4. Remediate & Retest. 5. Notify affected data principals in compliance with DPDP Act 2023.",
                   },
                 ].map((item, idx) => (
-                  <div key={idx} className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <div key={idx} className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                     <h3 className="text-xs font-bold text-[#C2410C] uppercase font-mono">{item.task}</h3>
                     <p className="mt-1 text-xs text-[#555555] leading-relaxed font-medium">{item.desc}</p>
                   </div>
@@ -2077,7 +2075,7 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
           <div className="space-y-8">
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
@@ -2108,7 +2106,7 @@ return (
               </div>
 
               {/* Assessment Weighting Table */}
-              <div className="mb-6 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+              <div className="mb-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
                 <span className="font-bold text-[#111111] block mb-2 font-mono uppercase text-[11px]">
                   Suggested Module 1 Evaluation Weighting
                 </span>
@@ -2145,7 +2143,7 @@ return (
                   return (
                     <div
                       key={q.id}
-                      className={`p-5 rounded-2xl border transition-all ${
+                      className={`p-5 rounded-xl border transition-all ${
                         quizSubmitted
                           ? userAnswer === q.correctIndex
                             ? "border-emerald-200 bg-emerald-50/40"
@@ -2227,7 +2225,7 @@ return (
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(quizAnswers).length === 0}
-                    className="px-6 py-2.5 rounded-xl bg-[#C2410C] text-white font-bold text-xs hover:bg-[#C2410C] transition cursor-pointer disabled:opacity-50"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] text-white font-bold text-xs hover:bg-[#C2410C] transition cursor-pointer disabled:opacity-50"
                   >
                     Submit Assessment
                   </button>
@@ -2237,7 +2235,7 @@ return (
                       setQuizSubmitted(false);
                       setQuizAnswers({});
                     }}
-                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:border-orange-400 hover:text-[#C2410C] transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
                   >
                     <RotateCcw size={14} />
                     <span>Retake Quiz</span>
@@ -2253,7 +2251,7 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assignment" && (
           <div className="space-y-8">
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <ListChecks size={14} />
                 <span>Part O — Final Assignment & Completion Criteria</span>
@@ -2266,7 +2264,7 @@ return (
               </p>
 
               {/* Required Deliverables Checklist */}
-              <div className="mt-6 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-5">
+              <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-5">
                 <h3 className="text-sm font-bold text-[#111111] mb-3 flex items-center gap-2">
                   <CheckCircle2 size={16} className="text-[#C2410C]" />
                   <span>The Ten Required Assessment Deliverables:</span>
@@ -2379,7 +2377,7 @@ return (
               </div>
 
               {/* Completion Standard */}
-              <div className="mt-6 rounded-2xl border border-[#E5E5E5] bg-[#F4F4F5]/70 p-4 text-xs text-[#555555] leading-relaxed">
+              <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]/70 p-4 text-xs text-[#555555] leading-relaxed">
                 <strong>Completion Standard:</strong> A learner must demonstrate that they can reason like a defensive security engineer before they act like a penetration tester. Merely knowing the names of automated tools without being able to connect a finding to an asset, assess business risk, and formulate a verifiable mitigation will not earn a passing practical grade.
               </div>
             </section>
@@ -2391,7 +2389,7 @@ return (
           <div />
           <button
             onClick={() => navigate("/learning/cybersecurity/networking")}
-            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-xs font-bold text-white hover:bg-[#111111] transition cursor-pointer"
           >
             <span>Next: Module 2 (Networking for Cybersecurity)</span>
             <ArrowRight size={14} />

@@ -234,9 +234,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 right-12 w-[600px] h-[600px] bg-amber-500/[0.04] rounded-full blur-[160px]" />
-        <div className="absolute bottom-10 left-10 w-[550px] h-[550px] bg-orange-500/[0.03] rounded-full blur-[150px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:px-8">
@@ -249,12 +246,11 @@ return (
             
 
         {/* HERO BANNER */}
-        <div className="mb-8 overflow-hidden rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white shadow-2xl md:p-9 relative">
-          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
+        <div className="mb-8 overflow-hidden rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white md:p-9 relative">
 
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between relative z-10">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/30 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF6B2C] mb-3">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF6B2C] mb-3">
                 <Database size={13} />
                 <span>Cloud Storage Architecture & Distributed Systems</span>
               </div>
@@ -269,14 +265,14 @@ return (
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="rounded-2xl border border-[#111111] bg-[#111111]/90 p-4 text-center">
+              <div className="rounded-xl border border-[#111111] bg-[#111111]/90 p-4 text-center">
                 <div className="font-mono text-2xl font-extrabold text-[#FF6B2C]">99.999999999%</div>
                 <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider mt-0.5">
                   11 Nines Durability
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#111111] bg-[#111111]/90 p-4 text-center">
+              <div className="rounded-xl border border-[#111111] bg-[#111111]/90 p-4 text-center">
                 <div className="font-mono text-2xl font-extrabold text-amber-400">12 Modules</div>
                 <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider mt-0.5">
                   Complete Syllabus
@@ -299,10 +295,10 @@ return (
                   setSelectedTopic(index);
                   window.scrollTo({ top: 300, behavior: "smooth" });
                 }}
-                className={`flex shrink-0 items-center gap-2 rounded-2xl border px-3.5 py-2 text-xs font-bold transition shadow-xs ${
+                className={`flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
                   isSelected
-                    ? "border-[#FF6B2C] bg-[#FF6B2C] text-white shadow-md shadow-orange-500/20"
-                    : "border-[#E5E5E5] bg-white text-[#555555] hover:border-orange-300 hover:bg-orange-50/50"
+                    ? "border-[#111111] bg-[#111111] text-white"
+                    : "border-[#E5E5E5] bg-white text-[#555555] hover:border-[#D4D4D8] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Icon size={14} className={isSelected ? "text-white" : "text-[#6B6B6B]"} />
@@ -317,14 +313,14 @@ return (
           {/* LEFT 8 COLS: DEEP DIVE CONTENT */}
           <div className="lg:col-span-8 flex flex-col gap-6">
             {/* TOPIC HEADER CARD */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm md:p-8">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-[#FF6B2C]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#FF6B2C]">
                     <CurrentIcon size={22} />
                   </div>
                   <div>
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-orange-600">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
                       Topic {topicNumber} • {currentTopic.category}
                     </span>
                     <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
@@ -336,7 +332,7 @@ return (
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={previousTopic}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition"
                     title="Previous Topic"
                   >
                     <ArrowLeft size={14} />
@@ -346,7 +342,7 @@ return (
                   </span>
                   <button
                     onClick={nextTopic}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition"
                     title="Next Topic"
                   >
                     <ArrowRight size={14} />
@@ -355,8 +351,8 @@ return (
               </div>
 
               {/* SUMMARY BOX */}
-              <div className="rounded-2xl border border-orange-200 bg-orange-50/60 p-4 mb-6 text-xs md:text-sm leading-relaxed text-[#111111] font-medium">
-                <span className="font-bold text-orange-900 block mb-1">Architecture Summary:</span>
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 mb-6 text-xs md:text-sm leading-relaxed text-[#111111] font-medium">
+                <span className="font-bold text-[#111111] block mb-1">Architecture Summary:</span>
                 {currentTopic.summary}
               </div>
 
@@ -368,7 +364,7 @@ return (
               </div>
 
               {/* ARCHITECTURE DIAGRAM / VISUALIZATION CONTAINER */}
-              <div className="mt-8 rounded-2xl border border-[#E5E5E5] bg-[#111111] p-5 text-white shadow-inner">
+              <div className="mt-8 rounded-xl border border-[#E5E5E5] bg-[#111111] p-5 text-white">
                 <div className="flex items-center justify-between border-b border-[#111111] pb-3 mb-4">
                   <div className="flex items-center gap-2">
                     <Workflow size={15} className="text-[#FF6B2C]" />
@@ -376,7 +372,7 @@ return (
                       Architectural Blueprint: {currentTopic.shortTitle}
                     </span>
                   </div>
-                  <span className="rounded-full bg-orange-500/20 border border-orange-500/40 px-2.5 py-0.5 font-mono text-[10px] text-orange-300">
+                  <span className="rounded-full bg-[#111111] border border-[#111111] px-2.5 py-0.5 font-mono text-[10px] text-[#6B6B6B]">
                     Live System Visual
                   </span>
                 </div>
@@ -385,7 +381,7 @@ return (
                 {currentTopic.diagramType === "storage-four-levels" && (
                   <div className="space-y-3 font-mono text-xs">
                     <div className="rounded-xl border border-[#3F3F46] bg-[#262626]/90 p-3 text-neutral-200">
-                      <div className="text-orange-400 font-bold mb-1">LEVEL 1: Application View</div>
+                      <div className="text-[#C2410C] font-bold mb-1">LEVEL 1: Application View</div>
                       <div className="text-neutral-300 text-[11px]">
                         "I need a database disk" ↔ "I need a shared media volume" ↔ "I need a petabyte object repository"
                       </div>
@@ -395,7 +391,7 @@ return (
                       <div className="rounded-xl border border-amber-500/30 bg-amber-950/30 p-2.5 text-center">
                         <div className="font-bold text-amber-300 text-xs">BLOCK STORAGE</div>
                         <div className="text-[10px] text-neutral-400 mt-1">Raw 4KB sectors • Sub-ms • Single VM</div>
-                        <div className="text-[9px] text-orange-400 font-mono mt-1">AWS EBS • Azure Disk • GCE PD</div>
+                        <div className="text-[9px] text-[#C2410C] font-mono mt-1">AWS EBS • Azure Disk • GCE PD</div>
                       </div>
                       <div className="rounded-xl border border-[#3F3F46]/30 bg-[#111111]/30 p-2.5 text-center">
                         <div className="font-bold text-neutral-300 text-xs">FILE STORAGE</div>
@@ -410,14 +406,14 @@ return (
                     </div>
                     <div className="text-center text-[#6B6B6B]">↓ powered by distributed storage engines ↓</div>
                     <div className="rounded-xl border border-[#3F3F46] bg-[#262626]/90 p-3 text-neutral-200">
-                      <div className="text-orange-400 font-bold mb-1">LEVEL 3: Distributed Storage Internals</div>
+                      <div className="text-[#C2410C] font-bold mb-1">LEVEL 3: Distributed Storage Internals</div>
                       <div className="text-neutral-300 text-[11px]">
                         Reed-Solomon Erasure Coding (RS 8+4) • 3-Way Synchronous Replication • SHA-256 Checksums • Bit-Rot Scrubbing
                       </div>
                     </div>
                     <div className="text-center text-[#6B6B6B]">↓ deployed across physical infrastructure ↓</div>
                     <div className="rounded-xl border border-[#3F3F46] bg-[#262626]/90 p-3 text-neutral-200">
-                      <div className="text-orange-400 font-bold mb-1">LEVEL 4: Physical Hardware & Geography</div>
+                      <div className="text-[#C2410C] font-bold mb-1">LEVEL 4: Physical Hardware & Geography</div>
                       <div className="text-neutral-300 text-[11px]">
                         NVMe SSDs • High-density HDDs • Terabit Leaf-Spine Fabric • 3 Availability Zones • Cross-Region Backbone
                       </div>
@@ -428,7 +424,7 @@ return (
                 {currentTopic.diagramType === "block-iops-throughput" && (
                   <div className="space-y-4 font-mono text-xs">
                     <div className="rounded-xl bg-black/60 p-4 border border-[#111111]">
-                      <div className="text-orange-400 font-bold mb-2">Throughput vs IOPS Invariant Formula:</div>
+                      <div className="text-[#C2410C] font-bold mb-2">Throughput vs IOPS Invariant Formula:</div>
                       <div className="text-neutral-200 text-sm">
                         Throughput (MB/s) = (IOPS × I/O Block Size in KB) / 1024
                       </div>
@@ -437,7 +433,7 @@ return (
                       <div className="rounded-xl border border-[#3F3F46] bg-[#262626] p-3">
                         <div className="font-bold text-amber-300 mb-1">Scenario A: Transactional OLTP Database</div>
                         <div className="text-neutral-400">Random 8 KB reads/writes</div>
-                        <div className="text-neutral-300 mt-1">10,000 IOPS × 8 KB = <span className="text-orange-400 font-bold">78.1 MB/s</span></div>
+                        <div className="text-neutral-300 mt-1">10,000 IOPS × 8 KB = <span className="text-[#C2410C] font-bold">78.1 MB/s</span></div>
                         <div className="text-[10px] text-neutral-400 mt-1">Bottleneck is IOPS limits, not throughput.</div>
                       </div>
                       <div className="rounded-xl border border-[#3F3F46] bg-[#262626] p-3">
@@ -457,13 +453,13 @@ return (
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-center text-[10px]">
                       <div className="rounded-lg bg-[#262626] border border-[#3F3F46] p-2 text-neutral-300">
-                        VM 1 (AZ-A)<br/><span className="text-orange-400">/mnt/data</span>
+                        VM 1 (AZ-A)<br/><span className="text-[#C2410C]">/mnt/data</span>
                       </div>
                       <div className="rounded-lg bg-[#262626] border border-[#3F3F46] p-2 text-neutral-300">
-                        VM 2 (AZ-B)<br/><span className="text-orange-400">/mnt/data</span>
+                        VM 2 (AZ-B)<br/><span className="text-[#C2410C]">/mnt/data</span>
                       </div>
                       <div className="rounded-lg bg-[#262626] border border-[#3F3F46] p-2 text-neutral-300">
-                        VM 3 (AZ-C)<br/><span className="text-orange-400">/mnt/data</span>
+                        VM 3 (AZ-C)<br/><span className="text-[#C2410C]">/mnt/data</span>
                       </div>
                     </div>
                     <div className="text-center text-[#6B6B6B]">↓↓ NFSv4.1 / SMB 3.0 RPCs with distributed byte-range locks ↓↓</div>
@@ -487,10 +483,10 @@ return (
                     </div>
                     <div className="grid grid-cols-2 gap-2 text-[10px]">
                       <div className="rounded-lg bg-[#262626] p-2 border border-[#3F3F46]">
-                        <span className="text-orange-400 font-bold">Multipart Upload:</span> Parallel 5MB-5GB chunk uploads with independent retries.
+                        <span className="text-[#C2410C] font-bold">Multipart Upload:</span> Parallel 5MB-5GB chunk uploads with independent retries.
                       </div>
                       <div className="rounded-lg bg-[#262626] p-2 border border-[#3F3F46]">
-                        <span className="text-orange-400 font-bold">Byte-Range Stream:</span> Fetch specific byte offsets (ideal for streaming video & Parquet).
+                        <span className="text-[#C2410C] font-bold">Byte-Range Stream:</span> Fetch specific byte offsets (ideal for streaming video & Parquet).
                       </div>
                     </div>
                   </div>
@@ -527,9 +523,9 @@ return (
                       </div>
                       <span className="text-xs text-neutral-300">Survives disk failure; dies in DC flood</span>
                     </div>
-                    <div className="rounded-lg bg-[#262626] p-2.5 border border-orange-500/40 flex justify-between items-center">
+                    <div className="rounded-lg bg-[#262626] p-2.5 border border-[#111111] flex justify-between items-center">
                       <div>
-                        <span className="text-orange-400 font-bold">ZRS / S3 Standard (Zone Redundant)</span>
+                        <span className="text-[#C2410C] font-bold">ZRS / S3 Standard (Zone Redundant)</span>
                         <div className="text-neutral-400 text-[10px]">Synchronous replication across 3 separate AZs</div>
                       </div>
                       <span className="text-xs text-emerald-300 font-bold">Survives entire datacenter destruction</span>
@@ -552,10 +548,10 @@ return (
                     </div>
                     <div className="grid grid-cols-2 gap-2 text-[10px]">
                       <div className="rounded-lg bg-[#262626] p-2 border border-[#3F3F46]">
-                        <span className="text-orange-400 font-bold">RPO (Data Loss Window):</span> Maximum allowable lost transactions measured in time (e.g., 15 mins).
+                        <span className="text-[#C2410C] font-bold">RPO (Data Loss Window):</span> Maximum allowable lost transactions measured in time (e.g., 15 mins).
                       </div>
                       <div className="rounded-lg bg-[#262626] p-2 border border-[#3F3F46]">
-                        <span className="text-orange-400 font-bold">RTO (Restore Downtime):</span> Maximum allowable clock time to bring service back online (e.g., 60 mins).
+                        <span className="text-[#C2410C] font-bold">RTO (Restore Downtime):</span> Maximum allowable clock time to bring service back online (e.g., 60 mins).
                       </div>
                     </div>
                   </div>
@@ -563,7 +559,7 @@ return (
 
                 {currentTopic.diagramType === "lifecycle-tiering-funnel" && (
                   <div className="space-y-2 font-mono text-[11px]">
-                    <div className="rounded-lg bg-orange-950/40 border border-orange-500/40 p-2 text-orange-200 flex justify-between">
+                    <div className="rounded-lg bg-[#111111] border border-[#111111] p-2 text-[#6B6B6B] flex justify-between">
                       <span>Day 0-30: S3 Standard / Blob Hot</span>
                       <span className="font-bold">~$23.00 / TB / mo</span>
                     </div>
@@ -614,7 +610,7 @@ return (
                       <thead>
                         <tr className="border-b border-[#3F3F46] text-neutral-400">
                           <th className="py-2">Category</th>
-                          <th className="py-2 text-orange-400">AWS</th>
+                          <th className="py-2 text-[#C2410C]">AWS</th>
                           <th className="py-2 text-neutral-300">Azure</th>
                           <th className="py-2 text-emerald-400">Google Cloud</th>
                         </tr>
@@ -658,7 +654,7 @@ return (
                 {currentTopic.diagramType === "interactive-storage-calculator" && (
                   <div className="space-y-4">
                     <div className="rounded-xl bg-[#262626] p-4 border border-[#3F3F46]">
-                      <div className="text-orange-400 font-mono text-xs font-bold mb-2">
+                      <div className="text-[#C2410C] font-mono text-xs font-bold mb-2">
                         Simulated Storage Workload: {storageDataTb} TB Total
                       </div>
                       <div className="grid grid-cols-2 gap-3 text-xs font-mono">
@@ -679,8 +675,8 @@ return (
                 )}
 
                 {currentTopic.diagramType === "storage-crisis-simulator" && (
-                  <div className="rounded-xl bg-[#262626] p-4 border border-orange-500/40 text-center">
-                    <div className="text-orange-400 font-mono text-xs font-bold mb-1">
+                  <div className="rounded-xl bg-[#262626] p-4 border border-[#111111] text-center">
+                    <div className="text-[#C2410C] font-mono text-xs font-bold mb-1">
                       Production Incident Simulator Active
                     </div>
                     <div className="text-neutral-300 text-xs font-mono">
@@ -691,9 +687,9 @@ return (
               </div>
 
               {/* ARCHITECTURAL DECISION CALLOUT */}
-              <div className="mt-6 rounded-2xl border border-[#D4D4D8] bg-[#F4F4F5] p-4">
+              <div className="mt-6 rounded-xl border border-[#D4D4D8] bg-[#F4F4F5] p-4">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <Lightbulb size={16} className="text-orange-600" />
+                  <Lightbulb size={16} className="text-[#C2410C]" />
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111]">
                     Lead Architect Invariant:
                   </span>
@@ -706,17 +702,17 @@ return (
               {/* INTERVIEW QUESTIONS ACCORDION */}
               <div className="mt-6 border-t border-[#E5E5E5] pt-6">
                 <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-3 flex items-center gap-2">
-                  <HelpCircle size={14} className="text-orange-600" />
+                  <HelpCircle size={14} className="text-[#C2410C]" />
                   <span>Senior Cloud Systems Interview Challenge:</span>
                 </h3>
 
                 {currentTopic.interviewQuestions.map((qa, idx) => (
-                  <div key={idx} className="rounded-2xl border border-orange-200 bg-orange-50/40 p-4">
+                  <div key={idx} className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4">
                     <div className="font-bold text-xs md:text-sm text-[#111111] mb-2 flex items-start gap-2">
-                      <span className="text-orange-600 font-mono font-black">Q:</span>
+                      <span className="text-[#C2410C] font-mono font-black">Q:</span>
                       <span>{qa.q}</span>
                     </div>
-                    <div className="text-xs md:text-sm leading-relaxed text-[#555555] pl-6 border-l-2 border-orange-400">
+                    <div className="text-xs md:text-sm leading-relaxed text-[#555555] pl-6 border-l-2 border-[#E5E5E5]">
                       <span className="font-bold text-[#111111] block mb-1">Architectural Answer:</span>
                       {qa.a}
                     </div>
@@ -734,9 +730,9 @@ return (
             </div>
 
             {/* INTERACTIVE STORAGE SELECTOR ENGINE LAB */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm md:p-8">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-8">
               <div className="flex items-center gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-white">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111111] text-white">
                   <Sliders size={20} />
                 </div>
                 <div>
@@ -758,7 +754,7 @@ return (
                   <select
                     value={selectorAccessPattern}
                     onChange={(e) => setSelectorAccessPattern(e.target.value)}
-                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-orange-500 focus:outline-none"
+                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-[#111111] focus:outline-none"
                   >
                     <option value="database">Single VM Transactional Database (OLTP)</option>
                     <option value="single-vm">Single VM OS Boot / Dedicated Volume</option>
@@ -775,7 +771,7 @@ return (
                   <select
                     value={selectorProtocol}
                     onChange={(e) => setSelectorProtocol(e.target.value)}
-                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-orange-500 focus:outline-none"
+                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-[#111111] focus:outline-none"
                   >
                     <option value="block">Raw Block Device (NVMe / iSCSI)</option>
                     <option value="nfs-posix">POSIX Hierarchical File Share (NFS / SMB)</option>
@@ -791,7 +787,7 @@ return (
                   <select
                     value={selectorLatency}
                     onChange={(e) => setSelectorLatency(e.target.value)}
-                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-orange-500 focus:outline-none"
+                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-[#111111] focus:outline-none"
                   >
                     <option value="sub-millisecond">Sub-millisecond to ~2ms (Ultra Low)</option>
                     <option value="low-millisecond">3ms - 10ms (Low Network Latency)</option>
@@ -801,14 +797,14 @@ return (
               </div>
 
               {/* RECOMMENDED OUTCOME CARD */}
-              <div className="rounded-2xl border border-orange-300 bg-gradient-to-br from-orange-50/80 via-white to-amber-50/80 p-5 shadow-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-gradient-to-br from-[#F4F4F5] via-white to-amber-50/80 p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 size={18} className="text-orange-600" />
-                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-orange-800">
+                    <CheckCircle2 size={18} className="text-[#C2410C]" />
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111]">
                       Architect Recommendation:
                     </span>
-                    <span className="rounded-full bg-orange-600 px-3 py-0.5 text-xs font-bold text-white">
+                    <span className="rounded-full bg-[#111111] px-3 py-0.5 text-xs font-bold text-white">
                       {storageRecommendation.type}
                     </span>
                   </div>
@@ -818,15 +814,15 @@ return (
                 </div>
 
                 <div className="grid gap-3 md:grid-cols-3 mb-3 text-xs font-mono">
-                  <div className="rounded-xl bg-white/90 p-2.5 border border-[#E5E5E5]">
+                  <div className="rounded-xl bg-white p-2.5 border border-[#E5E5E5]">
                     <span className="text-neutral-400 block text-[10px]">LATENCY:</span>
                     <span className="font-bold text-[#111111]">{storageRecommendation.latency}</span>
                   </div>
-                  <div className="rounded-xl bg-white/90 p-2.5 border border-[#E5E5E5]">
+                  <div className="rounded-xl bg-white p-2.5 border border-[#E5E5E5]">
                     <span className="text-neutral-400 block text-[10px]">CONCURRENCY:</span>
                     <span className="font-bold text-[#111111]">{storageRecommendation.concurrency}</span>
                   </div>
-                  <div className="rounded-xl bg-white/90 p-2.5 border border-[#E5E5E5]">
+                  <div className="rounded-xl bg-white p-2.5 border border-[#E5E5E5]">
                     <span className="text-neutral-400 block text-[10px]">PROTOCOL:</span>
                     <span className="font-bold text-[#111111]">{storageRecommendation.protocol}</span>
                   </div>
@@ -836,14 +832,14 @@ return (
                   {storageRecommendation.reason}
                 </p>
 
-                <div className="mt-3 text-[11px] font-mono text-[#6B6B6B] border-t border-orange-200/60 pt-2">
-                  <span className="font-bold text-orange-900">Cost Profile:</span> {storageRecommendation.pricing}
+                <div className="mt-3 text-[11px] font-mono text-[#6B6B6B] border-t border-[#E5E5E5] pt-2">
+                  <span className="font-bold text-[#111111]">Cost Profile:</span> {storageRecommendation.pricing}
                 </div>
               </div>
             </div>
 
             {/* INTERACTIVE STORAGE LIFECYCLE & TCO CALCULATOR */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm md:p-8">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-8">
               <div className="flex items-center gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white">
                   <DollarSign size={20} />
@@ -863,7 +859,7 @@ return (
                 <div>
                   <div className="flex justify-between text-xs font-mono mb-1">
                     <span className="font-bold text-[#555555]">Total Stored Data:</span>
-                    <span className="font-bold text-orange-600">{storageDataTb} Terabytes</span>
+                    <span className="font-bold text-[#C2410C]">{storageDataTb} Terabytes</span>
                   </div>
                   <input
                     type="range"
@@ -872,7 +868,7 @@ return (
                     step="5"
                     value={storageDataTb}
                     onChange={(e) => setStorageDataTb(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                 </div>
 
@@ -895,7 +891,7 @@ return (
                 <div>
                   <div className="flex justify-between text-xs font-mono mb-1">
                     <span className="font-bold text-[#555555]">% in Hot Standard Tier:</span>
-                    <span className="font-bold text-orange-600">{hotPct}%</span>
+                    <span className="font-bold text-[#C2410C]">{hotPct}%</span>
                   </div>
                   <input
                     type="range"
@@ -909,7 +905,7 @@ return (
                       if (val + coolPct > 100) setCoolPct(100 - val);
                       setArchivePct(Math.max(0, 100 - val - coolPct));
                     }}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                 </div>
 
@@ -937,7 +933,7 @@ return (
 
               {/* TCO COMPARISON RESULTS */}
               <div className="grid gap-4 md:grid-cols-3">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
                   <span className="text-[11px] font-mono font-bold text-[#6B6B6B] uppercase tracking-wider block mb-1">
                     All-Hot Baseline Cost:
                   </span>
@@ -947,7 +943,7 @@ return (
                   <span className="text-[10px] text-neutral-400 font-mono">If 100% kept in S3 Standard</span>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
                   <span className="text-[11px] font-mono font-bold text-[#6B6B6B] uppercase tracking-wider block mb-1">
                     Lifecycle Tiered Cost:
                   </span>
@@ -957,14 +953,14 @@ return (
                   <span className="text-[10px] text-neutral-400 font-mono">Storage + Retrieval fees</span>
                 </div>
 
-                <div className="rounded-2xl border border-orange-300 bg-orange-500 text-white p-4">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider block mb-1 text-orange-100">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] text-white p-4">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider block mb-1 text-[#6B6B6B]">
                     Net Monthly Savings:
                   </span>
                   <div className="text-2xl font-black font-mono">
                     ${costBreakdown.monthlySavings.toFixed(2)}
                   </div>
-                  <span className="text-[10px] font-mono text-orange-200">
+                  <span className="text-[10px] font-mono text-[#6B6B6B]">
                     {costBreakdown.savingsPercent}% reduction on storage bill!
                   </span>
                 </div>
@@ -972,10 +968,10 @@ return (
             </div>
 
             {/* STORAGE INCIDENT CRISIS SIMULATOR GAME */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm md:p-8">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-600 text-white shadow-md">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111111] text-white">
                     <Award size={20} />
                   </div>
                   <div>
@@ -1023,7 +1019,7 @@ return (
 
                 return (
                   <div className="space-y-4">
-                    <div className="rounded-2xl border border-red-200 bg-red-50/50 p-4">
+                    <div className="rounded-xl border border-red-200 bg-red-50/50 p-4">
                       <div className="flex items-center gap-2 font-mono text-xs font-bold text-red-800 uppercase tracking-wider mb-1">
                         <AlertTriangle size={15} />
                         <span>{scenario.title}</span>
@@ -1041,7 +1037,7 @@ return (
                     <div className="space-y-3">
                       {scenario.options.map((option) => {
                         const isSelected = answered === option.id;
-                        let btnStyle = "border-[#E5E5E5] bg-white hover:border-orange-300 hover:bg-orange-50/30 text-[#111111]";
+                        let btnStyle = "border-[#E5E5E5] bg-white hover:border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#111111]";
 
                         if (answered) {
                           if (option.isCorrect) {
@@ -1057,7 +1053,7 @@ return (
                           <button
                             key={option.id}
                             onClick={() => handleGameAnswer(scenario.id, option.id)}
-                            className={`w-full text-left rounded-2xl border p-4 text-xs md:text-sm transition-all ${btnStyle}`}
+                            className={`w-full text-left rounded-xl border p-4 text-xs md:text-sm transition-all ${btnStyle}`}
                           >
                             <div className="flex items-start gap-3">
                               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">
@@ -1088,9 +1084,9 @@ return (
           {/* RIGHT 4 COLS: SYLLABUS OUTLINE, KEY INVARIANTS, QUICK JUMP */}
           <div className="lg:col-span-4 flex flex-col gap-6">
             {/* SYLLABUS DIRECTORY CARD */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
               <div className="flex items-center gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
-                <BookOpen size={16} className="text-orange-600" />
+                <BookOpen size={16} className="text-[#C2410C]" />
                 <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111]">
                   Module 4 Topic Index
                 </h3>
@@ -1108,8 +1104,8 @@ return (
                       }}
                       className={`w-full text-left rounded-xl px-3 py-2 text-xs font-medium transition flex items-center justify-between ${
                         isSelected
-                          ? "bg-orange-500 text-white font-bold shadow-xs"
-                          : "text-[#555555] hover:bg-orange-50 hover:text-[#111111]"
+                          ? "bg-[#111111] text-white font-bold"
+                          : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                       }`}
                     >
                       <span className="truncate">{topic.shortTitle}</span>
@@ -1123,40 +1119,40 @@ return (
             </div>
 
             {/* SYSTEMS ARCHITECTURE INVARIANTS CHEAT SHEET */}
-            <div className="rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white shadow-xl">
+            <div className="rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white">
               <div className="flex items-center gap-2 border-b border-[#111111] pb-3 mb-4">
                 <ShieldCheck size={18} className="text-[#FF6B2C]" />
-                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-orange-400">
+                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                   Core Storage Invariants
                 </h3>
               </div>
 
               <div className="space-y-3 font-mono text-[11px] text-neutral-300">
                 <div className="rounded-xl bg-[#111111]/90 p-3 border border-[#111111]">
-                  <span className="text-orange-400 font-bold block mb-1">Replication ≠ Backup</span>
+                  <span className="text-[#C2410C] font-bold block mb-1">Replication ≠ Backup</span>
                   Replication duplicates corruption, rogue drops, and ransomware instantly. Use Versioning + Object Lock.
                 </div>
 
                 <div className="rounded-xl bg-[#111111]/90 p-3 border border-[#111111]">
-                  <span className="text-orange-400 font-bold block mb-1">Durability ≠ Availability</span>
+                  <span className="text-[#C2410C] font-bold block mb-1">Durability ≠ Availability</span>
                   11 Nines durability means data will never be destroyed; availability means you can reach the API right now.
                 </div>
 
                 <div className="rounded-xl bg-[#111111]/90 p-3 border border-[#111111]">
-                  <span className="text-orange-400 font-bold block mb-1">128 KB FinOps Rule</span>
+                  <span className="text-[#C2410C] font-bold block mb-1">128 KB FinOps Rule</span>
                   Never archive objects smaller than 128 KB to IA or Glacier without bundling them into Parquet/Tar archives first.
                 </div>
 
                 <div className="rounded-xl bg-[#111111]/90 p-3 border border-[#111111]">
-                  <span className="text-orange-400 font-bold block mb-1">Compliance Lock is Forever</span>
+                  <span className="text-[#C2410C] font-bold block mb-1">Compliance Lock is Forever</span>
                   S3 Object Lock in Compliance Mode cannot be bypassed by ANY user, including the AWS root account!
                 </div>
               </div>
             </div>
 
             {/* CURRICULUM ROADMAP BADGE */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm text-center">
-              <span className="inline-block rounded-full bg-orange-100 text-orange-700 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider mb-2">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 text-center">
+              <span className="inline-block rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider mb-2">
                 Cloud Architecture Track
               </span>
               <h4 className="text-sm font-bold text-[#111111]">

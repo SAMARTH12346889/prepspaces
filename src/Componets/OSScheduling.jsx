@@ -349,11 +349,11 @@ return (
       />
 
         {/* Module Header Card */}
-        <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 tracking-wide uppercase">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] tracking-wide uppercase">
                   Module 6 · Core OS Internals
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
@@ -393,7 +393,7 @@ return (
               onClick={() => setActiveTab("theory")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "theory"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -404,7 +404,7 @@ return (
               onClick={() => setActiveTab("interactive-lab")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "interactive-lab"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -415,7 +415,7 @@ return (
               onClick={() => setActiveTab("checklist")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "checklist"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -426,7 +426,7 @@ return (
               onClick={() => setActiveTab("quiz")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "quiz"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -440,39 +440,39 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-10">
             {/* Roadmap Overview */}
-            <div className="bg-[#111111] text-neutral-100 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div className="bg-[#111111] text-neutral-100 rounded-xl p-6 sm:p-8">
               <h2 className="text-xl font-bold font-serif tracking-tight text-white mb-4 flex items-center gap-2">
-                <Compass className="w-5 h-5 text-orange-400" />
+                <Compass className="w-5 h-5 text-[#C2410C]" />
                 Module Roadmap: CPU Scheduling & Performance
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 1</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 1</span>
                   <h4 className="font-semibold text-white mt-1">Scheduling Fundamentals</h4>
                   <p className="text-xs text-neutral-400 mt-1">CPU vs I/O bursts, dispatcher, scheduling criteria, preemption triggers.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 2</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 2</span>
                   <h4 className="font-semibold text-white mt-1">Scheduling Metrics</h4>
                   <p className="text-xs text-neutral-400 mt-1">Gantt charts, Turnaround (TAT), Waiting (WT), Response Time (RT), Throughput.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 3</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 3</span>
                   <h4 className="font-semibold text-white mt-1">FCFS, SJF, SRTF, Priority</h4>
                   <p className="text-xs text-neutral-400 mt-1">Convoy effect, exponential burst prediction, preemption, starvation &amp; aging.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 4</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 4</span>
                   <h4 className="font-semibold text-white mt-1">Round Robin &amp; MLFQ</h4>
                   <p className="text-xs text-neutral-400 mt-1">Time quantum tuning, Multilevel Feedback Queues, switching overhead U &asymp; q/(q+c).</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 5</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 5</span>
                   <h4 className="font-semibold text-white mt-1">Multicore &amp; Linux EEVDF</h4>
                   <p className="text-xs text-neutral-400 mt-1">Per-CPU runqueues, CPU affinity (taskset), load balancing, CFS to EEVDF.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 6 &amp; Lab</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 6 &amp; Lab</span>
                   <h4 className="font-semibold text-white mt-1">Simulator Lab</h4>
                   <p className="text-xs text-neutral-400 mt-1">Build scheduler_sim.py, benchmark batch vs interactive workloads.</p>
                 </div>
@@ -480,9 +480,9 @@ return (
             </div>
 
             {/* LESSON 1: SCHEDULING FUNDAMENTALS */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 1
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -498,7 +498,7 @@ return (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <div className="font-bold text-[#111111] text-sm flex items-center gap-1.5">
-                      <Cpu className="w-4 h-4 text-orange-600" />
+                      <Cpu className="w-4 h-4 text-[#C2410C]" />
                       CPU-Bound Workloads
                     </div>
                     <p className="text-[#555555] leading-relaxed">
@@ -559,9 +559,9 @@ return (
             </article>
 
             {/* LESSON 2: SCHEDULING METRICS & MATHEMATICAL MODEL */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 2
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -593,8 +593,8 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 bg-orange-50 border border-orange-200 rounded-xl text-xs space-y-2 text-orange-950 font-mono">
-                  <div className="font-bold text-orange-900 font-sans text-sm">Fundamental Scheduling Formulas:</div>
+                <div className="p-4 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl text-xs space-y-2 text-[#111111] font-mono">
+                  <div className="font-bold text-[#111111] font-sans text-sm">Fundamental Scheduling Formulas:</div>
                   <div>• Turnaround Time: <span className="font-bold">TAT = CT - AT</span> (Total latency in the system)</div>
                   <div>• Waiting Time:    <span className="font-bold">WT = TAT - BT</span> (Time spent waiting in ready queue)</div>
                   <div>• Response Time:   <span className="font-bold">RT = ST - AT</span> (Delay until first interactive execution)</div>
@@ -604,9 +604,9 @@ return (
             </article>
 
             {/* LESSON 3: CLASSICAL SCHEDULING ALGORITHMS */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 3
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -658,9 +658,9 @@ return (
             </article>
 
             {/* LESSON 4: ROUND ROBIN & MLFQ */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 4
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -692,7 +692,7 @@ return (
                 </div>
 
                 {/* MLFQ Section */}
-                <div className="p-4 bg-[#FFF4EE] border border-[#FFD4C0] rounded-xl space-y-2 text-xs text-[#9A3412]">
+                <div className="p-4 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-2 text-xs text-[#9A3412]">
                   <div className="font-bold text-[#9A3412] text-sm">Multilevel Feedback Queue (MLFQ)</div>
                   <p className="leading-relaxed">
                     MLFQ solves the problem of not knowing process burst times in advance by observing execution history:
@@ -707,9 +707,9 @@ return (
             </article>
 
             {/* LESSON 5: MULTICORE SCHEDULING & LINUX EEVDF */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 5
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -725,7 +725,7 @@ return (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <div className="font-bold text-[#111111] text-sm flex items-center gap-1.5">
-                      <Zap className="w-4 h-4 text-orange-600" />
+                      <Zap className="w-4 h-4 text-[#C2410C]" />
                       Per-CPU Runqueues vs Global Queues
                     </div>
                     <p className="text-[#555555] leading-relaxed">
@@ -745,7 +745,7 @@ return (
                 </div>
 
                 <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 space-y-2 text-xs font-mono">
-                  <div className="text-orange-400 font-bold font-sans">Linux Kernel Evolution: CFS to EEVDF (Linux 6.6+)</div>
+                  <div className="text-[#C2410C] font-bold font-sans">Linux Kernel Evolution: CFS to EEVDF (Linux 6.6+)</div>
                   <p className="text-neutral-300 font-sans leading-relaxed">
                     The historical <strong>Completely Fair Scheduler (CFS)</strong> tracked virtual runtime (<code className="font-mono text-amber-300">vruntime</code>) on a red-black tree to ensure equitable CPU time distribution. Starting in Linux 6.6, Linux adopted <strong>EEVDF (Earliest Eligible Virtual Deadline First)</strong>, which pairs fairness with <em>latency deadlines</em>, granting immediate slices to latency-sensitive audio and UI threads without requiring heuristic latency hacks.
                   </p>
@@ -754,9 +754,9 @@ return (
             </article>
 
             {/* UNIVERSITY REFERENCES */}
-            <section className="bg-[#F4F4F5] border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 space-y-4">
+            <section className="bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-4">
               <h3 className="font-serif font-bold text-[#111111] text-lg flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-orange-600" />
+                <Sparkles className="w-5 h-5 text-[#C2410C]" />
                 University &amp; Kernel Research Standards
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -784,11 +784,11 @@ return (
         {/* TAB 2: INTERACTIVE GANTT SIMULATOR & WORKBENCH */}
         {activeTab === "interactive-lab" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
                   <h3 className="text-xl font-bold font-serif text-[#111111] flex items-center gap-2">
-                    <BarChart2 className="w-5 h-5 text-orange-600" />
+                    <BarChart2 className="w-5 h-5 text-[#C2410C]" />
                     Interactive CPU Scheduling Simulator &amp; Gantt Visualizer
                   </h3>
                   <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -812,7 +812,7 @@ return (
                     onClick={() => setSelectedAlgorithm(algo.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border ${
                       selectedAlgorithm === algo.id
-                        ? "bg-orange-600 text-white border-orange-700 shadow-sm"
+                        ? "bg-[#111111] text-white border-[#111111]"
                         : "bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
@@ -823,9 +823,9 @@ return (
 
               {/* Round Robin Controls */}
               {selectedAlgorithm === "RR" && (
-                <div className="p-4 bg-orange-50/60 border border-orange-200 rounded-xl flex items-center gap-4 text-xs">
-                  <div className="font-bold text-orange-950 flex items-center gap-1.5">
-                    <Timer className="w-4 h-4 text-orange-600" />
+                <div className="p-4 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl flex items-center gap-4 text-xs">
+                  <div className="font-bold text-[#111111] flex items-center gap-1.5">
+                    <Timer className="w-4 h-4 text-[#C2410C]" />
                     Round Robin Time Quantum ($q$):
                   </div>
                   <div className="flex items-center gap-2">
@@ -835,7 +835,7 @@ return (
                         onClick={() => setRrQuantum(q)}
                         className={`px-3 py-1 rounded font-mono font-bold text-xs transition border ${
                           rrQuantum === q
-                            ? "bg-orange-600 text-white border-orange-700"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#D4D4D8] hover:bg-[#FAFAFA]"
                         }`}
                       >
@@ -853,7 +853,7 @@ return (
               <div className="space-y-2">
                 <div className="text-xs font-bold text-[#555555] uppercase tracking-wide flex justify-between">
                   <span>Gantt Execution Timeline (Total Duration: {simulationResults.totalTime} Time Units)</span>
-                  <span className="font-mono text-orange-600">Throughput: {simulationResults.throughput} jobs/unit</span>
+                  <span className="font-mono text-[#C2410C]">Throughput: {simulationResults.throughput} jobs/unit</span>
                 </div>
 
                 <div className="overflow-x-auto p-1 bg-[#F4F4F5] rounded-xl border border-[#D4D4D8]">
@@ -904,7 +904,7 @@ return (
                         <td className="py-2 px-3">{j.priority}</td>
                         <td className="py-2 px-3 text-[#111111]">{j.firstStart ?? "—"}</td>
                         <td className="py-2 px-3 font-bold text-[#111111]">{j.completion ?? "—"}</td>
-                        <td className="py-2 px-3 font-bold text-orange-700">{j.turnaround}</td>
+                        <td className="py-2 px-3 font-bold text-[#C2410C]">{j.turnaround}</td>
                         <td className="py-2 px-3">{j.waiting}</td>
                         <td className="py-2 px-3 text-emerald-700 font-bold">{j.response}</td>
                       </tr>
@@ -912,7 +912,7 @@ return (
                     {/* Averages Row */}
                     <tr className="bg-[#F4F4F5]/80 font-bold text-[#111111] font-sans">
                       <td colSpan={6} className="py-2.5 px-3 text-right">Workload Averages:</td>
-                      <td className="py-2.5 px-3 font-mono text-orange-700">{simulationResults.avgTAT.toFixed(2)}</td>
+                      <td className="py-2.5 px-3 font-mono text-[#C2410C]">{simulationResults.avgTAT.toFixed(2)}</td>
                       <td className="py-2.5 px-3 font-mono text-[#111111]">{simulationResults.avgWT.toFixed(2)}</td>
                       <td className="py-2.5 px-3 font-mono text-emerald-700">{simulationResults.avgRT.toFixed(2)}</td>
                     </tr>
@@ -924,7 +924,7 @@ return (
               <div className="pt-4 border-t border-[#E5E5E5] space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="text-xs font-bold text-[#111111] uppercase tracking-wide flex items-center gap-2">
-                    <Terminal className="w-4 h-4 text-orange-600" />
+                    <Terminal className="w-4 h-4 text-[#C2410C]" />
                     Simulated Python CLI Execution (<code className="font-mono">scheduler_sim.py</code>)
                   </div>
                   <button
@@ -935,7 +935,7 @@ return (
                   </button>
                 </div>
 
-                <div className="bg-[#111111] text-neutral-100 rounded-xl p-4 sm:p-6 font-mono text-xs shadow-inner min-h-[280px] max-h-[440px] overflow-y-auto space-y-4">
+                <div className="bg-[#111111] text-neutral-100 rounded-xl p-4 sm:p-6 font-mono text-xs min-h-[280px] max-h-[440px] overflow-y-auto space-y-4">
                   <div className="text-neutral-400 text-[11px] pb-2 border-b border-[#111111] flex justify-between">
                     <span>engineer@prepspaces:~/cpu-scheduling-lab$</span>
                     <span>Python 3.12 · scheduler_sim.py</span>
@@ -943,7 +943,7 @@ return (
 
                   {terminalHistory.map((item, idx) => (
                     <div key={idx} className="space-y-1">
-                      <div className="flex items-center gap-2 text-orange-400 font-bold">
+                      <div className="flex items-center gap-2 text-[#C2410C] font-bold">
                         <span className="text-emerald-400">user@prepspaces:~$</span>
                         <span>{item.cmd}</span>
                       </div>
@@ -981,7 +981,7 @@ return (
                     />
                     <button
                       type="submit"
-                      className="px-3 py-1 bg-orange-600 hover:bg-orange-500 text-white rounded text-[11px] font-sans font-semibold transition"
+                      className="px-3 py-1 bg-[#111111] hover:bg-[#27272A] text-white rounded text-[11px] font-sans font-semibold transition"
                     >
                       Run
                     </button>
@@ -994,7 +994,7 @@ return (
 
         {/* TAB 3: CAPSTONE CHECKLIST */}
         {activeTab === "checklist" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
                 <h3 className="text-xl font-bold font-serif text-[#111111]">
@@ -1005,7 +1005,7 @@ return (
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-xs font-bold font-mono px-3 py-1 rounded-full bg-orange-100 text-orange-800">
+                <span className="text-xs font-bold font-mono px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555]">
                   {completedChecklistCount} of 7 Completed ({Math.round((completedChecklistCount / 7) * 100)}%)
                 </span>
                 <button
@@ -1086,7 +1086,7 @@ Timestamp: ${new Date().toISOString()}`;
                       type="checkbox"
                       checked={checklist[item.key]}
                       onChange={() => {}}
-                      className="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 cursor-pointer"
+                      className="rounded text-[#C2410C] focus:ring-[#111111]/15 w-4 h-4 cursor-pointer"
                     />
                   </div>
                   <div>
@@ -1105,7 +1105,7 @@ Timestamp: ${new Date().toISOString()}`;
 
         {/* TAB 4: KNOWLEDGE ASSESSMENT */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
                 <h3 className="text-xl font-bold font-serif text-[#111111]">
@@ -1117,7 +1117,7 @@ Timestamp: ${new Date().toISOString()}`;
               </div>
               {quizSubmitted && (
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold font-mono px-3 py-1.5 rounded-full bg-orange-100 text-orange-800">
+                  <span className="text-sm font-bold font-mono px-3 py-1.5 rounded-full bg-[#F4F4F5] text-[#555555]">
                     Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)
                   </span>
                   <button
@@ -1164,7 +1164,7 @@ Timestamp: ${new Date().toISOString()}`;
                             btnStyle = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                           }
                         } else if (selectedOpt === optIdx) {
-                          btnStyle = "bg-orange-100 border-orange-400 text-orange-950 font-bold";
+                          btnStyle = "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold";
                         }
 
                         return (
@@ -1199,9 +1199,9 @@ Timestamp: ${new Date().toISOString()}`;
                 <button
                   onClick={handleQuizSubmit}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className={`px-6 py-2.5 rounded-xl font-semibold text-xs tracking-wide transition shadow-sm ${
+                  className={`px-6 py-2.5 rounded-xl font-semibold text-xs tracking-wide transition ${
                     Object.keys(quizAnswers).length === quizQuestions.length
-                      ? "bg-orange-600 hover:bg-orange-500 text-white cursor-pointer"
+                      ? "bg-[#111111] hover:bg-[#27272A] text-white cursor-pointer"
                       : "bg-[#D4D4D8] text-[#6B6B6B] cursor-not-allowed"
                   }`}
                 >
@@ -1215,7 +1215,7 @@ Timestamp: ${new Date().toISOString()}`;
         )}
 
         {/* Footer Navigation Bar */}
-        <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/processes")}
             className="flex items-center gap-2 text-xs font-semibold text-[#555555] hover:text-[#111111] transition"
@@ -1230,7 +1230,7 @@ Timestamp: ${new Date().toISOString()}`;
 
           <button
             onClick={() => navigate("/learning/os/threads")}
-            className="flex items-center gap-2 text-xs font-semibold text-orange-600 hover:text-orange-700 transition"
+            className="flex items-center gap-2 text-xs font-semibold text-[#C2410C] hover:text-[#C2410C] transition"
           >
             Next: Module 7 (Threads &amp; Multithreading)
             <ArrowRight className="w-4 h-4" />

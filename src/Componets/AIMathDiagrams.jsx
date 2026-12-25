@@ -37,10 +37,10 @@ export function VectorCosineSimilarityTool() {
   const by = cy - vecB.y * scale;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+          <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
             Linear Algebra Simulator 01
           </span>
           <h3 className="text-base font-bold text-[#111111]">
@@ -48,7 +48,7 @@ export function VectorCosineSimilarityTool() {
           </h3>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono bg-orange-50 text-orange-800 px-3 py-1 rounded-full border border-orange-200 font-bold">
+          <span className="text-xs font-mono bg-[#F4F4F5] text-[#555555] px-3 py-1 rounded-full border border-[#E5E5E5] font-bold">
             cos(&theta;) = {metrics.cosSim} ({metrics.angleDeg}&deg;)
           </span>
         </div>
@@ -92,8 +92,8 @@ export function VectorCosineSimilarityTool() {
             </defs>
           </svg>
           <div className="flex items-center gap-4 text-xs font-mono mt-2">
-            <span className="flex items-center gap-1.5 text-orange-600 font-bold">
-              <span className="w-2.5 h-2.5 rounded-full bg-orange-600 inline-block" /> Vector A
+            <span className="flex items-center gap-1.5 text-[#C2410C] font-bold">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#111111] inline-block" /> Vector A
             </span>
             <span className="flex items-center gap-1.5 text-[#111111] font-bold">
               <span className="w-2.5 h-2.5 rounded-full bg-[#262626] inline-block" /> Vector B
@@ -106,7 +106,7 @@ export function VectorCosineSimilarityTool() {
           <div className="space-y-3">
             <div>
               <div className="flex justify-between text-xs font-mono mb-1">
-                <span className="text-orange-700 font-bold">Vector A: X = {vecA.x}, Y = {vecA.y}</span>
+                <span className="text-[#C2410C] font-bold">Vector A: X = {vecA.x}, Y = {vecA.y}</span>
                 <span className="text-neutral-400">||A|| = {metrics.magA}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -117,7 +117,7 @@ export function VectorCosineSimilarityTool() {
                   step="1"
                   value={vecA.x}
                   onChange={(e) => setVecA((prev) => ({ ...prev, x: parseFloat(e.target.value) }))}
-                  className="w-full accent-orange-600 cursor-pointer"
+                  className="w-full accent-[#111111] cursor-pointer"
                 />
                 <input
                   type="range"
@@ -126,7 +126,7 @@ export function VectorCosineSimilarityTool() {
                   step="1"
                   value={vecA.y}
                   onChange={(e) => setVecA((prev) => ({ ...prev, y: parseFloat(e.target.value) }))}
-                  className="w-full accent-orange-600 cursor-pointer"
+                  className="w-full accent-[#111111] cursor-pointer"
                 />
               </div>
             </div>
@@ -207,9 +207,9 @@ export function MatrixLayerDimensionTool() {
   }, [batchSize, inFeatures, outFeatures]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-        <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+        <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
           Linear Algebra Simulator 02
         </span>
         <h3 className="text-base font-bold text-[#111111]">
@@ -232,7 +232,7 @@ export function MatrixLayerDimensionTool() {
             step="1"
             value={batchSize}
             onChange={(e) => setBatchSize(parseInt(e.target.value))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
         </div>
         <div>
@@ -246,7 +246,7 @@ export function MatrixLayerDimensionTool() {
             step="64"
             value={inFeatures}
             onChange={(e) => setInFeatures(parseInt(e.target.value))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
         </div>
         <div>
@@ -260,7 +260,7 @@ export function MatrixLayerDimensionTool() {
             step="64"
             value={outFeatures}
             onChange={(e) => setOutFeatures(parseInt(e.target.value))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
         </div>
       </div>
@@ -274,7 +274,7 @@ export function MatrixLayerDimensionTool() {
         <span className="text-neutral-400 font-bold">&times;</span>
         <div className="p-2 rounded bg-white border border-[#E5E5E5]">
           <span className="text-neutral-400 block text-[10px]">Weights W</span>
-          <strong className="text-orange-600 font-bold">({inFeatures} &times; {outFeatures})</strong>
+          <strong className="text-[#C2410C] font-bold">({inFeatures} &times; {outFeatures})</strong>
         </div>
         <span className="text-neutral-400 font-bold">+</span>
         <div className="p-2 rounded bg-white border border-[#E5E5E5]">
@@ -299,7 +299,7 @@ export function MatrixLayerDimensionTool() {
         </div>
         <div className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
           <span className="text-[10px] text-neutral-400 font-mono block">Total Parameters</span>
-          <strong className="text-sm font-mono text-orange-600">{stats.totalParams}</strong>
+          <strong className="text-sm font-mono text-[#C2410C]">{stats.totalParams}</strong>
         </div>
         <div className="p-2.5 rounded-xl bg-white border border-[#E5E5E5]">
           <span className="text-[10px] text-neutral-400 font-mono block">Compute Workload</span>
@@ -343,9 +343,9 @@ export function DerivativeTangentVisualizer() {
   const svgY2 = cy - tanY2 * scaleY;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-        <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+        <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
           Calculus Simulator 03
         </span>
         <h3 className="text-base font-bold text-[#111111]">
@@ -398,14 +398,14 @@ export function DerivativeTangentVisualizer() {
               step="0.05"
               value={xVal}
               onChange={(e) => setXVal(parseFloat(e.target.value))}
-              className="w-full accent-orange-600 cursor-pointer"
+              className="w-full accent-[#111111] cursor-pointer"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
               <span className="text-[10px] text-neutral-400 font-mono block">Analytical Derivative f&apos;(x) = 2x</span>
-              <strong className="text-base font-mono text-orange-600">{analyticalSlope.toFixed(4)}</strong>
+              <strong className="text-base font-mono text-[#C2410C]">{analyticalSlope.toFixed(4)}</strong>
             </div>
             <div className="p-3 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
               <span className="text-[10px] text-neutral-400 font-mono block">Numerical Secant (h = {hStep})</span>
@@ -447,10 +447,10 @@ export function GradientDescentSimulator() {
   const isDiverged = Math.abs(finalState.w) > 20;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+          <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
             Optimization Simulator 04
           </span>
           <h3 className="text-base font-bold text-[#111111]">
@@ -476,7 +476,7 @@ export function GradientDescentSimulator() {
             step="0.02"
             value={lr}
             onChange={(e) => setLr(parseFloat(e.target.value))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
         </div>
         <div>
@@ -490,7 +490,7 @@ export function GradientDescentSimulator() {
             step="0.5"
             value={initialW}
             onChange={(e) => setInitialW(parseFloat(e.target.value))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
         </div>
         <div>
@@ -504,7 +504,7 @@ export function GradientDescentSimulator() {
             step="1"
             value={stepCount}
             onChange={(e) => setStepCount(parseInt(e.target.value))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
         </div>
       </div>
@@ -520,7 +520,7 @@ export function GradientDescentSimulator() {
           <div key={pt.step} className="grid grid-cols-3 py-0.5 text-[#555555] border-b border-[#E5E5E5] last:border-0">
             <span>Step {pt.step}</span>
             <span className="font-bold text-[#111111]">{pt.w.toFixed(4)}</span>
-            <span className="text-orange-600">{pt.loss.toFixed(6)}</span>
+            <span className="text-[#C2410C]">{pt.loss.toFixed(6)}</span>
           </div>
         ))}
       </div>
@@ -570,9 +570,9 @@ export function CentralLimitTheoremSimulator() {
   const maxBin = Math.max(...bins, 1);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-        <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+        <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
           Probability &amp; Statistics Simulator 05
         </span>
         <h3 className="text-base font-bold text-[#111111]">
@@ -595,7 +595,7 @@ export function CentralLimitTheoremSimulator() {
           step="2"
           value={sampleSize}
           onChange={(e) => setSampleSize(parseInt(e.target.value))}
-          className="w-full accent-orange-600 cursor-pointer"
+          className="w-full accent-[#111111] cursor-pointer"
         />
       </div>
 
@@ -609,7 +609,7 @@ export function CentralLimitTheoremSimulator() {
                 <span className="text-[9px] font-mono text-neutral-400">{count}</span>
                 <div
                   style={{ height: `${heightPct}%` }}
-                  className="w-full bg-orange-600/80 hover:bg-orange-600 transition-all rounded-t"
+                  className="w-full bg-[#111111] hover:bg-[#111111] transition-all rounded-t"
                 />
               </div>
             );

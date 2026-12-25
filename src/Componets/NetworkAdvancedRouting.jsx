@@ -397,11 +397,11 @@ return (
         <ModuleNav track="networks" currentModuleId="advanced-routing" />
 
         {/* Course Header Banner */}
-        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-6">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] mb-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   MODULE 22 &bull; ADVANCED NETWORKING
                 </span>
                 <span className="text-xs font-mono text-[#555555] bg-[#F4F4F5] px-2.5 py-1 rounded-md">
@@ -440,7 +440,7 @@ return (
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     isActive
-                      ? "bg-[#111111] text-white shadow-sm"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
@@ -456,9 +456,9 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-6">
             {/* 22.1 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   1
                 </div>
                 <div>
@@ -474,7 +474,7 @@ return (
                   At Layer 3, every forwarding decision hinges on <strong>Longest-Prefix Match (LPM)</strong>. When multiple routes exist in the forwarding table for a destination IP, the router always selects the route with the most specific subnet mask (the largest prefix length, e.g., <code>/28</code> over <code>/24</code>, and <code>/24</code> over <code>/16</code>), regardless of the administrative distance or protocol metric of the competing routes.
                 </p>
 
-                <div className="bg-[#FAFAFA] rounded-2xl p-4 border border-[#E5E5E5]">
+                <div className="bg-[#FAFAFA] rounded-xl p-4 border border-[#E5E5E5]">
                   <h4 className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider mb-2">
                     LPM Algorithmic Forwarding Architecture:
                   </h4>
@@ -494,9 +494,9 @@ return (
             </div>
 
             {/* 22.2 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   2
                 </div>
                 <div>
@@ -513,7 +513,7 @@ return (
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-[#FAFAFA] rounded-2xl p-4 border border-[#E5E5E5]">
+                  <div className="bg-[#FAFAFA] rounded-xl p-4 border border-[#E5E5E5]">
                     <h4 className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider mb-2">
                       eBGP vs iBGP Rules:
                     </h4>
@@ -524,7 +524,7 @@ return (
                     </ul>
                   </div>
 
-                  <div className="bg-[#FAFAFA] rounded-2xl p-4 border border-[#E5E5E5]">
+                  <div className="bg-[#FAFAFA] rounded-xl p-4 border border-[#E5E5E5]">
                     <h4 className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider mb-2">
                       Core BGP Path Attributes:
                     </h4>
@@ -537,7 +537,7 @@ return (
                   </div>
                 </div>
 
-                <div className="bg-orange-50/50 rounded-2xl p-4 border border-orange-200">
+                <div className="bg-[#F4F4F5] rounded-xl p-4 border border-[#E5E5E5]">
                   <h4 className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider mb-1">
                     RPKI Route Origin Validation (ROV):
                   </h4>
@@ -549,9 +549,9 @@ return (
             </div>
 
             {/* 22.3 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   3
                 </div>
                 <div>
@@ -585,9 +585,9 @@ return (
             </div>
 
             {/* 22.4 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   4
                 </div>
                 <div>
@@ -603,7 +603,7 @@ return (
                   When enterprises bridge OSPF and BGP (or EIGRP/IS-IS) across multiple redundant boundary routers (ASBRs), <strong>mutual route redistribution</strong> can lead to sub-optimal routing and routing loops.
                 </p>
 
-                <div className="bg-[#FAFAFA] rounded-2xl p-4 border border-[#E5E5E5] space-y-2">
+                <div className="bg-[#FAFAFA] rounded-xl p-4 border border-[#E5E5E5] space-y-2">
                   <h4 className="text-xs font-mono font-bold text-[#111111] uppercase">Redistribution Hazards &amp; Defense:</h4>
                   <p className="text-xs text-[#555555]">
                     <strong>Administrative Distance Inversion:</strong> OSPF has AD 110. eBGP has AD 20. iBGP has AD 200. If an OSPF route is redistributed into BGP and re-enters the OSPF domain from another router with a higher preference, traffic may bounce indefinitely.
@@ -616,9 +616,9 @@ return (
             </div>
 
             {/* 22.5 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   5
                 </div>
                 <div>
@@ -634,18 +634,18 @@ return (
                   Under sustained load, router interfaces accumulate packets in hardware/software buffers. Little&apos;s Law dictates that queue depth directly translates to latency:
                 </p>
 
-                <div className="bg-[#111111] text-neutral-100 font-mono text-xs p-4 rounded-2xl">
+                <div className="bg-[#111111] text-neutral-100 font-mono text-xs p-4 rounded-xl">
                   L = &lambda; &times; W &nbsp;&nbsp;|&nbsp;&nbsp; Serialization Delay: t_ser = L / C &nbsp;&nbsp;|&nbsp;&nbsp; Queue Delay: t_q = Buffer_depth_bits / Link_bps
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-[#FAFAFA] rounded-2xl p-4 border border-[#E5E5E5]">
+                  <div className="bg-[#FAFAFA] rounded-xl p-4 border border-[#E5E5E5]">
                     <h4 className="text-xs font-mono font-bold text-[#111111] uppercase mb-1">Bufferbloat Hazard:</h4>
                     <p className="text-xs text-[#555555]">
                       Cheap RAM led router manufacturers to install megabyte-scale DropTail FIFO buffers. When buffers fill under sustained uploads, latency jumps from 20ms to 800ms+, causing VoIP drops, SSH stutter, and gaming disconnects without dropping a single packet.
                     </p>
                   </div>
-                  <div className="bg-[#FAFAFA] rounded-2xl p-4 border border-[#E5E5E5]">
+                  <div className="bg-[#FAFAFA] rounded-xl p-4 border border-[#E5E5E5]">
                     <h4 className="text-xs font-mono font-bold text-[#111111] uppercase mb-1">Active Queue Management (AQM):</h4>
                     <p className="text-xs text-[#555555]">
                       Algorithms like <strong>CoDel (Controlled Delay)</strong> and <strong>FQ-CoDel</strong> measure how long packets sit at the head of the queue. If sojourn time exceeds 5ms for an extended period, AQM intentionally drops or ECN-marks packets to trigger TCP backoff before buffers bloat.
@@ -656,9 +656,9 @@ return (
             </div>
 
             {/* 22.6 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   6
                 </div>
                 <div>
@@ -675,7 +675,7 @@ return (
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+                  <div className="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
                     <h4 className="text-xs font-mono font-bold text-amber-900 uppercase mb-1">PMTUD Black Holes (RFC 1191):</h4>
                     <p className="text-xs text-[#555555]">
                       When a client sets DF=1 and sends a 1500-byte packet into a 1400-byte tunnel (WireGuard, GRE, IPsec), the router drops it and emits an ICMP Type 3 Code 4 (&quot;Fragmentation Needed&quot;). If a firewall blocks this ICMP packet, the sender hangs forever.
@@ -684,7 +684,7 @@ return (
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-red-50/60 border border-red-200">
+                  <div className="p-4 rounded-xl bg-red-50/60 border border-red-200">
                     <h4 className="text-xs font-mono font-bold text-red-900 uppercase mb-1">Asymmetric Routing Across Firewalls:</h4>
                     <p className="text-xs text-[#555555]">
                       If outbound packets leave via Router/Firewall A (ISP 1) and return via Router/Firewall B (ISP 2), Firewall B sees a SYN-ACK without an initial SYN. It rejects the packet as <code>INVALID_STATE</code>.
@@ -697,9 +697,9 @@ return (
             </div>
 
             {/* 22.7 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   7
                 </div>
                 <div>
@@ -715,7 +715,7 @@ return (
                   Accurate performance benchmarking requires distinguishing between propagation delay, transmission serialization delay, and control-plane rate limiting.
                 </p>
 
-                <div className="bg-[#FAFAFA] rounded-2xl p-4 border border-[#E5E5E5] space-y-2">
+                <div className="bg-[#FAFAFA] rounded-xl p-4 border border-[#E5E5E5] space-y-2">
                   <h4 className="text-xs font-mono font-bold text-[#111111] uppercase">Bandwidth-Delay Product (BDP) Formula:</h4>
                   <p className="text-xs text-[#555555]">
                     <code>BDP (bytes) = Bandwidth (bits/sec) &times; RTT (sec) / 8</code>. For a 10 Gbps transatlantic link with 80ms RTT: <code>BDP = 10,000,000,000 &times; 0.08 / 8 = 100,000,000 bytes (~100 MB)</code>.
@@ -726,9 +726,9 @@ return (
             </div>
 
             {/* 22.8 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   8
                 </div>
                 <div>
@@ -765,9 +765,9 @@ return (
             </div>
 
             {/* 22.9 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   9
                 </div>
                 <div>
@@ -783,7 +783,7 @@ return (
                   Reliability engineering shifts organizations from reactive fire-fighting to systematic prevention. A blameless post-mortem assumes that human operators make honest mistakes given the tools and information available.
                 </p>
 
-                <div className="bg-[#FAFAFA] rounded-2xl p-4 border border-[#E5E5E5] space-y-2">
+                <div className="bg-[#FAFAFA] rounded-xl p-4 border border-[#E5E5E5] space-y-2">
                   <h4 className="text-xs font-mono font-bold text-[#111111] uppercase">Core SRE Reliability Equations:</h4>
                   <ul className="text-xs space-y-1 text-[#555555] list-disc list-inside">
                     <li><strong>Availability (A):</strong> A = [Uptime / (Uptime + Downtime)] &times; 100%</li>
@@ -796,9 +796,9 @@ return (
             </div>
 
             {/* 22.10 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   10
                 </div>
                 <div>
@@ -861,10 +861,10 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* SIMULATOR 1: BGP Policy Engine */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 1
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -874,14 +874,14 @@ return (
                     Tune LOCAL_PREF, AS_PATH prepends, MED, and RPKI status to evaluate the RFC 4271 BGP decision tree live.
                   </p>
                 </div>
-                <div className="p-3 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="p-3 rounded-xl bg-[#111111] text-white font-mono text-xs">
                   Winner: <span className="font-bold text-emerald-400">{bgpEvaluation.winner}</span>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* ISP 1 Controls */}
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center justify-between">
                     <h4 className="font-bold text-sm text-[#111111]">ISP 1 (AS 65001)</h4>
                     <span className="text-[11px] font-mono bg-[#F4F4F5] text-[#111111] px-2 py-0.5 rounded">eBGP Peer 1</span>
@@ -946,10 +946,10 @@ return (
                 </div>
 
                 {/* ISP 2 Controls */}
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center justify-between">
                     <h4 className="font-bold text-sm text-[#111111]">ISP 2 (AS 65002)</h4>
-                    <span className="text-[11px] font-mono bg-[#FFF4EE] text-[#C2410C] px-2 py-0.5 rounded">eBGP Peer 2</span>
+                    <span className="text-[11px] font-mono bg-[#F4F4F5] text-[#C2410C] px-2 py-0.5 rounded">eBGP Peer 2</span>
                   </div>
 
                   <div>
@@ -1012,17 +1012,17 @@ return (
               </div>
 
               {/* Live Decision Evaluator */}
-              <div className="bg-[#111111] rounded-2xl p-4 text-neutral-200 font-mono text-xs">
-                <span className="text-orange-400 font-bold">DECISION TREE RESULT:</span>
+              <div className="bg-[#111111] rounded-xl p-4 text-neutral-200 font-mono text-xs">
+                <span className="text-[#C2410C] font-bold">DECISION TREE RESULT:</span>
                 <p className="mt-1 text-white">{bgpEvaluation.reason}</p>
               </div>
             </div>
 
             {/* SIMULATOR 2: OSPF Dijkstra SPF */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 2
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1032,7 +1032,7 @@ return (
                     Adjust link metrics and inject line card cuts to visualize SPF graph re-calculation across Area 0.
                   </p>
                 </div>
-                <div className="p-3 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="p-3 rounded-xl bg-[#111111] text-white font-mono text-xs">
                   Active Shortest Path Cost: <span className="text-emerald-400 font-bold">{ospfDijkstra.cost === Infinity ? "Infinity" : ospfDijkstra.cost}</span>
                 </div>
               </div>
@@ -1142,8 +1142,8 @@ return (
               </div>
 
               {/* Topology Path Result */}
-              <div className="bg-[#111111] p-4 rounded-2xl text-neutral-200 font-mono text-xs flex flex-wrap items-center justify-between gap-3">
-                <span className="text-orange-400 font-bold">SPF COMPUTED ROUTE:</span>
+              <div className="bg-[#111111] p-4 rounded-xl text-neutral-200 font-mono text-xs flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[#C2410C] font-bold">SPF COMPUTED ROUTE:</span>
                 <span className="text-white bg-[#262626] px-3 py-1 rounded-lg border border-[#3F3F46]">
                   {ospfDijkstra.best}
                 </span>
@@ -1151,10 +1151,10 @@ return (
             </div>
 
             {/* SIMULATOR 3: PMTUD & Black Hole Engine */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 3
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1170,7 +1170,7 @@ return (
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                   <div>
                     <label className="text-xs font-mono text-[#555555] flex justify-between">
                       <span>Outbound IP Packet Size:</span>
@@ -1204,7 +1204,7 @@ return (
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#E5E5E5]">
                     <div>
                       <div className="text-xs font-bold text-[#111111]">Block ICMP Type 3 Code 4</div>
@@ -1233,17 +1233,17 @@ return (
                 </div>
               </div>
 
-              <div className="bg-[#111111] rounded-2xl p-4 text-neutral-200 font-mono text-xs">
-                <span className="text-orange-400 font-bold">PMTUD DIAGNOSIS:</span>
+              <div className="bg-[#111111] rounded-xl p-4 text-neutral-200 font-mono text-xs">
+                <span className="text-[#C2410C] font-bold">PMTUD DIAGNOSIS:</span>
                 <p className="mt-1 text-white">{pmtuStatus.desc}</p>
               </div>
             </div>
 
             {/* SIMULATOR 4: Asymmetric Routing Sandbox */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 4
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1255,7 +1255,7 @@ return (
                 </div>
                 <button
                   onClick={simulateTcpHandshake}
-                  className="px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-orange-700 transition cursor-pointer flex items-center gap-2"
+                  className="px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#27272A] transition cursor-pointer flex items-center gap-2"
                 >
                   <Play size={14} />
                   <span>Send TCP Handshake Probe</span>
@@ -1291,8 +1291,8 @@ return (
               </div>
 
               {/* State Visualization */}
-              <div className="p-4 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-300 space-y-2">
-                <div className="text-orange-400 font-bold">STATE TABLE REPLICATION LOG:</div>
+              <div className="p-4 rounded-xl bg-[#111111] font-mono text-xs text-neutral-300 space-y-2">
+                <div className="text-[#C2410C] font-bold">STATE TABLE REPLICATION LOG:</div>
                 <div className="text-[11px]">
                   Flow: Client (10.0.1.5) &rarr; Server (203.0.113.80:443) via FW-A | Return Server &rarr; Client via FW-B
                 </div>
@@ -1316,10 +1316,10 @@ return (
             </div>
 
             {/* SIMULATOR 5: Bufferbloat & BDP Calculator */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 5
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1400,12 +1400,12 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 font-mono text-xs">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 font-mono text-xs">
                   <div className="text-[#555555]">Theoretical BDP:</div>
                   <div className="text-base font-bold text-[#111111]">{bufferMetrics.bdpKb} KB ({bufferMetrics.bdpBytes.toLocaleString()} Bytes)</div>
 
                   <div className="pt-2 text-[#555555]">Queueing Delay:</div>
-                  <div className="text-base font-bold text-orange-600">+{bufferMetrics.queueDelayMs} ms</div>
+                  <div className="text-base font-bold text-[#C2410C]">+{bufferMetrics.queueDelayMs} ms</div>
 
                   <div className="pt-2 text-[#555555]">Total Latency Under Load:</div>
                   <div className="text-lg font-bold text-[#111111]">{bufferMetrics.totalRttMs} ms ({bufferMetrics.bloatMultiplier}&times; base)</div>
@@ -1417,10 +1417,10 @@ return (
 
         {/* TAB 3: HANDS-ON LAB 22.1 */}
         {activeTab === "lab" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   PRACTICAL LAB 22.1
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1493,7 +1493,7 @@ return (
                 return (
                   <div
                     key={item.id}
-                    className={`p-5 rounded-2xl border transition ${
+                    className={`p-5 rounded-xl border transition ${
                       isDone ? "bg-emerald-50/50 border-emerald-200" : "bg-[#FAFAFA] border-[#E5E5E5]"
                     }`}
                   >
@@ -1530,10 +1530,10 @@ return (
 
         {/* TAB 4: EVALUATED QUIZ */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   EVALUATED ASSESSMENT
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1565,7 +1565,7 @@ return (
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     Object.keys(quizAnswers).length === quizQuestions.length
-                      ? "bg-[#C2410C] text-white hover:bg-orange-700"
+                      ? "bg-[#111111] text-white hover:bg-[#27272A]"
                       : "bg-[#E5E5E5] text-[#555555] cursor-not-allowed"
                   }`}
                 >
@@ -1582,7 +1582,7 @@ return (
                 return (
                   <div
                     key={q.id}
-                    className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3"
+                    className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3"
                   >
                     <div className="flex items-start gap-3">
                       <span className="w-6 h-6 rounded-full bg-[#E5E5E5] text-[#111111] flex items-center justify-center text-xs font-bold shrink-0">
@@ -1603,7 +1603,7 @@ return (
                             btnStyle = "border-red-300 bg-red-50 text-red-900 font-semibold";
                           }
                         } else if (isSelected) {
-                          btnStyle = "border-orange-300 bg-orange-50 text-[#C2410C] font-semibold";
+                          btnStyle = "border-[#E5E5E5] bg-[#F4F4F5] text-[#C2410C] font-semibold";
                         }
 
                         return (
@@ -1636,10 +1636,10 @@ return (
 
         {/* TAB 5: SRE DELIVERABLE */}
         {activeTab === "audit" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   SRE DELIVERABLE
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1652,7 +1652,7 @@ return (
 
               <button
                 onClick={() => handleCopy(rcaReportTemplate, "rca-report")}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
               >
                 {copiedKey === "rca-report" ? (
                   <>
@@ -1668,7 +1668,7 @@ return (
               </button>
             </div>
 
-            <div className="bg-[#111111] rounded-2xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+            <div className="bg-[#111111] rounded-xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
               {rcaReportTemplate}
             </div>
           </div>
@@ -1681,7 +1681,7 @@ return (
               navigate("/learning/networks/network-automation");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 21 — Network Programming &amp; Automation</span>

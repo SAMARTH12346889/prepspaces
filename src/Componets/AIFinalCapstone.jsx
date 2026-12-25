@@ -151,10 +151,10 @@ export default function AIFinalCapstone() {
       <ModuleNav track="ai" currentModuleId="final-capstone" />
 
       {/* Header Banner */}
-      <header className="relative border-b border-[#E5E5E5] bg-white/70  px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
+      <header className="relative border-b border-[#E5E5E5] bg-white/70 px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
+            <span className="rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
               {capstoneMeta.badge}
             </span>
             <span className="flex items-center gap-1.5 text-xs text-neutral-400">
@@ -179,27 +179,27 @@ export default function AIFinalCapstone() {
 
           {/* Quick Stats Grid */}
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white shadow-xs p-3">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-3">
               <div className="text-xs font-medium text-[#6B6B6B]">Curriculum</div>
               <div className="mt-1 text-xl font-bold text-emerald-400">12 Units</div>
             </div>
-            <div className="rounded-xl border border-[#E5E5E5] bg-white shadow-xs p-3">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-3">
               <div className="text-xs font-medium text-[#6B6B6B]">Interactive Tools</div>
               <div className="mt-1 text-xl font-bold text-neutral-300">5 Simulators</div>
             </div>
-            <div className="rounded-xl border border-[#E5E5E5] bg-white shadow-xs p-3">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-3">
               <div className="text-xs font-medium text-[#6B6B6B]">Project Tracks</div>
               <div className="mt-1 text-xl font-bold text-amber-400">3 Tracks</div>
             </div>
-            <div className="rounded-xl border border-[#E5E5E5] bg-white shadow-xs p-3">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-3">
               <div className="text-xs font-medium text-[#6B6B6B]">Assignments</div>
               <div className="mt-1 text-xl font-bold text-neutral-300">7 Milestones</div>
             </div>
-            <div className="rounded-xl border border-[#E5E5E5] bg-white shadow-xs p-3">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-3">
               <div className="text-xs font-medium text-[#6B6B6B]">Viva Questions</div>
               <div className="mt-1 text-xl font-bold text-[#FF8A57]">20 Q&As</div>
             </div>
-            <div className="rounded-xl border border-[#E5E5E5] bg-white shadow-xs p-3">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-3">
               <div className="text-xs font-medium text-[#6B6B6B]">Artifacts Checklist</div>
               <div className="mt-1 text-xl font-bold text-rose-400">{completedChecklistCount}/16 Ready</div>
             </div>
@@ -208,8 +208,8 @@ export default function AIFinalCapstone() {
       </header>
 
       {/* Tabs Navigation */}
-      <div className="sticky top-0 z-30 border-b border-[#E5E5E5] bg-[#FAFAFA]/95 ">
-        <div className="mx-auto flex max-w-7xl overflow-x-auto px-4 py-2 sm:px-6 lg:px-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden touch-pan-x min-w-0">
+      <div className="sticky top-0 z-30 border-b border-[#E5E5E5] bg-[#FAFAFA]/95">
+        <div className="mx-auto flex max-w-6xl overflow-x-auto px-4 py-2 sm:px-6 lg:px-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden touch-pan-x min-w-0">
           <div className="flex space-x-1 sm:space-x-2 shrink-0">
             {[
               { id: "curriculum", label: "Curriculum Units", icon: BookOpen },
@@ -230,8 +230,8 @@ export default function AIFinalCapstone() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all ${
                     isActive
-                      ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
-                      : "bg-white/80 text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] border border-[#E5E5E5]"
+                      ? "bg-[#111111] text-white font-bold"
+                      : "bg-white text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] border border-[#E5E5E5]"
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -244,13 +244,13 @@ export default function AIFinalCapstone() {
       </div>
 
       {/* Main Content Area */}
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         {/* 1. CURRICULUM UNITS TAB */}
         {activeTab === "curriculum" && (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Sidebar Unit Selector */}
             <div className="lg:col-span-4">
-              <div className="relative lg:sticky lg:top-20 rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-4">
+              <div className="relative lg:sticky lg:top-20 rounded-xl border border-[#E5E5E5] bg-white p-4">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-3 px-2">
                   12 Capstone Lifecycle Units
                 </div>
@@ -263,12 +263,12 @@ export default function AIFinalCapstone() {
                         onClick={() => setSelectedUnitIdx(idx)}
                         className={`w-full rounded-xl p-3 text-left transition-all ${
                           isSelected
-                            ? "bg-orange-50 text-orange-950 border border-orange-200 shadow-2xs font-bold"
+                            ? "bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5] shadow-2xs font-bold"
                             : "text-[#555555] hover:bg-[#FAFAFA] border border-transparent"
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-mono text-orange-700 font-bold">Unit {idx + 1}</span>
+                          <span className="text-[11px] font-mono text-[#C2410C] font-bold">Unit {idx + 1}</span>
                           <span className="text-[10px] text-[#6B6B6B]">{unit.duration}</span>
                         </div>
                         <div className="mt-1 text-xs font-semibold text-[#111111] line-clamp-1">
@@ -283,10 +283,10 @@ export default function AIFinalCapstone() {
 
             {/* Main Content Display */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6 sm:p-8">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-orange-700">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                       Unit {selectedUnitIdx + 1} of 12
                     </span>
                     <h2 className="mt-1 text-2xl font-bold text-[#111111]">{currentUnit.title}</h2>
@@ -380,14 +380,14 @@ export default function AIFinalCapstone() {
                   <button
                     disabled={selectedUnitIdx === 0}
                     onClick={() => setSelectedUnitIdx((prev) => prev - 1)}
-                    className="flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-white px-4 py-2 text-xs font-semibold text-[#555555] hover:bg-[#faf8f4] disabled:opacity-30 shadow-xs cursor-pointer"
+                    className="flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-white px-4 py-2 text-xs font-semibold text-[#555555] hover:bg-[#faf8f4] disabled:opacity-30 cursor-pointer"
                   >
                     <ArrowLeft className="h-4 w-4" /> Previous Unit
                   </button>
                   <button
                     disabled={selectedUnitIdx === curriculumUnits.length - 1}
                     onClick={() => setSelectedUnitIdx((prev) => prev + 1)}
-                    className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-orange-600 disabled:opacity-30 cursor-pointer"
+                    className="flex items-center gap-1.5 rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-white hover:bg-[#111111] disabled:opacity-30 cursor-pointer"
                   >
                     Next Unit <ArrowRight className="h-4 w-4" />
                   </button>
@@ -411,7 +411,7 @@ export default function AIFinalCapstone() {
         {/* 3. CAPSTONE TRACKS TAB */}
         {activeTab === "tracks" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <h2 className="text-xl font-bold text-[#111111] flex items-center gap-2">
                 <Wrench className="h-5 w-5 text-amber-400" />
                 Selectable Capstone Project Tracks
@@ -430,11 +430,11 @@ export default function AIFinalCapstone() {
                       onClick={() => setSelectedTrackId(track.id)}
                       className={`rounded-xl border p-5 text-left transition-all ${
                         isSelected
-                          ? "border-orange-500 bg-orange-50 text-orange-950 shadow-xs ring-1 ring-[#FF6B2C]"
-                          : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-orange-300 hover:bg-white"
+                          ? "border-[#111111] bg-[#F4F4F5] text-[#111111] ring-1 ring-[#FF6B2C]"
+                          : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-[#D4D4D8] hover:bg-white"
                       }`}
                     >
-                      <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-800">
+                      <span className="rounded-full bg-[#F4F4F5] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#555555]">
                         {track.badge}
                       </span>
                       <h3 className="mt-3 text-base font-bold text-[#111111]">{track.name}</h3>
@@ -451,10 +451,10 @@ export default function AIFinalCapstone() {
               <div className="mt-8 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
                   <div>
-                    <span className="text-xs font-mono text-orange-700 font-bold">TRACK SPECIFICATION</span>
+                    <span className="text-xs font-mono text-[#C2410C] font-bold">TRACK SPECIFICATION</span>
                     <h3 className="text-lg font-bold text-[#111111]">{selectedTrack.name}</h3>
                   </div>
-                  <span className="rounded-lg bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-semibold text-orange-700">
+                  <span className="rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-semibold text-[#555555]">
                     {selectedTrack.difficulty}
                   </span>
                 </div>
@@ -480,7 +480,7 @@ export default function AIFinalCapstone() {
         {/* 4. PRACTICAL ASSIGNMENTS TAB */}
         {activeTab === "assignments" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
                 <Code2 className="h-5 w-5 text-neutral-300" />
                 7 Capstone Engineering Milestones & Assignments
@@ -514,7 +514,7 @@ export default function AIFinalCapstone() {
         {/* 5. VIVA DEFENSE Q&A TAB */}
         {activeTab === "viva" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
                   <h2 className="text-xl font-bold text-white flex items-center gap-2">
@@ -547,8 +547,8 @@ export default function AIFinalCapstone() {
                         onClick={() => setVivaCategory(cat)}
                         className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
                           vivaCategory === cat
-                            ? "bg-[#FF6B2C] text-white font-bold shadow-xs"
-                            : "bg-white text-[#555555] border border-[#E5E5E5] hover:border-orange-300 hover:text-[#111111]"
+                            ? "bg-[#111111] text-white font-bold"
+                            : "bg-white text-[#555555] border border-[#E5E5E5] hover:border-[#D4D4D8] hover:text-[#111111]"
                         }`}
                       >
                         {cat}
@@ -563,7 +563,7 @@ export default function AIFinalCapstone() {
                 {filteredViva.map((item, idx) => (
                   <div key={item.id} className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono text-orange-700 font-bold">QUESTION 0{idx + 1}</span>
+                      <span className="text-xs font-mono text-[#C2410C] font-bold">QUESTION 0{idx + 1}</span>
                       <span className="rounded-md bg-[#262626] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
                         {item.category}
                       </span>
@@ -586,7 +586,7 @@ export default function AIFinalCapstone() {
             <CapstoneRubricEvaluationCalculator />
 
             {/* 16 Mandatory Submission Artifacts Checklist */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
                   <h3 className="text-lg font-bold text-white flex items-center gap-2">
@@ -597,7 +597,7 @@ export default function AIFinalCapstone() {
                     Track your completion readiness across all 16 portfolio items required for final capstone submission.
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#E5E5E5] bg-white px-3 py-1.5 text-center shadow-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white px-3 py-1.5 text-center">
                   <div className="text-[10px] text-neutral-400">Submission Readiness</div>
                   <div className="text-sm font-bold text-emerald-400">
                     {completedChecklistCount} / 16 ({Math.round((completedChecklistCount / 16) * 100)}%)
@@ -615,7 +615,7 @@ export default function AIFinalCapstone() {
                       className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-all ${
                         isChecked
                           ? "border-emerald-300 bg-emerald-50/70 text-emerald-950 shadow-2xs"
-                          : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-orange-300 hover:bg-white"
+                          : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-[#D4D4D8] hover:bg-white"
                       }`}
                     >
                       <div
@@ -639,7 +639,7 @@ export default function AIFinalCapstone() {
         {/* 7. FINAL EXAMINATION TAB */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
                   <h2 className="text-xl font-bold text-white flex items-center gap-2">
@@ -660,7 +660,7 @@ export default function AIFinalCapstone() {
                     </div>
                     <button
                       onClick={handleResetQuiz}
-                      className="flex items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-white px-3 py-1.5 text-xs font-semibold text-[#555555] hover:bg-[#faf8f4] shadow-xs cursor-pointer"
+                      className="flex items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-white px-3 py-1.5 text-xs font-semibold text-[#555555] hover:bg-[#faf8f4] cursor-pointer"
                     >
                       <RotateCcw className="h-3.5 w-3.5" /> Retake
                     </button>
@@ -738,7 +738,7 @@ export default function AIFinalCapstone() {
                 <div className="mt-6 flex justify-end">
                   <button
                     onClick={() => setShowQuizResults(true)}
-                    className="flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 shadow-lg shadow-emerald-950/50"
+                    className="flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 shadow-emerald-950/50"
                   >
                     <CheckCircle2 className="h-4 w-4" /> Submit Examination
                   </button>
@@ -751,7 +751,7 @@ export default function AIFinalCapstone() {
         {/* 8. 25 COMPETENCY MATRIX TAB */}
         {activeTab === "competencies" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
                   <h2 className="text-xl font-bold text-white flex items-center gap-2">
@@ -780,7 +780,7 @@ export default function AIFinalCapstone() {
                       className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all ${
                         isChecked
                           ? "border-emerald-300 bg-emerald-50/80 text-emerald-950 shadow-2xs"
-                          : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-orange-300 hover:bg-white hover:text-neutral-300"
+                          : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-[#D4D4D8] hover:bg-white hover:text-neutral-300"
                       }`}
                     >
                       <div
@@ -807,7 +807,7 @@ export default function AIFinalCapstone() {
         {/* 9. PRODUCTION SPECS & REFERENCES TAB */}
         {activeTab === "specs" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white shadow-xs p-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
                 <Layers className="h-5 w-5 text-emerald-400" />
                 Authoritative Specifications & Technical References
@@ -823,7 +823,7 @@ export default function AIFinalCapstone() {
                     href={res.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col justify-between rounded-xl border border-[#E5E5E5] bg-white p-4 transition-all hover:border-emerald-500 hover:shadow-md"
+                    className="flex flex-col justify-between rounded-xl border border-[#E5E5E5] bg-white p-4 transition-all hover:border-emerald-500"
                   >
                     <div>
                       <div className="flex items-center justify-between">

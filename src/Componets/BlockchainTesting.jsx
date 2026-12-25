@@ -463,9 +463,9 @@ export default function BlockchainTesting() {
 
       {/* Hero Header Card */}
       <header className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <div className="flex flex-wrap items-center justify-between gap-4 bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-2">
+            <div className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#C2410C] mb-2">
               <Shield size={14} />
               <span>Blockchain Engineering Track &bull; Module 10</span>
             </div>
@@ -479,11 +479,11 @@ export default function BlockchainTesting() {
 
           {/* Quick Metrics */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="px-4 py-2.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+            <div className="px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
               <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Progress</span>
-              <span className="text-sm font-bold text-orange-600 font-mono">{progressPercent}%</span>
+              <span className="text-sm font-bold text-[#C2410C] font-mono">{progressPercent}%</span>
             </div>
-            <div className="px-4 py-2.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+            <div className="px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
               <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Sections</span>
               <span className="text-sm font-bold text-[#111111] font-mono">22 / 22</span>
             </div>
@@ -491,7 +491,7 @@ export default function BlockchainTesting() {
         </div>
 
         {/* 5-Tab Navigation Controls */}
-        <div className="mt-4 flex items-center gap-1.5 overflow-x-auto p-1.5 rounded-2xl bg-white border border-[#E5E5E5] shadow-2xs">
+        <div className="mt-4 flex items-center gap-1.5 overflow-x-auto p-1.5 rounded-xl bg-white border border-[#E5E5E5] shadow-2xs">
           {[
             { id: "theory", label: "1. QA & Testing Theory (10.1–10.18)", icon: BookOpen },
             { id: "interactive", label: "2. Interactive Simulators (4 Tools)", icon: Cpu },
@@ -507,7 +507,7 @@ export default function BlockchainTesting() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                 }`}
               >
@@ -526,8 +526,8 @@ export default function BlockchainTesting() {
         {activeTab === "theory" && (
           <div className="space-y-12">
             {/* Hero Overview Card */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-4">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#C2410C] mb-4">
                 <Shield size={14} />
                 <span>Smart Contract Quality Assurance Track &bull; University Curriculum</span>
               </div>
@@ -539,19 +539,19 @@ export default function BlockchainTesting() {
               </p>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-[#E5E5E5]/60">
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                   <span className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider block">Curriculum Level</span>
                   <span className="text-sm font-bold text-[#111111] mt-0.5 block">Advanced Core</span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                   <span className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider block">Primary Tooling</span>
                   <span className="text-sm font-bold text-[#111111] mt-0.5 block">Foundry &amp; Hardhat</span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                   <span className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider block">Testing Modalities</span>
                   <span className="text-sm font-bold text-[#111111] mt-0.5 block">Fuzz, Invariant &amp; CI</span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                   <span className="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider block">Estimated Study Time</span>
                   <span className="text-sm font-bold text-[#111111] mt-0.5 block font-mono">12–15 Hours</span>
                 </div>
@@ -559,7 +559,7 @@ export default function BlockchainTesting() {
             </div>
 
             {/* SECTION 10.1: IMPORTANCE OF TESTING */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.1</span>
@@ -574,7 +574,7 @@ export default function BlockchainTesting() {
                   Traditional applications can often be patched after deployment through live server updates and database migrations. In sharp contrast, smart contracts deployed on decentralized ledgers are immutable, and every execution permanently alters shared global state. Testing must therefore validate not only whether a function behaves properly under expected operational parameters, but also whether it remains resilient under adversarial, malformed, and out-of-order execution conditions.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                   <p className="font-bold text-[#111111] mb-2">Case Study: Unvalidated Balance Decrement</p>
                   <pre className="font-mono text-xs bg-[#111111] text-emerald-400 p-4 rounded-xl overflow-x-auto">{`function transfer(address recipient, uint256 amount) external returns (bool) {
     balanceOf[msg.sender] -= amount;
@@ -587,7 +587,7 @@ export default function BlockchainTesting() {
                 </div>
 
                 <h4 className="text-base font-bold text-[#111111] pt-3">10.1.2 Testing Objectives</h4>
-                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                   <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5]">
                     <thead className="bg-[#FAFAFA] font-bold text-[#555555]">
                       <tr>
@@ -614,9 +614,9 @@ export default function BlockchainTesting() {
 
                 {/* Testing Pyramid Visual */}
                 <div className="space-y-2 pt-2">
-                  <div className="p-3 rounded-xl bg-orange-500/10 border border-orange-500/30 text-center max-w-sm mx-auto">
-                    <span className="text-xs font-bold text-orange-900 uppercase tracking-wide">Apex: Security Audits &amp; Formal Verification</span>
-                    <p className="text-[11px] text-orange-700">Independent audits, Certora / Halmos mathematical proofs</p>
+                  <div className="p-3 rounded-xl bg-[#111111] border border-[#111111] text-center max-w-sm mx-auto">
+                    <span className="text-xs font-bold text-[#111111] uppercase tracking-wide">Apex: Security Audits &amp; Formal Verification</span>
+                    <p className="text-[11px] text-[#C2410C]">Independent audits, Certora / Halmos mathematical proofs</p>
                   </div>
                   <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-center max-w-md mx-auto">
                     <span className="text-xs font-bold text-amber-900 uppercase tracking-wide">Tier 5: Fork Testing</span>
@@ -643,7 +643,7 @@ export default function BlockchainTesting() {
             </section>
 
             {/* SECTION 10.2: TESTING STRATEGIES */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.2</span>
@@ -653,7 +653,7 @@ export default function BlockchainTesting() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[#555555]">
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2">
                   <div className="flex items-center gap-2 font-bold text-[#111111]">
                     <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                     <h4>10.2.1 Unit Testing</h4>
@@ -663,7 +663,7 @@ export default function BlockchainTesting() {
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2">
                   <div className="flex items-center gap-2 font-bold text-[#111111]">
                     <span className="w-2 h-2 rounded-full bg-[#3F3F46]"></span>
                     <h4>10.2.2 Integration Testing</h4>
@@ -673,7 +673,7 @@ export default function BlockchainTesting() {
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2">
                   <div className="flex items-center gap-2 font-bold text-[#111111]">
                     <span className="w-2 h-2 rounded-full bg-amber-500"></span>
                     <h4>10.2.3 Regression Testing</h4>
@@ -683,7 +683,7 @@ export default function BlockchainTesting() {
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2">
                   <div className="flex items-center gap-2 font-bold text-[#111111]">
                     <span className="w-2 h-2 rounded-full bg-rose-500"></span>
                     <h4>10.2.4 Negative Testing</h4>
@@ -696,7 +696,7 @@ export default function BlockchainTesting() {
             </section>
 
             {/* SECTION 10.3: SOLIDITY TESTING FRAMEWORKS */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.3</span>
@@ -706,9 +706,9 @@ export default function BlockchainTesting() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#555555]">
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-3">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-3">
                   <h4 className="font-bold text-[#111111] flex items-center gap-2">
-                    <Terminal size={16} className="text-orange-600" />
+                    <Terminal size={16} className="text-[#C2410C]" />
                     10.3.1 Foundry Architecture
                   </h4>
                   <p className="text-xs text-[#555555] leading-relaxed">
@@ -722,7 +722,7 @@ export default function BlockchainTesting() {
                   </ul>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-3">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-3">
                   <h4 className="font-bold text-[#111111] flex items-center gap-2">
                     <Cpu size={16} className="text-[#111111]" />
                     10.3.2 Hardhat Architecture
@@ -738,7 +738,7 @@ export default function BlockchainTesting() {
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+              <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                 <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5]">
                   <thead className="bg-[#FAFAFA] font-bold text-[#555555]">
                     <tr>
@@ -760,7 +760,7 @@ export default function BlockchainTesting() {
             </section>
 
             {/* SECTION 10.4: FOUNDRY INSTALLATION AND SETUP */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.4</span>
@@ -812,7 +812,7 @@ fail_on_revert = false`}</pre>
             </section>
 
             {/* SECTION 10.5: UNIT TESTING WITH FOUNDRY FORGE */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.5</span>
@@ -834,7 +834,7 @@ fail_on_revert = false`}</pre>
                 </ul>
 
                 <h4 className="text-base font-bold text-[#111111] pt-2">10.5.2 Forge Standard Assertions</h4>
-                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                   <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5]">
                     <thead className="bg-[#FAFAFA] font-bold text-[#555555]">
                       <tr>
@@ -892,7 +892,7 @@ contract CounterTest is Test {
             </section>
 
             {/* SECTION 10.6: TESTING WITH HARDHAT */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.6</span>
@@ -948,7 +948,7 @@ describe("Counter Contract", function () {
             </section>
 
             {/* SECTION 10.7: TEST FIXTURES */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.7</span>
@@ -964,7 +964,7 @@ describe("Counter Contract", function () {
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                     <span className="font-bold text-[#111111] text-xs block mb-2">Foundry Fixture (setUp &amp; makeAddr)</span>
                     <pre className="font-mono text-xs bg-[#111111] text-emerald-400 p-3 rounded-xl overflow-x-auto">{`function setUp() public {
     buyer = makeAddr("buyer");
@@ -975,7 +975,7 @@ describe("Counter Contract", function () {
     escrow = new Escrow(seller, arbitrator);
 }`}</pre>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                     <span className="font-bold text-[#111111] text-xs block mb-2">Hardhat Snapshot Fixture (loadFixture)</span>
                     <pre className="font-mono text-xs bg-[#111111] text-emerald-400 p-3 rounded-xl overflow-x-auto">{`const { loadFixture } = require("@nomicfoundation/hardhat-toolbox/network-helpers");
 
@@ -996,7 +996,7 @@ it("deposits successfully", async function () {
             </section>
 
             {/* SECTION 10.8: TEST COVERAGE */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.8</span>
@@ -1035,14 +1035,14 @@ forge coverage
 # Export detailed LCOV report for SonarQube or Coveralls
 forge coverage --report lcov`}</pre>
 
-                <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs leading-relaxed">
+                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs leading-relaxed">
                   <strong>Vital Security Principle: 100% Coverage &ne; 100% Secure.</strong> A test suite can achieve 100% line and branch coverage while completely failing to test unauthorized access modifiers, flash-loan price manipulation, precision-loss division ordering, or front-running sandwich attacks. Coverage is a metric of what code has been touched, not whether invariant properties hold under adversarial stress.
                 </div>
               </div>
             </section>
 
             {/* SECTION 10.9: FUZZ TESTING */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.9</span>
@@ -1075,7 +1075,7 @@ forge coverage --report lcov`}</pre>
             </section>
 
             {/* SECTION 10.10: PROPERTY-BASED TESTING */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.10</span>
@@ -1089,11 +1089,11 @@ forge coverage --report lcov`}</pre>
                   Property-based testing validates general rules that must hold universally for all valid inputs. Rather than testing specific instances (e.g., <code>transfer(Alice, 5)</code>), it asserts mathematical conservation laws:
                 </p>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 font-mono text-xs text-[#111111] text-center">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80 font-mono text-xs text-[#111111] text-center">
                   B_sender + B_recipient = B_sender_initial + B_recipient_initial
                 </div>
 
-                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                   <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5]">
                     <thead className="bg-[#FAFAFA] font-bold text-[#555555]">
                       <tr>
@@ -1114,7 +1114,7 @@ forge coverage --report lcov`}</pre>
             </section>
 
             {/* SECTION 10.11: INVARIANT TESTING */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.11</span>
@@ -1147,7 +1147,7 @@ contract VaultInvariantTest is Test {
 }`}</pre>
 
                 <h4 className="text-base font-bold text-[#111111] pt-2">Sequence Minimization Workflow</h4>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80 space-y-2">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#555555] flex-wrap">
                     <span className="px-2 py-1 bg-[#E5E5E5] rounded">Random Call Chain (Depth 64)</span>
                     <span>&rarr;</span>
@@ -1165,7 +1165,7 @@ contract VaultInvariantTest is Test {
             </section>
 
             {/* SECTION 10.12: FORK TESTING */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.12</span>
@@ -1195,7 +1195,7 @@ function setUp() public {
             </section>
 
             {/* SECTION 10.13: MOCK CONTRACTS */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.13</span>
@@ -1232,7 +1232,7 @@ contract MockToken {
             </section>
 
             {/* SECTION 10.14: TIME MANIPULATION */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.14</span>
@@ -1246,7 +1246,7 @@ contract MockToken {
                   Time-locked logic (e.g., voting periods, token vesting schedules, escrow expiration) relies on <code>block.timestamp</code>. Foundry provides VM cheatcodes to manipulate block context:
                 </p>
 
-                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                   <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5] font-mono">
                     <thead className="bg-[#FAFAFA] font-bold text-[#555555] font-sans">
                       <tr>
@@ -1276,7 +1276,7 @@ contract MockToken {
             </section>
 
             {/* SECTION 10.15: REVERT TESTING */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.15</span>
@@ -1307,7 +1307,7 @@ function test_RevertInsufficientBalance() public {
             </section>
 
             {/* SECTION 10.16: GAS BENCHMARKING */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.16</span>
@@ -1330,7 +1330,7 @@ forge snapshot
 # 3. Check diff after refactoring
 forge snapshot --diff`}</pre>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                   <span className="text-xs font-bold text-[#111111] block mb-1">Checked vs. Unchecked Gas Benchmark Example</span>
                   <p className="text-xs text-[#555555]">
                     In tight loops where the index cannot overflow the array length, wrapping increments in <code>unchecked &#123; ++i; &#125;</code> eliminates unnecessary SafeMath overflow assertion opcodes, saving 30–80 gas per iteration.
@@ -1340,7 +1340,7 @@ forge snapshot --diff`}</pre>
             </section>
 
             {/* SECTION 10.17: DEBUGGING FAILED TRANSACTIONS */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.17</span>
@@ -1351,7 +1351,7 @@ forge snapshot --diff`}</pre>
 
               <div className="space-y-4 text-sm text-[#555555] leading-relaxed">
                 <h4 className="text-base font-bold text-[#111111]">10.17.1 Common Failure Causes</h4>
-                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                   <table className="min-w-full text-xs text-left divide-y divide-[#E5E5E5]">
                     <thead className="bg-[#FAFAFA] font-bold text-[#555555]">
                       <tr>
@@ -1385,7 +1385,7 @@ forge snapshot --diff`}</pre>
             </section>
 
             {/* SECTION 10.18: CONTINUOUS INTEGRATION */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5]/70 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">10.18</span>
@@ -1434,7 +1434,7 @@ jobs:
       - name: Generate Code Coverage
         run: forge coverage --report summary`}</pre>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 text-xs text-[#555555]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80 text-xs text-[#555555]">
                   <strong>Production Hardening:</strong> In mission-critical repositories, pin all GitHub Actions to exact full-length commit SHAs (e.g., <code>actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11</code>) to prevent supply chain compromise, store RPC credentials in encrypted GitHub Secrets, and run extended fuzzing campaigns (100,000+ runs) on scheduled nightly runs.
                 </div>
               </div>
@@ -1446,8 +1446,8 @@ jobs:
         {activeTab === "interactive" && (
           <div className="space-y-10">
             {/* Header */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
                 <Cpu size={14} />
                 <span>Quality Assurance Labs &bull; Real-Time Testing Simulators</span>
               </div>
@@ -1460,10 +1460,10 @@ jobs:
             </div>
 
             {/* SIMULATOR 1: FOUNDRY FUZZ TESTING ENGINE */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Simulator 1 &bull; Property-Based Fuzzing
                   </span>
                   <h3 className="text-lg font-bold text-[#111111] mt-0.5">
@@ -1476,7 +1476,7 @@ jobs:
                     value={fuzzRunsTarget}
                     onChange={(e) => setFuzzRunsTarget(Number(e.target.value))}
                     disabled={fuzzStatus === "running"}
-                    className="px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] font-mono text-xs text-[#111111] focus:outline-none focus:border-orange-500 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] font-mono text-xs text-[#111111] focus:outline-none focus:border-[#111111] cursor-pointer"
                   >
                     <option value={64}>64 runs (Quick check)</option>
                     <option value={256}>256 runs (Standard Forge)</option>
@@ -1487,13 +1487,13 @@ jobs:
 
               {/* Fuzz Config & Controls */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                   <span className="text-[10px] font-mono font-bold uppercase text-[#6B6B6B] block mb-1">Target Function</span>
                   <div className="font-mono text-xs font-bold text-[#111111]">transfer(address to, uint256 amt)</div>
                   <span className="text-[10px] text-[#6B6B6B] mt-0.5 block">ERC-20 Token Balance Transfer</span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                   <span className="text-[10px] font-mono font-bold uppercase text-[#6B6B6B] block mb-1">Adversarial Simulation</span>
                   <label className="flex items-center gap-2 cursor-pointer mt-1">
                     <input
@@ -1501,14 +1501,14 @@ jobs:
                       checked={enableFlaw}
                       onChange={(e) => setEnableFlaw(e.target.checked)}
                       disabled={fuzzStatus === "running"}
-                      className="rounded text-orange-600 focus:ring-orange-500 cursor-pointer"
+                      className="rounded text-[#C2410C] focus:ring-[#111111]/15 cursor-pointer"
                     />
                     <span className="text-xs font-bold text-rose-700">Inject Zero-Address Bug</span>
                   </label>
                   <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Omits <code>require(to != address(0))</code> check</span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80 flex items-center justify-between">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80 flex items-center justify-between">
                   <div>
                     <span className="text-[10px] font-mono font-bold uppercase text-[#6B6B6B] block">Status</span>
                     <span className={`text-xs font-bold font-mono ${fuzzStatus === "passed" ? "text-emerald-600" : fuzzStatus === "violation" ? "text-rose-600" : "text-[#555555]"}`}>
@@ -1518,7 +1518,7 @@ jobs:
                   <button
                     onClick={runFuzzCampaign}
                     disabled={fuzzStatus === "running"}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs transition cursor-pointer shadow-xs active:scale-95 disabled:opacity-40"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs transition cursor-pointer active:scale-95 disabled:opacity-40"
                   >
                     <Play size={13} />
                     <span>Run Fuzz</span>
@@ -1531,7 +1531,7 @@ jobs:
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] block mb-2">
                   Forge Fuzz Test Terminal Output
                 </span>
-                <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs space-y-1.5 max-h-48 overflow-y-auto border border-neutral-800">
+                <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs space-y-1.5 max-h-48 overflow-y-auto border border-neutral-800">
                   {fuzzLogs.length === 0 ? (
                     <div className="text-neutral-500 italic">Click &quot;Run Fuzz&quot; to execute randomized Forge test runner...</div>
                   ) : (
@@ -1557,9 +1557,9 @@ jobs:
             </div>
 
             {/* SIMULATOR 2: STATEFUL INVARIANT TESTING ENGINE */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="border-b border-[#E5E5E5] pb-4 mb-6">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Simulator 2 &bull; Stateful Invariants
                 </span>
                 <h3 className="text-lg font-bold text-[#111111] mt-0.5">
@@ -1572,7 +1572,7 @@ jobs:
 
               {/* Invariant Stats Grid */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <span className="text-[10px] font-mono font-bold uppercase text-[#6B6B6B] block">Tested Invariant Rule</span>
                   <div className="font-mono text-xs font-bold text-[#111111] mt-1">
                     vault.balance &gt;= totalLiabilities
@@ -1580,15 +1580,15 @@ jobs:
                   <span className="text-[10px] text-[#6B6B6B]">Solvency Guarantee (No Under-Collateralization)</span>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <span className="text-[10px] font-mono font-bold uppercase text-[#6B6B6B] block">Ghost Accounting</span>
-                  <div className="font-mono text-xs font-bold text-orange-600 mt-1">
+                  <div className="font-mono text-xs font-bold text-[#C2410C] mt-1">
                     Vault ETH: {ghostVaultBalance.toFixed(1)} | Liabilities: {ghostTotalLiabilities.toFixed(1)}
                   </div>
                   <span className="text-[10px] text-[#6B6B6B]">Tracked independently by testing handler</span>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] flex items-center justify-between">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] flex items-center justify-between">
                   <div>
                     <span className="text-[10px] font-mono font-bold uppercase text-[#6B6B6B] block">Sequence Depth</span>
                     <span className="font-mono text-xs font-bold text-[#111111]">{invariantSeqLength} calls / run</span>
@@ -1596,7 +1596,7 @@ jobs:
                   <button
                     onClick={runInvariantTest}
                     disabled={invariantStatus === "running"}
-                    className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs transition cursor-pointer shadow-xs active:scale-95 disabled:opacity-40"
+                    className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs transition cursor-pointer active:scale-95 disabled:opacity-40"
                   >
                     Execute Campaign
                   </button>
@@ -1608,7 +1608,7 @@ jobs:
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] block mb-2">
                   Invariant Campaign Trace
                 </span>
-                <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs max-h-48 overflow-y-auto border border-neutral-800 text-emerald-400">
+                <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs max-h-48 overflow-y-auto border border-neutral-800 text-emerald-400">
                   {invariantLogs.length === 0 ? (
                     <div className="text-neutral-500 italic">Click &quot;Execute Campaign&quot; to run stateful invariant handler checks...</div>
                   ) : (
@@ -1619,9 +1619,9 @@ jobs:
             </div>
 
             {/* SIMULATOR 3: FOUNDRY CHEATCODE TIME & STATE MANIPULATOR */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="border-b border-[#E5E5E5] pb-4 mb-6">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Simulator 3 &bull; EVM Cheatcode Sandbox
                 </span>
                 <h3 className="text-lg font-bold text-[#111111] mt-0.5">
@@ -1633,7 +1633,7 @@ jobs:
               </div>
 
               {/* Status Header */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase text-[#6B6B6B] block">Current block.timestamp</span>
                   <div className="font-mono text-xs font-bold text-[#111111] mt-0.5">{simBlockTimestamp}</div>
@@ -1641,7 +1641,7 @@ jobs:
                 </div>
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase text-[#6B6B6B] block">Voting Deadline</span>
-                  <div className="font-mono text-xs font-bold text-orange-600 mt-0.5">{simDeadline} (+1 Day)</div>
+                  <div className="font-mono text-xs font-bold text-[#C2410C] mt-0.5">{simDeadline} (+1 Day)</div>
                   <span className="text-[10px] text-[#6B6B6B]">Strict contract cutoff</span>
                 </div>
                 <div>
@@ -1683,23 +1683,23 @@ jobs:
                 </button>
                 <button
                   onClick={handleVoteAction}
-                  className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs transition cursor-pointer shadow-xs active:scale-95 ml-auto"
+                  className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs transition cursor-pointer active:scale-95 ml-auto"
                 >
                   Execute vote() Transaction
                 </button>
               </div>
 
               {/* Execution Log */}
-              <div className="p-4 rounded-2xl bg-neutral-950 border border-neutral-800 font-mono text-xs text-neutral-300">
-                <span className="text-[10px] font-mono font-bold uppercase text-orange-400 block mb-1">Cheatcode Audit Log:</span>
+              <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800 font-mono text-xs text-neutral-300">
+                <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] block mb-1">Cheatcode Audit Log:</span>
                 <div>{simCheatcodeLog}</div>
               </div>
             </div>
 
             {/* SIMULATOR 4: GAS BENCHMARKING & SNAPSHOT COMPARATOR */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="border-b border-[#E5E5E5] pb-4 mb-6">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Simulator 4 &bull; Gas Profiling
                 </span>
                 <h3 className="text-lg font-bold text-[#111111] mt-0.5">
@@ -1711,7 +1711,7 @@ jobs:
               </div>
 
               {/* Toggle Implementation */}
-              <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] max-w-md mb-6">
+              <div className="flex items-center gap-2 p-1.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] max-w-md mb-6">
                 <button
                   onClick={() => setBenchMode("checked")}
                   className={`flex-1 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${benchMode === "checked" ? "bg-white text-[#111111] shadow-2xs" : "text-[#6B6B6B] hover:text-[#111111]"}`}
@@ -1728,19 +1728,19 @@ jobs:
 
               {/* Metrics Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6 font-mono">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-[10px] font-sans uppercase font-bold text-[#6B6B6B] block">Deployment Cost</span>
                   <div className="text-sm font-bold text-[#111111] mt-1">{gasStats.deployment}</div>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-[10px] font-sans uppercase font-bold text-[#6B6B6B] block">Execution (100 Iters)</span>
                   <div className="text-sm font-bold text-[#111111] mt-1">{gasStats.execution}</div>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-[10px] font-sans uppercase font-bold text-[#6B6B6B] block">Storage Write (SSTORE)</span>
                   <div className="text-sm font-bold text-[#111111] mt-1">{gasStats.sstore}</div>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-[10px] font-sans uppercase font-bold text-[#6B6B6B] block">Snapshot Diff</span>
                   <div className={`text-sm font-bold mt-1 ${benchMode === "unchecked" ? "text-emerald-600" : "text-[#555555]"}`}>
                     {gasStats.delta}
@@ -1748,7 +1748,7 @@ jobs:
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed">
                 <strong>Architectural Tradeoff:</strong> {gasStats.desc}
               </div>
             </div>
@@ -1759,8 +1759,8 @@ jobs:
         {activeTab === "labs" && (
           <div className="space-y-10">
             {/* Header Card */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
                 <Boxes size={14} />
                 <span>10.19 Hands-On Engineering Project &bull; Production QA Lab</span>
               </div>
@@ -1773,14 +1773,14 @@ jobs:
             </div>
 
             {/* Project Architecture */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 10.19.1 Repository Structure
               </span>
               <h3 className="text-lg font-bold text-[#111111] mb-4">
                 SmartContractTestingLab Layout
               </h3>
-              <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
+              <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
                 <pre className="overflow-x-auto [scrollbar-width:thin]">{`SmartContractTestingLab/
 ├── src/
 │   ├── PrepToken.sol          # OpenZeppelin-based ERC-20 token
@@ -1805,9 +1805,9 @@ jobs:
             </div>
 
             {/* Lab A: ERC-20 Token Testing */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-orange-600">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                   <span>Lab A &bull; Component 1</span>
                 </div>
                 <h3 className="text-lg font-bold text-[#111111] mt-1">
@@ -1839,7 +1839,7 @@ contract PrepToken is ERC20 {
                     <span>{copiedKey === "preptoken" ? "Copied" : "Copy Token.sol"}</span>
                   </button>
                 </div>
-                <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
+                <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
                   <pre className="overflow-x-auto [scrollbar-width:thin]">{`// SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
 
@@ -1925,7 +1925,7 @@ contract PrepTokenTest is Test {
                     <span>{copiedKey === "preptokentest" ? "Copied" : "Copy Token.t.sol"}</span>
                   </button>
                 </div>
-                <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto max-h-72">
+                <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto max-h-72">
                   <pre className="overflow-x-auto [scrollbar-width:thin]">{`// SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
 
@@ -1992,9 +1992,9 @@ contract PrepTokenTest is Test {
             </div>
 
             {/* Lab B: Decentralized Voting Testing */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-orange-600">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                   <span>Lab B &bull; Component 2</span>
                 </div>
                 <h3 className="text-lg font-bold text-[#111111] mt-1">
@@ -2056,7 +2056,7 @@ contract Voting {
                     <span>{copiedKey === "votingsol" ? "Copied" : "Copy Voting.sol"}</span>
                   </button>
                 </div>
-                <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
+                <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
                   <pre className="overflow-x-auto [scrollbar-width:thin]">{`// SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
 
@@ -2145,7 +2145,7 @@ contract VotingTest is Test {
                     <span>{copiedKey === "votingtest" ? "Copied" : "Copy Voting.t.sol"}</span>
                   </button>
                 </div>
-                <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
+                <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
                   <pre className="overflow-x-auto [scrollbar-width:thin]">{`// SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
 
@@ -2185,9 +2185,9 @@ contract VotingTest is Test {
             </div>
 
             {/* Lab C: Escrow Adversarial Testing & Reentrancy Probe */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-orange-600">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                   <span>Lab C &bull; Component 3</span>
                 </div>
                 <h3 className="text-lg font-bold text-[#111111] mt-1">
@@ -2231,7 +2231,7 @@ contract MaliciousReceiver {
                     <span>{copiedKey === "maliciousreceiver" ? "Copied" : "Copy Mock"}</span>
                   </button>
                 </div>
-                <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
+                <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
                   <pre className="overflow-x-auto [scrollbar-width:thin]">{`// SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
 
@@ -2259,9 +2259,9 @@ contract MaliciousReceiver {
             </div>
 
             {/* Lab D: GitHub Actions CI Workflow */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-orange-600">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                   <span>Lab D &bull; Automation</span>
                 </div>
                 <h3 className="text-lg font-bold text-[#111111] mt-1">
@@ -2269,7 +2269,7 @@ contract MaliciousReceiver {
                 </h3>
               </div>
 
-              <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
+              <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
                 <pre className="overflow-x-auto [scrollbar-width:thin]">{`name: Foundry Smart Contract Testing CI
 on:
   push:
@@ -2309,8 +2309,8 @@ jobs:
         {activeTab === "quiz" && (
           <div className="space-y-10">
             {/* Header Card */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
                 <FileCheck size={14} />
                 <span>10.20 &amp; 10.21 Quality Assurance &amp; Formal Evaluation</span>
               </div>
@@ -2323,14 +2323,14 @@ jobs:
             </div>
 
             {/* Assessment Structure Table */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 Formal Grading Policy
               </span>
               <h3 className="text-lg font-bold text-[#111111] mb-4">
                 10.21 Assessment Weighting Breakdown
               </h3>
-              <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+              <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                     <tr>
@@ -2342,27 +2342,27 @@ jobs:
                   <tbody className="divide-y divide-[#E5E5E5] text-[11px]">
                     <tr>
                       <td className="p-3 font-bold text-[#111111]">Testing Concepts &amp; Architecture Quiz</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">15%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">15%</td>
                       <td className="p-3 text-[#555555]">Cheatcodes, test pyramids, fuzzing preconditions, invariant definitions</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-bold text-[#111111]">Foundry Coding Exercises</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">20%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">20%</td>
                       <td className="p-3 text-[#555555]">Writing unit tests, time manipulation, custom error selectors</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-bold text-[#111111]">Comprehensive Testing Lab (PrepToken &amp; Escrow)</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">30%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">30%</td>
                       <td className="p-3 text-[#555555]">Full test suites, 100% branch coverage, property assertions</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-bold text-[#111111]">Security Testing &amp; Invariant Report</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">15%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">15%</td>
                       <td className="p-3 text-[#555555]">Stateful invariant campaigns, reentrancy attacks, counterexample analysis</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-bold text-[#111111]">Final CI/CD Testing Project</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">20%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">20%</td>
                       <td className="p-3 text-[#555555]">Automated GitHub Actions workflow with gas tracking and coverage</td>
                     </tr>
                   </tbody>
@@ -2371,19 +2371,19 @@ jobs:
             </div>
 
             {/* Assignments 1, 2, 3, 4 */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 10.20 Practical Assignments
               </span>
               <h3 className="text-lg font-bold text-[#111111]">Module 10 Engineering Deliverables</h3>
 
               {/* Assignment 1 */}
-              <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+              <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                 <div className="flex items-center justify-between mb-2">
                   <h4 className="text-sm font-bold text-[#111111]">
                     Assignment 1: Comprehensive ERC-20 Testing Suite
                   </h4>
-                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 font-bold">
+                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#555555] font-bold">
                     Unit &amp; Fuzzing
                   </span>
                 </div>
@@ -2396,7 +2396,7 @@ jobs:
               </div>
 
               {/* Assignment 2 */}
-              <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+              <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                 <div className="flex items-center justify-between mb-2">
                   <h4 className="text-sm font-bold text-[#111111]">
                     Assignment 2: Voting System Security &amp; Time-Warp Testing
@@ -2414,7 +2414,7 @@ jobs:
               </div>
 
               {/* Assignment 3 */}
-              <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+              <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                 <div className="flex items-center justify-between mb-2">
                   <h4 className="text-sm font-bold text-[#111111]">
                     Assignment 3: Escrow Adversarial Audit &amp; Reentrancy Attack Probe
@@ -2432,12 +2432,12 @@ jobs:
               </div>
 
               {/* Assignment 4 */}
-              <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+              <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                 <div className="flex items-center justify-between mb-2">
                   <h4 className="text-sm font-bold text-[#111111]">
                     Assignment 4: Automated GitHub Actions CI/CD Pipeline
                   </h4>
-                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#FFF4EE] text-[#C2410C] font-bold">
+                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#C2410C] font-bold">
                     DevOps &amp; CI
                   </span>
                 </div>
@@ -2451,10 +2451,10 @@ jobs:
             </div>
 
             {/* Interactive 10 MCQs Quiz */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Formal Evaluation &bull; 10 Questions
                   </span>
                   <h3 className="text-lg font-bold text-[#111111] mt-0.5">
@@ -2462,7 +2462,7 @@ jobs:
                   </h3>
                 </div>
                 {quizSubmitted && (
-                  <div className="px-4 py-2 rounded-xl bg-orange-50 border border-orange-200 text-xs font-bold text-orange-800 font-mono">
+                  <div className="px-4 py-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs font-bold text-[#555555] font-mono">
                     Score: {quizScore} / {QUIZ_QUESTIONS.length} ({Math.round((quizScore / QUIZ_QUESTIONS.length) * 100)}%)
                   </div>
                 )}
@@ -2476,7 +2476,7 @@ jobs:
                   return (
                     <div
                       key={q.id}
-                      className={`p-5 rounded-2xl border transition-all ${
+                      className={`p-5 rounded-xl border transition-all ${
                         quizSubmitted
                           ? isCorrect
                             ? "bg-emerald-50/50 border-emerald-200"
@@ -2485,7 +2485,7 @@ jobs:
                       }`}
                     >
                       <div className="flex items-start gap-3 mb-3">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-800 font-mono text-xs font-bold">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#555555] font-mono text-xs font-bold">
                           {idx + 1}
                         </span>
                         <h4 className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
@@ -2505,7 +2505,7 @@ jobs:
                               optStyle = "bg-white/50 border-[#E5E5E5] text-neutral-400 opacity-60";
                             }
                           } else if (selected === optIdx) {
-                            optStyle = "bg-orange-50 border-orange-500 text-orange-950 font-bold";
+                            optStyle = "bg-[#F4F4F5] border-[#111111] text-[#111111] font-bold";
                           }
 
                           return (
@@ -2542,7 +2542,7 @@ jobs:
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(selectedAnswers).length < QUIZ_QUESTIONS.length}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs transition cursor-pointer shadow-xs disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Submit &amp; Grade Assessment ({Object.keys(selectedAnswers).length}/{QUIZ_QUESTIONS.length} Answered)
                   </button>
@@ -2552,7 +2552,7 @@ jobs:
                       setQuizSubmitted(false);
                       setSelectedAnswers({});
                     }}
-                    className="px-6 py-2.5 rounded-xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#111111] font-bold text-xs transition cursor-pointer shadow-xs"
+                    className="px-6 py-2.5 rounded-xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#111111] font-bold text-xs transition cursor-pointer"
                   >
                     Retake Quiz
                   </button>
@@ -2561,8 +2561,8 @@ jobs:
             </div>
 
             {/* 20 Senior QA Architect Interview Questions */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 Senior Security &amp; QA Career Track
               </span>
               <h3 className="text-lg font-bold text-[#111111] mb-2">
@@ -2578,14 +2578,14 @@ jobs:
                   return (
                     <div
                       key={item.id}
-                      className="rounded-2xl border border-[#E5E5E5] overflow-hidden transition-all"
+                      className="rounded-xl border border-[#E5E5E5] overflow-hidden transition-all"
                     >
                       <button
                         onClick={() => toggleInterview(item.id)}
                         className="w-full p-4 text-left flex items-center justify-between gap-4 bg-[#FAFAFA]/70 hover:bg-[#F4F4F5]/80 transition cursor-pointer"
                       >
                         <div className="flex items-center gap-3">
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-800 font-mono text-xs font-bold">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#555555] font-mono text-xs font-bold">
                             #{item.id}
                           </span>
                           <span className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
@@ -2615,8 +2615,8 @@ jobs:
         {activeTab === "checklist" && (
           <div className="space-y-10">
             {/* Header Card */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
                 <ListChecks size={14} />
                 <span>10.22 Competency Verification &bull; 26 Core Curriculum Objectives</span>
               </div>
@@ -2628,16 +2628,16 @@ jobs:
               </p>
 
               {/* Progress Bar */}
-              <div className="mt-6 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="mt-6 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="flex items-center justify-between text-xs font-bold text-[#111111] mb-2">
                   <span>Smart Contract QA Competency Progress</span>
-                  <span className="font-mono text-orange-600">
+                  <span className="font-mono text-[#C2410C]">
                     {completedCount} of {CHECKLIST_ITEMS.length} Objectives Completed ({progressPercent}%)
                   </span>
                 </div>
                 <div className="w-full h-3 rounded-full bg-[#E5E5E5] overflow-hidden">
                   <div
-                    className="h-full bg-orange-600 transition-all duration-300"
+                    className="h-full bg-[#111111] transition-all duration-300"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
@@ -2645,8 +2645,8 @@ jobs:
             </div>
 
             {/* 26-Objective Interactive Checklist */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 Formal Syllabus Verification
               </span>
               <h3 className="text-lg font-bold text-[#111111] mb-4">
@@ -2660,10 +2660,10 @@ jobs:
                     <button
                       key={idx}
                       onClick={() => toggleChecklistItem(idx)}
-                      className={`p-3.5 rounded-2xl border text-left text-xs transition-all flex items-start gap-3 cursor-pointer ${
+                      className={`p-3.5 rounded-xl border text-left text-xs transition-all flex items-start gap-3 cursor-pointer ${
                         isChecked
                           ? "bg-emerald-50/60 border-emerald-300 text-emerald-950 font-medium"
-                          : "bg-[#FAFAFA]/50 border-[#E5E5E5] text-[#555555] hover:bg-white hover:border-orange-200"
+                          : "bg-[#FAFAFA]/50 border-[#E5E5E5] text-[#555555] hover:bg-white hover:border-[#D4D4D8]"
                       }`}
                     >
                       <div
@@ -2685,8 +2685,8 @@ jobs:
             </div>
 
             {/* Official References & Resources */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 10.22 Authoritative References
               </span>
               <h3 className="text-lg font-bold text-[#111111] mb-4">
@@ -2698,7 +2698,7 @@ jobs:
                   href="https://book.getfoundry.sh/"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-4 rounded-2xl border border-[#E5E5E5] hover:border-orange-300 hover:bg-orange-50/20 transition flex items-center justify-between"
+                  className="p-4 rounded-xl border border-[#E5E5E5] hover:border-[#E5E5E5] hover:bg-[#F4F4F5] transition flex items-center justify-between"
                 >
                   <div>
                     <h4 className="text-xs font-bold text-[#111111]">The Foundry Book (Official Docs)</h4>
@@ -2711,7 +2711,7 @@ jobs:
                   href="https://hardhat.org/docs"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-4 rounded-2xl border border-[#E5E5E5] hover:border-orange-300 hover:bg-orange-50/20 transition flex items-center justify-between"
+                  className="p-4 rounded-xl border border-[#E5E5E5] hover:border-[#E5E5E5] hover:bg-[#F4F4F5] transition flex items-center justify-between"
                 >
                   <div>
                     <h4 className="text-xs font-bold text-[#111111]">Hardhat Framework Documentation</h4>
@@ -2724,7 +2724,7 @@ jobs:
                   href="https://github.com/crytic/slither"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-4 rounded-2xl border border-[#E5E5E5] hover:border-orange-300 hover:bg-orange-50/20 transition flex items-center justify-between"
+                  className="p-4 rounded-xl border border-[#E5E5E5] hover:border-[#E5E5E5] hover:bg-[#F4F4F5] transition flex items-center justify-between"
                 >
                   <div>
                     <h4 className="text-xs font-bold text-[#111111]">Slither Static Analysis Framework</h4>
@@ -2737,7 +2737,7 @@ jobs:
                   href="https://docs.openzeppelin.com/contracts/"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-4 rounded-2xl border border-[#E5E5E5] hover:border-orange-300 hover:bg-orange-50/20 transition flex items-center justify-between"
+                  className="p-4 rounded-xl border border-[#E5E5E5] hover:border-[#E5E5E5] hover:bg-[#F4F4F5] transition flex items-center justify-between"
                 >
                   <div>
                     <h4 className="text-xs font-bold text-[#111111]">OpenZeppelin Contracts Library</h4>
@@ -2749,8 +2749,8 @@ jobs:
             </div>
 
             {/* Completion Outcomes Card */}
-            <div className="bg-gradient-to-br from-[#111111] via-[#111111] to-orange-950 rounded-xl p-6 sm:p-8 text-white shadow-xs">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-400 block mb-1">
+            <div className="bg-gradient-to-br from-[#111111] via-[#111111] to-orange-950 rounded-xl p-6 sm:p-8 text-white">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 Career Track Milestone
               </span>
               <h3 className="text-xl font-bold tracking-tight">
@@ -2763,7 +2763,7 @@ jobs:
               <div className="mt-6 pt-6 border-t border-[#111111] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <button
                   onClick={() => navigate("/learning/blockchain/architecture")}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#3F3F46] bg-[#111111]/80 text-xs font-bold text-neutral-200 hover:border-orange-400 hover:text-white transition cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#3F3F46] bg-[#111111]/80 text-xs font-bold text-neutral-200 hover:border-[#E5E5E5] hover:text-white transition cursor-pointer"
                 >
                   <ArrowLeft size={16} />
                   <span>Previous: 9. DApp Architecture &amp; Escrow</span>
@@ -2771,7 +2771,7 @@ jobs:
 
                 <button
                   onClick={() => navigate("/learning/blockchain/wallets-keys")}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition cursor-pointer shadow-sm shadow-orange-500/25 active:scale-95"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#27272A] transition cursor-pointer active:scale-95"
                 >
                   <span>Next: 11. Wallets, Keys &amp; Transaction Signing</span>
                   <ArrowRight size={16} />

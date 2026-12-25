@@ -27,10 +27,10 @@ export function DistributedRequestDilemmaDiagram() {
   const [networkCondition, setNetworkCondition] = useState("response-lost"); // "normal" | "response-lost" | "server-crashed"
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 1
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -49,7 +49,7 @@ export function DistributedRequestDilemmaDiagram() {
               onClick={() => setNetworkCondition(tab.id)}
               className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
                 networkCondition === tab.id
-                  ? "bg-white text-orange-600 shadow-xs font-bold"
+                  ? "bg-white text-[#C2410C] font-bold"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -62,12 +62,12 @@ export function DistributedRequestDilemmaDiagram() {
       <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-center">
           {/* Node 1: Client / Web App */}
-          <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white shadow-xs">
+          <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
             <span className="text-[10px] font-mono font-bold uppercase text-neutral-400 block mb-1">
               Client Node
             </span>
             <div className="flex items-center gap-2 mb-2">
-              <Cpu size={16} className="text-orange-600" />
+              <Cpu size={16} className="text-[#C2410C]" />
               <span className="font-bold text-xs text-[#111111]">Browser / Mobile</span>
             </div>
             <p className="text-[11px] text-[#555555]">
@@ -84,7 +84,7 @@ export function DistributedRequestDilemmaDiagram() {
           </div>
 
           {/* Node 2: PrepSpaces API Gateway */}
-          <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white shadow-xs">
+          <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
             <span className="text-[10px] font-mono font-bold uppercase text-neutral-400 block mb-1">
               API Gateway
             </span>
@@ -101,7 +101,7 @@ export function DistributedRequestDilemmaDiagram() {
           </div>
 
           {/* Node 3: PostgreSQL Database */}
-          <div className="p-3.5 rounded-xl border border-emerald-300 bg-emerald-50/40 shadow-xs">
+          <div className="p-3.5 rounded-xl border border-emerald-300 bg-emerald-50/40">
             <span className="text-[10px] font-mono font-bold uppercase text-emerald-700 block mb-1">
               Primary Database
             </span>
@@ -193,10 +193,10 @@ export function ClockDriftMonotonicDiagram() {
   const [ntpStepAdjustment, setNtpStepAdjustment] = useState(false);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 2
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -209,7 +209,7 @@ export function ClockDriftMonotonicDiagram() {
           className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer border ${
             ntpStepAdjustment
               ? "bg-red-50 text-red-700 border-red-300"
-              : "bg-orange-600 text-white border-transparent hover:bg-orange-700"
+              : "bg-[#111111] text-white border-transparent hover:bg-[#27272A]"
           }`}
         >
           {ntpStepAdjustment ? "Revert NTP Step" : "Simulate NTP Backward Step (-350ms)"}
@@ -225,7 +225,7 @@ export function ClockDriftMonotonicDiagram() {
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold text-[#111111] flex items-center gap-1.5">
-              <Clock size={15} className="text-orange-600" />
+              <Clock size={15} className="text-[#C2410C]" />
               Wall Clock (Date.now() / UTC)
             </span>
             <span
@@ -309,10 +309,10 @@ export function LogicalClocksDiagram() {
   const [selectedClockType, setSelectedClockType] = useState("vector"); // "lamport" | "vector"
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 3
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -325,7 +325,7 @@ export function LogicalClocksDiagram() {
             onClick={() => setSelectedClockType("lamport")}
             className={`px-3 py-1 rounded-md transition cursor-pointer ${
               selectedClockType === "lamport"
-                ? "bg-white text-orange-600 shadow-xs font-bold"
+                ? "bg-white text-[#C2410C] font-bold"
                 : "text-[#555555] hover:text-[#111111]"
             }`}
           >
@@ -336,7 +336,7 @@ export function LogicalClocksDiagram() {
             onClick={() => setSelectedClockType("vector")}
             className={`px-3 py-1 rounded-md transition cursor-pointer ${
               selectedClockType === "vector"
-                ? "bg-white text-orange-600 shadow-xs font-bold"
+                ? "bg-white text-[#C2410C] font-bold"
                 : "text-[#555555] hover:text-[#111111]"
             }`}
           >
@@ -353,13 +353,13 @@ export function LogicalClocksDiagram() {
             <div className="space-y-2 text-[11px]">
               <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
                 <span className="text-[#6B6B6B] block">Event a1: Create Submission</span>
-                <span className="text-orange-600 font-bold">
+                <span className="text-[#C2410C] font-bold">
                   {selectedClockType === "lamport" ? "L(a1) = 1" : "V(a1) = [1, 0, 0]"}
                 </span>
               </div>
               <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
                 <span className="text-[#6B6B6B] block">Event a2: Send message to B</span>
-                <span className="text-orange-600 font-bold">
+                <span className="text-[#C2410C] font-bold">
                   {selectedClockType === "lamport" ? "L(a2) = 2" : "V(a2) = [2, 0, 0]"}
                 </span>
               </div>
@@ -372,13 +372,13 @@ export function LogicalClocksDiagram() {
             <div className="space-y-2 text-[11px]">
               <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
                 <span className="text-[#6B6B6B] block">Event b1: Receive from A</span>
-                <span className="text-orange-600 font-bold">
+                <span className="text-[#C2410C] font-bold">
                   {selectedClockType === "lamport" ? "L(b1) = max(0, 2)+1 = 3" : "V(b1) = [2, 1, 0]"}
                 </span>
               </div>
               <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
                 <span className="text-[#6B6B6B] block">Event b2: Store AI Score</span>
-                <span className="text-orange-600 font-bold">
+                <span className="text-[#C2410C] font-bold">
                   {selectedClockType === "lamport" ? "L(b2) = 4" : "V(b2) = [2, 2, 0]"}
                 </span>
               </div>
@@ -391,13 +391,13 @@ export function LogicalClocksDiagram() {
             <div className="space-y-2 text-[11px]">
               <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
                 <span className="text-[#6B6B6B] block">Event c1: Independent Log</span>
-                <span className="text-orange-600 font-bold">
+                <span className="text-[#C2410C] font-bold">
                   {selectedClockType === "lamport" ? "L(c1) = 1" : "V(c1) = [0, 0, 1]"}
                 </span>
               </div>
               <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
                 <span className="text-[#6B6B6B] block">Event c2: Hourly Rollup</span>
-                <span className="text-orange-600 font-bold">
+                <span className="text-[#C2410C] font-bold">
                   {selectedClockType === "lamport" ? "L(c2) = 2" : "V(c2) = [0, 0, 2]"}
                 </span>
               </div>
@@ -430,10 +430,10 @@ export function ExponentialBackoffJitterDiagram() {
   const [jitterMode, setJitterMode] = useState("full-jitter"); // "no-jitter" | "full-jitter"
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 4
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -446,7 +446,7 @@ export function ExponentialBackoffJitterDiagram() {
             onClick={() => setJitterMode("no-jitter")}
             className={`px-3 py-1 rounded-md transition cursor-pointer ${
               jitterMode === "no-jitter"
-                ? "bg-white text-orange-600 shadow-xs font-bold"
+                ? "bg-white text-[#C2410C] font-bold"
                 : "text-[#555555] hover:text-[#111111]"
             }`}
           >
@@ -457,7 +457,7 @@ export function ExponentialBackoffJitterDiagram() {
             onClick={() => setJitterMode("full-jitter")}
             className={`px-3 py-1 rounded-md transition cursor-pointer ${
               jitterMode === "full-jitter"
-                ? "bg-white text-orange-600 shadow-xs font-bold"
+                ? "bg-white text-[#C2410C] font-bold"
                 : "text-[#555555] hover:text-[#111111]"
             }`}
           >
@@ -549,10 +549,10 @@ export function CircuitBreakerDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 5
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -605,7 +605,7 @@ export function CircuitBreakerDiagram() {
           <div
             className={`p-4 rounded-xl border transition ${
               breakerState === "closed"
-                ? "border-emerald-400 bg-white shadow-md ring-2 ring-emerald-500/20"
+                ? "border-emerald-400 bg-white ring-2 ring-emerald-500/20"
                 : "border-[#E5E5E5] bg-[#FAFAFA]/50 opacity-40"
             }`}
           >
@@ -627,7 +627,7 @@ export function CircuitBreakerDiagram() {
           <div
             className={`p-4 rounded-xl border transition ${
               breakerState === "open"
-                ? "border-red-400 bg-white shadow-md ring-2 ring-red-500/20"
+                ? "border-red-400 bg-white ring-2 ring-red-500/20"
                 : "border-[#E5E5E5] bg-[#FAFAFA]/50 opacity-40"
             }`}
           >
@@ -649,7 +649,7 @@ export function CircuitBreakerDiagram() {
           <div
             className={`p-4 rounded-xl border transition ${
               breakerState === "half-open"
-                ? "border-amber-400 bg-white shadow-md ring-2 ring-amber-500/20"
+                ? "border-amber-400 bg-white ring-2 ring-amber-500/20"
                 : "border-[#E5E5E5] bg-[#FAFAFA]/50 opacity-40"
             }`}
           >

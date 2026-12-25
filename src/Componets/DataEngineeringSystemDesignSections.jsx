@@ -38,7 +38,7 @@ export const SystemDesignSection = memo(function SystemDesignSection({ sectionId
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Course Capstone Overview
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -49,7 +49,7 @@ export const SystemDesignSection = memo(function SystemDesignSection({ sectionId
             Module 23 — Data Engineering System Design and Final Capstone
           </p>
           <div className="mt-6 mb-2 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded-lg bg-orange-600 text-white font-mono font-bold text-xs shadow-xs">11</span>
+            <span className="px-2.5 py-1 rounded-lg bg-[#111111] text-white font-mono font-bold text-xs">11</span>
             <h4 className="text-sm font-bold text-[#111111] font-mono tracking-tight">This is the final module of the Data Engineering course. Its purpose is to teach students how to design, build, evaluate, and explain a complete production-style data platform.</h4>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -64,9 +64,9 @@ export const SystemDesignSection = memo(function SystemDesignSection({ sectionId
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             A production data engineer must understand more than how to write a pipeline. They must understand the business problem, choose the right architecture, estimate infrastructure requirements, anticipate failures, and make trade-offs.
           </p>
-          <div className="mt-8 mb-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <h3 className="text-base sm:text-lg font-extrabold text-orange-400 flex items-center gap-2 font-mono tracking-wide">
-              <Sparkles size={18} className="text-orange-400" />
+          <div className="mt-8 mb-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <h3 className="text-base sm:text-lg font-extrabold text-[#C2410C] flex items-center gap-2 font-mono tracking-wide">
+              <Sparkles size={18} className="text-[#C2410C]" />
               <span>Part A — Data Engineering System Design</span>
             </h3>
           </div>
@@ -76,7 +76,7 @@ export const SystemDesignSection = memo(function SystemDesignSection({ sectionId
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · System Design Foundations
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -103,7 +103,7 @@ export const SystemDesignSection = memo(function SystemDesignSection({ sectionId
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">1.1</span>
+              <span className="text-[#C2410C] font-mono text-sm">1.1</span>
               <span>Business requirements</span>
             </h3>
           </div>
@@ -145,7 +145,7 @@ export const SystemDesignSection = memo(function SystemDesignSection({ sectionId
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">1.2</span>
+              <span className="text-[#C2410C] font-mono text-sm">1.2</span>
               <span>Functional requirements</span>
             </h3>
           </div>
@@ -155,7 +155,7 @@ export const SystemDesignSection = memo(function SystemDesignSection({ sectionId
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             For example:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -164,31 +164,31 @@ export const SystemDesignSection = memo(function SystemDesignSection({ sectionId
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data ingestion</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Collect orders, customers, products, and payments</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data transformation</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Clean, standardize, and enrich source data</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data storage</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Store historical and processed information</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Analytics</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Calculate revenue, order count, and customer metrics</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Dashboard</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Provide business users with analytical reports</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data quality</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Detect invalid, missing, or duplicate records</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data access</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Allow authorized users to query data</td>
                 </tr>
@@ -197,14 +197,14 @@ export const SystemDesignSection = memo(function SystemDesignSection({ sectionId
           </div>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">1.3</span>
+              <span className="text-[#C2410C] font-mono text-sm">1.3</span>
               <span>Non-functional requirements</span>
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Non-functional requirements describe how well the system must operate.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -213,31 +213,31 @@ export const SystemDesignSection = memo(function SystemDesignSection({ sectionId
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Latency</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Dashboard data should be updated within 5 minutes</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Availability</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Analytical services should achieve 99.9% availability</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Scalability</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Support growth from 100,000 to 100 million orders</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Reliability</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Recover automatically from temporary pipeline failures</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Security</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Protect customer and payment-related information</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Maintainability</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Pipelines should be easy to modify and debug</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Cost</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Infrastructure should remain within the monthly budget</td>
                 </tr>
@@ -246,14 +246,14 @@ export const SystemDesignSection = memo(function SystemDesignSection({ sectionId
           </div>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">1.4</span>
+              <span className="text-[#C2410C] font-mono text-sm">1.4</span>
               <span>Example requirement document</span>
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             For an e-commerce platform:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`Business Goal:   Provide real-time sales analytics.
 Data Sources:    PostgreSQL, REST APIs, payment events.
@@ -276,7 +276,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · System Design Foundations
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -286,16 +286,16 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             A data platform usually receives information from multiple systems and serves different users.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">blog.surfalytics.com</span>
-            <a href="https://blog.surfalytics.com/p/ultimate-cheatsheet-for-data-engineering?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://blog.surfalytics.com/p/ultimate-cheatsheet-for-data-engineering?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">2.1</span>
+              <span className="text-[#C2410C] font-mono text-sm">2.1</span>
               <span>Data sources</span>
             </h3>
           </div>
@@ -382,14 +382,14 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">2.2</span>
+              <span className="text-[#C2410C] font-mono text-sm">2.2</span>
               <span>Data consumers</span>
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Consumers are the systems or people who use the processed data.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -398,31 +398,31 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Business analysts</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Analytical tables</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Executives</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Revenue and performance dashboards</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data scientists</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Historical datasets for ML</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Applications</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data through APIs</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Marketing teams</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer segmentation</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Finance teams</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Revenue and payment reconciliation</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Machine learning systems</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Feature data and training datasets</td>
                 </tr>
@@ -431,7 +431,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </div>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">2.3</span>
+              <span className="text-[#C2410C] font-mono text-sm">2.3</span>
               <span>Why consumer identification matters</span>
             </h3>
           </div>
@@ -462,7 +462,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · System Design Foundations
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -477,7 +477,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">3.1</span>
+              <span className="text-[#C2410C] font-mono text-sm">3.1</span>
               <span>Batch processing</span>
             </h3>
           </div>
@@ -490,28 +490,28 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             An e-commerce platform processes all orders from the previous day at midnight.
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> System Architecture & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> System Architecture & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 PostgreSQL
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Extract orders
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Batch transformation
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data warehouse
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Daily revenue dashboard
               </div>
             </div>
@@ -536,7 +536,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Advantages:</span>
             </h4>
           </div>
@@ -554,7 +554,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Disadvantages:</span>
             </h4>
           </div>
@@ -569,7 +569,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">3.2</span>
+              <span className="text-[#C2410C] font-mono text-sm">3.2</span>
               <span>Streaming processing</span>
             </h3>
           </div>
@@ -582,28 +582,28 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             When a customer places an order, the system publishes an event to Kafka.
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> System Architecture & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> System Architecture & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Customer places order
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Order event
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Apache Kafka
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Stream processing
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Real-time analytics
               </div>
             </div>
@@ -628,7 +628,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Advantages:</span>
             </h4>
           </div>
@@ -643,7 +643,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Disadvantages:</span>
             </h4>
           </div>
@@ -661,11 +661,11 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">3.3</span>
+              <span className="text-[#C2410C] font-mono text-sm">3.3</span>
               <span>Batch vs streaming comparison</span>
             </h3>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -675,32 +675,32 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Processing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Periodic</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Continuous</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Latency</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Minutes to hours</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Milliseconds to seconds</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Complexity</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Usually lower</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Usually higher</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Cost</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Often lower</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Can be higher</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Typical tool</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Spark batch</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Kafka + Flink</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Use case</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Daily reports</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Real-time fraud detection</td>
@@ -710,16 +710,16 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </div>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">3.4</span>
+              <span className="text-[#C2410C] font-mono text-sm">3.4</span>
               <span>Lambda and Kappa architecture</span>
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Lambda architecture combines batch and streaming processing.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">campus.datacamp.com</span>
-            <a href="https://campus.datacamp.com/courses/understanding-modern-data-architecture/introduction-to-modern-data-architecture?ex=4&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://campus.datacamp.com/courses/understanding-modern-data-architecture/introduction-to-modern-data-architecture?ex=4&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -750,7 +750,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">3.5</span>
+              <span className="text-[#C2410C] font-mono text-sm">3.5</span>
               <span>Architecture decision example</span>
             </h3>
           </div>
@@ -778,7 +778,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · Quantitative Architecture
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -814,7 +814,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">4.1</span>
+              <span className="text-[#C2410C] font-mono text-sm">4.1</span>
               <span>Events per second</span>
             </h3>
           </div>
@@ -824,7 +824,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Average orders per second:
           </p>
-          <div className="my-3 p-3.5 rounded-xl bg-orange-50/50 border border-orange-200/70 text-[#111111] font-mono text-center text-sm shadow-sm overflow-x-auto">
+          <div className="my-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-center text-sm overflow-x-auto">
             <span>\(\frac&#123;2,000,000&#125;&#123;86,400&#125; \approx 23.15\)</span>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -836,7 +836,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             During a sale, traffic may increase by 20 times.
           </p>
-          <div className="my-3 p-3.5 rounded-xl bg-orange-50/50 border border-orange-200/70 text-[#111111] font-mono text-center text-sm shadow-sm overflow-x-auto">
+          <div className="my-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-center text-sm overflow-x-auto">
             <span>\(23.15 \times 20 \approx 463\)</span>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -847,7 +847,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">4.2</span>
+              <span className="text-[#C2410C] font-mono text-sm">4.2</span>
               <span>Storage capacity estimation</span>
             </h3>
           </div>
@@ -863,19 +863,19 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Daily raw storage:
           </p>
-          <div className="my-3 p-3.5 rounded-xl bg-orange-50/50 border border-orange-200/70 text-[#111111] font-mono text-center text-sm shadow-sm overflow-x-auto">
+          <div className="my-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-center text-sm overflow-x-auto">
             <span>\(2,000,000 \times 1KB = 2GB\)</span>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Annual raw storage:
           </p>
-          <div className="my-3 p-3.5 rounded-xl bg-orange-50/50 border border-orange-200/70 text-[#111111] font-mono text-center text-sm shadow-sm overflow-x-auto">
+          <div className="my-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-center text-sm overflow-x-auto">
             <span>\(2GB \times 365 = 730GB\)</span>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Now suppose the platform retains five years of data.
           </p>
-          <div className="my-3 p-3.5 rounded-xl bg-orange-50/50 border border-orange-200/70 text-[#111111] font-mono text-center text-sm shadow-sm overflow-x-auto">
+          <div className="my-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-center text-sm overflow-x-auto">
             <span>\(730GB \times 5 = 3.65TB\)</span>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -883,7 +883,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">4.3</span>
+              <span className="text-[#C2410C] font-mono text-sm">4.3</span>
               <span>Compression</span>
             </h3>
           </div>
@@ -893,7 +893,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The storage reduction is:
           </p>
-          <div className="my-3 p-3.5 rounded-xl bg-orange-50/50 border border-orange-200/70 text-[#111111] font-mono text-center text-sm shadow-sm overflow-x-auto">
+          <div className="my-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-center text-sm overflow-x-auto">
             <span>\(\frac&#123;2GB - 0.5GB&#125;&#123;2GB&#125; \times 100 = 75\%\)</span>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -901,7 +901,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">4.4</span>
+              <span className="text-[#C2410C] font-mono text-sm">4.4</span>
               <span>Important estimation questions</span>
             </h3>
           </div>
@@ -938,7 +938,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · Quantitative Architecture
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -981,7 +981,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Suppose the system stores:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -990,27 +990,27 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Raw data</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">3 TB</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Silver data</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">2 TB</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Gold data</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">1 TB</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Historical snapshots</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">2 TB</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Backup data</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">4 TB</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Total</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">12 TB</td>
                 </tr>
@@ -1022,7 +1022,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Storage design considerations</span>
             </h4>
           </div>
@@ -1056,7 +1056,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · Ingestion &amp; Processing Architecture
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1066,16 +1066,16 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Data ingestion is the process of collecting data from source systems and bringing it into the data platform.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/itversity/data-engineering-system-design-building-a-cdc-based-pipeline-from-oltp-to-a-lakehouse-e705c9be7ea6?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/itversity/data-engineering-system-design-building-a-cdc-based-pipeline-from-oltp-to-a-lakehouse-e705c9be7ea6?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">6.1</span>
+              <span className="text-[#C2410C] font-mono text-sm">6.1</span>
               <span>API ingestion</span>
             </h3>
           </div>
@@ -1085,7 +1085,7 @@ Reliability:     Automated retry, monitoring, and recovery.`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`import requests
 
@@ -1100,7 +1100,7 @@ print(orders)`}</code>
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Production considerations:</span>
             </h4>
           </div>
@@ -1127,7 +1127,7 @@ print(orders)`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">6.2</span>
+              <span className="text-[#C2410C] font-mono text-sm">6.2</span>
               <span>Database ingestion</span>
             </h3>
           </div>
@@ -1136,7 +1136,7 @@ print(orders)`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Common methods:</span>
             </h4>
           </div>
@@ -1154,7 +1154,7 @@ print(orders)`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">6.3</span>
+              <span className="text-[#C2410C] font-mono text-sm">6.3</span>
               <span>Change Data Capture</span>
             </h3>
           </div>
@@ -1173,28 +1173,28 @@ print(orders)`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             For example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> System Architecture & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> System Architecture & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 PostgreSQL
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 CDC connector
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Kafka
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data processing
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Lakehouse
               </div>
             </div>
@@ -1204,7 +1204,7 @@ print(orders)`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">6.4</span>
+              <span className="text-[#C2410C] font-mono text-sm">6.4</span>
               <span>Ingestion design requirements</span>
             </h3>
           </div>
@@ -1241,7 +1241,7 @@ print(orders)`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · Ingestion &amp; Processing Architecture
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1253,11 +1253,11 @@ print(orders)`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">7.1</span>
+              <span className="text-[#C2410C] font-mono text-sm">7.1</span>
               <span>Processing options</span>
             </h3>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1266,27 +1266,27 @@ print(orders)`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Python scripts</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Small and moderate workloads</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">SQL transformations</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Relational analytical processing</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Apache Spark</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Distributed batch processing</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Apache Flink</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Stateful stream processing</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">dbt</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Warehouse transformations</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">DuckDB</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Local analytical workloads</td>
                 </tr>
@@ -1295,13 +1295,13 @@ print(orders)`}</code>
           </div>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">7.2</span>
+              <span className="text-[#C2410C] font-mono text-sm">7.2</span>
               <span>Apache Spark architecture</span>
             </h3>
           </div>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">deeplearningnerds.com</span>
-            <a href="https://www.deeplearningnerds.com/spark-architecture-explained-understanding-the-difference-between-driver-executors-and-cluster-manager/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.deeplearningnerds.com/spark-architecture-explained-understanding-the-difference-between-driver-executors-and-cluster-manager/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -1332,14 +1332,14 @@ print(orders)`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">7.3</span>
+              <span className="text-[#C2410C] font-mono text-sm">7.3</span>
               <span>Choosing the right processing engine</span>
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             For a small CSV file:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`import pandas as pd
 
@@ -1368,7 +1368,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · Storage &amp; Platform Decisions
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1380,7 +1380,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">8.1</span>
+              <span className="text-[#C2410C] font-mono text-sm">8.1</span>
               <span>Data warehouse</span>
             </h3>
           </div>
@@ -1410,7 +1410,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">8.2</span>
+              <span className="text-[#C2410C] font-mono text-sm">8.2</span>
               <span>Data lake</span>
             </h3>
           </div>
@@ -1434,7 +1434,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">8.3</span>
+              <span className="text-[#C2410C] font-mono text-sm">8.3</span>
               <span>Data lakehouse</span>
             </h3>
           </div>
@@ -1473,11 +1473,11 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">8.4</span>
+              <span className="text-[#C2410C] font-mono text-sm">8.4</span>
               <span>Decision comparison</span>
             </h3>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1487,32 +1487,32 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">BI and SQL analytics</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Excellent</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Excellent</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Raw data storage</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Less flexible</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Excellent</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Structured data</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Excellent</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Excellent</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Unstructured data</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Limited or integration-dependent</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">More flexible</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Open storage formats</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Platform-dependent</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Commonly supported</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ML data workloads</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Possible</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Often well suited</td>
@@ -1529,7 +1529,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · Scalability &amp; Reliability
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1541,7 +1541,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">9.1</span>
+              <span className="text-[#C2410C] font-mono text-sm">9.1</span>
               <span>Vertical scaling</span>
             </h3>
           </div>
@@ -1562,7 +1562,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Advantages:</span>
             </h4>
           </div>
@@ -1574,7 +1574,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Limitations:</span>
             </h4>
           </div>
@@ -1589,7 +1589,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">9.2</span>
+              <span className="text-[#C2410C] font-mono text-sm">9.2</span>
               <span>Horizontal scaling</span>
             </h3>
           </div>
@@ -1599,28 +1599,28 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> System Architecture & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> System Architecture & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Worker 1
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 -&gt;  Partition 1 Worker 2
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 -&gt;  Partition 2 Worker 3
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 -&gt;  Partition 3 Worker 4
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 -&gt;  Partition 4
               </div>
             </div>
@@ -1630,7 +1630,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">9.3</span>
+              <span className="text-[#C2410C] font-mono text-sm">9.3</span>
               <span>Partitioning</span>
             </h3>
           </div>
@@ -1640,7 +1640,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Example: Partition orders by date.
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`orders/
   year=2026/
@@ -1651,7 +1651,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Advantages:</span>
             </h4>
           </div>
@@ -1666,7 +1666,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">9.4</span>
+              <span className="text-[#C2410C] font-mono text-sm">9.4</span>
               <span>Partitioning strategies</span>
             </h3>
           </div>
@@ -1687,7 +1687,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">9.5</span>
+              <span className="text-[#C2410C] font-mono text-sm">9.5</span>
               <span>Partitioning mistakes</span>
             </h3>
           </div>
@@ -1718,7 +1718,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · Scalability &amp; Reliability
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1754,7 +1754,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">10.1</span>
+              <span className="text-[#C2410C] font-mono text-sm">10.1</span>
               <span>Fault tolerance</span>
             </h3>
           </div>
@@ -1763,7 +1763,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Techniques:</span>
             </h4>
           </div>
@@ -1790,7 +1790,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">10.2</span>
+              <span className="text-[#C2410C] font-mono text-sm">10.2</span>
               <span>Disaster recovery</span>
             </h3>
           </div>
@@ -1814,13 +1814,13 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">10.3</span>
+              <span className="text-[#C2410C] font-mono text-sm">10.3</span>
               <span>RPO and RTO</span>
             </h3>
           </div>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">exabytes.my</span>
-            <a href="https://www.exabytes.my/blog/rto-and-rpo-for-disaster-recovery/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.exabytes.my/blog/rto-and-rpo-for-disaster-recovery/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -1851,44 +1851,44 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">10.4</span>
+              <span className="text-[#C2410C] font-mono text-sm">10.4</span>
               <span>Example recovery plan</span>
             </h3>
           </div>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> System Architecture & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> System Architecture & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Failure detected
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Alert operations team
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Identify failed component
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Restore service or fail over
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Recover checkpoint or backup
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Replay missing events
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Validate data correctness
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Resume normal processing
               </div>
             </div>
@@ -1899,7 +1899,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · Governance &amp; Trade-offs
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1914,7 +1914,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">11.1</span>
+              <span className="text-[#C2410C] font-mono text-sm">11.1</span>
               <span>Authentication</span>
             </h3>
           </div>
@@ -1938,7 +1938,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">11.2</span>
+              <span className="text-[#C2410C] font-mono text-sm">11.2</span>
               <span>Authorization</span>
             </h3>
           </div>
@@ -1948,7 +1948,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Example:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1957,19 +1957,19 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data Engineer</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Develop and operate pipelines</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Analyst</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Query approved analytical tables</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Finance Analyst</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Access financial data</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Administrator</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Manage platform permissions</td>
                 </tr>
@@ -1978,7 +1978,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </div>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">11.3</span>
+              <span className="text-[#C2410C] font-mono text-sm">11.3</span>
               <span>Data protection</span>
             </h3>
           </div>
@@ -2008,7 +2008,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">11.4</span>
+              <span className="text-[#C2410C] font-mono text-sm">11.4</span>
               <span>Data governance</span>
             </h3>
           </div>
@@ -2051,7 +2051,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · Governance &amp; Trade-offs
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2063,7 +2063,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">12.1</span>
+              <span className="text-[#C2410C] font-mono text-sm">12.1</span>
               <span>Performance optimization</span>
             </h3>
           </div>
@@ -2099,13 +2099,13 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">12.2</span>
+              <span className="text-[#C2410C] font-mono text-sm">12.2</span>
               <span>Cost optimization</span>
             </h3>
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Common cost components:</span>
             </h4>
           </div>
@@ -2132,7 +2132,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">12.3</span>
+              <span className="text-[#C2410C] font-mono text-sm">12.3</span>
               <span>Example</span>
             </h3>
           </div>
@@ -2144,7 +2144,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Potential improvements:</span>
             </h4>
           </div>
@@ -2171,11 +2171,11 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">12.4</span>
+              <span className="text-[#C2410C] font-mono text-sm">12.4</span>
               <span>Engineering trade-off example</span>
             </h3>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -2185,27 +2185,27 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Real-time processing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Low latency</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">More complexity</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Larger cluster</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Faster processing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Higher cost</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">More replicas</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Better availability</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">More storage cost</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Frequent backups</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Lower potential data loss</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Higher storage and operational cost</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Stronger validation</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Better quality</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">More processing overhead</td>
@@ -2222,7 +2222,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · End-to-End System Design
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2232,9 +2232,9 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             An end-to-end data platform includes the entire lifecycle of data.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40vsanmed/from-billions-of-events-to-milliseconds-of-insight-architecting-swiggys-real-time-ai-data-a43a2697cdee?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40vsanmed/from-billions-of-events-to-milliseconds-of-insight-architecting-swiggys-real-time-ai-data-a43a2697cdee?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -2242,52 +2242,52 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Typical architecture
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> System Architecture & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> System Architecture & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 DATA SOURCES ┌──────────┼───────────┐ │ │ │ PostgreSQL REST APIs Application Events │ │ │ └──────────┼───────────┘
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 DATA INGESTION CDC / API / Kafka Connect
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 KAFKA
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 DATA PROCESSING Spark / Flink / Python
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 OBJECT STORAGE Parquet + Iceberg
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 BRONZE LAYER
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 SILVER LAYER
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 GOLD LAYER
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 dbt DATA MODELS
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ANALYTICAL DATA MARTS
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 BI / APIs / ML SYSTEMS
               </div>
             </div>
@@ -2295,7 +2295,7 @@ print(df.groupby("product_id")["amount"].sum())`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Supporting infrastructure:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`Airflow      → Workflow orchestration
 Monitoring   → Metrics, logs, alerts
@@ -2310,7 +2310,7 @@ CI/CD        → Testing and deployment`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Bronze — Raw data</span>
             </h4>
           </div>
@@ -2319,7 +2319,7 @@ CI/CD        → Testing and deployment`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Goals:</span>
             </h4>
           </div>
@@ -2334,7 +2334,7 @@ CI/CD        → Testing and deployment`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Silver — Cleaned data</span>
             </h4>
           </div>
@@ -2343,7 +2343,7 @@ CI/CD        → Testing and deployment`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Goals:</span>
             </h4>
           </div>
@@ -2361,7 +2361,7 @@ CI/CD        → Testing and deployment`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Gold — Business-ready data</span>
             </h4>
           </div>
@@ -2370,7 +2370,7 @@ CI/CD        → Testing and deployment`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Goals:</span>
             </h4>
           </div>
@@ -2395,7 +2395,7 @@ CI/CD        → Testing and deployment`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part A · End-to-End System Design
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2407,7 +2407,7 @@ CI/CD        → Testing and deployment`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">14.1</span>
+              <span className="text-[#C2410C] font-mono text-sm">14.1</span>
               <span>Architecture documentation</span>
             </h3>
           </div>
@@ -2461,7 +2461,7 @@ CI/CD        → Testing and deployment`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">14.2</span>
+              <span className="text-[#C2410C] font-mono text-sm">14.2</span>
               <span>Technical architecture review</span>
             </h3>
           </div>
@@ -2470,7 +2470,7 @@ CI/CD        → Testing and deployment`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Questions include:</span>
             </h4>
           </div>
@@ -2506,7 +2506,7 @@ CI/CD        → Testing and deployment`}</code>
           </p>
           <div className="mt-6 mb-3 pt-3 border-t border-[#E5E5E5]/60 first:border-t-0 first:pt-0">
             <h3 className="text-base sm:text-lg font-bold text-[#111111] tracking-tight flex items-center gap-2">
-              <span className="text-orange-600 font-mono text-sm">14.3</span>
+              <span className="text-[#C2410C] font-mono text-sm">14.3</span>
               <span>Architecture Decision Records (ADRs)</span>
             </h3>
           </div>
@@ -2516,7 +2516,7 @@ CI/CD        → Testing and deployment`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`Decision:      Use Apache Iceberg for lakehouse table management.
 Context:       The platform requires ACID transactions, schema evolution, and historical snapshots.
@@ -2528,9 +2528,9 @@ Consequences:  The team must manage catalog integration and compatible query eng
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             ADRs help future engineers understand why a decision was made.
           </p>
-          <div className="mt-8 mb-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <h3 className="text-base sm:text-lg font-extrabold text-orange-400 flex items-center gap-2 font-mono tracking-wide">
-              <Sparkles size={18} className="text-orange-400" />
+          <div className="mt-8 mb-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <h3 className="text-base sm:text-lg font-extrabold text-[#C2410C] flex items-center gap-2 font-mono tracking-wide">
+              <Sparkles size={18} className="text-[#C2410C]" />
               <span>Part B — Final Capstone Project</span>
             </h3>
           </div>
@@ -2546,7 +2546,7 @@ Consequences:  The team must manage catalog integration and compatible query eng
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part B · Final Capstone Project
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2561,7 +2561,7 @@ Consequences:  The team must manage catalog integration and compatible query eng
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Business scenario</span>
             </h4>
           </div>
@@ -2634,92 +2634,92 @@ Consequences:  The team must manage catalog integration and compatible query eng
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part B · Final Capstone Project
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
               16. Capstone Architecture
             </h2>
           </div>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40soumeng.kol/building-a-cost-effective-data-lake-with-minio-iceberg-multi-tier-storage-676d3b68ae23?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40soumeng.kol/building-a-cost-effective-data-lake-with-minio-iceberg-multi-tier-storage-676d3b68ae23?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Architecture flow</span>
             </h4>
           </div>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> System Architecture & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> System Architecture & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 SHOPSPHERE APPLICATION │ ┌────────────┴────────────┐ │ │ PostgreSQL REST APIs Orders, Customers, Products, Payments Payments, Inventory │ │ │ └────────────┬────────────┘ │ DATA INGESTION │ ┌──────────┴──────────┐ │ │ CDC Connector API Extractor │ │ └──────────┬──────────┘
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 APACHE KAFKA
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 STREAM PROCESSING Spark / Flink / Kafka
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 OBJECT STORAGE LAKEHOUSE Parquet + Iceberg
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 BRONZE LAYER
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 SILVER LAYER
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 GOLD LAYER
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 DBT TRANSFORMS
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ANALYTICAL DATA MARTS
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 METABASE DASHBOARDS Supporting systems: Airflow
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Quality
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Monitoring
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Logging Security
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Governance
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 CI/CD
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Documentation
               </div>
             </div>
@@ -2730,16 +2730,16 @@ Consequences:  The team must manage catalog integration and compatible query eng
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part B · Final Capstone Project
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
               17. Capstone Implementation — Step by Step (Steps 1–15)
             </h2>
           </div>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 1 — Generate or ingest e-commerce data</span>
             </h3>
           </div>
@@ -2748,17 +2748,17 @@ Consequences:  The team must manage catalog integration and compatible query eng
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Suggested datasets:</span>
             </h4>
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Customers</span>
             </h4>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -2769,19 +2769,19 @@ Consequences:  The team must manage catalog integration and compatible query eng
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">C001</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer A</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Mumbai</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">2026-01-10</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">C002</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer B</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Pune</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">2026-02-15</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">C003</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer C</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Delhi</td>
@@ -2792,11 +2792,11 @@ Consequences:  The team must manage catalog integration and compatible query eng
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Products</span>
             </h4>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -2807,19 +2807,19 @@ Consequences:  The team must manage catalog integration and compatible query eng
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">P001</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Laptop</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Electronics</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">65000</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">P002</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Headphones</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Electronics</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">2500</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">P003</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Shoes</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Fashion</td>
@@ -2830,11 +2830,11 @@ Consequences:  The team must manage catalog integration and compatible query eng
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Orders</span>
             </h4>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -2846,21 +2846,21 @@ Consequences:  The team must manage catalog integration and compatible query eng
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">O001</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">C001</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">P001</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">1</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Completed</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">O002</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">C002</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">P002</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">2</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Completed</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">O003</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">C003</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">P003</td>
@@ -2872,11 +2872,11 @@ Consequences:  The team must manage catalog integration and compatible query eng
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Payments</span>
             </h4>
           </div>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`Payments Schema:
 - Payment ID
@@ -2900,9 +2900,9 @@ Inventory Schema:
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The dataset should contain enough records to demonstrate realistic processing, with larger datasets used as an optional scale-testing extension.
           </p>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 2 — Extract source data using REST APIs and PostgreSQL</span>
             </h3>
           </div>
@@ -2917,19 +2917,19 @@ Inventory Schema:
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Orders</span>
             </h4>
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Payments</span>
             </h4>
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Inventory</span>
             </h4>
           </div>
@@ -2939,7 +2939,7 @@ Inventory Schema:
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`import requests
 
@@ -2973,9 +2973,9 @@ print(f"Extracted {len(orders)} orders")`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Retry behavior
           </p>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 3 — Implement Change Data Capture</span>
             </h3>
           </div>
@@ -2985,28 +2985,28 @@ print(f"Extracted {len(orders)} orders")`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> System Architecture & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> System Architecture & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 PostgreSQL
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 CDC connector
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Kafka topic: orders
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Kafka topic: customers
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Kafka topic: payments
               </div>
             </div>
@@ -3032,9 +3032,9 @@ print(f"Extracted {len(orders)} orders")`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Students should understand how database changes are translated into events.
           </p>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 4 — Stream events using Apache Kafka</span>
             </h3>
           </div>
@@ -3044,7 +3044,7 @@ print(f"Extracted {len(orders)} orders")`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Suggested topics:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -3053,19 +3053,19 @@ print(f"Extracted {len(orders)} orders")`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ecommerce.orders</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Order events</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ecommerce.payments</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Payment events</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ecommerce.customers</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer changes</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ecommerce.inventory</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Inventory events</td>
                 </tr>
@@ -3099,9 +3099,9 @@ print(f"Extracted {len(orders)} orders")`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Dead-letter handling
           </p>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 5 — Process batch and streaming data using Spark</span>
             </h3>
           </div>
@@ -3110,7 +3110,7 @@ print(f"Extracted {len(orders)} orders")`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Batch processing tasks:</span>
             </h4>
           </div>
@@ -3131,7 +3131,7 @@ print(f"Extracted {len(orders)} orders")`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Streaming processing tasks:</span>
             </h4>
           </div>
@@ -3150,7 +3150,7 @@ print(f"Extracted {len(orders)} orders")`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Example Spark transformation:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, sum, count
@@ -3199,9 +3199,9 @@ daily_sales.show()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Performance optimization
           </p>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 6 — Store data in an object-storage lakehouse</span>
             </h3>
           </div>
@@ -3223,7 +3223,7 @@ daily_sales.show()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Suggested storage structure:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`shopsphere-lakehouse/
 ├── bronze/
@@ -3265,15 +3265,15 @@ daily_sales.show()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Table maintenance
           </p>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 7 — Implement Bronze, Silver, and Gold layers</span>
             </h3>
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Bronze</span>
             </h4>
           </div>
@@ -3282,7 +3282,7 @@ daily_sales.show()`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Requirements:</span>
             </h4>
           </div>
@@ -3300,7 +3300,7 @@ daily_sales.show()`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Silver</span>
             </h4>
           </div>
@@ -3309,7 +3309,7 @@ daily_sales.show()`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Tasks:</span>
             </h4>
           </div>
@@ -3333,7 +3333,7 @@ daily_sales.show()`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Gold</span>
             </h4>
           </div>
@@ -3358,18 +3358,18 @@ daily_sales.show()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Inventory analysis
           </p>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 8 — Orchestrate batch workflows using Apache Airflow</span>
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Airflow manages the execution of data pipelines.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">astronomer.io</span>
-            <a href="https://www.astronomer.io/docs/learn/2.x/reference-architecture-elt-snowflake/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.astronomer.io/docs/learn/2.x/reference-architecture-elt-snowflake/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -3377,40 +3377,40 @@ daily_sales.show()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Example DAG:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> System Architecture & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> System Architecture & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Extract Source Data
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Validate Raw Data
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Load Bronze Layer
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Transform Silver Layer
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Build Gold Layer
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Run dbt Tests
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Refresh Analytical Data Mart
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Update Dashboard
               </div>
             </div>
@@ -3439,9 +3439,9 @@ daily_sales.show()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Task monitoring
           </p>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 9 — Build analytical transformations using dbt</span>
             </h3>
           </div>
@@ -3451,7 +3451,7 @@ daily_sales.show()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`SELECT
     order_date,
@@ -3487,9 +3487,9 @@ GROUP BY order_date;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Incremental models
           </p>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 10 — Add automated data quality tests</span>
             </h3>
           </div>
@@ -3499,7 +3499,7 @@ GROUP BY order_date;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Example checks:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`Order ID must not be null. Customer ID must not be null. Order IDs must be unique. Payment amount must not be negative. Order status must be valid. Every order must reference a valid customer. Every order must reference a valid product.`}</code>
             </pre>
@@ -3507,7 +3507,7 @@ GROUP BY order_date;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Example dbt tests:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`models:
   - name: stg_orders
@@ -3539,9 +3539,9 @@ GROUP BY order_date;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Business-rule validation
           </p>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 11 — Create analytical data marts</span>
             </h3>
           </div>
@@ -3551,7 +3551,7 @@ GROUP BY order_date;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Sales data mart
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`fact_orders dim_customer dim_product dim_date dim_location`}</code>
             </pre>
@@ -3559,7 +3559,7 @@ GROUP BY order_date;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Customer data mart
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`customer_id total_orders total_spend average_order_value last_purchase_date customer_segment`}</code>
             </pre>
@@ -3567,14 +3567,14 @@ GROUP BY order_date;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Product performance mart
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`product_id total_units_sold total_revenue average_rating return_rate`}</code>
             </pre>
           </div>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 12 — Build BI dashboards</span>
             </h3>
           </div>
@@ -3589,7 +3589,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Executive Overview</span>
             </h4>
           </div>
@@ -3610,7 +3610,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Sales Analytics</span>
             </h4>
           </div>
@@ -3628,7 +3628,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Product Analytics</span>
             </h4>
           </div>
@@ -3646,7 +3646,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Payment Analytics</span>
             </h4>
           </div>
@@ -3661,7 +3661,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Real-Time Analytics</span>
             </h4>
           </div>
@@ -3677,9 +3677,9 @@ GROUP BY order_date;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Live inventory events
           </p>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 13 — Implement monitoring, logging, and recovery</span>
             </h3>
           </div>
@@ -3715,7 +3715,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Recovery features:</span>
             </h4>
           </div>
@@ -3737,9 +3737,9 @@ GROUP BY order_date;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Alert operators
           </p>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 14 — Secure the platform</span>
             </h3>
           </div>
@@ -3770,9 +3770,9 @@ GROUP BY order_date;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Students should document which users can access which datasets.
           </p>
-          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200/80 shadow-sm">
-            <h3 className="text-base font-bold text-orange-950 flex items-center gap-2 font-mono">
-              <Zap size={16} className="text-orange-600" />
+          <div className="mt-6 mb-3 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <h3 className="text-base font-bold text-[#111111] flex items-center gap-2 font-mono">
+              <Zap size={16} className="text-[#C2410C]" />
               <span>Step 15 — Document the architecture</span>
             </h3>
           </div>
@@ -3821,21 +3821,21 @@ GROUP BY order_date;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part B · Final Capstone Project
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
               18. Final Capstone Deliverables &amp; Success Criteria
             </h2>
           </div>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">dataforest.ai</span>
-            <a href="https://dataforest.ai/blog/data-architecture-modernization?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://dataforest.ai/blog/data-architecture-modernization?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -3844,47 +3844,47 @@ GROUP BY order_date;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Source code</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Python, SQL, Spark, Airflow, and dbt code</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Architecture diagram</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">End-to-end system architecture</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data model</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">ER diagram and analytical data models</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data pipelines</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Ingestion, processing, and transformation pipelines</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Lakehouse</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Bronze, Silver, and Gold implementation</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Tests</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data quality and pipeline validation</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Dashboards</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Business intelligence and analytical dashboards</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Monitoring</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Logs, metrics, alerts, and recovery</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Deployment instructions</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">How to run the system</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Technical report</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Architecture choices and trade-offs</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Demonstration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Recorded or live walkthrough</td>
                 </tr>
@@ -3893,7 +3893,7 @@ GROUP BY order_date;`}</code>
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Capstone success criteria</span>
             </h4>
           </div>
@@ -3932,7 +3932,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-sm font-bold text-[#111111] tracking-tight flex items-center gap-2 font-mono">
-              <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>3. Practical Project Roadmap</span>
             </h4>
           </div>
@@ -3942,9 +3942,9 @@ GROUP BY order_date;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Each phase of the course should produce a demonstrable project. These projects progressively build the skills needed for the final capstone.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">cookbook.learndataengineering.com</span>
-            <a href="https://cookbook.learndataengineering.com/docs/01-Introduction/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://cookbook.learndataengineering.com/docs/01-Introduction/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -3955,7 +3955,7 @@ GROUP BY order_date;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part C · Practical Project Roadmap
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -3963,7 +3963,7 @@ GROUP BY order_date;`}</code>
             </h2>
           </div>
           <div className="mt-6 mb-2 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded-lg bg-orange-600 text-white font-mono font-bold text-xs shadow-xs">01</span>
+            <span className="px-2.5 py-1 rounded-lg bg-[#111111] text-white font-mono font-bold text-xs">01</span>
             <h4 className="text-sm font-bold text-[#111111] font-mono tracking-tight">Python API Data Extractor</h4>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3973,7 +3973,7 @@ GROUP BY order_date;`}</code>
             Build a Python application that extracts data from a REST API, handles pagination, validates responses, and saves records as JSON or CSV.
           </p>
           <div className="mt-6 mb-2 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded-lg bg-orange-600 text-white font-mono font-bold text-xs shadow-xs">02</span>
+            <span className="px-2.5 py-1 rounded-lg bg-[#111111] text-white font-mono font-bold text-xs">02</span>
             <h4 className="text-sm font-bold text-[#111111] font-mono tracking-tight">Retail Database System</h4>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3983,7 +3983,7 @@ GROUP BY order_date;`}</code>
             Design a retail database with customers, products, orders, payments, and inventory. Implement constraints, joins, indexes, and analytical queries.
           </p>
           <div className="mt-6 mb-2 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded-lg bg-orange-600 text-white font-mono font-bold text-xs shadow-xs">03</span>
+            <span className="px-2.5 py-1 rounded-lg bg-[#111111] text-white font-mono font-bold text-xs">03</span>
             <h4 className="text-sm font-bold text-[#111111] font-mono tracking-tight">Sales Data Warehouse</h4>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3993,7 +3993,7 @@ GROUP BY order_date;`}</code>
             Build a sales warehouse using fact and dimension tables. Implement analytical SQL queries for revenue, customer behavior, and product performance.
           </p>
           <div className="mt-6 mb-2 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded-lg bg-orange-600 text-white font-mono font-bold text-xs shadow-xs">04</span>
+            <span className="px-2.5 py-1 rounded-lg bg-[#111111] text-white font-mono font-bold text-xs">04</span>
             <h4 className="text-sm font-bold text-[#111111] font-mono tracking-tight">Data Lakehouse</h4>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4003,7 +4003,7 @@ GROUP BY order_date;`}</code>
             Store raw and processed data using object storage and lakehouse tables. Implement partitioning, schema evolution, and historical snapshots.
           </p>
           <div className="mt-6 mb-2 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded-lg bg-orange-600 text-white font-mono font-bold text-xs shadow-xs">05</span>
+            <span className="px-2.5 py-1 rounded-lg bg-[#111111] text-white font-mono font-bold text-xs">05</span>
             <h4 className="text-sm font-bold text-[#111111] font-mono tracking-tight">Automated ETL Pipeline</h4>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4013,7 +4013,7 @@ GROUP BY order_date;`}</code>
             Develop an automated workflow that extracts data, transforms it, loads it into a database, and schedules execution through Airflow.
           </p>
           <div className="mt-6 mb-2 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded-lg bg-orange-600 text-white font-mono font-bold text-xs shadow-xs">06</span>
+            <span className="px-2.5 py-1 rounded-lg bg-[#111111] text-white font-mono font-bold text-xs">06</span>
             <h4 className="text-sm font-bold text-[#111111] font-mono tracking-tight">Distributed Data Processing</h4>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4023,7 +4023,7 @@ GROUP BY order_date;`}</code>
             Process a large dataset using Spark. Explore transformations, partitioning, shuffles, joins, execution plans, and performance optimization.
           </p>
           <div className="mt-6 mb-2 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded-lg bg-orange-600 text-white font-mono font-bold text-xs shadow-xs">07</span>
+            <span className="px-2.5 py-1 rounded-lg bg-[#111111] text-white font-mono font-bold text-xs">07</span>
             <h4 className="text-sm font-bold text-[#111111] font-mono tracking-tight">Analytics Engineering Project</h4>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4033,7 +4033,7 @@ GROUP BY order_date;`}</code>
             Create a modular analytical data transformation project with staging models, marts, documentation, and automated tests.
           </p>
           <div className="mt-6 mb-2 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded-lg bg-orange-600 text-white font-mono font-bold text-xs shadow-xs">08</span>
+            <span className="px-2.5 py-1 rounded-lg bg-[#111111] text-white font-mono font-bold text-xs">08</span>
             <h4 className="text-sm font-bold text-[#111111] font-mono tracking-tight">Real-Time Event Pipeline</h4>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4043,7 +4043,7 @@ GROUP BY order_date;`}</code>
             Build an event streaming system that processes order events and calculates real-time metrics.
           </p>
           <div className="mt-6 mb-2 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded-lg bg-orange-600 text-white font-mono font-bold text-xs shadow-xs">09</span>
+            <span className="px-2.5 py-1 rounded-lg bg-[#111111] text-white font-mono font-bold text-xs">09</span>
             <h4 className="text-sm font-bold text-[#111111] font-mono tracking-tight">Cloud Data Platform</h4>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4053,7 +4053,7 @@ GROUP BY order_date;`}</code>
             Deploy or simulate a cloud-based data platform. Learn cloud storage, permissions, compute, monitoring, and cost management.
           </p>
           <div className="mt-6 mb-2 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded-lg bg-orange-600 text-white font-mono font-bold text-xs shadow-xs">10</span>
+            <span className="px-2.5 py-1 rounded-lg bg-[#111111] text-white font-mono font-bold text-xs">10</span>
             <h4 className="text-sm font-bold text-[#111111] font-mono tracking-tight">Final Capstone</h4>
           </div>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4064,7 +4064,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-sm font-bold text-[#111111] tracking-tight flex items-center gap-2 font-mono">
-              <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>4. Recommended Technology Stack for PrepSpaces</span>
             </h4>
           </div>
@@ -4080,14 +4080,14 @@ GROUP BY order_date;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part D · Recommended Technology Stack
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
               20. Primary Technology Stack for PrepSpaces
             </h2>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -4097,77 +4097,77 @@ GROUP BY order_date;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Programming</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Python</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Pandas, Polars</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Databases</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">PostgreSQL</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">DuckDB</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">SQL analytics</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">SQL</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Advanced PostgreSQL</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data storage</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Parquet</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Apache Avro</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data lakehouse</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Apache Iceberg</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Delta Lake</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Distributed processing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Apache Spark</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Hadoop concepts</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Workflow orchestration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Apache Airflow</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Dagster</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data transformation</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">dbt Core</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">SQL</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data streaming</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Apache Kafka</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Kafka Connect</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Stream processing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Apache Flink</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Spark Streaming</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Cloud</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">AWS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Azure, GCP</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Containerization</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Docker</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Kubernetes</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">CI/CD</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">GitHub Actions</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Git</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Infrastructure</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Terraform</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Cloud infrastructure</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data quality</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">dbt tests</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Great Expectations</td>
@@ -4190,7 +4190,7 @@ GROUP BY order_date;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part D · Recommended Technology Stack
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4458,7 +4458,7 @@ GROUP BY order_date;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part D · Recommended Technology Stack
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4468,9 +4468,9 @@ GROUP BY order_date;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The foundational learning path should be runnable locally with open-source software.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40szilehasnain/build-a-complete-data-engineering-ecosystem-with-docker-postgresql-spark-airflow-minio-f3ca1657e57e?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40szilehasnain/build-a-complete-data-engineering-ecosystem-with-docker-postgresql-spark-airflow-minio-f3ca1657e57e?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -4478,7 +4478,7 @@ GROUP BY order_date;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Recommended local environment:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -4487,47 +4487,47 @@ GROUP BY order_date;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Database</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">PostgreSQL</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Analytical database</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">DuckDB</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Object storage</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">MinIO</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data processing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Apache Spark</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Orchestration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Apache Airflow</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Transformation</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">dbt Core</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Streaming</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Apache Kafka</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Table format</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Apache Iceberg</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Containerization</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Docker</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Dashboard</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Metabase</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Version control</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Git and GitHub</td>
                 </tr>
@@ -4536,13 +4536,13 @@ GROUP BY order_date;`}</code>
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Learning environment strategy</span>
             </h4>
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Stage 1 — Beginner</span>
             </h4>
           </div>
@@ -4566,7 +4566,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Stage 2 — Intermediate</span>
             </h4>
           </div>
@@ -4590,7 +4590,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Stage 3 — Advanced</span>
             </h4>
           </div>
@@ -4614,7 +4614,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Stage 4 — Professional extension</span>
             </h4>
           </div>
@@ -4641,7 +4641,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-sm font-bold text-[#111111] tracking-tight flex items-center gap-2 font-mono">
-              <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>5. Assessment and Learning Structure</span>
             </h4>
           </div>
@@ -4657,7 +4657,7 @@ GROUP BY order_date;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part E · Assessment &amp; Learning Structure
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4666,7 +4666,7 @@ GROUP BY order_date;`}</code>
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-sm font-bold text-[#111111] tracking-tight flex items-center gap-2 font-mono">
-              <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>1. University-Style Theoretical Lectures</span>
             </h4>
           </div>
@@ -4675,7 +4675,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-sm font-bold text-[#111111] tracking-tight flex items-center gap-2 font-mono">
-              <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>2. Step-by-Step Practical Tutorials</span>
             </h4>
           </div>
@@ -4684,7 +4684,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-sm font-bold text-[#111111] tracking-tight flex items-center gap-2 font-mono">
-              <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>3. Hands-On Laboratories</span>
             </h4>
           </div>
@@ -4693,7 +4693,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-sm font-bold text-[#111111] tracking-tight flex items-center gap-2 font-mono">
-              <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>4. Module Assignments</span>
             </h4>
           </div>
@@ -4702,7 +4702,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-sm font-bold text-[#111111] tracking-tight flex items-center gap-2 font-mono">
-              <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>5. Real-World Case Studies</span>
             </h4>
           </div>
@@ -4711,7 +4711,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-sm font-bold text-[#111111] tracking-tight flex items-center gap-2 font-mono">
-              <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>6. Module Assessment</span>
             </h4>
           </div>
@@ -4720,7 +4720,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-sm font-bold text-[#111111] tracking-tight flex items-center gap-2 font-mono">
-              <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>7. Mini Project</span>
             </h4>
           </div>
@@ -4733,29 +4733,29 @@ GROUP BY order_date;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part E · Assessment &amp; Learning Structure
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
               24. Suggested Grading Structure
             </h2>
           </div>
-          <li className="text-xs sm:text-sm text-[#555555] leading-relaxed ml-4 list-disc marker:text-orange-500 my-1">
+          <li className="text-xs sm:text-sm text-[#555555] leading-relaxed ml-4 list-disc marker:text-[#C2410C] my-1">
             Final Capstone
           </li>
-          <li className="text-xs sm:text-sm text-[#555555] leading-relaxed ml-4 list-disc marker:text-orange-500 my-1">
+          <li className="text-xs sm:text-sm text-[#555555] leading-relaxed ml-4 list-disc marker:text-[#C2410C] my-1">
             Phase Projects
           </li>
-          <li className="text-xs sm:text-sm text-[#555555] leading-relaxed ml-4 list-disc marker:text-orange-500 my-1">
+          <li className="text-xs sm:text-sm text-[#555555] leading-relaxed ml-4 list-disc marker:text-[#C2410C] my-1">
             Practical Labs
           </li>
-          <li className="text-xs sm:text-sm text-[#555555] leading-relaxed ml-4 list-disc marker:text-orange-500 my-1">
+          <li className="text-xs sm:text-sm text-[#555555] leading-relaxed ml-4 list-disc marker:text-[#C2410C] my-1">
             Programming and SQL
           </li>
-          <li className="text-xs sm:text-sm text-[#555555] leading-relaxed ml-4 list-disc marker:text-orange-500 my-1">
+          <li className="text-xs sm:text-sm text-[#555555] leading-relaxed ml-4 list-disc marker:text-[#C2410C] my-1">
             Theory
           </li>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -4764,27 +4764,27 @@ GROUP BY order_date;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Theory and conceptual assessments</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">15%</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Programming and SQL assignments</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">20%</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Practical laboratories</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">20%</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Phase-wise projects</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">20%</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Final capstone project</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">25%</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Total</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">100%</td>
                 </tr>
@@ -4793,7 +4793,7 @@ GROUP BY order_date;`}</code>
           </div>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Grading criteria</span>
             </h4>
           </div>
@@ -4832,7 +4832,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-sm font-bold text-[#111111] tracking-tight flex items-center gap-2 font-mono">
-              <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>6. Career Outcomes</span>
             </h4>
           </div>
@@ -4848,7 +4848,7 @@ GROUP BY order_date;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part F · Career Outcomes &amp; Graduation
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4863,7 +4863,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Typical responsibilities:</span>
             </h4>
           </div>
@@ -4893,7 +4893,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Typical responsibilities:</span>
             </h4>
           </div>
@@ -4923,7 +4923,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Typical responsibilities:</span>
             </h4>
           </div>
@@ -4950,7 +4950,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Typical responsibilities:</span>
             </h4>
           </div>
@@ -4980,7 +4980,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Typical responsibilities:</span>
             </h4>
           </div>
@@ -5010,7 +5010,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Typical responsibilities:</span>
             </h4>
           </div>
@@ -5038,7 +5038,7 @@ GROUP BY order_date;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part F · Career Outcomes &amp; Graduation
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -5104,7 +5104,7 @@ GROUP BY order_date;`}</code>
           </p>
           <div className="mt-4 mb-2">
             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#111111] font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] inline-block"></span>
               <span>Recommended final course structure for PrepSpaces</span>
             </h4>
           </div>

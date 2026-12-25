@@ -5,9 +5,9 @@ export default function DataEngineeringIntroSections() {
   return (
     <div className="space-y-10">
       {/* MODULE OVERVIEW & LEARNING OBJECTIVES */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Course Roadmap
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Executive Summary</span>
@@ -47,9 +47,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 1: Introduction to Data Engineering */"}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 1
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Foundations</span>
@@ -112,9 +112,9 @@ export default function DataEngineeringIntroSections() {
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">1.3 Evolution of Data Engineering</h3>
           <p>Data Engineering evolved alongside the growth of computing, databases, the internet, and cloud platforms.</p>
           <p>Understanding this evolution helps explain why modern architectures look the way they do.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>tigeranalytics.com</span></div>
-            <a href="https://www.tigeranalytics.com/blog/a-practical-guide-to-setting-up-your-data-lakehouse-across-aws-azure-gcp-and-snowflake/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.tigeranalytics.com/blog/a-practical-guide-to-setting-up-your-data-lakehouse-across-aws-azure-gcp-and-snowflake/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Stage 1: Traditional databases</p>
           <p>During the early stages of enterprise computing, most applications stored information in relational databases.</p>
@@ -178,9 +178,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 2: What is the Role of a Data Engineer? */"}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 2
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Role & Competencies</span>
@@ -315,9 +315,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 3: Data Engineering Lifecycle */"}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 3
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Lifecycle Architecture</span>
@@ -327,9 +327,9 @@ export default function DataEngineeringIntroSections() {
         </h2>
         <div className="space-y-4 text-[#555555] leading-relaxed text-sm sm:text-base">
           <p>The Data Engineering lifecycle describes how data moves from its original source to a form that can be consumed by applications, analysts, and machine learning systems.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>dev.to</span></div>
-            <a href="https://dev.to/mirinagonzales/the-data-engineering-lifecycle-2n7m?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://dev.to/mirinagonzales/the-data-engineering-lifecycle-2n7m?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Let's understand each stage.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">3.1 Data generation</h3>
@@ -456,9 +456,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 4: Data Sources and Data Consumers */"}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 4
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Data Ecosystem</span>
@@ -583,9 +583,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 5: Structured, Semi-Structured, and Unstructured Data */"}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 5
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Data Models</span>
@@ -686,7 +686,7 @@ export default function DataEngineeringIntroSections() {
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Important engineering concept: Schema</h4>
           <p>A schema describes how information is organized.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">For example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE customers ( customer_id INTEGER PRIMARY KEY, customer_name VARCHAR(100), email VARCHAR(150), age INTEGER );`}</code>
             </pre>
@@ -701,9 +701,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 6: OLTP vs OLAP Systems */"}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 6
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Systems Architecture</span>
@@ -740,7 +740,7 @@ export default function DataEngineeringIntroSections() {
           <p>Strong transaction consistency requirements.</p>
           <p>Structured and normalized data are common.</p>
           <p>Example: Banking transactions</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`UPDATE accounts SET balance = balance - 5000 WHERE account_id = 101;`}</code>
             </pre>
@@ -773,7 +773,7 @@ export default function DataEngineeringIntroSections() {
           <p>Columnar storage is common.</p>
           <p>Analytical schemas such as star schemas are common.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT DATE_TRUNC('month', transaction_date) AS month, SUM(amount) AS total_transactions FROM transactions GROUP BY 1 ORDER BY 1;`}</code>
             </pre>
@@ -812,40 +812,40 @@ export default function DataEngineeringIntroSections() {
           <p>The OLTP database manages customer orders.</p>
           <p>When a customer purchases a mobile phone, the application updates the order database.</p>
           <p>The analytical platform receives a copy of relevant information and prepares it for analysis.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>sliceofbi.com</span></div>
-            <a href="https://www.sliceofbi.com/2015/07/life-of-bi-business-intelligence.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.sliceofbi.com/2015/07/life-of-bi-business-intelligence.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <div className="my-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Customer places order</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">OLTP Database (PostgreSQL)</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Data Extraction / CDC</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Data Transformation</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">OLAP Data Warehouse</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Business Intelligence</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Revenue Dashboard</span>
             </div>
           </div>
           <p>Why separate the systems?</p>
           <p>A company does not want a complicated five-year sales analysis query to slow down its live customer checkout system.</p>
           <p>Separate analytical infrastructure helps isolate workloads.</p>
-          <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4 text-xs sm:text-sm text-orange-950 leading-relaxed my-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs sm:text-sm text-[#111111] leading-relaxed my-4">
             Important: OLTP and OLAP are workload categories, not specific database products. Some modern databases support both types of workloads, but the underlying performance requirements remain different.
           </div>
         </div>
       </section>
       {"/* SECTION 7: Batch Processing vs Stream Processing */"}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 7
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Processing Paradigms</span>
@@ -860,9 +860,9 @@ export default function DataEngineeringIntroSections() {
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">For example:</h4>
           <p>A company collects every order placed during the day and calculates total sales at midnight.</p>
           <p>Instead of processing every order immediately, the system waits and processes a group of records together.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>diagrams.so</span></div>
-            <a href="https://diagrams.so/d/batch-etl-pipeline?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://diagrams.so/d/batch-etl-pipeline?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Example</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Assume a company receives the following orders:</h4>
@@ -912,9 +912,9 @@ export default function DataEngineeringIntroSections() {
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">7.2 Stream processing</h3>
           <p>Stream processing means processing continuously arriving data events, often shortly after they are generated.</p>
           <p>Instead of waiting until midnight, a system processes incoming events as they arrive.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>kai-waehner.medium.com</span></div>
-            <a href="https://kai-waehner.medium.com/the-top-20-problems-with-batch-processing-and-how-to-fix-them-with-data-streaming-39495de0a653?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://kai-waehner.medium.com/the-top-20-problems-with-batch-processing-and-how-to-fix-them-with-data-streaming-39495de0a653?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Example: Fraud detection</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Suppose a bank receives a transaction:</h4>
@@ -985,9 +985,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 8: ETL vs ELT Architecture */"}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 8
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Pipeline Design</span>
@@ -1004,9 +1004,9 @@ export default function DataEngineeringIntroSections() {
           <p>Transform.</p>
           <p>Load.</p>
           <p>In ETL, data is extracted from source systems, transformed in an intermediate processing environment, and then loaded into the destination system.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>clicdata.com</span></div>
-            <a href="https://www.clicdata.com/blog/etl-pipelines-guide/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.clicdata.com/blog/etl-pipelines-guide/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Step 1: Extract</h4>
           <p>Collect data from source systems.</p>
@@ -1043,9 +1043,9 @@ export default function DataEngineeringIntroSections() {
           <p>Transform.</p>
           <p>In ELT, raw or lightly processed data is first loaded into the destination platform.</p>
           <p>Transformations occur after the data has been loaded.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>dev.to</span></div>
-            <a href="https://dev.to/gowthampotureddi/etl-pipeline-for-data-engineering-a-beginners-guide-to-extract-transform-and-load-4i1f?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://dev.to/gowthampotureddi/etl-pipeline-for-data-engineering-a-beginners-guide-to-extract-transform-and-load-4i1f?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Step 1: Extract</h4>
           <p>Extract information from source applications and databases.</p>
@@ -1054,7 +1054,7 @@ export default function DataEngineeringIntroSections() {
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Step 3: Transform</h4>
           <p>Use the destination's processing engine to clean and structure the information.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example SQL transformation:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`CREATE TABLE clean_orders AS SELECT order_id, customer_id, price * quantity AS total_amount, order_timestamp FROM raw_orders WHERE order_id IS NOT NULL;`}</code>
             </pre>
@@ -1108,9 +1108,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 9: Data Warehouses and Data Lakes */"}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 9
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Storage Systems</span>
@@ -1132,9 +1132,9 @@ export default function DataEngineeringIntroSections() {
           <p>Payments.</p>
           <p>Delivery.</p>
           <p>The warehouse combines these datasets to provide one integrated view.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>capellasolutions.com</span></div>
-            <a href="https://www.capellasolutions.com/blog/enterprise-data-warehouse?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.capellasolutions.com/blog/enterprise-data-warehouse?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <p>Main characteristics</p>
           <p>Structured organization: Data is commonly modeled into tables with defined schemas.</p>
@@ -1182,9 +1182,9 @@ export default function DataEngineeringIntroSections() {
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">9.2 What is a Data Lake?</h3>
           <p>A data lake is a storage architecture designed to store large amounts of data in its original or transformed form.</p>
           <p>Unlike traditional data warehouses, data lakes can store structured, semi-structured, and unstructured data.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>altexsoft.com</span></div>
-            <a href="https://www.altexsoft.com/blog/data-lake-architecture/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.altexsoft.com/blog/data-lake-architecture/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">For example, a company can store:</h4>
           <p>CSV transaction files.</p>
@@ -1249,9 +1249,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 10: Modern Data Lakehouse Architecture */"}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Lakehouse Architecture</span>
@@ -1263,9 +1263,9 @@ export default function DataEngineeringIntroSections() {
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">10.1 What is a Data Lakehouse?</h3>
           <p>A data lakehouse is an architecture that aims to combine the flexible, relatively inexpensive storage of a data lake with important data management and analytical capabilities commonly associated with a data warehouse.</p>
           <p>The goal is to support structured analytics, large-scale processing, and other workloads on a shared data foundation.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>datalakehouse101.com</span></div>
-            <a href="https://datalakehouse101.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://datalakehouse101.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">A basic lakehouse architecture includes:</h4>
           <p>Object storage.</p>
@@ -1387,15 +1387,15 @@ export default function DataEngineeringIntroSections() {
           <p>Supported</p>
           <p>Supported</p>
           <p>Supported</p>
-          <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4 text-xs sm:text-sm text-orange-950 leading-relaxed my-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs sm:text-sm text-[#111111] leading-relaxed my-4">
             Important: A lakehouse is not simply a data lake with a new name. It introduces table management, transactional guarantees, metadata, governance, and analytical access mechanisms on top of flexible data storage.
           </div>
         </div>
       </section>
       {"/* SECTION 11: Data Pipeline Architecture */"}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Pipeline Architecture</span>
@@ -1421,23 +1421,23 @@ export default function DataEngineeringIntroSections() {
           <p>A payment provider supplies payment data through an API.</p>
           <p>The retailer needs a daily sales dashboard.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">The data pipeline might look like this:</h4>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>conceptviz.app</span></div>
-            <a href="https://conceptviz.app/es/blog/best-ai-diagram-generators-guide?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://conceptviz.app/es/blog/best-ai-diagram-generators-guide?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <div className="my-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">DATA SOURCES | +----------+----------+ | | | PostgreSQL MongoDB Payment API | | | +----------+----------+</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">DATA INGESTION | Airbyte / CDC</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">DATA STORAGE Data Lake</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">DATA PROCESSING Spark / SQL / dbt</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">DATA WAREHOUSE | +------+------+ |</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">v Power BI ML Models</span>
             </div>
           </div>
@@ -1510,15 +1510,15 @@ export default function DataEngineeringIntroSections() {
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Database</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Scheduled extraction</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Object Storage</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Spark / SQL processing</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Data Warehouse</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Daily Report</span>
             </div>
           </div>
@@ -1527,13 +1527,13 @@ export default function DataEngineeringIntroSections() {
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Application Events</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Kafka</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Flink / Spark</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Live Analytics Store</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Dashboard / Alerts</span>
             </div>
           </div>
@@ -1541,9 +1541,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 12: Data Integration and Data Transformation */"}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Data Integration</span>
@@ -1609,21 +1609,21 @@ export default function DataEngineeringIntroSections() {
           <p>"Pune"</p>
           <p>B. Data filtering</p>
           <p>Remove records that do not meet specific conditions.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM orders WHERE payment_status = 'SUCCESS';`}</code>
             </pre>
           </div>
           <p>C. Data aggregation</p>
           <p>Calculate summaries from detailed records.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customer_id, SUM(amount) AS total_spending FROM orders GROUP BY customer_id;`}</code>
             </pre>
           </div>
           <p>D. Data joining</p>
           <p>Combine related tables.</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT customers.name, orders.order_id, orders.amount FROM customers JOIN orders ON customers.customer_id = orders.customer_id;`}</code>
             </pre>
@@ -1652,9 +1652,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 13: Data Quality and Reliability Fundamentals */"}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Quality & Reliability</span>
@@ -1716,25 +1716,25 @@ export default function DataEngineeringIntroSections() {
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">13.2 Data quality checks using SQL</h3>
           <p>Suppose we have an orders table.</p>
           <p>Check 1: Missing order IDs</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM orders WHERE order_id IS NULL;`}</code>
             </pre>
           </div>
           <p>Check 2: Invalid order amounts</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM orders WHERE amount < 0;`}</code>
             </pre>
           </div>
           <p>Check 3: Duplicate order IDs</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT order_id, COUNT(*) AS duplicate_count FROM orders GROUP BY order_id HAVING COUNT(*) > 1;`}</code>
             </pre>
           </div>
           <p>Check 4: Invalid payment statuses</p>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT * FROM orders WHERE payment_status NOT IN ( 'SUCCESS', 'FAILED', 'PENDING' );`}</code>
             </pre>
@@ -1767,9 +1767,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 14: Data Engineering in Real-World Industries */"}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Industry Domains</span>
@@ -1781,9 +1781,9 @@ export default function DataEngineeringIntroSections() {
           <p>Data Engineering is used across almost every major industry.</p>
           <p>Let's understand how it works in actual business scenarios.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">14.1 E-commerce</h3>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>debutify.com</span></div>
-            <a href="https://debutify.com/blog/shopify-plus-in-2026-features-pricing-and-when-to-choose-it?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://debutify.com/blog/shopify-plus-in-2026-features-pricing-and-when-to-choose-it?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Data sources:</h4>
           <p>Customer applications.</p>
@@ -1805,9 +1805,9 @@ export default function DataEngineeringIntroSections() {
           <p>Customer segmentation.</p>
           <p>Inventory optimization.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">14.2 Banking and Financial Services</h3>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>raconteur.net</span></div>
-            <a href="https://www.raconteur.net/insights/fit-for-the-future-how-tech-is-transforming-the-banking-industry?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.raconteur.net/insights/fit-for-the-future-how-tech-is-transforming-the-banking-industry?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Data sources:</h4>
           <p>Transaction databases.</p>
@@ -1828,9 +1828,9 @@ export default function DataEngineeringIntroSections() {
           <p>Financial reporting.</p>
           <p>Transaction monitoring.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">14.3 Healthcare</h3>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>nasezdravotnictvi.cz</span></div>
-            <a href="https://nasezdravotnictvi.cz/aktualita/centralni-system-elektronickeho-zdravotnictvi-se-spousti-1-ledna-2026-co-se-zmeni?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://nasezdravotnictvi.cz/aktualita/centralni-system-elektronickeho-zdravotnictvi-se-spousti-1-ledna-2026-co-se-zmeni?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Data sources:</h4>
           <p>Electronic health records.</p>
@@ -1851,9 +1851,9 @@ export default function DataEngineeringIntroSections() {
           <p>Patient care reporting.</p>
           <p>Healthcare systems require particularly careful privacy, access control, and regulatory compliance.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">14.4 Social Media</h3>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>kapanlagi.com</span></div>
-            <a href="https://www.kapanlagi.com/feeds/cara-menghapus-mungkin-anda-suka-di-tiktok-panduan-lengkap-untuk-privasi-yang-lebih-baik-1a15b82e1b.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.kapanlagi.com/feeds/cara-menghapus-mungkin-anda-suka-di-tiktok-panduan-lengkap-untuk-privasi-yang-lebih-baik-1a15b82e1b.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Data sources:</h4>
           <p>Posts.</p>
@@ -1874,9 +1874,9 @@ export default function DataEngineeringIntroSections() {
           <p>User engagement measurement.</p>
           <p>Advertising analytics.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">14.5 Manufacturing</h3>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>neousys-tech.com</span></div>
-            <a href="https://www.neousys-tech.com/en/core-technologies/industrial-iot-automation?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://www.neousys-tech.com/en/core-technologies/industrial-iot-automation?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Data sources:</h4>
           <p>Industrial IoT sensors.</p>
@@ -1896,9 +1896,9 @@ export default function DataEngineeringIntroSections() {
           <p>Quality control.</p>
           <p>Equipment monitoring.</p>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">14.6 Transportation and Logistics</h3>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>dribbble.com</span></div>
-            <a href="https://dribbble.com/shots/26972593-Horizon-Fleet-Delivery-Management-Dashboard-Animation?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://dribbble.com/shots/26972593-Horizon-Fleet-Delivery-Management-Dashboard-Animation?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Data sources:</h4>
           <p>GPS devices.</p>
@@ -1919,9 +1919,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 15: Modern Data Engineering Technology Ecosystem */"}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Technology Stack</span>
@@ -1932,9 +1932,9 @@ export default function DataEngineeringIntroSections() {
         <div className="space-y-4 text-[#555555] leading-relaxed text-sm sm:text-base">
           <p>Modern Data Engineering involves multiple categories of technologies.</p>
           <p>You do not need to master every tool immediately. You first need to understand the problem each category solves.</p>
-          <div className="my-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="my-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
             <div className="font-semibold text-[#111111] flex items-center gap-2"><span>&#128279;</span> <span>medium.com</span></div>
-            <a href="https://medium.com/%4017611063/understanding-the-data-tools-ecosystem-without-getting-overwhelmed-e43a329b14f2?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
+            <a href="https://medium.com/%4017611063/understanding-the-data-tools-ecosystem-without-getting-overwhelmed-e43a329b14f2?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] font-bold inline-flex items-center gap-1 cursor-pointer">View Resource &rarr;</a>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] mt-6 pt-4 border-t border-[#E5E5E5] border-l-4 border-l-[#FF6B2C] pl-3">15.1 Programming languages</h3>
           <p>Technology</p>
@@ -2069,9 +2069,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 16: Complete Real-World Case Study: Building an E-commerce Data Platform */"}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Case Study</span>
@@ -2145,7 +2145,7 @@ export default function DataEngineeringIntroSections() {
           <p>Revenue calculations.</p>
           <p>Daily aggregations.</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Example SQL:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`SELECT DATE(order_timestamp) AS order_date, SUM(quantity * price) AS total_revenue, COUNT(DISTINCT order_id) AS total_orders FROM clean_orders WHERE payment_status = 'SUCCESS' GROUP BY DATE(order_timestamp) ORDER BY order_date;`}</code>
             </pre>
@@ -2160,17 +2160,17 @@ export default function DataEngineeringIntroSections() {
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Extract orders</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Validate data</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Load raw data</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Clean and transform</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Generate daily sales</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Run quality checks</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Publish analytical data</span>
             </div>
           </div>
@@ -2199,9 +2199,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 17: Important Industry Concepts to Remember */"}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Core Principles</span>
@@ -2222,13 +2222,13 @@ export default function DataEngineeringIntroSections() {
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Orders Database</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Raw Orders Table</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Clean Orders Table</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Daily Sales Table</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Revenue Dashboard</span>
             </div>
           </div>
@@ -2252,9 +2252,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 18: Practical Lab — Build Your First Data Pipeline */"}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Hands-on Lab</span>
@@ -2273,20 +2273,20 @@ export default function DataEngineeringIntroSections() {
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-2 font-mono">Architecture Flow</div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">orders.csv</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Python Data Ingestion</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Data Validation</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Data Transformation</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">processed_orders.csv</span>
-              <span className="text-orange-500 font-bold">&rarr;</span>
+              <span className="text-[#C2410C] font-bold">&rarr;</span>
               <span className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-semibold text-[#111111] shadow-2xs">Revenue Analysis</span>
             </div>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Step 1: Create the project structure</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`data-engineering-lab/ │ ├── data/ │ └── orders.csv │ ├── output/ │ └── main.py`}</code>
             </pre>
@@ -2296,19 +2296,19 @@ export default function DataEngineeringIntroSections() {
           <p>order_id,customer_id,product,quantity,price 101,1,Laptop,1,50000 102,2,Mobile,2,20000 103,3,Keyboard,3,1000 104,1,Mouse,2,500 105,2,Monitor,1,12000</p>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Step 3: Build the pipeline</h4>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Install Pandas:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`pip install pandas`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Create main.py:</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`from pathlib import Path import pandas as pd INPUT_FILE = Path("data/orders.csv") OUTPUT_DIR = Path("output") OUTPUT_FILE = OUTPUT_DIR / "processed_orders.csv" def run_pipeline(): # Step 1: Check source file if not INPUT_FILE.exists(): raise FileNotFoundError( f"Missing input file: {INPUT_FILE}" ) # Step 2: Extract df = pd.read_csv(INPUT_FILE) # Step 3: Validate required_columns = { "order_id", "customer_id", "product", "quantity", "price" } missing = required_columns - set(df.columns) if missing: raise ValueError( f"Missing columns: {sorted(missing)}" ) # Step 4: Remove duplicate order IDs df = df.drop_duplicates( subset=["order_id"] ).copy() # Step 5: Validate numeric fields df["quantity"] = pd.to_numeric( df["quantity"], errors="coerce" ) df["price"] = pd.to_numeric( df["price"], errors="coerce" ) df = df.dropna( subset=[ "order_id", "customer_id", "quantity", "price" ] ) df = df[ (df["quantity"] > 0) & (df["price"] >= 0) ].copy() # Step 6: Transform df["total_amount"] = ( df["quantity"] * df["price"] ) # Step 7: Load OUTPUT_DIR.mkdir( parents=True, exist_ok=True ) df.to_csv( OUTPUT_FILE, index=False ) # Step 8: Generate report total_revenue = df["total_amount"].sum() total_orders = df["order_id"].nunique() print("Pipeline completed successfully.") print(f"Total orders: {total_orders}") print(f"Total revenue: ₹{total_revenue:,.2f}") print(f"Output saved to: {OUTPUT_FILE}") if __name__ == "__main__": run_pipeline()`}</code>
             </pre>
           </div>
           <h4 className="text-sm sm:text-base font-bold text-[#111111] mt-4 mb-2 flex items-center gap-2">Step 4: Execute the pipeline</h4>
-          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111] shadow-inner">
+          <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto my-3 border border-[#111111]">
             <pre className="font-mono">
               <code>{`python main.py`}</code>
             </pre>
@@ -2343,9 +2343,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 19: Module Assessment — Test Your Understanding */"}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Knowledge Assessment</span>
@@ -2410,9 +2410,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 20: Practical Assignment and Research Work */"}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 20
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Assignments & Research</span>
@@ -2469,9 +2469,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 21: Important Interview Questions */"}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Interview Preparation</span>
@@ -2517,9 +2517,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 22: Recommended Learning Resources */"}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Curated Resources</span>
@@ -2553,9 +2553,9 @@ export default function DataEngineeringIntroSections() {
         </div>
       </section>
       {"/* SECTION 23: Module 1 — Final Revision */"}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Module Revision</span>

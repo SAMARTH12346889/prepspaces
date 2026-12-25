@@ -256,9 +256,9 @@ export default function FrontendProductionCapstone() {
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
         {/* Header */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-orange-700">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#555555]">
               Module 14 &middot; Production &amp; Industry Capstone
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono text-emerald-700 font-bold">
@@ -278,7 +278,7 @@ export default function FrontendProductionCapstone() {
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -290,7 +290,7 @@ export default function FrontendProductionCapstone() {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -309,7 +309,7 @@ export default function FrontendProductionCapstone() {
                 onClick={() => setActiveWorkbenchTab("pillars")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "pillars"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -319,7 +319,7 @@ export default function FrontendProductionCapstone() {
                 onClick={() => setActiveWorkbenchTab("checklist")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "checklist"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -329,7 +329,7 @@ export default function FrontendProductionCapstone() {
                 onClick={() => setActiveWorkbenchTab("vite-config")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "vite-config"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -339,7 +339,7 @@ export default function FrontendProductionCapstone() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -348,7 +348,7 @@ export default function FrontendProductionCapstone() {
             </div>
 
             {activeWorkbenchTab === "pillars" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex items-center gap-2">
                   <Layers className="text-[#FF6B2C]" size={20} />
                   <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
@@ -361,9 +361,9 @@ export default function FrontendProductionCapstone() {
                     <button
                       key={pillar.id}
                       onClick={() => setSelectedPillar(pillar.id)}
-                      className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+                      className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                         selectedPillar === pillar.id
-                          ? "border-[#FF6B2C] bg-orange-50/70 shadow-xs"
+                          ? "border-[#111111] bg-[#F4F4F5]"
                           : "border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5]"
                       }`}
                     >
@@ -373,7 +373,7 @@ export default function FrontendProductionCapstone() {
                   ))}
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 space-y-3">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 space-y-3">
                   <div className="font-bold text-[#111111] text-sm sm:text-base">
                     {activePillar.title} &mdash; Key Practices
                   </div>
@@ -390,7 +390,7 @@ export default function FrontendProductionCapstone() {
             )}
 
             {activeWorkbenchTab === "checklist" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
                     <ListChecks className="text-[#FF6B2C]" size={20} />
@@ -418,7 +418,7 @@ export default function FrontendProductionCapstone() {
                       <button
                         key={item.id}
                         onClick={() => toggleItem(item.id)}
-                        className={`w-full flex items-center gap-3 p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+                        className={`w-full flex items-center gap-3 p-4 rounded-xl border text-left transition-all cursor-pointer ${
                           checked
                             ? "border-emerald-300 bg-emerald-50/70"
                             : "border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5]"
@@ -439,21 +439,21 @@ export default function FrontendProductionCapstone() {
             )}
 
             {activeWorkbenchTab === "vite-config" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-4">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
                 <div className="flex items-center gap-2">
                   <Code2 className="text-[#FF6B2C]" size={20} />
                   <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                     Vite Production Config &amp; Centralized Env Layer
                   </h2>
                 </div>
-                <div className="rounded-2xl bg-[#111111] text-neutral-100 p-5 font-mono text-xs overflow-x-auto">
+                <div className="rounded-xl bg-[#111111] text-neutral-100 p-5 font-mono text-xs overflow-x-auto">
                   <pre className="whitespace-pre leading-relaxed">{VITE_PROD_CONFIG_SNIPPET}</pre>
                 </div>
               </div>
             )}
 
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div className="flex items-center gap-2">
                     <HelpCircle className="text-[#FF6B2C]" size={20} />
@@ -478,7 +478,7 @@ export default function FrontendProductionCapstone() {
                     <button
                       onClick={handleSubmitQuiz}
                       disabled={Object.keys(answers).length < QUIZ_QUESTIONS.length}
-                      className="px-5 py-2.5 rounded-xl bg-[#FF6B2C] hover:bg-[#C2410C] disabled:opacity-50 text-white text-xs sm:text-sm font-bold cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#C2410C] disabled:opacity-50 text-white text-xs sm:text-sm font-bold cursor-pointer"
                     >
                       Submit Assessment ({Object.keys(answers).length}/{QUIZ_QUESTIONS.length})
                     </button>
@@ -490,7 +490,7 @@ export default function FrontendProductionCapstone() {
                     const userChoice = answers[q.id];
                     const isCorrect = userChoice === q.correctIndex;
                     return (
-                      <div key={q.id} className="rounded-2xl border border-[#E5E5E5] p-5 space-y-3 bg-[#FAFAFA]/50">
+                      <div key={q.id} className="rounded-xl border border-[#E5E5E5] p-5 space-y-3 bg-[#FAFAFA]/50">
                         <div className="font-bold text-sm sm:text-base text-[#111111]">
                           {idx + 1}. {q.question}
                         </div>
@@ -506,7 +506,7 @@ export default function FrontendProductionCapstone() {
                                 btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
                               }
                             } else if (selected) {
-                              btnStyle = "border-[#FF6B2C] bg-orange-50 text-[#111111] font-semibold";
+                              btnStyle = "border-[#FF6B2C] bg-[#F4F4F5] text-[#111111] font-semibold";
                             }
 
                             return (
@@ -548,7 +548,7 @@ export default function FrontendProductionCapstone() {
         )}
 
         {/* Bottom Nav */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/frontend-engineering/frontend-performance-security-seo")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -559,7 +559,7 @@ export default function FrontendProductionCapstone() {
 
           <button
             onClick={() => navigate("/learning")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#262626] text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#262626] text-white font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ShieldCheck size={16} />
             <span>Curriculum Hub</span>

@@ -172,15 +172,15 @@ export function ReactLoopExecutionSimulator() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-7">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
           <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-            <Cpu className="text-orange-600" size={20} />
+            <Cpu className="text-[#C2410C]" size={20} />
             ReAct Control Loop Execution Simulator
           </h3>
           <p className="text-xs text-[#555555] mt-0.5">
-            Step through an autonomous <span className="font-mono text-orange-700 font-bold">Observe → Think → Act → Observe</span> lifecycle with live scratchpad state.
+            Step through an autonomous <span className="font-mono text-[#C2410C] font-bold">Observe → Think → Act → Observe</span> lifecycle with live scratchpad state.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -206,8 +206,8 @@ export function ReactLoopExecutionSimulator() {
       </div>
 
       {/* Goal Banner */}
-      <div className="mb-5 rounded-xl border border-orange-200 bg-orange-50/50 p-3.5 text-xs">
-        <span className="font-bold text-orange-900 uppercase tracking-wider text-[10px] block mb-1">
+      <div className="mb-5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3.5 text-xs">
+        <span className="font-bold text-[#111111] uppercase tracking-wider text-[10px] block mb-1">
           Active Objective
         </span>
         <p className="text-[#111111] font-medium">{scenario.goal}</p>
@@ -225,7 +225,7 @@ export function ReactLoopExecutionSimulator() {
               key={idx}
               className={`flex-1 rounded-full transition-all duration-300 ${
                 idx === currentStep
-                  ? "bg-orange-600 ring-2 ring-orange-300"
+                  ? "bg-[#111111] ring-2 ring-[#111111]/15"
                   : idx < currentStep
                   ? "bg-emerald-500"
                   : "bg-[#E5E5E5]"
@@ -247,7 +247,7 @@ export function ReactLoopExecutionSimulator() {
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] font-bold font-mono ${
                 step.phase === "THINK"
-                  ? "bg-[#FFF4EE] text-[#C2410C] border border-[#FFD4C0]"
+                  ? "bg-[#F4F4F5] text-[#C2410C] border border-[#E5E5E5]"
                   : step.phase === "ACT"
                   ? "bg-amber-100 text-amber-800 border border-amber-200"
                   : step.phase === "TERMINATE"
@@ -277,7 +277,7 @@ export function ReactLoopExecutionSimulator() {
         {/* Scratchpad Context */}
         <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-4 text-neutral-200 font-mono text-xs">
           <div className="flex items-center justify-between mb-2 border-b border-[#111111] pb-2">
-            <span className="text-orange-400 font-bold uppercase text-[10px] tracking-wider">
+            <span className="text-[#C2410C] font-bold uppercase text-[10px] tracking-wider">
               Agent Internal Scratchpad
             </span>
             <span className="text-[#6B6B6B] text-[10px]">Context Window: 420 tokens</span>
@@ -305,7 +305,7 @@ export function ReactLoopExecutionSimulator() {
         <button
           onClick={handleNext}
           disabled={currentStep === scenario.steps.length - 1}
-          className="rounded-lg bg-orange-600 px-5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-orange-700 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
+          className="rounded-lg bg-[#111111] px-5 py-2 text-xs font-semibold text-white hover:bg-[#27272A] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
         >
           <span>Next Loop Turn</span>
           <ArrowRight size={14} />
@@ -372,11 +372,11 @@ export function FunctionCallingSchemaValidator() {
   const hasSecurityLeak = inputUserId.trim().length > 0;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-7">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
           <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-            <Terminal className="text-orange-600" size={20} />
+            <Terminal className="text-[#C2410C]" size={20} />
             Function Calling Schema & Argument Validator
           </h3>
           <p className="text-xs text-[#555555] mt-0.5">
@@ -477,7 +477,7 @@ export function FunctionCallingSchemaValidator() {
         {/* JSON Schema Definition */}
         <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-4 text-neutral-200 font-mono text-xs">
           <div className="flex items-center justify-between mb-2 border-b border-[#111111] pb-2">
-            <span className="text-orange-400 font-bold uppercase text-[10px] tracking-wider">
+            <span className="text-[#C2410C] font-bold uppercase text-[10px] tracking-wider">
               Tool JSON Schema (Strict Mode)
             </span>
             <span className="text-neutral-400 text-[10px]">Risk Tier: {currentSchema.risk.toUpperCase()}</span>
@@ -544,11 +544,11 @@ export function MultiAgentHandoffVisualizer() {
   ];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-7">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
           <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-            <Network className="text-orange-600" size={20} />
+            <Network className="text-[#C2410C]" size={20} />
             Multi-Agent Orchestration & Handoff Visualizer
           </h3>
           <p className="text-xs text-[#555555] mt-0.5">
@@ -559,7 +559,7 @@ export function MultiAgentHandoffVisualizer() {
           <button
             onClick={() => setTopology("supervisor")}
             className={`px-3 py-1.5 rounded-md transition-all ${
-              topology === "supervisor" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555]"
+              topology === "supervisor" ? "bg-white text-[#111111]" : "text-[#555555]"
             }`}
           >
             Supervisor
@@ -567,7 +567,7 @@ export function MultiAgentHandoffVisualizer() {
           <button
             onClick={() => setTopology("handoff")}
             className={`px-3 py-1.5 rounded-md transition-all ${
-              topology === "handoff" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555]"
+              topology === "handoff" ? "bg-white text-[#111111]" : "text-[#555555]"
             }`}
           >
             Handoff
@@ -575,7 +575,7 @@ export function MultiAgentHandoffVisualizer() {
           <button
             onClick={() => setTopology("agents_as_tools")}
             className={`px-3 py-1.5 rounded-md transition-all ${
-              topology === "agents_as_tools" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555]"
+              topology === "agents_as_tools" ? "bg-white text-[#111111]" : "text-[#555555]"
             }`}
           >
             Agents as Tools
@@ -609,7 +609,7 @@ export function MultiAgentHandoffVisualizer() {
             key={agent.id}
             onClick={() => setActiveAgent(agent.id)}
             className={`rounded-xl border p-3 text-left transition-all ${agent.color} ${
-              activeAgent === agent.id ? "ring-2 ring-[#111111] shadow-md scale-102" : "opacity-80 hover:opacity-100"
+              activeAgent === agent.id ? "ring-2 ring-[#111111] scale-102" : "opacity-80 hover:opacity-100"
             }`}
           >
             <span className="font-bold text-xs block mb-0.5">{agent.name}</span>
@@ -621,7 +621,7 @@ export function MultiAgentHandoffVisualizer() {
       {/* Interactive Communication Log */}
       <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-4 text-neutral-200 font-mono text-xs">
         <div className="flex items-center justify-between mb-2 border-b border-[#111111] pb-2">
-          <span className="text-orange-400 font-bold uppercase text-[10px] tracking-wider">
+          <span className="text-[#C2410C] font-bold uppercase text-[10px] tracking-wider">
             Swarm Message Passing Trace ({topology.toUpperCase()})
           </span>
           <span className="text-neutral-400 text-[10px]">Active Focus: {activeAgent}</span>
@@ -709,11 +709,11 @@ export function AgentStateMachineCheckpointExplorer() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-7">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
           <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-            <RotateCw className="text-orange-600" size={20} />
+            <RotateCw className="text-[#C2410C]" size={20} />
             Agent State Machine & Checkpointing Explorer
           </h3>
           <p className="text-xs text-[#555555] mt-0.5">
@@ -740,7 +740,7 @@ export function AgentStateMachineCheckpointExplorer() {
             key={st.id}
             className={`rounded-xl border p-3 transition-all ${
               status === st.id
-                ? "border-orange-500 bg-orange-50 text-orange-900 ring-2 ring-orange-200"
+                ? "border-[#111111] bg-[#F4F4F5] text-[#111111] ring-2 ring-[#111111]/15"
                 : "border-[#E5E5E5] bg-[#FAFAFA]/60 text-[#555555]"
             }`}
           >
@@ -774,7 +774,7 @@ export function AgentStateMachineCheckpointExplorer() {
       {/* Database Checkpoint Record */}
       <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-4 text-neutral-200 font-mono text-xs mb-5">
         <div className="flex items-center justify-between mb-2 border-b border-[#111111] pb-2">
-          <span className="text-orange-400 font-bold uppercase text-[10px] tracking-wider">
+          <span className="text-[#C2410C] font-bold uppercase text-[10px] tracking-wider">
             Serialized PostgreSQL / Redis Checkpoint Record
           </span>
           <span className="text-neutral-400 text-[10px]">durable_execution_store</span>
@@ -801,7 +801,7 @@ export function AgentStateMachineCheckpointExplorer() {
           <button
             onClick={handleNextStep}
             disabled={crashed || status === "COMPLETED"}
-            className="rounded-lg bg-orange-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-orange-700 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
+            className="rounded-lg bg-[#111111] px-4 py-2 text-xs font-semibold text-white hover:bg-[#27272A] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
           >
             <Play size={14} />
             <span>
@@ -865,11 +865,11 @@ export function McpProtocolInspector() {
   const active = primitives[mcpPrimitive];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-7">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5]/80 pb-4 mb-5">
         <div>
           <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-            <Share2 className="text-orange-600" size={20} />
+            <Share2 className="text-[#C2410C]" size={20} />
             Model Context Protocol (MCP) Inspector
           </h3>
           <p className="text-xs text-[#555555] mt-0.5">
@@ -881,7 +881,7 @@ export function McpProtocolInspector() {
             <button
               onClick={() => setMcpPrimitive("tools")}
               className={`px-3 py-1 rounded-md transition-all ${
-                mcpPrimitive === "tools" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555]"
+                mcpPrimitive === "tools" ? "bg-white text-[#111111]" : "text-[#555555]"
               }`}
             >
               Tools
@@ -889,7 +889,7 @@ export function McpProtocolInspector() {
             <button
               onClick={() => setMcpPrimitive("resources")}
               className={`px-3 py-1 rounded-md transition-all ${
-                mcpPrimitive === "resources" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555]"
+                mcpPrimitive === "resources" ? "bg-white text-[#111111]" : "text-[#555555]"
               }`}
             >
               Resources
@@ -897,7 +897,7 @@ export function McpProtocolInspector() {
             <button
               onClick={() => setMcpPrimitive("prompts")}
               className={`px-3 py-1 rounded-md transition-all ${
-                mcpPrimitive === "prompts" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555]"
+                mcpPrimitive === "prompts" ? "bg-white text-[#111111]" : "text-[#555555]"
               }`}
             >
               Prompts
@@ -916,8 +916,8 @@ export function McpProtocolInspector() {
           <span className="font-bold text-[#111111] block mb-0.5">2. MCP Client</span>
           <span className="text-[#555555] text-[11px]">JSON-RPC 2.0 Protocol Manager</span>
         </div>
-        <div className="rounded-xl border border-orange-200 bg-orange-50 p-3">
-          <span className="font-bold text-orange-900 block mb-0.5">3. MCP Server</span>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3">
+          <span className="font-bold text-[#111111] block mb-0.5">3. MCP Server</span>
           <span className="text-[#555555] text-[11px]">FastMCP Educational Service</span>
         </div>
       </div>
@@ -947,7 +947,7 @@ export function McpProtocolInspector() {
               className="rounded-lg border border-[#E5E5E5] bg-white p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
             >
               <div>
-                <span className="font-mono font-bold text-orange-700">{item.name}</span>
+                <span className="font-mono font-bold text-[#C2410C]">{item.name}</span>
                 <p className="text-[#555555] text-[11px] mt-0.5">{item.desc}</p>
               </div>
               <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-2.5 py-1 text-[10px] font-mono text-[#555555] shrink-0">
@@ -961,7 +961,7 @@ export function McpProtocolInspector() {
       {/* Protocol Wire Message Frame */}
       <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-4 text-neutral-200 font-mono text-xs">
         <div className="flex items-center justify-between mb-2 border-b border-[#111111] pb-2">
-          <span className="text-orange-400 font-bold uppercase text-[10px] tracking-wider">
+          <span className="text-[#C2410C] font-bold uppercase text-[10px] tracking-wider">
             JSON-RPC 2.0 Wire Frame ({transport.toUpperCase()})
           </span>
           <span className="text-neutral-400 text-[10px]">MCP v2024-11-05</span>

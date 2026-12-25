@@ -505,23 +505,23 @@ export default function DataEngineeringDistributed() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-orange-500 selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-[#111111] selection:text-white pb-24">
       {/* Universal Module Navigation */}
       <ModuleNav currentModuleId="distributed-systems" />
 
       {/* Top Hero Section */}
-      <header className="border-b border-[#E5E5E5] bg-white/80  sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+      <header className="border-b border-[#E5E5E5] bg-white sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1.5">
-                <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
                   Module 15
                 </span>
                 <span className="text-neutral-400 text-xs">•</span>
                 <span className="text-[#555555] text-xs font-medium">Data Engineering Master Course</span>
                 <span className="text-neutral-400 text-xs">•</span>
-                <span className="text-orange-600 text-xs font-bold">Advanced Systems Level</span>
+                <span className="text-[#C2410C] text-xs font-bold">Advanced Systems Level</span>
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#111111] tracking-tight flex items-center gap-3">
                 <Share2 className="text-[#FF6B2C] w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
@@ -536,7 +536,7 @@ export default function DataEngineeringDistributed() {
             <div className="flex items-center gap-2">
               <button
                 onClick={goBack}
-                className="px-4 py-2 rounded-xl bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft size={16} />
                 <span>Back</span>
@@ -550,7 +550,7 @@ export default function DataEngineeringDistributed() {
               onClick={() => setActiveTab("curriculum")}
               className={`px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-orange-600 text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -562,7 +562,7 @@ export default function DataEngineeringDistributed() {
               onClick={() => setActiveTab("workbench")}
               className={`px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-orange-600 text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -574,7 +574,7 @@ export default function DataEngineeringDistributed() {
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* ========================================================= */}
         {/* TAB 1: CURRICULUM MODE (100% VERBATIM TEXTBOOK BLUEPRINTS) */}
         {/* ========================================================= */}
@@ -582,99 +582,99 @@ export default function DataEngineeringDistributed() {
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Table of contents sidebar */}
             <aside className="lg:col-span-1 hidden lg:block">
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-5 sticky top-32 shadow-sm space-y-4 max-h-[calc(100vh-160px)] overflow-y-auto [scrollbar-width:thin]">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-5 sticky top-32 space-y-4 max-h-[calc(100vh-160px)] overflow-y-auto [scrollbar-width:thin]">
                 <div className="flex items-center gap-2 pb-2 border-b border-[#E5E5E5]">
-                  <FileText className="text-orange-600" size={18} />
+                  <FileText className="text-[#C2410C]" size={18} />
                   <span className="font-bold text-sm text-[#111111] uppercase tracking-wide">
                     Module Index (28)
                   </span>
                 </div>
                 <nav className="space-y-1 text-xs">
-                  <a href="#overview" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#overview" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     0. Overview & Roadmap
                   </a>
-                  <a href="#section-1" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-1" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     1. Intro to Distributed Systems
                   </a>
-                  <a href="#section-2" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-2" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     2. Computing Architectures
                   </a>
-                  <a href="#section-3" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-3" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     3. Processes & Communication
                   </a>
-                  <a href="#section-4" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-4" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     4. RPC & Client-Server
                   </a>
-                  <a href="#section-5" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-5" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     5. Network & Serialization
                   </a>
-                  <a href="#section-6" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-6" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     6. Distributed Storage Systems
                   </a>
-                  <a href="#section-7" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-7" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     7. Data Partitioning
                   </a>
-                  <a href="#section-8" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-8" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     8. Data Replication
                   </a>
-                  <a href="#section-9" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-9" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     9. Leader-Follower
                   </a>
-                  <a href="#section-10" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-10" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     10. Consistency Models
                   </a>
-                  <a href="#section-11" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-11" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     11. Consistency in Practice
                   </a>
-                  <a href="#section-12" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-12" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     12. CAP Theorem & PACELC
                   </a>
-                  <a href="#section-13" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-13" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     13. Quorum-Based Systems
                   </a>
-                  <a href="#section-14" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-14" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     14. Fault Tolerance
                   </a>
-                  <a href="#section-15" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-15" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     15. Failure Detection
                   </a>
-                  <a href="#section-16" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-16" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     16. Consensus Fundamentals
                   </a>
-                  <a href="#section-17" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-17" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     17. Distributed Coordination
                   </a>
-                  <a href="#section-18" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-18" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     18. Retries & Idempotency
                   </a>
-                  <a href="#section-19" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-19" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     19. Backpressure
                   </a>
-                  <a href="#section-20" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-20" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     20. Delivery Guarantees
                   </a>
-                  <a href="#section-21" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-21" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     21. Distributed Reliability
                   </a>
-                  <a href="#section-22" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-22" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     22. Real-World Architecture
                   </a>
-                  <a href="#section-23" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-23" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     23. Practical Laboratory (1-4)
                   </a>
-                  <a href="#section-24" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-24" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     24. Common Mistakes
                   </a>
-                  <a href="#section-25" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-25" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     25. 30 Interview Questions
                   </a>
-                  <a href="#section-26" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-26" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     26. Recommended Resources
                   </a>
-                  <a href="#section-27" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-27" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     27. Final Revision Matrix
                   </a>
-                  <a href="#section-28" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-28" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     28. Course Progression
                   </a>
                 </nav>
@@ -694,12 +694,12 @@ export default function DataEngineeringDistributed() {
         {activeTab === "workbench" && (
           <div className="space-y-8">
             {/* Workbench Navigation Pills */}
-            <div className="flex flex-wrap items-center gap-2 bg-white p-3 rounded-2xl border border-[#E5E5E5] shadow-sm">
+            <div className="flex flex-wrap items-center gap-2 bg-white p-3 rounded-xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveWorkbench("partitioning")}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "partitioning"
-                    ? "bg-orange-600 text-white"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -711,7 +711,7 @@ export default function DataEngineeringDistributed() {
                 onClick={() => setActiveWorkbench("quorum_cap")}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "quorum_cap"
-                    ? "bg-orange-600 text-white"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -723,7 +723,7 @@ export default function DataEngineeringDistributed() {
                 onClick={() => setActiveWorkbench("raft_consensus")}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "raft_consensus"
-                    ? "bg-orange-600 text-white"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -735,7 +735,7 @@ export default function DataEngineeringDistributed() {
                 onClick={() => setActiveWorkbench("backoff_circuit")}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "backoff_circuit"
-                    ? "bg-orange-600 text-white"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -747,7 +747,7 @@ export default function DataEngineeringDistributed() {
                 onClick={() => setActiveWorkbench("backpressure_lag")}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "backpressure_lag"
-                    ? "bg-orange-600 text-white"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -759,7 +759,7 @@ export default function DataEngineeringDistributed() {
                 onClick={() => setActiveWorkbench("idempotency_quiz")}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "idempotency_quiz"
-                    ? "bg-orange-600 text-white"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -773,10 +773,10 @@ export default function DataEngineeringDistributed() {
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "partitioning" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                      <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                         Workbench 1 · Data Sharding & Partitioning
                       </span>
                       <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -792,7 +792,7 @@ export default function DataEngineeringDistributed() {
                       <button
                         onClick={() => setPartitionStrategy("hash")}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                          partitionStrategy === "hash" ? "bg-orange-600 text-white" : "text-[#555555] hover:bg-[#E5E5E5]"
+                          partitionStrategy === "hash" ? "bg-[#111111] text-white" : "text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
                         Hash (ID % 4)
@@ -800,7 +800,7 @@ export default function DataEngineeringDistributed() {
                       <button
                         onClick={() => setPartitionStrategy("range")}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                          partitionStrategy === "range" ? "bg-orange-600 text-white" : "text-[#555555] hover:bg-[#E5E5E5]"
+                          partitionStrategy === "range" ? "bg-[#111111] text-white" : "text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
                         Range (Date)
@@ -808,7 +808,7 @@ export default function DataEngineeringDistributed() {
                       <button
                         onClick={() => setPartitionStrategy("list")}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                          partitionStrategy === "list" ? "bg-orange-600 text-white" : "text-[#555555] hover:bg-[#E5E5E5]"
+                          partitionStrategy === "list" ? "bg-[#111111] text-white" : "text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
                         List (Region)
@@ -816,7 +816,7 @@ export default function DataEngineeringDistributed() {
                       <button
                         onClick={() => setPartitionStrategy("round_robin")}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                          partitionStrategy === "round_robin" ? "bg-orange-600 text-white" : "text-[#555555] hover:bg-[#E5E5E5]"
+                          partitionStrategy === "round_robin" ? "bg-[#111111] text-white" : "text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
                         Round-Robin
@@ -843,7 +843,7 @@ export default function DataEngineeringDistributed() {
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-bold text-xs uppercase tracking-wider text-[#555555] flex items-center gap-1.5">
-                              <Server size={14} className="text-orange-600" />
+                              <Server size={14} className="text-[#C2410C]" />
                               Node {nodeIdx + 1}
                             </span>
                             <span className={`text-xs font-mono font-bold ${isSkewed ? "text-rose-600" : "text-[#111111]"}`}>
@@ -854,7 +854,7 @@ export default function DataEngineeringDistributed() {
                           {/* Progress bar */}
                           <div className="w-full bg-[#E5E5E5] rounded-full h-2 my-2.5 overflow-hidden">
                             <div
-                              className={`h-full transition-all duration-300 ${isSkewed ? "bg-rose-500" : "bg-orange-500"}`}
+                              className={`h-full transition-all duration-300 ${isSkewed ? "bg-rose-500" : "bg-[#F4F4F5]"}`}
                               style={{ width: `${percentage}%` }}
                             />
                           </div>
@@ -905,9 +905,9 @@ export default function DataEngineeringDistributed() {
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "quorum_cap" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                    <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                       Workbench 2 · Distributed Consistency
                     </span>
                     <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -924,13 +924,13 @@ export default function DataEngineeringDistributed() {
                     <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-2">
                       <div className="flex justify-between items-center text-xs font-bold text-[#555555]">
                         <span>Total Replicas (N):</span>
-                        <span className="font-mono text-orange-600 text-base">{clusterReplicas} Nodes</span>
+                        <span className="font-mono text-[#C2410C] text-base">{clusterReplicas} Nodes</span>
                       </div>
                       <div className="flex gap-2">
                         <button
                           onClick={() => { setClusterReplicas(3); setWriteQuorum(2); setReadQuorum(2); }}
                           className={`flex-1 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                            clusterReplicas === 3 ? "bg-orange-600 text-white" : "bg-white border border-[#E5E5E5] text-[#555555]"
+                            clusterReplicas === 3 ? "bg-[#111111] text-white" : "bg-white border border-[#E5E5E5] text-[#555555]"
                           }`}
                         >
                           N = 3 Nodes
@@ -938,7 +938,7 @@ export default function DataEngineeringDistributed() {
                         <button
                           onClick={() => { setClusterReplicas(5); setWriteQuorum(3); setReadQuorum(3); }}
                           className={`flex-1 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                            clusterReplicas === 5 ? "bg-orange-600 text-white" : "bg-white border border-[#E5E5E5] text-[#555555]"
+                            clusterReplicas === 5 ? "bg-[#111111] text-white" : "bg-white border border-[#E5E5E5] text-[#555555]"
                           }`}
                         >
                           N = 5 Nodes
@@ -953,7 +953,7 @@ export default function DataEngineeringDistributed() {
                     <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-2">
                       <div className="flex justify-between items-center text-xs font-bold text-[#555555]">
                         <span>Write Quorum (W):</span>
-                        <span className="font-mono text-orange-600 text-base">{writeQuorum} acks</span>
+                        <span className="font-mono text-[#C2410C] text-base">{writeQuorum} acks</span>
                       </div>
                       <input
                         type="range"
@@ -961,7 +961,7 @@ export default function DataEngineeringDistributed() {
                         max={clusterReplicas}
                         value={writeQuorum}
                         onChange={(e) => setWriteQuorum(Number(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <div className="text-[11px] text-[#6B6B6B]">
                         {writeQuorum === 1 ? "Fastest writes, weak durability" : writeQuorum === clusterReplicas ? "All replicas must ack (slowest)" : "Standard majority confirmation"}
@@ -972,7 +972,7 @@ export default function DataEngineeringDistributed() {
                     <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-2">
                       <div className="flex justify-between items-center text-xs font-bold text-[#555555]">
                         <span>Read Quorum (R):</span>
-                        <span className="font-mono text-orange-600 text-base">{readQuorum} consults</span>
+                        <span className="font-mono text-[#C2410C] text-base">{readQuorum} consults</span>
                       </div>
                       <input
                         type="range"
@@ -980,7 +980,7 @@ export default function DataEngineeringDistributed() {
                         max={clusterReplicas}
                         value={readQuorum}
                         onChange={(e) => setReadQuorum(Number(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <div className="text-[11px] text-[#6B6B6B]">
                         {readQuorum === 1 ? "Fastest reads, possible stale data" : readQuorum === clusterReplicas ? "Reads all replicas (slowest)" : "Overlapping quorum read"}
@@ -1023,7 +1023,7 @@ export default function DataEngineeringDistributed() {
                   <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
-                        <Lock size={16} className="text-orange-600" />
+                        <Lock size={16} className="text-[#C2410C]" />
                         <span className="font-bold text-xs uppercase tracking-wide text-[#111111]">
                           Network Partition & CAP Trade-Off Simulator
                         </span>
@@ -1089,10 +1089,10 @@ export default function DataEngineeringDistributed() {
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "raft_consensus" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                      <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                         Workbench 3 · Consensus Protocol
                       </span>
                       <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1113,7 +1113,7 @@ export default function DataEngineeringDistributed() {
                       </button>
                       <button
                         onClick={handleTriggerElection}
-                        className="px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer"
                       >
                         <Play size={14} />
                         <span>Trigger Majority Election</span>
@@ -1209,9 +1209,9 @@ export default function DataEngineeringDistributed() {
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "backoff_circuit" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                    <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                       Workbench 4 · Resilient Retries & Failsafe
                     </span>
                     <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1231,7 +1231,7 @@ export default function DataEngineeringDistributed() {
                         <button
                           onClick={() => setUseJitter(!useJitter)}
                           className={`px-2.5 py-1 rounded text-xs font-bold cursor-pointer ${
-                            useJitter ? "bg-orange-600 text-white" : "bg-white border border-[#E5E5E5] text-[#555555]"
+                            useJitter ? "bg-[#111111] text-white" : "bg-white border border-[#E5E5E5] text-[#555555]"
                           }`}
                         >
                           {useJitter ? "Jitter Active (+Rand)" : "No Jitter (Deterministic)"}
@@ -1252,7 +1252,7 @@ export default function DataEngineeringDistributed() {
                               <tr key={r.attempt}>
                                 <td className="px-3 py-1.5 font-bold">Attempt #{r.attempt}</td>
                                 <td className="px-3 py-1.5 font-mono">{r.pureExp}s</td>
-                                <td className="px-3 py-1.5 font-mono font-bold text-orange-600">{r.withJitter}s</td>
+                                <td className="px-3 py-1.5 font-mono font-bold text-[#C2410C]">{r.withJitter}s</td>
                               </tr>
                             ))}
                           </tbody>
@@ -1311,9 +1311,9 @@ export default function DataEngineeringDistributed() {
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "backpressure_lag" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                    <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                       Workbench 5 · Stream Flow Control
                     </span>
                     <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1330,7 +1330,7 @@ export default function DataEngineeringDistributed() {
                     <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-2">
                       <div className="flex justify-between items-center text-xs font-bold text-[#555555]">
                         <span>Producer Generation Rate:</span>
-                        <span className="font-mono text-orange-600 text-base">{producerRate.toLocaleString()}/s</span>
+                        <span className="font-mono text-[#C2410C] text-base">{producerRate.toLocaleString()}/s</span>
                       </div>
                       <input
                         type="range"
@@ -1339,7 +1339,7 @@ export default function DataEngineeringDistributed() {
                         step="10000"
                         value={producerRate}
                         onChange={(e) => setProducerRate(Number(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <div className="text-[11px] text-[#6B6B6B]">Incoming ingestion stream</div>
                     </div>
@@ -1348,7 +1348,7 @@ export default function DataEngineeringDistributed() {
                     <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-2">
                       <div className="flex justify-between items-center text-xs font-bold text-[#555555]">
                         <span>Consumer Pool Size:</span>
-                        <span className="font-mono text-orange-600 text-base">{consumerWorkers} Workers</span>
+                        <span className="font-mono text-[#C2410C] text-base">{consumerWorkers} Workers</span>
                       </div>
                       <input
                         type="range"
@@ -1356,7 +1356,7 @@ export default function DataEngineeringDistributed() {
                         max="5"
                         value={consumerWorkers}
                         onChange={(e) => setConsumerWorkers(Number(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <div className="text-[11px] text-[#6B6B6B]">
                         Total Capacity: {streamLagStats.totalConsumerCapacity.toLocaleString()} events/sec
@@ -1429,10 +1429,10 @@ export default function DataEngineeringDistributed() {
             {activeWorkbench === "idempotency_quiz" && (
               <div className="space-y-8">
                 {/* Idempotent Upsert Simulator */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                      <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                         Workbench 6 · Exactly-Once Semantics & Assessment
                       </span>
                       <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1517,10 +1517,10 @@ export default function DataEngineeringDistributed() {
                 </div>
 
                 {/* 15-Question Curriculum Mastery Quiz */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
                         Curriculum Assessment
                       </span>
                       <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1554,7 +1554,7 @@ export default function DataEngineeringDistributed() {
                       <button
                         onClick={() => setShowQuizResults(true)}
                         disabled={Object.keys(selectedAnswers).length === 0}
-                        className="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm shadow-sm transition disabled:opacity-50 cursor-pointer"
+                        className="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm transition disabled:opacity-50 cursor-pointer"
                       >
                         Submit Answers ({Object.keys(selectedAnswers).length}/{quizQuestions.length})
                       </button>
@@ -1571,7 +1571,7 @@ export default function DataEngineeringDistributed() {
                       return (
                         <div key={q.id} className="p-4 sm:p-5 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-3">
                           <div className="flex items-start gap-2.5">
-                            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                               {idx + 1}
                             </span>
                             <span className="font-bold text-[#111111] text-sm sm:text-base leading-snug">
@@ -1618,8 +1618,8 @@ export default function DataEngineeringDistributed() {
 
                           {/* Explanation */}
                           {showQuizResults && (
-                            <div className="mt-3 ml-8 p-3 rounded-lg bg-orange-50/70 border border-orange-200 text-[#111111] text-xs leading-relaxed">
-                              <span className="font-bold text-orange-900">Explanation: </span>
+                            <div className="mt-3 ml-8 p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs leading-relaxed">
+                              <span className="font-bold text-[#111111]">Explanation: </span>
                               {q.expl}
                             </div>
                           )}

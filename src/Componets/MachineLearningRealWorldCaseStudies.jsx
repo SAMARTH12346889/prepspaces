@@ -385,11 +385,11 @@ export default function MachineLearningRealWorldCaseStudies() {
       <ModuleNav track="ml" activeModuleId="real-world-ml-case-studies" />
 
       {/* Main Content Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8 flex-1">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8 flex-1">
         {/* Hero Card */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="relative z-10 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
               <Building2 size={14} />
               <span>Module 23 &bull; Industry ML Engineering &amp; Case Studies</span>
             </div>
@@ -408,7 +408,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                 onClick={() => setActiveTab("curriculum")}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                   activeTab === "curriculum"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -419,7 +419,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                 onClick={() => setActiveTab("workbench")}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                   activeTab === "workbench"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -437,12 +437,12 @@ export default function MachineLearningRealWorldCaseStudies() {
         {activeTab === "workbench" && (
           <div className="space-y-6">
             {/* Workbench Sub-navigation */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-white rounded-2xl border border-[#E5E5E5] shadow-xs">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-white rounded-xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveWorkbenchTab("canvas")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "canvas"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -453,7 +453,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                 onClick={() => setActiveWorkbenchTab("credit_risk")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "credit_risk"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -464,7 +464,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                 onClick={() => setActiveWorkbenchTab("walk_forward")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "walk_forward"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -475,7 +475,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -486,9 +486,9 @@ export default function MachineLearningRealWorldCaseStudies() {
 
             {/* LAB 1: PROBLEM FORMULATION CANVAS */}
             {activeWorkbenchTab === "canvas" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 1</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 1</span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Industry ML Problem Formulation &amp; Architecture Canvas
                   </h2>
@@ -514,7 +514,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                         onClick={() => setSelectedCase(item.id)}
                         className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                           selectedCase === item.id
-                            ? "bg-orange-600 text-white border-orange-600 shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -526,27 +526,27 @@ export default function MachineLearningRealWorldCaseStudies() {
                 </div>
 
                 {/* Architecture Canvas Cards */}
-                <div className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-5">
+                <div className="p-6 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-5">
                   <div className="flex items-center gap-3 pb-3 border-b border-[#E5E5E5]">
-                    <div className="p-2.5 rounded-xl bg-orange-600 text-white">
+                    <div className="p-2.5 rounded-xl bg-[#111111] text-white">
                       <SelectedIcon size={20} />
                     </div>
                     <div>
                       <h3 className="text-lg font-black text-[#111111]">{caseSpecs.title}</h3>
-                      <span className="text-xs text-orange-700 font-mono font-bold uppercase">{caseSpecs.industry}</span>
+                      <span className="text-xs text-[#C2410C] font-mono font-bold uppercase">{caseSpecs.industry}</span>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                     <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1.5">
-                      <span className="font-bold text-[#111111] uppercase font-mono text-[11px] block text-orange-700">
+                      <span className="font-bold text-[#111111] uppercase font-mono text-[11px] block text-[#C2410C]">
                         1. Business Objective &amp; Impact
                       </span>
                       <p className="text-[#555555] leading-relaxed">{caseSpecs.businessGoal}</p>
                     </div>
 
                     <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1.5">
-                      <span className="font-bold text-[#111111] uppercase font-mono text-[11px] block text-orange-700">
+                      <span className="font-bold text-[#111111] uppercase font-mono text-[11px] block text-[#C2410C]">
                         2. Formal ML Task &amp; Target (y)
                       </span>
                       <p className="text-[#111111] font-bold">{caseSpecs.mlTask}</p>
@@ -554,7 +554,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                     </div>
 
                     <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1.5">
-                      <span className="font-bold text-[#111111] uppercase font-mono text-[11px] block text-orange-700">
+                      <span className="font-bold text-[#111111] uppercase font-mono text-[11px] block text-[#C2410C]">
                         3. Prediction Unit, Timestamp &amp; Horizon
                       </span>
                       <p className="text-[#555555]"><strong>Unit:</strong> {caseSpecs.unit}</p>
@@ -570,14 +570,14 @@ export default function MachineLearningRealWorldCaseStudies() {
                     </div>
 
                     <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1.5">
-                      <span className="font-bold text-[#111111] uppercase font-mono text-[11px] block text-orange-700">
+                      <span className="font-bold text-[#111111] uppercase font-mono text-[11px] block text-[#C2410C]">
                         5. Feature Engineering &amp; Available Signals
                       </span>
                       <p className="text-[#555555] leading-relaxed">{caseSpecs.features}</p>
                     </div>
 
                     <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1.5">
-                      <span className="font-bold text-[#111111] uppercase font-mono text-[11px] block text-orange-700">
+                      <span className="font-bold text-[#111111] uppercase font-mono text-[11px] block text-[#C2410C]">
                         6. Baseline &amp; Evaluation Metrics
                       </span>
                       <p className="text-[#555555]"><strong>Baseline:</strong> {caseSpecs.baselines}</p>
@@ -585,8 +585,8 @@ export default function MachineLearningRealWorldCaseStudies() {
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-orange-100/70 border border-orange-200 text-xs text-orange-950 flex items-start gap-2.5">
-                    <ShieldCheck size={16} className="text-orange-700 shrink-0 mt-0.5" />
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111] flex items-start gap-2.5">
+                    <ShieldCheck size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                     <div>
                       <strong>Governance &amp; Responsible ML:</strong> {caseSpecs.governance}
                     </div>
@@ -597,9 +597,9 @@ export default function MachineLearningRealWorldCaseStudies() {
 
             {/* LAB 2: BASEL EXPECTED LOSS SIMULATOR */}
             {activeWorkbenchTab === "credit_risk" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 2</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 2</span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Banking Credit Risk &amp; Basel Expected Loss Simulator
                   </h2>
@@ -610,7 +610,7 @@ export default function MachineLearningRealWorldCaseStudies() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
                     <span className="font-bold text-[#111111] uppercase tracking-wider block">
                       Portfolio Credit Risk Parameters
                     </span>
@@ -621,7 +621,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                         onClick={() => setModelType("calibrated_ml")}
                         className={`w-full text-left p-2.5 rounded-xl border font-bold transition-all cursor-pointer ${
                           modelType === "calibrated_ml"
-                            ? "bg-orange-600 text-white border-orange-600 shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -631,7 +631,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                         onClick={() => setModelType("naive_flat")}
                         className={`w-full text-left p-2.5 rounded-xl border font-bold transition-all cursor-pointer ${
                           modelType === "naive_flat"
-                            ? "bg-orange-600 text-white border-orange-600 shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -651,7 +651,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                         step="25000"
                         value={eadAmount}
                         onChange={(e) => setEadAmount(parseInt(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
@@ -667,14 +667,14 @@ export default function MachineLearningRealWorldCaseStudies() {
                         step="0.05"
                         value={lgdRate}
                         onChange={(e) => setLgdRate(parseFloat(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
                     <div className="pt-2 border-t border-[#E5E5E5] space-y-1.5 font-mono text-xs">
                       <div className="flex justify-between">
                         <span>Model Brier Score:</span>
-                        <strong className="text-orange-600">{creditRiskStats.brierScore.toFixed(3)}</strong>
+                        <strong className="text-[#C2410C]">{creditRiskStats.brierScore.toFixed(3)}</strong>
                       </div>
                       <div className="flex justify-between">
                         <span>Avg Predicted PD:</span>
@@ -693,7 +693,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                       </div>
                       <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                         <span className="text-[#6B6B6B] block text-[10px] uppercase font-bold">1,000-Loan Portfolio EL</span>
-                        <span className="text-xl font-bold text-orange-600">${(creditRiskStats.portfolioTotalEL / 1000000).toFixed(2)}M</span>
+                        <span className="text-xl font-bold text-[#C2410C]">${(creditRiskStats.portfolioTotalEL / 1000000).toFixed(2)}M</span>
                         <span className="text-[10px] text-[#6B6B6B] block font-sans mt-0.5">Required Capital Reserve</span>
                       </div>
                       <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
@@ -704,10 +704,10 @@ export default function MachineLearningRealWorldCaseStudies() {
                     </div>
 
                     {/* Capital Disparity Banner */}
-                    <div className="p-5 rounded-2xl bg-[#111111] text-white space-y-2">
+                    <div className="p-5 rounded-xl bg-[#111111] text-white space-y-2">
                       <div className="text-xs text-neutral-400 font-mono flex justify-between">
                         <span>Regulatory Capital Allocation Analysis</span>
-                        <span className="text-orange-400 font-bold">Basel Banking Accord Compliance</span>
+                        <span className="text-[#C2410C] font-bold">Basel Banking Accord Compliance</span>
                       </div>
                       <p className="text-xs text-neutral-300 leading-relaxed">
                         {modelType === "naive_flat" ? (
@@ -728,9 +728,9 @@ export default function MachineLearningRealWorldCaseStudies() {
 
             {/* LAB 3: WALK-FORWARD VALIDATION SIMULATOR */}
             {activeWorkbenchTab === "walk_forward" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 3</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 3</span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Temporal Walk-Forward Validation &amp; Lookahead Leakage Simulator
                   </h2>
@@ -741,7 +741,7 @@ export default function MachineLearningRealWorldCaseStudies() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
                     <span className="font-bold text-[#111111] uppercase tracking-wider block">
                       Validation Strategy
                     </span>
@@ -751,7 +751,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                         onClick={() => setValMethod("walk_forward")}
                         className={`w-full text-left p-2.5 rounded-xl border font-bold transition-all cursor-pointer ${
                           valMethod === "walk_forward"
-                            ? "bg-orange-600 text-white border-orange-600 shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -761,7 +761,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                         onClick={() => setValMethod("random_kfold")}
                         className={`w-full text-left p-2.5 rounded-xl border font-bold transition-all cursor-pointer ${
                           valMethod === "random_kfold"
-                            ? "bg-orange-600 text-white border-orange-600 shadow-xs"
+                            ? "bg-[#111111] text-white border-[#111111]"
                             : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -780,7 +780,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                         max="3"
                         value={horizonMonths}
                         onChange={(e) => setHorizonMonths(parseInt(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
@@ -803,12 +803,12 @@ export default function MachineLearningRealWorldCaseStudies() {
 
                   {/* Timeline Visualization */}
                   <div className="lg:col-span-2 space-y-4">
-                    <div className="p-5 rounded-2xl bg-[#111111] text-white space-y-3 font-mono text-xs">
+                    <div className="p-5 rounded-xl bg-[#111111] text-white space-y-3 font-mono text-xs">
                       <div className="flex justify-between items-center text-neutral-400">
                         <span>Temporal Split Windows (Jan &rarr; Dec 2026)</span>
                         <div className="flex gap-3 text-[11px]">
                           <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-[#3F3F46] inline-block"></span> Training Data</span>
-                          <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-orange-500 inline-block"></span> Validation Window</span>
+                          <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-[#F4F4F5] inline-block"></span> Validation Window</span>
                         </div>
                       </div>
 
@@ -818,7 +818,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                             <span className="text-[11px] text-neutral-400">Fold 1: Train Jan&ndash;Jun &rarr; Test Jul</span>
                             <div className="flex h-5 rounded overflow-hidden">
                               <div className="w-6/12 bg-[#111111] flex items-center justify-center text-[10px]">Train (6m)</div>
-                              <div className="w-1/12 bg-orange-600 flex items-center justify-center text-[10px]">Test</div>
+                              <div className="w-1/12 bg-[#111111] flex items-center justify-center text-[10px]">Test</div>
                               <div className="w-5/12 bg-[#262626]"></div>
                             </div>
                           </div>
@@ -826,7 +826,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                             <span className="text-[11px] text-neutral-400">Fold 2: Train Jan&ndash;Jul &rarr; Test Aug</span>
                             <div className="flex h-5 rounded overflow-hidden">
                               <div className="w-7/12 bg-[#111111] flex items-center justify-center text-[10px]">Train (7m)</div>
-                              <div className="w-1/12 bg-orange-600 flex items-center justify-center text-[10px]">Test</div>
+                              <div className="w-1/12 bg-[#111111] flex items-center justify-center text-[10px]">Test</div>
                               <div className="w-4/12 bg-[#262626]"></div>
                             </div>
                           </div>
@@ -834,7 +834,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                             <span className="text-[11px] text-neutral-400">Fold 3: Train Jan&ndash;Aug &rarr; Test Sep</span>
                             <div className="flex h-5 rounded overflow-hidden">
                               <div className="w-8/12 bg-[#111111] flex items-center justify-center text-[10px]">Train (8m)</div>
-                              <div className="w-1/12 bg-orange-600 flex items-center justify-center text-[10px]">Test</div>
+                              <div className="w-1/12 bg-[#111111] flex items-center justify-center text-[10px]">Test</div>
                               <div className="w-3/12 bg-[#262626]"></div>
                             </div>
                           </div>
@@ -869,10 +869,10 @@ export default function MachineLearningRealWorldCaseStudies() {
 
             {/* LAB 4: CERTIFICATION ASSESSMENT */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div>
-                    <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 4</span>
+                    <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 4</span>
                     <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                       Module 23 Comprehensive Knowledge Assessment
                     </h2>
@@ -881,7 +881,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                     </p>
                   </div>
                   {showResults && (
-                    <div className="px-5 py-2.5 rounded-2xl bg-orange-50 border border-orange-200 text-orange-950 font-bold text-sm">
+                    <div className="px-5 py-2.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-bold text-sm">
                       Score: {quizScore} / {quizQuestions.length} ({((quizScore / quizQuestions.length) * 100).toFixed(0)}%)
                     </div>
                   )}
@@ -889,7 +889,7 @@ export default function MachineLearningRealWorldCaseStudies() {
 
                 <div className="space-y-6">
                   {quizQuestions.map((q, idx) => (
-                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex items-start gap-3">
                         <span className="w-6 h-6 rounded-full bg-[#E5E5E5] text-[#111111] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                           {idx + 1}
@@ -902,7 +902,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                           const isSelected = selectedAnswers[q.id] === oIdx;
                           let btnClass = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                           if (isSelected) {
-                            btnClass = "bg-orange-600 text-white border-orange-600 shadow-xs";
+                            btnClass = "bg-[#111111] text-white border-[#111111] shadow-xs";
                           }
                           if (showResults) {
                             if (oIdx === q.correctIndex) {
@@ -929,7 +929,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                       </div>
 
                       {showResults && (
-                        <div className="mt-3 ml-9 p-3 rounded-xl bg-orange-50 border border-orange-200 text-xs text-orange-950">
+                        <div className="mt-3 ml-9 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111]">
                           <strong>Explanation:</strong> {q.explanation}
                         </div>
                       )}
@@ -949,7 +949,7 @@ export default function MachineLearningRealWorldCaseStudies() {
                   </button>
                   <button
                     onClick={() => setShowResults(true)}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs cursor-pointer shadow-xs"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs cursor-pointer"
                   >
                     Submit &amp; Evaluate Answers
                   </button>
@@ -960,7 +960,7 @@ export default function MachineLearningRealWorldCaseStudies() {
         )}
 
         {/* Bottom Navigation: Previous Module / Overview */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/hyperparameter-optimization-xai")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -971,7 +971,7 @@ export default function MachineLearningRealWorldCaseStudies() {
 
           <button
             onClick={() => navigate("/learning/machine-learning/final-capstone")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs transition-colors"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer transition-colors"
           >
             <span>Next: Module 24 &mdash; Final ML Capstone &amp; Interview Mastery</span>
             <ArrowRight size={16} />

@@ -42,7 +42,7 @@ export const SecuritySection = memo(function SecuritySection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Course Roadmap
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -172,7 +172,7 @@ export const SecuritySection = memo(function SecuritySection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 1 · Security Fundamentals &amp; Architecture
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -180,7 +180,7 @@ export const SecuritySection = memo(function SecuritySection({ sectionId }) {
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>1.1 What is Data Security?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -238,7 +238,7 @@ export const SecuritySection = memo(function SecuritySection({ sectionId }) {
             These are data security responsibilities.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>1.2 Why Is Data Security Important in Data Engineering?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -250,32 +250,32 @@ export const SecuritySection = memo(function SecuritySection({ sectionId }) {
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Consider this architecture:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Customer Applications
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Ingestion
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Lake
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ETL Processing
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Warehouse
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 BI Dashboards
               </div>
             </div>
@@ -305,7 +305,7 @@ export const SecuritySection = memo(function SecuritySection({ sectionId }) {
             Therefore, security must be included in the architecture from the beginning rather than added after deployment.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>1.3 The CIA Triad</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -345,7 +345,7 @@ export const SecuritySection = memo(function SecuritySection({ sectionId }) {
             Keep information accessible
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Confidentiality</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -385,7 +385,7 @@ export const SecuritySection = memo(function SecuritySection({ sectionId }) {
             Data classification.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Integrity</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -427,7 +427,7 @@ export const SecuritySection = memo(function SecuritySection({ sectionId }) {
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Hashing example
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`import hashlib
 
@@ -443,7 +443,7 @@ print(hash_value)`}</code>
             However, a hash alone does not prove authenticity. An attacker who can replace both the data and its stored hash may defeat this check. A protected HMAC or digital signature can provide stronger integrity and authenticity guarantees.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Availability</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -516,7 +516,7 @@ print(hash_value)`}</code>
             All three are necessary. A perfectly confidential dataset that nobody can access is not a useful business data system, while an available but publicly exposed dataset is not secure.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>1.4 Security vs Privacy</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -540,7 +540,7 @@ print(hash_value)`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The information may be technically secure but the company's data processing may still violate privacy requirements.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -549,27 +549,27 @@ print(hash_value)`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Protects information</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Governs appropriate handling of personal information</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Focuses on security controls</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Focuses on individuals and their information</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Encryption and access control</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Purpose limitation and data minimization</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Prevents unauthorized access</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Prevents inappropriate collection and use</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Security monitoring</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Privacy rights and obligations</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">A professional data engineer must understand both.</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]"></td>
                 </tr>
@@ -582,7 +582,7 @@ print(hash_value)`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 1 · Security Fundamentals &amp; Architecture
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -590,7 +590,7 @@ print(hash_value)`}</code>
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>2.1 What is Data Security Architecture?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -609,7 +609,7 @@ print(hash_value)`}</code>
             This is known as defense in depth.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>2.2 Defense in Depth</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -642,9 +642,9 @@ print(hash_value)`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Backup and recovery.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">natsar.com</span>
-            <a href="https://www.natsar.com/blog/introduction-to-defense-in-depth-a-layered-approach-to-cybersecurity?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.natsar.com/blog/introduction-to-defense-in-depth-a-layered-approach-to-cybersecurity?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -659,7 +659,7 @@ print(hash_value)`}</code>
             Additional encryption, monitoring, and network restrictions provide further protection.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>2.3 Security Architecture Layers</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -672,7 +672,7 @@ print(hash_value)`}</code>
             Protects communication between systems.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -700,7 +700,7 @@ print(hash_value)`}</code>
             Controls which users and applications can access resources.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -725,7 +725,7 @@ print(hash_value)`}</code>
             Protects the information itself.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -750,7 +750,7 @@ print(hash_value)`}</code>
             Protects software that processes information.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -775,7 +775,7 @@ print(hash_value)`}</code>
             Detects and investigates suspicious activity.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -794,7 +794,7 @@ print(hash_value)`}</code>
             Incident investigation.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>2.4 Zero Trust Security Architecture</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -851,7 +851,7 @@ print(hash_value)`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 2 · Data Classification &amp; Sensitive Data
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -859,7 +859,7 @@ print(hash_value)`}</code>
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.1 What is Data Classification?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -902,21 +902,21 @@ print(hash_value)`}</code>
             How information should be deleted.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.2 Common Data Classification Levels</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Organizations may define different classification models. A common four-level model is:
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Level 1 — Public Data</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Information that is approved for public distribution.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -935,7 +935,7 @@ print(hash_value)`}</code>
             Public datasets.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Security requirements:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -954,14 +954,14 @@ print(hash_value)`}</code>
             Although public information does not require confidentiality restrictions, it still requires integrity protection.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Level 2 — Internal Data</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Information intended for employees and authorized internal users.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -980,7 +980,7 @@ print(hash_value)`}</code>
             Internal technical documentation.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Security requirements:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -996,14 +996,14 @@ print(hash_value)`}</code>
             Appropriate sharing controls.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Level 3 — Confidential Data</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Information that could harm individuals or organizations if disclosed without authorization.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1025,7 +1025,7 @@ print(hash_value)`}</code>
             Business performance information.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Security requirements:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1047,14 +1047,14 @@ print(hash_value)`}</code>
             Retention controls.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Level 4 — Restricted / Highly Sensitive Data</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Information requiring particularly strict controls because unauthorized access could cause serious harm.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1076,7 +1076,7 @@ print(hash_value)`}</code>
             Certain legal or regulatory records.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Security requirements:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1101,10 +1101,10 @@ print(hash_value)`}</code>
             Secure handling and deletion.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.3 Data Classification Comparison</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1114,22 +1114,22 @@ print(hash_value)`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Public</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Public product catalog</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Everyone</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Internal</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Internal reports</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Employees</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Confidential</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer information</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Approved teams</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Restricted</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Authentication secrets</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Specifically authorized systems</td>
@@ -1137,21 +1137,21 @@ print(hash_value)`}</code>
               </tbody>
             </table>
           </div>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">wildfireconcepts.com</span>
-            <a href="https://wildfireconcepts.com/customer-data-privacy-10-non-negotiable-best-practices-to-protect-your-business/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://wildfireconcepts.com/customer-data-privacy-10-non-negotiable-best-practices-to-protect-your-business/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.4 How Does Data Classification Work?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Imagine an e-commerce organization has these datasets:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`company-data/ products/ product_catalog.csv customers/ customer_profiles.csv transactions/ payments.csv employees/ salary_records.csv security/ authentication_secrets`}</code>
             </pre>
@@ -1159,7 +1159,7 @@ print(hash_value)`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The organization classifies each dataset.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1169,27 +1169,27 @@ print(hash_value)`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Product catalog</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Public</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Integrity controls</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Customer profiles</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Confidential</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Encryption and RBAC</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Payments</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Restricted</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Strong access restrictions</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Employee salaries</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Confidential</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Restricted HR access</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Authentication secrets</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Restricted</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Secret management</td>
@@ -1203,7 +1203,7 @@ print(hash_value)`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             For example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`{
   "dataset": "customer_profiles",
@@ -1219,7 +1219,7 @@ print(hash_value)`}</code>
             This information can be attached to dataset catalog entries or implemented through organizational metadata standards.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.5 Automated Data Classification</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1274,39 +1274,39 @@ print(hash_value)`}</code>
             Important: Automated detection can generate false positives and false negatives. Human review and validation are still necessary, especially before changing access permissions or compliance classifications.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.6 Data Classification Lifecycle</span>
           </h3>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Discovery
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Identification
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Sensitivity Assessment
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Classification Assignment
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Security Policy Application
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Monitoring and Review
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Reclassification if Needed
               </div>
             </div>
@@ -1323,7 +1323,7 @@ print(hash_value)`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 2 · Data Classification &amp; Sensitive Data
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1331,7 +1331,7 @@ print(hash_value)`}</code>
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.1 What is Personally Identifiable Information?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1341,7 +1341,7 @@ print(hash_value)`}</code>
             The exact legal definition depends on the jurisdiction and applicable framework.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples include:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1387,7 +1387,7 @@ print(hash_value)`}</code>
             It should therefore receive appropriate protection.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.2 Direct Identifiers and Indirect Identifiers</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1400,7 +1400,7 @@ print(hash_value)`}</code>
             Information that directly identifies a person.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1425,7 +1425,7 @@ print(hash_value)`}</code>
             Information that may identify someone when combined with other information.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1477,10 +1477,10 @@ print(hash_value)`}</code>
             This is called a re-identification risk.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.3 Categories of Sensitive Information</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1490,37 +1490,37 @@ print(hash_value)`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Identity</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Government ID, passport</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Identity theft</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Financial</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Bank details, transactions</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Financial fraud</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Health</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Medical records</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Privacy violation</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Biometric</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Fingerprints, face templates</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Identity misuse</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Location</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">GPS history</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Physical safety risks</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Authentication</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Passwords, tokens</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Account compromise</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Employment</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Salary, performance records</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Workplace harm</td>
@@ -1541,7 +1541,7 @@ print(hash_value)`}</code>
             Different privacy laws define protected or specially treated categories differently. Do not assume that one universal sensitive-data classification applies everywhere.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.4 PII vs Sensitive Personal Information</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1560,7 +1560,7 @@ print(hash_value)`}</code>
             An organization should assess both identifiability and potential harm.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.5 Why Is PII Important in Data Engineering?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1569,32 +1569,32 @@ print(hash_value)`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             For example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Customer Database
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Ingestion
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 S3
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ETL Processing
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Warehouse
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Analytics
               </div>
             </div>
@@ -1630,7 +1630,7 @@ print(hash_value)`}</code>
             Does sharing it with another system have an appropriate legal basis?
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.6 PII Inventory</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1639,7 +1639,7 @@ print(hash_value)`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1650,31 +1650,31 @@ print(hash_value)`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Customers</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Name, email, phone</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer accounts</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Confidential</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Orders</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer ID, purchase history</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Order management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Confidential</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Sales</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Product, amount, date</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Financial analytics</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Internal or confidential depending on linkage</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Employee records</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Contact, salary</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">HR management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Restricted</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Application logs</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">IP address, account ID</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Troubleshooting</td>
@@ -1692,7 +1692,7 @@ print(hash_value)`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 3 · Access Control &amp; Authorization
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1703,7 +1703,7 @@ print(hash_value)`}</code>
             These are two foundational security concepts.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.1 What is Authentication?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1716,7 +1716,7 @@ print(hash_value)`}</code>
             Authentication answers: Who are you?
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1747,11 +1747,11 @@ print(hash_value)`}</code>
             That process is authentication.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.2 Authentication Methods</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Password Authentication</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1770,7 +1770,7 @@ print(hash_value)`}</code>
             Encryption and password hashing are different concepts.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Multi-Factor Authentication (MFA)</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1795,7 +1795,7 @@ print(hash_value)`}</code>
             A user enters a password and then approves authentication using a registered security key.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Certificate-Based Authentication</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1808,7 +1808,7 @@ print(hash_value)`}</code>
             An application can authenticate to another service using a client certificate as part of mutual TLS.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Federated Authentication</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1842,7 +1842,7 @@ print(hash_value)`}</code>
             These solve different authentication and authorization-related problems; they should not be treated as interchangeable.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.3 What is Authorization?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1873,10 +1873,10 @@ print(hash_value)`}</code>
             All three identities may successfully authenticate, but they have different permissions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.4 Authentication vs Authorization</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1886,22 +1886,22 @@ print(hash_value)`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Purpose</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Verify identity</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Determine permissions</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Question</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Who are you?</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">What can you do?</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Common mechanisms</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Password, MFA, certificate</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Policies, roles, permissions</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Example</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Login to AWS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Read a particular S3 bucket</td>
@@ -1909,15 +1909,15 @@ print(hash_value)`}</code>
               </tbody>
             </table>
           </div>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">docs.aws.amazon.com</span>
-            <a href="https://docs.aws.amazon.com/decision-guides/latest/identity-on-aws-how-to-choose/identity-on-aws-how-to-choose.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.aws.amazon.com/decision-guides/latest/identity-on-aws-how-to-choose/identity-on-aws-how-to-choose.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.5 Service-to-Service Authentication</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1926,20 +1926,20 @@ print(hash_value)`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             For example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AWS Glue Job
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Amazon S3
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Amazon Redshift
               </div>
             </div>
@@ -1974,7 +1974,7 @@ print(hash_value)`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 3 · Access Control &amp; Authorization
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1985,7 +1985,7 @@ print(hash_value)`}</code>
             Essential Access Control Model
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>6.1 What is RBAC?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2016,40 +2016,40 @@ print(hash_value)`}</code>
             Each role receives a defined set of permissions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>6.2 How RBAC Works</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             The architecture works as follows:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 USERS
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v v Engineer Analyst DBA
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ROLES
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 PERMISSIONS
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 RESOURCES
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>6.3 Example RBAC Model</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -2110,13 +2110,13 @@ print(hash_value)`}</code>
             The analyst should not automatically get permission to access payment authentication information.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>6.4 RBAC Implementation Example</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Consider a simplified application.
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`ROLE_PERMISSIONS = {
     "data_engineer": ["read_raw", "write_curated"],
@@ -2141,7 +2141,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             This illustrates the concept only. Production authorization should be enforced through a trusted policy engine or the destination platform, not by relying only on a hardcoded check inside one application.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>6.5 Advantages of RBAC</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2163,7 +2163,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Clear role separation.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>6.6 Limitations of RBAC</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2184,7 +2184,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 3 · Access Control &amp; Authorization
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2192,7 +2192,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.1 What is ABAC?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2232,18 +2232,18 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             The request comes from an approved environment.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.2 Four Types of Attributes</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Subject Attributes</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Attributes describing the person or system requesting access.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2262,14 +2262,14 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Security clearance.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Resource Attributes</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Attributes describing the requested data.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2288,14 +2288,14 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Sensitivity level.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Action Attributes</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The action being requested.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2314,14 +2314,14 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Share.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Environment Attributes</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Attributes describing the context of the request.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2340,33 +2340,33 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Risk score.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.3 ABAC Architecture</span>
           </h3>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ACCESS REQUEST
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v v User Resource Environment Attributes Attributes Attributes
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 POLICY EVALUATION
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v ALLOW DENY
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.4 ABAC Example</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2385,10 +2385,10 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             This allows highly granular access decisions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.5 RBAC vs ABAC</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -2398,27 +2398,27 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Access basis</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Roles</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Attributes</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Complexity</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Relatively simple</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">More complex</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Context awareness</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Limited in basic RBAC</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Strong</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Permission management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Role-based</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Policy-based</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Example</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Analyst can read curated data</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Analyst can read approved data from an authorized environment</td>
@@ -2427,7 +2427,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             </table>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.6 Combining RBAC and ABAC</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2451,7 +2451,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 3 · Access Control &amp; Authorization
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2462,7 +2462,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Critical Security Principle
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.1 What is Least Privilege?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2481,26 +2481,26 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Instead, provide exactly the required permissions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.2 Example: Bad vs Good Permissions</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Bad approach
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Pipeline
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Administrator Access
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 All AWS Resources
               </div>
             </div>
@@ -2511,20 +2511,20 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Better approach
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Pipeline
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Specific IAM Role
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v Read Raw Bucket Write Curated Bucket
               </div>
             </div>
@@ -2533,13 +2533,13 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             The pipeline cannot access unrelated resources.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.3 Least-Privilege Implementation</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Consider this sample IAM policy:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`{
   "Version": "2012-10-17",
@@ -2574,7 +2574,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             An actual job may require additional narrowly scoped permissions, such as listing a bucket prefix or using an appropriate KMS key.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.4 Additional Least-Privilege Practices</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2605,7 +2605,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Separate approval and execution responsibilities.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.5 Privilege Escalation</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2632,7 +2632,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 4 · Cryptography, Keys &amp; Secrets
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2643,7 +2643,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Core Data Protection Mechanism
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.1 What is Encryption?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2671,7 +2671,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             The actual ciphertext is generally binary data; the displayed string is illustrative.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.2 Why Is Encryption Necessary?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2690,14 +2690,14 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Therefore, encryption must be combined with identity protection, key management, monitoring, and access restrictions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.3 Types of Encryption</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Two major encryption categories are:
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Symmetric Encryption</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2709,28 +2709,28 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             AES (Advanced Encryption Standard).
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Plaintext
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Secret Key + AES
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Ciphertext
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Secret Key + AES Decryption
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Plaintext
               </div>
             </div>
@@ -2751,7 +2751,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             AES-GCM is an authenticated encryption mode that provides confidentiality and integrity protection when used correctly with unique nonces and suitable key management.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Asymmetric Encryption</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2770,7 +2770,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             It is also used in digital signatures and secure key exchange, although the exact cryptographic operations differ.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples include:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2786,14 +2786,14 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Modern encryption systems often combine symmetric and asymmetric cryptography.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.4 Encryption at Rest</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Encryption at rest protects information stored on storage systems.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2817,24 +2817,24 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Consider an S3 data lake:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 S3 Data Lake
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Encrypted Objects
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Authorized Decryption
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Readable Data
               </div>
             </div>
@@ -2861,7 +2861,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Amazon Simple Storage Service
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.5 Encryption in Transit</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2870,20 +2870,20 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Python Application
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 HTTPS / TLS
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AWS Service
               </div>
             </div>
@@ -2892,7 +2892,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             TLS (Transport Layer Security) is commonly used to protect network communications.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2914,10 +2914,10 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Without appropriate transport encryption, network traffic may be exposed to interception or modification.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.6 Encryption at Rest vs In Transit</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -2927,22 +2927,22 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Protects</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Stored data</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Moving data</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Example</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Encrypted S3 objects</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">HTTPS</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Main risk</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Storage exposure</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Network interception</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Technologies</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">AES, KMS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">TLS</td>
@@ -2951,7 +2951,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             </table>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.7 Encryption in Use</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2987,7 +2987,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 4 · Cryptography, Keys &amp; Secrets
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2995,7 +2995,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.1 What is Key Management?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3017,45 +3017,45 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Therefore, key management is a critical security responsibility.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.2 Key Management Lifecycle</span>
           </h3>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Key Creation
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Secure Key Storage
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Access Authorization
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Cryptographic Operations
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Key Rotation
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Key Retirement
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Secure Destruction
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.3 Key Hierarchy</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3079,9 +3079,9 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             This is commonly called envelope encryption.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">ibm.com</span>
-            <a href="https://www.ibm.com/docs/SS5W4X/dita/content/ssear_kms_managed_keys.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.ibm.com/docs/SS5W4X/dita/content/ssear_kms_managed_keys.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -3108,7 +3108,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             The data encryption key can be protected without storing it in plaintext alongside the dataset.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.4 AWS Key Management Service (KMS)</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3130,7 +3130,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Both permissions must be configured correctly.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important AWS KMS concepts:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3164,7 +3164,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             AWS Key Management Service+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.5 Key Rotation</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3195,7 +3195,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Deleting a key that is still required can make the associated information inaccessible.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.6 Cloud Key Management Comparison</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3228,7 +3228,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 4 · Cryptography, Keys &amp; Secrets
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -3236,14 +3236,14 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.1 What are Secrets?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Secrets are sensitive values used to authenticate applications, authorize operations, and establish secure connections.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3286,7 +3286,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             Even a private repository is not an appropriate secret vault.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.2 What is Secrets Management?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3296,44 +3296,44 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             A proper system ensures that applications can access the secrets they need without exposing them unnecessarily.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.3 Secrets Management Architecture</span>
           </h3>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Secure Secret Store
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Identity Authentication
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Permission Verification
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Authorized Application
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Temporary Secret Retrieval
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Database / External API
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.4 Secrets Management Tools</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -3342,23 +3342,23 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">AWS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Secrets Manager</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">AWS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Systems Manager Parameter Store</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Azure</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Key Vault</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Google Cloud</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Secret Manager</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Multi-cloud</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">HashiCorp Vault</td>
                 </tr>
@@ -3366,7 +3366,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
             </table>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.5 Example: AWS Secrets Manager</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3378,7 +3378,7 @@ print(has_permission("data_analyst", "read_curated"))`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Illustrative Python:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`import boto3
 import json
@@ -3395,7 +3395,7 @@ def get_database_credentials():
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             The returned secret could contain:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`{
   "username": "pipeline_user",
@@ -3411,7 +3411,7 @@ def get_database_credentials():
             The password should not be printed or included in logs.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.6 Secret Rotation</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3445,7 +3445,7 @@ def get_database_credentials():
             Emergency credential replacement.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.7 Secrets Management Best Practices</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3484,7 +3484,7 @@ def get_database_credentials():
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 5 · Privacy Engineering &amp; Anonymization
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -3492,7 +3492,7 @@ def get_database_credentials():
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.1 What is Data Masking?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3504,7 +3504,7 @@ def get_database_credentials():
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             For example, imagine a customer database contains:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -3514,12 +3514,12 @@ def get_database_credentials():
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Rahul</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">rahul@gmail.com</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">9876543210</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amit</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">amit@gmail.com</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">9123456789</td>
@@ -3533,7 +3533,7 @@ def get_database_credentials():
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Instead, the system can provide masked information.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -3543,12 +3543,12 @@ def get_database_credentials():
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Rahul</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">r****@gmail.com</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">XXXXXX3210</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amit</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">a***@gmail.com</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">XXXXXX6789</td>
@@ -3560,11 +3560,11 @@ def get_database_credentials():
             This reduces unnecessary exposure.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.2 Types of Data Masking</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Static Data Masking</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3579,24 +3579,24 @@ def get_database_credentials():
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Before the developer receives access, the original customer information is replaced with synthetic or masked information.
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Production Database
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Masking Process
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Development Dataset
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Developers
               </div>
             </div>
@@ -3605,7 +3605,7 @@ def get_database_credentials():
             The development dataset no longer contains the original values that were replaced.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Dynamic Data Masking</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3636,7 +3636,7 @@ def get_database_credentials():
             Different users can receive different views of the same underlying information.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Format-Preserving Masking</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3664,7 +3664,7 @@ def get_database_credentials():
             However, a replacement that only looks realistic does not automatically preserve the original data's statistical properties or business meaning.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Redaction</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3686,13 +3686,13 @@ def get_database_credentials():
             Name: [REMOVED] Email: [REMOVED] Government ID: [REMOVED]
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.3 Data Masking Example Using SQL</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Suppose a customer table contains:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`CREATE TABLE customers (
     customer_id INT,
@@ -3708,7 +3708,7 @@ def get_database_credentials():
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             A simple masking view:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`CREATE VIEW masked_customers AS
 SELECT
@@ -3722,7 +3722,7 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             The analyst queries:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`SELECT * FROM masked_customers;`}</code>
             </pre>
@@ -3737,7 +3737,7 @@ FROM customers;`}</code>
             Important: Masking is useful, but it does not necessarily make data anonymous. A person may still be identifiable through other attributes or by combining datasets.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.4 When Should Data Masking Be Used?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3767,7 +3767,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 5 · Privacy Engineering &amp; Anonymization
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -3778,7 +3778,7 @@ FROM customers;`}</code>
             These are two particularly important privacy engineering techniques.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.1 What is Anonymization?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3856,7 +3856,7 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             An anonymized analytical dataset might contain:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -3866,12 +3866,12 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Pune</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">20–29</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">5000</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Mumbai</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">20–29</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">7000</td>
@@ -3898,7 +3898,7 @@ FROM customers;`}</code>
             Removing names alone does not guarantee anonymization.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.2 What is Pseudonymization?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3913,7 +3913,7 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Original:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -3923,12 +3923,12 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">C001</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Rahul</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">rahul@gmail.com</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">C002</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Amit</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">amit@gmail.com</td>
@@ -3991,27 +3991,27 @@ FROM customers;`}</code>
             Only specifically authorized systems can access the mapping.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.3 Pseudonymization Architecture</span>
           </h3>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Original Personal Data
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Token Generation
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v Tokenized Identity Dataset Mapping
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v Analytics Restricted Access
               </div>
             </div>
@@ -4029,10 +4029,10 @@ FROM customers;`}</code>
             European Commission+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.4 Anonymization vs Pseudonymization</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -4042,22 +4042,22 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Direct identifiers</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Removed or transformed</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Replaced</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Re-identification</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Should not be reasonably possible</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Potentially possible</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Mapping table</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Not retained in a re-identifiable form</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">May be retained separately</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Privacy protection</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Can be stronger when effective</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Reduces direct exposure</td>
@@ -4084,7 +4084,7 @@ FROM customers;`}</code>
             Customer token replacing customer ID
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.5 Tokenization</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4127,11 +4127,11 @@ FROM customers;`}</code>
             Tokenization is not automatically anonymization.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.6 Techniques for Reducing Re-identification Risk</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Generalization</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4150,7 +4150,7 @@ FROM customers;`}</code>
             Age group: 20–29
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Suppression</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4163,7 +4163,7 @@ FROM customers;`}</code>
             Remove rare combinations of age and geographic location that could identify an individual.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Aggregation</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4176,7 +4176,7 @@ FROM customers;`}</code>
             Instead of exposing each customer's purchase, publish total purchases for a sufficiently large population.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Noise Addition</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4186,7 +4186,7 @@ FROM customers;`}</code>
             Differential privacy is an important formal approach for controlling the amount of information about an individual that can be revealed through analytical outputs.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.7 K-Anonymity</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4220,7 +4220,7 @@ FROM customers;`}</code>
             Other privacy models, including l-diversity and differential privacy, address additional risks.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.8 Privacy-Preserving Data Sharing</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4259,7 +4259,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 5 · Privacy Engineering &amp; Anonymization
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4267,7 +4267,7 @@ FROM customers;`}</code>
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>14.1 What is Secure Data Sharing?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4295,7 +4295,7 @@ FROM customers;`}</code>
             Data is not retained beyond authorized requirements.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>14.2 Types of Data Sharing</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4338,53 +4338,53 @@ FROM customers;`}</code>
             This relationship may require contractual safeguards and clear responsibility allocation under applicable law.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>14.3 Secure Data Sharing Architecture</span>
           </h3>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Owner
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Classification
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Purpose and Permission Check
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Minimization
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Encryption / Masking
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Secure Transfer
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Authorized Recipient
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Audit and Monitoring
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>14.4 Secure Data Sharing Methods</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Secure APIs</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4412,7 +4412,7 @@ FROM customers;`}</code>
             Audit logging.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Private Cloud Sharing</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4437,7 +4437,7 @@ FROM customers;`}</code>
             BigQuery dataset sharing.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Time-Limited Access</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4453,7 +4453,7 @@ FROM customers;`}</code>
             The recipient should not receive permanent unrestricted bucket access merely to download one file.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Secure Data Clean Rooms</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4472,7 +4472,7 @@ FROM customers;`}</code>
             Clean rooms reduce certain data-sharing risks, but do not automatically guarantee privacy. Query controls, suppression rules, output review, and contractual protections are still necessary.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>14.5 Secure Data Sharing Checklist</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4514,7 +4514,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 6 · Auditing, Retention &amp; Compliance
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4525,7 +4525,7 @@ FROM customers;`}</code>
             Production Security Requirement
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.1 What is Data Access Auditing?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4556,7 +4556,7 @@ FROM customers;`}</code>
             Which identity performed the operation?
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.2 Why Is Auditing Important?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4587,7 +4587,7 @@ FROM customers;`}</code>
             Auditing supports security investigations, incident response, accountability, and compliance.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.3 Audit Log Structure</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4600,7 +4600,7 @@ FROM customers;`}</code>
             A production audit design should also consider request IDs, authentication context, workload identity, policy decisions, and the source of the log.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.4 AWS Data Access Auditing</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4646,7 +4646,7 @@ FROM customers;`}</code>
             Can aggregate certain security findings and security posture information across AWS environments.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.5 Example: Tracking S3 Access</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4664,38 +4664,38 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             The audit workflow becomes:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 User Requests Object
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 S3 Evaluates Permissions
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Access Granted/Denied
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 CloudTrail Records Configured Data Event
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Central Audit Storage
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Security Investigation
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.6 Audit Log Protection</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4747,10 +4747,10 @@ FROM customers;`}</code>
             Do not allow the same ordinary pipeline identity to freely modify or erase the audit trail used to investigate its actions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.7 Audit vs Monitoring</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -4759,19 +4759,19 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Records activity for review</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Observes system behavior</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Supports investigations</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Detects operational issues</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Answers who did what</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Answers how the system is behaving</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Example: S3 object access record</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Example: unusual read volume alert</td>
                 </tr>
@@ -4787,7 +4787,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 6 · Auditing, Retention &amp; Compliance
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4795,7 +4795,7 @@ FROM customers;`}</code>
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.1 What is Data Retention?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4817,7 +4817,7 @@ FROM customers;`}</code>
             Keeping all information indefinitely increases exposure risk and makes privacy management more difficult.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.2 What is a Data Retention Policy?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4845,13 +4845,13 @@ FROM customers;`}</code>
             How it is eventually deleted.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.3 Example Retention Policy</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The following is an illustrative internal policy, not a statement of universal legal retention periods.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -4861,37 +4861,37 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Temporary pipeline files</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">7 days</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Processing</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Application debug logs</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">30 days</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Troubleshooting</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Customer support records</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Based on approved policy</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Support and legal needs</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Financial transaction records</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Based on applicable law</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Accounting and legal compliance</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Customer profile</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">While necessary for permitted purposes</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Account services</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Security audit logs</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Defined security retention schedule</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Investigations and compliance</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Backups</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Defined backup lifecycle</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Recovery</td>
@@ -4903,7 +4903,7 @@ FROM customers;`}</code>
             Actual retention periods must be determined using applicable law, contracts, the purpose of processing, and operational risk.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.4 Data Deletion</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4931,7 +4931,7 @@ FROM customers;`}</code>
             Legal or policy requirement.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.5 Deletion Across a Data Pipeline</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4970,40 +4970,40 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             A complete deletion process needs a data inventory and lineage information.
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Customer Deletion Request
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Identity Verification
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Authorized Request
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Locate Personal Data
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v v RDS S3 Redshift
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Processor Systems
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Backup Lifecycle
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Deletion Confirmation
               </div>
             </div>
@@ -5012,11 +5012,11 @@ FROM customers;`}</code>
             This process must also handle information that lawfully has to be retained for another applicable purpose.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.6 Data Deletion Techniques</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Logical Deletion</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5035,7 +5035,7 @@ FROM customers;`}</code>
             This may be useful for workflow management but does not constitute complete erasure.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Physical Deletion</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5051,7 +5051,7 @@ FROM customers;`}</code>
             Physical deletion may still leave copies in backups, replicas, transaction logs, or downstream datasets.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Cryptographic Erasure</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5064,14 +5064,14 @@ FROM customers;`}</code>
             It requires careful key architecture and validation.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Secure Media Sanitization</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             For storage devices being reused or disposed of, organizations may use approved sanitization methods appropriate to the device and security requirements.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.7 Deletion Challenges in Distributed Systems</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -5105,7 +5105,7 @@ FROM customers;`}</code>
             A deletion request should be traceable until the applicable systems have completed their required actions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.8 Data Retention vs Legal Holds</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5138,7 +5138,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 5 · Privacy Engineering &amp; Anonymization
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -5149,7 +5149,7 @@ FROM customers;`}</code>
             Important Professional Skill
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.1 What is Privacy Engineering?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5186,7 +5186,7 @@ FROM customers;`}</code>
             A privacy-conscious design separates identity information from educational analytics.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.2 Privacy by Design</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5226,7 +5226,7 @@ FROM customers;`}</code>
             Privacy should not be treated as a feature added after development.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.3 Privacy by Default</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5263,7 +5263,7 @@ FROM customers;`}</code>
             European Commission
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.4 Data Minimization</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5309,7 +5309,7 @@ FROM customers;`}</code>
             Removing unnecessary information reduces risk.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.5 Purpose Limitation</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5328,7 +5328,7 @@ FROM customers;`}</code>
             The organization must assess the applicable legal basis, notices, consents, and other legal requirements before processing for a different purpose.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.6 Privacy Impact Assessment</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5431,7 +5431,7 @@ FROM customers;`}</code>
             Document applicable purposes and user notices.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.7 Privacy-Enhancing Technologies (PETs)</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5480,43 +5480,43 @@ FROM customers;`}</code>
             These technologies have different use cases and trade-offs. None should be described as a universal substitute for access controls or legal compliance.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.8 Privacy Engineering Lifecycle</span>
           </h3>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Requirements
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Inventory
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Privacy Risk Assessment
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Secure Design
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Implementation
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Privacy Testing
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Deployment
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Continuous Review
               </div>
             </div>
@@ -5527,7 +5527,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 6 · Auditing, Retention &amp; Compliance
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -5553,7 +5553,7 @@ FROM customers;`}</code>
             Encryption protects the data, but it does not automatically make the processing lawful.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.1 What is Data Compliance?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5593,7 +5593,7 @@ FROM customers;`}</code>
             Maintaining evidence of compliance.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.2 Important Privacy and Security Regulations</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5602,7 +5602,7 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The following are important frameworks for a data engineer to understand.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -5612,37 +5612,37 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">DPDP Act, 2023</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">India</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Digital personal data protection</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">GDPR</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">European Economic Area and applicable cross-border processing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Personal data protection</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">CCPA / CPRA</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">California, USA</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Consumer privacy</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">HIPAA</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Applicable US healthcare entities and business associates</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Health information protection</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">PCI DSS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Payment-card ecosystem</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Payment card data security</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ISO 27001</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">International</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Information security management</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ISO 27701</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">International</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Privacy information management</td>
@@ -5654,11 +5654,11 @@ FROM customers;`}</code>
             Important distinction: DPDP, GDPR, CCPA, and HIPAA are legal frameworks. ISO 27001 and ISO 27701 are international standards. PCI DSS is an industry security standard with contractual and ecosystem compliance requirements. Their legal status and applicability are not interchangeable.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.3 India's Digital Personal Data Protection Act, 2023</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Primary Indian Privacy Framework</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5668,7 +5668,7 @@ FROM customers;`}</code>
             It recognizes the right of individuals to protect their personal data while allowing lawful processing for legitimate purposes.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Official legislation:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5735,7 +5735,7 @@ FROM customers;`}</code>
             India Code+1
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Scope of the DPDP Act</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5751,7 +5751,7 @@ FROM customers;`}</code>
             India Code
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Lawful Processing</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5782,7 +5782,7 @@ FROM customers;`}</code>
             How withdrawal and related requests are handled.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Obligations of Data Fiduciaries</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5816,7 +5816,7 @@ FROM customers;`}</code>
             India Code+1
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>E. Rights of Data Principals</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -5847,7 +5847,7 @@ FROM customers;`}</code>
             For example, when a valid deletion request is received, the system may need to identify and process the relevant record across the database, data lake, warehouse, and processors.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>F. Significant Data Fiduciaries</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6001,7 +6001,7 @@ FROM customers;`}</code>
             This is how privacy requirements become engineering requirements.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.4 General Data Protection Regulation (GDPR)</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6023,7 +6023,7 @@ FROM customers;`}</code>
             Personal data refers to information relating to an identified or identifiable natural person.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6051,7 +6051,7 @@ FROM customers;`}</code>
             GDPR also recognizes specially protected categories of personal data, such as health information, biometric data used for identification, and information concerning racial or ethnic origin.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Seven Key GDPR Principles</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6133,7 +6133,7 @@ FROM customers;`}</code>
             European Commission
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Legal Basis for Processing</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6164,14 +6164,14 @@ FROM customers;`}</code>
             The legal basis must be determined by the organization in light of the actual purpose and applicable circumstances.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Data Subject Rights</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             GDPR includes several rights for individuals.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6202,14 +6202,14 @@ FROM customers;`}</code>
             For example, the right of access may require the organization to locate personal information across multiple systems and generate an appropriate response.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>E. Data Protection by Design and Default</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Organizations must consider appropriate privacy safeguards when designing processing systems.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6231,7 +6231,7 @@ FROM customers;`}</code>
             Design privacy-friendly defaults.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>F. Cross-Border Data Transfers</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6259,7 +6259,7 @@ FROM customers;`}</code>
             European Commission+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.5 California Consumer Privacy Act (CCPA) and CPRA</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6341,7 +6341,7 @@ FROM customers;`}</code>
             California Privacy Protection Agency (CPPA)+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.6 HIPAA — Health Information Protection</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6366,7 +6366,7 @@ FROM customers;`}</code>
             HHS.gov+1
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. What is PHI?</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6394,14 +6394,14 @@ FROM customers;`}</code>
             Individually identifiable healthcare information.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. HIPAA Security Safeguards</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Administrative safeguards
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6426,7 +6426,7 @@ FROM customers;`}</code>
             Physical safeguards
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6445,7 +6445,7 @@ FROM customers;`}</code>
             Technical safeguards
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6464,7 +6464,7 @@ FROM customers;`}</code>
             Transmission security.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Data Engineering Example</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6498,7 +6498,7 @@ FROM customers;`}</code>
             HIPAA does not apply to every application or organization that happens to store health-related information. Its scope depends on the applicable covered-entity and business-associate relationships and other legal definitions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.7 PCI DSS — Payment Card Industry Data Security Standard</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6561,7 +6561,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 7 · Data Governance &amp; Ownership
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -6572,7 +6572,7 @@ FROM customers;`}</code>
             Enterprise Data Management
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.1 What is Data Governance?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6648,7 +6648,7 @@ FROM customers;`}</code>
             Data governance establishes common rules to address these problems.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.2 Why Do We Need Data Governance?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -6682,18 +6682,18 @@ FROM customers;`}</code>
             Data governance provides accountability and consistent data-management practices.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.3 Core Components of Data Governance</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Data Policies</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Define organizational rules for data management.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6715,14 +6715,14 @@ FROM customers;`}</code>
             Privacy policy.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Data Standards</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Establish common definitions and technical conventions.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6741,14 +6741,14 @@ FROM customers;`}</code>
             Standard metadata definitions.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Data Quality</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Defines whether information meets the organization's quality requirements.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important dimensions include:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6770,7 +6770,7 @@ FROM customers;`}</code>
             Timeliness.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Metadata Management</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6783,21 +6783,21 @@ FROM customers;`}</code>
             &#123; "table": "customer_orders", "owner": "commerce_data_team", "format": "parquet", "classification": "confidential", "contains_personal_data": true, "update_frequency": "daily", "source": "orders_database" &#125;
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>E. Data Lineage</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Tracks where data originated and how it moves through the system.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>F. Data Catalog</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Provides a searchable inventory of datasets and their descriptions.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6819,12 +6819,12 @@ FROM customers;`}</code>
             Defines the process of collecting, storing, using, archiving, and deleting data.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.4 Data Governance Architecture</span>
           </h3>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">ml4devs.com</span>
-            <a href="https://www.ml4devs.com/what-is/data-governance/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.ml4devs.com/what-is/data-governance/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -6832,28 +6832,28 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             A governance architecture may contain:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Governance
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v v v Policies Ownership Metadata Quality
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Platforms
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v v Databases Data Lake Warehouse
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Analytics
               </div>
             </div>
@@ -6867,7 +6867,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 7 · Data Governance &amp; Ownership
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -6881,7 +6881,7 @@ FROM customers;`}</code>
             Understanding their purposes is more important than memorizing their names.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.1 DAMA-DMBOK</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6930,7 +6930,7 @@ FROM customers;`}</code>
             For a data engineer, it helps explain how security, governance, quality, architecture, and metadata fit into overall data management.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.2 NIST Cybersecurity Framework (CSF) 2.0</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6988,7 +6988,7 @@ FROM customers;`}</code>
             NIST Publications+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.3 NIST SP 800-53</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7034,7 +7034,7 @@ FROM customers;`}</code>
             NIST Computer Security Resource Center+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.4 NIST Privacy Framework</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7089,7 +7089,7 @@ FROM customers;`}</code>
             NIST+2
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.5 ISO/IEC 27001</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7129,7 +7129,7 @@ FROM customers;`}</code>
             Information security management systems+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.6 ISO/IEC 27701</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7148,7 +7148,7 @@ FROM customers;`}</code>
             Requirements and guidance+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.7 SOC 2</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7191,10 +7191,10 @@ FROM customers;`}</code>
             SOC 2 is not a government privacy law or an ISO-style certification.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.8 Comparing Frameworks</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -7204,37 +7204,37 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">DAMA-DMBOK</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Enterprise data management knowledge</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Professional body of knowledge</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">NIST CSF 2.0</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Cybersecurity risk management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Voluntary framework</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">NIST SP 800-53</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Security and privacy controls</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Control catalog</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">NIST Privacy Framework</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Privacy risk management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Voluntary framework</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ISO 27001</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Information security management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">International standard</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ISO 27701</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Privacy information management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">International standard</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">SOC 2</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Service organization controls reporting</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Independent attestation</td>
@@ -7269,7 +7269,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 7 · Data Governance &amp; Ownership
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -7277,7 +7277,7 @@ FROM customers;`}</code>
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>21.1 What is Data Ownership?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7308,11 +7308,11 @@ FROM customers;`}</code>
             Who is accountable for appropriate usage?
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>21.2 Important Governance Roles</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Data Owner</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7325,7 +7325,7 @@ FROM customers;`}</code>
             The Head of Sales is designated as the owner of sales business data.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Responsibilities:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7344,14 +7344,14 @@ FROM customers;`}</code>
             Support retention decisions.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Data Steward</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             A data steward manages and supports data governance standards.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Responsibilities:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7370,7 +7370,7 @@ FROM customers;`}</code>
             Coordinate governance activities.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Data Custodian</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7383,7 +7383,7 @@ FROM customers;`}</code>
             A cloud infrastructure team maintains the storage platform and backup configuration.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Responsibilities:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7402,14 +7402,14 @@ FROM customers;`}</code>
             Infrastructure operations.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Data Engineer</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The data engineer implements the data pipelines and technical controls.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Responsibilities:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7434,7 +7434,7 @@ FROM customers;`}</code>
             Data deletion workflows where required.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>E. Data Protection Officer (DPO)</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7456,10 +7456,10 @@ FROM customers;`}</code>
             Acting as a contact point for privacy matters.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>21.3 Governance Responsibility Example</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -7468,27 +7468,27 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Define sales data meaning</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data Owner</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Maintain sales metadata</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data Steward</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Configure S3 permissions</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data Custodian / Cloud Security</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Build sales ETL pipeline</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data Engineer</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Approve privacy requirements</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Privacy team / applicable decision-maker</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Audit controls</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Internal audit / security audit team</td>
                 </tr>
@@ -7499,7 +7499,7 @@ FROM customers;`}</code>
             One person may perform multiple roles in a smaller organization, but responsibilities should still be clearly documented.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>21.4 Data Governance RACI Model</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -7520,7 +7520,7 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -7532,28 +7532,28 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Define data classification</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">A</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">R</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">C</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">C</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Build ETL pipeline</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">A</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">C</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">R</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">C</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Configure access</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">A</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">C</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">R</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">R/C</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Validate dataset quality</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">A</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">R</td>
@@ -7590,7 +7590,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 8 · Pipeline Architecture &amp; Incident Response
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -7607,7 +7607,7 @@ FROM customers;`}</code>
             A professional data engineer must know how to design a pipeline where security, privacy, governance, and compliance are incorporated into every processing stage.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.1 What is a Secure Data Pipeline?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7647,7 +7647,7 @@ FROM customers;`}</code>
             Incident detection and recovery.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.2 Example: Secure E-Commerce Data Platform</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -7675,84 +7675,84 @@ FROM customers;`}</code>
             We will design a secure cloud data engineering architecture using AWS.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.3 Complete Architecture</span>
           </h3>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">docs.aws.amazon.com</span>
-            <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/defining-bucket-names-data-lakes/sensitive-data.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/defining-bucket-names-data-lakes/sensitive-data.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 DATA SOURCES
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Customer Orders Payments Database Database Provider
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 SECURE INGESTION
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Authentication + IAM Roles
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 TLS Encryption
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AMAZON S3 RAW ZONE
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v S3 ENCRYPTION AMAZON MACIE AWS KMS Data Discovery
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AWS GLUE ETL
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v VALIDATION DATA MASKING AND QUALITY / TOKENIZATION
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 CURATED S3
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 GLUE CATALOG
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 LAKE FORMATION ACCESS CONTROL
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v ATHENA REDSHIFT
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ANALYTICS CROSS-CUTTING SECURITY: IAM · KMS · CloudTrail · Monitoring Data Governance · Retention · Auditing
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.4 Understanding the Architecture Step by Step</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 1 — Secure Data Ingestion</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7783,7 +7783,7 @@ FROM customers;`}</code>
             For example, an order ingestion process may require the order ID and purchase amount but not the customer's account password.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 2 — Data Classification</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7792,7 +7792,7 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`{
   "dataset": "customer_orders",
@@ -7807,7 +7807,7 @@ FROM customers;`}</code>
             This allows security policies to be linked with dataset metadata.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 3 — Secure Storage</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7841,7 +7841,7 @@ FROM customers;`}</code>
             Amazon Simple Storage Service
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 4 — Sensitive Data Discovery</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7860,7 +7860,7 @@ FROM customers;`}</code>
             The discovery process can identify potentially sensitive records and help the team review whether their storage location and permissions are appropriate.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 5 — Secure ETL Processing</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7894,7 +7894,7 @@ FROM customers;`}</code>
             Record processing metadata.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 6 — Data Masking and Pseudonymization</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7906,24 +7906,24 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Raw Dataset
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Customer Identification
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Pseudonymization
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Analytical Dataset
               </div>
             </div>
@@ -7932,7 +7932,7 @@ FROM customers;`}</code>
             The identity mapping should be separately protected and restricted to an appropriate service or authorized team.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 7 — Data Governance and Access Control</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7957,7 +7957,7 @@ FROM customers;`}</code>
             AWS Lake Formation supports granular permissions for governed data-lake access.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 8 — Secure Analytics</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7982,7 +7982,7 @@ FROM customers;`}</code>
             External access follows appropriate permissions.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 9 — Auditing</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7992,7 +7992,7 @@ FROM customers;`}</code>
             A centralized security team reviews important events and investigates suspicious activity.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 10 — Retention and Deletion</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8028,7 +8028,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 8 · Pipeline Architecture &amp; Incident Response
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -8039,7 +8039,7 @@ FROM customers;`}</code>
             Now let's implement selected security concepts in code.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.1 Example: Pseudonymizing Customer Identifiers with HMAC</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8051,7 +8051,7 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             A keyed HMAC provides a stronger approach when the secret key remains protected.
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`import hmac
 import hashlib
@@ -8104,7 +8104,7 @@ print(token)`}</code>
             Because the same input and key produce the same token, different datasets can be correlated. This may be desirable for controlled analytics, but it is also a privacy consideration.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.2 Example: Data Validation Before Loading</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8113,7 +8113,7 @@ print(token)`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Before loading it into the warehouse, validate the required fields.
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`import pandas as pd
 
@@ -8136,13 +8136,13 @@ def validate_customer_data(data):
             It does not prove that the email addresses are valid, that collection was lawful, or that the dataset is authorized for its intended use. Those require separate validation.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.3 Example: Column-Level Data Protection</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Suppose the organization maintains a table:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`CREATE TABLE customers (
     customer_id VARCHAR(50),
@@ -8168,7 +8168,7 @@ def validate_customer_data(data):
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Instead of giving access to the full table, expose an approved view.
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`CREATE VIEW customer_analytics AS
 SELECT
@@ -8185,13 +8185,13 @@ FROM customers;`}</code>
             A view alone does not provide security if the analyst can also query the original table directly. The underlying permissions must enforce the restriction.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.4 Example: Access Control Decision</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Consider a policy for accessing a dataset.
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`def authorize_access(department, classification, action):
     if department != "finance":
@@ -8210,7 +8210,7 @@ FROM customers;`}</code>
             Production authorization must be implemented and enforced at the data platform or trusted policy enforcement layer so that users cannot bypass the application-level check.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.5 Example: Secure Pipeline Logging</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8237,7 +8237,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 8 · Pipeline Architecture &amp; Incident Response
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -8248,14 +8248,14 @@ FROM customers;`}</code>
             Although security incidents can involve many systems, data engineers should understand the incident response lifecycle.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>24.1 What is a Data Breach?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             A personal data breach involves unauthorized or accidental access, disclosure, alteration, destruction, acquisition, or loss of access to personal information, as defined by applicable law.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8277,7 +8277,7 @@ FROM customers;`}</code>
             Accidental deletion of important personal information.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>24.2 Security Incident Response Lifecycle</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -8301,15 +8301,15 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Post-incident improvement.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">signoz.io</span>
-            <a href="https://signoz.io/guides/incident-response-cycle/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://signoz.io/guides/incident-response-cycle/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>24.3 Example: AWS S3 Customer Data Exposure</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8322,21 +8322,21 @@ FROM customers;`}</code>
             The response should include:
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 1 — Detection</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Identify the exposed bucket and affected information.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 2 — Containment</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Remove unauthorized public access and restrict access to approved identities.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 3 — Investigation</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -8358,7 +8358,7 @@ FROM customers;`}</code>
             Which identity performed the operation.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 4 — Impact Assessment</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -8377,21 +8377,21 @@ FROM customers;`}</code>
             Whether a processor or external party was involved.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 5 — Notification Assessment</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The legal, privacy, and security teams determine applicable breach notification obligations and timing.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 6 — Recovery</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Restore secure configurations and verify that the systems operate correctly.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 7 — Lessons Learned</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -8416,13 +8416,13 @@ FROM customers;`}</code>
             Periodic access reviews.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>24.4 Incident Response Metrics</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Organizations may monitor:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -8431,19 +8431,19 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">MTTD</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Mean Time to Detect</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">MTTA</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Mean Time to Acknowledge</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">MTTC</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Mean Time to Contain</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">MTTR</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Mean Time to Recover or Resolve</td>
                 </tr>
@@ -8462,7 +8462,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 9 · Production Capstone &amp; Exercises
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -8470,7 +8470,7 @@ FROM customers;`}</code>
             </h2>
           </div>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Major Capstone Project</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8480,14 +8480,14 @@ FROM customers;`}</code>
             This project combines the concepts from Modules 18, 19, and 20.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.1 Project Objective</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Build a secure e-commerce data lake on AWS that collects, processes, stores, and analyzes customer and transaction information while implementing privacy and governance controls.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Business requirements</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -8530,69 +8530,69 @@ FROM customers;`}</code>
             Support security incident investigation.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.2 Project Architecture</span>
           </h3>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Security Architecture & Pipeline Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Security Architecture & Pipeline Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 DATA SOURCES
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Customers Orders Products
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 SECURE INGESTION
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 IAM + TLS
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AMAZON S3 RAW ZONE
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v AWS KMS AMAZON MACIE Encryption Sensitive Data Discovery
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AWS GLUE ETL PROCESSING
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v DATA QUALITY PSEUDONYMIZATION VALIDATION / MASKING
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AMAZON S3 CURATED ZONE
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 GLUE CATALOG
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 LAKE FORMATION ACCESS CONTROL
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v ATHENA REDSHIFT
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 BUSINESS ANALYTICS SECURITY AND GOVERNANCE IAM · KMS · CloudTrail · Macie Classification · Ownership Retention · Access Auditing
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.3 Step 1 — Prepare Sample Data</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8617,13 +8617,13 @@ FROM customers;`}</code>
             product_id,product_name,category,price P001,Laptop,Electronics,50000 P002,Phone,Electronics,25000 P003,Chair,Furniture,5000
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.4 Step 2 — Classify the Datasets</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Create a classification document.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -8634,19 +8634,19 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Customers</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Confidential</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Yes</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Restricted team</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Orders</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Confidential</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Potentially</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Approved analysts and systems</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Products</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Internal/Public depending on release</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">No</td>
@@ -8656,7 +8656,7 @@ FROM customers;`}</code>
             </table>
           </div>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Document:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8678,14 +8678,14 @@ FROM customers;`}</code>
             Sharing restrictions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.5 Step 3 — Create Secure S3 Storage</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Create:</span>
           </h4>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`secure-ecommerce-data-lake/ raw/ customers/ orders/ products/ trusted/ customers/ orders/ products/ curated/ customer_analytics/ sales_analytics/`}</code>
             </pre>
@@ -8715,7 +8715,7 @@ FROM customers;`}</code>
             Audit logging.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.6 Step 4 — Configure IAM Roles</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8764,7 +8764,7 @@ FROM customers;`}</code>
             Do not assign administrator permissions simply to make the project work.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.7 Step 5 — Implement Encryption</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8795,7 +8795,7 @@ FROM customers;`}</code>
             Test the full workflow to ensure authorized services can decrypt the objects they need.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.8 Step 6 — Detect Sensitive Information</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8823,7 +8823,7 @@ FROM customers;`}</code>
             Update dataset classifications and access policies when necessary.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.9 Step 7 — Implement Data Masking</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8832,7 +8832,7 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -8842,12 +8842,12 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">City</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">C001</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Rahul</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">r****@example.com</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Pune</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">C002</td>
@@ -8880,7 +8880,7 @@ FROM customers;`}</code>
             Only authorized systems should access complete customer information.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.10 Step 8 — Build Glue ETL</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -8908,7 +8908,7 @@ FROM customers;`}</code>
             Registers or updates metadata.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.11 Step 9 — Configure Access Governance</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8933,7 +8933,7 @@ FROM customers;`}</code>
             Validate that unauthorized access attempts fail.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.12 Step 10 — Configure Access Auditing</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8964,7 +8964,7 @@ FROM customers;`}</code>
             Ensure the audit system is separately protected.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.13 Step 11 — Implement Retention and Deletion</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -8998,7 +8998,7 @@ FROM customers;`}</code>
             Document any legally required retention exceptions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.14 Step 12 — Implement Monitoring</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -9029,13 +9029,13 @@ FROM customers;`}</code>
             Retention and deletion execution.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>25.15 Final Project Deliverables</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Your capstone should contain:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -9044,51 +9044,51 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Architecture diagram</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Complete security architecture</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">S3 data lake</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Organized and protected storage</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Classification register</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Dataset sensitivity</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">IAM configuration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Access permissions</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">KMS configuration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Encryption controls</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Glue ETL jobs</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Processing and masking</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data Catalog</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Dataset metadata</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Governance policy</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Ownership and access</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Audit records</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Access traceability</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Retention policy</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data lifecycle</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Deletion workflow</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Controlled erasure</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Incident procedure</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Security response</td>
                 </tr>
@@ -9107,7 +9107,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 9 · Production Capstone &amp; Exercises
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -9118,7 +9118,7 @@ FROM customers;`}</code>
             Once you have completed the core practical work, study these additional areas.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>26.1 Threat Modeling</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -9151,7 +9151,7 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             A commonly used approach is STRIDE:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -9161,32 +9161,32 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Spoofing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Pretending to be another identity</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Stolen service credentials</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Tampering</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Unauthorized modification</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Changing transaction records</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Repudiation</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Denying an action</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Missing audit evidence</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Information Disclosure</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Exposing confidential data</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Public S3 bucket</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Denial of Service</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Making services unavailable</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Overwhelming ingestion system</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Elevation of Privilege</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Obtaining excessive permissions</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Compromised IAM role</td>
@@ -9198,14 +9198,14 @@ FROM customers;`}</code>
             Threat modeling helps engineers translate security risks into practical controls.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>26.2 Data Leakage Prevention (DLP)</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             DLP involves technologies and policies that identify and prevent unauthorized disclosure of sensitive information.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -9227,7 +9227,7 @@ FROM customers;`}</code>
             Examples of relevant technologies include Microsoft Purview and supported cloud data protection tools.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>26.3 Data Residency and Data Sovereignty</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -9252,14 +9252,14 @@ FROM customers;`}</code>
             Do not assume that every country requires all personal information to remain within its borders, or that selecting a local region automatically establishes compliance.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>26.4 Third-Party Risk Management</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Organizations frequently rely on external data processors and vendors.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -9308,14 +9308,14 @@ FROM customers;`}</code>
             Can the vendor use subcontractors?
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>26.5 Insider Threat Management</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             An insider threat may involve an employee, contractor, or other authorized individual misusing access.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -9355,7 +9355,7 @@ FROM customers;`}</code>
             Employee security awareness.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>26.6 Secure AI and Machine Learning Data Governance</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -9406,7 +9406,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 9 · Production Capstone &amp; Exercises
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -9668,7 +9668,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 9 · Production Capstone &amp; Exercises
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -9678,7 +9678,7 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Complete these assignments to develop implementation skills.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -9688,102 +9688,102 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">1</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Classify an e-commerce dataset</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data classification register</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">2</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Identify PII and indirect identifiers</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Sensitive information inventory</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">3</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Create an authentication and authorization model</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Identity access design</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">4</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Implement an RBAC permission matrix</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Role-based access system</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">5</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Design ABAC policies</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Attribute-based access model</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">6</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Implement least-privilege IAM policies</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Restricted AWS access</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">7</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Enable encryption on S3 data</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Protected data storage</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">8</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Configure AWS KMS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Key-management implementation</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">9</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Retrieve credentials through Secrets Manager</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Secure application authentication</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">10</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Implement static and dynamic masking</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Protected analytical datasets</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">11</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Implement pseudonymization using HMAC or tokenization</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Privacy-preserving identifiers</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">12</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Compare anonymization techniques</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Re-identification risk report</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">13</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Design a secure external data-sharing process</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Controlled sharing architecture</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">14</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Configure CloudTrail auditing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Access audit records</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">15</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Design a data retention policy</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Retention matrix</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">16</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Implement a customer deletion workflow</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Controlled erasure process</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">17</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Conduct a Privacy Impact Assessment</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Privacy risk report</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">18</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Compare DPDP, GDPR, and CCPA</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Regulatory comparison document</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">19</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Create a data governance framework</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Ownership and stewardship model</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">20</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Design a secure end-to-end data pipeline</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Production security architecture</td>
@@ -9797,7 +9797,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 9 · Production Capstone &amp; Exercises
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -9813,9 +9813,9 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Security controls, privacy engineering, cybersecurity frameworks, and Zero Trust.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">NIST Cybersecurity Resources</span>
-            <a href="https://www.nist.gov/cybersecurity?utm_source=chatgpt.com)[Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.nist.gov/cybersecurity?utm_source=chatgpt.com)[Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -9826,9 +9826,9 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Study the DPDP Act and Rules, official notifications, and implementation guidance.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">Ministry of Electronics and Information Technology</span>
-            <a href="https://www.meity.gov.in/?utm_source=chatgpt.com)[India Code — Official Legislation](https://www.indiacode.nic.in/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.meity.gov.in/?utm_source=chatgpt.com)[India Code — Official Legislation](https://www.indiacode.nic.in/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -9839,9 +9839,9 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Learn IAM, KMS, S3 security, Macie, Lake Formation, CloudTrail, and security architecture.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">AWS Security Documentation</span>
-            <a href="https://docs.aws.amazon.com/security/?utm_source=chatgpt.com)[S3 Security Best Practices](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.aws.amazon.com/security/?utm_source=chatgpt.com)[S3 Security Best Practices](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -9852,9 +9852,9 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Study GDPR principles, data protection, personal information rights, and international transfers.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">European Data Protection Resources</span>
-            <a href="https://commission.europa.eu/law/law-topic/data-protection_en?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://commission.europa.eu/law/law-topic/data-protection_en?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -9865,9 +9865,9 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Learn international information security and privacy management standards.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">ISO/IEC 27001:2022</span>
-            <a href="https://www.iso.org/standard/27001?utm_source=chatgpt.com)[ISO/IEC 27701:2025](https://committee.iso.org/standard/27701?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.iso.org/standard/27001?utm_source=chatgpt.com)[ISO/IEC 27701:2025](https://committee.iso.org/standard/27701?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -9878,9 +9878,9 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Learn CCPA requirements and regulatory updates.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">CCPA Regulations</span>
-            <a href="https://cppa.ca.gov/regulations/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://cppa.ca.gov/regulations/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -9891,9 +9891,9 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Learn HIPAA Privacy and Security Rules.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">HIPAA Security Rule</span>
-            <a href="https://www.hhs.gov/hipaa/for-professionals/security/index.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.hhs.gov/hipaa/for-professionals/security/index.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -9904,7 +9904,7 @@ FROM customers;`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 9 · Production Capstone &amp; Exercises
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -9914,7 +9914,7 @@ FROM customers;`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             By completing Module 20, you should understand how to protect information and manage privacy throughout an enterprise data engineering platform.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -9923,79 +9923,79 @@ FROM customers;`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data security</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Understand confidentiality, integrity, and availability</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Security architecture</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Design defense-in-depth and Zero Trust systems</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data classification</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Assign sensitivity levels to datasets</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">PII</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Identify direct and indirect personal identifiers</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Authentication</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Verify users and services</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Authorization</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Control access to data</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">RBAC</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Design role-based permissions</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ABAC</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Apply attribute-based policies</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Least privilege</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Restrict unnecessary permissions</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Encryption</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Protect data at rest and in transit</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Key management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Manage keys, rotation, and permissions</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Secrets management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Protect credentials and API keys</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data masking</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Hide sensitive fields</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Anonymization</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Reduce or remove identification risk</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Pseudonymization</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Replace direct identifiers</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Secure sharing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Share information under controlled policies</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Access auditing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Track and investigate access</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Retention and deletion</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Manage the data lifecycle</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Privacy engineering</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Build privacy into system architecture</td>
                 </tr>

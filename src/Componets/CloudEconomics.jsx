@@ -247,12 +247,9 @@ export default function CloudEconomics() {
     return <ModuleErrorState track="cloud" currentModuleId="economics" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-orange-500/20 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-[#111111] selection:text-[#111111]">
       {/* AMBIENT BACKGROUND GLOWS */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-orange-400/10 blur-3xl" />
-        <div className="absolute top-1/3 -left-40 w-96 h-96 rounded-full bg-amber-400/10 blur-3xl" />
-        <div className="absolute -bottom-40 right-1/4 w-96 h-96 rounded-full bg-orange-300/10 blur-3xl" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
@@ -263,10 +260,9 @@ return (
         />
 
         {/* HERO HEADER */}
-        <div className="relative mb-10 overflow-hidden rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl">
-          <div className="absolute -right-20 -bottom-20 h-80 w-80 rounded-full bg-gradient-to-br from-orange-500/20 via-amber-500/10 to-transparent blur-3xl pointer-events-none" />
+        <div className="relative mb-10 overflow-hidden rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white">
           <div className="relative z-10 max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-orange-400 mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#111111] bg-[#111111] px-3.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-4">
               <DollarSign size={13} />
               <span>Cloud Economics & FinOps</span>
             </div>
@@ -275,23 +271,23 @@ return (
             </h1>
             <p className="mt-4 text-base md:text-lg leading-relaxed text-neutral-300">
               Cloud architecture becomes a business system. Stop asking <span className="text-neutral-400 line-through">"How do I minimize the monthly bill?"</span> and start asking:{" "}
-              <span className="text-orange-400 font-semibold">
+              <span className="text-[#C2410C] font-semibold">
                 "What does each unit of capability cost, and is the business getting enough value from it?"
               </span>{" "}
               Grounded in the FinOps Foundation Framework, Hybrid Compute Portfolios, Commitment Management, Spot Economics, Storage Lifecycles, and Unit Economics.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-mono text-neutral-400">
-              <span className="flex items-center gap-1.5 text-orange-400 font-bold">
+              <span className="flex items-center gap-1.5 text-[#C2410C] font-bold">
                 <Check size={14} /> FinOps Inform-Optimize-Operate
               </span>
-              <span className="flex items-center gap-1.5 text-orange-400 font-bold">
+              <span className="flex items-center gap-1.5 text-[#C2410C] font-bold">
                 <Check size={14} /> Savings Plans & CUDs
               </span>
-              <span className="flex items-center gap-1.5 text-orange-400 font-bold">
+              <span className="flex items-center gap-1.5 text-[#C2410C] font-bold">
                 <Check size={14} /> Unit Economics ($/Order)
               </span>
-              <span className="flex items-center gap-1.5 text-orange-400 font-bold">
+              <span className="flex items-center gap-1.5 text-[#C2410C] font-bold">
                 <Check size={14} /> FOCUS Open Billing Schema
               </span>
             </div>
@@ -302,7 +298,7 @@ return (
         <div className="grid gap-8 lg:grid-cols-12 mb-16">
           {/* TOPIC SELECTOR (COL-4) */}
           <div className="lg:col-span-4 space-y-3">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
               <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#6B6B6B] mb-4 px-2">
                 FinOps Syllabus • 12 Topics
               </h3>
@@ -311,17 +307,17 @@ return (
                   <button
                     key={t.id}
                     onClick={() => setSelectedTopic(idx)}
-                    className={`w-full text-left rounded-2xl px-4 py-3 text-xs transition flex flex-col gap-1 ${
+                    className={`w-full text-left rounded-xl px-4 py-3 text-xs transition flex flex-col gap-1 ${
                       selectedTopic === idx
-                        ? "bg-[#111111] text-white font-bold shadow-md shadow-black/10"
+                        ? "bg-[#111111] text-white font-bold shadow-black/10"
                         : "text-[#555555] hover:bg-[#f2efe9] font-medium"
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className={`font-mono text-[10px] uppercase tracking-wider ${selectedTopic === idx ? "text-orange-400" : "text-neutral-400"}`}>
+                      <span className={`font-mono text-[10px] uppercase tracking-wider ${selectedTopic === idx ? "text-[#C2410C]" : "text-neutral-400"}`}>
                         Topic {t.id} • {t.week}
                       </span>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${selectedTopic === idx ? "bg-[#262626] text-orange-300" : "bg-[#F4F4F5] text-[#555555]"}`}>
+                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${selectedTopic === idx ? "bg-[#262626] text-[#6B6B6B]" : "bg-[#F4F4F5] text-[#555555]"}`}>
                         {t.badge}
                       </span>
                     </div>
@@ -332,8 +328,8 @@ return (
             </div>
 
             {/* CURRICULUM ROADMAP BADGE */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs text-center">
-              <span className="inline-block rounded-full bg-orange-100 text-orange-700 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider mb-2">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 text-center">
+              <span className="inline-block rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider mb-2">
                 Cloud Architecture Track
               </span>
               <h4 className="text-sm font-bold text-[#111111]">Curriculum Milestone</h4>
@@ -342,7 +338,7 @@ return (
               </p>
               <button
                 onClick={() => navigate("/learning")}
-                className="w-full rounded-xl bg-orange-500 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-orange-600 transition"
+                className="w-full rounded-xl bg-[#111111] py-2.5 text-xs font-bold text-white hover:bg-[#111111] transition"
               >
                 Curriculum Overview
               </button>
@@ -351,11 +347,11 @@ return (
 
           {/* MAIN TOPIC CONTENT (COL-8) */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10">
               {/* TOPIC HEADER */}
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     {currentTopic.week} • {currentTopic.badge}
                   </span>
                   <h2 className="text-2xl font-black text-[#111111] mt-1">{currentTopic.title}</h2>
@@ -387,7 +383,7 @@ return (
                 <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-400 mb-2">
                   Theoretical Foundations & Financial Engineering Rationale
                 </h4>
-                <p className="text-sm leading-relaxed text-[#555555] bg-[#FAFAFA]/70 p-5 rounded-2xl border border-[#E5E5E5]/60">
+                <p className="text-sm leading-relaxed text-[#555555] bg-[#FAFAFA]/70 p-5 rounded-xl border border-[#E5E5E5]/60">
                   {currentTopic.theory}
                 </p>
               </div>
@@ -400,7 +396,7 @@ return (
                   </h4>
                   <span className="font-mono text-[10px] text-neutral-400">ASCII Economics Blueprint</span>
                 </div>
-                <pre className="overflow-x-auto rounded-2xl bg-[#111111] p-5 font-mono text-xs leading-relaxed text-neutral-200 shadow-inner">
+                <pre className="overflow-x-auto rounded-xl bg-[#111111] p-5 font-mono text-xs leading-relaxed text-neutral-200">
                   {currentTopic.diagram}
                 </pre>
               </div>
@@ -414,9 +410,9 @@ return (
                   {currentTopic.keyTakeaways.map((takeaway, i) => (
                     <div
                       key={i}
-                      className="flex items-start gap-3 rounded-2xl border border-[#E5E5E5] bg-[#faf8f5] p-3.5 text-xs text-[#555555] font-medium leading-snug"
+                      className="flex items-start gap-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f5] p-3.5 text-xs text-[#555555] font-medium leading-snug"
                     >
-                      <CheckCircle2 size={16} className="text-orange-500 shrink-0 mt-0.5" />
+                      <CheckCircle2 size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                       <span>{takeaway}</span>
                     </div>
                   ))}
@@ -431,13 +427,13 @@ return (
                   </h4>
                   <button
                     onClick={() => copyCode(currentTopic.codeExample, currentTopic.id)}
-                    className="flex items-center gap-1.5 text-xs font-mono font-bold text-orange-600 hover:text-orange-700"
+                    className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#C2410C] hover:text-[#C2410C]"
                   >
                     <Copy size={13} />
                     <span>{copiedCodeId === currentTopic.id ? "Copied!" : "Copy Snippet"}</span>
                   </button>
                 </div>
-                <pre className="overflow-x-auto rounded-2xl bg-[#1c1c1f] p-4 font-mono text-xs text-orange-300/90 shadow-inner border border-[#111111]">
+                <pre className="overflow-x-auto rounded-xl bg-[#1c1c1f] p-4 font-mono text-xs text-orange-300/90 border border-[#111111]">
                   {currentTopic.codeExample}
                 </pre>
               </div>
@@ -448,9 +444,9 @@ return (
         {/* -------------------------------------------------------------------------- */}
         {/* INTERACTIVE LAB 1: FINOPS UNIT ECONOMICS & HYBRID FLEET PORTFOLIO SIMULATOR */}
         {/* -------------------------------------------------------------------------- */}
-        <div className="mb-16 rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs">
+        <div className="mb-16 rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10">
           <div className="flex items-center gap-2 mb-2">
-            <span className="rounded-md bg-orange-100 px-2.5 py-1 font-mono text-xs font-bold text-orange-700 uppercase">
+            <span className="rounded-md bg-[#F4F4F5] px-2.5 py-1 font-mono text-xs font-bold text-[#555555] uppercase">
               Interactive Lab 1
             </span>
             <span className="font-mono text-xs text-neutral-400">Hybrid Fleet & Unit Economics Simulator</span>
@@ -464,7 +460,7 @@ return (
 
           <div className="mt-8 grid gap-8 lg:grid-cols-12">
             {/* CONTROLS (COL-5) */}
-            <div className="lg:col-span-5 space-y-5 bg-[#faf8f5] p-6 rounded-2xl border border-[#E5E5E5]">
+            <div className="lg:col-span-5 space-y-5 bg-[#faf8f5] p-6 rounded-xl border border-[#E5E5E5]">
               <div>
                 <label className="block text-xs font-mono font-bold uppercase text-[#555555] mb-1.5">
                   1. Workload Traffic Profile
@@ -481,8 +477,8 @@ return (
                       onClick={() => setWorkloadShape(item.id)}
                       className={`rounded-xl py-2 text-xs font-bold border transition text-center ${
                         workloadShape === item.id
-                          ? "bg-[#111111] text-white border-[#111111] shadow-xs"
-                          : "bg-white text-[#555555] border-[#E5E5E5] hover:border-orange-300"
+                          ? "bg-[#111111] text-white border-[#111111]"
+                          : "bg-white text-[#555555] border-[#E5E5E5] hover:border-[#D4D4D8]"
                       }`}
                     >
                       {item.label}
@@ -494,7 +490,7 @@ return (
               <div>
                 <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-1.5">
                   <span>BASELINE VCPU:</span>
-                  <span className="text-orange-600">{baselineVcpu} vCPUs</span>
+                  <span className="text-[#C2410C]">{baselineVcpu} vCPUs</span>
                 </div>
                 <input
                   type="range"
@@ -503,14 +499,14 @@ return (
                   step={50}
                   value={baselineVcpu}
                   onChange={(e) => setBaselineVcpu(Number(e.target.value))}
-                  className="w-full accent-orange-500"
+                  className="w-full accent-[#111111]"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-1.5">
                   <span>PEAK TRAFFIC VCPU:</span>
-                  <span className="text-orange-600">{peakVcpu} vCPUs</span>
+                  <span className="text-[#C2410C]">{peakVcpu} vCPUs</span>
                 </div>
                 <input
                   type="range"
@@ -519,7 +515,7 @@ return (
                   step={100}
                   value={peakVcpu}
                   onChange={(e) => setPeakVcpu(Number(e.target.value))}
-                  className="w-full accent-orange-500"
+                  className="w-full accent-[#111111]"
                 />
               </div>
 
@@ -560,7 +556,7 @@ return (
               <div>
                 <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-1.5">
                   <span>MONTHLY BUSINESS VOLUME:</span>
-                  <span className="text-orange-600">{(monthlyOrders / 1000000).toFixed(1)}M Orders</span>
+                  <span className="text-[#C2410C]">{(monthlyOrders / 1000000).toFixed(1)}M Orders</span>
                 </div>
                 <input
                   type="range"
@@ -569,7 +565,7 @@ return (
                   step={250000}
                   value={monthlyOrders}
                   onChange={(e) => setMonthlyOrders(Number(e.target.value))}
-                  className="w-full accent-orange-500"
+                  className="w-full accent-[#111111]"
                 />
               </div>
             </div>
@@ -577,10 +573,10 @@ return (
             {/* RESULTS & UNIT METRICS (COL-7) */}
             <div className="lg:col-span-7 space-y-6">
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#111111] p-5 text-white">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-5 text-white">
                   <span className="font-mono text-xs text-neutral-400 uppercase">Unit Cost Per Order</span>
                   <div className="mt-2 flex items-baseline gap-1">
-                    <span className="text-3xl font-black text-orange-400">
+                    <span className="text-3xl font-black text-[#C2410C]">
                       ${fleetCalculations.costPerOrder}
                     </span>
                     <span className="text-xs text-neutral-400">/ order</span>
@@ -590,7 +586,7 @@ return (
                   </span>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#111111] p-5 text-white">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-5 text-white">
                   <span className="font-mono text-xs text-neutral-400 uppercase">Total Monthly Spend</span>
                   <div className="mt-2 flex items-baseline gap-1">
                     <span className="text-3xl font-black text-white">
@@ -605,7 +601,7 @@ return (
               </div>
 
               {/* FLEET ALLOCATION VISUAL BAR */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f5] p-5 space-y-3">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f5] p-5 space-y-3">
                 <div className="flex justify-between text-xs font-mono font-bold text-[#555555]">
                   <span>HYBRID FLEET PORTFOLIO MIX:</span>
                   <span className="text-[#6B6B6B]">
@@ -625,7 +621,7 @@ return (
               </div>
 
               {/* RISK & EFFICIENCY AUDIT */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f5] p-5 space-y-3">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f5] p-5 space-y-3">
                 <div className="flex items-center justify-between pb-2 border-b border-[#E5E5E5]">
                   <span className="font-mono text-xs font-bold text-[#555555] uppercase">Commitment Utilization</span>
                   <span className={`font-mono text-xs font-bold ${
@@ -646,16 +642,16 @@ return (
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-bold text-[#555555] uppercase">Fleet Resilience Rating</span>
-                  <span className="font-mono text-xs font-bold text-orange-600">{fleetCalculations.resilienceRating}</span>
+                  <span className="font-mono text-xs font-bold text-[#C2410C]">{fleetCalculations.resilienceRating}</span>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-orange-200 bg-orange-50/70 p-5">
-                <h4 className="font-mono text-xs font-bold text-orange-900 uppercase flex items-center gap-1.5 mb-1">
-                  <Lightbulb size={16} className="text-orange-600" />
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5">
+                <h4 className="font-mono text-xs font-bold text-[#111111] uppercase flex items-center gap-1.5 mb-1">
+                  <Lightbulb size={16} className="text-[#C2410C]" />
                   <span>FinOps Golden Rule for Commitments</span>
                 </h4>
-                <p className="text-xs text-orange-950 leading-relaxed">
+                <p className="text-xs text-[#111111] leading-relaxed">
                   Notice how sizing commitments to 60% of baseline keeps commitment utilization near 100% with zero wasted spend. The volatile peak demand is safely absorbed by elastic On-Demand autoscaling and interruptible Spot batches.
                 </p>
               </div>
@@ -666,9 +662,9 @@ return (
         {/* -------------------------------------------------------------------------- */}
         {/* INTERACTIVE LAB 2: STORAGE LIFECYCLE & RETRIEVAL TCO CALCULATOR             */}
         {/* -------------------------------------------------------------------------- */}
-        <div className="mb-16 rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs">
+        <div className="mb-16 rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10">
           <div className="flex items-center gap-2 mb-2">
-            <span className="rounded-md bg-orange-100 px-2.5 py-1 font-mono text-xs font-bold text-orange-700 uppercase">
+            <span className="rounded-md bg-[#F4F4F5] px-2.5 py-1 font-mono text-xs font-bold text-[#555555] uppercase">
               Interactive Lab 2
             </span>
             <span className="font-mono text-xs text-neutral-400">Storage TCO & Retrieval Penalty Simulator</span>
@@ -682,7 +678,7 @@ return (
 
           <div className="mt-8 grid gap-8 lg:grid-cols-12">
             {/* CONTROLS (COL-5) */}
-            <div className="lg:col-span-5 space-y-5 bg-[#faf8f5] p-6 rounded-2xl border border-[#E5E5E5]">
+            <div className="lg:col-span-5 space-y-5 bg-[#faf8f5] p-6 rounded-xl border border-[#E5E5E5]">
               <div>
                 <label className="block text-xs font-mono font-bold uppercase text-[#555555] mb-1.5">
                   Storage Management Strategy
@@ -692,7 +688,7 @@ return (
                     onClick={() => setStorageStrategy("hot-only")}
                     className={`rounded-xl py-2 text-xs font-bold border transition ${
                       storageStrategy === "hot-only"
-                        ? "bg-[#111111] text-white border-[#111111] shadow-xs"
+                        ? "bg-[#111111] text-white border-[#111111]"
                         : "bg-white text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
@@ -702,7 +698,7 @@ return (
                     onClick={() => setStorageStrategy("lifecycle-automated")}
                     className={`rounded-xl py-2 text-xs font-bold border transition ${
                       storageStrategy === "lifecycle-automated"
-                        ? "bg-emerald-700 text-white border-emerald-700 shadow-xs"
+                        ? "bg-emerald-700 text-white border-emerald-700"
                         : "bg-white text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
@@ -714,7 +710,7 @@ return (
               <div>
                 <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-1.5">
                   <span>TOTAL DATASET SIZE:</span>
-                  <span className="text-orange-600">{datasetSizeTb} TB</span>
+                  <span className="text-[#C2410C]">{datasetSizeTb} TB</span>
                 </div>
                 <input
                   type="range"
@@ -723,7 +719,7 @@ return (
                   step={10}
                   value={datasetSizeTb}
                   onChange={(e) => setDatasetSizeTb(Number(e.target.value))}
-                  className="w-full accent-orange-500"
+                  className="w-full accent-[#111111]"
                 />
                 <span className="text-[10px] text-neutral-400 font-mono">10 TB to 1,000 TB (1 Petabyte)</span>
               </div>
@@ -731,7 +727,7 @@ return (
               <div>
                 <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-1.5">
                   <span>MONTHLY RETRIEVAL FREQUENCY:</span>
-                  <span className={retrievalPercent > 15 ? "text-rose-600 font-black" : "text-orange-600"}>
+                  <span className={retrievalPercent > 15 ? "text-rose-600 font-black" : "text-[#C2410C]"}>
                     {retrievalPercent}% of Data
                   </span>
                 </div>
@@ -742,7 +738,7 @@ return (
                   step={1}
                   value={retrievalPercent}
                   onChange={(e) => setRetrievalPercent(Number(e.target.value))}
-                  className="w-full accent-orange-500"
+                  className="w-full accent-[#111111]"
                 />
                 <span className="text-[10px] text-neutral-400 font-mono">Simulates active queries against historical data</span>
               </div>
@@ -751,10 +747,10 @@ return (
             {/* FINANCIAL TELEMETRY (COL-7) */}
             <div className="lg:col-span-7 space-y-6">
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#111111] p-5 text-white">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-5 text-white">
                   <span className="font-mono text-xs text-neutral-400 uppercase">Monthly Storage Spend</span>
                   <div className="mt-2 flex items-baseline gap-1">
-                    <span className="text-3xl font-black text-orange-400">
+                    <span className="text-3xl font-black text-[#C2410C]">
                       ${storageCalculations.totalMonthlyStorageCost.toLocaleString()}
                     </span>
                     <span className="text-xs text-neutral-400">/ mo</span>
@@ -764,7 +760,7 @@ return (
                   </span>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#111111] p-5 text-white">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-5 text-white">
                   <span className="font-mono text-xs text-neutral-400 uppercase">Annual Net Savings</span>
                   <div className="mt-2 flex items-baseline gap-1">
                     <span className="text-3xl font-black text-emerald-400">
@@ -779,7 +775,7 @@ return (
               </div>
 
               {/* STRATEGY NOTE & RETRIEVAL TRAP ALERT */}
-              <div className={`rounded-2xl border p-5 ${
+              <div className={`rounded-xl border p-5 ${
                 storageCalculations.retrievalWarning
                   ? "border-rose-300 bg-rose-50/80 text-rose-950"
                   : "border-[#E5E5E5] bg-[#faf8f5] text-[#111111]"
@@ -795,12 +791,12 @@ return (
                 <p className="text-xs leading-relaxed">{storageCalculations.strategyNote}</p>
               </div>
 
-              <div className="rounded-2xl border border-orange-200 bg-orange-50/70 p-5">
-                <h4 className="font-mono text-xs font-bold text-orange-900 uppercase flex items-center gap-1.5 mb-1">
-                  <Lightbulb size={16} className="text-orange-600" />
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5">
+                <h4 className="font-mono text-xs font-bold text-[#111111] uppercase flex items-center gap-1.5 mb-1">
+                  <Lightbulb size={16} className="text-[#C2410C]" />
                   <span>The Retrieval Fee Invariant</span>
                 </h4>
-                <p className="text-xs text-orange-950 leading-relaxed">
+                <p className="text-xs text-[#111111] leading-relaxed">
                   Notice that as retrieval frequency climbs above 15%, cold retrieval fees ($0.01–$0.02/GB) rapidly eat away at at-rest savings. Archive tiers belong exclusively to true compliance data that is almost never read.
                 </p>
               </div>
@@ -811,11 +807,11 @@ return (
         {/* -------------------------------------------------------------------------- */}
         {/* INTERACTIVE LAB 3: CLOUD ECONOMICS GAMEDAY SIMULATOR (5 FAILURE GAMES)     */}
         {/* -------------------------------------------------------------------------- */}
-        <div className="mb-16 rounded-xl border border-[#27272a] bg-[#111111] p-6 md:p-10 text-white shadow-xl">
+        <div className="mb-16 rounded-xl border border-[#27272a] bg-[#111111] p-6 md:p-10 text-white">
           <div className="flex items-center justify-between pb-4 border-b border-[#111111]">
             <div>
               <div className="flex items-center gap-2">
-                <span className="rounded-md bg-orange-500/20 border border-orange-500/30 px-2.5 py-1 font-mono text-xs font-bold text-orange-400 uppercase">
+                <span className="rounded-md bg-[#111111] border border-[#111111] px-2.5 py-1 font-mono text-xs font-bold text-[#C2410C] uppercase">
                   Interactive Lab 3
                 </span>
                 <span className="font-mono text-xs text-neutral-400">FinOps Crisis Drills</span>
@@ -829,7 +825,7 @@ return (
             </div>
             <div className="text-right">
               <span className="font-mono text-xs text-neutral-400">Current Score</span>
-              <div className="text-2xl font-black text-orange-400">{gameScore} / 5</div>
+              <div className="text-2xl font-black text-[#C2410C]">{gameScore} / 5</div>
             </div>
           </div>
 
@@ -849,7 +845,7 @@ return (
                     }}
                     className={`w-full text-left rounded-xl px-3.5 py-2.5 text-xs font-bold transition flex items-center justify-between ${
                       gameScenarioIndex === idx
-                        ? "bg-orange-500 text-white shadow-sm"
+                        ? "bg-[#111111] text-white"
                         : "bg-[#111111]/80 text-neutral-300 hover:bg-[#262626]"
                     }`}
                   >
@@ -866,8 +862,8 @@ return (
 
             {/* SCENARIO DETAILS & CHOICES (COL-8) */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-2xl border border-[#111111] bg-[#111111]/90 p-6">
-                <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
+              <div className="rounded-xl border border-[#111111] bg-[#111111]/90 p-6">
+                <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Scenario {gameScenarioIndex + 1} of 5
                 </span>
                 <h4 className="text-xl font-black text-white mt-1">
@@ -896,7 +892,7 @@ return (
                           ? opt.correct
                             ? "bg-emerald-950/80 border-emerald-500 text-emerald-200"
                             : "bg-rose-950/80 border-rose-500 text-rose-200"
-                          : "bg-[#111111] border-[#111111] text-neutral-300 hover:border-orange-500/50"
+                          : "bg-[#111111] border-[#111111] text-neutral-300 hover:border-[#111111]/50"
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -923,9 +919,9 @@ return (
         {/* -------------------------------------------------------------------------- */}
         {/* SECTION 4: WEEK 22 MASTERY TEST & ARCHITECTURAL SELF-ASSESSMENT             */}
         {/* -------------------------------------------------------------------------- */}
-        <div className="mb-16 rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs">
+        <div className="mb-16 rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10">
           <div className="flex items-center gap-2 mb-2">
-            <span className="rounded-md bg-orange-100 px-2.5 py-1 font-mono text-xs font-bold text-orange-700 uppercase">
+            <span className="rounded-md bg-[#F4F4F5] px-2.5 py-1 font-mono text-xs font-bold text-[#555555] uppercase">
               Mastery Verification
             </span>
             <span className="font-mono text-xs text-neutral-400">Section 102 Questions</span>
@@ -943,21 +939,21 @@ return (
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f5] overflow-hidden transition"
+                  className="rounded-xl border border-[#E5E5E5] bg-[#faf8f5] overflow-hidden transition"
                 >
                   <button
                     onClick={() => setOpenMasteryIndex(isOpen ? null : idx)}
-                    className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#111111] hover:text-orange-600"
+                    className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#111111] hover:text-[#C2410C]"
                   >
                     <span className="flex items-center gap-3">
-                      <span className="font-mono text-xs text-orange-600">Q{idx + 1}.</span>
+                      <span className="font-mono text-xs text-[#C2410C]">Q{idx + 1}.</span>
                       <span>{mq.q}</span>
                     </span>
                     {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                   </button>
                   <AccordionPanel isOpen={Boolean(isOpen)}>
                     <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#555555] leading-relaxed border-t border-[#E5E5E5]/60 bg-white">
-                      <span className="font-mono text-[10px] font-bold uppercase text-orange-600 block mb-1">
+                      <span className="font-mono text-[10px] font-bold uppercase text-[#C2410C] block mb-1">
                         Architectural Answer & Deep Explanation:
                       </span>
                       {mq.a}
@@ -970,9 +966,9 @@ return (
         </div>
 
         {/* BOTTOM CURRICULUM FOOTER */}
-        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
-            <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
+            <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
               Cloud Architecture Track
             </span>
             <h3 className="text-2xl font-black text-white mt-1">
@@ -991,7 +987,7 @@ return (
             </button>
             <button
               onClick={() => navigate("/learning/cloud/advanced")}
-              className="rounded-xl bg-orange-500 px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-orange-600 transition"
+              className="rounded-xl bg-[#111111] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#111111] transition"
             >
               Next: Module 13 — Advanced Cloud Systems →
             </button>

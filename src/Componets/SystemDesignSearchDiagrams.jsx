@@ -113,11 +113,11 @@ export function InvertedIndexDiagram() {
     .sort((a, b) => b.finalScore - a.finalScore);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-1">
-            <Search className="w-3.5 h-3.5 text-orange-600" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] mb-1">
+            <Search className="w-3.5 h-3.5 text-[#C2410C]" />
             Inverted Index & Scoring
           </span>
           <h4 className="text-base font-bold text-[#111111]">
@@ -131,7 +131,7 @@ export function InvertedIndexDiagram() {
               onClick={() => setSearchQuery(q)}
               className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
                 searchQuery === q
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
               }`}
             >
@@ -153,14 +153,14 @@ export function InvertedIndexDiagram() {
             placeholder="Type search terms..."
           />
           <div className="text-[10px] text-[#555555] mt-1">
-            Parsed Tokens: <code className="text-orange-700">{JSON.stringify(queryTerms)}</code>
+            Parsed Tokens: <code className="text-[#C2410C]">{JSON.stringify(queryTerms)}</code>
           </div>
         </div>
 
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Title Weight (w_t):</span>
-            <span className="font-mono font-bold text-orange-600">{titleWeight}</span>
+            <span className="font-mono font-bold text-[#C2410C]">{titleWeight}</span>
           </div>
           <input
             type="range"
@@ -169,14 +169,14 @@ export function InvertedIndexDiagram() {
             step="0.1"
             value={titleWeight}
             onChange={(e) => setTitleWeight(parseFloat(e.target.value))}
-            className="w-full accent-orange-600 mt-2"
+            className="w-full accent-[#111111] mt-2"
           />
         </div>
 
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Skill Match (w_s):</span>
-            <span className="font-mono font-bold text-orange-600">{skillWeight}</span>
+            <span className="font-mono font-bold text-[#C2410C]">{skillWeight}</span>
           </div>
           <input
             type="range"
@@ -185,14 +185,14 @@ export function InvertedIndexDiagram() {
             step="0.1"
             value={skillWeight}
             onChange={(e) => setSkillWeight(parseFloat(e.target.value))}
-            className="w-full accent-orange-600 mt-2"
+            className="w-full accent-[#111111] mt-2"
           />
         </div>
 
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Freshness Decay (w_f):</span>
-            <span className="font-mono font-bold text-orange-600">{freshnessWeight}</span>
+            <span className="font-mono font-bold text-[#C2410C]">{freshnessWeight}</span>
           </div>
           <input
             type="range"
@@ -201,7 +201,7 @@ export function InvertedIndexDiagram() {
             step="0.1"
             value={freshnessWeight}
             onChange={(e) => setFreshnessWeight(parseFloat(e.target.value))}
-            className="w-full accent-orange-600 mt-2"
+            className="w-full accent-[#111111] mt-2"
           />
         </div>
       </div>
@@ -216,19 +216,19 @@ export function InvertedIndexDiagram() {
           </div>
           <div className="space-y-2 text-[11px]">
             <div>
-              <span className="text-orange-400">"java"</span> ➔{" "}
+              <span className="text-[#C2410C]">"java"</span> ➔{" "}
               <span className="text-emerald-400">[job_101 (pos:1), job_102 (pos:4), job_104 (pos:3)]</span>
             </div>
             <div>
-              <span className="text-orange-400">"spring"</span> ➔{" "}
+              <span className="text-[#C2410C]">"spring"</span> ➔{" "}
               <span className="text-emerald-400">[job_101 (skill), job_102 (skill), job_104 (title:0)]</span>
             </div>
             <div>
-              <span className="text-orange-400">"react"</span> ➔{" "}
+              <span className="text-[#C2410C]">"react"</span> ➔{" "}
               <span className="text-emerald-400">[job_102 (pos:6), job_103 (pos:0)]</span>
             </div>
             <div>
-              <span className="text-orange-400">"postgresql"</span> ➔{" "}
+              <span className="text-[#C2410C]">"postgresql"</span> ➔{" "}
               <span className="text-emerald-400">[job_101 (skill)]</span>
             </div>
           </div>
@@ -262,7 +262,7 @@ export function InvertedIndexDiagram() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-orange-100 text-orange-800">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[#F4F4F5] text-[#555555]">
                       Score: {doc.finalScore}
                     </span>
                     <div className="text-[10px] text-[#555555] mt-0.5">
@@ -303,7 +303,7 @@ export function FeedFanoutDiagram() {
   const readQueriesPerSec = ((activeReaders * readPerUserDay) / 86400).toFixed(1);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-1">
@@ -320,7 +320,7 @@ export function FeedFanoutDiagram() {
               setFollowersCount(200000);
               setPostsPerHour(20);
             }}
-            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#111111] text-white shadow-xs"
+            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#111111] text-white"
           >
             PrepSpaces Course Blast (200k Followers)
           </button>
@@ -341,7 +341,7 @@ export function FeedFanoutDiagram() {
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Publisher Followers:</span>
-            <span className="font-mono text-orange-600 font-bold">{followersCount.toLocaleString()}</span>
+            <span className="font-mono text-[#C2410C] font-bold">{followersCount.toLocaleString()}</span>
           </div>
           <input
             type="range"
@@ -350,14 +350,14 @@ export function FeedFanoutDiagram() {
             step="5000"
             value={followersCount}
             onChange={(e) => setFollowersCount(parseInt(e.target.value))}
-            className="w-full accent-orange-600 mt-2"
+            className="w-full accent-[#111111] mt-2"
           />
         </div>
 
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Announcements / Hour:</span>
-            <span className="font-mono text-orange-600 font-bold">{postsPerHour} posts</span>
+            <span className="font-mono text-[#C2410C] font-bold">{postsPerHour} posts</span>
           </div>
           <input
             type="range"
@@ -366,14 +366,14 @@ export function FeedFanoutDiagram() {
             step="1"
             value={postsPerHour}
             onChange={(e) => setPostsPerHour(parseInt(e.target.value))}
-            className="w-full accent-orange-600 mt-2"
+            className="w-full accent-[#111111] mt-2"
           />
         </div>
 
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Active Readers:</span>
-            <span className="font-mono text-orange-600 font-bold">{activeReaders.toLocaleString()}</span>
+            <span className="font-mono text-[#C2410C] font-bold">{activeReaders.toLocaleString()}</span>
           </div>
           <input
             type="range"
@@ -382,14 +382,14 @@ export function FeedFanoutDiagram() {
             step="5000"
             value={activeReaders}
             onChange={(e) => setActiveReaders(parseInt(e.target.value))}
-            className="w-full accent-orange-600 mt-2"
+            className="w-full accent-[#111111] mt-2"
           />
         </div>
 
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Daily Feeds Read / User:</span>
-            <span className="font-mono text-orange-600 font-bold">{readPerUserDay} reads</span>
+            <span className="font-mono text-[#C2410C] font-bold">{readPerUserDay} reads</span>
           </div>
           <input
             type="range"
@@ -398,7 +398,7 @@ export function FeedFanoutDiagram() {
             step="1"
             value={readPerUserDay}
             onChange={(e) => setReadPerUserDay(parseInt(e.target.value))}
-            className="w-full accent-orange-600 mt-2"
+            className="w-full accent-[#111111] mt-2"
           />
         </div>
       </div>
@@ -464,9 +464,9 @@ export function FeedFanoutDiagram() {
         {/* Pattern C: Hybrid Architecture */}
         <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 flex flex-col justify-between">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-orange-400 flex items-center justify-between">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#C2410C] flex items-center justify-between">
               <span>Pattern C: Hybrid Fan-Out</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-orange-950 text-orange-300 border border-orange-800 font-bold">
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#111111] text-[#6B6B6B] border border-[#111111] font-bold">
                 Industry Best Practice
               </span>
             </div>
@@ -546,7 +546,7 @@ export function CdnSecurityDiagram() {
   const curr = assetConfigs[assetType];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-1">
@@ -567,7 +567,7 @@ export function CdnSecurityDiagram() {
               }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 assetType === key
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
               }`}
             >
@@ -622,7 +622,7 @@ export function CdnSecurityDiagram() {
               <div>HTTP/2 200 OK</div>
               <div>
                 <span className="text-[#555555] font-bold">Cache-Control:</span>{" "}
-                <span className="text-orange-700 font-semibold">{curr.cacheControl}</span>
+                <span className="text-[#C2410C] font-semibold">{curr.cacheControl}</span>
               </div>
               <div>
                 <span className="text-[#555555] font-bold">CF-Cache-Status:</span>{" "}
@@ -643,13 +643,13 @@ export function CdnSecurityDiagram() {
           <div>
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111111] text-neutral-400 text-[11px]">
               <span>Signed URL Token Generator</span>
-              <span className="text-orange-400">HMAC-SHA256</span>
+              <span className="text-[#C2410C]">HMAC-SHA256</span>
             </div>
             {curr.signedUrl ? (
               <div className="space-y-2">
                 <div className="text-[11px] text-neutral-300 break-all leading-tight bg-[#262626]/80 p-2 rounded">
                   https://cdn.prepspaces.com/private/reports/5001.pdf?
-                  <span className="text-orange-400">Expires={Math.floor(Date.now() / 1000) + urlTtl}</span>&
+                  <span className="text-[#C2410C]">Expires={Math.floor(Date.now() / 1000) + urlTtl}</span>&
                   <span className="text-emerald-400">Signature=d3b07384d113edec49eaa6238ad5ff00</span>&
                   <span className="text-neutral-300">Key-Pair-Id=K3F9A1B2C</span>
                 </div>

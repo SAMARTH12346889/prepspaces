@@ -41,10 +41,10 @@ export function ReplicationTopologyDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 1
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -61,7 +61,7 @@ export function ReplicationTopologyDiagram() {
               }}
               className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
                 replicationMode === "async"
-                  ? "bg-white text-orange-600 shadow-xs font-bold"
+                  ? "bg-white text-[#C2410C] font-bold"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -75,7 +75,7 @@ export function ReplicationTopologyDiagram() {
               }}
               className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
                 replicationMode === "sync"
-                  ? "bg-white text-orange-600 shadow-xs font-bold"
+                  ? "bg-white text-[#C2410C] font-bold"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -111,7 +111,7 @@ export function ReplicationTopologyDiagram() {
           <div
             className={`rounded-xl border p-4 transition-all duration-300 ${
               primaryStatus === "healthy"
-                ? "border-emerald-300 bg-white shadow-xs"
+                ? "border-emerald-300 bg-white"
                 : "border-red-300 bg-red-50/50 opacity-60"
             }`}
           >
@@ -156,7 +156,7 @@ export function ReplicationTopologyDiagram() {
 
           {/* Replication Link */}
           <div className="flex flex-col items-center justify-center text-center px-2 py-2">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-orange-600 mb-1">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#C2410C] mb-1">
               <Zap size={14} className="animate-pulse" />
               <span>
                 {replicationMode === "sync" ? "WAL Streaming (Sync Commit)" : "Asynchronous WAL Stream"}
@@ -168,8 +168,8 @@ export function ReplicationTopologyDiagram() {
                 : "Primary commits immediately. Standby replays with 5–40ms lag."}
             </p>
             <div className="w-full flex items-center my-2">
-              <div className="flex-1 h-0.5 bg-orange-300 border-dashed border-t border-orange-400" />
-              <ArrowRight size={16} className="text-orange-600 -ml-1" />
+              <div className="flex-1 h-0.5 bg-[#FF6B2C] border-dashed border-t border-[#E5E5E5]" />
+              <ArrowRight size={16} className="text-[#C2410C] -ml-1" />
             </div>
             {primaryStatus === "failed" && (
               <span className="inline-flex items-center gap-1 text-[10px] font-bold text-red-600 bg-red-100 px-2 py-0.5 rounded-full animate-bounce">
@@ -182,8 +182,8 @@ export function ReplicationTopologyDiagram() {
           <div
             className={`rounded-xl border p-4 transition-all duration-300 ${
               failoverStep >= 2
-                ? "border-emerald-400 bg-emerald-50/50 shadow-md ring-2 ring-emerald-500/20"
-                : "border-[#D4D4D8] bg-white shadow-xs"
+                ? "border-emerald-400 bg-emerald-50/50 ring-2 ring-emerald-500/20"
+                : "border-[#D4D4D8] bg-white"
             }`}
           >
             <div className="flex items-center justify-between mb-2">
@@ -269,8 +269,8 @@ export function ReplicationTopologyDiagram() {
       </div>
 
       {/* Explanatory callout */}
-      <div className="mt-3 flex items-start gap-2 rounded-xl bg-orange-50/70 border border-orange-200/60 p-3 text-xs text-orange-900">
-        <Activity size={14} className="text-orange-600 mt-0.5 shrink-0" />
+      <div className="mt-3 flex items-start gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] p-3 text-xs text-[#111111]">
+        <Activity size={14} className="text-[#C2410C] mt-0.5 shrink-0" />
         <p className="leading-relaxed">
           <strong>Production Engineering Rule:</strong> When failover occurs, the orchestrator (e.g. Patroni or AWS RDS Multi-AZ) enforces <em>Split-Brain Prevention</em> by isolating the dead primary via STONITH (Shoot The Other Node In The Head) before issuing <code>pg_promote()</code>. This guarantees only one authoritative write leader exists at any instant.
         </p>
@@ -287,10 +287,10 @@ export function PartitioningShardingReplicationDiagram() {
   const [selectedConcept, setSelectedConcept] = useState("all"); // "partitioning" | "sharding" | "replication" | "all"
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 2
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -310,7 +310,7 @@ export function PartitioningShardingReplicationDiagram() {
               onClick={() => setSelectedConcept(tab.id)}
               className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
                 selectedConcept === tab.id
-                  ? "bg-white text-orange-600 shadow-xs font-bold"
+                  ? "bg-white text-[#C2410C] font-bold"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -360,11 +360,11 @@ export function PartitioningShardingReplicationDiagram() {
         <div
           className={`rounded-xl border p-4 transition ${
             selectedConcept === "sharding" || selectedConcept === "all"
-              ? "border-orange-300 bg-orange-50/30"
+              ? "border-[#E5E5E5] bg-[#F4F4F5]"
               : "border-[#E5E5E5] bg-[#FAFAFA]/50 opacity-40"
           }`}
         >
-          <div className="flex items-center gap-2 text-orange-700 font-bold text-xs mb-2">
+          <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs mb-2">
             <Network size={16} />
             <span>Horizontal Sharding (N Servers)</span>
           </div>
@@ -373,17 +373,17 @@ export function PartitioningShardingReplicationDiagram() {
           </p>
 
           <div className="space-y-1.5 font-mono text-[10px]">
-            <div className="p-2 rounded border border-orange-200 bg-white text-[#111111] flex justify-between">
+            <div className="p-2 rounded border border-[#E5E5E5] bg-white text-[#111111] flex justify-between">
               <span>Shard 1 (Users 0–2.5M)</span>
-              <span className="text-orange-700 font-bold">Host: db-sh1</span>
+              <span className="text-[#C2410C] font-bold">Host: db-sh1</span>
             </div>
-            <div className="p-2 rounded border border-orange-200 bg-white text-[#111111] flex justify-between">
+            <div className="p-2 rounded border border-[#E5E5E5] bg-white text-[#111111] flex justify-between">
               <span>Shard 2 (Users 2.5–5.0M)</span>
-              <span className="text-orange-700 font-bold">Host: db-sh2</span>
+              <span className="text-[#C2410C] font-bold">Host: db-sh2</span>
             </div>
-            <div className="p-2 rounded border border-orange-200 bg-white text-[#111111] flex justify-between">
+            <div className="p-2 rounded border border-[#E5E5E5] bg-white text-[#111111] flex justify-between">
               <span>Shard 3 (Users 5.0–7.5M)</span>
-              <span className="text-orange-700 font-bold">Host: db-sh3</span>
+              <span className="text-[#C2410C] font-bold">Host: db-sh3</span>
             </div>
           </div>
           <span className="block mt-2 text-[10px] text-[#6B6B6B] italic">
@@ -472,10 +472,10 @@ export function ScatterGatherQueryDiagram() {
   const totalDuration = coordinatorOverhead + networkOverhead + maxShardTime + mergeDuration;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 3
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -488,7 +488,7 @@ export function ScatterGatherQueryDiagram() {
               type="checkbox"
               checked={slowShardActive}
               onChange={(e) => setSlowShardActive(e.target.checked)}
-              className="accent-orange-600 rounded"
+              className="accent-[#111111] rounded"
             />
             <span>Inject 195ms Slow-Shard Outlier</span>
           </label>
@@ -496,7 +496,7 @@ export function ScatterGatherQueryDiagram() {
             type="button"
             disabled={isQuerying}
             onClick={runSimulation}
-            className="px-3 py-1 bg-orange-600 text-white rounded-lg text-xs font-bold hover:bg-orange-700 transition cursor-pointer disabled:opacity-50"
+            className="px-3 py-1 bg-[#111111] text-white rounded-lg text-xs font-bold hover:bg-[#27272A] transition cursor-pointer disabled:opacity-50"
           >
             {isQuerying ? "Executing Fan-Out..." : "Run Aggregation Query"}
           </button>
@@ -515,10 +515,10 @@ export function ScatterGatherQueryDiagram() {
         </div>
 
         {/* Coordinator Node */}
-        <div className="p-3 rounded-lg border border-orange-200 bg-white mb-4">
+        <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white mb-4">
           <div className="flex justify-between items-center mb-1">
             <span className="font-bold text-[#111111] flex items-center gap-1.5">
-              <Cpu size={14} className="text-orange-600" />
+              <Cpu size={14} className="text-[#C2410C]" />
               Distributed Query Coordinator
             </span>
             <span className="text-[#6B6B6B] text-[10px]">
@@ -596,10 +596,10 @@ export function DistributedTransactionsDiagram() {
   const [sagaFailure, setSagaFailure] = useState(false);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 4
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -612,7 +612,7 @@ export function DistributedTransactionsDiagram() {
             onClick={() => setTransactionPattern("2pc")}
             className={`px-3 py-1 rounded-md transition cursor-pointer ${
               transactionPattern === "2pc"
-                ? "bg-white text-orange-600 shadow-xs font-bold"
+                ? "bg-white text-[#C2410C] font-bold"
                 : "text-[#555555] hover:text-[#111111]"
             }`}
           >
@@ -623,7 +623,7 @@ export function DistributedTransactionsDiagram() {
             onClick={() => setTransactionPattern("saga")}
             className={`px-3 py-1 rounded-md transition cursor-pointer ${
               transactionPattern === "saga"
-                ? "bg-white text-orange-600 shadow-xs font-bold"
+                ? "bg-white text-[#C2410C] font-bold"
                 : "text-[#555555] hover:text-[#111111]"
             }`}
           >
@@ -636,7 +636,7 @@ export function DistributedTransactionsDiagram() {
         <div className="space-y-4">
           <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs">
             <h5 className="font-bold text-[#111111] mb-2 flex items-center gap-1.5">
-              <Lock size={14} className="text-orange-600" />
+              <Lock size={14} className="text-[#C2410C]" />
               Two-Phase Commit Protocol Lifecycle (Atomic &amp; Synchronous)
             </h5>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -697,7 +697,7 @@ export function DistributedTransactionsDiagram() {
                 type="checkbox"
                 checked={sagaFailure}
                 onChange={(e) => setSagaFailure(e.target.checked)}
-                className="accent-orange-600 rounded"
+                className="accent-[#111111] rounded"
               />
               <span>Simulate Payment Gateway Failure (Trigger Compensation)</span>
             </label>
@@ -797,10 +797,10 @@ export function HotPartitionSkewDiagram() {
   const totalRps = shards.reduce((acc, s) => acc + s.rps, 0);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 5
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -814,7 +814,7 @@ export function HotPartitionSkewDiagram() {
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer border ${
               rebalanceKey
                 ? "bg-emerald-50 text-emerald-700 border-emerald-300"
-                : "bg-orange-600 text-white border-transparent hover:bg-orange-700"
+                : "bg-[#111111] text-white border-transparent hover:bg-[#27272A]"
             }`}
           >
             {rebalanceKey ? "Revert to Hot Shard" : "Apply Key Salting Fix"}

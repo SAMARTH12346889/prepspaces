@@ -262,14 +262,14 @@ return (
         {/* Module Header & University Alignment Badge */}
         <div className="mb-6">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
               <Network size={12} className="text-[#FF6B2C]" />
               Course: Computer Networks & Internet Engineering
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white/80 px-2.5 py-1 text-[11px] font-bold text-[#555555]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#555555]">
               Module 3 of 24
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white/80 px-2.5 py-1 text-[11px] font-bold text-[#555555]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#555555]">
               Signal Engineering · Copper, Fiber & Wireless
             </span>
           </div>
@@ -288,8 +288,8 @@ return (
             onClick={() => setActiveTab("theory")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "theory"
-                ? "bg-[#111111] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <BookOpen size={14} />
@@ -300,8 +300,8 @@ return (
             onClick={() => setActiveTab("shannon-calculator")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "shannon-calculator"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Gauge size={14} />
@@ -312,8 +312,8 @@ return (
             onClick={() => setActiveTab("optical-budget")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "optical-budget"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Zap size={14} />
@@ -324,8 +324,8 @@ return (
             onClick={() => setActiveTab("line-coding")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "line-coding"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Activity size={14} />
@@ -336,8 +336,8 @@ return (
             onClick={() => setActiveTab("diagnostics")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "diagnostics"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Terminal size={14} />
@@ -348,8 +348,8 @@ return (
             onClick={() => setActiveTab("quiz")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "quiz"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Award size={14} />
@@ -360,8 +360,8 @@ return (
             onClick={() => setActiveTab("report")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "report"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <FileText size={14} />
@@ -375,7 +375,7 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Section 3.1: Fundamentals of Data Transmission */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Radio size={14} />
                 <span>3.1 — Fundamentals of Data Transmission</span>
@@ -388,25 +388,25 @@ return (
               </p>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
                   <span className="font-mono text-xs font-bold text-[#C2410C] block mb-1">Bit (Information)</span>
                   <p className="text-[11px] text-[#555555] leading-relaxed">
                     The fundamental binary unit of information (0 or 1). Bit rate is measured in bits per second (bps, Mbps, Gbps).
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
                   <span className="font-mono text-xs font-bold text-[#C2410C] block mb-1">Symbol (Signaling State)</span>
                   <p className="text-[11px] text-[#555555] leading-relaxed">
                     A distinct physical signaling state (voltage level, phase shift, frequency pulse). Symbol rate is measured in Baud (Bd).
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
                   <span className="font-mono text-xs font-bold text-[#C2410C] block mb-1">Bits Per Symbol ($b$)</span>
                   <p className="text-[11px] text-[#555555] leading-relaxed">
                     For M discrete physical signaling states, b = log2(M). For PAM-4 (M = 4), each symbol encodes 2 bits (log2(4) = 2).
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
                   <span className="font-mono text-xs font-bold text-[#C2410C] block mb-1">Duplex Modes</span>
                   <p className="text-[11px] text-[#555555] leading-relaxed">
                     Simplex (unidirectional), Half-Duplex (bidirectional alternating; shared medium), and Full-Duplex (simultaneous TX/RX).
@@ -416,7 +416,7 @@ return (
             </section>
 
             {/* Section 3.3: Theoretical Capacity Limits */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Gauge size={14} />
                 <span>3.3 — Bit Rate, Bandwidth & Channel Capacity</span>
@@ -426,7 +426,7 @@ return (
               </h2>
 
               <div className="mt-5 grid gap-6 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="text-sm font-bold text-[#111111]">Nyquist Capacity Formula (Noiseless)</h3>
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111]">
@@ -441,7 +441,7 @@ return (
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="text-sm font-bold text-[#111111]">Shannon Capacity Formula (Noisy Channel)</h3>
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
@@ -459,7 +459,7 @@ return (
             </section>
 
             {/* Section 3.4: Transmission Media (Copper, Fiber, Wireless) */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Layers size={14} />
                 <span>3.4 — Transmission Media Engineering</span>
@@ -513,7 +513,7 @@ return (
               </div>
 
               {/* Safety Warning */}
-              <div className="mt-5 rounded-2xl border border-red-200 bg-red-50/50 p-4 text-xs flex items-start gap-3">
+              <div className="mt-5 rounded-xl border border-red-200 bg-red-50/50 p-4 text-xs flex items-start gap-3">
                 <AlertTriangle size={18} className="text-red-600 shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-red-950 font-bold block mb-0.5">Laser Radiation Safety Warning:</strong>
@@ -525,7 +525,7 @@ return (
             </section>
 
             {/* Section 3.6: Line Coding Schemes */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Activity size={14} />
                 <span>3.6 — Line Coding & Ethernet Signaling</span>
@@ -535,25 +535,25 @@ return (
               </h2>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
                   <h4 className="font-bold text-[#111111] mb-1">NRZ-L (Non-Return to Zero)</h4>
                   <p className="text-[#555555] leading-relaxed">
                     High voltage represents binary 1; low voltage represents 0. Simple, but long consecutive runs of 0s or 1s cause receiver clock drift and DC baseline wander.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
                   <h4 className="font-bold text-[#111111] mb-1">Manchester Encoding</h4>
                   <p className="text-[#555555] leading-relaxed">
                     Guaranteed transition at the center of every bit interval. Provides perfect self-clocking and zero DC bias, but requires 2 baud per bit (10BASE-T).
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
                   <h4 className="font-bold text-[#111111] mb-1">8b/10b & 64b/66b Block Coding</h4>
                   <p className="text-[#555555] leading-relaxed">
                     Maps 8-bit bytes to 10-bit symbols (or 64 bits to 66 bits) ensuring high transition density for clock recovery while adding minimal overhead (1000BASE-X, 10GBASE-R).
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
                   <h4 className="font-bold text-[#111111] mb-1">PAM-4 (Pulse Amplitude Mod)</h4>
                   <p className="text-[#555555] leading-relaxed">
                     Uses 4 distinct voltage levels (-3, -1, +1, +3) to encode 2 bits per symbol. Doubling bit rate without doubling bandwidth; used in 100G/400G and 10GBASE-T.
@@ -568,7 +568,7 @@ return (
         {/* TAB 2: NYQUIST & SHANNON CAPACITY CALCULATOR                       */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "shannon-calculator" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Gauge size={14} />
@@ -583,7 +583,7 @@ return (
             </div>
 
             {/* Sliders */}
-            <div className="grid gap-6 sm:grid-cols-3 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <div className="grid gap-6 sm:grid-cols-3 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <div>
                 <div className="flex justify-between text-xs font-bold text-[#111111] mb-1">
                   <span>Channel Bandwidth ($B$):</span>
@@ -641,7 +641,7 @@ return (
 
             {/* Capacity Output Cards */}
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
                 <span className="text-[10px] font-mono uppercase text-[#111111] font-bold">Nyquist Noiseless Capacity</span>
                 <div className="text-2xl font-black text-[#111111] font-mono mt-1">
                   {capacityMetrics.nyquistMbps} Mbps
@@ -651,7 +651,7 @@ return (
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/50">
+              <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50">
                 <span className="text-[10px] font-mono uppercase text-emerald-900 font-bold">Shannon Noisy Limit</span>
                 <div className="text-2xl font-black text-emerald-700 font-mono mt-1">
                   {capacityMetrics.shannonMbps} Mbps
@@ -661,8 +661,8 @@ return (
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/50">
-                <span className="text-[10px] font-mono uppercase text-orange-900 font-bold">Spectral Efficiency</span>
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+                <span className="text-[10px] font-mono uppercase text-[#111111] font-bold">Spectral Efficiency</span>
                 <div className="text-2xl font-black text-[#C2410C] font-mono mt-1">
                   {capacityMetrics.spectralEfficiency} bps/Hz
                 </div>
@@ -678,7 +678,7 @@ return (
         {/* TAB 3: OPTICAL LINK POWER BUDGET CALCULATOR                        */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "optical-budget" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Zap size={14} />
@@ -693,7 +693,7 @@ return (
             </div>
 
             {/* Inputs Grid */}
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
               <div>
                 <span className="font-bold text-[#111111] block mb-1">Transmitter Output Power ($P_{tx}$):</span>
                 <div className="flex items-center gap-2">
@@ -787,7 +787,7 @@ return (
 
             {/* Results Grid */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                 <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold">Fiber Attenuation Loss</span>
                 <div className="text-xl font-extrabold text-[#111111] font-mono mt-1">
                   {opticalMetrics.fiberLoss} dB
@@ -795,7 +795,7 @@ return (
                 <p className="text-[11px] text-[#6B6B6B] mt-1">{fiberLengthKm} km × {attenuationPerKm} dB/km</p>
               </div>
 
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                 <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold">Received Power (P_rx)</span>
                 <div className="text-xl font-extrabold text-[#111111] font-mono mt-1">
                   {opticalMetrics.rxPowerDbm} dBm
@@ -803,7 +803,7 @@ return (
                 <p className="text-[11px] text-[#6B6B6B] mt-1">Power reaching receiver detector</p>
               </div>
 
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                 <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold">Optical Power Margin</span>
                 <div className="text-xl font-extrabold text-emerald-600 font-mono mt-1">
                   {opticalMetrics.opticalPowerMargin} dB
@@ -811,7 +811,7 @@ return (
                 <p className="text-[11px] text-[#6B6B6B] mt-1 font-mono">P_rx - P_rx_sens (Safety cushion)</p>
               </div>
 
-              <div className={`p-4 rounded-2xl border ${opticalMetrics.statusColor}`}>
+              <div className={`p-4 rounded-xl border ${opticalMetrics.statusColor}`}>
                 <span className="text-[10px] font-mono uppercase font-bold">Link Feasibility Status</span>
                 <div className="text-sm font-black font-mono mt-1">{opticalMetrics.linkStatus}</div>
               </div>
@@ -823,7 +823,7 @@ return (
         {/* TAB 4: LINE CODING WAVEFORM SIMULATOR                              */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "line-coding" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Activity size={14} />
@@ -838,7 +838,7 @@ return (
             </div>
 
             {/* Input Form */}
-            <div className="flex flex-wrap items-center gap-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <div className="flex flex-wrap items-center gap-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <span className="text-xs font-bold text-[#111111]">Binary Bitstream (8 bits):</span>
               <input
                 type="text"
@@ -852,7 +852,7 @@ return (
                   <button
                     key={preset}
                     onClick={() => setBinarySequence(preset)}
-                    className="px-2.5 py-1 rounded-lg border border-[#E5E5E5] bg-white font-mono text-[10px] text-[#555555] hover:border-orange-300 hover:text-[#C2410C] cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg border border-[#E5E5E5] bg-white font-mono text-[10px] text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] cursor-pointer"
                   >
                     {preset}
                   </button>
@@ -863,7 +863,7 @@ return (
             {/* Waveform Displays */}
             <div className="space-y-4">
               {/* NRZ-L Waveform */}
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white space-y-2">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
                   <span>1. NRZ-L (Non-Return to Zero Level)</span>
                   <span className="text-[10px] font-mono text-[#6B6B6B]">1 bit / symbol · Voltage: +V for '1', 0V for '0'</span>
@@ -888,7 +888,7 @@ return (
               </div>
 
               {/* Manchester Waveform */}
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white space-y-2">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
                   <span>2. Manchester Encoding (10BASE-T Ethernet)</span>
                   <span className="text-[10px] font-mono text-[#6B6B6B]">2 baud / bit · Transition in center of every bit</span>
@@ -919,7 +919,7 @@ return (
               </div>
 
               {/* PAM-4 Multilevel Waveform */}
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white space-y-2">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold text-[#111111]">
                   <span>3. PAM-4 (4-Level Pulse Amplitude Modulation — 100G/400G Ethernet)</span>
                   <span className="text-[10px] font-mono text-[#6B6B6B]">2 bits per symbol · Levels: 00(-3V), 01(-1V), 10(+1V), 11(+3V)</span>
@@ -966,7 +966,7 @@ return (
         {/* TAB 5: ETHTOOL PHYSICAL DIAGNOSTICS TERMINAL                       */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "diagnostics" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Terminal size={14} />
@@ -988,7 +988,7 @@ return (
                   onClick={() => setActiveEthtoolCmd(k)}
                   className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
                     activeEthtoolCmd === k
-                      ? "bg-[#111111] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
@@ -998,7 +998,7 @@ return (
             </div>
 
             {/* Terminal Window */}
-            <div className="rounded-2xl border border-[#111111] bg-[#111111] p-5 font-mono text-xs text-neutral-200 space-y-4 shadow-lg">
+            <div className="rounded-xl border border-[#111111] bg-[#111111] p-5 font-mono text-xs text-neutral-200 space-y-4">
               <div className="flex items-center justify-between border-b border-[#111111] pb-3">
                 <div className="flex items-center gap-2 text-neutral-400">
                   <span className="h-3 w-3 rounded-full bg-red-500 inline-block" />
@@ -1023,11 +1023,11 @@ return (
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 text-xs">
-              <div className="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/50">
+              <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50">
                 <span className="font-bold text-emerald-900 block mb-1">What This Output Conclusively Proves:</span>
                 <p className="text-[#555555] leading-relaxed">{ethtoolData[activeEthtoolCmd].proves}</p>
               </div>
-              <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/50">
+              <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/50">
                 <span className="font-bold text-amber-900 block mb-1">Diagnostic Limitations:</span>
                 <p className="text-[#555555] leading-relaxed">{ethtoolData[activeEthtoolCmd].doesNotProve}</p>
               </div>
@@ -1039,7 +1039,7 @@ return (
         {/* TAB 6: ASSESSMENT & QUIZ (10 QUESTIONS)                            */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Award size={14} />
@@ -1060,7 +1060,7 @@ return (
                 const isCorrect = selectedOpt === q.correctIndex;
 
                 return (
-                  <div key={q.id} className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 p-5 space-y-3">
+                  <div key={q.id} className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 p-5 space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <span className="text-xs font-black text-[#111111]">
                         {idx + 1}. {q.question}
@@ -1079,7 +1079,7 @@ return (
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
                         const isSelected = selectedOpt === optIdx;
-                        let optionStyle = "border-[#E5E5E5] bg-white hover:border-orange-300";
+                        let optionStyle = "border-[#E5E5E5] bg-white hover:border-[#D4D4D8]";
 
                         if (quizSubmitted) {
                           if (optIdx === q.correctIndex) {
@@ -1090,7 +1090,7 @@ return (
                             optionStyle = "border-[#E5E5E5] bg-white opacity-60";
                           }
                         } else if (isSelected) {
-                          optionStyle = "border-[#C2410C] bg-orange-50/70 font-semibold text-orange-950";
+                          optionStyle = "border-[#C2410C] bg-[#F4F4F5] font-semibold text-[#111111]";
                         }
 
                         return (
@@ -1109,8 +1109,8 @@ return (
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-3 p-3 rounded-xl bg-orange-50 border border-orange-200/80 text-xs text-[#555555]">
-                        <strong className="text-orange-950 block mb-0.5">Engineering Explanation:</strong>
+                      <div className="mt-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#555555]">
+                        <strong className="text-[#111111] block mb-0.5">Engineering Explanation:</strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1141,7 +1141,7 @@ return (
                 <button
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
                   onClick={() => setQuizSubmitted(true)}
-                  className="px-6 py-3 rounded-xl bg-[#C2410C] text-white text-xs font-bold shadow-md hover:bg-[#c2410c] disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#c2410c] disabled:opacity-50 cursor-pointer"
                 >
                   Submit Assessment ({Object.keys(quizAnswers).length} / {quizQuestions.length} Answered)
                 </button>
@@ -1154,7 +1154,7 @@ return (
         {/* TAB 7: REPORT TEMPLATE                                             */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "report" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
@@ -1208,7 +1208,7 @@ rx_missed_errors: 0
                     "phys-report-copy"
                   )
                 }
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-[#c2410c] shadow-xs cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#c2410c] cursor-pointer"
               >
                 {copiedCodeId === "phys-report-copy" ? <Check size={14} /> : <Copy size={14} />}
                 <span>Copy Markdown Template</span>
@@ -1219,7 +1219,7 @@ rx_missed_errors: 0
               Submit this comprehensive physical engineering report after executing Labs 1 through 4 to demonstrate mastery of optical power budgets, link negotiation, and hardware counter telemetry.
             </p>
 
-            <div className="rounded-2xl border border-[#111111] bg-[#111111] p-5 font-mono text-xs text-neutral-300 overflow-x-auto leading-relaxed shadow-lg">
+            <div className="rounded-xl border border-[#111111] bg-[#111111] p-5 font-mono text-xs text-neutral-300 overflow-x-auto leading-relaxed">
               <pre className="text-neutral-300">
 {`# Physical Network Engineering Report
 
@@ -1250,7 +1250,7 @@ rx_missed_errors: 0
         <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/networks/models")}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 2 — Network Models</span>
@@ -1258,7 +1258,7 @@ rx_missed_errors: 0
 
           <button
             onClick={() => navigate("/learning/networks/datalink")}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-[#c2410c] shadow-xs transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#c2410c] transition cursor-pointer"
           >
             <span>Next: Module 4 — Data Link & Ethernet</span>
             <ArrowRight size={16} />

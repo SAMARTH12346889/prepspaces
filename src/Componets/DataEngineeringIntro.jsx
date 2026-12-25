@@ -289,7 +289,7 @@ if __name__ == "__main__":
         currentModuleId="intro"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Breadcrumb & Mode Switcher */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs sm:text-sm text-[#6B6B6B] font-medium">
@@ -307,16 +307,16 @@ if __name__ == "__main__":
               Data Engineering
             </span>
             <span>/</span>
-            <span className="text-orange-600 font-semibold">Module 1 — Foundations</span>
+            <span className="text-[#C2410C] font-semibold">Module 1 — Foundations</span>
           </div>
 
           {/* Mode Pill Switcher */}
-          <div className="flex items-center bg-[#E5E5E5]/70 p-1 rounded-2xl self-start md:self-auto border border-[#D4D4D8]/60 shadow-inner">
+          <div className="flex items-center bg-[#E5E5E5]/70 p-1 rounded-xl self-start md:self-auto border border-[#D4D4D8]/60">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-white text-[#111111] shadow-sm"
+                  ? "bg-white text-[#111111]"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -326,7 +326,7 @@ if __name__ == "__main__":
               onClick={() => setActiveTab("workbench")}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-white text-orange-600 shadow-sm"
+                  ? "bg-white text-[#C2410C]"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -337,11 +337,10 @@ if __name__ == "__main__":
         </div>
 
         {/* Hero Header */}
-        <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-10 shadow-xs relative overflow-hidden">
-          <div className="absolute -right-12 -top-12 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-10 relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-orange-800">
-              <Database size={13} className="text-orange-600" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#555555]">
+              <Database size={13} className="text-[#C2410C]" />
               DATA ENGINEERING MASTER COURSE &middot; FOUNDATION LEVEL &middot; MODULE 01
             </span>
             <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555]">
@@ -375,7 +374,7 @@ if __name__ == "__main__":
                 onClick={() => setActiveWorkbenchTab("pipeline")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "pipeline"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -385,7 +384,7 @@ if __name__ == "__main__":
                 onClick={() => setActiveWorkbenchTab("quality")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quality"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -395,7 +394,7 @@ if __name__ == "__main__":
                 onClick={() => setActiveWorkbenchTab("python")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "python"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -405,7 +404,7 @@ if __name__ == "__main__":
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -415,10 +414,10 @@ if __name__ == "__main__":
 
             {/* Workbench 1: Live ETL Data Pipeline */}
             {activeWorkbenchTab === "pipeline" && (
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                       Interactive Simulator &middot; Live Ingestion &middot; Stage 01
                     </span>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
@@ -449,9 +448,9 @@ if __name__ == "__main__":
                     <button
                       key={step.idx}
                       onClick={() => setPipelineStep(step.idx)}
-                      className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         pipelineStep === step.idx
-                          ? "bg-orange-50 border-orange-300 ring-2 ring-orange-400/20"
+                          ? "bg-[#F4F4F5] border-[#E5E5E5] ring-2 ring-[#111111]/15"
                           : pipelineStep > step.idx
                           ? "bg-emerald-50/50 border-emerald-200 text-[#111111]"
                           : "bg-[#FAFAFA] border-[#E5E5E5] text-[#6B6B6B] hover:bg-[#F4F4F5]"
@@ -462,7 +461,7 @@ if __name__ == "__main__":
                         {pipelineStep > step.idx ? (
                           <CheckCircle2 size={13} className="text-emerald-600" />
                         ) : pipelineStep === step.idx ? (
-                          <span className="w-2 h-2 rounded-full bg-orange-600 animate-pulse" />
+                          <span className="w-2 h-2 rounded-full bg-[#111111] animate-pulse" />
                         ) : null}
                       </div>
                       <p className="text-[11px] text-[#6B6B6B] mt-1 line-clamp-1">{step.desc}</p>
@@ -478,7 +477,7 @@ if __name__ == "__main__":
                   </div>
                   <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Duplicates Removed</span>
-                    <p className="text-lg font-bold text-orange-600">{processedData.stats.duplicates}</p>
+                    <p className="text-lg font-bold text-[#C2410C]">{processedData.stats.duplicates}</p>
                   </div>
                   <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Invalid Records Dropped</span>
@@ -491,7 +490,7 @@ if __name__ == "__main__":
                 </div>
 
                 {/* Data Table */}
-                <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                   <table className="w-full text-left text-xs text-[#555555]">
                     <thead className="bg-[#F4F4F5]/70 border-b border-[#E5E5E5] font-mono uppercase text-[11px] text-[#555555]">
                       <tr>
@@ -501,12 +500,12 @@ if __name__ == "__main__":
                         <th className="p-3">City</th>
                         <th className="p-3 text-right">Qty</th>
                         <th className="p-3 text-right">Price</th>
-                        {pipelineStep >= 2 && <th className="p-3 text-right text-orange-700 font-bold">Total Amount</th>}
+                        {pipelineStep >= 2 && <th className="p-3 text-right text-[#C2410C] font-bold">Total Amount</th>}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E5E5E5] font-mono">
                       {processedData.rows.map((row, idx) => (
-                        <tr key={idx} className="hover:bg-orange-50/30 transition-colors">
+                        <tr key={idx} className="hover:bg-[#F4F4F5] transition-colors">
                           <td className="p-3 font-bold text-[#111111]">#{row.order_id}</td>
                           <td className="p-3">{row.customer_id ? `#${row.customer_id}` : <span className="text-red-600 bg-red-50 px-1.5 py-0.5 rounded">NULL</span>}</td>
                           <td className="p-3 text-[#111111]">{row.product}</td>
@@ -532,7 +531,7 @@ if __name__ == "__main__":
                     className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs transition-all ${
                       pipelineStep >= 3
                         ? "bg-[#E5E5E5] text-neutral-400 cursor-not-allowed"
-                        : "bg-[#FF6B2C] hover:bg-orange-600 text-white shadow-xs cursor-pointer"
+                        : "bg-[#111111] hover:bg-[#111111] text-white cursor-pointer"
                     }`}
                   >
                     <span>{pipelineStep === 0 ? "1. Validate & Clean" : pipelineStep === 1 ? "2. Calculate Metrics" : pipelineStep === 2 ? "3. Load to Warehouse" : "Pipeline Completed"}</span>
@@ -544,9 +543,9 @@ if __name__ == "__main__":
 
             {/* Workbench 2: Data Quality Inspector */}
             {activeWorkbenchTab === "quality" && (
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                 <div>
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Quality Governance &middot; Automated Checks
                   </span>
                   <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
@@ -566,7 +565,7 @@ if __name__ == "__main__":
                     { name: "Uniqueness", rule: "No primary key collisions or duplicated events.", check: "COUNT(order_id) == COUNT(DISTINCT order_id)", status: "PASS", color: "emerald" },
                     { name: "Timeliness", rule: "Records must arrive within the required SLA window.", check: "NOW() - event_timestamp <= INTERVAL '15 minutes'", status: "PASS", color: "emerald" },
                   ].map((dim, i) => (
-                    <div key={i} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 space-y-2">
+                    <div key={i} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 space-y-2">
                       <div className="flex items-center justify-between">
                         <h3 className="font-bold text-[#111111] text-sm">{dim.name}</h3>
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800">
@@ -585,10 +584,10 @@ if __name__ == "__main__":
 
             {/* Workbench 3: Python Pipeline Runner (Pandas) */}
             {activeWorkbenchTab === "python" && (
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                       Production Implementation &middot; Python &amp; Pandas
                     </span>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
@@ -608,7 +607,7 @@ if __name__ == "__main__":
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto border border-[#111111]">
+                <div className="rounded-xl bg-[#1e1e2e] p-4 text-xs font-mono text-neutral-200 overflow-x-auto border border-[#111111]">
                   <pre>
                     <code>{`from pathlib import Path
 import pandas as pd
@@ -664,10 +663,10 @@ if __name__ == "__main__":
 
             {/* Workbench 4: Knowledge Assessment */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                       Module Assessment &middot; Test Your Understanding
                     </span>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
@@ -690,7 +689,7 @@ if __name__ == "__main__":
                     const isCorrect = selectedIdx === q.correct;
 
                     return (
-                      <div key={q.id} className="p-4 sm:p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-3">
+                      <div key={q.id} className="p-4 sm:p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-3">
                         <h3 className="font-bold text-sm sm:text-base text-[#111111]">{q.question}</h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {q.options.map((opt, oIdx) => {
@@ -699,7 +698,7 @@ if __name__ == "__main__":
                               if (oIdx === q.correct) btnStyle = "bg-emerald-100 border-emerald-300 text-emerald-900 font-bold";
                               else if (selectedIdx === oIdx) btnStyle = "bg-red-100 border-red-300 text-red-900";
                             } else if (selectedIdx === oIdx) {
-                              btnStyle = "bg-orange-100 border-orange-400 text-orange-900 font-bold";
+                              btnStyle = "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold";
                             }
 
                             return (
@@ -727,14 +726,14 @@ if __name__ == "__main__":
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => setShowResults(!showResults)}
-                    className="px-5 py-2.5 rounded-xl font-bold text-xs bg-[#FF6B2C] hover:bg-orange-600 text-white shadow-xs cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl font-bold text-xs bg-[#111111] hover:bg-[#111111] text-white cursor-pointer"
                   >
                     {showResults ? "Hide Explanations" : "Submit Assessment"}
                   </button>
 
                   {showResults && (
                     <div className="text-sm font-bold text-[#111111]">
-                      Your Score: <span className="text-orange-600">{score}</span> / 10 ({Math.round((score / 10) * 100)}%)
+                      Your Score: <span className="text-[#C2410C]">{score}</span> / 10 ({Math.round((score / 10) * 100)}%)
                     </div>
                   )}
                 </div>

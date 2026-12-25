@@ -96,15 +96,15 @@ export default function SystemDesignSecurity() {
       readTime: "12 min",
       content: (
         <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
-          <div className="rounded-2xl border border-orange-200 bg-orange-50/60 p-5">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-700 block mb-1">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
               Enterprise Multi-Tenant SaaS Expansion
             </span>
             <p className="text-[#111111] font-medium">
               Imagine PrepSpaces expands from individual interview practice into an enterprise B2B platform powering <strong>hundreds of universities, global tech enterprises, and boutique recruitment agencies</strong> on shared cloud infrastructure.
             </p>
             <p className="mt-2 text-xs text-[#555555]">
-              A candidate from Stanford must never view an interview report from MIT. A recruiter at Google must never view applicant pipelines belonging to Meta. If an engineer forgets a single <code className="bg-white px-1 py-0.5 rounded text-xs font-mono text-orange-800">WHERE tenant_id = $1</code> filter, thousands of confidential candidate salaries, video recordings, and evaluation transcripts are exposed to the public internet.
+              A candidate from Stanford must never view an interview report from MIT. A recruiter at Google must never view applicant pipelines belonging to Meta. If an engineer forgets a single <code className="bg-white px-1 py-0.5 rounded text-xs font-mono text-[#111111]">WHERE tenant_id = $1</code> filter, thousands of confidential candidate salaries, video recordings, and evaluation transcripts are exposed to the public internet.
             </p>
           </div>
 
@@ -136,7 +136,7 @@ export default function SystemDesignSecurity() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-orange-600 block">1. Digital Identity</span>
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C] block">1. Digital Identity</span>
               <h4 className="font-bold text-[#111111] text-sm">&quot;Who or what is this actor?&quot;</h4>
               <p className="text-xs text-[#555555]">
                 A digital representation of a person, microservice workload, or external automated client within the system (e.g. Candidate UUID, Recruiter ID, Service Account).
@@ -214,7 +214,7 @@ export default function SystemDesignSecurity() {
             ].map((step, idx) => (
               <div key={idx} className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white flex items-center justify-between text-xs">
                 <div>
-                  <strong className="text-[#111111] block font-mono text-[11px] text-orange-600">{step.layer}</strong>
+                  <strong className="text-[#111111] block font-mono text-[11px] text-[#C2410C]">{step.layer}</strong>
                   <span className="text-[#555555] mt-0.5 block">{step.controls}</span>
                 </div>
                 <ShieldCheck size={16} className="text-emerald-600 shrink-0 ml-4" />
@@ -261,7 +261,7 @@ export default function SystemDesignSecurity() {
                   <td className="p-3 font-sans text-[#555555]">Authorizing PrepSpaces to sync with Google Calendar API.</td>
                 </tr>
                 <tr className="hover:bg-[#FAFAFA]">
-                  <td className="p-3 font-bold text-orange-700">OpenID Connect (OIDC)</td>
+                  <td className="p-3 font-bold text-[#C2410C]">OpenID Connect (OIDC)</td>
                   <td className="p-3 font-sans">Federated identity layer atop OAuth 2.0</td>
                   <td className="p-3 font-sans text-[#555555]">&quot;Sign in with Google / GitHub&quot; returning an ID Token.</td>
                 </tr>
@@ -330,7 +330,7 @@ export default function SystemDesignSecurity() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
-              <span className="text-xs font-mono font-bold text-orange-600 uppercase">Model 1: RBAC</span>
+              <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Model 1: RBAC</span>
               <h4 className="font-bold text-[#111111] text-sm">Role-Based Access Control</h4>
               <p className="text-xs text-[#555555]">
                 Permissions are bound to roles (<code className="font-mono">recruiter</code>, <code className="font-mono">college_admin</code>).
@@ -590,7 +590,7 @@ return (
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#6B6B6B] mb-2">
             <span>System Design Masterclass</span>
             <span>&bull;</span>
-            <span className="text-orange-600 font-bold">Module 18</span>
+            <span className="text-[#C2410C] font-bold">Module 18</span>
             <span>&bull;</span>
             <span>Advanced Security Engineering &bull; Weeks 35–36</span>
           </div>
@@ -607,10 +607,10 @@ return (
 
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-white text-xs font-mono font-bold text-[#555555] shadow-2xs">
-                <Clock size={13} className="text-orange-600" />
+                <Clock size={13} className="text-[#C2410C]" />
                 35–45 study hrs
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-orange-200 bg-orange-50 text-xs font-mono font-bold text-orange-800 shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] text-xs font-mono font-bold text-[#555555] shadow-2xs">
                 <ShieldCheck size={13} />
                 Multi-Tenant &bull; RLS &bull; Zero Trust
               </span>
@@ -637,11 +637,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:text-[#111111] hover:bg-[#F4F4F5]"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-orange-400" : "text-[#6B6B6B]"} />
+                <Icon size={14} className={isActive ? "text-[#C2410C]" : "text-[#6B6B6B]"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -656,13 +656,13 @@ return (
             {/* Left Sidebar: Week & Lesson Selector */}
             <div className="lg:col-span-4 space-y-4">
               {/* Week Toggle */}
-              <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl border border-[#E5E5E5] bg-white">
+              <div className="grid grid-cols-2 gap-2 p-1.5 rounded-xl border border-[#E5E5E5] bg-white">
                 <button
                   type="button"
                   onClick={() => setActiveWeek(1)}
                   className={`py-2 px-3 rounded-xl text-xs font-bold text-center transition cursor-pointer ${
                     activeWeek === 1
-                      ? "bg-[#111111] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "text-[#555555] hover:text-[#111111]"
                   }`}
                 >
@@ -673,7 +673,7 @@ return (
                   onClick={() => setActiveWeek(2)}
                   className={`py-2 px-3 rounded-xl text-xs font-bold text-center transition cursor-pointer ${
                     activeWeek === 2
-                      ? "bg-[#111111] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "text-[#555555] hover:text-[#111111]"
                   }`}
                 >
@@ -682,7 +682,7 @@ return (
               </div>
 
               {/* Lesson List */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-3 space-y-1">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-3 space-y-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] px-2 block mb-1">
                   {activeWeek === 1 ? "Week 35 Curriculum (7 Lessons)" : "Week 36 Curriculum (7 Lessons)"}
                 </span>
@@ -698,14 +698,14 @@ return (
                         onClick={() => setActiveLesson(id)}
                         className={`w-full text-left p-2.5 rounded-xl text-xs transition flex items-center justify-between cursor-pointer ${
                           isSelected
-                            ? "bg-orange-50 border border-orange-200 font-bold text-orange-950"
+                            ? "bg-[#F4F4F5] border border-[#E5E5E5] font-bold text-[#111111]"
                             : "text-[#555555] hover:bg-[#FAFAFA]"
                         }`}
                       >
                         <div className="flex items-center gap-2 truncate">
                           <span
                             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                              isSelected ? "bg-orange-600" : "bg-[#D4D4D8]"
+                              isSelected ? "bg-[#111111]" : "bg-[#D4D4D8]"
                             }`}
                           />
                           <span className="truncate">{data.title}</span>
@@ -719,9 +719,9 @@ return (
               </div>
 
               {/* Quick Stat Card */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs space-y-2">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs space-y-2">
                 <span className="font-bold text-[#111111] block flex items-center gap-1.5">
-                  <ShieldAlert size={14} className="text-orange-600" />
+                  <ShieldAlert size={14} className="text-[#C2410C]" />
                   Key Security Rule
                 </span>
                 <p className="text-[#555555] text-[11px] leading-relaxed">
@@ -732,10 +732,10 @@ return (
 
             {/* Right Main Panel: Lesson Content */}
             <div className="lg:col-span-8">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
                 <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4 mb-6">
                   <div>
-                    <span className="text-[10px] font-mono uppercase font-bold text-orange-600 tracking-wider">
+                    <span className="text-[10px] font-mono uppercase font-bold text-[#C2410C] tracking-wider">
                       Module 18 &bull; Lesson {activeLesson}
                     </span>
                     <h2 className="text-xl font-bold text-[#111111] mt-1">
@@ -783,7 +783,7 @@ return (
                               setActiveLesson(nextKey);
                               setActiveWeek(lessons[nextKey].week);
                             }}
-                            className="flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-800 transition cursor-pointer"
+                            className="flex items-center gap-1.5 text-xs font-bold text-[#C2410C] hover:text-[#111111] transition cursor-pointer"
                           >
                             <span>Next: {nextKey}</span>
                             <ArrowRight size={13} />
@@ -804,9 +804,9 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* SIMULATOR 1: MULTI-TENANT ISOLATION STRATEGIES */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
                   Interactive Simulator 1
                 </span>
                 <h3 className="font-extrabold text-[#111111] text-base">
@@ -817,9 +817,9 @@ return (
             </div>
 
             {/* SIMULATOR 2: POSTGRESQL ROW-LEVEL SECURITY RUNNER */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
                   Interactive Simulator 2
                 </span>
                 <h3 className="font-extrabold text-[#111111] text-base">
@@ -830,9 +830,9 @@ return (
             </div>
 
             {/* SIMULATOR 3: OWASP BOLA / IDOR DEFENSE SIMULATOR */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
                   Interactive Simulator 3
                 </span>
                 <h3 className="font-extrabold text-[#111111] text-base">
@@ -849,7 +849,7 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "qa" && (
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/60 mb-2">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] mb-2">
               <h3 className="font-bold text-[#111111] text-sm">
                 15 Senior System Design Interview Questions &amp; Architectural Answers
               </h3>
@@ -962,9 +962,9 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assignments" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-xl border border-[#E5E5E5] bg-white space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase text-orange-600">Lab 1 &bull; Authentication</span>
+                <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C]">Lab 1 &bull; Authentication</span>
                 <span className="text-xs font-mono font-bold text-[#6B6B6B]">2–3 hours</span>
               </div>
               <h3 className="font-bold text-[#111111] text-sm">Secure Authentication &amp; Session Management</h3>
@@ -981,7 +981,7 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-xl border border-[#E5E5E5] bg-white space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase text-[#111111]">Lab 2 &bull; Authorization</span>
                 <span className="text-xs font-mono font-bold text-[#6B6B6B]">3–4 hours</span>
@@ -1000,7 +1000,7 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-xl border border-[#E5E5E5] bg-white space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase text-emerald-600">Lab 3 &bull; Multi-Tenancy</span>
                 <span className="text-xs font-mono font-bold text-[#6B6B6B]">3–4 hours</span>
@@ -1019,7 +1019,7 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-xl border border-[#E5E5E5] bg-white space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C]">Lab 4 &bull; Enterprise SSO</span>
                 <span className="text-xs font-mono font-bold text-[#6B6B6B]">3–4 hours</span>
@@ -1038,7 +1038,7 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs md:col-span-2">
+            <div className="p-5 rounded-xl border border-[#E5E5E5] bg-white space-y-3 md:col-span-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase text-[#555555]">Lab 5 &bull; Security Testing</span>
                 <span className="text-xs font-mono font-bold text-[#6B6B6B]">4–5 hours</span>
@@ -1063,10 +1063,10 @@ return (
         {/* TAB 5: KNOWLEDGE CHECK (QUIZ)                                      */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assessment" && (
-          <div className="max-w-3xl mx-auto rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+          <div className="max-w-3xl mx-auto rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
             <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4 mb-6">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
                   Self-Assessment Assessment
                 </span>
                 <h3 className="font-extrabold text-[#111111] text-lg">
@@ -1078,7 +1078,7 @@ return (
                   <span className="text-xs font-mono font-bold block text-[#6B6B6B]">Score</span>
                   <span
                     className={`text-xl font-extrabold font-mono ${
-                      calculateScore() >= 6 ? "text-emerald-600" : "text-orange-600"
+                      calculateScore() >= 6 ? "text-emerald-600" : "text-[#C2410C]"
                     }`}
                   >
                     {calculateScore()} / {quizQuestions.length}
@@ -1108,7 +1108,7 @@ return (
                             btnStyle = "border-[#E5E5E5] bg-white text-neutral-400 opacity-60";
                           }
                         } else if (selectedOpt === idx) {
-                          btnStyle = "border-orange-500 bg-orange-50 text-orange-950 font-bold ring-1 ring-orange-500";
+                          btnStyle = "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold ring-1 ring-[#111111]/15";
                         }
 
                         return (
@@ -1147,7 +1147,7 @@ return (
                   type="button"
                   onClick={() => setQuizSubmitted(true)}
                   disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                  className="w-full py-3 rounded-xl bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-xs"
+                  className="w-full py-3 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   Submit &amp; Check Answers
                 </button>
@@ -1221,19 +1221,19 @@ return (
                   href={paper.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-5 rounded-2xl border border-[#E5E5E5] bg-white hover:border-orange-400 hover:shadow-xs transition group flex flex-col justify-between"
+                  className="p-5 rounded-xl border border-[#E5E5E5] bg-white hover:border-[#E5E5E5] transition group flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between text-[10px] font-mono text-[#6B6B6B] mb-2">
-                      <span className="font-bold text-orange-600">Resource {paper.id}</span>
+                      <span className="font-bold text-[#C2410C]">Resource {paper.id}</span>
                       <span>{paper.source}</span>
                     </div>
-                    <h4 className="font-bold text-sm text-[#111111] group-hover:text-orange-600 transition">
+                    <h4 className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] transition">
                       {paper.title}
                     </h4>
                     <p className="text-xs text-[#555555] mt-2 leading-relaxed">{paper.focus}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-orange-600">
+                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-[#C2410C]">
                     <span>Read Documentation</span>
                     <ExternalLink size={13} />
                   </div>
@@ -1242,9 +1242,9 @@ return (
             </div>
 
             {/* What Comes Next Banner */}
-            <div className="mt-8 rounded-2xl border border-orange-200 bg-orange-50/70 p-5 flex items-center justify-between flex-wrap gap-4">
+            <div className="mt-8 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5 flex items-center justify-between flex-wrap gap-4">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
                   Masterclass Milestone &bull; Module 18 Complete
                 </span>
                 <span className="text-sm font-bold text-[#111111] block mt-0.5">
@@ -1258,7 +1258,7 @@ return (
                 <button
                   type="button"
                   onClick={() => navigate("/learning/system-design/reliability")}
-                  className="flex items-center gap-1.5 rounded-xl border border-orange-300 bg-white px-3.5 py-2 text-xs font-bold text-orange-700 hover:bg-orange-50 transition cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-2 text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                 >
                   <ArrowLeft size={14} />
                   <span>Back to Module 17 (Reliability)</span>
@@ -1273,7 +1273,7 @@ return (
                 <button
                   type="button"
                   onClick={() => navigate("/learning/system-design/realtime")}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-white hover:bg-[#C2410C] transition cursor-pointer"
                 >
                   <span>Next: Module 19 (Real-Time Systems)</span>
                   <ArrowRight size={14} />

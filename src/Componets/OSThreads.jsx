@@ -461,7 +461,7 @@ int main(int argc, char* argv[]) {
     return <ModuleErrorState track="os" currentModuleId="threads" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#111111] selection:text-[#111111]">
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Module Navigation Header */}
         <ModuleNav
@@ -470,11 +470,11 @@ return (
         />
 
         {/* Hero Section */}
-        <section className="bg-white rounded-2xl border border-[#E5E5E5]/80 p-6 sm:p-8 shadow-xs mb-8 transition-all">
+        <section className="bg-white rounded-xl border border-[#E5E5E5]/80 p-6 sm:p-8 mb-8 transition-all">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555]">
                   <Split className="w-3.5 h-3.5" />
                   Module 7 of 15
                 </span>
@@ -515,7 +515,7 @@ return (
               onClick={() => setActiveTab("theory")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "theory"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -526,7 +526,7 @@ return (
               onClick={() => setActiveTab("interactive-lab")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "interactive-lab"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -537,7 +537,7 @@ return (
               onClick={() => setActiveTab("checklist")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "checklist"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -548,7 +548,7 @@ return (
               onClick={() => setActiveTab("quiz")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "quiz"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -563,9 +563,9 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Learning Outcomes Box */}
-            <div className="bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border border-orange-200 rounded-2xl p-6 sm:p-7">
+            <div className="bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border border-[#E5E5E5] rounded-xl p-6 sm:p-7">
               <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2 mb-3">
-                <Sparkles className="w-5 h-5 text-orange-600" />
+                <Sparkles className="w-5 h-5 text-[#C2410C]" />
                 Module 7 Learning Outcomes
               </h3>
               <p className="text-[#555555] text-sm leading-relaxed mb-4">
@@ -608,8 +608,8 @@ return (
             </div>
 
             {/* LESSON 1: PROCESSES VERSUS THREADS */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-2">
                 Lesson 1
               </div>
               <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
@@ -621,7 +621,7 @@ return (
                 </p>
 
                 {/* Comparison Table */}
-                <div className="overflow-x-auto my-6 border border-[#E5E5E5] rounded-xl shadow-xs">
+                <div className="overflow-x-auto my-6 border border-[#E5E5E5] rounded-xl">
                   <table className="min-w-full text-left text-sm">
                     <thead className="bg-[#FAFAFA] border-b border-[#E5E5E5] text-[#111111] font-semibold">
                       <tr>
@@ -686,8 +686,8 @@ return (
             </article>
 
             {/* LESSON 2: THREAD LIFECYCLE & POSIX THREADS */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-2">
                 Lesson 2
               </div>
               <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
@@ -757,7 +757,7 @@ return (
                 <div className="relative rounded-xl overflow-hidden border border-[#111111] bg-[#111111] text-neutral-200 font-mono text-xs my-4">
                   <div className="flex items-center justify-between px-4 py-2 bg-[#111111] border-b border-[#111111] text-neutral-400">
                     <span className="flex items-center gap-2">
-                      <FileCode className="w-4 h-4 text-orange-500" />
+                      <FileCode className="w-4 h-4 text-[#C2410C]" />
                       pthread_parallel_sum.c — Safe Thread Argument & Return Pattern
                     </span>
                     <button
@@ -785,8 +785,8 @@ return (
             </article>
 
             {/* LESSON 3: THREADING MODELS, STACKS & TLS */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-2">
                 Lesson 3
               </div>
               <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
@@ -818,7 +818,7 @@ return (
                     </p>
                   </div>
 
-                  <div className="border border-[#FFD4C0] rounded-xl p-4 bg-[#FFF4EE]/50">
+                  <div className="border border-[#E5E5E5] rounded-xl p-4 bg-[#FFF4EE]/50">
                     <div className="font-bold text-[#9A3412] text-sm mb-1 flex items-center justify-between">
                       <span>Many-to-Many (M:N)</span>
                       <span className="text-[10px] bg-[#FFD4C0] px-1.5 py-0.5 rounded text-[#C2410C]">Hybrid / Go</span>
@@ -861,8 +861,8 @@ return (
             </article>
 
             {/* LESSON 4: CONCURRENCY, PARALLELISM & THREAD POOLS */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-2">
                 Lesson 4
               </div>
               <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
@@ -899,8 +899,8 @@ return (
             </article>
 
             {/* LESSON 5: AMDAHL'S LAW & FALSE SHARING */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-2">
                 Lesson 5
               </div>
               <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
@@ -951,8 +951,8 @@ typedef struct {
             </article>
 
             {/* LESSON 6: CAPSTONE BENCHMARKING LAB */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-2">
                 Lesson 6 & Capstone Lab
               </div>
               <h2 className="text-2xl font-serif font-bold text-[#111111] mb-4">
@@ -966,7 +966,7 @@ typedef struct {
                 <div className="relative rounded-xl overflow-hidden border border-[#111111] bg-[#111111] text-neutral-200 font-mono text-xs my-4">
                   <div className="flex items-center justify-between px-4 py-2 bg-[#111111] border-b border-[#111111] text-neutral-400">
                     <span className="flex items-center gap-2">
-                      <FileCode className="w-4 h-4 text-orange-500" />
+                      <FileCode className="w-4 h-4 text-[#C2410C]" />
                       thread_bench.c — Complete Benchmark Suite
                     </span>
                     <button
@@ -999,11 +999,11 @@ typedef struct {
         {activeTab === "interactive-lab" && (
           <div className="space-y-8">
             {/* TOOL 1: AMDAHL'S LAW SIMULATOR */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                   <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                    <Sliders className="w-5 h-5 text-orange-600" />
+                    <Sliders className="w-5 h-5 text-[#C2410C]" />
                     Interactive Amdahl's Law Speedup Simulator
                   </h3>
                   <p className="text-[#555555] text-sm mt-1">
@@ -1022,7 +1022,7 @@ typedef struct {
                 <div>
                   <div className="flex justify-between items-center mb-1 text-sm font-semibold text-[#111111]">
                     <span>Parallel Fraction (P):</span>
-                    <span className="text-orange-600 font-mono">{(parallelFraction * 100).toFixed(0)}%</span>
+                    <span className="text-[#C2410C] font-mono">{(parallelFraction * 100).toFixed(0)}%</span>
                   </div>
                   <input
                     type="range"
@@ -1031,7 +1031,7 @@ typedef struct {
                     step="0.01"
                     value={parallelFraction}
                     onChange={(e) => setParallelFraction(parseFloat(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <div className="flex justify-between text-[11px] text-[#6B6B6B] mt-1">
                     <span>50% Parallel (50% Serial)</span>
@@ -1042,7 +1042,7 @@ typedef struct {
                 <div>
                   <div className="flex justify-between items-center mb-1 text-sm font-semibold text-[#111111]">
                     <span>Active Cores (N):</span>
-                    <span className="text-orange-600 font-mono">{numCores} Cores</span>
+                    <span className="text-[#C2410C] font-mono">{numCores} Cores</span>
                   </div>
                   <div className="flex items-center gap-1.5 mt-2">
                     {[1, 2, 4, 8, 16, 32, 64].map((c) => (
@@ -1051,7 +1051,7 @@ typedef struct {
                         onClick={() => setNumCores(c)}
                         className={`flex-1 py-1.5 rounded text-xs font-bold transition cursor-pointer ${
                           numCores === c
-                            ? "bg-orange-600 text-white shadow-xs"
+                            ? "bg-[#111111] text-white"
                             : "bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -1066,7 +1066,7 @@ typedef struct {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                 <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white text-center">
                   <div className="text-xs text-[#6B6B6B] font-semibold uppercase">Computed Speedup</div>
-                  <div className="text-3xl font-bold text-orange-600 font-mono mt-1">
+                  <div className="text-3xl font-bold text-[#C2410C] font-mono mt-1">
                     {amdahlCalculations.speedup}x
                   </div>
                   <div className="text-[11px] text-[#6B6B6B] mt-1">Faster than single core</div>
@@ -1105,11 +1105,11 @@ typedef struct {
                           style={{ height: `${heightPercent}%` }}
                           className={`w-full rounded-t-md transition-all duration-300 ${
                             isCurrent
-                              ? "bg-gradient-to-t from-orange-600 to-amber-500 shadow-md ring-2 ring-orange-400"
+                              ? "bg-gradient-to-t from-orange-600 to-amber-500 ring-2 ring-[#111111]/15"
                               : "bg-[#D4D4D8] hover:bg-neutral-400"
                           }`}
                         />
-                        <span className={`text-[11px] font-semibold mt-2 ${isCurrent ? "text-orange-700 font-bold" : "text-[#555555]"}`}>
+                        <span className={`text-[11px] font-semibold mt-2 ${isCurrent ? "text-[#C2410C] font-bold" : "text-[#555555]"}`}>
                           {point.cores}c
                         </span>
                       </div>
@@ -1120,7 +1120,7 @@ typedef struct {
             </div>
 
             {/* TOOL 2: FALSE SHARING VISUALIZER */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                   <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
@@ -1208,10 +1208,10 @@ typedef struct {
             </div>
 
             {/* TOOL 3: INTERACTIVE TERMINAL SANDBOX */}
-            <div className="bg-[#111111] rounded-2xl border border-[#111111] overflow-hidden shadow-xl text-neutral-200 font-mono text-xs">
+            <div className="bg-[#111111] rounded-xl border border-[#111111] overflow-hidden text-neutral-200 font-mono text-xs">
               <div className="flex items-center justify-between px-4 py-3 bg-[#111111] border-b border-[#111111]">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-orange-500" />
+                  <Terminal className="w-4 h-4 text-[#C2410C]" />
                   <span className="font-bold text-neutral-300">Linux POSIX Thread Benchmark Sandbox</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1234,7 +1234,7 @@ typedef struct {
               <div className="p-4 space-y-3 max-h-80 overflow-y-auto">
                 {terminalHistory.map((item, idx) => (
                   <div key={idx} className="space-y-1">
-                    <div className="flex items-center gap-2 text-orange-400 font-bold">
+                    <div className="flex items-center gap-2 text-[#C2410C] font-bold">
                       <span>$</span>
                       <span>{item.command}</span>
                     </div>
@@ -1256,7 +1256,7 @@ typedef struct {
               {/* Command Input & Quick Buttons */}
               <div className="p-3 bg-[#111111] border-t border-[#111111] space-y-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-orange-400 font-bold">$</span>
+                  <span className="text-[#C2410C] font-bold">$</span>
                   <input
                     type="text"
                     value={customCommand}
@@ -1267,7 +1267,7 @@ typedef struct {
                   />
                   <button
                     onClick={() => executeTerminalCommand(customCommand)}
-                    className="px-3 py-1 bg-orange-600 hover:bg-orange-500 text-white rounded font-bold transition cursor-pointer"
+                    className="px-3 py-1 bg-[#111111] hover:bg-[#27272A] text-white rounded font-bold transition cursor-pointer"
                   >
                     Run
                   </button>
@@ -1301,7 +1301,7 @@ typedef struct {
 
         {/* TAB 3: CAPSTONE CHECKLIST */}
         {activeTab === "checklist" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
                 <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
@@ -1329,7 +1329,7 @@ typedef struct {
 Completion Score: ${Math.round((completedChecklistCount / 7) * 100)}%`;
                     copyToClipboard(report, "checklist-rep");
                   }}
-                  className="px-3.5 py-1.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-3.5 py-1.5 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
                 >
                   {copiedCodeId === "checklist-rep" ? (
                     <>
@@ -1397,7 +1397,7 @@ Completion Score: ${Math.round((completedChecklistCount / 7) * 100)}%`;
                     type="checkbox"
                     checked={checklist[item.key]}
                     onChange={() => {}}
-                    className="mt-1 h-4 w-4 rounded text-orange-600 accent-orange-600 cursor-pointer"
+                    className="mt-1 h-4 w-4 rounded text-[#C2410C] accent-[#111111] cursor-pointer"
                   />
                   <div>
                     <div className={`text-sm font-bold ${checklist[item.key] ? "text-emerald-900" : "text-[#111111]"}`}>
@@ -1413,11 +1413,11 @@ Completion Score: ${Math.round((completedChecklistCount / 7) * 100)}%`;
 
         {/* TAB 4: KNOWLEDGE ASSESSMENT (QUIZ) */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
                 <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                  <Award className="w-5 h-5 text-orange-600" />
+                  <Award className="w-5 h-5 text-[#C2410C]" />
                   Module 7 Knowledge Assessment
                 </h3>
                 <p className="text-[#555555] text-sm mt-1">
@@ -1475,7 +1475,7 @@ Completion Score: ${Math.round((completedChecklistCount / 7) * 100)}%`;
                                   ? "bg-rose-100 text-rose-900 line-through border border-rose-300"
                                   : "bg-white text-[#6B6B6B] border border-[#E5E5E5]"
                                 : isThisChosen
-                                ? "bg-orange-100 text-orange-900 font-semibold border border-orange-300"
+                                ? "bg-[#F4F4F5] text-[#111111] font-semibold border border-[#E5E5E5]"
                                 : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                             }`}
                           >
@@ -1504,7 +1504,7 @@ Completion Score: ${Math.round((completedChecklistCount / 7) * 100)}%`;
                 <button
                   onClick={handleQuizSubmit}
                   disabled={Object.keys(quizAnswers).length === 0}
-                  className="px-6 py-2.5 bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white rounded-xl text-sm font-bold transition shadow-xs cursor-pointer"
+                  className="px-6 py-2.5 bg-[#111111] hover:bg-[#27272A] disabled:opacity-50 text-white rounded-xl text-sm font-bold transition cursor-pointer"
                 >
                   Submit Assessment
                 </button>
@@ -1524,7 +1524,7 @@ Completion Score: ${Math.round((completedChecklistCount / 7) * 100)}%`;
           </button>
           <button
             onClick={() => navigate("/learning/os/concurrency")}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-xl transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#111111] hover:bg-[#27272A] rounded-xl transition cursor-pointer"
           >
             Next: Module 8 (Synchronization & Locks)
             <ArrowRight className="w-4 h-4" />

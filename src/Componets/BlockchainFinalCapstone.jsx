@@ -918,11 +918,11 @@ export default function BlockchainFinalCapstone() {
   }, [selectedChecklistCategory]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-orange-500 selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 pb-28 sm:pb-36 selection:bg-[#111111] selection:text-white overflow-x-hidden">
       <ModuleNav track="blockchain" currentModuleId="final-capstone" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-xl p-2.5 sm:p-3 shadow-2xs">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
             <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
@@ -931,7 +931,7 @@ export default function BlockchainFinalCapstone() {
                 onClick={() => setActiveTab("theory")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "theory"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -942,7 +942,7 @@ export default function BlockchainFinalCapstone() {
                 onClick={() => setActiveTab("simulators")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "simulators"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -952,7 +952,7 @@ export default function BlockchainFinalCapstone() {
           </div>
 
           <div className="hidden md:flex items-center gap-2 text-xs font-mono text-neutral-500 pr-1">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] animate-pulse" />
             <span>Module 24 · Production DApp Capstone</span>
           </div>
         </div>
@@ -978,8 +978,8 @@ export default function BlockchainFinalCapstone() {
             
       <div className="space-y-12">
         {/* Header / Intro */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-4">
             Interactive Capstone Engineering Workbenches
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 mb-3">
@@ -991,10 +991,10 @@ export default function BlockchainFinalCapstone() {
         </div>
 
         {/* WORKBENCH 1: VoteChain Full-Lifecycle Simulator */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-neutral-100">
             <div>
-              <span className="text-xs font-mono font-bold uppercase text-orange-600 tracking-wider">Workbench 1 of 4 · Blueprint A</span>
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C] tracking-wider">Workbench 1 of 4 · Blueprint A</span>
               <h3 className="text-xl font-bold text-neutral-900 mt-1">VoteChain Ballot Conservation & Lifecycle Simulator</h3>
               <p className="text-sm text-neutral-500 mt-1">
                 Step through election initialization, candidate registration, eligible ballot casting, duplicate vote prevention, and mathematical invariant verification.
@@ -1014,7 +1014,7 @@ export default function BlockchainFinalCapstone() {
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
             <div className="p-4 rounded-xl border border-neutral-200 bg-neutral-50">
               <div className="text-[10px] font-mono uppercase text-neutral-500">Election State</div>
-              <div className="text-base font-bold text-orange-600 font-mono mt-1 uppercase">
+              <div className="text-base font-bold text-[#C2410C] font-mono mt-1 uppercase">
                 {voteElectionState}
               </div>
               <div className="text-[11px] text-neutral-500 mt-1">Enforced by state machine</div>
@@ -1055,19 +1055,19 @@ export default function BlockchainFinalCapstone() {
                 {voteCandidates.map((cand) => (
                   <div
                     key={cand.id}
-                    className="p-4 rounded-xl border border-neutral-200 bg-white hover:border-orange-300 transition flex items-center justify-between"
+                    className="p-4 rounded-xl border border-neutral-200 bg-white hover:border-[#E5E5E5] transition flex items-center justify-between"
                   >
                     <div>
                       <div className="text-xs font-bold text-neutral-900">{cand.name}</div>
                       <div className="text-[11px] text-neutral-500 font-mono">CID: {cand.cid}</div>
-                      <div className="text-lg font-extrabold text-orange-600 font-mono mt-1">
+                      <div className="text-lg font-extrabold text-[#C2410C] font-mono mt-1">
                         {cand.votes} votes
                       </div>
                     </div>
                     <button
                       onClick={() => castBallot(cand.id)}
                       disabled={voteElectionState !== "ACTIVE" || hasActiveVoted}
-                      className="px-3 py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-neutral-200 disabled:text-neutral-400 text-white rounded-lg text-xs font-bold transition whitespace-nowrap shadow-sm"
+                      className="px-3 py-2 bg-[#111111] hover:bg-[#27272A] disabled:bg-neutral-200 disabled:text-neutral-400 text-white rounded-lg text-xs font-bold transition whitespace-nowrap"
                     >
                       Cast Ballot
                     </button>
@@ -1153,10 +1153,10 @@ export default function BlockchainFinalCapstone() {
         </div>
 
         {/* WORKBENCH 2: DeFi Lending Risk & Health Factor Calculator */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-neutral-100">
             <div>
-              <span className="text-xs font-mono font-bold uppercase text-orange-600 tracking-wider">Workbench 2 of 4 · Blueprint D</span>
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C] tracking-wider">Workbench 2 of 4 · Blueprint D</span>
               <h3 className="text-xl font-bold text-neutral-900 mt-1">DeFi Lending Risk & Chainlink Health Factor Engine</h3>
               <p className="text-sm text-neutral-500 mt-1">
                 Simulate real-time collateralization ratios, Chainlink oracle price fluctuations, and health factor liquidation triggers.
@@ -1225,7 +1225,7 @@ export default function BlockchainFinalCapstone() {
             <div>
               <div className="flex justify-between text-xs font-bold text-neutral-800 mb-1">
                 <span>Chainlink ETH Price Ticker</span>
-                <span className="font-mono text-orange-600">${defiEthPrice}</span>
+                <span className="font-mono text-[#C2410C]">${defiEthPrice}</span>
               </div>
               <input
                 type="range"
@@ -1234,7 +1234,7 @@ export default function BlockchainFinalCapstone() {
                 step="50"
                 value={defiEthPrice}
                 onChange={(e) => setDefiEthPrice(parseFloat(e.target.value))}
-                className="w-full accent-orange-600"
+                className="w-full accent-[#111111]"
               />
               <div className="flex justify-between text-[10px] text-neutral-500 font-mono mt-1">
                 <span>$1,200 (Crash)</span>
@@ -1246,7 +1246,7 @@ export default function BlockchainFinalCapstone() {
             <div>
               <div className="flex justify-between text-xs font-bold text-neutral-800 mb-1">
                 <span>Collateral Deposited</span>
-                <span className="font-mono text-orange-600">{defiCollateralEth.toFixed(1)} ETH</span>
+                <span className="font-mono text-[#C2410C]">{defiCollateralEth.toFixed(1)} ETH</span>
               </div>
               <input
                 type="range"
@@ -1255,7 +1255,7 @@ export default function BlockchainFinalCapstone() {
                 step="0.5"
                 value={defiCollateralEth}
                 onChange={(e) => setDefiCollateralEth(parseFloat(e.target.value))}
-                className="w-full accent-orange-600"
+                className="w-full accent-[#111111]"
               />
               <div className="flex justify-between text-[10px] text-neutral-500 font-mono mt-1">
                 <span>1.0 ETH</span>
@@ -1267,7 +1267,7 @@ export default function BlockchainFinalCapstone() {
             <div>
               <div className="flex justify-between text-xs font-bold text-neutral-800 mb-1">
                 <span>Borrowed USDC Debt</span>
-                <span className="font-mono text-orange-600">${defiBorrowedUsdc.toLocaleString()}</span>
+                <span className="font-mono text-[#C2410C]">${defiBorrowedUsdc.toLocaleString()}</span>
               </div>
               <input
                 type="range"
@@ -1276,7 +1276,7 @@ export default function BlockchainFinalCapstone() {
                 step="500"
                 value={defiBorrowedUsdc}
                 onChange={(e) => setDefiBorrowedUsdc(parseFloat(e.target.value))}
-                className="w-full accent-orange-600"
+                className="w-full accent-[#111111]"
               />
               <div className="flex justify-between text-[10px] text-neutral-500 font-mono mt-1">
                 <span>$1,000</span>
@@ -1295,10 +1295,10 @@ export default function BlockchainFinalCapstone() {
         </div>
 
         {/* WORKBENCH 3: NFT Marketplace Escrow & Royalty Settlement */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-neutral-100">
             <div>
-              <span className="text-xs font-mono font-bold uppercase text-orange-600 tracking-wider">Workbench 3 of 4 · Blueprint B</span>
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C] tracking-wider">Workbench 3 of 4 · Blueprint B</span>
               <h3 className="text-xl font-bold text-neutral-900 mt-1">NFT Marketplace Escrow & ERC-2981 Royalty Engine</h3>
               <p className="text-sm text-neutral-500 mt-1">
                 Simulate listing, purchasing, and automatic 3-way payment distribution: creator royalties, platform fees, and net seller payout.
@@ -1321,11 +1321,11 @@ export default function BlockchainFinalCapstone() {
             {/* NFT Card Preview */}
             <div className="p-5 rounded-xl border border-neutral-200 bg-neutral-50 flex flex-col justify-between">
               <div>
-                <div className="text-[10px] font-mono uppercase text-orange-600 font-bold mb-1">ERC-721 #0421</div>
+                <div className="text-[10px] font-mono uppercase text-[#C2410C] font-bold mb-1">ERC-721 #0421</div>
                 <div className="text-base font-bold text-neutral-900">CyberNebula Genesis #42</div>
                 <div className="text-xs text-neutral-500 font-mono mt-0.5">IPFS: bafybeig...artwork</div>
                 <div className="mt-4 p-3 rounded-lg bg-neutral-900 text-neutral-200 text-xs font-mono">
-                  <div>List Price: <span className="text-orange-400 font-bold">{nftPriceEth.toFixed(2)} ETH</span></div>
+                  <div>List Price: <span className="text-[#C2410C] font-bold">{nftPriceEth.toFixed(2)} ETH</span></div>
                   <div>Royalty: <span className="text-emerald-400">{(nftRoyaltyBps / 100).toFixed(1)}% (ERC-2981)</span></div>
                   <div>Market Fee: <span className="text-neutral-300">{(nftMarketFeeBps / 100).toFixed(1)}%</span></div>
                 </div>
@@ -1334,7 +1334,7 @@ export default function BlockchainFinalCapstone() {
               <button
                 onClick={() => setNftSold(true)}
                 disabled={nftSold}
-                className="mt-4 w-full py-2.5 bg-orange-600 hover:bg-orange-700 disabled:bg-neutral-300 text-white font-bold rounded-xl text-xs transition shadow-sm"
+                className="mt-4 w-full py-2.5 bg-[#111111] hover:bg-[#27272A] disabled:bg-neutral-300 text-white font-bold rounded-xl text-xs transition"
               >
                 {nftSold ? "NFT Sold (Escrow Released)" : `Execute Buy (${nftPriceEth.toFixed(2)} ETH)`}
               </button>
@@ -1384,10 +1384,10 @@ export default function BlockchainFinalCapstone() {
         </div>
 
         {/* WORKBENCH 4: Supply Chain Provenance State Machine */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-neutral-100">
             <div>
-              <span className="text-xs font-mono font-bold uppercase text-orange-600 tracking-wider">Workbench 4 of 4 · Blueprint C</span>
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C] tracking-wider">Workbench 4 of 4 · Blueprint C</span>
               <h3 className="text-xl font-bold text-neutral-900 mt-1">Supply Chain State Machine & Custody Tracker</h3>
               <p className="text-sm text-neutral-500 mt-1">
                 Follow an organic product batch through 6 custody stages with role-based cryptographic transition verification.
@@ -1415,7 +1415,7 @@ export default function BlockchainFinalCapstone() {
                 key={idx}
                 className={`p-3 rounded-xl border text-center transition ${
                   supplyStage === idx
-                    ? "border-orange-500 bg-orange-50 font-bold text-orange-900 ring-2 ring-orange-300"
+                    ? "border-[#111111] bg-[#F4F4F5] font-bold text-[#111111] ring-2 ring-[#111111]/15"
                     : supplyStage > idx
                     ? "border-emerald-300 bg-emerald-50 text-emerald-800"
                     : "border-neutral-200 bg-neutral-50 text-neutral-400"
@@ -1431,7 +1431,7 @@ export default function BlockchainFinalCapstone() {
           <div className="bg-neutral-900 text-neutral-200 rounded-xl p-5 mb-6 font-mono text-xs">
             <div className="flex items-center justify-between border-b border-neutral-800 pb-3 mb-3">
               <div>
-                <span className="text-orange-400 font-bold uppercase text-[10px] tracking-wider">
+                <span className="text-[#C2410C] font-bold uppercase text-[10px] tracking-wider">
                   Active Custodian Role:
                 </span>
                 <span className="text-white font-bold ml-2">{supplySteps[supplyStage].role}</span>
@@ -1447,7 +1447,7 @@ export default function BlockchainFinalCapstone() {
               <button
                 onClick={() => setSupplyStage((prev) => Math.min(5, prev + 1))}
                 disabled={supplyStage === 5}
-                className="px-4 py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-neutral-700 text-white rounded-lg text-xs font-bold transition shadow-sm"
+                className="px-4 py-2 bg-[#111111] hover:bg-[#27272A] disabled:bg-neutral-700 text-white rounded-lg text-xs font-bold transition"
               >
                 {supplyStage === 5 ? "Lifecycle Complete (Customer Verified)" : `Transition to ${supplySteps[Math.min(5, supplyStage + 1)].state}`}
               </button>
@@ -1461,9 +1461,9 @@ export default function BlockchainFinalCapstone() {
           <div className="space-y-12">
             
       {/* SECTION 1: Introduction to the Final Blockchain Capstone */}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 1
           </span>
           <span className="text-xs font-mono text-neutral-500">Capstone Foundations</span>
@@ -1558,9 +1558,9 @@ SMART CONTRACTS (EVM / Solidity)      POSTGRESQL DATABASE (Fast Search / Indexin
       </section>
 
       {/* SECTION 2: Capstone Project Selection */}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 2
           </span>
           <span className="text-xs font-mono text-neutral-500">Project Selection</span>
@@ -1576,7 +1576,7 @@ SMART CONTRACTS (EVM / Solidity)      POSTGRESQL DATABASE (Fast Search / Indexin
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-orange-600">Blueprint A (Recommended Reference)</span>
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C]">Blueprint A (Recommended Reference)</span>
               <h4 className="font-bold text-neutral-900 text-base">Decentralized Voting System (VoteChain)</h4>
               <p className="text-xs text-neutral-600">
                 A transparent election system where administrators initialize elections, register eligible voters, and participants submit ballots with duplicate-vote prevention and verifiable on-chain tallies.
@@ -1585,7 +1585,7 @@ SMART CONTRACTS (EVM / Solidity)      POSTGRESQL DATABASE (Fast Search / Indexin
             </div>
 
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-orange-600">Blueprint B</span>
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C]">Blueprint B</span>
               <h4 className="font-bold text-neutral-900 text-base">NFT Marketplace (NebulaMarket)</h4>
               <p className="text-xs text-neutral-600">
                 A decentralized marketplace enabling creators to mint ERC-721/1155 assets, upload metadata to IPFS, list items for sale, enforce ERC-2981 royalties, and execute escrow settlements.
@@ -1594,7 +1594,7 @@ SMART CONTRACTS (EVM / Solidity)      POSTGRESQL DATABASE (Fast Search / Indexin
             </div>
 
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-orange-600">Blueprint C</span>
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C]">Blueprint C</span>
               <h4 className="font-bold text-neutral-900 text-base">Blockchain Supply Chain DApp (TraceChain)</h4>
               <p className="text-xs text-neutral-600">
                 An enterprise provenance tracker following batches through Farm &rarr; Manufacturer &rarr; Distributor &rarr; Warehouse &rarr; Retailer &rarr; Consumer with role-based transitions and QR verification.
@@ -1603,7 +1603,7 @@ SMART CONTRACTS (EVM / Solidity)      POSTGRESQL DATABASE (Fast Search / Indexin
             </div>
 
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-orange-600">Blueprint D</span>
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C]">Blueprint D</span>
               <h4 className="font-bold text-neutral-900 text-base">DeFi Lending Protocol (LendSpace)</h4>
               <p className="text-xs text-neutral-600">
                 An advanced financial platform where users supply collateral, borrow synthetic stablecoins, monitor real-time Health Factors via Chainlink oracles, and execute liquidations.
@@ -1674,9 +1674,9 @@ SMART CONTRACTS (EVM / Solidity)      POSTGRESQL DATABASE (Fast Search / Indexin
       </section>
 
       {/* SECTION 3: Project Requirements and Specification */}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 3
           </span>
           <span className="text-xs font-mono text-neutral-500">Requirements Engineering</span>
@@ -1774,9 +1774,9 @@ SMART CONTRACTS (EVM / Solidity)      POSTGRESQL DATABASE (Fast Search / Indexin
       </section>
 
       {/* SECTION 4: System Architecture Design */}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 4
           </span>
           <span className="text-xs font-mono text-neutral-500">System Architecture</span>
@@ -1807,9 +1807,9 @@ SMART CONTRACTS (EVM / Solidity)      POSTGRESQL DATABASE (Fast Search / Indexin
       </section>
 
       {/* SECTION 5: Blockchain Selection */}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 5
           </span>
           <span className="text-xs font-mono text-neutral-500">Infrastructure Decision</span>
@@ -1864,9 +1864,9 @@ SMART CONTRACTS (EVM / Solidity)      POSTGRESQL DATABASE (Fast Search / Indexin
       </section>
 
       {/* SECTION 6: Smart Contract Architecture */}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 6
           </span>
           <span className="text-xs font-mono text-neutral-500">Contract Design</span>
@@ -1905,9 +1905,9 @@ SMART CONTRACTS (EVM / Solidity)      POSTGRESQL DATABASE (Fast Search / Indexin
       </section>
 
       {/* SECTION 7: Database and Off-Chain Storage Design */}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 7
           </span>
           <span className="text-xs font-mono text-neutral-500">Off-Chain Data Engineering</span>
@@ -1923,25 +1923,25 @@ SMART CONTRACTS (EVM / Solidity)      POSTGRESQL DATABASE (Fast Search / Indexin
 
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto space-y-3">
             <div>
-              <span className="text-orange-400 font-bold">TABLE users</span> (id UUID PRIMARY KEY, wallet_address VARCHAR(42) UNIQUE NOT NULL, created_at TIMESTAMP DEFAULT NOW());
+              <span className="text-[#C2410C] font-bold">TABLE users</span> (id UUID PRIMARY KEY, wallet_address VARCHAR(42) UNIQUE NOT NULL, created_at TIMESTAMP DEFAULT NOW());
             </div>
             <div>
-              <span className="text-orange-400 font-bold">TABLE elections</span> (id UUID PRIMARY KEY, chain_id BIGINT NOT NULL, contract_address VARCHAR(42) NOT NULL, election_id BIGINT NOT NULL, status VARCHAR(20) NOT NULL, start_time TIMESTAMP NOT NULL, end_time TIMESTAMP NOT NULL, UNIQUE(chain_id, contract_address, election_id));
+              <span className="text-[#C2410C] font-bold">TABLE elections</span> (id UUID PRIMARY KEY, chain_id BIGINT NOT NULL, contract_address VARCHAR(42) NOT NULL, election_id BIGINT NOT NULL, status VARCHAR(20) NOT NULL, start_time TIMESTAMP NOT NULL, end_time TIMESTAMP NOT NULL, UNIQUE(chain_id, contract_address, election_id));
             </div>
             <div>
-              <span className="text-orange-400 font-bold">TABLE candidates</span> (id UUID PRIMARY KEY, election_id UUID REFERENCES elections(id), candidate_id BIGINT NOT NULL, name VARCHAR(100) NOT NULL, metadata_cid VARCHAR(100));
+              <span className="text-[#C2410C] font-bold">TABLE candidates</span> (id UUID PRIMARY KEY, election_id UUID REFERENCES elections(id), candidate_id BIGINT NOT NULL, name VARCHAR(100) NOT NULL, metadata_cid VARCHAR(100));
             </div>
             <div>
-              <span className="text-orange-400 font-bold">TABLE transactions</span> (id UUID PRIMARY KEY, transaction_hash VARCHAR(66) NOT NULL, log_index BIGINT NOT NULL, wallet_address VARCHAR(42) NOT NULL, event_type VARCHAR(50) NOT NULL, block_number BIGINT NOT NULL, UNIQUE(transaction_hash, log_index));
+              <span className="text-[#C2410C] font-bold">TABLE transactions</span> (id UUID PRIMARY KEY, transaction_hash VARCHAR(66) NOT NULL, log_index BIGINT NOT NULL, wallet_address VARCHAR(42) NOT NULL, event_type VARCHAR(50) NOT NULL, block_number BIGINT NOT NULL, UNIQUE(transaction_hash, log_index));
             </div>
           </div>
         </div>
       </section>
 
       {/* SECTION 8: Solidity Implementation */}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 8
           </span>
           <span className="text-xs font-mono text-neutral-500">Smart Contract Implementation</span>
@@ -1979,9 +1979,9 @@ function vote(uint256 electionId, uint256 candidateId) external nonReentrant {
 
 
       {/* SECTION 9: Frontend Implementation with React */}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 9
           </span>
           <span className="text-xs font-mono text-neutral-500">Frontend Engineering</span>
@@ -2045,9 +2045,9 @@ export function CastBallotButton({ electionId, candidateId }) {
       </section>
 
       {/* SECTION 10: Wallet Integration */}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-neutral-500">Authentication</span>
@@ -2071,9 +2071,9 @@ export function CastBallotButton({ electionId, candidateId }) {
       </section>
 
       {/* SECTION 11: Contract Deployment */}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-neutral-500">Deployment & DevOps</span>
@@ -2096,9 +2096,9 @@ export function CastBallotButton({ electionId, candidateId }) {
       </section>
 
       {/* SECTION 12: Automated Testing */}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-neutral-500">Verification & QA</span>
@@ -2124,7 +2124,7 @@ export function CastBallotButton({ electionId, candidateId }) {
           </div>
 
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto">
-            <div className="text-orange-400 font-bold uppercase text-[10px] tracking-wider mb-1">
+            <div className="text-[#C2410C] font-bold uppercase text-[10px] tracking-wider mb-1">
               Core Ballot Conservation Invariant:
             </div>
             <pre className="overflow-x-auto [scrollbar-width:thin]">{`// Invariant: Total Recorded Votes must exactly equal the sum of votes across all candidates
@@ -2137,9 +2137,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 13: Security Audit */}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-neutral-500">Security & Auditing</span>
@@ -2175,9 +2175,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 14: Gas Optimization */}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-neutral-500">Performance Engineering</span>
@@ -2203,9 +2203,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 15: IPFS Integration */}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-neutral-500">Decentralized Storage</span>
@@ -2234,9 +2234,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 16: CI/CD Pipeline */}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-neutral-500">DevOps & Automation</span>
@@ -2250,7 +2250,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
             Continuous Integration enforces strict automated testing before any pull request can be merged:
           </p>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto space-y-1">
-            <div className="text-orange-400 font-bold">.github/workflows/ci.yml:</div>
+            <div className="text-[#C2410C] font-bold">.github/workflows/ci.yml:</div>
             <div>name: Blockchain CI</div>
             <div>on: [push, pull_request]</div>
             <div>jobs:</div>
@@ -2270,9 +2270,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
 
 
       {/* SECTION 17: Testnet Deployment */}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-neutral-500">Release Management</span>
@@ -2307,9 +2307,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 18: Application Monitoring */}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-neutral-500">Production Operations</span>
@@ -2340,9 +2340,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 19: Technical Documentation */}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-neutral-500">Engineering Standards</span>
@@ -2359,9 +2359,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 20: Technical Presentation */}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 20
           </span>
           <span className="text-xs font-mono text-neutral-500">Oral Defense</span>
@@ -2392,9 +2392,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 21: Blueprint B — NFT Marketplace */}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-neutral-500">Alternative Blueprint B</span>
@@ -2408,7 +2408,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
             Blueprint B implements an open marketplace for ERC-721 and ERC-1155 tokens with on-chain escrow and automated ERC-2981 royalty enforcement:
           </p>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto space-y-2">
-            <div><span className="text-orange-400 font-bold">ERC-2981 Royalty Interface:</span></div>
+            <div><span className="text-[#C2410C] font-bold">ERC-2981 Royalty Interface:</span></div>
             <div>function royaltyInfo(uint256 tokenId, uint256 salePrice) external view returns (address receiver, uint256 royaltyAmount);</div>
             <div className="pt-2 text-neutral-400">
               When a buyer calls `buyItem(nftAddress, tokenId)`, the marketplace queries `royaltyInfo()`, deducts the calculated fee, and transfers it directly to the creator before releasing net proceeds to the seller and transferring the NFT from escrow to the buyer.
@@ -2418,9 +2418,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 22: Blueprint C — Blockchain Supply Chain */}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-neutral-500">Alternative Blueprint C</span>
@@ -2443,9 +2443,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 23: Blueprint D — DeFi Lending Platform */}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-neutral-500">Alternative Blueprint D</span>
@@ -2460,7 +2460,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4 font-mono text-xs">
             <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200">
-              <span className="text-orange-400 font-bold">Loan-to-Value (LTV) Formula:</span>
+              <span className="text-[#C2410C] font-bold">Loan-to-Value (LTV) Formula:</span>
               <div className="mt-2 text-sm text-white">LTV = (Borrowed Debt / Collateral Value) &times; 100</div>
               <p className="text-[11px] text-neutral-400 mt-2">Maximum initial borrowing capacity (typically 75%).</p>
             </div>
@@ -2478,9 +2478,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
 
             
       {/* SECTION 24: Integrating the Entire Course */}
-      <section id="section-24" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 24
           </span>
           <span className="text-xs font-mono text-neutral-500">Curriculum Synthesis</span>
@@ -2546,9 +2546,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 25: Recommended Final Repository Structure */}
-      <section id="section-25" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-25" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 25
           </span>
           <span className="text-xs font-mono text-neutral-500">Monorepo Engineering</span>
@@ -2590,9 +2590,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 26: Capstone Development Roadmap */}
-      <section id="section-26" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-26" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 26
           </span>
           <span className="text-xs font-mono text-neutral-500">Project Management</span>
@@ -2631,9 +2631,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 27: Required Capstone Deliverables */}
-      <section id="section-27" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-27" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 27
           </span>
           <span className="text-xs font-mono text-neutral-500">Submission Requirements</span>
@@ -2681,9 +2681,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 28: Final Project Evaluation Rubric */}
-      <section id="section-28" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-28" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 28
           </span>
           <span className="text-xs font-mono text-neutral-500">Academic Grading</span>
@@ -2705,11 +2705,11 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
               <tbody className="divide-y divide-neutral-200">
                 <tr><td className="p-3 font-bold text-neutral-900">Problem Definition & Requirements</td><td className="p-3">10 pts</td><td className="p-3 text-neutral-600">Clear problem statement, stakeholder analysis, FR-01–FR-10, and bounded scope.</td></tr>
                 <tr><td className="p-3 font-bold text-neutral-900">Blockchain & System Architecture</td><td className="p-3">10 pts</td><td className="p-3 text-neutral-600">Decoupled 3-layer architecture, network selection rationale, and on/off-chain partitioning.</td></tr>
-                <tr><td className="p-3 font-bold text-neutral-900">Smart Contract Implementation</td><td className="p-3 font-bold text-orange-600">20 pts</td><td className="p-3 text-neutral-600">Modular design, RBAC access control, state machine guards, and gas optimization.</td></tr>
+                <tr><td className="p-3 font-bold text-neutral-900">Smart Contract Implementation</td><td className="p-3 font-bold text-[#C2410C]">20 pts</td><td className="p-3 text-neutral-600">Modular design, RBAC access control, state machine guards, and gas optimization.</td></tr>
                 <tr><td className="p-3 font-bold text-neutral-900">Frontend & Wallet Integration</td><td className="p-3">10 pts</td><td className="p-3 text-neutral-600">React + Wagmi/Viem UI, responsive dashboards, and SIWE cryptographic login.</td></tr>
                 <tr><td className="p-3 font-bold text-neutral-900">Backend, Database & IPFS</td><td className="p-3">10 pts</td><td className="p-3 text-neutral-600">PostgreSQL indexing, WebSocket log listener, reorg handling, and IPFS pinning.</td></tr>
-                <tr><td className="p-3 font-bold text-neutral-900">Automated Testing Suite</td><td className="p-3 font-bold text-orange-600">15 pts</td><td className="p-3 text-neutral-600">Unit, integration, negative, and property-based invariant tests with high coverage.</td></tr>
-                <tr><td className="p-3 font-bold text-neutral-900">Security Assessment & Audit</td><td className="p-3 font-bold text-orange-600">15 pts</td><td className="p-3 text-neutral-600">Threat modeling, OWASP SCSVS review, static analysis (Slither), and CEI patterns.</td></tr>
+                <tr><td className="p-3 font-bold text-neutral-900">Automated Testing Suite</td><td className="p-3 font-bold text-[#C2410C]">15 pts</td><td className="p-3 text-neutral-600">Unit, integration, negative, and property-based invariant tests with high coverage.</td></tr>
+                <tr><td className="p-3 font-bold text-neutral-900">Security Assessment & Audit</td><td className="p-3 font-bold text-[#C2410C]">15 pts</td><td className="p-3 text-neutral-600">Threat modeling, OWASP SCSVS review, static analysis (Slither), and CEI patterns.</td></tr>
                 <tr><td className="p-3 font-bold text-neutral-900">Deployment & Documentation</td><td className="p-3">5 pts</td><td className="p-3 text-neutral-600">Public testnet deployment, verified explorer links, and 19-section README.</td></tr>
                 <tr><td className="p-3 font-bold text-neutral-900">Technical Defense & Live Demo</td><td className="p-3">5 pts</td><td className="p-3 text-neutral-600">12-slide technical presentation and functioning live on-chain demonstration.</td></tr>
               </tbody>
@@ -2719,9 +2719,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 24b: Five Numerical Calculations */}
-      <section id="section-24b" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24b" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Quantitative Engineering
           </span>
           <span className="text-xs font-mono text-neutral-500">Economic & Computational Modeling</span>
@@ -2735,7 +2735,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
             <div key={prob.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="font-bold text-neutral-900 text-sm sm:text-base">{prob.title}</h4>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-bold uppercase">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-bold uppercase">
                   Quantitative Problem
                 </span>
               </div>
@@ -2753,7 +2753,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
                 </ul>
               </div>
               <div className="p-4 rounded-lg bg-neutral-900 text-neutral-200 text-xs font-mono space-y-1.5 overflow-x-auto">
-                <div className="text-orange-400 font-bold uppercase text-[10px] tracking-wider mb-1">
+                <div className="text-[#C2410C] font-bold uppercase text-[10px] tracking-wider mb-1">
                   Step-by-Step Mathematical Derivation:
                 </div>
                 {prob.steps.map((st, i) => (
@@ -2810,9 +2810,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
 
             
       {/* SECTION 29: Final Viva & Technical Interview */}
-      <section id="section-29" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-8">
+      <section id="section-29" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-8">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 29
           </span>
           <span className="text-xs font-mono text-neutral-500">Oral Defense & Evaluation</span>
@@ -2838,7 +2838,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
                 placeholder="Search defense questions..."
                 value={interviewSearch}
                 onChange={(e) => setInterviewSearch(e.target.value)}
-                className="px-3 py-1.5 border border-neutral-300 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-orange-500 w-full sm:w-64"
+                className="px-3 py-1.5 border border-neutral-300 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#111111]/15 w-full sm:w-64"
               />
             </div>
           </div>
@@ -2861,7 +2861,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
                       className="w-full text-left p-4 bg-[#fbfaf7] hover:bg-[#FAFAFA] flex items-center justify-between gap-4 transition"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="text-xs font-mono font-bold text-orange-600">
+                        <span className="text-xs font-mono font-bold text-[#C2410C]">
                           #{idx + 1}
                         </span>
                         <span className="text-xs sm:text-sm font-bold text-neutral-800">
@@ -3000,7 +3000,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
               <button
                 onClick={handleSubmitQuiz}
                 disabled={Object.keys(userAnswers).length === 0}
-                className="px-6 py-2.5 bg-orange-600 hover:bg-orange-700 disabled:bg-neutral-300 text-white rounded-xl text-xs font-bold transition shadow-sm"
+                className="px-6 py-2.5 bg-[#111111] hover:bg-[#27272A] disabled:bg-neutral-300 text-white rounded-xl text-xs font-bold transition"
               >
                 Submit Assessment ({Object.keys(userAnswers).length}/{QUIZ_QUESTIONS.length})
               </button>
@@ -3008,7 +3008,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
           ) : (
             <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <div className="text-xs font-mono uppercase text-orange-400 tracking-wider">
+                <div className="text-xs font-mono uppercase text-[#C2410C] tracking-wider">
                   Capstone Assessment Results
                 </div>
                 <div className="text-xl sm:text-2xl font-bold mt-1">
@@ -3022,7 +3022,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
               </div>
               <button
                 onClick={resetQuiz}
-                className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold transition whitespace-nowrap"
+                className="px-4 py-2 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl text-xs font-bold transition whitespace-nowrap"
               >
                 Retake Examination
               </button>
@@ -3033,9 +3033,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
 
             
       {/* SECTION 30: Advanced Research Directions */}
-      <section id="section-30" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-30" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 30
           </span>
           <span className="text-xs font-mono text-neutral-500">Post-Capstone Horizons</span>
@@ -3079,9 +3079,9 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 31: Recommended Learning Resources */}
-      <section id="section-31" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-31" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 31
           </span>
           <span className="text-xs font-mono text-neutral-500">Official Standards</span>
@@ -3104,7 +3104,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
             >
               <div className="flex items-center justify-between text-neutral-900 font-bold">
                 <span>Ethereum Developer Docs</span>
-                <ExternalLink className="w-3.5 h-3.5 text-orange-600" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#C2410C]" />
               </div>
               <p className="text-neutral-600 text-[11px]">EVM architecture, transactions, and consensus.</p>
             </a>
@@ -3117,7 +3117,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
             >
               <div className="flex items-center justify-between text-neutral-900 font-bold">
                 <span>Solidity Documentation</span>
-                <ExternalLink className="w-3.5 h-3.5 text-orange-600" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#C2410C]" />
               </div>
               <p className="text-neutral-600 text-[11px]">Language grammar, assembly, and compiler optimization.</p>
             </a>
@@ -3130,7 +3130,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
             >
               <div className="flex items-center justify-between text-neutral-900 font-bold">
                 <span>OpenZeppelin 5.x Docs</span>
-                <ExternalLink className="w-3.5 h-3.5 text-orange-600" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#C2410C]" />
               </div>
               <p className="text-neutral-600 text-[11px]">Audited AccessControl, ERC standards, and ReentrancyGuard.</p>
             </a>
@@ -3143,7 +3143,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
             >
               <div className="flex items-center justify-between text-neutral-900 font-bold">
                 <span>Foundry Book</span>
-                <ExternalLink className="w-3.5 h-3.5 text-orange-600" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#C2410C]" />
               </div>
               <p className="text-neutral-600 text-[11px]">Forge testing, Cast CLI, and invariant fuzzing.</p>
             </a>
@@ -3156,7 +3156,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
             >
               <div className="flex items-center justify-between text-neutral-900 font-bold">
                 <span>Hardhat 3 Documentation</span>
-                <ExternalLink className="w-3.5 h-3.5 text-orange-600" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#C2410C]" />
               </div>
               <p className="text-neutral-600 text-[11px]">TypeScript test runner and Hardhat Ignition modules.</p>
             </a>
@@ -3169,7 +3169,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
             >
               <div className="flex items-center justify-between text-neutral-900 font-bold">
                 <span>Wagmi React Docs</span>
-                <ExternalLink className="w-3.5 h-3.5 text-orange-600" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#C2410C]" />
               </div>
               <p className="text-neutral-600 text-[11px]">Multi-wallet connector, Viem client, and TanStack query.</p>
             </a>
@@ -3182,7 +3182,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
             >
               <div className="flex items-center justify-between text-neutral-900 font-bold">
                 <span>IPFS Documentation</span>
-                <ExternalLink className="w-3.5 h-3.5 text-orange-600" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#C2410C]" />
               </div>
               <p className="text-neutral-600 text-[11px]">Content addressing, CIDs, and pinning architectures.</p>
             </a>
@@ -3195,7 +3195,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
             >
               <div className="flex items-center justify-between text-neutral-900 font-bold">
                 <span>OWASP SCSVS Standard</span>
-                <ExternalLink className="w-3.5 h-3.5 text-orange-600" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#C2410C]" />
               </div>
               <p className="text-neutral-600 text-[11px]">Smart Contract Security Verification Standard audit checklist.</p>
             </a>
@@ -3204,7 +3204,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SECTION 32: Final Learning Outcomes & Course Graduation Celebration */}
-      <section id="section-32" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-32" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
             Curriculum Completion
@@ -3239,8 +3239,8 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
             <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold">16. Oral Defense</div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 space-y-2">
-            <div className="text-orange-400 font-bold uppercase tracking-wider text-xs font-mono">
+          <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 space-y-2">
+            <div className="text-[#C2410C] font-bold uppercase tracking-wider text-xs font-mono">
               Final Blockchain Course Achievement
             </div>
             <h3 className="text-lg sm:text-xl font-extrabold text-white">
@@ -3254,10 +3254,10 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
       </section>
 
       {/* SYLLABUS CHECKLIST & PROGRESS TRACKER */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2">
               Syllabus Completion Tracker
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-neutral-900">
@@ -3269,7 +3269,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
           </div>
           <div className="flex items-center gap-4">
             <div className="text-right">
-              <div className="text-2xl font-extrabold text-orange-600 font-mono">
+              <div className="text-2xl font-extrabold text-[#C2410C] font-mono">
                 {checklistProgress}%
               </div>
               <div className="text-[10px] text-neutral-500 font-mono">
@@ -3288,7 +3288,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
         {/* Progress Bar */}
         <div className="w-full bg-neutral-100 h-2 rounded-full overflow-hidden">
           <div
-            className="bg-orange-600 h-full transition-all duration-300"
+            className="bg-[#111111] h-full transition-all duration-300"
             style={{ width: `${checklistProgress}%` }}
           ></div>
         </div>
@@ -3338,7 +3338,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => {}}
-                  className="mt-1 w-4 h-4 text-orange-600 rounded border-neutral-300 focus:ring-orange-500 cursor-pointer"
+                  className="mt-1 w-4 h-4 text-[#C2410C] rounded border-neutral-300 focus:ring-[#111111]/15 cursor-pointer"
                 />
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
@@ -3361,15 +3361,15 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
           to="/learning/blockchain/solana-rust"
           className="flex items-center gap-2 text-neutral-600 hover:text-neutral-900 transition"
         >
-          <ArrowLeft className="w-4 h-4 text-orange-600" />
+          <ArrowLeft className="w-4 h-4 text-[#C2410C]" />
           <span>Previous: Module 23 — Solana Development with Rust</span>
         </Link>
         <Link
           to="/courses/blockchain"
           className="flex items-center gap-2 text-neutral-600 hover:text-neutral-900 transition font-bold"
         >
-          <span className="text-orange-600 font-bold">Curriculum Complete: Master Overview</span>
-          <ArrowRight className="w-4 h-4 text-orange-600" />
+          <span className="text-[#C2410C] font-bold">Curriculum Complete: Master Overview</span>
+          <ArrowRight className="w-4 h-4 text-[#C2410C]" />
         </Link>
       </footer>
 

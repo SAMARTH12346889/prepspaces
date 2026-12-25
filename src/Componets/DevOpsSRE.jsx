@@ -540,11 +540,9 @@ spec:
     return <ModuleErrorState track="devops" currentModuleId="sre" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#111111] selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[130px]" />
-        <div className="absolute top-1/2 right-10 w-96 h-96 bg-amber-500/[0.04] rounded-full blur-[140px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -555,9 +553,9 @@ return (
         />
 
         {/* HERO SECTION */}
-        <div className="rounded-xl border border-[#E5E5E5]/80 bg-white/90  p-6 sm:p-10 shadow-sm mb-10">
+        <div className="rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10 mb-10">
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-1 text-xs font-bold text-orange-700 mb-3">
+            <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 text-xs font-bold text-[#555555] mb-3">
               <Gauge size={14} />
               <span>Google SRE Principles · SLI/SLO/SLA · Error Budgets · Incident Command</span>
             </div>
@@ -591,9 +589,9 @@ return (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all shadow-sm ${
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all ${
                     isActive
-                      ? "bg-orange-500 text-white shadow-orange-500/20 shadow-md"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80 border border-[#E5E5E5]"
                   }`}
                 >
@@ -622,16 +620,16 @@ return (
                   <button
                     key={topic.id}
                     onClick={() => setSelectedTopic(idx)}
-                    className={`w-full text-left p-3.5 rounded-2xl border transition-all flex items-start gap-3 ${
+                    className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 ${
                       isSelected
-                        ? "bg-[#111111] text-white border-[#111111] shadow-md"
-                        : "bg-white/80 hover:bg-white border-[#E5E5E5]/80 text-[#111111]"
+                        ? "bg-[#111111] text-white border-[#111111]"
+                        : "bg-white hover:bg-white border-[#E5E5E5]/80 text-[#111111]"
                     }`}
                   >
                     <div
                       className={`p-2 rounded-xl shrink-0 ${
                         isSelected
-                          ? "bg-orange-500 text-white"
+                          ? "bg-[#111111] text-white"
                           : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
@@ -642,7 +640,7 @@ return (
                         <span
                           className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full ${
                             isSelected
-                              ? "bg-[#262626] text-orange-400"
+                              ? "bg-[#262626] text-[#C2410C]"
                               : "bg-[#F4F4F5] text-[#555555]"
                           }`}
                         >
@@ -665,9 +663,9 @@ return (
             {/* TOPIC CONTENT DISPLAY */}
             <div className="lg:col-span-8">
               {curriculumTopics[selectedTopic] && (
-                <div className="rounded-xl border border-[#E5E5E5]/90 bg-white p-6 sm:p-10 shadow-sm space-y-8">
+                <div className="rounded-xl border border-[#E5E5E5]/90 bg-white p-6 sm:p-10 space-y-8">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-xs font-bold font-mono uppercase mb-3">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] text-xs font-bold font-mono uppercase mb-3">
                       {curriculumTopics[selectedTopic].badge}
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
@@ -677,7 +675,7 @@ return (
                       {curriculumTopics[selectedTopic].summary}
                     </p>
                     <div className="mt-4 flex items-center gap-2 text-xs font-mono text-[#555555] bg-[#FAFAFA] border border-[#E5E5E5] p-2.5 rounded-xl">
-                      <BookOpen size={14} className="text-orange-600 shrink-0" />
+                      <BookOpen size={14} className="text-[#C2410C] shrink-0" />
                       <span>
                         Primary Source:{" "}
                         <strong className="text-[#111111]">
@@ -692,10 +690,10 @@ return (
                     {curriculumTopics[selectedTopic].details.map((detail, dIdx) => (
                       <div
                         key={dIdx}
-                        className="rounded-2xl border border-[#E5E5E5]/70 bg-[#FAFAFA]/50 p-5"
+                        className="rounded-xl border border-[#E5E5E5]/70 bg-[#FAFAFA]/50 p-5"
                       >
                         <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
-                          <CheckCircle size={16} className="text-orange-600" />
+                          <CheckCircle size={16} className="text-[#C2410C]" />
                           <span>{detail.heading}</span>
                         </h3>
                         <p className="mt-2 text-sm text-[#555555] leading-relaxed whitespace-pre-line font-sans">
@@ -707,10 +705,10 @@ return (
 
                   {/* CODE SNIPPET BOX */}
                   {curriculumTopics[selectedTopic].codeSnippet && (
-                    <div className="rounded-2xl border border-[#111111] bg-[#111111] overflow-hidden shadow-lg">
+                    <div className="rounded-xl border border-[#111111] bg-[#111111] overflow-hidden">
                       <div className="flex items-center justify-between px-4 py-2.5 bg-[#111111] border-b border-[#111111] text-xs font-mono text-neutral-400">
                         <div className="flex items-center gap-2">
-                          <FileCode size={14} className="text-orange-400" />
+                          <FileCode size={14} className="text-[#C2410C]" />
                           <span>Prometheus Rule / SRE Manifest</span>
                         </div>
                         <button
@@ -751,8 +749,8 @@ return (
         {/* =================================================================== */}
         {activeTab === "slo-lab" && (
           <div className="space-y-8 mb-16">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
-              <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
+              <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                 Interactive SRE Simulator • Lab 1
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
@@ -777,7 +775,7 @@ return (
                     step="10000"
                     value={totalRequests}
                     onChange={(e) => setTotalRequests(parseInt(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                 </div>
 
@@ -792,7 +790,7 @@ return (
                     step="5"
                     value={failedRequests}
                     onChange={(e) => setFailedRequests(parseInt(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                 </div>
 
@@ -821,7 +819,7 @@ return (
 
             {/* LIVE KPI METRICS */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
                 <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   Measured Availability SLI
                 </div>
@@ -839,7 +837,7 @@ return (
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
                 <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   Error Budget (Requests)
                 </div>
@@ -851,7 +849,7 @@ return (
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
                 <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   Error Budget (Time)
                 </div>
@@ -863,7 +861,7 @@ return (
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
                 <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   Burn Rate Multiplier
                 </div>
@@ -885,7 +883,7 @@ return (
             </div>
 
             {/* RELEASE POLICY DECISION CARD */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs font-bold text-[#6B6B6B] uppercase">
@@ -913,10 +911,10 @@ return (
         {/* =================================================================== */}
         {activeTab === "incident-lab" && (
           <div className="space-y-8 mb-16">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
-                  <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Interactive Incident Drill • Lab 2
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
@@ -934,7 +932,7 @@ return (
                   <button
                     onClick={handleAdvanceIncident}
                     disabled={incidentStep === 5}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-orange-600 disabled:opacity-50 transition"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#111111] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#111111] disabled:opacity-50 transition"
                   >
                     <FastForward size={14} />
                     <span>Advance Phase ({incidentStep + 1}/5)</span>
@@ -974,10 +972,10 @@ return (
             </div>
 
             {/* LIVE EVENT LOG & TERMINAL */}
-            <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl space-y-4">
+            <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
                 <div className="flex items-center gap-2">
-                  <Terminal size={14} className="text-orange-400" />
+                  <Terminal size={14} className="text-[#C2410C]" />
                   <span>SRE Incident Response Log Stream & Audit Trail</span>
                 </div>
                 <span>Severity: {incidentStep >= 1 && incidentStep < 4 ? "SEV-1 (CRITICAL)" : "NOMINAL"}</span>
@@ -993,10 +991,10 @@ return (
 
             {/* BLAMELESS POSTMORTEM TEMPLATE PREVIEW (PHASE 5) */}
             {incidentStep === 5 && (
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-10 shadow-sm space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-10 space-y-6">
                 <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
                   <div className="flex items-center gap-2">
-                    <FileText size={18} className="text-orange-600" />
+                    <FileText size={18} className="text-[#C2410C]" />
                     <h3 className="text-lg font-bold text-[#111111]">
                       Blameless Postmortem: Notes API Connection Pool Exhaustion
                     </h3>
@@ -1007,13 +1005,13 @@ return (
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-mono">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <span className="font-bold text-[#6B6B6B] uppercase">Impact Metrics:</span>
                     <div>Total Duration: 12 minutes</div>
                     <div>Affected Requests: 84,200 requests (8.4% error rate)</div>
                     <div>Error Budget Consumed: 18.4% of 30-day budget</div>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <span className="font-bold text-[#6B6B6B] uppercase">Contributing Factors:</span>
                     <div>1. Release v1.2.4 introduced unhandled exception skipping connection.close()</div>
                     <div>2. Staging test database lacked connection pool concurrency saturation tests</div>
@@ -1045,7 +1043,7 @@ return (
                         <tr>
                           <td className="p-3">Add connection pool saturation test to CI integration suite</td>
                           <td className="p-3">Samarth (SRE Lead)</td>
-                          <td className="p-3 text-orange-600 font-bold">P1</td>
+                          <td className="p-3 text-[#C2410C] font-bold">P1</td>
                           <td className="p-3">Oct 18</td>
                         </tr>
                         <tr>
@@ -1068,8 +1066,8 @@ return (
         {/* =================================================================== */}
         {activeTab === "capacity-lab" && (
           <div className="space-y-8 mb-16">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
-              <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
+              <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                 Interactive SRE Simulator • Lab 3
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
@@ -1093,7 +1091,7 @@ return (
                     step="50"
                     value={forecastPeakRps}
                     onChange={(e) => setForecastPeakRps(parseInt(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                 </div>
 
@@ -1108,7 +1106,7 @@ return (
                     step="5"
                     value={perReplicaSafeRps}
                     onChange={(e) => setPerReplicaSafeRps(parseInt(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                 </div>
 
@@ -1123,7 +1121,7 @@ return (
                     step="10"
                     value={maxDbConnections}
                     onChange={(e) => setMaxDbConnections(parseInt(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                 </div>
 
@@ -1138,7 +1136,7 @@ return (
                     step="1"
                     value={poolSizePerPod}
                     onChange={(e) => setPoolSizePerPod(parseInt(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                 </div>
               </div>
@@ -1146,7 +1144,7 @@ return (
 
             {/* CAPACITY CALCULATION CARDS */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
                 <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   Calculated Replicas (N+1 Redundancy)
                 </div>
@@ -1158,7 +1156,7 @@ return (
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
                 <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   DB Connections Demanded
                 </div>
@@ -1174,7 +1172,7 @@ return (
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
                 <div className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">
                   System Health Assessment
                 </div>
@@ -1200,10 +1198,10 @@ return (
         {/* =================================================================== */}
         {activeTab === "toil-lab" && (
           <div className="space-y-8 mb-16">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
-                  <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Operational Efficiency • Lab 4
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
@@ -1215,11 +1213,11 @@ return (
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-right">
-                  <div className="text-xs font-mono font-bold text-orange-800 uppercase">
+                <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-right">
+                  <div className="text-xs font-mono font-bold text-[#111111] uppercase">
                     Total Toil Spent Monthly
                   </div>
-                  <div className="text-3xl font-black text-orange-900 mt-1">
+                  <div className="text-3xl font-black text-[#111111] mt-1">
                     {totalToilHoursMonthly} hours
                   </div>
                 </div>
@@ -1233,7 +1231,7 @@ return (
                 return (
                   <div
                     key={t.id}
-                    className="p-6 rounded-xl border border-[#E5E5E5] bg-white shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+                    className="p-6 rounded-xl border border-[#E5E5E5] bg-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
@@ -1269,10 +1267,10 @@ return (
         {/* =================================================================== */}
         {activeTab === "prr-checklist" && (
           <div className="space-y-8 mb-16">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
-                  <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     SRE Operational Gate • Lab 5
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
@@ -1284,7 +1282,7 @@ return (
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] text-right font-mono">
+                <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-right font-mono">
                   <div className="text-xs font-bold text-[#555555] uppercase">
                     Readiness Score
                   </div>
@@ -1321,9 +1319,9 @@ return (
                 <div
                   key={item.key}
                   onClick={() => togglePrr(item.key)}
-                  className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 ${
+                  className={`p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3 ${
                     prrChecks[item.key]
-                      ? "bg-white border-emerald-300 shadow-sm"
+                      ? "bg-white border-emerald-300"
                       : "bg-[#FAFAFA]/60 border-[#E5E5E5] hover:bg-white"
                   }`}
                 >
@@ -1361,8 +1359,8 @@ return (
         {/* =================================================================== */}
         {activeTab === "mastery" && (
           <div className="space-y-8 mb-16">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
-              <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
+              <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                 Comprehensive Assessment • 15 Questions
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
@@ -1380,14 +1378,14 @@ return (
                 return (
                   <div
                     key={mIdx}
-                    className="rounded-2xl border border-[#E5E5E5] bg-white shadow-sm overflow-hidden"
+                    className="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden"
                   >
                     <button
                       onClick={() => setOpenMasteryIndex(isOpen ? null : mIdx)}
                       className="w-full text-left p-5 flex items-center justify-between gap-4 hover:bg-[#FAFAFA]/80 transition"
                     >
                       <div className="flex items-start gap-3">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-orange-100 text-orange-800 text-xs font-mono font-bold shrink-0 mt-0.5">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#555555] text-xs font-mono font-bold shrink-0 mt-0.5">
                           {mIdx + 1}
                         </span>
                         <h4 className="text-base font-bold text-[#111111] leading-snug">
@@ -1425,8 +1423,8 @@ return (
                           ))}
                         </div>
 
-                        <div className="p-4 rounded-xl bg-orange-50/80 border border-orange-200 text-xs text-[#111111] leading-relaxed font-sans">
-                          <strong className="text-orange-900 font-bold block mb-1">
+                        <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111] leading-relaxed font-sans">
+                          <strong className="text-[#111111] font-bold block mb-1">
                             Architectural Rationale:
                           </strong>
                           {mq.a}
@@ -1441,9 +1439,9 @@ return (
         )}
 
         {/* BOTTOM CURRICULUM FOOTER */}
-        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
           <div>
-            <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
+            <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
               DevOps & SRE Track • Module 9 Complete
             </span>
             <h3 className="text-2xl font-black text-white mt-1">
@@ -1470,7 +1468,7 @@ return (
             </button>
             <button
               onClick={() => navigate("/learning/devops/reliability")}
-              className="rounded-xl bg-orange-500 px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-orange-600 transition"
+              className="rounded-xl bg-[#111111] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#111111] transition"
             >
               Next: Module 10 — Reliability →
             </button>

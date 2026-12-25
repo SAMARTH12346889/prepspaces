@@ -205,7 +205,7 @@ export default function NetworkModels() {
       pdu: "HTTP Request Data",
       description: "User types URL. Browser formats plain ASCII/binary application data: GET /api/v1/status HTTP/1.1\\r\\nHost: api.prepspaces.com\\r\\n",
       headers: "Application Data Payload (128 bytes)",
-      color: "bg-orange-100 text-[#C2410C] border-orange-300",
+      color: "bg-[#F4F4F5] text-[#C2410C] border-[#E5E5E5]",
     },
     {
       stage: 1,
@@ -333,16 +333,16 @@ return (
         />
 
         {/* Module Header Card */}
-        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs text-[#111111]">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8 text-[#111111]">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
               <Network size={12} className="text-[#FF6B2C]" />
               Course: Computer Networks & Internet Engineering
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white/80 px-2.5 py-1 text-[11px] font-bold text-[#555555]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#555555]">
               Module 2 of 24
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white/80 px-2.5 py-1 text-[11px] font-bold text-[#555555]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E5E5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#555555]">
               Protocol Engineering & Wireshark Lab
             </span>
           </div>
@@ -361,8 +361,8 @@ return (
             onClick={() => setActiveTab("theory")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "theory"
-                ? "bg-[#111111] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <BookOpen size={14} />
@@ -373,8 +373,8 @@ return (
             onClick={() => setActiveTab("wireshark-lab")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "wireshark-lab"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Search size={14} />
@@ -385,8 +385,8 @@ return (
             onClick={() => setActiveTab("encapsulation")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "encapsulation"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Layers size={14} />
@@ -397,8 +397,8 @@ return (
             onClick={() => setActiveTab("dependencies")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "dependencies"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Workflow size={14} />
@@ -409,8 +409,8 @@ return (
             onClick={() => setActiveTab("quiz")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "quiz"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <Award size={14} />
@@ -421,8 +421,8 @@ return (
             onClick={() => setActiveTab("report")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "report"
-                ? "bg-[#C2410C] text-white shadow-xs"
-                : "bg-white/80 text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
+                ? "bg-[#111111] text-white"
+                : "bg-white text-[#555555] hover:bg-white hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
             <FileText size={14} />
@@ -436,7 +436,7 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Section 2.1: Why Network Models Exist */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Network size={14} />
                 <span>2.1 — Why Network Models Exist</span>
@@ -449,25 +449,25 @@ return (
               </p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
                   <h4 className="text-xs font-bold text-[#111111]">1. Separation of Concerns</h4>
                   <p className="mt-1 text-[11px] text-[#6B6B6B] leading-normal">
                     Physical engineers optimize fiber lasers; systems programmers build reliable byte streams (TCP); web developers build REST APIs. Neither needs deep expertise in the other.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
                   <h4 className="text-xs font-bold text-[#111111]">2. Implementation Independence</h4>
                   <p className="mt-1 text-[11px] text-[#6B6B6B] leading-normal">
                     A laptop can transition seamlessly from 802.11ax Wi-Fi to a 10Gbps Ethernet dock or 5G cellular modem without restarting running web applications or active database connections.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
                   <h4 className="text-xs font-bold text-[#111111]">3. Interoperability</h4>
                   <p className="mt-1 text-[11px] text-[#6B6B6B] leading-normal">
                     Enables a Windows client on an ARM64 processor to communicate flawlessly with a Linux server on an x86_64 CPU across 15 intermediate routers running proprietary ASIC microcode.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5]/80 bg-[#FAFAFA]/70 p-4">
                   <h4 className="text-xs font-bold text-[#111111]">4. Diagnostic Isolation</h4>
                   <p className="mt-1 text-[11px] text-[#6B6B6B] leading-normal">
                     Engineers can systematically isolate whether a service outage stems from physical link failure (L1), ARP/VLAN misconfiguration (L2), bad routing (L3), or closed ports (L4).
@@ -476,8 +476,8 @@ return (
               </div>
 
               {/* Engineering Exercise Callout */}
-              <div className="mt-6 rounded-2xl border border-orange-200 bg-orange-50/50 p-4 text-xs">
-                <strong className="text-orange-950 font-bold block mb-1">
+              <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs">
+                <strong className="text-[#111111] font-bold block mb-1">
                   Engineering Exercise: Windows Client to Linux Server Communication
                 </strong>
                 <p className="text-[#555555] leading-relaxed">
@@ -487,7 +487,7 @@ return (
             </section>
 
             {/* Section 2.2: The OSI Reference Model (All 7 Layers) */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Layers size={14} />
                 <span>2.2 — The OSI Reference Model (All 7 Layers)</span>
@@ -569,10 +569,10 @@ return (
                       "Check physical link LEDs, optical SFP transceiver power levels (dBm), cable kinks, transceiver seating, and radio RSSI / SNR.",
                   },
                 ].map((l, idx) => (
-                  <div key={idx} className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <div key={idx} className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-black text-[#C2410C] px-2 py-0.5 rounded-md bg-orange-100">
+                        <span className="font-mono text-xs font-black text-[#C2410C] px-2 py-0.5 rounded-md bg-[#F4F4F5]">
                           {l.num}
                         </span>
                         <h3 className="text-sm font-bold text-[#111111]">{l.name}</h3>
@@ -601,7 +601,7 @@ return (
             </section>
 
             {/* Section 2.3 & 2.8: TCP/IP Architecture vs OSI */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Workflow size={14} />
                 <span>2.3 & 2.8 — TCP/IP Architecture vs. OSI Reference Model</span>
@@ -654,7 +654,7 @@ return (
             </section>
 
             {/* Section 2.5: Headers, Ports & Socket Demultiplexing */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Cpu size={14} />
                 <span>2.5 — Headers, Ports & Socket Demultiplexing</span>
@@ -664,19 +664,19 @@ return (
               </h2>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
                   <h4 className="font-bold text-[#111111] mb-1">Layer 2: MAC Address (48-bit)</h4>
                   <p className="text-[#555555] leading-relaxed">
                     Format: <code>00:1A:2B:3C:4D:5E</code>. First 24 bits are the Organizationally Unique Identifier (OUI) assigned to manufacturer; last 24 bits are unique device serial. Valid only on the local broadcast link.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
                   <h4 className="font-bold text-[#111111] mb-1">Layer 3: IP Address (32 / 128-bit)</h4>
                   <p className="text-[#555555] leading-relaxed">
                     IPv4: <code>192.168.1.1</code>. Hierarchical routing address (Network ID + Host ID). Global Internet routers forward packets by longest-prefix match on CIDR destination subnets.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-xs">
                   <h4 className="font-bold text-[#111111] mb-1">Layer 4: Port Numbers (16-bit)</h4>
                   <p className="text-[#555555] leading-relaxed">
                     Range: 0 to 65,535. Identifies specific application processes or listening sockets on the host. Allows a single IP to run HTTP (80), HTTPS (443), and SSH (22) concurrently.
@@ -691,7 +691,7 @@ return (
         {/* TAB 2: INTERACTIVE WIRESHARK DISSECTOR                             */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "wireshark-lab" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Search size={14} />
@@ -713,7 +713,7 @@ return (
                   onClick={() => setSelectedPacketIdx(idx)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
                     selectedPacketIdx === idx
-                      ? "bg-[#C2410C] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
@@ -849,7 +849,7 @@ return (
         {/* TAB 3: ENCAPSULATION & ROUTER RE-FRAMING                           */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "encapsulation" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Layers size={14} />
@@ -871,7 +871,7 @@ return (
                   onClick={() => setEncapStep(idx)}
                   className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                     encapStep === idx
-                      ? "bg-[#C2410C] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
@@ -881,7 +881,7 @@ return (
             </div>
 
             {/* Active Encapsulation Visualizer Card */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 space-y-4">
+            <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <span className="text-sm font-extrabold text-[#111111] font-mono">
                   {encapStages[encapStep].layer}
@@ -917,7 +917,7 @@ return (
                 <button
                   disabled={encapStep === encapStages.length - 1}
                   onClick={() => setEncapStep((p) => Math.min(encapStages.length - 1, p + 1))}
-                  className="px-3 py-1.5 rounded-lg bg-[#C2410C] text-xs font-bold text-white disabled:opacity-40 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#111111] text-xs font-bold text-white disabled:opacity-40 cursor-pointer"
                 >
                   Next Stage
                 </button>
@@ -930,7 +930,7 @@ return (
         {/* TAB 4: PROTOCOL DEPENDENCY & FAILURE SIMULATOR                     */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "dependencies" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Workflow size={14} />
@@ -951,10 +951,10 @@ return (
                   <div
                     key={node.id}
                     onClick={() => setFailedComponent(isSelected ? null : node.id)}
-                    className={`p-4 rounded-2xl border transition-all cursor-pointer ${
+                    className={`p-4 rounded-xl border transition-all cursor-pointer ${
                       isSelected
-                        ? "border-red-500 bg-red-50/70 shadow-sm"
-                        : "border-[#E5E5E5] bg-[#FAFAFA]/70 hover:border-orange-300 hover:bg-white"
+                        ? "border-red-500 bg-red-50/70"
+                        : "border-[#E5E5E5] bg-[#FAFAFA]/70 hover:border-[#D4D4D8] hover:bg-white"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
@@ -976,7 +976,7 @@ return (
             </div>
 
             {failedComponent && (
-              <div className="p-4 rounded-2xl border border-red-300 bg-red-50 text-xs text-red-950 space-y-2">
+              <div className="p-4 rounded-xl border border-red-300 bg-red-50 text-xs text-red-950 space-y-2">
                 <div className="flex items-center gap-2 font-bold text-sm">
                   <AlertTriangle size={16} className="text-red-600" />
                   <span>Failure Diagnostic Analysis</span>
@@ -996,7 +996,7 @@ return (
         {/* TAB 5: ASSESSMENT & QUIZ (10 QUESTIONS)                            */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <Award size={14} />
@@ -1017,7 +1017,7 @@ return (
                 const isCorrect = selectedOpt === q.correctIndex;
 
                 return (
-                  <div key={q.id} className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 p-5 space-y-3">
+                  <div key={q.id} className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 p-5 space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <span className="text-xs font-black text-[#111111]">
                         {idx + 1}. {q.question}
@@ -1036,7 +1036,7 @@ return (
                     <div className="space-y-2">
                       {q.options.map((opt, optIdx) => {
                         const isSelected = selectedOpt === optIdx;
-                        let optionStyle = "border-[#E5E5E5] bg-white hover:border-orange-300";
+                        let optionStyle = "border-[#E5E5E5] bg-white hover:border-[#D4D4D8]";
 
                         if (quizSubmitted) {
                           if (optIdx === q.correctIndex) {
@@ -1047,7 +1047,7 @@ return (
                             optionStyle = "border-[#E5E5E5] bg-white opacity-60";
                           }
                         } else if (isSelected) {
-                          optionStyle = "border-[#C2410C] bg-orange-50/70 font-semibold text-orange-950";
+                          optionStyle = "border-[#C2410C] bg-[#F4F4F5] font-semibold text-[#111111]";
                         }
 
                         return (
@@ -1066,8 +1066,8 @@ return (
                     </div>
 
                     {quizSubmitted && (
-                      <div className="mt-3 p-3 rounded-xl bg-orange-50 border border-orange-200/80 text-xs text-[#555555]">
-                        <strong className="text-orange-950 block mb-0.5">Engineering Explanation:</strong>
+                      <div className="mt-3 p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#555555]">
+                        <strong className="text-[#111111] block mb-0.5">Engineering Explanation:</strong>
                         {q.explanation}
                       </div>
                     )}
@@ -1098,7 +1098,7 @@ return (
                 <button
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
                   onClick={() => setQuizSubmitted(true)}
-                  className="px-6 py-3 rounded-xl bg-[#C2410C] text-white text-xs font-bold shadow-md hover:bg-[#c2410c] disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#c2410c] disabled:opacity-50 cursor-pointer"
                 >
                   Submit Assessment ({Object.keys(quizAnswers).length} / {quizQuestions.length} Answered)
                 </button>
@@ -1111,7 +1111,7 @@ return (
         {/* TAB 6: PROTOCOL REPORT TEMPLATE                                    */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "report" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
@@ -1159,7 +1159,7 @@ return (
                     "report-copy"
                   )
                 }
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-[#c2410c] shadow-xs cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#c2410c] cursor-pointer"
               >
                 {copiedCodeId === "report-copy" ? <Check size={14} /> : <Copy size={14} />}
                 <span>Copy Markdown Template</span>
@@ -1170,7 +1170,7 @@ return (
               Submit this comprehensive technical document after completing Labs 1 through 4 to showcase your protocol engineering and packet dissection capabilities to prospective employers and technical reviewers.
             </p>
 
-            <div className="rounded-2xl border border-[#111111] bg-[#111111] p-5 font-mono text-xs text-neutral-300 overflow-x-auto leading-relaxed shadow-lg">
+            <div className="rounded-xl border border-[#111111] bg-[#111111] p-5 font-mono text-xs text-neutral-300 overflow-x-auto leading-relaxed">
               <pre className="text-neutral-300">
 {`# Network Protocol Analysis Report
 
@@ -1200,7 +1200,7 @@ return (
         <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/networks")}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 1 — Introduction</span>
@@ -1212,7 +1212,7 @@ return (
             </span>
             <button
               onClick={() => navigate("/learning/networks/physical")}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C2410C] text-xs font-bold text-white hover:bg-[#c2410c] shadow-xs cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-xs font-bold text-white hover:bg-[#c2410c] cursor-pointer"
             >
               <span>Module 3: Physical Layer</span>
               <ArrowRight size={16} />

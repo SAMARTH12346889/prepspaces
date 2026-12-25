@@ -314,12 +314,12 @@ joblib.dump(model, "housing_price_model.pkl")`;
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="regression" />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles size={12} className="text-orange-600" />
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <Sparkles size={12} className="text-[#C2410C]" />
               Machine Learning Track &bull; Module 05
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono text-emerald-700 font-bold">
@@ -340,7 +340,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -352,7 +352,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -373,7 +373,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                 onClick={() => setActiveWorkbenchTab("live_regression")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "live_regression"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -383,7 +383,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                 onClick={() => setActiveWorkbenchTab("cost_metrics")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "cost_metrics"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -393,7 +393,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                 onClick={() => setActiveWorkbenchTab("diagnostics")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "diagnostics"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -403,7 +403,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -413,10 +413,10 @@ joblib.dump(model, "housing_price_model.pkl")`;
 
             {/* TAB 1: OLS PLAYGROUND */}
             {activeWorkbenchTab === "live_regression" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                    <TrendingUp size={20} className="text-orange-600" />
+                    <TrendingUp size={20} className="text-[#C2410C]" />
                     Interactive OLS Parameter Tuning Playground
                   </h3>
                   <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -425,11 +425,11 @@ joblib.dump(model, "housing_price_model.pkl")`;
                 </div>
 
                 {/* Slider Controls */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
                   <div>
                     <div className="flex justify-between font-bold text-[#111111] mb-1">
                       <span>Slope (b₁):</span>
-                      <span className="font-mono text-orange-700">{slope}</span>
+                      <span className="font-mono text-[#C2410C]">{slope}</span>
                     </div>
                     <input
                       type="range"
@@ -438,14 +438,14 @@ joblib.dump(model, "housing_price_model.pkl")`;
                       step="0.05"
                       value={slope}
                       onChange={(e) => setSlope(parseFloat(e.target.value))}
-                      className="w-full cursor-pointer accent-orange-600"
+                      className="w-full cursor-pointer accent-[#111111]"
                     />
                   </div>
 
                   <div>
                     <div className="flex justify-between font-bold text-[#111111] mb-1">
                       <span>Intercept (b₀):</span>
-                      <span className="font-mono text-orange-700">{intercept}</span>
+                      <span className="font-mono text-[#C2410C]">{intercept}</span>
                     </div>
                     <input
                       type="range"
@@ -454,7 +454,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                       step="0.05"
                       value={intercept}
                       onChange={(e) => setIntercept(parseFloat(e.target.value))}
-                      className="w-full cursor-pointer accent-orange-600"
+                      className="w-full cursor-pointer accent-[#111111]"
                     />
                   </div>
                 </div>
@@ -467,14 +467,14 @@ joblib.dump(model, "housing_price_model.pkl")`;
                       setSlope(1.52);
                       setIntercept(0.34);
                     }}
-                    className="px-3 py-1.5 rounded-lg border border-orange-200 bg-orange-50 text-orange-800 text-xs font-bold hover:bg-orange-100 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] text-[#555555] text-xs font-bold hover:bg-[#F4F4F5] cursor-pointer"
                   >
                     Snap to Analytical OLS Minimum (b₁ = 1.52, b₀ = 0.34)
                   </button>
                 </div>
 
                 {/* Table of Points and Residuals */}
-                <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
                   <table className="w-full text-left text-xs font-mono">
                     <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                       <tr>
@@ -507,7 +507,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
                   <div className="bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E5E5]">
                     <span className="text-[#6B6B6B] block mb-1">Residual Sum of Squares</span>
-                    <span className="font-bold text-orange-700 text-sm">RSS: {olsCalculations.rss}</span>
+                    <span className="font-bold text-[#C2410C] text-sm">RSS: {olsCalculations.rss}</span>
                   </div>
                   <div className="bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E5E5]">
                     <span className="text-[#6B6B6B] block mb-1">Mean Squared Error</span>
@@ -527,10 +527,10 @@ joblib.dump(model, "housing_price_model.pkl")`;
 
             {/* TAB 2: COST METRICS */}
             {activeWorkbenchTab === "cost_metrics" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                    <Calculator size={20} className="text-orange-600" />
+                    <Calculator size={20} className="text-[#C2410C]" />
                     Cost Function Behavior: MAE vs MSE vs RMSE
                   </h3>
                   <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -543,7 +543,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                   <button
                     onClick={() => setErrorScenario("standard")}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      errorScenario === "standard" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
+                      errorScenario === "standard" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Scenario A: Balanced Errors [-2, 1, -1, 2, 1]
@@ -551,7 +551,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                   <button
                     onClick={() => setErrorScenario("outlier")}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      errorScenario === "outlier" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
+                      errorScenario === "outlier" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
                     Scenario B: Severe Outlier Error [-2, 1, -1, 2, 15]
@@ -560,7 +560,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
 
                 {/* Metric Summary Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-[#6B6B6B] block mb-1">MAE (Linear Penalty)</span>
                     <span className="font-bold text-[#111111] text-xl">{costComparison.mae}</span>
                     <p className="text-[11px] font-sans text-[#555555] mt-2">
@@ -568,15 +568,15 @@ joblib.dump(model, "housing_price_model.pkl")`;
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-[#6B6B6B] block mb-1">MSE (Quadratic Penalty)</span>
-                    <span className="font-bold text-orange-700 text-xl">{costComparison.mse}</span>
+                    <span className="font-bold text-[#C2410C] text-xl">{costComparison.mse}</span>
                     <p className="text-[11px] font-sans text-[#555555] mt-2">
                       Squares errors. The outlier of 15 contributes 225 to the total error sum!
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-[#6B6B6B] block mb-1">RMSE (Target Units)</span>
                     <span className="font-bold text-[#111111] text-xl">{costComparison.rmse}</span>
                     <p className="text-[11px] font-sans text-[#555555] mt-2">
@@ -589,10 +589,10 @@ joblib.dump(model, "housing_price_model.pkl")`;
 
             {/* TAB 3: RESIDUAL DIAGNOSTICS */}
             {activeWorkbenchTab === "diagnostics" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                    <Activity size={20} className="text-orange-600" />
+                    <Activity size={20} className="text-[#C2410C]" />
                     Residual Diagnostic Pattern Inspector
                   </h3>
                   <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -611,7 +611,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                       key={p.id}
                       onClick={() => setResidualPattern(p.id)}
                       className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                        residualPattern === p.id ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
+                        residualPattern === p.id ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       {p.label}
@@ -620,7 +620,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                 </div>
 
                 {/* Pattern Visual Display Card */}
-                <div className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                <div className="p-6 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                   <div className="flex items-center justify-between">
                     <h4 className="font-bold text-[#111111] text-base">{diagnosticDetails.title}</h4>
                     <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${diagnosticDetails.badge}`}>
@@ -629,7 +629,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                   </div>
                   <p className="text-xs text-[#555555] leading-relaxed">{diagnosticDetails.desc}</p>
                   <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] text-xs">
-                    <strong className="text-orange-700 block mb-1">Prescribed Action:</strong>
+                    <strong className="text-[#C2410C] block mb-1">Prescribed Action:</strong>
                     <span className="text-[#555555]">{diagnosticDetails.action}</span>
                   </div>
                 </div>
@@ -638,11 +638,11 @@ joblib.dump(model, "housing_price_model.pkl")`;
 
             {/* TAB 4: QUIZ ASSESSMENT */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-8">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-5">
                   <div>
                     <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                      <HelpCircle size={20} className="text-orange-600" />
+                      <HelpCircle size={20} className="text-[#C2410C]" />
                       Module 5 Knowledge Assessment
                     </h3>
                     <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -654,7 +654,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                       Answered: {Object.keys(selectedAnswers).length} / {quizQuestions.length}
                     </span>
                     {showResults && (
-                      <span className="px-3 py-1 bg-orange-100 text-orange-800 font-mono text-xs font-bold rounded-lg">
+                      <span className="px-3 py-1 bg-[#F4F4F5] text-[#555555] font-mono text-xs font-bold rounded-lg">
                         Score: {score} / {quizQuestions.length} ({Math.round((score / quizQuestions.length) * 100)}%)
                       </span>
                     )}
@@ -667,7 +667,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                     const isCorrect = selectedAnswers[q.id] === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                      <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                         <h4 className="text-sm font-bold text-[#111111]">{q.question}</h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {q.options.map((opt, optIdx) => {
@@ -709,7 +709,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
                 <div className="flex items-center justify-between pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => setShowResults(!showResults)}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer"
                   >
                     {showResults ? "Hide Evaluation" : "Submit Assessment"}
                   </button>
@@ -729,7 +729,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
         )}
 
         {/* Bottom Nav: Previous Module / Next Step */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/eda")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -740,7 +740,7 @@ joblib.dump(model, "housing_price_model.pkl")`;
 
           <button
             onClick={() => navigate("/learning/machine-learning/advanced-regression")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer"
           >
             <span>Next: Module 6 &mdash; Advanced Regression &amp; Regularization</span>
             <ArrowRight size={16} />

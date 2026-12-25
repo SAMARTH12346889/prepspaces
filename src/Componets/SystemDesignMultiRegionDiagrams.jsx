@@ -48,10 +48,10 @@ export function RtoRpoTimelineDiagram() {
   const [rtoMinutes, setRtoMinutes] = useState(30);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Business Continuity Metrics
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -62,7 +62,7 @@ export function RtoRpoTimelineDiagram() {
           <span className="px-2.5 py-1 rounded-lg bg-red-100 text-red-800 font-bold">
             RPO: {rpoMinutes} mins
           </span>
-          <span className="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 font-bold">
+          <span className="px-2.5 py-1 rounded-lg bg-[#F4F4F5] text-[#555555] font-bold">
             RTO: {rtoMinutes} mins
           </span>
         </div>
@@ -91,7 +91,7 @@ export function RtoRpoTimelineDiagram() {
         <div>
           <div className="flex justify-between text-xs font-bold mb-1">
             <span className="text-[#555555]">Recovery Time Objective (RTO):</span>
-            <span className="font-mono text-orange-600">{rtoMinutes} minutes</span>
+            <span className="font-mono text-[#C2410C]">{rtoMinutes} minutes</span>
           </div>
           <input
             type="range"
@@ -100,7 +100,7 @@ export function RtoRpoTimelineDiagram() {
             step="5"
             value={rtoMinutes}
             onChange={(e) => setRtoMinutes(Number(e.target.value))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
           <span className="text-[10px] text-neutral-400 block mt-1">
             Max acceptable time to restore operational service.
@@ -155,9 +155,9 @@ export function RtoRpoTimelineDiagram() {
           </p>
         </div>
 
-        <div className="p-3 rounded-xl border border-orange-200 bg-orange-50/60">
-          <strong className="text-orange-950 block font-bold mb-1">RTO Analysis (Downtime Impact):</strong>
-          <p className="text-orange-800 leading-relaxed">
+        <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+          <strong className="text-[#111111] block font-bold mb-1">RTO Analysis (Downtime Impact):</strong>
+          <p className="text-[#111111] leading-relaxed">
             The engineering team has exactly {rtoMinutes} minutes to detect failure, fence Region A, promote the Region B replica,
             repoint DNS / Anycast IPs, and validate API health.
           </p>
@@ -219,10 +219,10 @@ export function MultiRegionPatternsDiagram() {
   const current = patternData[pattern];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Architecture Matrix
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -242,7 +242,7 @@ export function MultiRegionPatternsDiagram() {
               onClick={() => setPattern(item.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                 pattern === item.id
-                  ? "bg-orange-600 text-white"
+                  ? "bg-[#111111] text-white"
                   : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -257,7 +257,7 @@ export function MultiRegionPatternsDiagram() {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-2 mb-3">
           <h5 className="font-extrabold text-[#111111] text-sm">{current.name}</h5>
           <div className="flex items-center gap-3 text-xs font-mono">
-            <span className="text-[#555555]">RTO: <strong className="text-orange-600">{current.rto}</strong></span>
+            <span className="text-[#555555]">RTO: <strong className="text-[#C2410C]">{current.rto}</strong></span>
             <span className="text-[#555555]">RPO: <strong className="text-red-600">{current.rpo}</strong></span>
             <span className="text-[#555555]">Cost: <strong className="text-emerald-700">{current.cost}</strong></span>
           </div>
@@ -288,7 +288,7 @@ export function MultiRegionPatternsDiagram() {
         <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
           <div className="flex items-center justify-between mb-2">
             <span className="font-bold text-xs text-[#111111] flex items-center gap-1.5">
-              <Globe size={14} className="text-orange-600" />
+              <Globe size={14} className="text-[#C2410C]" />
               <span>Region B (EU-West Standby / Secondary)</span>
             </span>
             <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
@@ -371,10 +371,10 @@ export function RegionalFailoverDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Runbook Simulation
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -400,7 +400,7 @@ export function RegionalFailoverDiagram() {
             key={s.step}
             className={`p-2.5 rounded-xl border text-center transition ${
               idx === currentStep
-                ? "bg-orange-50 border-orange-400 ring-2 ring-orange-500 shadow-xs"
+                ? "bg-[#F4F4F5] border-[#E5E5E5] ring-2 ring-[#111111]/15"
                 : idx < currentStep
                 ? "bg-emerald-50 border-emerald-300 text-emerald-950 font-bold"
                 : "bg-white border-[#E5E5E5] opacity-50"
@@ -416,7 +416,7 @@ export function RegionalFailoverDiagram() {
       <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 mb-4 space-y-3">
         <div className="flex items-center justify-between">
           <h5 className="font-extrabold text-[#111111] text-sm">{steps[currentStep].title}</h5>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-bold">
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-bold">
             Status: {steps[currentStep].status}
           </span>
         </div>

@@ -146,8 +146,6 @@ export default function OSIntro() {
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] px-4 py-6 sm:px-8 sm:py-10 md:px-12 antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[130px]" />
-        <div className="absolute top-1/2 right-10 w-96 h-96 bg-amber-500/[0.04] rounded-full blur-[140px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl w-full">
@@ -158,9 +156,9 @@ export default function OSIntro() {
         />
 
         {/* Hero Header */}
-        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/80 p-6 sm:p-8  shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
               <Cpu size={13} />
               Operating Systems Master Course · Module 1
             </span>
@@ -232,11 +230,11 @@ export default function OSIntro() {
             onClick={() => setActiveTab("theory")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "theory"
-                ? "bg-[#111111] text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] border border-[#E5E5E5]/80 hover:bg-[#FAFAFA] hover:text-[#111111]"
             }`}
           >
-            <BookOpen size={16} className={activeTab === "theory" ? "text-orange-400" : "text-neutral-400"} />
+            <BookOpen size={16} className={activeTab === "theory" ? "text-[#C2410C]" : "text-neutral-400"} />
             <span>Curriculum & Deep Dive (§1–§7)</span>
           </button>
 
@@ -244,11 +242,11 @@ export default function OSIntro() {
             onClick={() => setActiveTab("interactive-lab")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "interactive-lab"
-                ? "bg-[#111111] text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] border border-[#E5E5E5]/80 hover:bg-[#FAFAFA] hover:text-[#111111]"
             }`}
           >
-            <Terminal size={16} className={activeTab === "interactive-lab" ? "text-orange-400" : "text-neutral-400"} />
+            <Terminal size={16} className={activeTab === "interactive-lab" ? "text-[#C2410C]" : "text-neutral-400"} />
             <span>Interactive Linux Terminal Lab (§8)</span>
           </button>
 
@@ -256,11 +254,11 @@ export default function OSIntro() {
             onClick={() => setActiveTab("checklist")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "checklist"
-                ? "bg-[#111111] text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] border border-[#E5E5E5]/80 hover:bg-[#FAFAFA] hover:text-[#111111]"
             }`}
           >
-            <ShieldCheck size={16} className={activeTab === "checklist" ? "text-orange-400" : "text-neutral-400"} />
+            <ShieldCheck size={16} className={activeTab === "checklist" ? "text-[#C2410C]" : "text-neutral-400"} />
             <span>Lab Report & Checklist ({completedChecklistCount}/6)</span>
           </button>
 
@@ -268,11 +266,11 @@ export default function OSIntro() {
             onClick={() => setActiveTab("quiz")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "quiz"
-                ? "bg-[#111111] text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] border border-[#E5E5E5]/80 hover:bg-[#FAFAFA] hover:text-[#111111]"
             }`}
           >
-            <Award size={16} className={activeTab === "quiz" ? "text-orange-400" : "text-neutral-400"} />
+            <Award size={16} className={activeTab === "quiz" ? "text-[#C2410C]" : "text-neutral-400"} />
             <span>Assessment Quiz (8 Questions)</span>
           </button>
         </div>
@@ -283,7 +281,7 @@ export default function OSIntro() {
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* 1. What is an Operating System, and Why Does It Exist? */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 1
@@ -305,7 +303,7 @@ export default function OSIntro() {
               </div>
 
               {/* Conceptual Model Diagram */}
-              <div className="my-6 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
+              <div className="my-6 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555] mb-4 text-center">
                   Figure 1.1 — Conceptual Architecture of a Computing System
                 </h3>
@@ -323,13 +321,13 @@ export default function OSIntro() {
                     <span>▼</span>
                   </div>
 
-                  <div className="rounded-xl border border-orange-300 bg-orange-50/80 p-3.5 text-center shadow-xs">
-                    <p className="font-extrabold text-xs text-orange-950">Operating System Kernel (Privileged Mode)</p>
-                    <div className="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px] font-mono text-orange-800">
-                      <span className="p-1 rounded bg-orange-100/70">CPU Scheduler</span>
-                      <span className="p-1 rounded bg-orange-100/70">Virtual Memory</span>
-                      <span className="p-1 rounded bg-orange-100/70">VFS & Filesystems</span>
-                      <span className="p-1 rounded bg-orange-100/70">Device Drivers</span>
+                  <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3.5 text-center">
+                    <p className="font-extrabold text-xs text-[#111111]">Operating System Kernel (Privileged Mode)</p>
+                    <div className="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px] font-mono text-[#111111]">
+                      <span className="p-1 rounded bg-[#F4F4F5]">CPU Scheduler</span>
+                      <span className="p-1 rounded bg-[#F4F4F5]">Virtual Memory</span>
+                      <span className="p-1 rounded bg-[#F4F4F5]">VFS & Filesystems</span>
+                      <span className="p-1 rounded bg-[#F4F4F5]">Device Drivers</span>
                     </div>
                   </div>
 
@@ -354,7 +352,7 @@ export default function OSIntro() {
                   1.2 Five Fundamental Reasons We Need an Operating System
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs text-[#555555]">
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                     <h4 className="font-bold text-[#111111] flex items-center gap-2 text-sm">
                       <Layers size={16} className="text-[#C2410C]" />
                       A. Hardware Abstraction
@@ -362,7 +360,7 @@ export default function OSIntro() {
                     <p className="mt-2 leading-relaxed">
                       Hardware is heterogenous and complex. An application writing data should never need to know the electrical flash translation layer (FTL) commands of an NVMe SSD. The OS exposes a POSIX file descriptor:
                     </p>
-                    <div className="mt-2 p-2 rounded-lg bg-[#111111] text-orange-300 font-mono text-[11px]">
+                    <div className="mt-2 p-2 rounded-lg bg-[#111111] text-[#6B6B6B] font-mono text-[11px]">
                       int fd = open("notes.txt", O_RDONLY);
                     </div>
                     <p className="mt-2 text-[#6B6B6B] text-[11px]">
@@ -370,7 +368,7 @@ export default function OSIntro() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                     <h4 className="font-bold text-[#111111] flex items-center gap-2 text-sm">
                       <Sliders size={16} className="text-[#C2410C]" />
                       B. Resource Management
@@ -380,7 +378,7 @@ export default function OSIntro() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                     <h4 className="font-bold text-[#111111] flex items-center gap-2 text-sm">
                       <Shield size={16} className="text-[#C2410C]" />
                       C. Protection and Isolation
@@ -390,7 +388,7 @@ export default function OSIntro() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                     <h4 className="font-bold text-[#111111] flex items-center gap-2 text-sm">
                       <Workflow size={16} className="text-[#C2410C]" />
                       D. Convenience & Standardization
@@ -400,7 +398,7 @@ export default function OSIntro() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 md:col-span-2">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 md:col-span-2">
                     <h4 className="font-bold text-[#111111] flex items-center gap-2 text-sm">
                       <Activity size={16} className="text-[#C2410C]" />
                       E. Fairness and Coordination
@@ -446,7 +444,7 @@ export default function OSIntro() {
                   </table>
                 </div>
 
-                <div className="mt-3 p-3.5 rounded-xl border border-orange-200 bg-orange-50/60 text-xs text-orange-950">
+                <div className="mt-3 p-3.5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] text-xs text-[#111111]">
                   <p className="font-bold flex items-center gap-1.5">
                     <Sparkles size={14} className="text-[#C2410C]" />
                     University-Level Systems Insight:
@@ -459,7 +457,7 @@ export default function OSIntro() {
             </section>
 
             {/* 2. The OS as an Abstraction Layer, Resource Manager, and Control Program */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 2
@@ -511,7 +509,7 @@ export default function OSIntro() {
               </div>
 
               {/* Mechanism vs Policy Deep Dive */}
-              <div className="mt-6 p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80">
+              <div className="mt-6 p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/80">
                 <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2">
                   <Compass size={16} className="text-[#C2410C]" />
                   Fundamental Systems Principle: Mechanism versus Policy
@@ -533,7 +531,7 @@ export default function OSIntro() {
               </div>
 
               {/* Interactive Scenario Question */}
-              <div className="mt-6 p-4 rounded-2xl border border-orange-200 bg-orange-50/40">
+              <div className="mt-6 p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] flex items-center gap-1.5">
                   <HelpCircle size={15} />
                   Test Your Understanding · Section 2 Check
@@ -586,7 +584,7 @@ export default function OSIntro() {
             </section>
 
             {/* 3. Kernel, User Space, System Programs, and Applications */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 3
@@ -603,7 +601,7 @@ export default function OSIntro() {
               </p>
 
               {/* Rings vs Exception Levels Visual Diagram */}
-              <div className="my-6 p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+              <div className="my-6 p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555] mb-4 text-center">
                   Figure 3.1 — Hardware Privilege Boundaries & System Call Gate
                 </h3>
@@ -622,12 +620,12 @@ export default function OSIntro() {
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-xl border border-orange-300 bg-orange-50/60 shadow-2xs">
-                    <div className="flex items-center justify-between pb-2 border-b border-orange-200">
-                      <span className="font-bold text-orange-950">Kernel Space (Ring 0 / EL1)</span>
-                      <span className="px-2 py-0.5 rounded bg-orange-200 text-orange-900 font-mono text-[10px] font-bold">Privileged Supervisor</span>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] shadow-2xs">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#E5E5E5]">
+                      <span className="font-bold text-[#111111]">Kernel Space (Ring 0 / EL1)</span>
+                      <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#111111] font-mono text-[10px] font-bold">Privileged Supervisor</span>
                     </div>
-                    <ul className="mt-2.5 space-y-1.5 text-orange-900">
+                    <ul className="mt-2.5 space-y-1.5 text-[#111111]">
                       <li>• Executes privileged kernel scheduler, memory allocator, device drivers</li>
                       <li>• Full direct access to physical memory mapping & CPU control registers</li>
                       <li>• Handles hardware interrupts, page faults, and system traps</li>
@@ -640,7 +638,7 @@ export default function OSIntro() {
                   <div className="font-mono text-[#555555]">
                     <span className="font-bold text-[#C2410C]">System Call Bridge:</span> User code places syscall number into <code className="bg-[#F4F4F5] px-1 rounded">RAX</code>, invokes <code className="bg-[#F4F4F5] px-1 rounded">syscall</code> instruction → CPU switches to Ring 0.
                   </div>
-                  <span className="shrink-0 px-2.5 py-1 rounded-lg bg-orange-500 text-white font-mono text-[11px] font-bold">
+                  <span className="shrink-0 px-2.5 py-1 rounded-lg bg-[#111111] text-white font-mono text-[11px] font-bold">
                     Safe Kernel Gate
                   </span>
                 </div>
@@ -700,7 +698,7 @@ export default function OSIntro() {
             </section>
 
             {/* 4. Operating System Types and Their Evolution */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 4
@@ -717,7 +715,7 @@ export default function OSIntro() {
               </p>
 
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#555555]">
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                   <span className="font-mono font-bold text-[#C2410C] text-[11px]">Type 1</span>
                   <h3 className="text-sm font-bold text-[#111111] mt-1">Batch Operating Systems</h3>
                   <p className="mt-2 text-[#555555] leading-relaxed">
@@ -726,7 +724,7 @@ export default function OSIntro() {
                   <p className="mt-2 font-mono text-[11px] text-[#6B6B6B]"><strong>Trade-off:</strong> High device utilization vs long turnaround time and zero interactive debugging.</p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                   <span className="font-mono font-bold text-[#C2410C] text-[11px]">Type 2</span>
                   <h3 className="text-sm font-bold text-[#111111] mt-1">Multiprogramming Systems</h3>
                   <p className="mt-2 text-[#555555] leading-relaxed">
@@ -735,7 +733,7 @@ export default function OSIntro() {
                   <p className="mt-2 font-mono text-[11px] text-[#6B6B6B]"><strong>Core Concept:</strong> Overlaps CPU computation with slow storage/network I/O waiting.</p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                   <span className="font-mono font-bold text-[#C2410C] text-[11px]">Type 3</span>
                   <h3 className="text-sm font-bold text-[#111111] mt-1">Time-Sharing Systems</h3>
                   <p className="mt-2 text-[#555555] leading-relaxed">
@@ -744,7 +742,7 @@ export default function OSIntro() {
                   <p className="mt-2 font-mono text-[11px] text-[#6B6B6B]"><strong>Trade-off:</strong> Immediate responsiveness vs context-switch overhead.</p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                   <span className="font-mono font-bold text-[#C2410C] text-[11px]">Type 4</span>
                   <h3 className="text-sm font-bold text-[#111111] mt-1">Real-Time Operating Systems (RTOS)</h3>
                   <p className="mt-2 text-[#555555] leading-relaxed">
@@ -756,7 +754,7 @@ export default function OSIntro() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 md:col-span-2">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 md:col-span-2">
                   <span className="font-mono font-bold text-[#C2410C] text-[11px]">Type 5</span>
                   <h3 className="text-sm font-bold text-[#111111] mt-1">Distributed Operating Systems</h3>
                   <p className="mt-2 text-[#555555] leading-relaxed">
@@ -767,7 +765,7 @@ export default function OSIntro() {
             </section>
 
             {/* 5. Operating System Kernel Architectures */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 5
@@ -785,7 +783,7 @@ export default function OSIntro() {
 
               {/* 4 Architecture Cards */}
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#555555]">
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <div className="flex items-center justify-between">
                     <h3 className="font-bold text-[#111111] text-sm">Monolithic Kernel</h3>
                     <span className="px-2 py-0.5 rounded bg-[#E5E5E5] font-mono text-[10px]">Linux</span>
@@ -797,7 +795,7 @@ export default function OSIntro() {
                   <p className="mt-1 text-rose-800 font-medium">✗ Fault vulnerability: a single bug in a third-party driver can crash the entire system.</p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <div className="flex items-center justify-between">
                     <h3 className="font-bold text-[#111111] text-sm">Microkernel</h3>
                     <span className="px-2 py-0.5 rounded bg-[#E5E5E5] font-mono text-[10px]">seL4, MINIX 3</span>
@@ -809,7 +807,7 @@ export default function OSIntro() {
                   <p className="mt-1 text-rose-800 font-medium">✗ Message-passing IPC overhead across user-kernel protection boundaries.</p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <div className="flex items-center justify-between">
                     <h3 className="font-bold text-[#111111] text-sm">Modular Kernel</h3>
                     <span className="px-2 py-0.5 rounded bg-[#E5E5E5] font-mono text-[10px]">Linux LKMs</span>
@@ -821,7 +819,7 @@ export default function OSIntro() {
                   <p className="mt-1 text-[#555555]">Note: Modularity is not a microkernel. Modules still run in Ring 0.</p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <div className="flex items-center justify-between">
                     <h3 className="font-bold text-[#111111] text-sm">Hybrid Kernel</h3>
                     <span className="px-2 py-0.5 rounded bg-[#E5E5E5] font-mono text-[10px]">Windows NT, macOS XNU</span>
@@ -880,7 +878,7 @@ export default function OSIntro() {
             </section>
 
             {/* 6. Comparing Linux, Windows, macOS, Android, and Embedded OS */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 6
@@ -947,7 +945,7 @@ export default function OSIntro() {
             </section>
 
             {/* 7. Operating System Design Trade-offs */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                   Section 7
@@ -964,7 +962,7 @@ export default function OSIntro() {
               </p>
 
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#555555]">
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                   <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                     <Zap size={16} className="text-[#C2410C]" />
                     Throughput vs Latency
@@ -974,7 +972,7 @@ export default function OSIntro() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                   <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                     <Lock size={16} className="text-[#C2410C]" />
                     Isolation vs Performance
@@ -984,7 +982,7 @@ export default function OSIntro() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                   <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                     <Boxes size={16} className="text-[#C2410C]" />
                     Containers vs Virtual Machines
@@ -994,7 +992,7 @@ export default function OSIntro() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                   <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
                     <Workflow size={16} className="text-[#C2410C]" />
                     The Systems-Thinking Framework
@@ -1016,7 +1014,7 @@ export default function OSIntro() {
         {/* ========================================================================= */}
         {activeTab === "interactive-lab" && (
           <div className="space-y-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
                 <div>
                   <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
@@ -1068,7 +1066,7 @@ export default function OSIntro() {
                     <button
                       key={cmd}
                       onClick={() => handleExecuteCommand(cmd)}
-                      className="px-2.5 py-1 rounded-lg bg-[#F4F4F5] hover:bg-orange-100 hover:text-[#C2410C] border border-[#E5E5E5] text-[#555555] font-mono text-[11px] transition cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#F4F4F5] hover:bg-[#F4F4F5] hover:text-[#C2410C] border border-[#E5E5E5] text-[#555555] font-mono text-[11px] transition cursor-pointer"
                     >
                       {cmd}
                     </button>
@@ -1077,7 +1075,7 @@ export default function OSIntro() {
               </div>
 
               {/* Simulated Linux Terminal Screen */}
-              <div className="rounded-2xl border border-[#111111] bg-[#121214] p-4 text-white font-mono text-xs shadow-xl">
+              <div className="rounded-xl border border-[#111111] bg-[#121214] p-4 text-white font-mono text-xs">
                 <div className="flex items-center justify-between border-b border-[#111111] pb-2 mb-3 text-[11px] text-neutral-400">
                   <div className="flex items-center gap-2">
                     <span className="h-3 w-3 rounded-full bg-rose-500 inline-block" />
@@ -1092,7 +1090,7 @@ export default function OSIntro() {
                 <div className="space-y-3 max-h-[460px] overflow-y-auto pr-1">
                   {terminalHistory.map((item, idx) => (
                     <div key={idx} className="space-y-1">
-                      <div className="flex items-center gap-2 text-orange-400 font-bold">
+                      <div className="flex items-center gap-2 text-[#C2410C] font-bold">
                         <span className="text-emerald-400">prepspaces@kernel-lab:~$</span>
                         <span>{item.cmd}</span>
                       </div>
@@ -1121,7 +1119,7 @@ export default function OSIntro() {
                   />
                   <button
                     type="submit"
-                    className="px-3 py-1 rounded bg-[#C2410C] hover:bg-orange-600 text-white font-bold text-[11px] transition cursor-pointer"
+                    className="px-3 py-1 rounded bg-[#111111] hover:bg-[#111111] text-white font-bold text-[11px] transition cursor-pointer"
                   >
                     Run
                   </button>
@@ -1159,7 +1157,7 @@ export default function OSIntro() {
         {/* TAB 3: LAB REPORT & COMPLETION CHECKLIST (§9)                             */}
         {/* ========================================================================= */}
         {activeTab === "checklist" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
@@ -1226,7 +1224,7 @@ export default function OSIntro() {
                   <div
                     key={item.key}
                     onClick={() => toggleChecklist(item.key)}
-                    className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
+                    className={`p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3.5 ${
                       isChecked
                         ? "border-emerald-300 bg-emerald-50/50"
                         : "border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-[#FAFAFA]"
@@ -1270,7 +1268,7 @@ export default function OSIntro() {
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs text-[#555555] leading-relaxed">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs text-[#555555] leading-relaxed">
                 <p># Module 1 Systems Exploration Lab Report</p>
                 <p className="mt-1">• System Configuration (Kernel, CPU, RAM, Storage)</p>
                 <p>• Commands Executed (uname, lscpu, free, ps, /proc)</p>
@@ -1285,7 +1283,7 @@ export default function OSIntro() {
         {/* TAB 4: KNOWLEDGE ASSESSMENT QUIZ (§10)                                    */}
         {/* ========================================================================= */}
         {activeTab === "quiz" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
                 <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
@@ -1301,7 +1299,7 @@ export default function OSIntro() {
 
               <div className="flex items-center gap-3">
                 {quizSubmitted ? (
-                  <div className="flex items-center gap-3 p-2.5 rounded-xl bg-orange-50 border border-orange-200">
+                  <div className="flex items-center gap-3 p-2.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
                     <Award size={22} className="text-[#C2410C]" />
                     <div>
                       <p className="text-[11px] font-mono text-[#6B6B6B] uppercase">Final Score</p>
@@ -1314,9 +1312,9 @@ export default function OSIntro() {
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(quizAnswers).length < 8}
-                    className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer ${
+                    className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                       Object.keys(quizAnswers).length === 8
-                        ? "bg-[#C2410C] text-white hover:bg-orange-600 shadow-orange-500/20"
+                        ? "bg-[#111111] text-white hover:bg-[#111111]"
                         : "bg-[#E5E5E5] text-neutral-400 cursor-not-allowed"
                     }`}
                   >
@@ -1334,7 +1332,7 @@ export default function OSIntro() {
                 const isCorrect = selectedOption === q.correctIndex;
 
                 return (
-                  <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                  <div key={q.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
                         <span className="font-mono text-[#C2410C] mr-2">Q{idx + 1}.</span>
@@ -1365,7 +1363,7 @@ export default function OSIntro() {
                             btnStyle = "border-[#E5E5E5] bg-[#F4F4F5] text-neutral-400 opacity-60";
                           }
                         } else if (isThisSelected) {
-                          btnStyle = "border-orange-500 bg-orange-50 text-orange-950 font-bold";
+                          btnStyle = "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold";
                         }
 
                         return (
@@ -1420,7 +1418,7 @@ export default function OSIntro() {
         {/* ========================================================================= */}
         {/* SECTION 11: RECOMMENDED UNIVERSITY RESOURCES & NEXT MODULE PREVIEW        */}
         {/* ========================================================================= */}
-        <section className="mt-8 rounded-xl border border-[#E5E5E5] bg-white/80 p-6 sm:p-8  shadow-xs">
+        <section className="mt-8 rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
           <div className="flex items-center gap-2 mb-2">
             <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
               Section 11
@@ -1434,7 +1432,7 @@ export default function OSIntro() {
           </h2>
 
           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#555555]">
-            <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
               <h3 className="font-bold text-[#111111] text-sm">MIT 6.1810 — Operating System Engineering</h3>
               <p className="mt-1 text-[#555555] leading-relaxed">
                 Kernel implementation, system calls, interrupts, scheduling, and virtual memory. MIT utilizes xv6, a modern re-implementation of Dennis Ritchie's Unix Version 6 in ANSI C for RISC-V.
@@ -1450,7 +1448,7 @@ export default function OSIntro() {
               </a>
             </div>
 
-            <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
               <h3 className="font-bold text-[#111111] text-sm">Operating Systems: Three Easy Pieces (OSTEP)</h3>
               <p className="mt-1 text-[#555555] leading-relaxed">
                 By Remzi and Andrea Arpaci-Dusseau (University of Wisconsin–Madison). The seminal free computer science text covering the three core pillars: Virtualization, Concurrency, and Persistence.
@@ -1466,7 +1464,7 @@ export default function OSIntro() {
               </a>
             </div>
 
-            <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
               <h3 className="font-bold text-[#111111] text-sm">Official Linux Kernel Documentation</h3>
               <p className="mt-1 text-[#555555] leading-relaxed">
                 In-depth technical guides for kernel subsystems, device drivers, locking mechanisms, memory models, and architecture-specific code maintained by kernel developers.
@@ -1482,7 +1480,7 @@ export default function OSIntro() {
               </a>
             </div>
 
-            <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
               <h3 className="font-bold text-[#111111] text-sm">Android Open Source Project (AOSP)</h3>
               <p className="mt-1 text-[#555555] leading-relaxed">
                 Examines how consumer mobile operating systems couple a modified Linux kernel with user-space Hardware Abstraction Layers (HALs), the Android Runtime (ART), and Binder IPC.
@@ -1500,7 +1498,7 @@ export default function OSIntro() {
           </div>
 
           {/* Module 1 Completion Criteria Banner */}
-          <div className="mt-6 p-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 text-xs text-emerald-950">
+          <div className="mt-6 p-4 rounded-xl border border-emerald-200 bg-emerald-50/60 text-xs text-emerald-950">
             <h4 className="font-bold flex items-center gap-1.5 text-sm text-emerald-900">
               <CheckCircle2 size={16} className="text-emerald-600" />
               Module 1 Completion Criteria

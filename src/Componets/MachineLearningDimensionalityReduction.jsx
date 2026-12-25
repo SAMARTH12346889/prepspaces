@@ -304,12 +304,12 @@ export default function MachineLearningDimensionalityReduction() {
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="dimensionality-reduction" />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles size={12} className="text-orange-600" />
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <Sparkles size={12} className="text-[#C2410C]" />
               Machine Learning Track &bull; Module 16
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono text-emerald-700 font-bold">
@@ -330,7 +330,7 @@ export default function MachineLearningDimensionalityReduction() {
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -342,7 +342,7 @@ export default function MachineLearningDimensionalityReduction() {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -364,7 +364,7 @@ export default function MachineLearningDimensionalityReduction() {
                 onClick={() => setActiveWorkbenchTab("pca_scree")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all ${
                   activeWorkbenchTab === "pca_scree"
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                 }`}
               >
@@ -376,7 +376,7 @@ export default function MachineLearningDimensionalityReduction() {
                 onClick={() => setActiveWorkbenchTab("kernel_pca")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all ${
                   activeWorkbenchTab === "kernel_pca"
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                 }`}
               >
@@ -388,7 +388,7 @@ export default function MachineLearningDimensionalityReduction() {
                 onClick={() => setActiveWorkbenchTab("tsne_umap")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all ${
                   activeWorkbenchTab === "tsne_umap"
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                 }`}
               >
@@ -400,7 +400,7 @@ export default function MachineLearningDimensionalityReduction() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                 }`}
               >
@@ -411,9 +411,9 @@ export default function MachineLearningDimensionalityReduction() {
 
             {/* LAB 1: PCA SCREE & CUMULATIVE VARIANCE */}
             {activeWorkbenchTab === "pca_scree" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] mb-2">
                     <BarChart2 size={13} />
                     <span>Eigenvalue Spectrum &amp; Elbow Diagnostic</span>
                   </div>
@@ -428,7 +428,7 @@ export default function MachineLearningDimensionalityReduction() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   {/* Left: Controls & Visual Canvas */}
                   <div className="lg:col-span-8 space-y-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
                         <label className="text-xs font-bold font-mono text-[#555555]">
                           Retained Components (k): {pcaComponents}
@@ -439,7 +439,7 @@ export default function MachineLearningDimensionalityReduction() {
                           max="10"
                           value={pcaComponents}
                           onChange={(e) => setPcaComponents(parseInt(e.target.value))}
-                          className="w-36 accent-orange-600 cursor-pointer"
+                          className="w-36 accent-[#111111] cursor-pointer"
                         />
                       </div>
                       <span className="text-xs font-mono text-[#6B6B6B]">
@@ -448,7 +448,7 @@ export default function MachineLearningDimensionalityReduction() {
                     </div>
 
                     {/* Scree Chart SVG Canvas */}
-                    <div className="p-4 bg-[#111111] rounded-2xl border border-[#111111]">
+                    <div className="p-4 bg-[#111111] rounded-xl border border-[#111111]">
                       <div className="text-[11px] font-mono text-neutral-400 mb-2 flex justify-between">
                         <span>Scree Plot: Individual EVR (%) Bars</span>
                         <span>Dotted Line: Cumulative Variance</span>
@@ -531,7 +531,7 @@ export default function MachineLearningDimensionalityReduction() {
 
                   {/* Right: Metrics Dashboard */}
                   <div className="lg:col-span-4 space-y-4">
-                    <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <span className="text-[11px] font-mono font-bold text-[#6B6B6B] uppercase block">
                         Retained Variance
                       </span>
@@ -543,7 +543,7 @@ export default function MachineLearningDimensionalityReduction() {
                       </p>
                     </div>
 
-                    <div className={`p-5 rounded-2xl border space-y-1 ${
+                    <div className={`p-5 rounded-xl border space-y-1 ${
                       pcaStats.sufficient95 ? "bg-emerald-50 border-emerald-200" : "bg-amber-50 border-amber-200"
                     }`}>
                       <span className="text-[11px] font-mono font-bold uppercase block text-[#555555]">
@@ -561,7 +561,7 @@ export default function MachineLearningDimensionalityReduction() {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1 text-xs text-[#555555]">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1 text-xs text-[#555555]">
                       <strong>Storage &amp; Latency Reduction:</strong> By reducing 10 features to {pcaComponents}, downstream matrix multiplications run {pcaStats.compressionRatio}% faster with zero collinearity between orthogonal components.
                     </div>
                   </div>
@@ -571,9 +571,9 @@ export default function MachineLearningDimensionalityReduction() {
 
             {/* LAB 2: LINEAR VS KERNEL PCA */}
             {activeWorkbenchTab === "kernel_pca" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] mb-2">
                     <Maximize2 size={13} />
                     <span>Nonlinear Manifold Projection</span>
                   </div>
@@ -588,13 +588,13 @@ export default function MachineLearningDimensionalityReduction() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   {/* Left: Controls and Plots */}
                   <div className="lg:col-span-8 space-y-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-mono font-bold text-[#555555]">Manifold:</span>
                         <button
                           onClick={() => setManifoldType("circles")}
                           className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
-                            manifoldType === "circles" ? "bg-orange-600 text-white" : "bg-white border text-[#555555]"
+                            manifoldType === "circles" ? "bg-[#111111] text-white" : "bg-white border text-[#555555]"
                           }`}
                         >
                           Concentric Circles
@@ -602,7 +602,7 @@ export default function MachineLearningDimensionalityReduction() {
                         <button
                           onClick={() => setManifoldType("moons")}
                           className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
-                            manifoldType === "moons" ? "bg-orange-600 text-white" : "bg-white border text-[#555555]"
+                            manifoldType === "moons" ? "bg-[#111111] text-white" : "bg-white border text-[#555555]"
                           }`}
                         >
                           Interlocking Moons
@@ -618,14 +618,14 @@ export default function MachineLearningDimensionalityReduction() {
                           step="0.1"
                           value={rbfGamma}
                           onChange={(e) => setRbfGamma(parseFloat(e.target.value))}
-                          className="w-24 accent-orange-600 cursor-pointer"
+                          className="w-24 accent-[#111111] cursor-pointer"
                         />
                       </div>
                     </div>
 
                     {/* Dual Canvas: Left Linear PCA vs Right Kernel PCA */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="p-4 bg-[#111111] rounded-2xl border border-[#111111] space-y-2">
+                      <div className="p-4 bg-[#111111] rounded-xl border border-[#111111] space-y-2">
                         <div className="text-[11px] font-mono text-rose-400 font-bold flex justify-between">
                           <span>Standard Linear PCA</span>
                           <span className="text-[10px] text-rose-300">Overlapped / Inseparable</span>
@@ -650,7 +650,7 @@ export default function MachineLearningDimensionalityReduction() {
                         </p>
                       </div>
 
-                      <div className="p-4 bg-[#111111] rounded-2xl border border-[#111111] space-y-2">
+                      <div className="p-4 bg-[#111111] rounded-xl border border-[#111111] space-y-2">
                         <div className="text-[11px] font-mono text-emerald-400 font-bold flex justify-between">
                           <span>RBF Kernel PCA</span>
                           <span className="text-[10px] text-emerald-300">Cleanly Separated</span>
@@ -679,7 +679,7 @@ export default function MachineLearningDimensionalityReduction() {
 
                   {/* Right: Insights */}
                   <div className="lg:col-span-4 space-y-3">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <span className="text-[11px] font-mono font-bold text-[#6B6B6B] uppercase block">
                         The Kernel Trick Advantage
                       </span>
@@ -688,7 +688,7 @@ export default function MachineLearningDimensionalityReduction() {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+                    <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
                       <span className="text-[11px] font-mono font-bold text-emerald-700 uppercase block">
                         Linear Separability
                       </span>
@@ -703,9 +703,9 @@ export default function MachineLearningDimensionalityReduction() {
 
             {/* LAB 3: T-SNE VS UMAP */}
             {activeWorkbenchTab === "tsne_umap" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] mb-2">
                     <Compass size={13} />
                     <span>Nonlinear Manifold Visualizer</span>
                   </div>
@@ -720,12 +720,12 @@ export default function MachineLearningDimensionalityReduction() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   {/* Left: Controls and Visualization Canvas */}
                   <div className="lg:col-span-8 space-y-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => setEmbeddingMethod("umap")}
                           className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-all ${
-                            embeddingMethod === "umap" ? "bg-orange-600 text-white shadow-xs" : "bg-white border text-[#555555]"
+                            embeddingMethod === "umap" ? "bg-[#111111] text-white" : "bg-white border text-[#555555]"
                           }`}
                         >
                           UMAP (Fuzzy Graph)
@@ -733,7 +733,7 @@ export default function MachineLearningDimensionalityReduction() {
                         <button
                           onClick={() => setEmbeddingMethod("tsne")}
                           className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-all ${
-                            embeddingMethod === "tsne" ? "bg-[#111111] text-white shadow-xs" : "bg-white border text-[#555555]"
+                            embeddingMethod === "tsne" ? "bg-[#111111] text-white" : "bg-white border text-[#555555]"
                           }`}
                         >
                           t-SNE (Student-t)
@@ -751,13 +751,13 @@ export default function MachineLearningDimensionalityReduction() {
                           step="5"
                           value={neighborParam}
                           onChange={(e) => setNeighborParam(parseInt(e.target.value))}
-                          className="w-28 accent-orange-600 cursor-pointer"
+                          className="w-28 accent-[#111111] cursor-pointer"
                         />
                       </div>
                     </div>
 
                     {/* Canvas */}
-                    <div className="p-4 bg-[#111111] rounded-2xl border border-[#111111]">
+                    <div className="p-4 bg-[#111111] rounded-xl border border-[#111111]">
                       <div className="text-[11px] font-mono text-neutral-400 mb-2 flex justify-between">
                         <span>2D Manifold Embedding Space</span>
                         <span>{embeddingMethod === "tsne" ? "t-SNE Latent Space" : "UMAP Topological Map"}</span>
@@ -811,7 +811,7 @@ export default function MachineLearningDimensionalityReduction() {
 
                   {/* Right: Comparison Panel */}
                   <div className="lg:col-span-4 space-y-3">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <span className="text-[11px] font-mono font-bold text-[#6B6B6B] uppercase block">
                         Global Distance Caution
                       </span>
@@ -820,7 +820,7 @@ export default function MachineLearningDimensionalityReduction() {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+                    <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
                       <span className="text-[11px] font-mono font-bold text-emerald-700 uppercase block">
                         UMAP's Production Advantage
                       </span>
@@ -835,7 +835,7 @@ export default function MachineLearningDimensionalityReduction() {
 
             {/* LAB 4: CERTIFICATION QUIZ */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h3 className="text-xl font-bold text-[#111111]">
@@ -846,8 +846,8 @@ export default function MachineLearningDimensionalityReduction() {
                     </p>
                   </div>
                   {showResults && (
-                    <div className="p-3 bg-orange-50 border border-orange-200 rounded-2xl text-center">
-                      <div className="text-2xl font-black text-orange-700 font-mono">{score} / 10</div>
+                    <div className="p-3 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl text-center">
+                      <div className="text-2xl font-black text-[#C2410C] font-mono">{score} / 10</div>
                       <div className="text-[10px] text-[#6B6B6B] uppercase font-bold">
                         {score >= 8 ? "Certification Passed" : "Review Recommended"}
                       </div>
@@ -857,7 +857,7 @@ export default function MachineLearningDimensionalityReduction() {
 
                 <div className="space-y-6">
                   {quizQuestions.map((q, idx) => (
-                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex items-start gap-2.5">
                         <span className="w-6 h-6 rounded-full bg-[#111111] text-white text-xs flex items-center justify-center font-mono font-bold shrink-0 mt-0.5">
                           {idx + 1}
@@ -911,7 +911,7 @@ export default function MachineLearningDimensionalityReduction() {
                   </button>
                   <button
                     onClick={() => setShowResults(true)}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs cursor-pointer shadow-xs"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs cursor-pointer"
                   >
                     Submit &amp; Evaluate Answers
                   </button>
@@ -922,7 +922,7 @@ export default function MachineLearningDimensionalityReduction() {
         )}
 
         {/* Bottom Nav: Previous Module / Return Overview */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/unsupervised-clustering")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -933,7 +933,7 @@ export default function MachineLearningDimensionalityReduction() {
 
           <button
             onClick={() => navigate("/learning/machine-learning/anomaly-detection")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs transition-colors"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer transition-colors"
           >
             <span>Next: Module 17 &mdash; Anomaly Detection &amp; Imbalanced Learning</span>
             <ArrowRight size={16} />

@@ -455,7 +455,7 @@ A comprehensive technical audit of the enterprise firewall rulebase and perimete
 return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans pb-16">
       {/* Top Breadcrumb & Navigation Bar */}
-      <div className="border-b border-[#E5E5E5] bg-[#fbfaf7]/80  sticky top-0 z-30">
+      <div className="border-b border-[#E5E5E5] bg-[#fbfaf7]/80 sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
@@ -466,7 +466,7 @@ return (
               <ArrowLeft size={16} />
             </button>
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-orange-600 font-mono">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                 Computer Networks &bull; Module 15
               </div>
               <h1 className="text-sm font-bold text-[#111111] leading-tight">
@@ -477,12 +477,12 @@ return (
 
           <div className="flex items-center gap-2">
             <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#555555] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
-              <Shield size={13} className="text-orange-600" />
+              <Shield size={13} className="text-[#C2410C]" />
               <span>Stateful Filtering &bull; NAT &bull; VPNs &bull; IDS/IPS</span>
             </span>
             <button
               onClick={() => setActiveTab("quiz")}
-              className="px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm shadow-orange-900/10"
+              className="px-3 py-1.5 rounded-lg bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
             >
               <Award size={14} />
               <span>Assessment</span>
@@ -493,10 +493,10 @@ return (
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         {/* Module Header Card */}
-        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-6">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] mb-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#E5E5E5]">
             <div className="space-y-2 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold font-mono">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] border border-[#E5E5E5] text-[#555555] text-xs font-bold font-mono">
                 <ShieldCheck size={13} />
                 <span>Defensive Network Security &bull; Packet Inspection &bull; Zero Trust &bull; nftables</span>
               </div>
@@ -509,15 +509,15 @@ return (
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 self-start md:self-center shrink-0">
-              <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
                 <div className="text-xs font-mono text-[#6B6B6B]">Inspection</div>
                 <div className="text-lg font-black text-[#111111] font-mono">Stateful conntrack</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
                 <div className="text-xs font-mono text-[#6B6B6B]">Threat Defense</div>
                 <div className="text-lg font-black text-[#111111] font-mono">Suricata IPS</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center col-span-2 sm:col-span-1">
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center col-span-2 sm:col-span-1">
                 <div className="text-xs font-mono text-[#6B6B6B]">Remote Access</div>
                 <div className="text-lg font-black text-[#111111] font-mono">IPsec / Bastion</div>
               </div>
@@ -545,11 +545,11 @@ return (
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? "bg-[#111111] text-white shadow-sm"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5]/70 hover:bg-[#E5E5E5]/70 text-[#555555] hover:text-[#111111]"
                   }`}
                 >
-                  <Icon size={14} className={isActive ? "text-orange-400" : "text-[#6B6B6B]"} />
+                  <Icon size={14} className={isActive ? "text-[#C2410C]" : "text-[#6B6B6B]"} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -569,7 +569,7 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
             {/* Sidebar Sticky Navigation */}
             <div className="lg:col-span-1 space-y-2">
-              <div className="bg-white rounded-2xl p-4 border border-[#E5E5E5] relative lg:sticky lg:top-20 shadow-sm">
+              <div className="bg-white rounded-xl p-4 border border-[#E5E5E5] relative lg:sticky lg:top-20">
                 <div className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-wider mb-3">
                   Module 15 Sections
                 </div>
@@ -593,12 +593,12 @@ return (
                       onClick={() => setActiveSection(sec.id)}
                       className={`w-full text-left px-3 py-2 rounded-lg text-xs font-bold transition flex items-center justify-between cursor-pointer ${
                         activeSection === sec.id
-                          ? "bg-orange-50 text-orange-700 border border-orange-200"
+                          ? "bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
                           : "text-[#555555] hover:bg-[#FAFAFA] hover:text-[#111111]"
                       }`}
                     >
                       <span>{sec.title}</span>
-                      {activeSection === sec.id && <ChevronRight size={13} className="text-orange-600" />}
+                      {activeSection === sec.id && <ChevronRight size={13} className="text-[#C2410C]" />}
                     </button>
                   ))}
                 </div>
@@ -615,9 +615,9 @@ return (
             <div className="lg:col-span-3 space-y-6">
               {/* SECTION 15.1 */}
               {activeSection === "15.1" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 15.1
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -629,24 +629,24 @@ return (
                     A secure enterprise network does not rely on a single perimeter firewall. Modern defensive engineering applies <strong>Defense-in-Depth</strong> across multiple coordinated inspection points in the traffic path: edge perimeter firewalls, internal segmentation firewalls (ISFW), Demilitarized Zones (DMZ), hardened bastion jump hosts, and host-based endpoint firewalls.
                   </p>
 
-                  <div className="p-5 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                  <div className="p-5 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-3">
                     <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                       Figure 15.1: Multi-Tier Defensive Security Architecture
                     </div>
                     <div className="space-y-2 text-neutral-300 leading-relaxed">
                       <div>[Untrusted Internet / Public Clients]</div>
-                      <div className="text-orange-400 pl-4">&darr; Perimeter Firewall &amp; Anti-DDoS (Inbound DNAT &bull; State Tracking)</div>
+                      <div className="text-[#C2410C] pl-4">&darr; Perimeter Firewall &amp; Anti-DDoS (Inbound DNAT &bull; State Tracking)</div>
                       <div>[Demilitarized Zone (DMZ)] : Public Web / Reverse Proxies (10.10.40.0/24)</div>
-                      <div className="text-orange-400 pl-4">&darr; Internal Segmentation Firewall (Zero-Trust Inter-VLAN ACLs)</div>
+                      <div className="text-[#C2410C] pl-4">&darr; Internal Segmentation Firewall (Zero-Trust Inter-VLAN ACLs)</div>
                       <div>[Corporate Workstation LAN] : Staff Endpoints &amp; 802.1X NAC (10.10.10.0/24)</div>
-                      <div className="text-orange-400 pl-4">&darr; Dedicated Management Jump Path (MFA Enforced)</div>
+                      <div className="text-[#C2410C] pl-4">&darr; Dedicated Management Jump Path (MFA Enforced)</div>
                       <div>[Bastion Host Subnet] : Audited SSH/RDP Gateways (10.10.99.0/24)</div>
-                      <div className="text-orange-400 pl-4">&darr; Core Workload Microsegment</div>
+                      <div className="text-[#C2410C] pl-4">&darr; Core Workload Microsegment</div>
                       <div>[Core Database &amp; Authentication Clusters] (10.10.50.0/24)</div>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                  <div className="p-4 rounded-xl bg-amber-50 border border-amber-200">
                     <div className="text-xs text-amber-900 leading-relaxed font-mono">
                       <strong>Core Axiom:</strong> Every network connection must be permitted by an explicit, documented policy based on least privilege. All unmatched traffic must hit an explicit <strong>DEFAULT DENY</strong>, and all security-sensitive events must be logged to an immutable SIEM repository.
                     </div>
@@ -656,9 +656,9 @@ return (
 
               {/* SECTION 15.2 */}
               {activeSection === "15.2" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 15.2
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -667,7 +667,7 @@ return (
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-[#111111]">
                         Stateless Packet Filtering (ACLs)
                       </div>
@@ -679,7 +679,7 @@ return (
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-emerald-800">
                         Stateful Packet Filtering (Connection Tracking)
                       </div>
@@ -731,9 +731,9 @@ return (
 
               {/* SECTION 15.3 */}
               {activeSection === "15.3" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 15.3
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -745,7 +745,7 @@ return (
                     Firewall policies are an ordered list of criteria evaluated sequentially. Most firewalls follow a <strong>first-match-wins</strong> evaluation model: the firewall stops processing rules the moment a packet matches all criteria of a rule.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                  <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-3">
                     <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                       The Shadowed Rule Vulnerability
                     </div>
@@ -775,7 +775,7 @@ return (
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <div className="text-xs font-mono font-bold text-[#111111]">
                       Ingress vs. Egress vs. East-West Filtering
                     </div>
@@ -788,9 +788,9 @@ return (
 
               {/* SECTION 15.4 */}
               {activeSection === "15.4" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest font-mono">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                       Section 15.4
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -823,7 +823,7 @@ return (
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                  <div className="p-4 rounded-xl bg-amber-50 border border-amber-200">
                     <div className="text-xs text-amber-900 leading-relaxed font-mono">
                       <strong>Crucial Security Rule:</strong> NAT is an address translation engine, NOT a security control! A DNAT port-forwarding rule merely directs packets to an internal IP; your firewall security policy must independently evaluate whether that connection is authorized.
                     </div>
@@ -833,9 +833,9 @@ return (
 
               {/* SECTION 15.5 */}
               {activeSection === "15.5" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest font-mono">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                       Section 15.5
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -844,7 +844,7 @@ return (
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-[#111111]">
                         Site-to-Site VPN (IPsec IKEv2)
                       </div>
@@ -853,7 +853,7 @@ return (
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-[#111111]">
                         Remote-Access VPN (WireGuard / OpenVPN)
                       </div>
@@ -863,7 +863,7 @@ return (
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-2">
+                  <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-2">
                     <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                       Full-Tunnel vs. Split-Tunnel Architecture
                     </div>
@@ -887,9 +887,9 @@ return (
 
               {/* SECTION 15.6 */}
               {activeSection === "15.6" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest font-mono">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                       Section 15.6
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -902,7 +902,7 @@ return (
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-[#111111]">
                         Network IDS (Suricata / Snort)
                       </div>
@@ -911,7 +911,7 @@ return (
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-[#111111]">
                         Network IPS (Inline Bridge)
                       </div>
@@ -921,7 +921,7 @@ return (
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <div className="text-xs font-mono font-bold text-[#111111]">
                       Network Security Monitoring with Zeek
                     </div>
@@ -934,9 +934,9 @@ return (
 
               {/* SECTION 15.7 */}
               {activeSection === "15.7" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest font-mono">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                       Section 15.7
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -948,7 +948,7 @@ return (
                     Direct administrative access (SSH port 22, RDP port 3389) to production servers or switch management interfaces must <strong>NEVER be exposed directly to user subnets or the public internet</strong>.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                  <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-3">
                     <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                       The Hardened Bastion Jump Host Pattern
                     </div>
@@ -965,9 +965,9 @@ return (
 
               {/* SECTION 15.8 */}
               {activeSection === "15.8" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest font-mono">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                       Section 15.8
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1022,9 +1022,9 @@ return (
 
               {/* SECTION 15.9 */}
               {activeSection === "15.9" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest font-mono">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                       Section 15.9
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1036,7 +1036,7 @@ return (
                     In modern Linux distributions (Debian, Ubuntu, RHEL), <code>nftables</code> replaces legacy <code>iptables</code>. It operates directly in the kernel netfilter subsystem, offering higher performance, cleaner syntax, and atomic ruleset reloading.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-2">
+                  <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-2">
                     <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                       Production nftables Stateful Firewall Ruleset
                     </div>
@@ -1075,9 +1075,9 @@ return (
 
               {/* SECTION 15.10 */}
               {activeSection === "15.10" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest font-mono">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                       Section 15.10
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1089,7 +1089,7 @@ return (
                     In this hands-on lab, you configure a multi-segment Linux firewall with <code>nftables</code>, inject permitted and prohibited traffic using <code>curl</code> and <code>nc</code> (Netcat), and verify packet state using <code>conntrack</code> and <code>tcpdump</code>.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <div className="text-xs font-mono font-bold text-[#111111]">
                       Step-by-Step Verification Sequence
                     </div>
@@ -1112,9 +1112,9 @@ sudo conntrack -L -p tcp --dport 8080`}
 
               {/* SECTION 15.11 */}
               {activeSection === "15.11" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest font-mono">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                       Section 15.11
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1123,7 +1123,7 @@ sudo conntrack -L -p tcp --dport 8080`}
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-2">
+                    <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-2">
                       <div className="text-neutral-400 text-[10px] uppercase font-bold">
                         Firewall &amp; State CLI Diagnostics
                       </div>
@@ -1142,7 +1142,7 @@ sudo tcpdump -ni any 'tcp[tcpflags] & tcp-syn != 0'`}
                       </pre>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-2">
+                    <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-2">
                       <div className="text-neutral-400 text-[10px] uppercase font-bold">
                         Wireshark Display Filter Matrix
                       </div>
@@ -1166,9 +1166,9 @@ dns.flags.response == 0 and udp.port == 53`}
 
               {/* SECTION 15.12 */}
               {activeSection === "15.12" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest font-mono">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                       Section 15.12
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1181,7 +1181,7 @@ dns.flags.response == 0 and udp.port == 53`}
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-[#111111]">
                         Critical Audit Checks
                       </div>
@@ -1193,7 +1193,7 @@ dns.flags.response == 0 and udp.port == 53`}
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-[#111111]">
                         High-Availability &amp; Health Checks
                       </div>
@@ -1215,10 +1215,10 @@ dns.flags.response == 0 and udp.port == 53`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "stateful-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <Activity size={14} />
                     <span>Stateful Inspection Engine</span>
                   </div>
@@ -1230,7 +1230,7 @@ dns.flags.response == 0 and udp.port == 53`}
                   <button
                     onClick={() => setFilterMode("stateful")}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      filterMode === "stateful" ? "bg-white text-[#111111] shadow-sm" : "text-[#6B6B6B] hover:text-[#111111]"
+                      filterMode === "stateful" ? "bg-white text-[#111111]" : "text-[#6B6B6B] hover:text-[#111111]"
                     }`}
                   >
                     Stateful Firewall (conntrack)
@@ -1238,7 +1238,7 @@ dns.flags.response == 0 and udp.port == 53`}
                   <button
                     onClick={() => setFilterMode("stateless")}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      filterMode === "stateless" ? "bg-white text-[#111111] shadow-sm" : "text-[#6B6B6B] hover:text-[#111111]"
+                      filterMode === "stateless" ? "bg-white text-[#111111]" : "text-[#6B6B6B] hover:text-[#111111]"
                     }`}
                   >
                     Stateless Router ACL
@@ -1250,9 +1250,9 @@ dns.flags.response == 0 and udp.port == 53`}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
                 <button
                   onClick={() => setPacketAction("outbound-syn")}
-                  className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
+                  className={`p-3.5 rounded-xl border text-left transition cursor-pointer ${
                     packetAction === "outbound-syn"
-                      ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                      ? "bg-[#111111] text-white border-[#111111]"
                       : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                   }`}
                 >
@@ -1262,9 +1262,9 @@ dns.flags.response == 0 and udp.port == 53`}
 
                 <button
                   onClick={() => setPacketAction("inbound-synack")}
-                  className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
+                  className={`p-3.5 rounded-xl border text-left transition cursor-pointer ${
                     packetAction === "inbound-synack"
-                      ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                      ? "bg-[#111111] text-white border-[#111111]"
                       : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                   }`}
                 >
@@ -1274,9 +1274,9 @@ dns.flags.response == 0 and udp.port == 53`}
 
                 <button
                   onClick={() => setPacketAction("unsolicited-inbound")}
-                  className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
+                  className={`p-3.5 rounded-xl border text-left transition cursor-pointer ${
                     packetAction === "unsolicited-inbound"
-                      ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                      ? "bg-[#111111] text-white border-[#111111]"
                       : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                   }`}
                 >
@@ -1286,7 +1286,7 @@ dns.flags.response == 0 and udp.port == 53`}
               </div>
 
               {/* Evaluation Display Card */}
-              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono space-y-4 mb-6">
+              <div className="p-6 rounded-xl bg-[#111111] text-white font-mono space-y-4 mb-6">
                 <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs">
                   <span className="text-neutral-400 uppercase font-bold">Firewall Enforcement Decision</span>
                   <span className={`px-3 py-1 rounded-full font-bold text-xs ${filterSimulation.badgeColor}`}>
@@ -1314,10 +1314,10 @@ dns.flags.response == 0 and udp.port == 53`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "rule-order-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <SlidersHorizontal size={14} />
                     <span>Rulebase Conflict Analyzer</span>
                   </div>
@@ -1329,7 +1329,7 @@ dns.flags.response == 0 and udp.port == 53`}
                   <button
                     onClick={() => setRuleOrderPreset("shadowed")}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      ruleOrderPreset === "shadowed" ? "bg-white text-[#111111] shadow-sm" : "text-[#6B6B6B] hover:text-[#111111]"
+                      ruleOrderPreset === "shadowed" ? "bg-white text-[#111111]" : "text-[#6B6B6B] hover:text-[#111111]"
                     }`}
                   >
                     Vulnerable Rulebase (Shadowed)
@@ -1337,7 +1337,7 @@ dns.flags.response == 0 and udp.port == 53`}
                   <button
                     onClick={() => setRuleOrderPreset("hardened")}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      ruleOrderPreset === "hardened" ? "bg-white text-[#111111] shadow-sm" : "text-[#6B6B6B] hover:text-[#111111]"
+                      ruleOrderPreset === "hardened" ? "bg-white text-[#111111]" : "text-[#6B6B6B] hover:text-[#111111]"
                     }`}
                   >
                     Hardened Rulebase (Least Privilege)
@@ -1346,7 +1346,7 @@ dns.flags.response == 0 and udp.port == 53`}
               </div>
 
               {/* Status Banner */}
-              <div className={`p-4 rounded-2xl border mb-6 ${ruleOrderAnalysis.statusColor}`}>
+              <div className={`p-4 rounded-xl border mb-6 ${ruleOrderAnalysis.statusColor}`}>
                 <div className="text-xs font-bold font-mono uppercase tracking-wider mb-1">
                   {ruleOrderAnalysis.status}
                 </div>
@@ -1358,7 +1358,7 @@ dns.flags.response == 0 and udp.port == 53`}
                 {ruleOrderAnalysis.evaluationTrace.map((r) => (
                   <div
                     key={r.order}
-                    className={`p-4 rounded-2xl border font-mono text-xs transition ${
+                    className={`p-4 rounded-xl border font-mono text-xs transition ${
                       r.hit ? "bg-[#111111] text-white border-[#111111]" : "bg-[#FAFAFA] border-[#E5E5E5] text-[#6B6B6B] opacity-60"
                     }`}
                   >
@@ -1379,10 +1379,10 @@ dns.flags.response == 0 and udp.port == 53`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "nat-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <Split size={14} />
                     <span>Address Translation Engine</span>
                   </div>
@@ -1402,9 +1402,9 @@ dns.flags.response == 0 and udp.port == 53`}
                   <button
                     key={s.id}
                     onClick={() => setNatScenario(s.id)}
-                    className={`p-3.5 rounded-2xl border text-left text-xs font-mono font-bold transition cursor-pointer ${
+                    className={`p-3.5 rounded-xl border text-left text-xs font-mono font-bold transition cursor-pointer ${
                       natScenario === s.id
-                        ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                        ? "bg-[#111111] text-white border-[#111111]"
                         : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
@@ -1414,7 +1414,7 @@ dns.flags.response == 0 and udp.port == 53`}
               </div>
 
               {/* Translation Trace Card */}
-              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono space-y-4 mb-6 text-xs">
+              <div className="p-6 rounded-xl bg-[#111111] text-white font-mono space-y-4 mb-6 text-xs">
                 <div className="flex items-center justify-between pb-3 border-b border-[#111111]">
                   <span className="text-neutral-400 uppercase font-bold">{natDetails.title}</span>
                   <span className="text-emerald-400 font-bold">{natDetails.securityVerdict}</span>
@@ -1448,10 +1448,10 @@ dns.flags.response == 0 and udp.port == 53`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "vpn-bastion-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <LockKeyhole size={14} />
                     <span>Remote Access &amp; Privileged Access Management</span>
                   </div>
@@ -1483,9 +1483,9 @@ dns.flags.response == 0 and udp.port == 53`}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
                 <button
                   onClick={() => setTargetAction("db-access")}
-                  className={`p-3.5 rounded-2xl border text-left text-xs font-mono font-bold transition cursor-pointer ${
+                  className={`p-3.5 rounded-xl border text-left text-xs font-mono font-bold transition cursor-pointer ${
                     targetAction === "db-access"
-                      ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                      ? "bg-[#111111] text-white border-[#111111]"
                       : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                   }`}
                 >
@@ -1495,9 +1495,9 @@ dns.flags.response == 0 and udp.port == 53`}
 
                 <button
                   onClick={() => setTargetAction("web-access")}
-                  className={`p-3.5 rounded-2xl border text-left text-xs font-mono font-bold transition cursor-pointer ${
+                  className={`p-3.5 rounded-xl border text-left text-xs font-mono font-bold transition cursor-pointer ${
                     targetAction === "web-access"
-                      ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                      ? "bg-[#111111] text-white border-[#111111]"
                       : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                   }`}
                 >
@@ -1507,9 +1507,9 @@ dns.flags.response == 0 and udp.port == 53`}
 
                 <button
                   onClick={() => setTargetAction("switch-ssh")}
-                  className={`p-3.5 rounded-2xl border text-left text-xs font-mono font-bold transition cursor-pointer ${
+                  className={`p-3.5 rounded-xl border text-left text-xs font-mono font-bold transition cursor-pointer ${
                     targetAction === "switch-ssh"
-                      ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                      ? "bg-[#111111] text-white border-[#111111]"
                       : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                   }`}
                 >
@@ -1519,7 +1519,7 @@ dns.flags.response == 0 and udp.port == 53`}
               </div>
 
               {/* Evaluation Card */}
-              <div className={`p-6 rounded-2xl border mb-6 ${vpnEvaluation.color}`}>
+              <div className={`p-6 rounded-xl border mb-6 ${vpnEvaluation.color}`}>
                 <div className="flex items-center justify-between pb-2 border-b border-current/20 text-xs font-mono font-bold">
                   <span>{vpnEvaluation.verdict}</span>
                 </div>
@@ -1537,10 +1537,10 @@ dns.flags.response == 0 and udp.port == 53`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "ids-ips-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <ShieldAlert size={14} />
                     <span>Deep Packet Inspection Engine</span>
                   </div>
@@ -1552,7 +1552,7 @@ dns.flags.response == 0 and udp.port == 53`}
                   <button
                     onClick={() => setSensorMode("ips")}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      sensorMode === "ips" ? "bg-white text-[#111111] shadow-sm" : "text-[#6B6B6B] hover:text-[#111111]"
+                      sensorMode === "ips" ? "bg-white text-[#111111]" : "text-[#6B6B6B] hover:text-[#111111]"
                     }`}
                   >
                     Inline IPS Mode (Active Drop)
@@ -1560,7 +1560,7 @@ dns.flags.response == 0 and udp.port == 53`}
                   <button
                     onClick={() => setSensorMode("ids")}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      sensorMode === "ids" ? "bg-white text-[#111111] shadow-sm" : "text-[#6B6B6B] hover:text-[#111111]"
+                      sensorMode === "ids" ? "bg-white text-[#111111]" : "text-[#6B6B6B] hover:text-[#111111]"
                     }`}
                   >
                     Passive IDS Mode (Alert Only)
@@ -1581,7 +1581,7 @@ dns.flags.response == 0 and udp.port == 53`}
                     onClick={() => setThreatScenario(th.id)}
                     className={`p-3 rounded-xl border text-xs font-mono font-bold transition text-left cursor-pointer ${
                       threatScenario === th.id
-                        ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                        ? "bg-[#111111] text-white border-[#111111]"
                         : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
@@ -1591,7 +1591,7 @@ dns.flags.response == 0 and udp.port == 53`}
               </div>
 
               {/* Threat Evaluation Card */}
-              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono space-y-4 text-xs mb-6">
+              <div className="p-6 rounded-xl bg-[#111111] text-white font-mono space-y-4 text-xs mb-6">
                 <div className="flex items-center justify-between pb-3 border-b border-[#111111]">
                   <span className="text-neutral-400 uppercase font-bold">{threatEvaluation.threatName}</span>
                   <span className={`px-3 py-1 rounded-full font-bold text-xs ${threatEvaluation.badgeColor}`}>
@@ -1623,9 +1623,9 @@ dns.flags.response == 0 and udp.port == 53`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "cli" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="mb-6 pb-6 border-b border-[#E5E5E5]">
-                <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   <Terminal size={14} />
                   <span>Production Engineering Toolkit</span>
                 </div>
@@ -1636,7 +1636,7 @@ dns.flags.response == 0 and udp.port == 53`}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Linux nftables */}
-                <div className="p-5 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                <div className="p-5 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                     <span>nftables Packet Filtering Commands</span>
                     <button
@@ -1665,7 +1665,7 @@ $ sudo nft list chain inet filter forward`}
                 </div>
 
                 {/* conntrack & tcpdump */}
-                <div className="p-5 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                <div className="p-5 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                     <span>conntrack &amp; tcpdump Diagnostics</span>
                     <button
@@ -1700,10 +1700,10 @@ $ sudo tcpdump -ni eth0 'tcp[tcpflags] & (tcp-syn|tcp-rst) != 0'`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <Award size={14} />
                     <span>Evaluated Knowledge Check</span>
                   </div>
@@ -1713,13 +1713,13 @@ $ sudo tcpdump -ni eth0 'tcp[tcpflags] & (tcp-syn|tcp-rst) != 0'`}
                 </div>
                 <div className="flex items-center gap-3">
                   {showQuizResults && (
-                    <div className="text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-orange-700">
+                    <div className="text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#555555]">
                       Score: {calculateScore()} / {quizQuestions.length} ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                     </div>
                   )}
                   <button
                     onClick={() => setShowQuizResults(!showQuizResults)}
-                    className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold font-mono transition cursor-pointer shadow-sm"
+                    className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold font-mono transition cursor-pointer"
                   >
                     {showQuizResults ? "Hide Rationale" : "Submit & Grade Exam"}
                   </button>
@@ -1729,7 +1729,7 @@ $ sudo tcpdump -ni eth0 'tcp[tcpflags] & (tcp-syn|tcp-rst) != 0'`}
               {/* Questions List */}
               <div className="space-y-6">
                 {quizQuestions.map((q, idx) => (
-                  <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-start gap-3">
                       <span className="w-6 h-6 rounded-full bg-[#111111] text-white text-xs font-bold font-mono flex items-center justify-center shrink-0 mt-0.5">
                         {idx + 1}
@@ -1752,7 +1752,7 @@ $ sudo tcpdump -ni eth0 'tcp[tcpflags] & (tcp-syn|tcp-rst) != 0'`}
                             optionStyle = "bg-rose-50 border-rose-300 text-rose-800";
                           }
                         } else if (isSelected) {
-                          optionStyle = "bg-orange-50 border-orange-400 text-orange-900 font-bold";
+                          optionStyle = "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold";
                         }
 
                         return (
@@ -1785,10 +1785,10 @@ $ sudo tcpdump -ni eth0 'tcp[tcpflags] & (tcp-syn|tcp-rst) != 0'`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "lab-report" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <ListChecks size={14} />
                     <span>Hands-On Engineering Lab</span>
                   </div>
@@ -1818,7 +1818,7 @@ $ sudo tcpdump -ni eth0 'tcp[tcpflags] & (tcp-syn|tcp-rst) != 0'`}
                   <button
                     key={item.key}
                     onClick={() => toggleFirewallChecklist(item.key)}
-                    className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
+                    className={`p-3.5 rounded-xl border text-left transition cursor-pointer ${
                       firewallChecklist[item.key]
                         ? "bg-emerald-50/70 border-emerald-300 text-emerald-950"
                         : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
@@ -1838,7 +1838,7 @@ $ sudo tcpdump -ni eth0 'tcp[tcpflags] & (tcp-syn|tcp-rst) != 0'`}
               </div>
 
               {/* Copyable SRE Report Markdown */}
-              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+              <div className="p-6 rounded-xl bg-[#111111] text-white font-mono text-xs">
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Markdown Firewall &amp; Access Control Audit Report Template</span>
                   <button
@@ -1864,7 +1864,7 @@ $ sudo tcpdump -ni eth0 'tcp[tcpflags] & (tcp-syn|tcp-rst) != 0'`}
               navigate("/learning/networks/switching");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 14 — Switching, VLANs &amp; Enterprise LAN Design</span>
@@ -1875,7 +1875,7 @@ $ sudo tcpdump -ni eth0 'tcp[tcpflags] & (tcp-syn|tcp-rst) != 0'`}
               navigate("/learning/networks/enterprise-cloud");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-xs font-bold text-white hover:bg-orange-600 transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-xs font-bold text-white hover:bg-[#111111] transition cursor-pointer"
           >
             <span>Next: Module 16 — Enterprise, Data Center &amp; Cloud</span>
             <ArrowRight size={16} />

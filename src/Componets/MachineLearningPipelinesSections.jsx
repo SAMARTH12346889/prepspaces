@@ -46,9 +46,9 @@ export default function MachineLearningPipelinesSections() {
   return (
     <div className="space-y-10">
       {/* SECTION 1: INTRODUCTION TO ML PIPELINES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 01
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -67,7 +67,7 @@ export default function MachineLearningPipelinesSections() {
 
         {/* Workflow Comparison Diagram */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-          <div className="p-5 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-3">
+          <div className="p-5 rounded-xl bg-rose-50/60 border border-rose-200 space-y-3">
             <span className="text-xs font-mono font-bold text-rose-700 uppercase flex items-center gap-1.5">
               <ShieldAlert size={14} /> Traditional Ad-Hoc Script (Error-Prone)
             </span>
@@ -82,7 +82,7 @@ export default function MachineLearningPipelinesSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+          <div className="p-5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-3">
             <span className="text-xs font-mono font-bold text-emerald-700 uppercase flex items-center gap-1.5">
               <CheckCircle2 size={14} /> Production Pipeline Architecture (Leak-Free)
             </span>
@@ -140,9 +140,9 @@ export default function MachineLearningPipelinesSections() {
       </section>
 
       {/* SECTION 2 & 3: SCIKIT-LEARN PIPELINE & PARAMETERS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 02 &ndash; 03
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -157,13 +157,13 @@ export default function MachineLearningPipelinesSections() {
         </p>
 
         {/* Execution Flow Diagram */}
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
           <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555]">
             Execution Lifecycle: pipeline.fit() vs pipeline.predict()
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans">
             <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] space-y-1.5">
-              <span className="font-mono font-bold text-orange-600 block">pipeline.fit(X_train, y_train)</span>
+              <span className="font-mono font-bold text-[#C2410C] block">pipeline.fit(X_train, y_train)</span>
               <p className="text-[#555555]">
                 1. Calls <em>fit_transform()</em> on Step 1 (learns mean &amp; imputes).<br />
                 2. Passes transformed output to Step 2 (learns variance &amp; scales).<br />
@@ -182,10 +182,10 @@ export default function MachineLearningPipelinesSections() {
         </div>
 
         {/* Double Underscore Access */}
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3 overflow-x-auto">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3 overflow-x-auto">
           <div className="flex justify-between items-center text-neutral-400">
             <span>// Nested Parameter Access &amp; Runtime Modifications</span>
-            <span className="text-[10px] text-orange-400">Convention: step_name__parameter_name</span>
+            <span className="text-[10px] text-[#C2410C]">Convention: step_name__parameter_name</span>
           </div>
           <div>from sklearn.pipeline import Pipeline</div>
           <div>from sklearn.preprocessing import StandardScaler</div>
@@ -209,9 +209,9 @@ export default function MachineLearningPipelinesSections() {
       </section>
 
       {/* SECTION 4: COLUMNTRANSFORMER */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 04
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -226,19 +226,19 @@ export default function MachineLearningPipelinesSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-[#111111] text-sm">remainder="drop" (Default)</h4>
             <p className="text-xs text-[#555555] leading-relaxed">
               Discards any column not explicitly mapped to a transformer. Ensures only vetted, transformed features reach the estimator.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-[#111111] text-sm">remainder="passthrough"</h4>
             <p className="text-xs text-[#555555] leading-relaxed">
               Retains unselected columns in their raw state and appends them to the right side of the transformed feature matrix.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-[#111111] text-sm">get_feature_names_out()</h4>
             <p className="text-xs text-[#555555] leading-relaxed">
               Tracks feature origins across transformations (e.g. <code className="font-mono bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px]">cat__city_Mumbai</code>), essential for SHAP values and feature importance audits.
@@ -246,7 +246,7 @@ export default function MachineLearningPipelinesSections() {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
           <div>from sklearn.compose import ColumnTransformer</div>
           <div>from sklearn.pipeline import Pipeline</div>
           <div>from sklearn.impute import SimpleImputer</div>
@@ -263,9 +263,9 @@ export default function MachineLearningPipelinesSections() {
       </section>
 
       {/* SECTION 5: CUSTOM TRANSFORMERS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 05
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -280,7 +280,7 @@ export default function MachineLearningPipelinesSections() {
         </p>
 
         {/* 4 Golden Rules */}
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2 text-xs text-amber-900">
+        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2 text-xs text-amber-900">
           <span className="font-bold font-mono uppercase block flex items-center gap-1.5">
             <AlertTriangle size={15} /> The 4 Golden Rules of Custom Transformers:
           </span>
@@ -293,7 +293,7 @@ export default function MachineLearningPipelinesSections() {
         </div>
 
         {/* Complete Custom Transformer Listing */}
-        <div className="rounded-2xl bg-[#111111] border border-[#111111] p-5 space-y-3">
+        <div className="rounded-xl bg-[#111111] border border-[#111111] p-5 space-y-3">
           <div className="flex justify-between items-center text-xs font-mono text-neutral-400">
             <span>custom_feature_engineering.py</span>
             <button
@@ -383,9 +383,9 @@ class AddInteractionFeatures(TransformerMixin, BaseEstimator):
       </section>
 
       {/* SECTION 8 & 9 & 10: HYPERPARAMETER SEARCH WITHIN PIPELINES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 08 &ndash; 10
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -400,7 +400,7 @@ class AddInteractionFeatures(TransformerMixin, BaseEstimator):
         </p>
 
         {/* Code Listing: Multi-Model Grid Search */}
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
           <div className="text-neutral-400">// Multi-Algorithm Hyperparameter Grid Search:</div>
           <div>param_grid = [</div>
           <div>&nbsp;&nbsp;&#123;</div>
@@ -422,13 +422,13 @@ class AddInteractionFeatures(TransformerMixin, BaseEstimator):
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
             <span className="font-bold font-mono text-xs text-[#111111]">Pipeline Disk Caching (memory=Memory)</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               When tuning 50 estimator hyperparameters with fixed expensive preprocessing (e.g. PCA, polynomial expansion), setting <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px] font-mono">memory="cache_dir"</code> caches intermediate transformer outputs to disk so they are computed only once per fold.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
             <span className="font-bold font-mono text-xs text-[#111111]">RandomizedSearchCV for Large Budgets</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               When exploring continuous probability distributions (<code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px] font-mono">scipy.stats.loguniform</code>), RandomizedSearchCV samples <code className="bg-[#E5E5E5] px-1 py-0.5 rounded text-[11px] font-mono">n_iter</code> configurations, achieving superior hyperparameter solutions in a fraction of compute time.
@@ -438,9 +438,9 @@ class AddInteractionFeatures(TransformerMixin, BaseEstimator):
       </section>
 
       {/* SECTION 13: MODEL PERSISTENCE & SERIALIZATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 13
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -488,7 +488,7 @@ class AddInteractionFeatures(TransformerMixin, BaseEstimator):
           </table>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
           <div className="text-neutral-400">// Atomic Serialization &amp; Metadata Logging:</div>
           <div>import joblib, json, platform, sklearn</div>
           <div>from pathlib import Path</div>
@@ -507,9 +507,9 @@ class AddInteractionFeatures(TransformerMixin, BaseEstimator):
       </section>
 
       {/* SECTION 20 & 25: INTERVIEW PREPARATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 25
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -546,9 +546,9 @@ class AddInteractionFeatures(TransformerMixin, BaseEstimator):
               a: "Data Drift (covariate shift in incoming feature distributions), Concept Drift (shift in relationship between features and target P(Y|X)), Schema Drift (missing columns, unexpected category strings, null bursts), and Operational Latency (p99 inference response times).",
             },
           ].map((item, idx) => (
-            <div key={idx} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <div key={idx} className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
               <h4 className="text-sm font-bold text-[#111111] flex items-start gap-2">
-                <span className="text-orange-600 font-mono font-bold shrink-0">Q{idx + 1}.</span>
+                <span className="text-[#C2410C] font-mono font-bold shrink-0">Q{idx + 1}.</span>
                 <span>{item.q}</span>
               </h4>
               <p className="text-xs sm:text-sm text-[#555555] pl-6 leading-relaxed">

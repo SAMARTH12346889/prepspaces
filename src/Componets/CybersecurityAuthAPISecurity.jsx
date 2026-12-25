@@ -425,12 +425,9 @@ export default function CybersecurityAuthAPISecurity() {
     return <ModuleErrorState track="cybersecurity" currentModuleId="auth-api-security" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased font-sans selection:bg-orange-500 selection:text-white relative pb-20">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased font-sans selection:bg-[#111111] selection:text-white relative pb-20">
       {/* Ambient background glows */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-        <div className="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-gradient-to-br from-orange-400/10 to-amber-300/10 blur-[90px]" />
-        <div className="absolute top-1/3 -left-40 h-[600px] w-[600px] rounded-full bg-gradient-to-tr from-neutral-400/10 to-orange-300/10 blur-[100px]" />
-        <div className="absolute -bottom-40 right-1/4 h-[500px] w-[500px] rounded-full bg-gradient-to-tl from-amber-400/10 to-[#D4D4D8]/10 blur-[90px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:px-8">
@@ -440,7 +437,7 @@ return (
         {/* ========================================================================= */}
         {/* HERO CARD                                                                 */}
         {/* ========================================================================= */}
-        <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-white/80 p-6 md:p-10 shadow-xs  relative overflow-hidden mb-8">
+        <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 relative overflow-hidden mb-8">
           <div className="absolute top-0 right-0 h-48 w-48 bg-gradient-to-bl from-orange-500/10 via-amber-500/5 to-transparent rounded-bl-full pointer-events-none" />
 
           {/* Breadcrumb & status */}
@@ -453,7 +450,7 @@ return (
           </div>
 
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="rounded-full bg-orange-100 text-[#C2410C] px-3 py-1 text-xs font-bold font-mono">
+            <span className="rounded-full bg-[#F4F4F5] text-[#C2410C] px-3 py-1 text-xs font-bold font-mono">
               OWASP API Top 10:2023 · NIST SP 800-63B-4
             </span>
             <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-1 text-xs font-medium">
@@ -512,10 +509,10 @@ return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   isActive
-                    ? "bg-[#111111] text-white shadow-xs"
-                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:border-orange-300 hover:text-[#111111]"
+                    ? "bg-[#111111] text-white"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:border-[#D4D4D8] hover:text-[#111111]"
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -523,7 +520,7 @@ return (
                 {tab.badge && (
                   <span
                     className={`ml-1 text-[10px] px-2 py-0.5 rounded-full font-mono ${
-                      isActive ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
+                      isActive ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     {tab.badge}
@@ -540,7 +537,7 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Quick Navigation index */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
               <span className="text-xs font-mono font-bold text-[#6B6B6B] uppercase tracking-wider block mb-2">
                 Lessons in Module 15
               </span>
@@ -556,7 +553,7 @@ return (
                   <a
                     key={idx}
                     href={item.href}
-                    className="text-xs font-mono bg-[#F4F4F5] hover:bg-orange-100 hover:text-orange-900 text-[#555555] px-3 py-1.5 rounded-xl transition"
+                    className="text-xs font-mono bg-[#F4F4F5] hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] px-3 py-1.5 rounded-xl transition"
                   >
                     {item.label}
                   </a>
@@ -565,9 +562,9 @@ return (
             </div>
 
             {/* LESSON 1 */}
-            <section id="lesson-1" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-1" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
-                <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 1
                 </span>
                 <span className="text-xs font-mono text-neutral-400">Foundational Principles</span>
@@ -577,9 +574,9 @@ return (
               </h2>
 
               <div className="space-y-4 text-sm sm:text-base text-[#555555] leading-relaxed">
-                <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200">
-                  <h3 className="font-bold text-orange-950 mb-1">1.1 Authentication is NOT Authorization</h3>
-                  <p className="text-orange-900 text-sm">
+                <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                  <h3 className="font-bold text-[#111111] mb-1">1.1 Authentication is NOT Authorization</h3>
+                  <p className="text-[#111111] text-sm">
                     <strong>Authentication</strong> verifies a presented identity claim: <em>"Who are you?"</em><br />
                     <strong>Authorization</strong> decides whether that identity may perform a particular operation on a particular resource: <em>"Are you permitted to read or mutate this exact record?"</em>
                   </p>
@@ -608,8 +605,8 @@ return (
                     { num: "03", name: "Authorization", desc: "Check the authenticated identity's permission against the specific action, object ID, and tenant scope." },
                     { num: "04", name: "Audit & Enforcement", desc: "Permit or deny the operation, return the approved response, and record high-fidelity telemetry." }
                   ].map((step, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
-                      <div className="text-xl font-bold font-mono text-orange-600 mb-1">{step.num}</div>
+                    <div key={idx} className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                      <div className="text-xl font-bold font-mono text-[#C2410C] mb-1">{step.num}</div>
                       <div className="font-bold text-[#111111] mb-1">{step.name}</div>
                       <div className="text-[#555555]">{step.desc}</div>
                     </div>
@@ -621,17 +618,17 @@ return (
                   A protected API request passes through several logical enforcement layers before accessing sensitive data:
                 </p>
 
-                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto my-3 leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto my-3 leading-relaxed">
                   <div className="text-neutral-400">// Client / Browser / API Consumer</div>
                   <div>1. HTTPS Client Request [Bearer Token + JSON Payload]</div>
                   <div className="text-[#6B6B6B] pl-4">↓</div>
-                  <div className="text-orange-400">2. Request Validation & Gateway Rate Limiting</div>
+                  <div className="text-[#C2410C]">2. Request Validation & Gateway Rate Limiting</div>
                   <div className="text-neutral-300 pl-4">↳ Inspect payload size, schema, headers, and client IP token bucket</div>
                   <div className="text-[#6B6B6B] pl-4">↓</div>
-                  <div className="text-orange-400">3. Authentication Middleware</div>
+                  <div className="text-[#C2410C]">3. Authentication Middleware</div>
                   <div className="text-neutral-300 pl-4">↳ Cryptographically verify JWT signature, exp, iss, aud → attaches req.auth</div>
                   <div className="text-[#6B6B6B] pl-4">↓</div>
-                  <div className="text-orange-400">4. Authorization & Business Policy</div>
+                  <div className="text-[#C2410C]">4. Authorization & Business Policy</div>
                   <div className="text-neutral-300 pl-4">↳ Verify function permission (BFLA) and object ownership (BOLA)</div>
                   <div className="text-[#6B6B6B] pl-4">↓</div>
                   <div className="text-amber-400">5. Scoped Database / Service Layer Execution</div>
@@ -689,9 +686,9 @@ return (
             </section>
 
             {/* LESSON 2 */}
-            <section id="lesson-2" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-2" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
-                <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 2
                 </span>
                 <span className="text-xs font-mono text-neutral-400">Account Security</span>
@@ -775,9 +772,9 @@ return (
             </section>
 
             {/* LESSON 3 */}
-            <section id="lesson-3" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-3" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
-                <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 3
                 </span>
                 <span className="text-xs font-mono text-neutral-400">Core Access Control</span>
@@ -792,21 +789,21 @@ return (
                 </p>
 
                 <div className="grid sm:grid-cols-3 gap-3 my-3">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-                    <span className="font-mono text-xs font-bold text-orange-600 block mb-1">API1:2023 · BOLA</span>
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <span className="font-mono text-xs font-bold text-[#C2410C] block mb-1">API1:2023 · BOLA</span>
                     <strong className="text-[#111111] block mb-1">Broken Object Level Authorization</strong>
                     <p className="text-[#555555] text-xs">
                       Can user Alice read or modify Bob's specific report object just by guessing or tampering with the report ID?
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="font-mono text-xs font-bold text-red-600 block mb-1">API5:2023 · BFLA</span>
                     <strong className="text-[#111111] block mb-1">Broken Function Level Authorization</strong>
                     <p className="text-[#555555] text-xs">
                       Can a regular user call a function or HTTP method (e.g. DELETE, admin export) reserved for platform administrators?
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="font-mono text-xs font-bold text-[#C2410C] block mb-1">API3:2023 · BOPLA</span>
                     <strong className="text-[#111111] block mb-1">Broken Property Level Authorization</strong>
                     <p className="text-[#555555] text-xs">
@@ -821,7 +818,7 @@ return (
                 </p>
 
                 <div className="grid sm:grid-cols-2 gap-3 text-xs font-mono my-2">
-                  <div className="p-4 rounded-2xl bg-red-950 text-red-200">
+                  <div className="p-4 rounded-xl bg-red-950 text-red-200">
                     <div className="text-red-400 font-bold mb-2">// VULNERABLE: Direct Object Reference (BOLA)</div>
                     <div>app.get('/api/reports/:id', requireAuth, async (req, res) =&gt; &#123;</div>
                     <div className="pl-4">const &#123; id &#125; = req.params;</div>
@@ -833,7 +830,7 @@ return (
                     <div>&#125;);</div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200">
+                  <div className="p-4 rounded-xl bg-[#111111] text-neutral-200">
                     <div className="text-emerald-400 font-bold mb-2">// SECURE: Ownership-Scoped Query (Fixes BOLA)</div>
                     <div>app.get('/api/reports/:id', requireAuth, async (req, res) =&gt; &#123;</div>
                     <div className="pl-4">const &#123; id &#125; = req.params;</div>
@@ -849,7 +846,7 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
                   <strong>Why UUIDs Do NOT Solve BOLA:</strong> Some teams replace sequential integer IDs with UUIDv4 and assume the vulnerability is resolved. Unpredictable identifiers make brute-force enumeration harder, but they do NOT enforce authorization! If a UUID is leaked in a browser history URL, log file, email notification, or shared payload, an attacker can still access the object without permission.
                 </div>
 
@@ -858,7 +855,7 @@ return (
                   Mass assignment occurs when client-supplied JSON objects are bound directly into internal ORM models or database update queries without filtering. Attackers inject privileged properties like <code className="font-mono">&#123;&quot;role&quot;: &quot;admin&quot;, &quot;isVerified&quot;: true&#125;</code>:
                 </p>
 
-                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 text-xs font-mono overflow-x-auto">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 text-xs font-mono overflow-x-auto">
                   <div className="text-neutral-400">// Strict server-side DTO allowlisting function</div>
                   <div>function sanitizeProfileUpdate(body) &#123;</div>
                   <div className="pl-4">if (!body || typeof body !== 'object' || Array.isArray(body)) return null;</div>
@@ -877,9 +874,9 @@ return (
             </section>
 
             {/* LESSON 4 */}
-            <section id="lesson-4" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-4" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
-                <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 4
                 </span>
                 <span className="text-xs font-mono text-neutral-400">Tokens & Credentials</span>
@@ -906,7 +903,7 @@ return (
                     <div className="text-[#555555]">&#123;&quot;alg&quot;: &quot;RS256&quot;, &quot;typ&quot;: &quot;JWT&quot;&#125;</div>
                     <span className="text-[#6B6B6B] text-[11px] mt-1 block">Specifies algorithm and key ID (kid).</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0]">
+                  <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
                     <strong className="text-[#9A3412] block mb-1">2. Payload (Claims)</strong>
                     <div className="text-[#555555]">&#123;&quot;sub&quot;: &quot;usr_104&quot;, &quot;role&quot;: &quot;student&quot;, &quot;exp&quot;: 1792155200&#125;</div>
                     <span className="text-[#6B6B6B] text-[11px] mt-1 block">Public claims. NOT encrypted unless JWE!</span>
@@ -918,7 +915,7 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-900">
+                <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900">
                   <strong>CRITICAL RULE: Decoding is NOT Validation!</strong><br />
                   Calling <code className="font-mono">jwt.decode(token)</code> simply unpacks base64 strings into JSON. Anyone can forge a payload and encode it. An API must <strong>verify the cryptographic signature</strong> against an expected public key, enforce permitted algorithms, and check required claims (<code className="font-mono">iss</code>, <code className="font-mono">aud</code>, <code className="font-mono">exp</code>, <code className="font-mono">nbf</code>).
                 </div>
@@ -966,9 +963,9 @@ return (
             </section>
 
             {/* LESSON 5 */}
-            <section id="lesson-5" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-5" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
-                <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 5
                 </span>
                 <span className="text-xs font-mono text-neutral-400">Threat Taxonomy</span>
@@ -993,52 +990,52 @@ return (
                     </thead>
                     <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                       <tr>
-                        <td className="p-3 font-mono font-bold text-orange-600">API1:2023</td>
+                        <td className="p-3 font-mono font-bold text-[#C2410C]">API1:2023</td>
                         <td className="p-3 font-semibold text-[#111111]">Broken Object Level Authorization</td>
                         <td className="p-3">Missing resource ownership checks allowing ID manipulation to access private data.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-mono font-bold text-orange-600">API2:2023</td>
+                        <td className="p-3 font-mono font-bold text-[#C2410C]">API2:2023</td>
                         <td className="p-3 font-semibold text-[#111111]">Broken Authentication</td>
                         <td className="p-3">Weak passwords, credential stuffing, flawed JWT validation, or unauthenticated endpoints.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-mono font-bold text-orange-600">API3:2023</td>
+                        <td className="p-3 font-mono font-bold text-[#C2410C]">API3:2023</td>
                         <td className="p-3 font-semibold text-[#111111]">Broken Object Property Level Authorization</td>
                         <td className="p-3">Mass assignment mutating protected fields, or returning sensitive raw database columns.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-mono font-bold text-orange-600">API4:2023</td>
+                        <td className="p-3 font-mono font-bold text-[#C2410C]">API4:2023</td>
                         <td className="p-3 font-semibold text-[#111111]">Unrestricted Resource Consumption</td>
                         <td className="p-3">Missing pagination boundaries, unbounded payload sizes, or unmetered third-party API costs.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-mono font-bold text-orange-600">API5:2023</td>
+                        <td className="p-3 font-mono font-bold text-[#C2410C]">API5:2023</td>
                         <td className="p-3 font-semibold text-[#111111]">Broken Function Level Authorization</td>
                         <td className="p-3">Regular users invoking administrative actions because access control is enforced only in the UI.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-mono font-bold text-orange-600">API6:2023</td>
+                        <td className="p-3 font-mono font-bold text-[#C2410C]">API6:2023</td>
                         <td className="p-3 font-semibold text-[#111111]">Unrestricted Access to Sensitive Business Flows</td>
                         <td className="p-3">Automated bots scalping reservations, mass creating fake accounts, or skewing metrics.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-mono font-bold text-orange-600">API7:2023</td>
+                        <td className="p-3 font-mono font-bold text-[#C2410C]">API7:2023</td>
                         <td className="p-3 font-semibold text-[#111111]">Server Side Request Forgery (SSRF)</td>
                         <td className="p-3">Server fetching user-controlled URLs without validating against private IPs or cloud metadata.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-mono font-bold text-orange-600">API8:2023</td>
+                        <td className="p-3 font-mono font-bold text-[#C2410C]">API8:2023</td>
                         <td className="p-3 font-semibold text-[#111111]">Security Misconfiguration</td>
                         <td className="p-3">Permissive CORS (<code className="font-mono">Access-Control-Allow-Origin: *</code> with credentials), debug flags, stack traces.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-mono font-bold text-orange-600">API9:2023</td>
+                        <td className="p-3 font-mono font-bold text-[#C2410C]">API9:2023</td>
                         <td className="p-3 font-semibold text-[#111111]">Improper Inventory Management</td>
                         <td className="p-3">Old unpatched API versions (e.g. <code className="font-mono">/api/v1/users</code>) left live alongside secure v2 versions.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-mono font-bold text-orange-600">API10:2023</td>
+                        <td className="p-3 font-mono font-bold text-[#C2410C]">API10:2023</td>
                         <td className="p-3 font-semibold text-[#111111]">Unsafe Consumption of APIs</td>
                         <td className="p-3">Blindly trusting external webhooks or partner responses without strict input validation.</td>
                       </tr>
@@ -1072,9 +1069,9 @@ return (
             </section>
 
             {/* LESSON 6 */}
-            <section id="lesson-6" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <section id="lesson-6" className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
-                <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                   Lesson 6
                 </span>
                 <span className="text-xs font-mono text-neutral-400">Implementation & Verification</span>
@@ -1090,7 +1087,7 @@ return (
                 </p>
 
                 <div className="grid sm:grid-cols-2 gap-3 text-xs my-2">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <strong className="text-[#111111] block mb-1">API Gateway Responsibilities</strong>
                     <ul className="list-disc pl-4 space-y-1 text-[#555555]">
                       <li>Terminates TLS and verifies basic token structure and cryptographic signature.</li>
@@ -1100,7 +1097,7 @@ return (
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <strong className="text-[#111111] block mb-1">Application Service Responsibilities</strong>
                     <ul className="list-disc pl-4 space-y-1 text-[#555555]">
                       <li>Enforces fine-grained Object-Level Authorization (BOLA) against data models.</li>
@@ -1182,16 +1179,16 @@ return (
         {/* ========================================================================= */}
         {activeTab === "labs" && (
           <div className="space-y-8">
-            <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900">
+            <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900">
               <strong className="block mb-1 font-bold">Authorized Interactive Lab Environment</strong>
               All exercises execute against local synthetic test sandboxes simulating PrepSpaces' Node.js/PostgreSQL microservices. No real customer credentials or third-party networks are touched.
             </div>
 
             {/* LAB 1: Authentication & Account Enumeration Defense */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                  <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                     Lab 1
                   </span>
                   <h3 className="font-bold text-[#111111] text-base sm:text-lg">
@@ -1205,7 +1202,7 @@ return (
               </p>
 
               <div className="grid md:grid-cols-2 gap-4">
-                <form onSubmit={handleLab1Login} className="space-y-3 bg-[#FAFAFA] p-4 rounded-2xl border border-[#E5E5E5]">
+                <form onSubmit={handleLab1Login} className="space-y-3 bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
                   <div>
                     <label className="text-xs font-mono font-bold text-[#555555] block mb-1">Email Address</label>
                     <input
@@ -1234,7 +1231,7 @@ return (
                       id="genericErr"
                       checked={lab1GenericErrors}
                       onChange={(e) => setLab1GenericErrors(e.target.checked)}
-                      className="rounded accent-orange-600"
+                      className="rounded accent-[#111111]"
                     />
                     <label htmlFor="genericErr" className="text-xs font-medium text-[#555555]">
                       Enforce Generic Errors (Enumeration Defense)
@@ -1244,7 +1241,7 @@ return (
                   <div className="flex items-center gap-2 pt-2">
                     <button
                       type="submit"
-                      className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold transition cursor-pointer"
+                      className="px-4 py-2 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl text-xs font-bold transition cursor-pointer"
                     >
                       Submit Authentication Request
                     </button>
@@ -1258,7 +1255,7 @@ return (
                   </div>
                 </form>
 
-                <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs flex flex-col justify-between">
+                <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs flex flex-col justify-between">
                   <div>
                     <div className="text-neutral-400 mb-2">// Gateway Telemetry & Response</div>
                     <div className="text-neutral-400">Failed attempts in current window: <span className="text-amber-400 font-bold">{lab1Attempts}</span> / 5 max</div>
@@ -1288,10 +1285,10 @@ return (
             </div>
 
             {/* LAB 2: BOLA / IDOR Exploitation & Defense */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                  <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                     Lab 2
                   </span>
                   <h3 className="font-bold text-[#111111] text-base sm:text-lg">
@@ -1305,7 +1302,7 @@ return (
               </p>
 
               <div className="grid md:grid-cols-2 gap-4">
-                <div className="space-y-3 bg-[#FAFAFA] p-4 rounded-2xl border border-[#E5E5E5] text-xs">
+                <div className="space-y-3 bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5] text-xs">
                   <div>
                     <label className="font-mono font-bold text-[#555555] block mb-1">Authenticated Session Identity</label>
                     <div className="flex gap-2">
@@ -1341,7 +1338,7 @@ return (
                       id="ownershipToggle"
                       checked={lab2OwnershipEnforced}
                       onChange={(e) => setLab2OwnershipEnforced(e.target.checked)}
-                      className="rounded accent-orange-600"
+                      className="rounded accent-[#111111]"
                     />
                     <label htmlFor="ownershipToggle" className="font-medium text-[#555555]">
                       Enable Server-Side Ownership Check (WHERE owner_user_id = $2)
@@ -1350,13 +1347,13 @@ return (
 
                   <button
                     onClick={handleLab2Fetch}
-                    className="w-full py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-bold transition cursor-pointer"
+                    className="w-full py-2 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl font-bold transition cursor-pointer"
                   >
                     Execute: GET /api/reports/{lab2ReportId}
                   </button>
                 </div>
 
-                <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs flex flex-col justify-between">
+                <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs flex flex-col justify-between">
                   <div>
                     <div className="text-neutral-400 mb-2">// Server-Side Execution Trace</div>
                     {lab2Response ? (
@@ -1388,10 +1385,10 @@ return (
             </div>
 
             {/* LAB 3: BFLA & BOPLA (Mass Assignment) */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                  <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                     Lab 3
                   </span>
                   <h3 className="font-bold text-[#111111] text-base sm:text-lg">
@@ -1405,7 +1402,7 @@ return (
               </p>
 
               <div className="grid md:grid-cols-2 gap-4">
-                <div className="space-y-3 bg-[#FAFAFA] p-4 rounded-2xl border border-[#E5E5E5] text-xs">
+                <div className="space-y-3 bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5] text-xs">
                   <div>
                     <label className="font-mono font-bold text-[#555555] block mb-1">Target Operation</label>
                     <div className="flex gap-2">
@@ -1468,7 +1465,7 @@ return (
                           id="allowlistToggle"
                           checked={lab3AllowlistEnabled}
                           onChange={(e) => setLab3AllowlistEnabled(e.target.checked)}
-                          className="rounded accent-orange-600"
+                          className="rounded accent-[#111111]"
                         />
                         <label htmlFor="allowlistToggle" className="font-medium text-[#555555]">
                           Enforce Server-Side Property Allowlist (Ignore 'role')
@@ -1479,13 +1476,13 @@ return (
 
                   <button
                     onClick={handleLab3Execute}
-                    className="w-full py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-bold transition cursor-pointer"
+                    className="w-full py-2 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl font-bold transition cursor-pointer"
                   >
                     Send Request to API
                   </button>
                 </div>
 
-                <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs flex flex-col justify-between">
+                <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs flex flex-col justify-between">
                   <div>
                     <div className="text-neutral-400 mb-2">// Server Response & Permission Evaluation</div>
                     {lab3Result ? (
@@ -1514,10 +1511,10 @@ return (
             </div>
 
             {/* LAB 4: JWT & Token Validation Sandbox */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                  <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                     Lab 4
                   </span>
                   <h3 className="font-bold text-[#111111] text-base sm:text-lg">
@@ -1542,7 +1539,7 @@ return (
                       key={s.id}
                       onClick={() => setLab4Scenario(s.id)}
                       className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition cursor-pointer ${
-                        lab4Scenario === s.id ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
+                        lab4Scenario === s.id ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
                       {s.label}
@@ -1552,7 +1549,7 @@ return (
 
                 {lab4Inspection && (
                   <div className="grid md:grid-cols-2 gap-4">
-                    <div className="bg-[#FAFAFA] p-4 rounded-2xl border border-[#E5E5E5] text-xs font-mono space-y-2">
+                    <div className="bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5] text-xs font-mono space-y-2">
                       <div className="font-bold text-[#111111]">Encoded Bearer Token:</div>
                       <div className="p-2 rounded bg-white border border-[#E5E5E5] break-all text-[11px] text-[#555555]">
                         {lab4Inspection.raw}
@@ -1574,7 +1571,7 @@ return (
                       </div>
                     </div>
 
-                    <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs flex flex-col justify-between">
+                    <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs flex flex-col justify-between">
                       <div>
                         <div className="text-neutral-400 mb-2">// Resource Server Token Verification Pipeline</div>
                         <div className="flex items-center gap-2 mb-3">
@@ -1598,10 +1595,10 @@ return (
             </div>
 
             {/* LAB 5: Rate Limiting & Resource Consumption */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                  <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                     Lab 5
                   </span>
                   <h3 className="font-bold text-[#111111] text-base sm:text-lg">
@@ -1615,7 +1612,7 @@ return (
               </p>
 
               <div className="grid md:grid-cols-2 gap-4">
-                <div className="space-y-3 bg-[#FAFAFA] p-4 rounded-2xl border border-[#E5E5E5] text-xs">
+                <div className="space-y-3 bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5] text-xs">
                   <div>
                     <label className="font-mono font-bold text-[#555555] block mb-1">
                       Requested Page Size (<code className="font-mono">?limit=...</code>)
@@ -1632,11 +1629,11 @@ return (
                   <div className="p-3 bg-white rounded-xl border border-[#E5E5E5]">
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-bold text-[#555555]">Token Bucket Capacity:</span>
-                      <span className="font-mono font-bold text-orange-600">{lab5Tokens} / 5 tokens</span>
+                      <span className="font-mono font-bold text-[#C2410C]">{lab5Tokens} / 5 tokens</span>
                     </div>
                     <div className="w-full bg-[#E5E5E5] h-2 rounded-full overflow-hidden">
                       <div
-                        className="bg-orange-600 h-full transition-all duration-300"
+                        className="bg-[#111111] h-full transition-all duration-300"
                         style={{ width: `${(lab5Tokens / 5) * 100}%` }}
                       />
                     </div>
@@ -1645,7 +1642,7 @@ return (
                   <div className="flex gap-2 pt-2">
                     <button
                       onClick={handleLab5Fire}
-                      className="flex-1 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-bold transition cursor-pointer"
+                      className="flex-1 py-2 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl font-bold transition cursor-pointer"
                     >
                       Send GET /api/reports?limit={lab5PageSize}
                     </button>
@@ -1658,7 +1655,7 @@ return (
                   </div>
                 </div>
 
-                <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs flex flex-col justify-between">
+                <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs flex flex-col justify-between">
                   <div>
                     <div className="text-neutral-400 mb-2">// Rate Limiter Ingestion Stream</div>
                     {lab5Log.length > 0 ? (
@@ -1687,10 +1684,10 @@ return (
             </div>
 
             {/* LAB 6: SSRF Validator & Third-Party Trust Sandbox */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                  <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                     Lab 6
                   </span>
                   <h3 className="font-bold text-[#111111] text-base sm:text-lg">
@@ -1704,7 +1701,7 @@ return (
               </p>
 
               <div className="grid md:grid-cols-2 gap-4">
-                <div className="space-y-3 bg-[#FAFAFA] p-4 rounded-2xl border border-[#E5E5E5] text-xs">
+                <div className="space-y-3 bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5] text-xs">
                   <div>
                     <label className="font-mono font-bold text-[#555555] block mb-1">Target Webhook URL</label>
                     <input
@@ -1747,13 +1744,13 @@ return (
 
                   <button
                     onClick={() => handleLab6Test()}
-                    className="w-full py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-bold transition cursor-pointer"
+                    className="w-full py-2 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl font-bold transition cursor-pointer"
                   >
                     Validate & Dispatch Egress Request
                   </button>
                 </div>
 
-                <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs flex flex-col justify-between">
+                <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs flex flex-col justify-between">
                   <div>
                     <div className="text-neutral-400 mb-2">// Egress Firewall & DNS Validation Policy</div>
                     {lab6Response ? (
@@ -1781,7 +1778,7 @@ return (
             </div>
 
             {/* 8-POINT LAB SUBMISSION CHECKLIST */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="font-bold text-[#111111] text-base sm:text-lg">
@@ -1792,7 +1789,7 @@ return (
                   </p>
                 </div>
                 <div className="text-right">
-                  <span className="font-mono text-sm font-bold text-orange-600">
+                  <span className="font-mono text-sm font-bold text-[#C2410C]">
                     {completedChecklistCount} / 8 Completed
                   </span>
                 </div>
@@ -1812,7 +1809,7 @@ return (
                   <label
                     key={item.id}
                     onClick={() => toggleChecklist(item.id)}
-                    className={`flex items-center gap-3 p-3 rounded-2xl border transition cursor-pointer ${
+                    className={`flex items-center gap-3 p-3 rounded-xl border transition cursor-pointer ${
                       checklist[item.id]
                         ? "bg-emerald-50/60 border-emerald-300 text-emerald-950 font-semibold"
                         : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
@@ -1837,9 +1834,9 @@ return (
         {/* ========================================================================= */}
         {activeTab === "case-study" && (
           <div className="space-y-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
-                <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                   Architecture Case Study
                 </span>
                 <span className="text-xs font-mono text-neutral-400">PrepSpaces API Security Framework</span>
@@ -1853,9 +1850,9 @@ return (
               </p>
 
               <div className="grid md:grid-cols-3 gap-4 mb-8">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
                   <div className="font-bold text-[#111111] text-sm flex items-center gap-2">
-                    <Shield className="w-4 h-4 text-orange-600" />
+                    <Shield className="w-4 h-4 text-[#C2410C]" />
                     Authentication Layer
                   </div>
                   <p className="text-[#555555]">
@@ -1863,9 +1860,9 @@ return (
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
                   <div className="font-bold text-[#111111] text-sm flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-orange-600" />
+                    <Lock className="w-4 h-4 text-[#C2410C]" />
                     Resource Authorization
                   </div>
                   <p className="text-[#555555]">
@@ -1873,9 +1870,9 @@ return (
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
                   <div className="font-bold text-[#111111] text-sm flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-orange-600" />
+                    <Zap className="w-4 h-4 text-[#C2410C]" />
                     Abuse & Rate Controls
                   </div>
                   <p className="text-[#555555]">
@@ -1885,7 +1882,7 @@ return (
               </div>
 
               <h3 className="text-lg font-bold text-[#111111] mb-3">PrepSpaces Production Request Pipeline Architecture</h3>
-              <div className="p-5 rounded-2xl bg-[#111111] text-neutral-200 text-xs font-mono space-y-3 leading-relaxed">
+              <div className="p-5 rounded-xl bg-[#111111] text-neutral-200 text-xs font-mono space-y-3 leading-relaxed">
                 <div>[1. Cloudflare Edge / WAF]</div>
                 <div className="pl-4 text-neutral-400">↳ DDoS mitigation, TLS 1.3 termination, bot detection, global IP rate limiting.</div>
                 <div>[2. Envoy API Gateway]</div>
@@ -1906,11 +1903,11 @@ return (
         {/* ========================================================================= */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                    <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                       Knowledge Assessment
                     </span>
                     <span className="text-xs font-mono text-neutral-400">6 Scenario Questions</span>
@@ -1944,7 +1941,7 @@ return (
                   return (
                     <div
                       key={q.id}
-                      className={`p-5 rounded-2xl border transition-all ${
+                      className={`p-5 rounded-xl border transition-all ${
                         quizSubmitted
                           ? isCorrect
                             ? "bg-emerald-50/50 border-emerald-300"
@@ -1962,7 +1959,7 @@ return (
                           const isOptionSelected = selected === oIdx;
                           const isOptionCorrect = oIdx === q.correctAnswer;
 
-                          let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:border-orange-300";
+                          let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:border-[#D4D4D8]";
                           if (quizSubmitted) {
                             if (isOptionCorrect) {
                               btnStyle = "bg-emerald-100 border-emerald-500 text-emerald-950 font-semibold";
@@ -2008,14 +2005,14 @@ return (
                   <button
                     onClick={handleQuizSubmit}
                     disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                    className="px-6 py-3 bg-orange-600 hover:bg-orange-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-2xl text-xs transition cursor-pointer shadow-xs"
+                    className="px-6 py-3 bg-[#111111] hover:bg-[#27272A] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl text-xs transition cursor-pointer"
                   >
                     Submit Assessment
                   </button>
                 ) : (
                   <button
                     onClick={handleQuizReset}
-                    className="px-6 py-3 bg-[#111111] hover:bg-black text-white font-bold rounded-2xl text-xs transition cursor-pointer shadow-xs"
+                    className="px-6 py-3 bg-[#111111] hover:bg-black text-white font-bold rounded-xl text-xs transition cursor-pointer"
                   >
                     Retake Quiz
                   </button>
@@ -2030,9 +2027,9 @@ return (
         {/* ========================================================================= */}
         {activeTab === "capstone" && (
           <div className="space-y-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
-                <span className="rounded-full bg-orange-100 text-orange-800 px-3 py-0.5 text-xs font-mono font-bold">
+                <span className="rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-0.5 text-xs font-mono font-bold">
                   Final Capstone
                 </span>
                 <span className="text-xs font-mono text-neutral-400">100% Evaluation Rubric</span>
@@ -2048,35 +2045,35 @@ return (
               <div className="space-y-4 mb-8">
                 <h3 className="text-base font-bold text-[#111111]">Capstone Assignment Requirements (Parts A – H)</h3>
                 <div className="grid sm:grid-cols-2 gap-3 text-xs">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                     <strong className="text-[#111111]">Part A — Endpoint Inventory & Threat Model</strong>
                     <p className="text-[#555555]">Document at least 8 endpoints with owners, consumers, auth requirements, roles, resource scopes, and data classifications.</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                     <strong className="text-[#111111]">Part B — Authentication & Session Lifecycle</strong>
                     <p className="text-[#555555]">Specify login, MFA, password recovery (single-use 128-bit tokens), rotation, and global session revocation.</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                     <strong className="text-[#111111]">Part C — Authorization Matrix & Scoped Queries</strong>
                     <p className="text-[#555555]">Eliminate BOLA using ownership-scoped queries; implement strict BFLA role checks and BOPLA DTO allowlists.</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                     <strong className="text-[#111111]">Part D — Token & API Credential Security</strong>
                     <p className="text-[#555555]">Formulate strict RS256 JWT validation (signature, iss, aud, exp); prohibit alg: "none"; scope API keys.</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                     <strong className="text-[#111111]">Part E — Resource & Business-Flow Protection</strong>
                     <p className="text-[#555555]">Configure tiered token bucket rate limits, pagination bounds (max 100), and Idempotency-Key headers.</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                     <strong className="text-[#111111]">Part F — API Governance & SSRF Hardening</strong>
                     <p className="text-[#555555]">Decommission deprecated v1 shadow endpoints; configure DNS-resolving egress filtering against metadata and RFC1918 IPs.</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                     <strong className="text-[#111111]">Part G — Test Evidence & Remediation Matrix</strong>
                     <p className="text-[#555555]">Include negative test results proving that unauthorized requests receive 401, 403, 404, or 429.</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                     <strong className="text-[#111111]">Part H — Final Technical Architecture Report</strong>
                     <p className="text-[#555555]">Deliver an executive summary, threat model diagrams, code diffs, residual risk matrix, and signoff checklist.</p>
                   </div>
@@ -2097,50 +2094,50 @@ return (
                   <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                     <tr>
                       <td className="p-3 font-semibold text-[#111111]">Endpoint Inventory & Threat Model</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">10%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">10%</td>
                       <td className="p-3">Comprehensive catalog of at least 8 endpoints with data classification and STRIDE analysis.</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-[#111111]">Authentication & Session Security</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">15%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">15%</td>
                       <td className="p-3">Secure password hashing (Argon2id), parity error handling, MFA step-up, single-use recovery tokens.</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-[#111111]">Object-, Function- & Property-Level Auth</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">25%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">25%</td>
                       <td className="p-3">Ownership-scoped database queries (fixes BOLA), backend role checks (fixes BFLA), DTO allowlists (fixes BOPLA).</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-[#111111]">Token & API Credential Security</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">15%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">15%</td>
                       <td className="p-3">Cryptographic JWT signature verification, strict algorithm enforcement, claim validation, secret scoping.</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-[#111111]">Resource & Business-Flow Protections</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">10%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">10%</td>
                       <td className="p-3">Token bucket rate limiting, pagination boundaries, request size limits, and idempotency guarantees.</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-[#111111]">API Integration & Lifecycle Governance</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">10%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">10%</td>
                       <td className="p-3">SSRF egress filtering (blocking 169.254.169.254 and private CIDRs), third-party response validation, deprecation policy.</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-[#111111]">Testing, Remediation & Evidence Quality</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">15%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">15%</td>
                       <td className="p-3">Negative test execution logs showing proper HTTP 401, 403, 404, 429 status codes and retest proof.</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <div className="mt-4 p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
+              <div className="mt-4 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
                 <strong className="text-[#111111]">Passing Threshold: </strong>
                 Minimum 70% required, with 100% correct enforcement of object-level authorization (BOLA) and cryptographic token signature verification.
               </div>
             </div>
 
             {/* OFFICIAL REFERENCES */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <h3 className="font-bold text-[#111111] text-base mb-3">
                 Recommended Reading & Official Standards
               </h3>
@@ -2187,17 +2184,17 @@ return (
                     href={ref.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-orange-300 hover:bg-orange-50/40 transition group flex flex-col justify-between"
+                    className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#E5E5E5] hover:bg-[#F4F4F5] transition group flex flex-col justify-between"
                   >
                     <div>
-                      <strong className="text-[#111111] group-hover:text-orange-950 block mb-1">
+                      <strong className="text-[#111111] group-hover:text-[#111111] block mb-1">
                         {ref.name}
                       </strong>
                       <p className="text-[#555555] text-[11px] leading-relaxed">
                         {ref.desc}
                       </p>
                     </div>
-                    <div className="flex items-center gap-1 text-orange-600 font-mono text-[11px] font-bold mt-2">
+                    <div className="flex items-center gap-1 text-[#C2410C] font-mono text-[11px] font-bold mt-2">
                       <span>View Specification</span>
                       <ExternalLink className="w-3 h-3" />
                     </div>
@@ -2214,7 +2211,7 @@ return (
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/owasp-top-10")}
-            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Previous: Module 14 (OWASP Top 10 & Injection)</span>
@@ -2222,7 +2219,7 @@ return (
 
           <button
             onClick={() => navigate("/learning/cybersecurity/secure-code-review")}
-            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-xs font-bold text-white hover:bg-[#111111] transition cursor-pointer"
           >
             <span>Next: Module 16 (Secure Code Review & Testing)</span>
             <ArrowRight className="w-3.5 h-3.5" />

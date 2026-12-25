@@ -36,9 +36,9 @@ export default function DataEngineeringEtlBatchSections() {
   return (
     <div className="space-y-10">
       {/* SECTION 0: Module 10: ETL, ELT and Batch Data Processing Overview */}
-      <section id="overview" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="overview" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Roadmap
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Course Roadmap</span>
@@ -49,9 +49,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 1: 1. Introduction to ETL Architecture */}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 1
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">ETL Foundations</span>
@@ -83,7 +83,7 @@ export default function DataEngineeringEtlBatchSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider a large e-commerce company operating in several countries.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It has different systems for:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -141,7 +141,7 @@ export default function DataEngineeringEtlBatchSections() {
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">dev.to</span>
-            <a href="https://dev.to/rachel_muriuki_c5062dd89a/etl-vs-elt-which-one-should-you-use-and-why-2npa?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://dev.to/rachel_muriuki_c5062dd89a/etl-vs-elt-which-one-should-you-use-and-why-2npa?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -160,7 +160,7 @@ export default function DataEngineeringEtlBatchSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Clean, validate, standardize, enrich, and restructure the extracted information.</p>
           <div className="mt-4 mb-2 flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 text-xs font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-bold uppercase tracking-wider">
               Common transformations include
             </span>
             <span className="text-[#111111] text-sm font-semibold"></span>
@@ -226,7 +226,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Join customers with orders and calculate revenue by city.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -272,9 +272,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 2: 2. Introduction to ELT Architecture */}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 2
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">ELT &amp; Cloud Processing</span>
@@ -320,7 +320,7 @@ export default function DataEngineeringEtlBatchSections() {
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">airbyte.com</span>
-            <a href="https://airbyte.com/data-engineering-resources/etl-process?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://airbyte.com/data-engineering-resources/etl-process?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -336,7 +336,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">First, extract the records and load them into a raw table.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -384,9 +384,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 3: 3. ETL vs ELT Design Decisions */}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 3
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Architecture Trade-offs</span>
@@ -415,7 +415,7 @@ export default function DataEngineeringEtlBatchSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>3.2 Detailed Comparison</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -464,7 +464,7 @@ export default function DataEngineeringEtlBatchSections() {
             <span>3.3 When Should You Choose ETL?</span>
           </h3>
           <div className="mt-4 mb-2 flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 text-xs font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-bold uppercase tracking-wider">
               Choose ETL when
             </span>
             <span className="text-[#111111] text-sm font-semibold"></span>
@@ -494,7 +494,7 @@ export default function DataEngineeringEtlBatchSections() {
             <span>3.4 When Should You Choose ELT?</span>
           </h3>
           <div className="mt-4 mb-2 flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 text-xs font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-bold uppercase tracking-wider">
               Choose ELT when
             </span>
             <span className="text-[#111111] text-sm font-semibold"></span>
@@ -534,9 +534,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 4: 4. Data Extraction Techniques */}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 4
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Source Extraction</span>
@@ -568,7 +568,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -603,7 +603,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -647,9 +647,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 5: 5. Data Transformation Strategies */}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 5
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Transformation Patterns</span>
@@ -701,7 +701,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">SQL:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -725,7 +725,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -740,7 +740,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -795,9 +795,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 6: 6. Data Loading Strategies */}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 6
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Storage Loading</span>
@@ -828,7 +828,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -836,7 +836,7 @@ export default function DataEngineeringEtlBatchSections() {
             </pre>
           </div>
           <div className="mt-4 mb-2 flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 text-xs font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-bold uppercase tracking-wider">
               Advantages
             </span>
             <span className="text-[#111111] text-sm font-semibold"></span>
@@ -846,7 +846,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Removes old destination records that are no longer in the source.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Useful for small reference tables.</p>
           <div className="mt-4 mb-2 flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 text-xs font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-bold uppercase tracking-wider">
               Disadvantages
             </span>
             <span className="text-[#111111] text-sm font-semibold"></span>
@@ -863,7 +863,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -884,7 +884,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">SQL implementation:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -908,7 +908,7 @@ export default function DataEngineeringEtlBatchSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>6.6 Comparison of Loading Strategies</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -944,9 +944,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 7: 7. Data Cleansing and Standardization */}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 7
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Data Quality</span>
@@ -962,7 +962,7 @@ export default function DataEngineeringEtlBatchSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Data cleansing is the process of identifying and correcting or managing inaccurate, incomplete, inconsistent, duplicated, and invalid data.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider a customer dataset:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1006,13 +1006,13 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">NULL None NaN Empty String</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Different columns require different handling strategies.</p>
           <div className="mt-4 mb-1.5 flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-bold text-xs uppercase tracking-wider">Option 1</span>
+            <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-bold text-xs uppercase tracking-wider">Option 1</span>
             <span className="font-semibold text-[#111111] text-sm sm:text-base">Remove records</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Use this only when the missing field makes the record unusable for the intended task.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1040,7 +1040,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">SQL:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1058,7 +1058,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">SQL:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1075,7 +1075,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Normalize the values:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1092,7 +1092,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1105,7 +1105,7 @@ export default function DataEngineeringEtlBatchSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A production data pipeline should have explicit rules.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1149,7 +1149,7 @@ export default function DataEngineeringEtlBatchSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>7.8 Cleansing vs Standardization</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1181,9 +1181,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 8: 8. Filtering and Aggregation */}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 8
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Relational Analytics</span>
@@ -1199,7 +1199,7 @@ export default function DataEngineeringEtlBatchSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Filtering selects records that satisfy specified conditions.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose an orders table contains:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1262,7 +1262,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Aggregation combines multiple records into summarized information.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It is especially important for analytical systems because business users typically need summaries, trends, and metrics rather than millions of individual rows.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Common aggregation functions:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1309,7 +1309,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Daily revenue:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1324,7 +1324,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">WHERE filters individual rows before grouping.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1342,9 +1342,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 9: 9. Joins and Data Enrichment */}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 9
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Multi-Table Grain</span>
@@ -1395,7 +1395,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An INNER JOIN returns records having matching values in both datasets.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1409,7 +1409,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A LEFT JOIN returns all records from the left table and matching records from the right table.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1420,7 +1420,7 @@ export default function DataEngineeringEtlBatchSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>9.4 Other Join Types</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1479,7 +1479,7 @@ export default function DataEngineeringEtlBatchSections() {
           </h3>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1525,7 +1525,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1536,9 +1536,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 10: 10. Incremental Batch Processing */}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Watermark Pipelines</span>
@@ -1581,7 +1581,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">SQL:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1596,7 +1596,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A simplified example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1629,9 +1629,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 11: 11. Partition-Based Processing */}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Partition Pruning</span>
@@ -1678,7 +1678,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Query:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1701,7 +1701,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1720,7 +1720,7 @@ export default function DataEngineeringEtlBatchSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>11.7 Choosing the Right Partition Strategy</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1760,9 +1760,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 12: 12. Handling Late-Arriving Data */}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Event Time &amp; Lookbacks</span>
@@ -1793,7 +1793,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Processing Time</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">When the data processing system processed the event.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1822,7 +1822,7 @@ export default function DataEngineeringEtlBatchSections() {
             <span>12.3 Strategies for Handling Late Data</span>
           </h3>
           <div className="mt-4 mb-1.5 flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-bold text-xs uppercase tracking-wider">Strategy 1</span>
+            <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-bold text-xs uppercase tracking-wider">Strategy 1</span>
             <span className="font-semibold text-[#111111] text-sm sm:text-base">Lookback Window</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Instead of processing only the current date, process a small range of previous dates.</p>
@@ -1830,19 +1830,19 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Current date: November 9 Lookback: 3 days Reprocess: November 7, November 8, November 9</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The destination should use an appropriate upsert or partition-replacement approach to avoid duplicates.</p>
           <div className="mt-4 mb-1.5 flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-bold text-xs uppercase tracking-wider">Strategy 2</span>
+            <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-bold text-xs uppercase tracking-wider">Strategy 2</span>
             <span className="font-semibold text-[#111111] text-sm sm:text-base">Historical Partition Reprocessing</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">When a delayed record arrives, determine its event date and rebuild the corresponding historical partition.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Late order: November 7 Affected partition: year=2026/month=11/day=07</p>
           <div className="mt-4 mb-1.5 flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-bold text-xs uppercase tracking-wider">Strategy 3</span>
+            <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-bold text-xs uppercase tracking-wider">Strategy 3</span>
             <span className="font-semibold text-[#111111] text-sm sm:text-base">CDC-Based Correction</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Use the source's change events to identify updates to older business records and update the corresponding target records.</p>
           <div className="mt-4 mb-1.5 flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-bold text-xs uppercase tracking-wider">Strategy 4</span>
+            <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-bold text-xs uppercase tracking-wider">Strategy 4</span>
             <span className="font-semibold text-[#111111] text-sm sm:text-base">Event-Time Windows</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">In streaming processing, event-time windows group data according to event timestamps rather than arrival times.</p>
@@ -1865,7 +1865,7 @@ export default function DataEngineeringEtlBatchSections() {
             <span>12.5 Example</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Initial daily revenue:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1905,9 +1905,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 13: 13. Data Deduplication */}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Deduplication &amp; Windows</span>
@@ -1967,7 +1967,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Removes records that are identical across all selected columns.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1984,7 +1984,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">SQL:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2005,7 +2005,7 @@ export default function DataEngineeringEtlBatchSections() {
           </h3>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2024,9 +2024,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 14: 14. Idempotent Pipeline Design */}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Deterministic Ingestion</span>
@@ -2066,7 +2066,7 @@ export default function DataEngineeringEtlBatchSections() {
           </h4>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2080,7 +2080,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Maintain a batch-control table.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2108,7 +2108,7 @@ export default function DataEngineeringEtlBatchSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>14.3 Idempotent vs Non-Idempotent Operations</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2148,9 +2148,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 15: 15. Retry and Recovery Mechanisms */}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Fault Tolerance &amp; DLQ</span>
@@ -2225,7 +2225,7 @@ export default function DataEngineeringEtlBatchSections() {
           </h3>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2261,9 +2261,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 16: 16. Backfilling Historical Data */}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Historical Reprocessing</span>
@@ -2313,7 +2313,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Query:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2375,9 +2375,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 17: 17. Data Reconciliation */}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Audit &amp; Hash Checks</span>
@@ -2413,7 +2413,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Source:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2427,7 +2427,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Source:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2440,7 +2440,7 @@ export default function DataEngineeringEtlBatchSections() {
           </h4>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2453,7 +2453,7 @@ export default function DataEngineeringEtlBatchSections() {
           </h4>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2489,7 +2489,7 @@ export default function DataEngineeringEtlBatchSections() {
             <span>17.4 Reconciliation Report</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A production pipeline can produce a report such as:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2540,9 +2540,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 18: 18. Pipeline Dependency Management */}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Airflow &amp; DAGs</span>
@@ -2595,7 +2595,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Scheduling, dependency management, retries and monitoring.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">Official documentation</span>
-            <a href="https://airflow.apache.org/docs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://airflow.apache.org/docs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -2616,7 +2616,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Illustrative Python example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2628,7 +2628,7 @@ export default function DataEngineeringEtlBatchSections() {
             <span>18.6 Dependency Management Beyond Airflow</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Other technologies include:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2678,9 +2678,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 19: 19. Large-Scale Batch Processing Architecture */}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Distributed Spark &amp; AQE</span>
@@ -2742,7 +2742,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose the job executes:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2823,9 +2823,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 20: 20. Building End-to-End ETL Pipelines */}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 20
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">End-to-End Architecture</span>
@@ -2922,9 +2922,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 21: 21. Practical Major Project — Build an E-commerce ETL Platform */}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Production Capstone</span>
@@ -2955,7 +2955,7 @@ export default function DataEngineeringEtlBatchSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>21.2 Required Technology Stack</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3021,7 +3021,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Create a PostgreSQL database.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3035,7 +3035,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Customers:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3049,7 +3049,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Install the required packages:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3073,7 +3073,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Create transform.py.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3087,7 +3087,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Build the enriched transaction table.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3101,7 +3101,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Daily Revenue</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3116,7 +3116,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3156,7 +3156,7 @@ export default function DataEngineeringEtlBatchSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> Pipeline Code / Script</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> Pipeline Code / Script</span>
               <span className="text-[#6B6B6B]">Execution Block</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3175,9 +3175,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 22: 22. Important ETL Tools Used in Industry */}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Ecosystem Tooling</span>
@@ -3188,9 +3188,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 23: 23. Common Industry Mistakes */}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Production Traps</span>
@@ -3219,9 +3219,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 24: 24. Module Assessment — Test Your Understanding */}
-      <section id="section-24" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 24
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Knowledge Test</span>
@@ -3314,9 +3314,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 25: 25. Recommended Learning Resources */}
-      <section id="section-25" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-25" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 25
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Documentation</span>
@@ -3326,7 +3326,7 @@ export default function DataEngineeringEtlBatchSections() {
         </h2>
         <div className="space-y-3">
 
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3374,9 +3374,9 @@ export default function DataEngineeringEtlBatchSections() {
       </section>
 
       {/* SECTION 26: 26. Final Understanding — Module 10 */}
-      <section id="section-26" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-26" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 26
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Course Summary</span>
@@ -3388,7 +3388,7 @@ export default function DataEngineeringEtlBatchSections() {
 
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40saurabh.bandhopadhyay/modern-data-engineering-on-azure-end-to-end-data-pipeline-part-1-1dcdfa08991e?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40saurabh.bandhopadhyay/modern-data-engineering-on-azure-end-to-end-data-pipeline-part-1-1dcdfa08991e?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>

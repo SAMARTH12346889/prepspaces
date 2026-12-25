@@ -522,23 +522,23 @@ data_contract:
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-orange-500 selection:text-white pb-24">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-[#111111] selection:text-white pb-24">
       {/* Universal Module Navigation */}
       <ModuleNav currentModuleId="data-quality-lineage" />
 
       {/* Top Hero Section */}
-      <header className="border-b border-[#E5E5E5] bg-white/80  sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+      <header className="border-b border-[#E5E5E5] bg-white sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1.5">
-                <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
                   Module 14
                 </span>
                 <span className="text-neutral-400 text-xs">•</span>
                 <span className="text-[#555555] text-xs font-medium">Data Engineering Master Course</span>
                 <span className="text-neutral-400 text-xs">•</span>
-                <span className="text-orange-600 text-xs font-bold">Advanced Level</span>
+                <span className="text-[#C2410C] text-xs font-bold">Advanced Level</span>
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#111111] tracking-tight flex items-center gap-3">
                 <ShieldCheck className="text-[#FF6B2C] w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
@@ -553,7 +553,7 @@ data_contract:
             <div className="flex items-center gap-2">
               <button
                 onClick={goBack}
-                className="px-4 py-2 rounded-xl bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA] font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft size={16} />
                 <span>Back</span>
@@ -567,7 +567,7 @@ data_contract:
               onClick={() => setActiveTab("curriculum")}
               className={`px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-orange-600 text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -579,7 +579,7 @@ data_contract:
               onClick={() => setActiveTab("workbench")}
               className={`px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-orange-600 text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -591,7 +591,7 @@ data_contract:
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* ========================================================= */}
         {/* TAB 1: CURRICULUM MODE (100% VERBATIM TEXTBOOK BLUEPRINTS) */}
         {/* ========================================================= */}
@@ -599,90 +599,90 @@ data_contract:
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Table of contents sidebar */}
             <aside className="lg:col-span-1 hidden lg:block">
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-5 sticky top-32 shadow-sm space-y-4 max-h-[calc(100vh-160px)] overflow-y-auto [scrollbar-width:thin]">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-5 sticky top-32 space-y-4 max-h-[calc(100vh-160px)] overflow-y-auto [scrollbar-width:thin]">
                 <div className="flex items-center gap-2 pb-2 border-b border-[#E5E5E5]">
-                  <FileText className="text-orange-600" size={18} />
+                  <FileText className="text-[#C2410C]" size={18} />
                   <span className="font-bold text-sm text-[#111111] uppercase tracking-wide">
                     Module Index (25)
                   </span>
                 </div>
                 <nav className="space-y-1 text-xs">
-                  <a href="#overview" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#overview" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     0. Overview & Roadmap
                   </a>
-                  <a href="#section-1" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-1" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     1. Introduction to Data Quality
                   </a>
-                  <a href="#section-2" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-2" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     2. Dimensions of Data Quality
                   </a>
-                  <a href="#section-3" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-3" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     3. Data Profiling
                   </a>
-                  <a href="#section-4" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-4" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     4. Data Validation Techniques
                   </a>
-                  <a href="#section-5" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-5" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     5. Schema Validation
                   </a>
-                  <a href="#section-6" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-6" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     6. Null and Duplicate Detection
                   </a>
-                  <a href="#section-7" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-7" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     7. Referential Integrity
                   </a>
-                  <a href="#section-8" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-8" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     8. Data Freshness Checks
                   </a>
-                  <a href="#section-9" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-9" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     9. Data Reconciliation
                   </a>
-                  <a href="#section-10" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-10" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     10. Anomaly Detection
                   </a>
-                  <a href="#section-11" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-11" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     11. Automated Quality Testing
                   </a>
-                  <a href="#section-12" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-12" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     12. Unit and Integration Testing
                   </a>
-                  <a href="#section-13" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-13" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     13. Pipeline Testing
                   </a>
-                  <a href="#section-14" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-14" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     14. Data Contracts
                   </a>
-                  <a href="#section-15" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-15" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     15. Metadata Management
                   </a>
-                  <a href="#section-16" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-16" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     16. Data Catalog Architecture
                   </a>
-                  <a href="#section-17" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-17" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     17. Lineage and Impact Analysis
                   </a>
-                  <a href="#section-18" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-18" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     18. Ownership and Stewardship
                   </a>
-                  <a href="#section-19" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-19" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     19. Quality Monitoring & Reporting
                   </a>
-                  <a href="#section-20" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-20" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     20. Real-World Architecture
                   </a>
-                  <a href="#section-21" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-21" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     21. Practical Laboratory
                   </a>
-                  <a href="#section-22" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-22" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     22. Common Mistakes
                   </a>
-                  <a href="#section-23" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-23" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     23. Interview Questions & Answers
                   </a>
-                  <a href="#section-24" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-24" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     24. Final Revision Matrix
                   </a>
-                  <a href="#section-25" className="block p-1.5 rounded-lg hover:bg-orange-50 hover:text-orange-800 text-[#555555] transition font-medium">
+                  <a href="#section-25" className="block p-1.5 rounded-lg hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] transition font-medium">
                     25. Learning Resources
                   </a>
                 </nav>
@@ -702,12 +702,12 @@ data_contract:
         {activeTab === "workbench" && (
           <div className="space-y-8">
             {/* Workbench Navigation Pills */}
-            <div className="flex flex-wrap items-center gap-2 bg-white p-3 rounded-2xl border border-[#E5E5E5] shadow-sm">
+            <div className="flex flex-wrap items-center gap-2 bg-white p-3 rounded-xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveWorkbench("profiler")}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "profiler"
-                    ? "bg-orange-600 text-white"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -719,7 +719,7 @@ data_contract:
                 onClick={() => setActiveWorkbench("sieve")}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "sieve"
-                    ? "bg-orange-600 text-white"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -731,7 +731,7 @@ data_contract:
                 onClick={() => setActiveWorkbench("anomaly")}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "anomaly"
-                    ? "bg-orange-600 text-white"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -743,7 +743,7 @@ data_contract:
                 onClick={() => setActiveWorkbench("reconciliation")}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "reconciliation"
-                    ? "bg-orange-600 text-white"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -755,7 +755,7 @@ data_contract:
                 onClick={() => setActiveWorkbench("lineage")}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "lineage"
-                    ? "bg-orange-600 text-white"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -767,7 +767,7 @@ data_contract:
                 onClick={() => setActiveWorkbench("contracts_quiz")}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "contracts_quiz"
-                    ? "bg-orange-600 text-white"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -781,10 +781,10 @@ data_contract:
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "profiler" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                      <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                         Workbench 1 · Dataset Health Profiling
                       </span>
                       <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -815,32 +815,32 @@ data_contract:
 
                   {/* 6 Dimension Score Grid */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                    <div className="p-3.5 rounded-xl bg-orange-50/50 border border-orange-200">
+                    <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
                       <div className="text-xs font-bold text-[#555555]">Accuracy</div>
                       <div className="text-xl font-black text-[#111111] mt-1">{profileStats.accuracyScore}%</div>
                       <div className="text-[11px] text-[#6B6B6B] mt-1">Outliers: {profileStats.extremeOutliers}</div>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-orange-50/50 border border-orange-200">
+                    <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
                       <div className="text-xs font-bold text-[#555555]">Completeness</div>
                       <div className="text-xl font-black text-[#111111] mt-1">{profileStats.completenessScore}%</div>
                       <div className="text-[11px] text-[#6B6B6B] mt-1">Null emails: {profileStats.nullEmails}</div>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-orange-50/50 border border-orange-200">
+                    <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
                       <div className="text-xs font-bold text-[#555555]">Uniqueness</div>
                       <div className="text-xl font-black text-[#111111] mt-1">{profileStats.uniquenessScore}%</div>
                       <div className="text-[11px] text-[#6B6B6B] mt-1">Duplicate IDs: {profileStats.dupCount}</div>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-orange-50/50 border border-orange-200">
+                    <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
                       <div className="text-xs font-bold text-[#555555]">Validity</div>
                       <div className="text-xl font-black text-[#111111] mt-1">{profileStats.validityScore}%</div>
                       <div className="text-[11px] text-[#6B6B6B] mt-1">Range/Enum fails: {profileStats.invalidAges + profileStats.negativeAmounts}</div>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-orange-50/50 border border-orange-200">
+                    <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
                       <div className="text-xs font-bold text-[#555555]">Consistency</div>
                       <div className="text-xl font-black text-[#111111] mt-1">{profileStats.consistencyScore}%</div>
                       <div className="text-[11px] text-[#6B6B6B] mt-1">Standardized cities</div>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-orange-50/50 border border-orange-200">
+                    <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
                       <div className="text-xs font-bold text-[#555555]">Freshness</div>
                       <div className="text-xl font-black text-[#111111] mt-1">{profileStats.freshnessScore}%</div>
                       <div className="text-[11px] text-[#6B6B6B] mt-1">Lag: 4.2 minutes</div>
@@ -851,12 +851,12 @@ data_contract:
                   <div className="p-4 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-[#111111] uppercase tracking-wide flex items-center gap-1.5">
-                        <SlidersVertical size={14} className="text-orange-600" />
+                        <SlidersVertical size={14} className="text-[#C2410C]" />
                         Custom Dimension Weight Configuration
                       </span>
                       <button
                         onClick={() => setDimensionWeights({ accuracy: 20, completeness: 20, consistency: 15, uniqueness: 15, validity: 20, freshness: 10 })}
-                        className="text-xs text-orange-600 hover:underline font-semibold cursor-pointer"
+                        className="text-xs text-[#C2410C] hover:underline font-semibold cursor-pointer"
                       >
                         Reset Defaults
                       </button>
@@ -874,7 +874,7 @@ data_contract:
                             max="50"
                             value={dimensionWeights[dim]}
                             onChange={(e) => setDimensionWeights(prev => ({ ...prev, [dim]: Number(e.target.value) }))}
-                            className="w-full accent-orange-600 cursor-pointer"
+                            className="w-full accent-[#111111] cursor-pointer"
                           />
                         </div>
                       ))}
@@ -956,10 +956,10 @@ data_contract:
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "sieve" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                      <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                         Workbench 2 · Stream Sieve
                       </span>
                       <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1096,9 +1096,9 @@ data_contract:
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "anomaly" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                    <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                       Workbench 3 · Statistical Outliers
                     </span>
                     <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1113,7 +1113,7 @@ data_contract:
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-orange-500" />
+                        <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
                         Part A: Mathematical Z-Score & Interquartile Range (IQR) Analysis
                       </h3>
                       <div className="flex items-center gap-2 text-xs">
@@ -1125,9 +1125,9 @@ data_contract:
                           step="0.1"
                           value={zThreshold}
                           onChange={(e) => setZThreshold(Number(e.target.value))}
-                          className="accent-orange-600 cursor-pointer"
+                          className="accent-[#111111] cursor-pointer"
                         />
-                        <span className="font-mono font-bold text-orange-600">|Z| &ge; {zThreshold}</span>
+                        <span className="font-mono font-bold text-[#C2410C]">|Z| &ge; {zThreshold}</span>
                       </div>
                     </div>
 
@@ -1179,7 +1179,7 @@ data_contract:
                   {/* Part B: Time-Series Ingestion Volume Anomaly */}
                   <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
                     <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-orange-500" />
+                      <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
                       Part B: Time-Series Pipeline Ingestion Volume Monitoring
                     </h3>
                     <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
@@ -1228,9 +1228,9 @@ data_contract:
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "reconciliation" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                    <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                       Workbench 4 · Source vs Warehouse
                     </span>
                     <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1330,9 +1330,9 @@ data_contract:
             {/* ---------------------------------------------------- */}
             {activeWorkbench === "lineage" && (
               <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                    <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                       Workbench 5 · Column-Level Lineage
                     </span>
                     <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1364,7 +1364,7 @@ data_contract:
                         <button
                           onClick={() => setSimulatedChange("rename")}
                           className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
-                            simulatedChange === "rename" ? "bg-orange-600 text-white" : "bg-white border border-[#E5E5E5] text-[#555555]"
+                            simulatedChange === "rename" ? "bg-[#111111] text-white" : "bg-white border border-[#E5E5E5] text-[#555555]"
                           }`}
                         >
                           Rename Field
@@ -1441,10 +1441,10 @@ data_contract:
             {activeWorkbench === "contracts_quiz" && (
               <div className="space-y-8">
                 {/* Contract Spec Editor */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                      <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                         Workbench 6 · Contracts & Assessment
                       </span>
                       <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1457,7 +1457,7 @@ data_contract:
 
                     <button
                       onClick={handleCopyContract}
-                      className="px-3.5 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 hover:bg-orange-100 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5] font-bold text-xs flex items-center gap-1.5 cursor-pointer"
                     >
                       {copiedContract ? <Check size={14} /> : <Copy size={14} />}
                       <span>{copiedContract ? "Copied!" : "Copy YAML Contract"}</span>
@@ -1472,10 +1472,10 @@ data_contract:
                 </div>
 
                 {/* 15-Question Curriculum Mastery Quiz */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
                         Curriculum Assessment
                       </span>
                       <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1509,7 +1509,7 @@ data_contract:
                       <button
                         onClick={() => setShowQuizResults(true)}
                         disabled={Object.keys(selectedAnswers).length === 0}
-                        className="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm shadow-sm transition disabled:opacity-50 cursor-pointer"
+                        className="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm transition disabled:opacity-50 cursor-pointer"
                       >
                         Submit Answers ({Object.keys(selectedAnswers).length}/{quizQuestions.length})
                       </button>
@@ -1526,7 +1526,7 @@ data_contract:
                       return (
                         <div key={q.id} className="p-4 sm:p-5 rounded-xl bg-[#faf8f5] border border-[#E5E5E5] space-y-3">
                           <div className="flex items-start gap-2.5">
-                            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                               {idx + 1}
                             </span>
                             <span className="font-bold text-[#111111] text-sm sm:text-base leading-snug">
@@ -1573,8 +1573,8 @@ data_contract:
 
                           {/* Explanation */}
                           {showQuizResults && (
-                            <div className="mt-3 ml-8 p-3 rounded-lg bg-orange-50/70 border border-orange-200 text-[#111111] text-xs leading-relaxed">
-                              <span className="font-bold text-orange-900">Explanation: </span>
+                            <div className="mt-3 ml-8 p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs leading-relaxed">
+                              <span className="font-bold text-[#111111]">Explanation: </span>
                               {q.expl}
                             </div>
                           )}

@@ -47,7 +47,7 @@ export default function DataAnalyticsPowerBiVisualization() {
         </div>
 
         {/* Hero Header */}
-        <header className="bg-white rounded-2xl border border-[#E5E5E5] p-5 sm:p-8 shadow-sm">
+        <header className="bg-white rounded-xl border border-[#E5E5E5] p-5 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             {module23Data.badges?.map((badge, idx) => (
               <span
@@ -103,12 +103,12 @@ export default function DataAnalyticsPowerBiVisualization() {
         )}
 
         {/* Capstone Completion Banner */}
-        <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3">
+        <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 flex items-start gap-3">
           <CheckCircle2 className="text-emerald-700 shrink-0 mt-0.5" size={20} />
           <div className="text-xs sm:text-sm text-emerald-950">
             <p className="font-bold">Module 23 Lab Deliverable</p>
             <p className="mt-0.5 text-emerald-900">
-              Complete the 4-page <code className="px-1.5 py-0.5 bg-white/80 rounded border border-emerald-200">Retail_Executive_Sales_Analytics.pbix</code> report with custom Report Page Tooltip, Bookmarks, Field Parameters, and verify all 18 QA Checklist items.
+              Complete the 4-page <code className="px-1.5 py-0.5 bg-white rounded border border-emerald-200">Retail_Executive_Sales_Analytics.pbix</code> report with custom Report Page Tooltip, Bookmarks, Field Parameters, and verify all 18 QA Checklist items.
             </p>
           </div>
         </div>

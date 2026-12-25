@@ -5,9 +5,9 @@ export default function MachineLearningNumpySections() {
   return (
     <div className="space-y-10">
       {/* MODULE OVERVIEW & ROADMAP */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Phase 1 &mdash; Data Science &amp; Machine Learning Preparation
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Module 02</span>
@@ -16,7 +16,7 @@ export default function MachineLearningNumpySections() {
           Module 2: Numerical Computing with NumPy
         </h2>
         <div className="space-y-3 text-[#555555] leading-relaxed text-sm sm:text-base">
-          <div className="p-3 rounded-lg bg-orange-50/70 border border-orange-200/80 text-xs text-[#111111]">
+          <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111]">
             <strong>Connection with previous modules:</strong> Module 1 introduced NumPy as part of the Python machine learning ecosystem. This module develops that foundation into practical numerical computing. Python fundamentals and general ML concepts can be reinforced through existing AI Engineering Module 1 and Module 3 lessons rather than repeated here.
           </div>
           <h3 className="text-lg font-bold text-[#111111] mt-4 mb-2">Module overview</h3>
@@ -29,43 +29,43 @@ export default function MachineLearningNumpySections() {
           <h3 className="text-lg font-bold text-[#111111] mt-4 mb-2">Learning outcomes</h3>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#555555] font-medium text-xs sm:text-sm">
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Understand NumPy's ndarray architecture and memory representation.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Create and manipulate 1D, 2D, and multidimensional arrays.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Master array indexing, slicing, and advanced Boolean/fancy indexing.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Apply broadcasting rules to arrays with different shapes.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Use vectorization instead of unnecessary Python loops.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Perform matrix multiplication (@) and dot products.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Calculate statistical measurements and axis reductions.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Generate random numbers with reproducible default_rng() generators.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Apply linear algebra (norms, determinants, inverses, SVD, solve).</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-orange-600 font-bold">&bull;</span>
+              <span className="text-[#C2410C] font-bold">&bull;</span>
               <span>Implement ML mathematical foundations (MinMax, Z-score, MAE/MSE, Gradient Descent).</span>
             </li>
           </ul>
@@ -73,7 +73,7 @@ export default function MachineLearningNumpySections() {
       </section>
 
       {/* SECTION 1: NDARRAY ARCHITECTURE */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 1
@@ -132,9 +132,9 @@ export default function MachineLearningNumpySections() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] font-mono text-xs">
-                <tr><td className="p-2.5 font-bold text-orange-700">int8 / bool</td><td className="p-2.5 font-sans">8-bit integer / boolean</td><td className="p-2.5">1 byte</td><td className="p-2.5">~1 MB</td></tr>
-                <tr><td className="p-2.5 font-bold text-orange-700">int32 / float32</td><td className="p-2.5 font-sans">32-bit single precision</td><td className="p-2.5">4 bytes</td><td className="p-2.5">~4 MB</td></tr>
-                <tr><td className="p-2.5 font-bold text-orange-700">int64 / float64</td><td className="p-2.5 font-sans">64-bit double precision</td><td className="p-2.5">8 bytes</td><td className="p-2.5">~8 MB</td></tr>
+                <tr><td className="p-2.5 font-bold text-[#C2410C]">int8 / bool</td><td className="p-2.5 font-sans">8-bit integer / boolean</td><td className="p-2.5">1 byte</td><td className="p-2.5">~1 MB</td></tr>
+                <tr><td className="p-2.5 font-bold text-[#C2410C]">int32 / float32</td><td className="p-2.5 font-sans">32-bit single precision</td><td className="p-2.5">4 bytes</td><td className="p-2.5">~4 MB</td></tr>
+                <tr><td className="p-2.5 font-bold text-[#C2410C]">int64 / float64</td><td className="p-2.5 font-sans">64-bit double precision</td><td className="p-2.5">8 bytes</td><td className="p-2.5">~8 MB</td></tr>
               </tbody>
             </table>
           </div>
@@ -142,7 +142,7 @@ export default function MachineLearningNumpySections() {
       </section>
 
       {/* SECTION 2: ARRAY CREATION & MANIPULATION */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 2
@@ -180,7 +180,7 @@ stacked = np.vstack([seq_step, seq_step])    # Vertical stacking into 2D`}
       </section>
 
       {/* SECTION 3 & 4: INDEXING & BROADCASTING */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 3 &amp; 4
@@ -224,7 +224,7 @@ labels = np.where(X >= 50, "Pass", "Fail")`}
       </section>
 
       {/* SECTION 5 & 6: VECTORIZATION & MATRIX OPERATIONS */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 5 &amp; 6
@@ -259,7 +259,7 @@ predictions = X @ w + b                           # Shape: (3,)`}
       </section>
 
       {/* SECTION 7 & 8: STATISTICAL & RANDOM OPERATIONS */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 7 &amp; 8
@@ -294,7 +294,7 @@ mean_safe = np.nanmean(features, axis=0, keepdims=True)`}
       </section>
 
       {/* SECTION 9 & 11: LINEAR ALGEBRA & ML MATHEMATICS */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 9 &amp; 11
@@ -308,22 +308,22 @@ mean_safe = np.nanmean(features, axis=0, keepdims=True)`}
           <h3 className="text-base sm:text-lg font-bold text-[#111111]">Essential Machine Learning Formulas</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700 block mb-1">1. Min-Max Normalization</span>
+              <span className="font-bold text-[#C2410C] block mb-1">1. Min-Max Normalization</span>
               <code className="block font-mono text-[#111111] mb-1">X_norm = (X - min) / (max - min)</code>
               <span className="text-[#6B6B6B]">Compresses all feature values into range [0, 1].</span>
             </div>
             <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700 block mb-1">2. Standardization (Z-Score)</span>
+              <span className="font-bold text-[#C2410C] block mb-1">2. Standardization (Z-Score)</span>
               <code className="block font-mono text-[#111111] mb-1">Z = (X - mean) / std</code>
               <span className="text-[#6B6B6B]">Centers mean at 0 with standard deviation of 1.</span>
             </div>
             <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700 block mb-1">3. Euclidean Distance (Norm)</span>
+              <span className="font-bold text-[#C2410C] block mb-1">3. Euclidean Distance (Norm)</span>
               <code className="block font-mono text-[#111111] mb-1">dist = np.linalg.norm(A - B, axis=1)</code>
               <span className="text-[#6B6B6B]">Fundamental for KNN, K-Means clustering, and embeddings.</span>
             </div>
             <div className="p-3.5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-              <span className="font-bold text-orange-700 block mb-1">4. Stable Softmax &amp; Cross-Entropy</span>
+              <span className="font-bold text-[#C2410C] block mb-1">4. Stable Softmax &amp; Cross-Entropy</span>
               <code className="block font-mono text-[#111111] mb-1">shifted = x - np.max(x, axis=-1, keepdims=True)</code>
               <span className="text-[#6B6B6B]">Prevents exp() overflow when converting logits to probabilities.</span>
             </div>
@@ -342,7 +342,7 @@ for epoch in range(epochs):
       </section>
 
       {/* SECTION 12 & 13: PRACTICAL LAB & TROUBLESHOOTING */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 12 &amp; 13
@@ -374,7 +374,7 @@ for epoch in range(epochs):
       </section>
 
       {/* SECTION 16: INTERVIEW PREPARATION */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 16
@@ -407,7 +407,7 @@ for epoch in range(epochs):
       </section>
 
       {/* SECTION 17: MODULE SUMMARY */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">
             Section 17
@@ -419,9 +419,9 @@ for epoch in range(epochs):
         <p className="text-[#555555] text-sm sm:text-base leading-relaxed">
           You have mastered NumPy's ndarray architecture, indexing, broadcasting, vectorization, matrix algebra, statistical reductions, and the translation of mathematical formulas into vectorized ML code.
         </p>
-        <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-between">
+        <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold text-orange-900 block uppercase tracking-wider">Upcoming Module</span>
+            <span className="text-xs font-bold text-[#111111] block uppercase tracking-wider">Upcoming Module</span>
             <span className="text-sm sm:text-base font-bold text-[#111111]">Module 3 &mdash; Data Manipulation and Analysis with Pandas</span>
           </div>
         </div>

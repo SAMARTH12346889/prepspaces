@@ -355,7 +355,7 @@ export function LlmJudgePairwiseRubricWorkbench() {
               key={idx}
               className={`p-4 rounded-xl border text-xs flex flex-col justify-between ${
                 isWinner
-                  ? "bg-[#111111] border-emerald-600/60 shadow-md shadow-emerald-950/40"
+                  ? "bg-[#111111] border-emerald-600/60 shadow-emerald-950/40"
                   : "bg-[#111111]/70 border-[#111111]"
               }`}
             >

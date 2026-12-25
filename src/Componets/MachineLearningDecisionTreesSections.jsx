@@ -30,9 +30,9 @@ export default function MachineLearningDecisionTreesSections() {
   return (
     <div className="space-y-12">
       {/* SECTION 1: LEARNING OBJECTIVES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 01
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Core Competencies</span>
@@ -59,7 +59,7 @@ export default function MachineLearningDecisionTreesSections() {
             "Understand why decision trees do not require feature scaling or normalization.",
             "Build complete end-to-end projects: Breast Cancer Classification and Housing Price Regression.",
           ].map((item, idx) => (
-            <div key={idx} className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] text-xs sm:text-sm font-medium">
+            <div key={idx} className="flex items-start gap-3 p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] text-xs sm:text-sm font-medium">
               <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
               <span>{item}</span>
             </div>
@@ -68,9 +68,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 2: MATHEMATICAL PREREQUISITES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 02
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Foundational Math</span>
@@ -95,7 +95,7 @@ export default function MachineLearningDecisionTreesSections() {
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">AI Engineering M2</td>
                 <td className="p-3">Probability, Base-2 Logarithms &amp; Summation</td>
-                <td className="p-3 font-mono text-orange-700">Entropy H(S) = -Σ pᵢ log₂(pᵢ), Gini = 1 - Σ pᵢ²</td>
+                <td className="p-3 font-mono text-[#C2410C]">Entropy H(S) = -Σ pᵢ log₂(pᵢ), Gini = 1 - Σ pᵢ²</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">Machine Learning M3</td>
@@ -110,7 +110,7 @@ export default function MachineLearningDecisionTreesSections() {
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">Machine Learning M5</td>
                 <td className="p-3">Mean Squared Error &amp; Residuals</td>
-                <td className="p-3 font-mono text-orange-700">Regression split impurity: MSE(S) = (1/N) Σ (yᵢ - ȳ)²</td>
+                <td className="p-3 font-mono text-[#C2410C]">Regression split impurity: MSE(S) = (1/N) Σ (yᵢ - ȳ)²</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">Machine Learning M7</td>
@@ -123,9 +123,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 3: WHAT IS A DECISION TREE */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 03
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Conceptual Model</span>
@@ -139,7 +139,7 @@ export default function MachineLearningDecisionTreesSections() {
 
         {/* 3.1 & 3.2 Real-World Loan Example & Traversal */}
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <h3 className="text-xs font-bold font-mono text-[#111111] uppercase">3.1 Real-World Loan Approval Example</h3>
             <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
               Suppose a bank reviews loan applicants using annual income, credit score, and debt level. Instead of computing a weighted sum βᵀX, a tree tests conditions sequentially:
@@ -153,12 +153,12 @@ export default function MachineLearningDecisionTreesSections() {
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <h3 className="text-xs font-bold font-mono text-[#111111] uppercase">3.2 Rectangular Decision Regions</h3>
             <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
               Because standard decision trees split one feature at a time perpendicular to coordinate axes (e.g. x₁ &le; 4.0), they carve the feature space into hyper-rectangles (boxes). Inside each box, the model assigns a single constant prediction (majority class or regional mean).
             </p>
-            <div className="mt-3 p-3 bg-orange-50 border border-orange-200 rounded-xl text-xs text-orange-900 font-medium">
+            <div className="mt-3 p-3 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl text-xs text-[#111111] font-medium">
               Contrast: Linear regression draws a smooth diagonal line; a decision tree draws staircase-like horizontal and vertical boundaries.
             </div>
           </div>
@@ -201,7 +201,7 @@ export default function MachineLearningDecisionTreesSections() {
                   <td className="p-3">Critical (powers explode)</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-bold text-orange-700">Decision Tree</td>
+                  <td className="p-3 font-bold text-[#C2410C]">Decision Tree</td>
                   <td className="p-3">Recursive If-Then-Else Rules</td>
                   <td className="p-3">Axis-aligned rectangular regions</td>
                   <td className="p-3 font-semibold text-emerald-800">White-Box Decision Paths</td>
@@ -214,9 +214,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 4: DECISION TREE ARCHITECTURE */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 04
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Tree Anatomy</span>
@@ -229,26 +229,26 @@ export default function MachineLearningDecisionTreesSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">1. Root Node</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">1. Root Node</span>
             <p className="mt-1 text-xs text-[#555555]">The uppermost node containing 100% of the training dataset before any partitioning occurs. Selected to achieve the maximum immediate impurity reduction.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">2. Decision Nodes</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">2. Decision Nodes</span>
             <p className="mt-1 text-xs text-[#555555]">Internal nodes testing a specific feature threshold (e.g. Credit Score &ge; 700). Evaluates incoming observations and routes them to left or right sub-trees.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">3. Branches</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">3. Branches</span>
             <p className="mt-1 text-xs text-[#555555]">Directed edges connecting parent nodes to children, representing Boolean outcomes of the split condition (True vs. False).</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">4. Leaf Nodes (Terminal)</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">4. Leaf Nodes (Terminal)</span>
             <p className="mt-1 text-xs text-[#555555]">Terminal nodes that perform no further splits. They store the final prediction: majority class in classification, or target mean in regression.</p>
           </div>
         </div>
 
         {/* Tree Traversal Diagram */}
-        <div className="mt-6 p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+        <div className="mt-6 p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
           <div className="text-neutral-400 mb-2"># Tree Traversal &amp; Root-to-Leaf Decision Path</div>
           <div>[Root: Annual Income &ge; ₹6,00,000]</div>
           <div>&nbsp;&nbsp;├── [False] ──&gt; (Leaf 1: REJECT LOAN) &mdash; Samples: 450, P(Reject): 100%</div>
@@ -259,9 +259,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 5: RECURSIVE PARTITIONING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 05
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Core Algorithm</span>
@@ -274,7 +274,7 @@ export default function MachineLearningDecisionTreesSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
             <h3 className="font-bold text-[#111111] font-mono uppercase">5.4 Numerical Feature Splitting</h3>
             <p>
               For a continuous numerical feature (e.g. Income), the algorithm sorts the unique values: [₹2L, ₹3L, ₹4L, ₹5L, ₹6L...].
@@ -284,7 +284,7 @@ export default function MachineLearningDecisionTreesSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
             <h3 className="font-bold text-[#111111] font-mono uppercase">5.8 The Extrapolation Limitation</h3>
             <p>
               Because decision tree leaves store fixed regional constants, <strong>standard regression trees cannot extrapolate</strong> trends outside the range observed during training.
@@ -297,9 +297,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 6: SPLITTING CRITERIA */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 06
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Mathematics</span>
@@ -311,9 +311,9 @@ export default function MachineLearningDecisionTreesSections() {
           A splitting criterion measures the homogeneity of observations in a node. A split is judged by the <em>impurity reduction</em> it achieves when dividing parent node S (size N) into left child L (size N_L) and right child R (size N_R):
         </p>
 
-        <div className="mt-4 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+        <div className="mt-4 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
           <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider mb-1">Universal Weighted Impurity Equation</div>
-          <div className="text-lg sm:text-xl font-black font-mono text-orange-700">
+          <div className="text-lg sm:text-xl font-black font-mono text-[#C2410C]">
             I_children = (N_L / N) &middot; I_L + (N_R / N) &middot; I_R
           </div>
           <div className="mt-2 text-sm font-mono text-[#111111] font-bold">
@@ -323,9 +323,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 7: ENTROPY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 07
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Information Theory</span>
@@ -337,16 +337,16 @@ export default function MachineLearningDecisionTreesSections() {
           Shannon entropy measures the uncertainty or disorder in a distribution of categorical labels. If all observations in a node belong to one class, uncertainty is 0.0 bits. If classes are equally split 50/50, uncertainty reaches maximum disorder: 1.000 bits.
         </p>
 
-        <div className="mt-4 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+        <div className="mt-4 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
           <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider mb-1">Entropy Formula (Base 2)</div>
-          <div className="text-lg sm:text-xl font-black font-mono text-orange-700">
+          <div className="text-lg sm:text-xl font-black font-mono text-[#C2410C]">
             H(S) = - Σ [ pᵢ &middot; log₂(pᵢ) ] &nbsp;(summed across classes i=1 to K)
           </div>
           <p className="mt-2 text-xs text-[#6B6B6B]">By convention, if pᵢ = 0, pᵢ log₂(pᵢ) = 0.</p>
         </div>
 
         {/* Step-by-Step Worked Example */}
-        <div className="mt-6 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+        <div className="mt-6 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
           <h3 className="text-xs font-bold font-mono text-[#111111] uppercase">7.3 Worked Calculation &mdash; 6 Approved, 4 Rejected (Total = 10)</h3>
           <div className="mt-3 text-xs sm:text-sm font-mono text-[#555555] space-y-1.5">
             <div>p(Approved) = 6/10 = 0.60 &nbsp;|&nbsp; p(Rejected) = 4/10 = 0.40</div>
@@ -358,9 +358,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 8: INFORMATION GAIN */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 08
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Splitting Metric</span>
@@ -372,14 +372,14 @@ export default function MachineLearningDecisionTreesSections() {
           Information Gain measures how many bits of uncertainty are eliminated by partitioning a parent node into child subsets:
         </p>
 
-        <div className="mt-4 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+        <div className="mt-4 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
           <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider mb-1">Information Gain Formula</div>
-          <div className="text-lg sm:text-xl font-black font-mono text-orange-700">
+          <div className="text-lg sm:text-xl font-black font-mono text-[#C2410C]">
             IG(S, feature) = H(S) - [ (|S_L| / |S|) &middot; H(S_L) + (|S_R| / |S|) &middot; H(S_R) ]
           </div>
         </div>
 
-        <div className="mt-6 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
+        <div className="mt-6 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
           <h3 className="font-bold text-[#111111] font-mono uppercase">8.3 Worked Numerical Example</h3>
           <p>Parent (10 samples, 6 Approved, 4 Rejected): H(Parent) = 0.971 bits.</p>
           <p>Split on <code>Income &ge; ₹6L</code> yields:</p>
@@ -395,9 +395,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 9: GINI IMPURITY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 09
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Cart Metric</span>
@@ -409,16 +409,16 @@ export default function MachineLearningDecisionTreesSections() {
           Gini impurity measures the probability that a randomly chosen element from a node would be incorrectly labeled if randomly classified according to the distribution of labels in that node. It avoids expensive base-2 logarithm computations, making it the default criterion in CART and Scikit-learn.
         </p>
 
-        <div className="mt-4 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+        <div className="mt-4 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
           <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider mb-1">Gini Impurity Formula</div>
-          <div className="text-lg sm:text-xl font-black font-mono text-orange-700">
+          <div className="text-lg sm:text-xl font-black font-mono text-[#C2410C]">
             Gini(S) = 1 - Σ pᵢ² &nbsp;(summed across i=1 to K)
           </div>
           <p className="mt-2 text-xs text-[#6B6B6B]">For two classes: Gini = 1 - (p₁² + p₀²) = 2 &middot; p₁ &middot; (1 - p₁). Maximum = 0.50.</p>
         </div>
 
         {/* 9.3 Worked Calculation */}
-        <div className="mt-6 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs sm:text-sm text-[#555555] space-y-1.5">
+        <div className="mt-6 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs sm:text-sm text-[#555555] space-y-1.5">
           <div className="font-bold text-[#111111] font-sans uppercase">9.3 Worked Calculation (6 Approved, 4 Rejected)</div>
           <div>p₁ = 0.60 &nbsp;|&nbsp; p₀ = 0.40</div>
           <div>Gini = 1 - (0.60² + 0.40²) = 1 - (0.36 + 0.16) = 1 - 0.52 = <strong>0.480</strong></div>
@@ -426,9 +426,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 10: ENTROPY VS GINI */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Criterion Head-to-Head</span>
@@ -483,9 +483,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 11 & 12: CLASSIFICATION VS REGRESSION TREES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 11 &amp; 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Tree Types</span>
@@ -498,8 +498,8 @@ export default function MachineLearningDecisionTreesSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">Classification Trees (DecisionTreeClassifier)</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Classification Trees (DecisionTreeClassifier)</span>
             <ul className="text-xs sm:text-sm text-[#555555] space-y-2">
               <li><strong>Target:</strong> Discrete class labels (e.g. Malignant vs Benign).</li>
               <li><strong>Splitting Metric:</strong> Gini Impurity, Entropy, or Log-loss.</li>
@@ -508,8 +508,8 @@ export default function MachineLearningDecisionTreesSections() {
             </ul>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">Regression Trees (DecisionTreeRegressor)</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Regression Trees (DecisionTreeRegressor)</span>
             <ul className="text-xs sm:text-sm text-[#555555] space-y-2">
               <li><strong>Target:</strong> Continuous real numbers (e.g. Housing Prices).</li>
               <li><strong>Splitting Metric:</strong> Mean Squared Error (variance reduction) or MAE.</li>
@@ -521,9 +521,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 13: TREE DEPTH & COMPLEXITY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Complexity Controls</span>
@@ -571,7 +571,7 @@ export default function MachineLearningDecisionTreesSections() {
                 <td className="p-3">Rejects any candidate split that does not improve weighted impurity by at least this delta.</td>
               </tr>
               <tr>
-                <td className="p-3 font-mono font-bold text-orange-700">ccp_alpha</td>
+                <td className="p-3 font-mono font-bold text-[#C2410C]">ccp_alpha</td>
                 <td className="p-3 font-mono">0.0</td>
                 <td className="p-3">Cost-complexity penalty parameter for post-pruning subtrees.</td>
               </tr>
@@ -581,9 +581,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 14 & 15: PRE-PRUNING VS POST-PRUNING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 14 &amp; 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Pruning Strategies</span>
@@ -596,23 +596,23 @@ export default function MachineLearningDecisionTreesSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm text-[#555555]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm text-[#555555]">
             <h3 className="font-bold text-[#111111] font-mono uppercase">Pre-Pruning (Early Stopping)</h3>
             <p>Applied <strong>during tree construction</strong> by restricting expansion whenever stopping criteria (such as <code>max_depth=4</code> or <code>min_samples_leaf=10</code>) are met.</p>
             <p className="text-[#6B6B6B]"><strong>Pros:</strong> Fast training; low memory footprint.<br /><strong>Cons:</strong> Greedy heuristic can stop prematurely before discovering valuable multi-feature combinations (the XOR problem).</p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm text-[#555555]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm text-[#555555]">
             <h3 className="font-bold text-[#111111] font-mono uppercase">Post-Pruning (Cost-Complexity)</h3>
             <p>Allows the tree to grow fully, then prunes subtrees that minimize the regularized cost function:</p>
-            <div className="p-2 bg-white rounded-lg border border-[#E5E5E5] font-mono text-orange-700 font-bold text-center">
+            <div className="p-2 bg-white rounded-lg border border-[#E5E5E5] font-mono text-[#C2410C] font-bold text-center">
               R_α(T) = R(T) + α &middot; |T̃|
             </div>
             <p className="text-[#6B6B6B]">Where R(T) is total leaf impurity, |T̃| is the number of terminal leaves, and α (ccp_alpha) is the penalty on tree size.</p>
           </div>
         </div>
 
-        <div className="mt-6 p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+        <div className="mt-6 p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
           <div className="text-neutral-400 mb-2"># Post-pruning workflow in Scikit-learn with cost_complexity_pruning_path</div>
           <code>
             tree = DecisionTreeClassifier(random_state=42)<br />
@@ -627,9 +627,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 16: INTERPRETABILITY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Explainable AI</span>
@@ -642,13 +642,13 @@ export default function MachineLearningDecisionTreesSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm text-[#555555]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm text-[#555555]">
             <h3 className="font-bold text-[#111111] font-mono uppercase">Rule Extraction &amp; Decision Paths</h3>
             <p><code>export_text(model, feature_names=...)</code> translates the binary tree into nested if-then-else conditions.</p>
             <p><code>model.decision_path(sample)</code> returns the exact sequence of node IDs traversed by an individual test observation.</p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm text-[#555555]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm text-[#555555]">
             <h3 className="font-bold text-[#111111] font-mono uppercase">Impurity vs. Permutation Importance</h3>
             <p><strong>Impurity Importance:</strong> Sums total weighted impurity reduction attributed to each feature across all splits. (Can over-favor continuous features with many candidate thresholds).</p>
             <p><strong>Permutation Importance:</strong> Evaluates performance degradation when a feature column is randomly shuffled on held-out test data.</p>
@@ -657,9 +657,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 17: SCIKIT-LEARN IMPLEMENTATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">API Guide</span>
@@ -671,15 +671,15 @@ export default function MachineLearningDecisionTreesSections() {
           Unlike linear and regularized estimators, decision trees are <strong>invariant to monotonic feature scaling</strong>. Dividing Income by ₹10,000 does not alter the relative order of split points. Therefore, StandardScaler and MinMaxScaler are unnecessary.
         </p>
 
-        <div className="mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm">
+        <div className="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm">
           <strong>Categorical Encoding Requirement:</strong> Scikit-learn's standard <code>DecisionTreeClassifier</code> and <code>DecisionTreeRegressor</code> require numerical feature arrays. Categorical text columns (e.g. City = "Mumbai") must be encoded with <code>OneHotEncoder</code> or <code>OrdinalEncoder</code> before fitting.
         </div>
       </section>
 
       {/* SECTION 18: COMPLETE PROJECT 1 - BREAST CANCER */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Complete Classification Project</span>
@@ -691,7 +691,7 @@ export default function MachineLearningDecisionTreesSections() {
           This 12-step practical project trains a pruned classification tree on the Wisconsin Diagnostic Breast Cancer dataset:
         </p>
 
-        <div className="mt-6 p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+        <div className="mt-6 p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
           <code>
             from sklearn.datasets import load_breast_cancer<br />
             from sklearn.model_selection import train_test_split<br />
@@ -721,9 +721,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 19: COMPLETE PROJECT 2 - HOUSING PRICE REGRESSION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Complete Regression Project</span>
@@ -735,7 +735,7 @@ export default function MachineLearningDecisionTreesSections() {
           This 14-step project predicts real-estate property valuations using a <code>DecisionTreeRegressor</code> pipeline with missing value imputation and one-hot encoding without scaling:
         </p>
 
-        <div className="mt-6 p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+        <div className="mt-6 p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
           <code>
             import numpy as np<br />
             import pandas as pd<br />
@@ -767,9 +767,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 21: COMMON MISTAKES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Pitfalls &amp; Remedies</span>
@@ -813,9 +813,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 22: PRACTICAL ASSIGNMENTS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Hands-On Practice</span>
@@ -831,7 +831,7 @@ export default function MachineLearningDecisionTreesSections() {
             { title: "Assignment 4: Minimal Cost-Complexity Post-Pruning Investigation", desc: "Fit an unpruned tree on at least 500 records. Extract cost_complexity_pruning_path(). Plot alpha vs total leaf impurity and tree depth, selecting the optimal alpha using 5-fold cross-validation." },
             { title: "Assignment 5: Real-World Kaggle Capstone Project", desc: "Select a real-world Kaggle tabular dataset (e.g. Heart Disease, Employee Attrition, or Bike Sharing Demand). Execute an end-to-end ColumnTransformer pipeline with pre-pruning and permutation importance." },
           ].map((a, i) => (
-            <div key={i} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <div key={i} className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <h3 className="text-sm font-bold text-[#111111] font-mono">{a.title}</h3>
               <p className="text-xs sm:text-sm text-[#555555] mt-1">{a.desc}</p>
             </div>
@@ -840,9 +840,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 23: FORMULAS CHEAT SHEET */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Quick Reference</span>
@@ -862,27 +862,27 @@ export default function MachineLearningDecisionTreesSections() {
             <tbody className="divide-y divide-[#E5E5E5] text-[#555555] font-mono">
               <tr>
                 <td className="p-3 font-semibold text-[#111111] font-sans">Shannon Entropy</td>
-                <td className="p-3 text-orange-700">H(S) = - Σ [ pᵢ &middot; log₂(pᵢ) ]</td>
+                <td className="p-3 text-[#C2410C]">H(S) = - Σ [ pᵢ &middot; log₂(pᵢ) ]</td>
                 <td className="p-3 font-sans text-xs">0 bits for pure node; 1.000 bits for 50/50 split</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111] font-sans">Gini Impurity</td>
-                <td className="p-3 text-orange-700">Gini(S) = 1 - Σ pᵢ²</td>
+                <td className="p-3 text-[#C2410C]">Gini(S) = 1 - Σ pᵢ²</td>
                 <td className="p-3 font-sans text-xs">0 for pure node; max 0.50 for binary balanced</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111] font-sans">Information Gain</td>
-                <td className="p-3 text-orange-700">IG = H(Parent) - Σ (N_j / N) H(Child_j)</td>
+                <td className="p-3 text-[#C2410C]">IG = H(Parent) - Σ (N_j / N) H(Child_j)</td>
                 <td className="p-3 font-sans text-xs">Reduction in Shannon uncertainty after split</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111] font-sans">Regression Node MSE</td>
-                <td className="p-3 text-orange-700">MSE(S) = (1/N) Σ (yᵢ - ȳ)²</td>
+                <td className="p-3 text-[#C2410C]">MSE(S) = (1/N) Σ (yᵢ - ȳ)²</td>
                 <td className="p-3 font-sans text-xs">Within-node variance of continuous target</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111] font-sans">Cost-Complexity Cost</td>
-                <td className="p-3 text-orange-700">R_α(T) = R(T) + α &middot; |T̃|</td>
+                <td className="p-3 text-[#C2410C]">R_α(T) = R(T) + α &middot; |T̃|</td>
                 <td className="p-3 font-sans text-xs">Penalizes number of leaves |T̃| with weight α</td>
               </tr>
             </tbody>
@@ -891,9 +891,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 24: ASSESSMENT PREVIEW */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 24
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Assessment</span>
@@ -904,15 +904,15 @@ export default function MachineLearningDecisionTreesSections() {
         <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#555555]">
           The interactive assessment verifies mastery across 10 core dimensions: recursive partitioning, root vs. leaf nodes, entropy equations, pure node criteria, information gain, binary Gini maximums, regression tree target types, max_depth constraints, pre-pruning vs. post-pruning differences, and the Scikit-learn ccp_alpha parameter.
         </p>
-        <div className="mt-4 p-4 rounded-2xl bg-orange-50/60 border border-orange-200 text-xs sm:text-sm text-orange-950 font-medium">
+        <div className="mt-4 p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] font-medium">
           Switch to the <strong>Interactive Workbenches &amp; Assessment</strong> tab above to complete the live 10-question exam with instant feedback and score tracking.
         </div>
       </section>
 
       {/* SECTION 25: RESOURCES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 25
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">References</span>
@@ -932,11 +932,11 @@ export default function MachineLearningDecisionTreesSections() {
               href={r.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-orange-300 transition-colors block"
+              className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#E5E5E5] transition-colors block"
             >
               <div className="text-xs sm:text-sm font-bold text-[#111111] flex items-center justify-between">
                 <span>{r.name}</span>
-                <span className="text-orange-600 font-mono text-xs">&rarr;</span>
+                <span className="text-[#C2410C] font-mono text-xs">&rarr;</span>
               </div>
               <p className="text-xs text-[#555555] mt-1">{r.desc}</p>
             </a>
@@ -945,9 +945,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 26: CHECKLIST */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 26
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Self-Evaluation</span>
@@ -992,9 +992,9 @@ export default function MachineLearningDecisionTreesSections() {
       </section>
 
       {/* SECTION 27: ROADMAP */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 27
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Curriculum Roadmap</span>
@@ -1007,29 +1007,29 @@ export default function MachineLearningDecisionTreesSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="text-xs font-mono text-[#6B6B6B] uppercase font-bold">Module 5</span>
             <h3 className="text-sm font-bold text-[#111111] mt-1">Linear Regression</h3>
             <p className="text-xs text-[#555555] mt-1">Numerical predictions via Ordinary Least Squares.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="text-xs font-mono text-[#6B6B6B] uppercase font-bold">Module 6</span>
             <h3 className="text-sm font-bold text-[#111111] mt-1">Regularization</h3>
             <p className="text-xs text-[#555555] mt-1">Ridge, Lasso, Elastic Net complexity control.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="text-xs font-mono text-[#6B6B6B] uppercase font-bold">Module 7</span>
             <h3 className="text-sm font-bold text-[#111111] mt-1">Classification</h3>
             <p className="text-xs text-[#555555] mt-1">Logistic sigmoid, softmax, and probability thresholds.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200">
-            <span className="text-xs font-mono text-orange-700 uppercase font-bold">Module 8 (Current)</span>
-            <h3 className="text-sm font-bold text-orange-950 mt-1">Decision Trees</h3>
-            <p className="text-xs text-orange-900 mt-1">Recursive partitioning, Gini, and cost-complexity pruning.</p>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <span className="text-xs font-mono text-[#C2410C] uppercase font-bold">Module 8 (Current)</span>
+            <h3 className="text-sm font-bold text-[#111111] mt-1">Decision Trees</h3>
+            <p className="text-xs text-[#111111] mt-1">Recursive partitioning, Gini, and cost-complexity pruning.</p>
           </div>
         </div>
 
-        <div className="mt-6 p-4 rounded-2xl bg-[#111111] text-neutral-100 text-xs sm:text-sm">
+        <div className="mt-6 p-4 rounded-xl bg-[#111111] text-neutral-100 text-xs sm:text-sm">
           <strong>The Main Takeaway:</strong> Decision trees serve as the fundamental atomic building block for modern ensemble learning. In upcoming modules, you will combine hundreds of individual decision trees into <strong>Random Forests</strong> and <strong>Gradient Boosted Trees (XGBoost, LightGBM)</strong>, achieving world-class predictive accuracy on tabular datasets.
         </div>
       </section>

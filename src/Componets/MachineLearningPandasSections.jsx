@@ -24,9 +24,9 @@ export default function MachineLearningPandasSections() {
   return (
     <div className="space-y-12">
       {/* SECTION 1: LEARNING OBJECTIVES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 01
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Core Competencies</span>
@@ -61,9 +61,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 2: WHAT IS PANDAS? */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 02
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Architecture &amp; Role</span>
@@ -75,8 +75,8 @@ export default function MachineLearningPandasSections() {
           Pandas is Python's foundational tabular data manipulation engine. It provides high-performance, labeled, heterogeneous data structures designed to clean, transform, aggregate, and prepare data for statistical modeling and machine learning.
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
-          <div className="text-orange-400 font-bold mb-2"># Tabular Real Estate Example in Pandas</div>
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="text-[#C2410C] font-bold mb-2"># Tabular Real Estate Example in Pandas</div>
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#3F3F46] text-neutral-400">
@@ -88,31 +88,31 @@ export default function MachineLearningPandasSections() {
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-[#111111]"><td className="py-1 px-3 text-neutral-300">H001</td><td className="py-1 px-3 text-amber-300">1200</td><td className="py-1 px-3">2</td><td className="py-1 px-3 text-emerald-300">Mumbai</td><td className="py-1 px-3 text-orange-400">8,500,000</td></tr>
-              <tr className="border-b border-[#111111]"><td className="py-1 px-3 text-neutral-300">H002</td><td className="py-1 px-3 text-amber-300">1800</td><td className="py-1 px-3">3</td><td className="py-1 px-3 text-emerald-300">Pune</td><td className="py-1 px-3 text-orange-400">7,200,000</td></tr>
-              <tr className="border-b border-[#111111]"><td className="py-1 px-3 text-neutral-300">H003</td><td className="py-1 px-3 text-amber-300">950</td><td className="py-1 px-3">2</td><td className="py-1 px-3 text-emerald-300">Nagpur</td><td className="py-1 px-3 text-orange-400">4,200,000</td></tr>
-              <tr><td className="py-1 px-3 text-neutral-300">H004</td><td className="py-1 px-3 text-amber-300">2200</td><td className="py-1 px-3">4</td><td className="py-1 px-3 text-emerald-300">Mumbai</td><td className="py-1 px-3 text-orange-400">15,000,000</td></tr>
+              <tr className="border-b border-[#111111]"><td className="py-1 px-3 text-neutral-300">H001</td><td className="py-1 px-3 text-amber-300">1200</td><td className="py-1 px-3">2</td><td className="py-1 px-3 text-emerald-300">Mumbai</td><td className="py-1 px-3 text-[#C2410C]">8,500,000</td></tr>
+              <tr className="border-b border-[#111111]"><td className="py-1 px-3 text-neutral-300">H002</td><td className="py-1 px-3 text-amber-300">1800</td><td className="py-1 px-3">3</td><td className="py-1 px-3 text-emerald-300">Pune</td><td className="py-1 px-3 text-[#C2410C]">7,200,000</td></tr>
+              <tr className="border-b border-[#111111]"><td className="py-1 px-3 text-neutral-300">H003</td><td className="py-1 px-3 text-amber-300">950</td><td className="py-1 px-3">2</td><td className="py-1 px-3 text-emerald-300">Nagpur</td><td className="py-1 px-3 text-[#C2410C]">4,200,000</td></tr>
+              <tr><td className="py-1 px-3 text-neutral-300">H004</td><td className="py-1 px-3 text-amber-300">2200</td><td className="py-1 px-3">4</td><td className="py-1 px-3 text-emerald-300">Mumbai</td><td className="py-1 px-3 text-[#C2410C]">15,000,000</td></tr>
             </tbody>
           </table>
         </div>
 
-        <div className="mt-6 bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl p-5">
+        <div className="mt-6 bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-5">
           <h3 className="text-sm font-bold text-[#111111] mb-2">Pandas in the Machine Learning Pipeline</h3>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
             <div className="bg-white p-3 rounded-xl border border-[#E5E5E5] text-[#555555]">
-              <span className="font-bold text-orange-700 block mb-1">1. Ingest Raw Data</span>
+              <span className="font-bold text-[#C2410C] block mb-1">1. Ingest Raw Data</span>
               CSV, Excel, SQL, JSON, or Apache Parquet files
             </div>
             <div className="bg-white p-3 rounded-xl border border-[#E5E5E5] text-[#555555]">
-              <span className="font-bold text-orange-700 block mb-1">2. Inspect &amp; Clean</span>
+              <span className="font-bold text-[#C2410C] block mb-1">2. Inspect &amp; Clean</span>
               Data types, null imputation, duplicate purging, outlier bounding
             </div>
             <div className="bg-white p-3 rounded-xl border border-[#E5E5E5] text-[#555555]">
-              <span className="font-bold text-orange-700 block mb-1">3. Transform &amp; Aggregate</span>
+              <span className="font-bold text-[#C2410C] block mb-1">3. Transform &amp; Aggregate</span>
               Encoding, scaling, GroupBy metrics, pivot summarization
             </div>
             <div className="bg-white p-3 rounded-xl border border-[#E5E5E5] text-[#555555]">
-              <span className="font-bold text-orange-700 block mb-1">4. Model Training</span>
+              <span className="font-bold text-[#C2410C] block mb-1">4. Model Training</span>
               Export .to_numpy() feature matrix X and target y to Scikit-learn
             </div>
           </div>
@@ -120,9 +120,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 3: INSTALLING AND IMPORTING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 03
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Setup &amp; Conventions</span>
@@ -134,12 +134,12 @@ export default function MachineLearningPandasSections() {
           Install Pandas using pip alongside high-performance spreadsheet and columnar storage parsers:
         </p>
 
-        <div className="mt-4 bg-[#1c1917] rounded-2xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+        <div className="mt-4 bg-[#1c1917] rounded-xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
           <div className="text-neutral-400"># Core tabular libraries</div>
           <div className="text-emerald-400">pip install pandas openpyxl pyarrow fastparquet</div>
           <div className="text-neutral-400 mt-2"># Canonical import alias used globally</div>
-          <div className="text-orange-400">import pandas as pd</div>
-          <div className="text-orange-400">import numpy as np</div>
+          <div className="text-[#C2410C]">import pandas as pd</div>
+          <div className="text-[#C2410C]">import numpy as np</div>
           <div className="text-neutral-400">print(pd.__version__)</div>
         </div>
         <div className="mt-3 text-xs text-[#6B6B6B] italic">
@@ -148,9 +148,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 4: SERIES AND DATAFRAMES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 04
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Core Data Structures</span>
@@ -163,16 +163,16 @@ export default function MachineLearningPandasSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]">
             <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-full bg-orange-500"></span>
+              <span className="w-2 h-2 rounded-full bg-[#FF6B2C]"></span>
               4.1 pd.Series (1D Labeled Array)
             </h3>
             <p className="text-xs text-[#555555] mb-3">
               Combines a typed NumPy vector with an explicit index (numeric or string keys).
             </p>
             <div className="bg-[#1c1917] rounded-xl p-3 font-mono text-xs text-neutral-100 space-y-1">
-              <div><span className="text-orange-400">import</span> pandas <span className="text-orange-400">as</span> pd</div>
+              <div><span className="text-[#C2410C]">import</span> pandas <span className="text-[#C2410C]">as</span> pd</div>
               <div className="text-neutral-300">prices = pd.Series([8500000, 7200000, 4200000], index=[<span className="text-emerald-300">"Mumbai"</span>, <span className="text-emerald-300">"Pune"</span>, <span className="text-emerald-300">"Nagpur"</span>], name=<span className="text-emerald-300">"House Price"</span>)</div>
               <div className="text-neutral-400 mt-2"># Label vs Position Access</div>
               <div>print(prices[<span className="text-emerald-300">"Mumbai"</span>])  <span className="text-[#6B6B6B]"># 8500000 (Label)</span></div>
@@ -182,7 +182,7 @@ export default function MachineLearningPandasSections() {
             </div>
           </div>
 
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]">
             <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
               4.3 pd.DataFrame (2D Tabular Matrix)
@@ -203,22 +203,22 @@ export default function MachineLearningPandasSections() {
           </div>
         </div>
 
-        <div className="mt-6 bg-white border border-[#E5E5E5] rounded-2xl p-4">
+        <div className="mt-6 bg-white border border-[#E5E5E5] rounded-xl p-4">
           <h4 className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-2">Essential DataFrame Attributes (Not Methods)</h4>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs font-mono">
-            <div className="bg-[#FAFAFA] p-2.5 rounded-lg border border-[#E5E5E5]"><span className="font-bold text-orange-700">df.shape</span><p className="text-[11px] text-[#6B6B6B] mt-0.5">(rows, cols)</p></div>
-            <div className="bg-[#FAFAFA] p-2.5 rounded-lg border border-[#E5E5E5]"><span className="font-bold text-orange-700">df.columns</span><p className="text-[11px] text-[#6B6B6B] mt-0.5">Index of headers</p></div>
-            <div className="bg-[#FAFAFA] p-2.5 rounded-lg border border-[#E5E5E5]"><span className="font-bold text-orange-700">df.dtypes</span><p className="text-[11px] text-[#6B6B6B] mt-0.5">Type per column</p></div>
-            <div className="bg-[#FAFAFA] p-2.5 rounded-lg border border-[#E5E5E5]"><span className="font-bold text-orange-700">df.index</span><p className="text-[11px] text-[#6B6B6B] mt-0.5">Row axis labels</p></div>
-            <div className="bg-[#FAFAFA] p-2.5 rounded-lg border border-[#E5E5E5]"><span className="font-bold text-orange-700">df.values</span><p className="text-[11px] text-[#6B6B6B] mt-0.5">Raw NumPy matrix</p></div>
+            <div className="bg-[#FAFAFA] p-2.5 rounded-lg border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">df.shape</span><p className="text-[11px] text-[#6B6B6B] mt-0.5">(rows, cols)</p></div>
+            <div className="bg-[#FAFAFA] p-2.5 rounded-lg border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">df.columns</span><p className="text-[11px] text-[#6B6B6B] mt-0.5">Index of headers</p></div>
+            <div className="bg-[#FAFAFA] p-2.5 rounded-lg border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">df.dtypes</span><p className="text-[11px] text-[#6B6B6B] mt-0.5">Type per column</p></div>
+            <div className="bg-[#FAFAFA] p-2.5 rounded-lg border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">df.index</span><p className="text-[11px] text-[#6B6B6B] mt-0.5">Row axis labels</p></div>
+            <div className="bg-[#FAFAFA] p-2.5 rounded-lg border border-[#E5E5E5]"><span className="font-bold text-[#C2410C]">df.values</span><p className="text-[11px] text-[#6B6B6B] mt-0.5">Raw NumPy matrix</p></div>
           </div>
         </div>
       </section>
 
       {/* SECTION 5: DATASET LOADING AND INSPECTION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 05
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">I/O &amp; Inspection</span>
@@ -230,8 +230,8 @@ export default function MachineLearningPandasSections() {
           Real-world datasets arrive from CSVs, nested JSON endpoints, database dumps, and multi-tab spreadsheets. Using optimized parameters minimizes memory footprint upfront.
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-3">
-          <div className="text-orange-400 font-bold"># Robust CSV Ingestion</div>
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-3">
+          <div className="text-[#C2410C] font-bold"># Robust CSV Ingestion</div>
           <div className="text-neutral-300">
             df = pd.read_csv(<br />
             &nbsp;&nbsp;<span className="text-emerald-300">"house_prices.csv"</span>,<br />
@@ -242,29 +242,29 @@ export default function MachineLearningPandasSections() {
             )
           </div>
 
-          <div className="text-orange-400 font-bold mt-4"># Normalized JSON Ingestion</div>
+          <div className="text-[#C2410C] font-bold mt-4"># Normalized JSON Ingestion</div>
           <div className="text-neutral-300">
             raw_json = [&#123;<span className="text-emerald-300">"user"</span>: <span className="text-emerald-300">"Amit"</span>, <span className="text-emerald-300">"geo"</span>: &#123;<span className="text-emerald-300">"city"</span>: <span className="text-emerald-300">"Mumbai"</span>&#125;&#125;]<br />
             df_flat = pd.json_normalize(raw_json)  <span className="text-[#6B6B6B]"># Produces 'geo.city' column</span>
           </div>
         </div>
 
-        <div className="mt-6 bg-[#FAFAFA] rounded-2xl p-5 border border-[#E5E5E5]">
+        <div className="mt-6 bg-[#FAFAFA] rounded-xl p-5 border border-[#E5E5E5]">
           <h3 className="text-sm font-bold text-[#111111] mb-3">Systematic 6-Point Inspection Workflow</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div className="bg-white p-3 rounded-xl border border-[#E5E5E5] font-mono">
-              <span className="font-bold text-orange-600 block mb-1">1. Structure</span>
+              <span className="font-bold text-[#C2410C] block mb-1">1. Structure</span>
               df.head(5)<br />
               df.shape<br />
               df.info()
             </div>
             <div className="bg-white p-3 rounded-xl border border-[#E5E5E5] font-mono">
-              <span className="font-bold text-orange-600 block mb-1">2. Statistics</span>
+              <span className="font-bold text-[#C2410C] block mb-1">2. Statistics</span>
               df.describe(include="all")<br />
               df.nunique()
             </div>
             <div className="bg-white p-3 rounded-xl border border-[#E5E5E5] font-mono">
-              <span className="font-bold text-orange-600 block mb-1">3. Hygiene</span>
+              <span className="font-bold text-[#C2410C] block mb-1">3. Hygiene</span>
               df.isnull().sum()<br />
               df.duplicated().sum()
             </div>
@@ -273,9 +273,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 6: DATA SELECTION AND FILTERING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 06
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Slicing &amp; Querying</span>
@@ -304,7 +304,7 @@ export default function MachineLearningPandasSections() {
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">Endpoint Slicing</td>
-                <td className="p-3 text-orange-700 font-semibold">Inclusive of ending label ('A':'C' includes C)</td>
+                <td className="p-3 text-[#C2410C] font-semibold">Inclusive of ending label ('A':'C' includes C)</td>
                 <td className="p-3 text-[#555555] font-semibold">Exclusive of end index (0:3 yields 0, 1, 2)</td>
               </tr>
               <tr>
@@ -316,24 +316,24 @@ export default function MachineLearningPandasSections() {
           </table>
         </div>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
           <div className="text-neutral-400"># Boolean Composition: ALWAYS group with parentheses ()</div>
           <div className="text-emerald-300">
-            mumbai_affordable = df[ (df[<span className="text-orange-300">"Location"</span>] == <span className="text-orange-300">"Mumbai"</span>) &amp; (df[<span className="text-orange-300">"Price"</span>] &lt; 10000000) ]
+            mumbai_affordable = df[ (df[<span className="text-[#6B6B6B]">"Location"</span>] == <span className="text-[#6B6B6B]">"Mumbai"</span>) &amp; (df[<span className="text-[#6B6B6B]">"Price"</span>] &lt; 10000000) ]
           </div>
           <div className="text-neutral-400 mt-2"># Clean membership filtering with isin() and between()</div>
-          <div>tier1_cities = df[ df[<span className="text-orange-300">"Location"</span>].isin([<span className="text-emerald-300">"Mumbai"</span>, <span className="text-emerald-300">"Pune"</span>, <span className="text-emerald-300">"Nagpur"</span>]) ]</div>
-          <div>mid_sized = df[ df[<span className="text-orange-300">"Area"</span>].between(1000, 2000) ]  <span className="text-[#6B6B6B]"># Inclusive of both bounds</span></div>
+          <div>tier1_cities = df[ df[<span className="text-[#6B6B6B]">"Location"</span>].isin([<span className="text-emerald-300">"Mumbai"</span>, <span className="text-emerald-300">"Pune"</span>, <span className="text-emerald-300">"Nagpur"</span>]) ]</div>
+          <div>mid_sized = df[ df[<span className="text-[#6B6B6B]">"Area"</span>].between(1000, 2000) ]  <span className="text-[#6B6B6B]"># Inclusive of both bounds</span></div>
           <div className="text-neutral-400 mt-2"># Expressive filtering with query() and variable injection @</div>
           <div>min_area = 1200</div>
-          <div className="text-orange-300">result = df.query(<span className="text-emerald-300">"Area &gt;= @min_area and Price &lt; 15000000"</span>)</div>
+          <div className="text-[#6B6B6B]">result = df.query(<span className="text-emerald-300">"Area &gt;= @min_area and Price &lt; 15000000"</span>)</div>
         </div>
       </section>
 
       {/* SECTION 7: DATA CLEANING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 07
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Sanitization</span>
@@ -350,9 +350,9 @@ export default function MachineLearningPandasSections() {
             <span className="font-bold text-[#111111] block mb-2">1. Coercing Corrupted Numbers</span>
             <div className="text-[#555555] space-y-1">
               <div># Strip commas &amp; convert:</div>
-              <div className="text-orange-700">df["Salary"] = df["Salary"].str.replace(",", "", regex=False)</div>
+              <div className="text-[#C2410C]">df["Salary"] = df["Salary"].str.replace(",", "", regex=False)</div>
               <div># Coerce non-numeric garbage to NaN:</div>
-              <div className="text-orange-700">df["Salary"] = pd.to_numeric(df["Salary"], errors="coerce")</div>
+              <div className="text-[#C2410C]">df["Salary"] = pd.to_numeric(df["Salary"], errors="coerce")</div>
             </div>
           </div>
 
@@ -370,9 +370,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 8: MISSING VALUE HANDLING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 08
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Imputation Mechanics</span>
@@ -441,7 +441,7 @@ export default function MachineLearningPandasSections() {
           </table>
         </div>
 
-        <div className="mt-6 bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 flex items-start gap-3">
+        <div className="mt-6 bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-900 flex items-start gap-3">
           <AlertTriangle size={18} className="text-amber-700 shrink-0 mt-0.5" />
           <div>
             <strong className="block font-bold">Machine Learning Data Leakage Rule:</strong>
@@ -451,9 +451,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 9: DUPLICATE DETECTION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 09
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Entity Resolution</span>
@@ -465,18 +465,18 @@ export default function MachineLearningPandasSections() {
           Duplicate observations corrupt statistics, bias clustering centroids, and cause data leakage if identical samples appear in both train and validation splits.
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
           <div className="text-neutral-400"># Audit all duplicate rows (marking all occurrences)</div>
           <div>duplicates = df[ df.duplicated(keep=False) ]</div>
           <div className="text-neutral-400 mt-2"># Purge duplicates while retaining the most recent timestamp</div>
-          <div className="text-orange-400">df = df.sort_values("Timestamp").drop_duplicates(subset=["User_ID"], keep="last")</div>
+          <div className="text-[#C2410C]">df = df.sort_values("Timestamp").drop_duplicates(subset=["User_ID"], keep="last")</div>
         </div>
       </section>
 
       {/* SECTION 10: DATA TRANSFORMATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Feature Engineering</span>
@@ -502,7 +502,7 @@ export default function MachineLearningPandasSections() {
             <h4 className="font-bold text-[#111111] mb-2">2. One-Hot Categorical Encoding</h4>
             <div className="bg-[#1c1917] p-3 rounded-lg font-mono text-neutral-100 text-[11px] space-y-1">
               <div className="text-neutral-400"># pd.get_dummies converts labels to binary columns</div>
-              <div className="text-emerald-300">df_encoded = pd.get_dummies(df, columns=[<span className="text-orange-300">"City"</span>], dtype=int)</div>
+              <div className="text-emerald-300">df_encoded = pd.get_dummies(df, columns=[<span className="text-[#6B6B6B]">"City"</span>], dtype=int)</div>
               <div className="text-[#6B6B6B]"># Result: City_Mumbai, City_Pune, City_Nagpur</div>
             </div>
           </div>
@@ -520,9 +520,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 11: GROUPBY AND AGGREGATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Split-Apply-Combine</span>
@@ -538,11 +538,11 @@ export default function MachineLearningPandasSections() {
           <div className="bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
             <span className="font-bold text-[#111111] block mb-2">1. Named Aggregation (.agg) &mdash; Collapses Rows</span>
             <div className="bg-[#1c1917] p-3 rounded-lg text-neutral-200 space-y-1">
-              <div className="text-orange-300">summary = df.groupby("Product").agg(</div>
+              <div className="text-[#6B6B6B]">summary = df.groupby("Product").agg(</div>
               <div className="ml-2">Total_Revenue=("Revenue", "sum"),</div>
               <div className="ml-2">Avg_Revenue=("Revenue", "mean"),</div>
               <div className="ml-2">Order_Count=("Order_ID", "count")</div>
-              <div className="text-orange-300">).reset_index()</div>
+              <div className="text-[#6B6B6B]">).reset_index()</div>
             </div>
           </div>
 
@@ -559,9 +559,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 12: MERGING AND JOINING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Relational Joins</span>
@@ -575,31 +575,31 @@ export default function MachineLearningPandasSections() {
 
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
           <div className="bg-[#FAFAFA] p-3.5 rounded-xl border border-[#E5E5E5]">
-            <span className="font-bold text-orange-700 block mb-1">Inner Join</span>
+            <span className="font-bold text-[#C2410C] block mb-1">Inner Join</span>
             Only keys present in both DataFrames. Unmatched rows dropped.
           </div>
           <div className="bg-[#FAFAFA] p-3.5 rounded-xl border border-[#E5E5E5]">
-            <span className="font-bold text-orange-700 block mb-1">Left Join</span>
+            <span className="font-bold text-[#C2410C] block mb-1">Left Join</span>
             All records from left DataFrame. Unmatched right keys become NaN.
           </div>
           <div className="bg-[#FAFAFA] p-3.5 rounded-xl border border-[#E5E5E5]">
-            <span className="font-bold text-orange-700 block mb-1">Right Join</span>
+            <span className="font-bold text-[#C2410C] block mb-1">Right Join</span>
             All records from right DataFrame. Unmatched left keys become NaN.
           </div>
           <div className="bg-[#FAFAFA] p-3.5 rounded-xl border border-[#E5E5E5]">
-            <span className="font-bold text-orange-700 block mb-1">Outer Join</span>
+            <span className="font-bold text-[#C2410C] block mb-1">Outer Join</span>
             Full union of keys from both tables. Unmatched cells filled with NaN.
           </div>
         </div>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
           <div className="text-neutral-400"># Defensive Merge with Cardinality Validation &amp; Origin Tracking</div>
           <div className="text-emerald-300">
             merged = pd.merge(<br />
             &nbsp;&nbsp;orders, customers,<br />
-            &nbsp;&nbsp;on=<span className="text-orange-300">"Customer_ID"</span>,<br />
-            &nbsp;&nbsp;how=<span className="text-orange-300">"left"</span>,<br />
-            &nbsp;&nbsp;validate=<span className="text-orange-300">"many_to_one"</span>,&nbsp;&nbsp;<span className="text-[#6B6B6B]"># Raises MergeError if Customer_ID is duplicate in right table</span><br />
+            &nbsp;&nbsp;on=<span className="text-[#6B6B6B]">"Customer_ID"</span>,<br />
+            &nbsp;&nbsp;how=<span className="text-[#6B6B6B]">"left"</span>,<br />
+            &nbsp;&nbsp;validate=<span className="text-[#6B6B6B]">"many_to_one"</span>,&nbsp;&nbsp;<span className="text-[#6B6B6B]"># Raises MergeError if Customer_ID is duplicate in right table</span><br />
             &nbsp;&nbsp;indicator=True&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#6B6B6B]"># Adds '_merge': 'both', 'left_only', 'right_only'</span><br />
             )
           </div>
@@ -607,9 +607,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 13: PIVOT TABLES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Multi-Dimensional Summaries</span>
@@ -621,8 +621,8 @@ export default function MachineLearningPandasSections() {
           A pivot table aggregates records across intersecting row and column dimensions, producing business executive summaries and cross-tabulations.
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
-          <div className="text-orange-400 font-bold"># Cross-Tabulation with Margins (Totals)</div>
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+          <div className="text-[#C2410C] font-bold"># Cross-Tabulation with Margins (Totals)</div>
           <div className="text-neutral-300">
             sales_pivot = pd.pivot_table(<br />
             &nbsp;&nbsp;df,<br />
@@ -643,9 +643,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 14: LARGE DATASET PROCESSING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Memory Optimization</span>
@@ -717,9 +717,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 15: DATA QUALITY ASSESSMENT */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Auditing &amp; IQR Outliers</span>
@@ -731,30 +731,30 @@ export default function MachineLearningPandasSections() {
           Data quality assessment systematically audits datasets across 5 fundamental dimensions: <strong>Completeness</strong>, <strong>Accuracy</strong>, <strong>Consistency</strong>, <strong>Validity</strong>, and <strong>Uniqueness</strong>.
         </p>
 
-        <div className="mt-6 bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
+        <div className="mt-6 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]">
           <h3 className="text-sm font-bold text-[#111111] mb-2">Interquartile Range (IQR) Outlier Detection Formula</h3>
           <p className="text-xs text-[#555555] mb-3">
             Identifies extreme values resistant to distributional skew:
           </p>
           <div className="bg-white p-3 rounded-xl border border-[#E5E5E5] font-mono text-xs text-[#111111] space-y-1">
             <div>IQR = Q3 - Q1&nbsp;&nbsp;(where Q1 = 25th percentile, Q3 = 75th percentile)</div>
-            <div className="text-orange-700 font-bold">Lower Bound = Q1 - 1.5 * IQR</div>
-            <div className="text-orange-700 font-bold">Upper Bound = Q3 + 1.5 * IQR</div>
+            <div className="text-[#C2410C] font-bold">Lower Bound = Q1 - 1.5 * IQR</div>
+            <div className="text-[#C2410C] font-bold">Upper Bound = Q3 + 1.5 * IQR</div>
           </div>
 
           <div className="mt-4 bg-[#1c1917] p-3 rounded-xl font-mono text-xs text-neutral-200 space-y-1">
-            <div>Q1 = df[<span className="text-orange-300">"Price"</span>].quantile(0.25)</div>
-            <div>Q3 = df[<span className="text-orange-300">"Price"</span>].quantile(0.75)</div>
+            <div>Q1 = df[<span className="text-[#6B6B6B]">"Price"</span>].quantile(0.25)</div>
+            <div>Q3 = df[<span className="text-[#6B6B6B]">"Price"</span>].quantile(0.75)</div>
             <div>IQR = Q3 - Q1</div>
-            <div>outliers = df[ (df[<span className="text-orange-300">"Price"</span>] &lt; Q1 - 1.5*IQR) | (df[<span className="text-orange-300">"Price"</span>] &gt; Q3 + 1.5*IQR) ]</div>
+            <div>outliers = df[ (df[<span className="text-[#6B6B6B]">"Price"</span>] &lt; Q1 - 1.5*IQR) | (df[<span className="text-[#6B6B6B]">"Price"</span>] &gt; Q3 + 1.5*IQR) ]</div>
           </div>
         </div>
       </section>
 
       {/* SECTION 16: COMPLETE PRACTICAL PROJECT */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">End-to-End Pipeline</span>
@@ -766,8 +766,8 @@ export default function MachineLearningPandasSections() {
           Walk through all 11 production steps: raw ingestion, inspection, duplicate purge, title casing, median age imputation, revenue feature derivation, GroupBy metrics, cross-tab pivot, and CSV export.
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-3 overflow-x-auto">
-          <div className="text-orange-400 font-bold"># Complete 11-Step Clean Data Processing Script</div>
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-3 overflow-x-auto">
+          <div className="text-[#C2410C] font-bold"># Complete 11-Step Clean Data Processing Script</div>
           <div className="text-neutral-300">
             <span className="text-[#6B6B6B]"># Step 1: Synthesize Raw Dataset</span><br />
             import pandas as pd<br />
@@ -805,9 +805,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 17: IMPORTANT PANDAS CONCEPTS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Core Distinctions</span>
@@ -844,9 +844,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 18: CONNECTION BETWEEN NUMPY AND PANDAS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Ecosystem Bridge</span>
@@ -858,10 +858,10 @@ export default function MachineLearningPandasSections() {
           Pandas acts as the labeled user-facing abstraction over NumPy's continuous typed memory buffers. Exporting cleaned DataFrames into raw 2D feature matrices is the standard handover point to Scikit-learn:
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-1">
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-1">
           <div className="text-neutral-400"># Handover to Machine Learning Estimators</div>
-          <div className="text-orange-300">X = df[[<span className="text-emerald-300">"Age"</span>, <span className="text-emerald-300">"Quantity"</span>, <span className="text-emerald-300">"Unit_Price"</span>]].to_numpy()</div>
-          <div className="text-orange-300">y = df[<span className="text-emerald-300">"Revenue"</span>].to_numpy()</div>
+          <div className="text-[#6B6B6B]">X = df[[<span className="text-emerald-300">"Age"</span>, <span className="text-emerald-300">"Quantity"</span>, <span className="text-emerald-300">"Unit_Price"</span>]].to_numpy()</div>
+          <div className="text-[#6B6B6B]">y = df[<span className="text-emerald-300">"Revenue"</span>].to_numpy()</div>
           <div className="text-neutral-400 mt-2"># Verification</div>
           <div>print(type(X), X.shape)  <span className="text-[#6B6B6B]"># &lt;class 'numpy.ndarray'&gt;, (N, 3)</span></div>
           <div>print(type(y), y.shape)  <span className="text-[#6B6B6B]"># &lt;class 'numpy.ndarray'&gt;, (N,)</span></div>
@@ -869,9 +869,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 19: PRACTICAL EXERCISES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Hands-On Labs</span>
@@ -903,7 +903,7 @@ export default function MachineLearningPandasSections() {
               desc: "Generate 500,000 synthetic rows. Stream through chunks of 25,000 rows, downcast numerical dtypes, and benchmark RAM consumption using memory_usage(deep=True).",
             },
           ].map((ex, i) => (
-            <div key={i} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+            <div key={i} className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
               <span className="font-bold text-[#111111] text-sm block mb-1">{ex.title}</span>
               <p className="text-[#555555] leading-relaxed">{ex.desc}</p>
             </div>
@@ -912,9 +912,9 @@ export default function MachineLearningPandasSections() {
       </section>
 
       {/* SECTION 21 & 22: RESOURCES & CHECKLIST */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Verification</span>

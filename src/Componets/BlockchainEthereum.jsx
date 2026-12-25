@@ -307,16 +307,16 @@ export default function BlockchainEthereum() {
       <ModuleNav track="blockchain" currentModuleId="ethereum-evm" />
 
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 sm:pb-36">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 sm:pb-36">
         
         {/* Module Header Banner */}
-        <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 mb-8 shadow-sm">
+        <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
               <span className="px-3 py-1 bg-[#F4F4F5] text-[#111111] border border-[#D4D4D8] rounded-full text-xs font-bold uppercase tracking-wider">
                 Module 5 • Core Advanced Module
               </span>
-              <span className="px-3 py-1 bg-orange-100 text-orange-800 border border-orange-200 rounded-full text-xs font-semibold">
+              <span className="px-3 py-1 bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5] rounded-full text-xs font-semibold">
                 20–24 Hours Est.
               </span>
               <span className="px-3 py-1 bg-neutral-100 text-neutral-700 border border-neutral-300 rounded-full text-xs font-medium">
@@ -325,7 +325,7 @@ export default function BlockchainEthereum() {
             </div>
             <button
               onClick={() => navigate("/courses/blockchain")}
-              className="text-xs font-medium text-neutral-600 hover:text-orange-600 transition flex items-center gap-1"
+              className="text-xs font-medium text-neutral-600 hover:text-[#C2410C] transition flex items-center gap-1"
             >
               Curriculum Overview <ChevronRight size={14} />
             </button>
@@ -346,7 +346,7 @@ export default function BlockchainEthereum() {
             </div>
             <div className="p-3 bg-[#fbfaf7] rounded-xl border border-[#ece8de]">
               <div className="text-xs text-neutral-500 font-medium">Hands-on Lab</div>
-              <div className="text-lg font-bold text-orange-600">Sepolia JSON-RPC</div>
+              <div className="text-lg font-bold text-[#C2410C]">Sepolia JSON-RPC</div>
             </div>
             <div className="p-3 bg-[#fbfaf7] rounded-xl border border-[#ece8de]">
               <div className="text-xs text-neutral-500 font-medium">Engineering Capstone</div>
@@ -365,7 +365,7 @@ export default function BlockchainEthereum() {
             onClick={() => setActiveTab("theory")}
             className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "theory"
-                ? "bg-orange-600 text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#E5E5E5]"
             }`}
           >
@@ -375,7 +375,7 @@ export default function BlockchainEthereum() {
             onClick={() => setActiveTab("interactive-tools")}
             className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "interactive-tools"
-                ? "bg-orange-600 text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#E5E5E5]"
             }`}
           >
@@ -385,7 +385,7 @@ export default function BlockchainEthereum() {
             onClick={() => setActiveTab("labs-code")}
             className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "labs-code"
-                ? "bg-orange-600 text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#E5E5E5]"
             }`}
           >
@@ -395,7 +395,7 @@ export default function BlockchainEthereum() {
             onClick={() => setActiveTab("quiz")}
             className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "quiz"
-                ? "bg-orange-600 text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#E5E5E5]"
             }`}
           >
@@ -405,7 +405,7 @@ export default function BlockchainEthereum() {
             onClick={() => setActiveTab("capstone-checklist")}
             className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap ${
               activeTab === "capstone-checklist"
-                ? "bg-orange-600 text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-neutral-700 hover:bg-neutral-100 border border-[#E5E5E5]"
             }`}
           >
@@ -420,8 +420,8 @@ export default function BlockchainEthereum() {
           <div className="space-y-12">
             
             {/* 5.1 Section 1: Introduction to Ethereum */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 1 • Foundations
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -463,62 +463,62 @@ export default function BlockchainEthereum() {
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2013</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2013</td>
                           <td className="p-3 font-semibold">Ethereum Whitepaper</td>
                           <td className="p-3">Vitalik Buterin proposed general-purpose programmable state machine with EVM</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2014</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2014</td>
                           <td className="p-3 font-semibold">Yellow Paper &amp; Crowdsale</td>
                           <td className="p-3">Dr. Gavin Wood authored formal mathematical EVM specification; initial crowdsale</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2015</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2015</td>
                           <td className="p-3 font-semibold">Frontier (Genesis)</td>
                           <td className="p-3">Official Mainnet launch on July 30, 2015; initial Proof of Work network</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2016</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2016</td>
                           <td className="p-3 font-semibold">The DAO Fork</td>
                           <td className="p-3">Re-entrancy exploit recovery resulting in chain split between Ethereum and Ethereum Classic (ETC)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2020</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2020</td>
                           <td className="p-3 font-semibold">Beacon Chain Launch</td>
                           <td className="p-3">Phase 0 Proof of Stake coordination chain launched independently on Dec 1, 2020</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2021</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2021</td>
                           <td className="p-3 font-semibold">London Upgrade (EIP-1559)</td>
                           <td className="p-3">Introduced dynamic fee market: base fee burning + validator priority tips</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2022</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2022</td>
                           <td className="p-3 font-semibold">The Merge</td>
                           <td className="p-3">Execution layer merged with Beacon Chain; transition from PoW to PoS (-99.95% energy)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2023</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2023</td>
                           <td className="p-3 font-semibold">Shapella Upgrade</td>
                           <td className="p-3">Enabled partial and full validator staking withdrawals (EIP-4895)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2024</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2024</td>
                           <td className="p-3 font-semibold">Dencun (EIP-4844)</td>
                           <td className="p-3">Proto-Danksharding introduced ephemeral blob transactions, slashing Layer 2 rollup fees by &gt;90%</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2025</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2025</td>
                           <td className="p-3 font-semibold">Pectra (Prague + Electra)</td>
                           <td className="p-3">EIP-7702 account abstraction delegation &amp; max effective validator balance up to 2,048 ETH</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2025</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2025</td>
                           <td className="p-3 font-semibold">Fusaka (Fulu + Osaka)</td>
                           <td className="p-3">PeerDAS (Peer Data Availability Sampling) scaling blob throughput for rollups</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-mono font-bold text-orange-600">2026</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">2026</td>
                           <td className="p-3 font-semibold">Glamsterdam</td>
                           <td className="p-3">Advanced stateless execution, Verkle/binary state trees, and ePBS (enshrined Proposer-Builder Separation)</td>
                         </tr>
@@ -549,8 +549,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.2 Section 2: Ethereum vs Bitcoin */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 2 • Architectural Comparative Analysis
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -571,47 +571,47 @@ export default function BlockchainEthereum() {
                       <tr>
                         <td className="p-3 font-semibold text-neutral-900">Primary Design Purpose</td>
                         <td className="p-3">Peer-to-peer electronic digital cash and store of value</td>
-                        <td className="p-3 font-semibold text-orange-600">Turing-complete decentralized computing platform</td>
+                        <td className="p-3 font-semibold text-[#C2410C]">Turing-complete decentralized computing platform</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-neutral-900">State Accounting Model</td>
                         <td className="p-3">UTXO (Unspent Transaction Output) model</td>
-                        <td className="p-3 font-semibold text-orange-600">Account-based model (Balances, nonces, storage tries)</td>
+                        <td className="p-3 font-semibold text-[#C2410C]">Account-based model (Balances, nonces, storage tries)</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-neutral-900">Smart Contract Capability</td>
                         <td className="p-3">Restricted, loop-free, non-Turing-complete Script</td>
-                        <td className="p-3 font-semibold text-orange-600">Quasi-Turing-complete EVM bytecode with rich state storage</td>
+                        <td className="p-3 font-semibold text-[#C2410C]">Quasi-Turing-complete EVM bytecode with rich state storage</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-neutral-900">Consensus Mechanism</td>
                         <td className="p-3">Nakamoto Proof of Work (PoW) with double SHA-256</td>
-                        <td className="p-3 font-semibold text-orange-600">Gasper Proof of Stake (PoS) combining Casper FFG + LMD-GHOST</td>
+                        <td className="p-3 font-semibold text-[#C2410C]">Gasper Proof of Stake (PoS) combining Casper FFG + LMD-GHOST</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-neutral-900">Block Cadence</td>
                         <td className="p-3">~10 minutes average (Poisson process)</td>
-                        <td className="p-3 font-semibold text-orange-600">Deterministic 12-second slots (32 slots per 6.4-min epoch)</td>
+                        <td className="p-3 font-semibold text-[#C2410C]">Deterministic 12-second slots (32 slots per 6.4-min epoch)</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-neutral-900">Transaction Fee Model</td>
                         <td className="p-3">Virtual size density: satoshis per virtual byte (sat/vB)</td>
-                        <td className="p-3 font-semibold text-orange-600">Gas economics (EIP-1559): Base fee (burned) + Priority tip</td>
+                        <td className="p-3 font-semibold text-[#C2410C]">Gas economics (EIP-1559): Base fee (burned) + Priority tip</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-neutral-900">Monetary Policy</td>
                         <td className="p-3">Hard 21M cap governed by geometric 210,000-block halving</td>
-                        <td className="p-3 font-semibold text-orange-600">Dynamic issuance based on active stake; deflationary via EIP-1559 burns</td>
+                        <td className="p-3 font-semibold text-[#C2410C]">Dynamic issuance based on active stake; deflationary via EIP-1559 burns</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-neutral-900">State Data Structure</td>
                         <td className="p-3">Binary Merkle Tree over transaction hashes in header</td>
-                        <td className="p-3 font-semibold text-orange-600">Modified Merkle Patricia Trie (State, Transactions, Receipts)</td>
+                        <td className="p-3 font-semibold text-[#C2410C]">Modified Merkle Patricia Trie (State, Transactions, Receipts)</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-neutral-900">Layer 2 Scaling Strategy</td>
                         <td className="p-3">Payment channels (Lightning Network) &amp; statechains</td>
-                        <td className="p-3 font-semibold text-orange-600">EVM Rollups (Optimistic &amp; ZK-Rollups) + EIP-4844 data blobs</td>
+                        <td className="p-3 font-semibold text-[#C2410C]">EVM Rollups (Optimistic &amp; ZK-Rollups) + EIP-4844 data blobs</td>
                       </tr>
                     </tbody>
                   </table>
@@ -620,8 +620,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.3 Section 3: Decentralized Computing Model */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 3 • State Machine
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -654,7 +654,7 @@ export default function BlockchainEthereum() {
                         The EVM has no access to random number generators, system clocks, local filesystems, or network sockets. If a smart contract called an external HTTP API, Node A might receive "200 OK" while Node B experiences a timeout, immediately destroying network consensus!
                       </p>
                     </div>
-                    <div className="p-4 bg-orange-50 border border-orange-200 rounded-xl space-y-2">
+                    <div className="p-4 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-2">
                       <strong className="block text-neutral-900 font-bold">Why Gas Solves the Halting Problem</strong>
                       <p className="text-neutral-700">
                         Turing machines can run into infinite loops (<code className="font-mono">while(true)</code>). Alan Turing proved mathematically that it is impossible to determine beforehand whether an arbitrary program will ever halt. Ethereum solves this economically: every opcode costs gas. When gas reaches zero, execution immediately halts and reverts!
@@ -666,8 +666,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.4 Section 4: Ethereum Network Architecture */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 4 • Modular Architecture
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -699,8 +699,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.5 Section 5: Ethereum Nodes and Clients */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 5 • Node Implementations
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -712,7 +712,7 @@ export default function BlockchainEthereum() {
                   {/* Execution Clients */}
                   <div>
                     <h3 className="text-base font-bold text-neutral-900 mb-3 flex items-center gap-2">
-                      <Cpu size={16} className="text-orange-600" /> Execution Clients (EL)
+                      <Cpu size={16} className="text-[#C2410C]" /> Execution Clients (EL)
                     </h3>
                     <div className="space-y-2 text-xs">
                       <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-lg">
@@ -766,8 +766,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.6 Section 6: Ethereum Accounts */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 6 • Identity &amp; State
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -792,25 +792,25 @@ export default function BlockchainEthereum() {
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] text-xs font-mono">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">Nonce</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Nonce</td>
                           <td className="p-3">uint64</td>
                           <td className="p-3 font-sans">Number of transactions sent from this account (prevents replay)</td>
                           <td className="p-3 font-sans">Number of smart contracts created by this account</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">Balance</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Balance</td>
                           <td className="p-3">uint256</td>
                           <td className="p-3 font-sans">Amount of Ether owned, expressed in Wei (10^-18 ETH)</td>
                           <td className="p-3 font-sans">Amount of Ether held by the contract, in Wei</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">Storage Root</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Storage Root</td>
                           <td className="p-3">bytes32</td>
                           <td className="p-3 font-sans">Empty hash (256-bit empty trie root hash)</td>
                           <td className="p-3 font-sans">256-bit root hash of the contract's 256-to-256 bit storage trie</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">Code Hash</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Code Hash</td>
                           <td className="p-3">bytes32</td>
                           <td className="p-3 font-sans">Keccak-256 hash of the empty string (c5d2460186f723...)</td>
                           <td className="p-3 font-sans">Keccak-256 hash of the deployed EVM runtime bytecode</td>
@@ -850,8 +850,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.7 Section 7: Ethereum Account State and Global State */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 7 • Account State
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -879,7 +879,7 @@ export default function BlockchainEthereum() {
                   <p className="mb-2">
                     Suppose Alice has 5 ETH (nonce 10) and Bob has 2 ETH. Alice sends Bob 1 ETH with a 0.002 ETH transaction fee:
                   </p>
-                  <div className="p-4 bg-orange-50 border border-orange-200 rounded-xl font-mono text-xs space-y-1 text-neutral-900">
+                  <div className="p-4 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl font-mono text-xs space-y-1 text-neutral-900">
                     <div>Alice New Balance: 5.0 - (1.0 + 0.002) = 3.998 ETH</div>
                     <div>Bob New Balance: 2.0 + 1.0 = 3.000 ETH</div>
                     <div>Alice New Nonce: 10 + 1 = 11</div>
@@ -932,8 +932,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.8 Section 8: Merkle Patricia Trie */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 8 • State Data Structures
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -979,17 +979,17 @@ export default function BlockchainEthereum() {
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] text-xs font-mono">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">stateRoot</td>
+                          <td className="p-3 font-bold text-[#C2410C]">stateRoot</td>
                           <td className="p-3">Keccak256(20-byte address)</td>
                           <td className="p-3 font-sans">RLP([nonce, balance, storageRoot, codeHash])</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">transactionsRoot</td>
+                          <td className="p-3 font-bold text-[#C2410C]">transactionsRoot</td>
                           <td className="p-3">RLP(transaction_index)</td>
                           <td className="p-3 font-sans">Raw serialized signed transaction byte envelope</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">receiptsRoot</td>
+                          <td className="p-3 font-bold text-[#C2410C]">receiptsRoot</td>
                           <td className="p-3">RLP(transaction_index)</td>
                           <td className="p-3 font-sans">RLP([status, cumulativeGasUsed, logsBloom, logs])</td>
                         </tr>
@@ -1001,8 +1001,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.9 Section 9: Ethereum Transaction Lifecycle */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 9 • Transaction Lifecycle
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1023,27 +1023,27 @@ export default function BlockchainEthereum() {
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] text-xs font-mono">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">Legacy (Type 0)</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Legacy (Type 0)</td>
                           <td className="p-3">Original Protocol</td>
                           <td className="p-3 font-sans">First-price auction: nonce, gasPrice, gasLimit, to, value, data, v, r, s.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">Type 1 (0x01)</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Type 1 (0x01)</td>
                           <td className="p-3">EIP-2930 (Berlin)</td>
                           <td className="p-3 font-sans">Access lists: specifies storage keys and addresses accessed to mitigate gas hikes.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">Type 2 (0x02)</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Type 2 (0x02)</td>
                           <td className="p-3">EIP-1559 (London)</td>
                           <td className="p-3 font-sans">Dynamic fees: maxFeePerGas + maxPriorityFeePerGas (Current industry standard).</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">Type 3 (0x03)</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Type 3 (0x03)</td>
                           <td className="p-3">EIP-4844 (Dencun)</td>
                           <td className="p-3 font-sans">Blob transactions: carries up to 6 128KB data blobs with dedicated blob gas pricing for L2 rollups.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">Type 4 (0x04)</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Type 4 (0x04)</td>
                           <td className="p-3">EIP-7702 (Pectra)</td>
                           <td className="p-3 font-sans">Set-code transaction: allows EOAs to temporarily designate execution code for native account abstraction.</td>
                         </tr>
@@ -1064,8 +1064,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.10 Section 10: Ethereum Blocks and Block Headers */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 10 • Blocks &amp; Payloads
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1086,32 +1086,32 @@ export default function BlockchainEthereum() {
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] text-xs font-mono">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">number</td>
+                          <td className="p-3 font-bold text-[#C2410C]">number</td>
                           <td className="p-3">QUANTITY (Hex)</td>
                           <td className="p-3 font-sans">The sequential block height in the execution blockchain.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">hash</td>
+                          <td className="p-3 font-bold text-[#C2410C]">hash</td>
                           <td className="p-3">DATA (32 Bytes)</td>
                           <td className="p-3 font-sans">The Keccak-256 hash of this execution block header.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">parentHash</td>
+                          <td className="p-3 font-bold text-[#C2410C]">parentHash</td>
                           <td className="p-3">DATA (32 Bytes)</td>
                           <td className="p-3 font-sans">Hash of the direct parent block, forming the cryptographic chain.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">stateRoot</td>
+                          <td className="p-3 font-bold text-[#C2410C]">stateRoot</td>
                           <td className="p-3">DATA (32 Bytes)</td>
                           <td className="p-3 font-sans">Merkle Patricia Trie root hash of the global account state after executing this block.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">baseFeePerGas</td>
+                          <td className="p-3 font-bold text-[#C2410C]">baseFeePerGas</td>
                           <td className="p-3">QUANTITY (Hex)</td>
                           <td className="p-3 font-sans">Minimum fee per gas unit required for transaction inclusion in this block.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">gasUsed / gasLimit</td>
+                          <td className="p-3 font-bold text-[#C2410C]">gasUsed / gasLimit</td>
                           <td className="p-3">QUANTITY (Hex)</td>
                           <td className="p-3 font-sans">Total gas consumed by transactions / Maximum target capacity (typically 30M).</td>
                         </tr>
@@ -1130,8 +1130,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.11 Section 11: Gas and Transaction Fees */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 11 • Fee Economics
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1173,8 +1173,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.12 Section 12: Ether, Wei and Gwei */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 12 • Currency Denominations
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1196,7 +1196,7 @@ export default function BlockchainEthereum() {
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] text-xs font-mono">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">Wei</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Wei</td>
                           <td className="p-3">1</td>
                           <td className="p-3">10^0</td>
                           <td className="p-3 font-sans">Base protocol unit; balances recorded in EVM state</td>
@@ -1214,7 +1214,7 @@ export default function BlockchainEthereum() {
                           <td className="p-3 font-sans">Historical naming</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">Gwei (shannon)</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Gwei (shannon)</td>
                           <td className="p-3">1,000,000,000</td>
                           <td className="p-3">10^9</td>
                           <td className="p-3 font-sans">Gas prices (e.g. baseFee = 25 Gwei)</td>
@@ -1232,7 +1232,7 @@ export default function BlockchainEthereum() {
                           <td className="p-3 font-sans">Milliether</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">Ether (ETH)</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Ether (ETH)</td>
                           <td className="p-3">1,000,000,000,000,000,000</td>
                           <td className="p-3">10^18</td>
                           <td className="p-3 font-sans">User balances and transaction values</td>
@@ -1255,8 +1255,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.13 Section 13: Proof of Stake */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 13 • Consensus Mechanism
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1291,8 +1291,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.14 Section 14: Staking and Validator Economics */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 14 • Staking Economics
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1325,7 +1325,7 @@ export default function BlockchainEthereum() {
                       <tbody className="divide-y divide-[#ece8de] text-xs">
                         <tr>
                           <td className="p-3 font-semibold text-neutral-900">Solo Staking</td>
-                          <td className="p-3 font-mono font-bold text-orange-600">32 ETH</td>
+                          <td className="p-3 font-mono font-bold text-[#C2410C]">32 ETH</td>
                           <td className="p-3">Run own EL, CL, and Validator Client</td>
                           <td className="p-3 text-neutral-600">Hardware maintenance, power/internet outages, zero counterparty risk</td>
                         </tr>
@@ -1355,8 +1355,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.15 Section 15: Mainnet and Testnets */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 15 • Network Environments
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1382,8 +1382,8 @@ export default function BlockchainEthereum() {
                         <td className="p-3">Production dApps and smart contracts with real financial value</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-orange-600">Sepolia Testnet</td>
-                        <td className="p-3 font-mono font-bold text-orange-600">11155111 (0xaa36a7)</td>
+                        <td className="p-3 font-bold text-[#C2410C]">Sepolia Testnet</td>
+                        <td className="p-3 font-mono font-bold text-[#C2410C]">11155111 (0xaa36a7)</td>
                         <td className="p-3 font-mono">SepoliaETH (Free)</td>
                         <td className="p-3">Recommended public testnet for testing smart contracts and dApp UIs</td>
                       </tr>
@@ -1403,8 +1403,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.16 Section 16: Developer Ecosystem */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 16 • Developer Ecosystem
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1440,7 +1440,7 @@ export default function BlockchainEthereum() {
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] text-xs font-mono">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600">ERC-20</td>
+                          <td className="p-3 font-bold text-[#C2410C]">ERC-20</td>
                           <td className="p-3 font-sans">Fungible Tokens</td>
                           <td className="p-3">totalSupply(), balanceOf(), transfer(), transferFrom(), approve()</td>
                         </tr>
@@ -1462,8 +1462,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.17 Section 17: JSON-RPC Architecture */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 17 • Web3 API Architecture
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1482,27 +1482,27 @@ export default function BlockchainEthereum() {
                     </thead>
                     <tbody className="divide-y divide-[#ece8de] text-xs font-mono">
                       <tr>
-                        <td className="p-3 font-bold text-orange-600">eth_chainId</td>
+                        <td className="p-3 font-bold text-[#C2410C]">eth_chainId</td>
                         <td className="p-3 font-sans text-emerald-600">Read-Only (Free)</td>
                         <td className="p-3 font-sans">Returns current network EIP-155 chain ID (e.g. 0xaa36a7 for Sepolia).</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-orange-600">eth_blockNumber</td>
+                        <td className="p-3 font-bold text-[#C2410C]">eth_blockNumber</td>
                         <td className="p-3 font-sans text-emerald-600">Read-Only (Free)</td>
                         <td className="p-3 font-sans">Returns the integer height of the most recently validated block.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-orange-600">eth_getBalance</td>
+                        <td className="p-3 font-bold text-[#C2410C]">eth_getBalance</td>
                         <td className="p-3 font-sans text-emerald-600">Read-Only (Free)</td>
                         <td className="p-3 font-sans">Reads the account balance in hexadecimal Wei at a given block tag.</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-orange-600">eth_call</td>
+                        <td className="p-3 font-bold text-[#C2410C]">eth_call</td>
                         <td className="p-3 font-sans text-emerald-600 font-bold">Simulation (Free)</td>
                         <td className="p-3 font-sans">Executes contract code locally on the node without creating an on-chain transaction or consuming gas!</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-orange-600">eth_sendRawTransaction</td>
+                        <td className="p-3 font-bold text-[#C2410C]">eth_sendRawTransaction</td>
                         <td className="p-3 font-sans text-rose-600 font-bold">State-Changing (Gas)</td>
                         <td className="p-3 font-sans">Broadcasts a signed serialized transaction hex string to peer mempools.</td>
                       </tr>
@@ -1513,8 +1513,8 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* 5.19 Section 19: Advanced Practical Assignments */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 19 • Practical Problem Set
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -1596,7 +1596,7 @@ export default function BlockchainEthereum() {
             </section>
 
             {/* Bottom Progression Bar */}
-            <div className="p-6 bg-white border border-[#E5E5E5] rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-6 bg-white border border-[#E5E5E5] rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
               <button
                 onClick={() => navigate("/learning/blockchain/bitcoin-utxo")}
                 className="w-full sm:w-auto px-5 py-2.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2"
@@ -1605,7 +1605,7 @@ export default function BlockchainEthereum() {
               </button>
               <button
                 onClick={() => setActiveTab("interactive-tools")}
-                className="w-full sm:w-auto px-6 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 shadow-sm"
+                className="w-full sm:w-auto px-6 py-2.5 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
               >
                 Try Interactive Simulators <ArrowRight size={16} />
               </button>
@@ -1620,8 +1620,8 @@ export default function BlockchainEthereum() {
           <div className="space-y-12">
             
             {/* Tool 1: Live EIP-1559 Gas Fee & Burn Calculator */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Interactive Lab 1
               </div>
               <h2 className="text-xl font-bold text-neutral-900 mb-2">
@@ -1644,7 +1644,7 @@ export default function BlockchainEthereum() {
                       step="1000"
                       value={gasUsed}
                       onChange={(e) => setGasUsed(parseInt(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                     <div className="flex justify-between text-[11px] text-neutral-500 mt-1">
                       <span>Standard ETH: 21,000</span>
@@ -1663,7 +1663,7 @@ export default function BlockchainEthereum() {
                       max="200"
                       value={baseFeeGwei}
                       onChange={(e) => setBaseFeeGwei(parseInt(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
@@ -1677,7 +1677,7 @@ export default function BlockchainEthereum() {
                       max="20"
                       value={priorityFeeGwei}
                       onChange={(e) => setPriorityFeeGwei(parseInt(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
@@ -1691,7 +1691,7 @@ export default function BlockchainEthereum() {
                       max="250"
                       value={maxFeeGwei}
                       onChange={(e) => setMaxFeeGwei(parseInt(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
                 </div>
@@ -1701,7 +1701,7 @@ export default function BlockchainEthereum() {
                   <div>
                     <h3 className="text-sm font-bold text-neutral-900 mb-4 flex items-center justify-between">
                       <span>Fee Distribution Matrix</span>
-                      <span className="font-mono text-xs text-orange-600 font-bold">
+                      <span className="font-mono text-xs text-[#C2410C] font-bold">
                         Effective: {gasCalculations.effectiveGasPrice} Gwei
                       </span>
                     </h3>
@@ -1709,7 +1709,7 @@ export default function BlockchainEthereum() {
                     <div className="space-y-3 text-xs">
                       <div className="p-3 bg-white rounded-lg border border-[#ece8de] flex justify-between items-center">
                         <span className="text-neutral-600 flex items-center gap-1.5 font-bold">
-                          <Flame size={14} className="text-orange-500" /> Burned Base Fee (Destroyed):
+                          <Flame size={14} className="text-[#C2410C]" /> Burned Base Fee (Destroyed):
                         </span>
                         <div className="text-right">
                           <div className="font-mono font-bold text-rose-600">{gasCalculations.burnedFeeEth} ETH</div>
@@ -1727,10 +1727,10 @@ export default function BlockchainEthereum() {
                         </div>
                       </div>
 
-                      <div className="p-3 bg-orange-50/70 rounded-lg border border-orange-200 flex justify-between items-center">
+                      <div className="p-3 bg-[#F4F4F5] rounded-lg border border-[#E5E5E5] flex justify-between items-center">
                         <span className="text-neutral-800 font-bold">Total Paid by User:</span>
                         <div className="text-right">
-                          <div className="font-mono font-bold text-orange-600 text-sm">{gasCalculations.totalFeeEth} ETH</div>
+                          <div className="font-mono font-bold text-[#C2410C] text-sm">{gasCalculations.totalFeeEth} ETH</div>
                           <div className="text-[10px] text-neutral-500">{gasCalculations.totalFeeGwei.toLocaleString()} Gwei</div>
                         </div>
                       </div>
@@ -1751,8 +1751,8 @@ export default function BlockchainEthereum() {
             </div>
 
             {/* Tool 2: Currency Converter */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Interactive Lab 2
               </div>
               <h2 className="text-xl font-bold text-neutral-900 mb-2">
@@ -1793,8 +1793,8 @@ export default function BlockchainEthereum() {
             </div>
 
             {/* Tool 3: PoS Slot & Epoch Clock */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Interactive Lab 3
               </div>
               <h2 className="text-xl font-bold text-neutral-900 mb-2">
@@ -1816,13 +1816,13 @@ export default function BlockchainEthereum() {
                       max="63"
                       value={simSlot}
                       onChange={(e) => setSimSlot(parseInt(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
                   <div className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl text-xs space-y-2">
                     <div>Current Epoch: <span className="font-mono font-bold text-neutral-900">Epoch {posStats.currentEpochNumber}</span></div>
-                    <div>Slot in Epoch: <span className="font-mono font-bold text-orange-600">Slot {posStats.currentSlotInEpoch} / 31</span></div>
+                    <div>Slot in Epoch: <span className="font-mono font-bold text-[#C2410C]">Slot {posStats.currentSlotInEpoch} / 31</span></div>
                     <div>Time to next Epoch boundary: <span className="font-mono font-bold text-neutral-900">{posStats.secondsRemainingInEpoch} seconds</span></div>
                   </div>
                 </div>
@@ -1855,8 +1855,8 @@ export default function BlockchainEthereum() {
           <div className="space-y-12">
             
             {/* 10-Step Sepolia JSON-RPC Lab */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 18 • Core Hands-on Lab
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-2">
@@ -1919,7 +1919,7 @@ export default function BlockchainEthereum() {
                 ].map((lab) => (
                   <div key={lab.step} className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-bold text-orange-600 uppercase tracking-wide">
+                      <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wide">
                         Step {lab.step}: {lab.title}
                       </span>
                       <button
@@ -1947,9 +1947,9 @@ export default function BlockchainEthereum() {
             </div>
 
             {/* Complete Node.js Script */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-wide">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wide">
                   Complete Production Script • index.js
                 </span>
                 <button
@@ -2046,8 +2046,8 @@ main().catch(console.error);`}
           <div className="space-y-12">
             
             {/* Part A: 10 MCQs */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 20 • Examination
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-2">
@@ -2085,7 +2085,7 @@ main().catch(console.error);`}
                               onClick={() => handleSelectAnswer(q.id, oIdx)}
                               className={`p-3 rounded-lg border text-left text-xs transition ${
                                 isOptionSelected
-                                  ? "bg-orange-600 text-white font-bold border-orange-600"
+                                  ? "bg-[#111111] text-white font-bold border-[#111111]"
                                   : "bg-white border-[#ece8de] text-neutral-700 hover:bg-neutral-100"
                               }`}
                             >
@@ -2114,14 +2114,14 @@ main().catch(console.error);`}
                 {!submittedQuiz ? (
                   <button
                     onClick={() => setSubmittedQuiz(true)}
-                    className="px-6 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-sm font-bold shadow-sm transition"
+                    className="px-6 py-2.5 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl text-sm font-bold transition"
                   >
                     Submit Exam &amp; View Score
                   </button>
                 ) : (
                   <div className="flex items-center gap-4">
                     <div className="text-base font-bold text-neutral-900">
-                      Your Score: <span className="text-orange-600">{calculateScore()} / {quizQuestions.length}</span> (
+                      Your Score: <span className="text-[#C2410C]">{calculateScore()} / {quizQuestions.length}</span> (
                       {Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                     </div>
                     <button
@@ -2139,7 +2139,7 @@ main().catch(console.error);`}
             </div>
 
             {/* Part B: Short-Answer Reference Solutions */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
               <h3 className="text-lg font-bold text-neutral-900 mb-4">
                 Part B: 16 Short-Answer Examination Questions
               </h3>
@@ -2212,7 +2212,7 @@ main().catch(console.error);`}
             </div>
 
             {/* Part C: In-Depth Technical Examination Questions */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
               <h3 className="text-lg font-bold text-neutral-900 mb-4">
                 Part C: 10 In-Depth Technical Questions
               </h3>
@@ -2261,7 +2261,7 @@ main().catch(console.error);`}
             </div>
 
             {/* Part D: Practical Evaluation Grading Rubric */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
               <h3 className="text-lg font-bold text-neutral-900 mb-4">
                 Part D: 100-Mark Practical Examination Rubric
               </h3>
@@ -2278,27 +2278,27 @@ main().catch(console.error);`}
                     <tr>
                       <td className="p-3 font-semibold">RPC Configuration &amp; Chain ID Check</td>
                       <td className="p-3">Securing provider endpoint, querying eth_chainId, asserting 0xaa36a7</td>
-                      <td className="p-3 font-bold text-orange-600">20%</td>
+                      <td className="p-3 font-bold text-[#C2410C]">20%</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold">Block &amp; Header Trie Inspection</td>
                       <td className="p-3">Inspecting block number, stateRoot, transactionsRoot, and baseFee</td>
-                      <td className="p-3 font-bold text-orange-600">25%</td>
+                      <td className="p-3 font-bold text-[#C2410C]">25%</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold">Account State &amp; Bytecode Classification</td>
                       <td className="p-3">Converting Wei to ETH with BigInt, reading nonces, and checking bytecode</td>
-                      <td className="p-3 font-bold text-orange-600">25%</td>
+                      <td className="p-3 font-bold text-[#C2410C]">25%</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold">Transaction &amp; Receipt Gas Analysis</td>
                       <td className="p-3">Parsing Type 2 transactions, computing gas used, and inspecting status</td>
-                      <td className="p-3 font-bold text-orange-600">20%</td>
+                      <td className="p-3 font-bold text-[#C2410C]">20%</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold">Technical Architecture Documentation</td>
                       <td className="p-3">Explaining EIP-1559, EVM determinism, and Casper FFG finality</td>
-                      <td className="p-3 font-bold text-orange-600">10%</td>
+                      <td className="p-3 font-bold text-[#C2410C]">10%</td>
                     </tr>
                   </tbody>
                 </table>
@@ -2314,8 +2314,8 @@ main().catch(console.error);`}
           <div className="space-y-12">
             
             {/* 5.21 Capstone Project Specification */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 21 • Final Capstone Project
               </div>
               <h2 className="text-2xl font-bold text-neutral-900 mb-2">
@@ -2371,8 +2371,8 @@ main().catch(console.error);`}
             </div>
 
             {/* 5.22 Recommended Learning Resources */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-orange-600 font-bold text-xs uppercase tracking-wider mb-2">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-[#C2410C] font-bold text-xs uppercase tracking-wider mb-2">
                 Section 22 • Technical References
               </div>
               <h2 className="text-xl font-bold text-neutral-900 mb-4">
@@ -2383,9 +2383,9 @@ main().catch(console.error);`}
                   href="https://ethereum.org/developers/docs/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-orange-500 transition group"
+                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-[#111111] transition group"
                 >
-                  <div className="font-bold text-neutral-900 group-hover:text-orange-600 mb-1 flex items-center justify-between">
+                  <div className="font-bold text-neutral-900 group-hover:text-[#C2410C] mb-1 flex items-center justify-between">
                     Ethereum Docs <ExternalLink size={12} />
                   </div>
                   <p className="text-neutral-500">Official technical documentation on EVM, accounts, blocks, and gas.</p>
@@ -2394,9 +2394,9 @@ main().catch(console.error);`}
                   href="https://geth.ethereum.org/docs"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-orange-500 transition group"
+                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-[#111111] transition group"
                 >
-                  <div className="font-bold text-neutral-900 group-hover:text-orange-600 mb-1 flex items-center justify-between">
+                  <div className="font-bold text-neutral-900 group-hover:text-[#C2410C] mb-1 flex items-center justify-between">
                     Geth Documentation <ExternalLink size={12} />
                   </div>
                   <p className="text-neutral-500">Go Ethereum execution client documentation and JSON-RPC APIs.</p>
@@ -2405,9 +2405,9 @@ main().catch(console.error);`}
                   href="https://eips.ethereum.org/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-orange-500 transition group"
+                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-[#111111] transition group"
                 >
-                  <div className="font-bold text-neutral-900 group-hover:text-orange-600 mb-1 flex items-center justify-between">
+                  <div className="font-bold text-neutral-900 group-hover:text-[#C2410C] mb-1 flex items-center justify-between">
                     EIP Repository <ExternalLink size={12} />
                   </div>
                   <p className="text-neutral-500">Standards for EIP-1559 (fees), EIP-4844 (blobs), and EIP-7702.</p>
@@ -2416,9 +2416,9 @@ main().catch(console.error);`}
                   href="https://github.com/ethereumbook/ethereumbook"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-orange-500 transition group"
+                  className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl hover:border-[#111111] transition group"
                 >
-                  <div className="font-bold text-neutral-900 group-hover:text-orange-600 mb-1 flex items-center justify-between">
+                  <div className="font-bold text-neutral-900 group-hover:text-[#C2410C] mb-1 flex items-center justify-between">
                     Mastering Ethereum <ExternalLink size={12} />
                   </div>
                   <p className="text-neutral-500">Authoritative open-source book by Andreas Antonopoulos &amp; Gavin Wood.</p>
@@ -2427,7 +2427,7 @@ main().catch(console.error);`}
             </div>
 
             {/* Interactive 21-Item Completion Checklist */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-xl font-bold text-neutral-900">
@@ -2449,11 +2449,11 @@ main().catch(console.error);`}
               <div className="mb-6">
                 <div className="flex justify-between text-xs font-bold mb-1">
                   <span>Student Learning Progress</span>
-                  <span className="text-orange-600">{progressPercent}% ({completedChecklistCount} of {checklistItems.length})</span>
+                  <span className="text-[#C2410C]">{progressPercent}% ({completedChecklistCount} of {checklistItems.length})</span>
                 </div>
                 <div className="w-full h-3 bg-neutral-100 rounded-full overflow-hidden border border-[#ece8de]">
                   <div
-                    className="h-full bg-orange-600 transition-all duration-300 rounded-full"
+                    className="h-full bg-[#111111] transition-all duration-300 rounded-full"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
@@ -2473,7 +2473,7 @@ main().catch(console.error);`}
                           : "bg-[#fbfaf7] border-[#ece8de] text-neutral-700 hover:bg-white"
                       }`}
                     >
-                      <button className="mt-0.5 text-orange-600">
+                      <button className="mt-0.5 text-[#C2410C]">
                         {isChecked ? <CheckSquare size={16} className="text-emerald-600" /> : <Square size={16} className="text-neutral-400" />}
                       </button>
                       <span className="text-xs leading-relaxed">{item.label}</span>
@@ -2484,7 +2484,7 @@ main().catch(console.error);`}
             </div>
 
             {/* Next Module Navigation */}
-            <div className="p-6 bg-white border border-[#E5E5E5] rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-6 bg-white border border-[#E5E5E5] rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
               <button
                 onClick={() => navigate("/learning/blockchain/bitcoin-utxo")}
                 className="w-full sm:w-auto px-5 py-2.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2"
@@ -2493,7 +2493,7 @@ main().catch(console.error);`}
               </button>
               <button
                 onClick={() => navigate("/learning/blockchain/evm-internals")}
-                className="w-full sm:w-auto px-6 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 shadow-sm"
+                className="w-full sm:w-auto px-6 py-2.5 bg-[#111111] hover:bg-[#27272A] text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
               >
                 Next Module: 6. Ethereum Virtual Machine (EVM) <ArrowRight size={16} />
               </button>

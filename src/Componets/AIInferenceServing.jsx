@@ -98,9 +98,9 @@ export default function AIInferenceServing() {
 
       {/* Hero Header */}
       <header className="border-b border-[#E5E5E5]/80 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="rounded-full bg-orange-100 border border-orange-200 px-3 py-0.5 text-xs font-mono font-bold text-orange-800">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-0.5 text-xs font-mono font-bold text-[#555555]">
               Module {overview.moduleNumber}
             </span>
             <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-0.5 text-xs font-semibold text-[#555555]">
@@ -113,7 +113,7 @@ export default function AIInferenceServing() {
               <Zap size={12} className="text-amber-600" />
               vLLM & Continuous Batching
             </span>
-            <span className="rounded-full bg-[#FFF4EE] border border-[#FFD4C0] px-3 py-0.5 text-xs font-semibold text-[#C2410C] flex items-center gap-1">
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-0.5 text-xs font-semibold text-[#C2410C] flex items-center gap-1">
               <Server size={12} className="text-[#C2410C]" />
               PagedAttention & GGUF
             </span>
@@ -149,8 +149,8 @@ export default function AIInferenceServing() {
       </header>
 
       {/* Main Tabbed Navigation */}
-      <div className="sticky top-0 z-30 border-b border-[#E5E5E5] bg-white/95 ">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="sticky top-0 z-30 border-b border-[#E5E5E5] bg-white/95">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex space-x-1 sm:space-x-2 overflow-x-auto py-2.5 scrollbar-none text-xs sm:text-sm font-semibold">
             {[
               { id: "curriculum", label: "Curriculum (12 Units)", icon: BookOpen },
@@ -170,7 +170,7 @@ export default function AIInferenceServing() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-lg whitespace-nowrap transition-all duration-150 ${
                     activeTab === tab.id
-                      ? "bg-[#FF6B2C] text-white shadow-xs font-bold"
+                      ? "bg-[#111111] text-white font-bold"
                       : "text-[#555555] hover:text-[#111111] hover:bg-[#F4F4F5]"
                   }`}
                 >
@@ -184,12 +184,12 @@ export default function AIInferenceServing() {
       </div>
 
       {/* Main Container Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* TAB 1: CURRICULUM */}
         {activeTab === "curriculum" && (
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             {/* Sidebar Syllabus Navigator */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E5E5] p-4 sm:p-5 shadow-xs relative lg:sticky lg:top-20 max-h-72 sm:max-h-96 lg:max-h-[calc(100vh-6rem)] overflow-y-auto">
+            <div className="lg:col-span-4 bg-white rounded-xl border border-[#E5E5E5] p-4 sm:p-5 relative lg:sticky lg:top-20 max-h-72 sm:max-h-96 lg:max-h-[calc(100vh-6rem)] overflow-y-auto">
               <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E5E5E5]">
                 <span className="font-bold text-xs uppercase tracking-wider text-[#555555]">
                   Course Roadmap (12 Units)
@@ -207,14 +207,14 @@ export default function AIInferenceServing() {
                       onClick={() => setSelectedUnitIdx(idx)}
                       className={`w-full text-left px-3 py-2.5 rounded-xl transition-all duration-150 flex items-start gap-2.5 ${
                         isSelected
-                          ? "bg-orange-50 border border-orange-200/80 text-orange-950 font-semibold shadow-xs"
+                          ? "bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-semibold"
                           : "hover:bg-[#FAFAFA] border border-transparent text-[#555555]"
                       }`}
                     >
                       <span
                         className={`font-mono text-xs px-1.5 py-0.5 rounded ${
                           isSelected
-                            ? "bg-orange-200/70 text-orange-900 font-bold"
+                            ? "bg-[#F4F4F5] text-[#111111] font-bold"
                             : "bg-[#F4F4F5] text-[#6B6B6B]"
                         }`}
                       >
@@ -231,9 +231,9 @@ export default function AIInferenceServing() {
 
             {/* Main Content Area */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="font-mono text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                  <span className="font-mono text-xs font-bold text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E5E5E5]">
                     Unit {activeUnit.number}
                   </span>
                   <span className="text-xs text-neutral-400">•</span>
@@ -254,7 +254,7 @@ export default function AIInferenceServing() {
                       className="border-t border-[#E5E5E5] pt-6 first:border-0 first:pt-0"
                     >
                       <h3 className="text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                        <span className="w-1.5 h-4 bg-orange-500 rounded-full inline-block"></span>
+                        <span className="w-1.5 h-4 bg-[#FF6B2C] rounded-full inline-block"></span>
                         {sec.title}
                       </h3>
                       <div className="mt-3 text-sm text-[#555555] leading-relaxed whitespace-pre-line font-sans space-y-3">
@@ -296,9 +296,9 @@ export default function AIInferenceServing() {
         {/* TAB 2: INTERACTIVE TOOLS */}
         {activeTab === "interactive-tools" && (
           <div className="space-y-10">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
               <h2 className="text-xl font-bold text-[#111111] mb-1 flex items-center gap-2">
-                <Wrench className="w-5 h-5 text-orange-500" />
+                <Wrench className="w-5 h-5 text-[#C2410C]" />
                 LLM Inference & Serving Engineering Simulators
               </h2>
               <p className="text-xs text-[#555555]">
@@ -351,9 +351,9 @@ export default function AIInferenceServing() {
         {/* TAB 3: PRACTICAL LABS */}
         {activeTab === "labs" && (
           <div className="space-y-8">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
               <h2 className="text-xl font-bold text-[#111111] mb-1 flex items-center gap-2">
-                <Terminal className="w-5 h-5 text-orange-500" />
+                <Terminal className="w-5 h-5 text-[#C2410C]" />
                 5 Practical Engineering Labs
               </h2>
               <p className="text-xs text-[#555555]">
@@ -365,12 +365,12 @@ export default function AIInferenceServing() {
               {practicalLabs.map((lab) => (
                 <div
                   key={lab.id}
-                  className="bg-white rounded-2xl border border-[#E5E5E5] overflow-hidden shadow-xs"
+                  className="bg-white rounded-xl border border-[#E5E5E5] overflow-hidden"
                 >
                   <div className="p-6 border-b border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="font-mono text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                        <span className="font-mono text-xs font-bold text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E5E5E5]">
                           Lab {lab.number}
                         </span>
                         <span className="text-xs font-medium text-[#6B6B6B] flex items-center gap-1">
@@ -416,9 +416,9 @@ export default function AIInferenceServing() {
         {/* TAB 4: CAPSTONE PLATFORM */}
         {activeTab === "project" && (
           <div className="space-y-8">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-2">
-                <span className="font-mono text-xs font-bold text-orange-600 bg-orange-50 px-2.5 py-0.5 rounded border border-orange-200">
+                <span className="font-mono text-xs font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-0.5 rounded border border-[#E5E5E5]">
                   Capstone Project
                 </span>
                 <span className="text-xs text-[#6B6B6B] font-medium flex items-center gap-1">
@@ -435,7 +435,7 @@ export default function AIInferenceServing() {
               {/* Architectural Milestones */}
               <div className="mt-8">
                 <h3 className="text-base font-bold text-[#111111] mb-4 flex items-center gap-2">
-                  <Target className="w-4 h-4 text-orange-500" />
+                  <Target className="w-4 h-4 text-[#C2410C]" />
                   Engineering Milestones & Roadmap
                 </h3>
                 <div className="grid md:grid-cols-2 gap-4">
@@ -449,7 +449,7 @@ export default function AIInferenceServing() {
                         <ul className="space-y-1.5 text-xs text-[#555555]">
                           {m.tasks.map((task, tIdx) => (
                             <li key={tIdx} className="flex items-start gap-1.5">
-                              <span className="text-orange-500 font-bold mt-0.5">•</span>
+                              <span className="text-[#C2410C] font-bold mt-0.5">•</span>
                               <span>{task}</span>
                             </li>
                           ))}
@@ -485,9 +485,9 @@ export default function AIInferenceServing() {
         {/* TAB 5: 18 CODING ASSIGNMENTS */}
         {activeTab === "exercises" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
               <h2 className="text-xl font-bold text-[#111111] mb-1 flex items-center gap-2">
-                <Code2 className="w-5 h-5 text-orange-500" />
+                <Code2 className="w-5 h-5 text-[#C2410C]" />
                 18 Hands-on Coding Tasks
               </h2>
               <p className="text-xs text-[#555555]">
@@ -499,7 +499,7 @@ export default function AIInferenceServing() {
               {codingAssignments.map((assign, idx) => (
                 <div
                   key={assign.id}
-                  className="bg-white rounded-xl border border-[#E5E5E5] p-5 shadow-xs"
+                  className="bg-white rounded-xl border border-[#E5E5E5] p-5"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E5E5E5]">
                     <div className="flex items-center gap-2">
@@ -548,9 +548,9 @@ export default function AIInferenceServing() {
         {/* TAB 6: 30 THEORY QUESTIONS */}
         {activeTab === "theory" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
               <h2 className="text-xl font-bold text-[#111111] mb-1 flex items-center gap-2">
-                <HelpCircle className="w-5 h-5 text-orange-500" />
+                <HelpCircle className="w-5 h-5 text-[#C2410C]" />
                 30 University-Level Theory Questions & Model Solutions
               </h2>
               <p className="text-xs text-[#555555]">
@@ -562,10 +562,10 @@ export default function AIInferenceServing() {
               {theoryQuestions.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="bg-white rounded-xl border border-[#E5E5E5] p-5 shadow-xs"
+                  className="bg-white rounded-xl border border-[#E5E5E5] p-5"
                 >
                   <div className="flex items-start gap-3">
-                    <span className="font-mono text-xs font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 shrink-0 mt-0.5">
+                    <span className="font-mono text-xs font-bold text-[#555555] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E5E5E5] shrink-0 mt-0.5">
                       Q{idx + 1}
                     </span>
                     <div className="flex-1">
@@ -585,11 +585,11 @@ export default function AIInferenceServing() {
         {/* TAB 7: EXAMINATION QUIZ */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-xl font-bold text-[#111111] mb-1 flex items-center gap-2">
-                    <Award className="w-5 h-5 text-orange-500" />
+                    <Award className="w-5 h-5 text-[#C2410C]" />
                     Module 17 Examination: LLM Inference & Model Serving Engineering
                   </h2>
                   <p className="text-xs text-[#555555]">
@@ -609,7 +609,7 @@ export default function AIInferenceServing() {
                   <button
                     onClick={() => setShowQuizResults(true)}
                     disabled={Object.keys(userAnswers).length < quizQuestions.length}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-orange-600 text-white hover:bg-orange-500 disabled:opacity-40 transition-all shrink-0"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#111111] text-white hover:bg-[#27272A] disabled:opacity-40 transition-all shrink-0"
                   >
                     Submit Answers ({Object.keys(userAnswers).length}/{quizQuestions.length})
                   </button>
@@ -617,17 +617,17 @@ export default function AIInferenceServing() {
               </div>
 
               {showQuizResults && (
-                <div className="mt-6 p-4 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-between">
+                <div className="mt-6 p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-between">
                   <div>
-                    <div className="text-xs font-bold text-orange-950 uppercase tracking-wider">
+                    <div className="text-xs font-bold text-[#111111] uppercase tracking-wider">
                       Examination Score
                     </div>
-                    <div className="text-2xl font-extrabold text-orange-700 mt-0.5">
+                    <div className="text-2xl font-extrabold text-[#C2410C] mt-0.5">
                       {calculateScore()} / {quizQuestions.length} (
                       {Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                     </div>
                   </div>
-                  <div className="text-xs text-orange-900 max-w-xs text-right">
+                  <div className="text-xs text-[#111111] max-w-xs text-right">
                     {calculateScore() >= 10
                       ? "Outstanding! You demonstrate production-level mastery of high-throughput LLM Inference and Model Serving."
                       : "Good effort. Review the explanations below to solidify your understanding."}
@@ -644,7 +644,7 @@ export default function AIInferenceServing() {
                 return (
                   <div
                     key={q.id}
-                    className={`bg-white rounded-xl border p-5 shadow-xs transition-all ${
+                    className={`bg-white rounded-xl border p-5 transition-all ${
                       showQuizResults
                         ? isCorrect
                           ? "border-emerald-300 bg-emerald-50/20"
@@ -663,7 +663,7 @@ export default function AIInferenceServing() {
                       {q.options.map((opt, oIdx) => {
                         let btnStyle = "border-[#E5E5E5] hover:bg-[#FAFAFA] text-[#555555]";
                         if (selectedOption === oIdx) {
-                          btnStyle = "border-orange-500 bg-orange-50 text-orange-950 font-semibold";
+                          btnStyle = "border-[#111111] bg-[#F4F4F5] text-[#111111] font-semibold";
                         }
                         if (showQuizResults) {
                           if (oIdx === q.correctIndex) {
@@ -707,9 +707,9 @@ export default function AIInferenceServing() {
         {/* TAB 8: COMPETENCY MATRIX */}
         {activeTab === "tracker" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
               <h2 className="text-xl font-bold text-[#111111] mb-1 flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-orange-500" />
+                <ShieldCheck className="w-5 h-5 text-[#C2410C]" />
                 14-Point LLM Inference Engineering Competency Checklist
               </h2>
               <p className="text-xs text-[#555555] mb-4">
@@ -722,11 +722,11 @@ export default function AIInferenceServing() {
                   <span className="font-bold text-[#111111]">
                     Progress: {completedCompetenciesCount} of {competenciesChecklist.length} Complete
                   </span>
-                  <span className="font-bold text-orange-600">{competencyProgressPercent}%</span>
+                  <span className="font-bold text-[#C2410C]">{competencyProgressPercent}%</span>
                 </div>
                 <div className="w-full h-2.5 bg-[#E5E5E5] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-orange-500 transition-all duration-300"
+                    className="h-full bg-[#F4F4F5] transition-all duration-300"
                     style={{ width: `${competencyProgressPercent}%` }}
                   ></div>
                 </div>
@@ -766,9 +766,9 @@ export default function AIInferenceServing() {
         {/* TAB 9: OFFICIAL SPECS & RESOURCES */}
         {activeTab === "resources" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
               <h2 className="text-xl font-bold text-[#111111] mb-1 flex items-center gap-2">
-                <ExternalLink className="w-5 h-5 text-orange-500" />
+                <ExternalLink className="w-5 h-5 text-[#C2410C]" />
                 Authoritative Specifications & Documentation
               </h2>
               <p className="text-xs text-[#555555]">
@@ -783,18 +783,18 @@ export default function AIInferenceServing() {
                   href={res.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-5 rounded-xl border border-[#E5E5E5] bg-white hover:border-orange-300 hover:shadow-xs transition-all group flex flex-col justify-between"
+                  className="p-5 rounded-xl border border-[#E5E5E5] bg-white hover:border-[#E5E5E5] transition-all group flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-bold text-sm text-[#111111] group-hover:text-orange-600 transition-colors">
+                      <h3 className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] transition-colors">
                         {res.title}
                       </h3>
-                      <ExternalLink size={14} className="text-neutral-400 group-hover:text-orange-500" />
+                      <ExternalLink size={14} className="text-neutral-400 group-hover:text-[#C2410C]" />
                     </div>
                     <p className="text-xs text-[#555555] leading-relaxed">{res.description}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] text-[11px] font-mono text-orange-600 font-medium">
+                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] text-[11px] font-mono text-[#C2410C] font-medium">
                     Visit Official Documentation →
                   </div>
                 </a>

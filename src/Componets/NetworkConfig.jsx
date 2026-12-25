@@ -149,7 +149,7 @@ export default function NetworkConfig() {
     if (!isDoraComplete) return { label: "No Lease (Unconfigured / APIPA Fallback)", color: "text-neutral-400" };
     if (leasePercent < 50) return { label: "Active Healthy Lease (T1 Timer Running)", color: "text-emerald-700" };
     if (leasePercent < 87.5) return { label: "T1 Reached (50%): Unicast Renewal Request to Server", color: "text-amber-700" };
-    if (leasePercent < 100) return { label: "T2 Reached (87.5%): Broadcast Rebind to Any DHCP Server", color: "text-orange-700" };
+    if (leasePercent < 100) return { label: "T2 Reached (87.5%): Broadcast Rebind to Any DHCP Server", color: "text-[#C2410C]" };
     return { label: "Lease Expired (100%): Interface Discarded Address! Falling back to APIPA 169.254.x.x", color: "text-rose-700 font-bold" };
   }, [leasePercent, isDoraComplete]);
 
@@ -580,7 +580,7 @@ Content-Length: 4280`,
     return <ModuleErrorState track="networks" currentModuleId="config" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-200">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#F4F4F5]">
 
       {/* Main Container */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
@@ -606,7 +606,7 @@ return (
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/80 border border-orange-200/60 text-[#C2410C] text-xs font-bold uppercase tracking-wider mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] border border-[#E5E5E5] text-[#C2410C] text-xs font-bold uppercase tracking-wider mb-2">
                 <Workflow size={14} />
                 <span>Host Configuration &amp; Diagnostic Engineering</span>
               </div>
@@ -647,11 +647,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-[#111111] text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5] hover:border-[#6B6B6B]"
                 }`}
               >
-                <Icon size={16} className={isActive ? "text-orange-400" : "text-[#6B6B6B]"} />
+                <Icon size={16} className={isActive ? "text-[#C2410C]" : "text-[#6B6B6B]"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -665,7 +665,7 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Sidebar Sticky Navigation */}
             <div className="lg:col-span-1">
-              <div className="relative lg:sticky lg:top-6 p-4 bg-white rounded-2xl border border-[#E5E5E5] shadow-sm">
+              <div className="relative lg:sticky lg:top-6 p-4 bg-white rounded-xl border border-[#E5E5E5]">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3 px-2">
                   Module 8 Sections
                 </h3>
@@ -688,7 +688,7 @@ return (
                       onClick={() => setActiveSection(item.id)}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-medium transition cursor-pointer flex items-center justify-between ${
                         activeSection === item.id
-                          ? "bg-orange-50 text-[#C2410C] font-bold border border-orange-200"
+                          ? "bg-[#F4F4F5] text-[#C2410C] font-bold border border-[#E5E5E5]"
                           : "text-[#555555] hover:bg-[#FAFAFA]"
                       }`}
                     >
@@ -711,7 +711,7 @@ return (
             <div className="lg:col-span-3 space-y-8">
               {/* SECTION 8.1 */}
               {activeSection === "8.1" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 8.1</span>
                     <span>&bull;</span>
@@ -768,7 +768,7 @@ return (
 
               {/* SECTION 8.2 */}
               {activeSection === "8.2" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 8.2</span>
                     <span>&bull;</span>
@@ -781,7 +781,7 @@ return (
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <h4 className="text-sm font-bold text-[#111111]">Common ICMPv4 Message Types</h4>
                       <ul className="text-xs text-[#555555] space-y-1">
                         <li>&bull; <strong>Type 0:</strong> Echo Reply (Sent in response to ping).</li>
@@ -792,7 +792,7 @@ return (
                       </ul>
                     </div>
 
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <h4 className="text-sm font-bold text-[#111111]">Crucial Operational Warning: Ping Limitations</h4>
                       <p className="text-xs text-[#555555] leading-relaxed">
                         Many enterprise firewalls, edge cloud proxies, and hosts deliberately drop ICMP Echo Requests (e.g. AWS Security Groups default drop). Therefore:
@@ -807,7 +807,7 @@ return (
 
               {/* SECTION 8.3 */}
               {activeSection === "8.3" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 8.3</span>
                     <span>&bull;</span>
@@ -819,8 +819,8 @@ return (
                     Traceroute discovers intermediate Layer 3 hops by exploiting the router requirement to decrement TTL (Time to Live) and return an ICMP Time Exceeded (Type 11) message when TTL reaches 0.
                   </p>
 
-                  <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-2">
-                    <div className="text-orange-400 font-bold">Traceroute Probe Flavors across Operating Systems:</div>
+                  <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs space-y-2">
+                    <div className="text-[#C2410C] font-bold">Traceroute Probe Flavors across Operating Systems:</div>
                     <ul className="text-neutral-300 text-[11px] space-y-1">
                       <li>&bull; <strong>Linux default:</strong> Sends high-numbered UDP packets (ports 33434–33534).</li>
                       <li>&bull; <strong>Windows tracert:</strong> Sends ICMP Echo Requests (Type 8) by default.</li>
@@ -828,7 +828,7 @@ return (
                     </ul>
                   </div>
 
-                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
+                  <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
                     <h4 className="font-bold text-[#111111]">Why do some hops display "* * *"?</h4>
                     <p className="leading-relaxed">
                       Seeing <code className="font-mono bg-white px-1 border rounded">* * *</code> at a middle hop does not mean the router is broken. Core routers commonly rate-limit or disable the CPU generation of ICMP Time Exceeded messages to protect their control plane from DoS attacks, while still forwarding transit packets at wire speed in ASIC hardware.
@@ -839,7 +839,7 @@ return (
 
               {/* SECTION 8.4 */}
               {activeSection === "8.4" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 8.4</span>
                     <span>&bull;</span>
@@ -870,7 +870,7 @@ return (
                     </div>
                   </div>
 
-                  <div className="p-4 bg-orange-50 rounded-2xl border border-orange-200 text-xs text-[#555555] space-y-2">
+                  <div className="p-4 bg-[#F4F4F5] rounded-xl border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
                     <h4 className="font-bold text-[#111111]">DHCP Lease Timers (T1 &amp; T2):</h4>
                     <ul className="list-disc list-inside space-y-1">
                       <li><strong>T1 Renewal Timer (50% of lease):</strong> Client sends a unicast DHCPREQUEST directly to the original server to renew the lease without disturbing other devices.</li>
@@ -883,7 +883,7 @@ return (
 
               {/* SECTION 8.5 */}
               {activeSection === "8.5" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 8.5</span>
                     <span>&bull;</span>
@@ -895,7 +895,7 @@ return (
                     Because initial DHCPDISCOVER packets are sent to Layer 2 broadcast address <code className="font-mono bg-white px-1">255.255.255.255</code>, routers drop them by default. Placing a physical DHCP server inside every individual departmental VLAN is cost-prohibitive. Enterprises therefore deploy <strong>DHCP Relay Agents</strong> (such as Cisco's <code className="font-mono bg-white px-1">ip helper-address</code>).
                   </p>
 
-                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-3 text-xs">
+                  <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-3 text-xs">
                     <h4 className="font-bold text-[#111111]">How the Relay Agent Functions:</h4>
                     <ol className="list-decimal list-inside space-y-1 text-[#555555]">
                       <li>Client on VLAN 20 sends broadcast DHCPDISCOVER.</li>
@@ -910,7 +910,7 @@ return (
 
               {/* SECTION 8.6 */}
               {activeSection === "8.6" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 8.6</span>
                     <span>&bull;</span>
@@ -923,7 +923,7 @@ return (
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <h4 className="font-bold text-[#111111]">Key DNS Record Types</h4>
                       <ul className="text-[#555555] space-y-1 font-mono">
                         <li><strong>A:</strong> Resolves name to 32-bit IPv4 address</li>
@@ -933,7 +933,7 @@ return (
                       </ul>
                     </div>
 
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <h4 className="font-bold text-[#111111]">Diagnostic Verification with dig</h4>
                       <code className="block bg-[#111111] text-neutral-100 p-2.5 rounded font-mono text-[11px]">
                         # Query specific DNS server directly:
@@ -951,7 +951,7 @@ return (
 
               {/* SECTION 8.7 */}
               {activeSection === "8.7" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 8.7</span>
                     <span>&bull;</span>
@@ -963,14 +963,14 @@ return (
                     IP packets cannot be placed onto a physical Ethernet wire without a destination MAC address. IPv4 uses ARP (RFC 826) to discover the 48-bit MAC address of any IPv4 host sharing the local broadcast domain.
                   </p>
 
-                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] text-xs space-y-2">
+                  <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs space-y-2">
                     <h4 className="font-bold text-[#111111]">Crucial Rule: On-Link Host vs Off-Subnet Destination</h4>
                     <p className="text-[#555555] leading-relaxed">
                       If PC-A (<code className="font-mono">192.168.10.25/24</code>) wants to communicate with Server (<code className="font-mono">192.168.30.10</code>), PC-A <strong>NEVER sends an ARP request for 192.168.30.10</strong>. PC-A evaluates its subnet mask, notices the destination is off-subnet, and sends an ARP request for its <strong>Default Gateway (192.168.10.1)</strong> instead!
                     </p>
                   </div>
 
-                  <div className="p-4 bg-red-50 rounded-2xl border border-red-200 text-xs text-red-900 space-y-2">
+                  <div className="p-4 bg-red-50 rounded-xl border border-red-200 text-xs text-red-900 space-y-2">
                     <h4 className="font-bold flex items-center gap-1.5">
                       <AlertTriangle size={16} className="text-red-600" />
                       ARP Poisoning / Spoofing Attack Vulnerability
@@ -984,7 +984,7 @@ return (
 
               {/* SECTION 8.8 */}
               {activeSection === "8.8" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 8.8</span>
                     <span>&bull;</span>
@@ -1034,7 +1034,7 @@ return (
 
               {/* SECTION 8.9 */}
               {activeSection === "8.9" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 8.9</span>
                     <span>&bull;</span>
@@ -1047,7 +1047,7 @@ return (
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <div className="font-bold text-[#111111]">Interface &amp; Address Inspection</div>
                       <code className="text-[11px] block text-[#555555]">
                         # Inspect link state and MAC:
@@ -1061,7 +1061,7 @@ return (
                       </code>
                     </div>
 
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <div className="font-bold text-[#111111]">Route &amp; Neighbor Cache Inspection</div>
                       <code className="text-[11px] block text-[#555555]">
                         # View kernel routing table:
@@ -1080,7 +1080,7 @@ return (
 
               {/* SECTION 8.10 */}
               {activeSection === "8.10" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 8.10</span>
                     <span>&bull;</span>
@@ -1092,8 +1092,8 @@ return (
                     Packet capture provides empirical ground truth. It reveals whether a request actually left the NIC, whether the network dropped it, or whether the server responded and the local firewall discarded the reply.
                   </p>
 
-                  <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-2">
-                    <div className="text-orange-400 font-bold">Standard Diagnostic tcpdump Filters:</div>
+                  <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs space-y-2">
+                    <div className="text-[#C2410C] font-bold">Standard Diagnostic tcpdump Filters:</div>
                     <pre className="text-neutral-300 text-[11px] leading-relaxed overflow-x-auto">
 {`# Capture ICMP echo and unreachable messages:
 sudo tcpdump -ni eth0 icmp
@@ -1116,7 +1116,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
 
               {/* SECTION 8.11 */}
               {activeSection === "8.11" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 8.11</span>
                     <span>&bull;</span>
@@ -1129,7 +1129,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <div className="font-bold text-[#C2410C] uppercase">Control 1</div>
                       <h4 className="font-bold text-[#111111]">DHCP Snooping</h4>
                       <p className="text-[#555555] leading-relaxed">
@@ -1137,7 +1137,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
                       </p>
                     </div>
 
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <div className="font-bold text-[#C2410C] uppercase">Control 2</div>
                       <h4 className="font-bold text-[#111111]">Dynamic ARP Inspection (DAI)</h4>
                       <p className="text-[#555555] leading-relaxed">
@@ -1145,7 +1145,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
                       </p>
                     </div>
 
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <div className="font-bold text-[#C2410C] uppercase">Control 3</div>
                       <h4 className="font-bold text-[#111111]">IP Source Guard (IPSG)</h4>
                       <p className="text-[#555555] leading-relaxed">
@@ -1163,7 +1163,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
         {/* TAB 2: DHCP DORA & LEASE TIMERS SIMULATOR                            */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "dora-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -1187,7 +1187,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
                 <button
                   disabled={doraStep >= 4}
                   onClick={advanceDora}
-                  className="px-4 py-2 bg-[#C2410C] hover:bg-orange-600 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow"
+                  className="px-4 py-2 bg-[#111111] hover:bg-[#111111] disabled:opacity-40 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow"
                 >
                   <span>Step Next Packet ({doraStep}/4)</span>
                   <ArrowRight size={14} />
@@ -1203,9 +1203,9 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
                 return (
                   <div
                     key={msg.step}
-                    className={`p-4 rounded-2xl border transition-all ${
+                    className={`p-4 rounded-xl border transition-all ${
                       isCurrent
-                        ? "bg-orange-50 border-orange-400 ring-2 ring-[#C2410C] shadow-md"
+                        ? "bg-[#F4F4F5] border-[#E5E5E5] ring-2 ring-[#C2410C]"
                         : isExecuted
                         ? "bg-[#FAFAFA] border-[#D4D4D8] text-[#111111]"
                         : "bg-white border-[#E5E5E5] opacity-40"
@@ -1228,7 +1228,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
 
             {/* Lease Timeline Slider (Activated after DORA complete) */}
             {isDoraComplete && (
-              <div className="p-6 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-4">
+              <div className="p-6 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <h4 className="text-sm font-bold text-[#111111]">Lease Duration Timeline Simulator (24h Lease)</h4>
@@ -1245,7 +1245,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
                   <div className="flex justify-between text-[11px] font-mono text-[#6B6B6B]">
                     <span>0h (Lease Granted)</span>
                     <span className="text-amber-700 font-bold">12h (T1: 50% Renewal)</span>
-                    <span className="text-orange-700 font-bold">21h (T2: 87.5% Rebind)</span>
+                    <span className="text-[#C2410C] font-bold">21h (T2: 87.5% Rebind)</span>
                     <span className="text-rose-700 font-bold">24h (Expired)</span>
                   </div>
                   <input
@@ -1254,7 +1254,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
                     max="100"
                     value={leasePercent}
                     onChange={(e) => setLeasePercent(parseFloat(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                 </div>
 
@@ -1283,7 +1283,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
         {/* TAB 3: ARP RESOLUTION, NEIGHBOR CACHE & SPOOFING SANDBOX             */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "arp-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -1319,9 +1319,9 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
             </div>
 
             {/* ARP Cache Table Display */}
-            <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-3">
+            <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs space-y-3">
               <div className="flex items-center justify-between border-b border-[#111111] pb-2">
-                <span className="text-orange-400 font-bold">Workstation Host ARP Cache (ip neigh show)</span>
+                <span className="text-[#C2410C] font-bold">Workstation Host ARP Cache (ip neigh show)</span>
                 <span
                   className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                     arpState === "resolved"
@@ -1356,7 +1356,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
                     )}
                     {arpState === "querying" && (
                       <tr>
-                        <td className="py-2 text-orange-400">192.168.10.1</td>
+                        <td className="py-2 text-[#C2410C]">192.168.10.1</td>
                         <td className="py-2">eth0</td>
                         <td className="py-2 text-[#6B6B6B]">(incomplete)</td>
                         <td className="py-2 text-amber-400">INCOMPLETE</td>
@@ -1415,7 +1415,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
         {/* TAB 4: HOST CONNECTIVITY DIAGNOSTIC SANDBOX                          */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "diag-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -1462,9 +1462,9 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
                 <button
                   key={s.step}
                   onClick={() => runDiagnosticStep(s.step)}
-                  className={`p-3 rounded-2xl border text-left transition cursor-pointer ${
+                  className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                     diagStep === s.step
-                      ? "bg-orange-50 border-orange-400 ring-2 ring-[#C2410C]"
+                      ? "bg-[#F4F4F5] border-[#E5E5E5] ring-2 ring-[#C2410C]"
                       : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                   }`}
                 >
@@ -1478,7 +1478,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
             {diagOutput && (
               <div className="p-5 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs space-y-4">
                 <div className="flex items-center justify-between border-b border-[#111111] pb-2">
-                  <span className="text-orange-400 font-bold flex items-center gap-1.5">
+                  <span className="text-[#C2410C] font-bold flex items-center gap-1.5">
                     <Terminal size={14} />
                     <span>{diagOutput.cmd}</span>
                   </span>
@@ -1500,7 +1500,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
                 </pre>
 
                 <div className="p-3 bg-[#262626]/90 rounded-xl border border-[#3F3F46] text-xs">
-                  <div className="text-orange-400 font-bold text-[10px] uppercase mb-1">
+                  <div className="text-[#C2410C] font-bold text-[10px] uppercase mb-1">
                     Engineering Diagnostic Finding:
                   </div>
                   <p className="font-sans text-[11px] text-neutral-200 leading-relaxed">
@@ -1516,7 +1516,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
         {/* TAB 5: INTERACTIVE TCPDUMP FILTER & LIVE PACKET DISSECTOR            */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "tcpdump-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -1555,10 +1555,10 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
             {/* Decoded Packets List */}
             <div className="space-y-2">
               {filteredPackets.map((pkt) => (
-                <div key={pkt.id} className="p-4 bg-[#111111] rounded-2xl text-neutral-100 font-mono text-xs space-y-2">
+                <div key={pkt.id} className="p-4 bg-[#111111] rounded-xl text-neutral-100 font-mono text-xs space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111] pb-2">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded bg-orange-600/40 border border-orange-500 text-orange-300 text-[10px] font-bold uppercase">
+                      <span className="px-2 py-0.5 rounded bg-[#111111] border border-[#111111] text-[#6B6B6B] text-[10px] font-bold uppercase">
                         {pkt.proto}
                       </span>
                       <span className="text-neutral-400">{pkt.time}</span>
@@ -1580,7 +1580,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
         {/* TAB 6: LAYER 2 DEFENSES (DHCP SNOOPING + DAI)                        */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "sec-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -1623,14 +1623,14 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
             </div>
 
             {/* Attack Buttons */}
-            <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
+            <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
               <span className="text-xs font-bold text-[#555555] uppercase tracking-wider">
                 Simulated Attack Testing:
               </span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={testRogueDhcpAttack}
-                  className="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold transition cursor-pointer"
                 >
                   Transmit Rogue DHCPOFFER
                 </button>
@@ -1650,14 +1650,14 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
               </h4>
 
               {secAttackLog.length === 0 ? (
-                <div className="p-6 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] text-center text-xs text-[#6B6B6B]">
+                <div className="p-6 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-center text-xs text-[#6B6B6B]">
                   No attack events logged yet. Click an attack button above to test switch defense reactions.
                 </div>
               ) : (
                 secAttackLog.map((ev) => (
                   <div
                     key={ev.id}
-                    className={`p-4 rounded-2xl border text-xs font-mono transition ${
+                    className={`p-4 rounded-xl border text-xs font-mono transition ${
                       ev.status === "BLOCKED"
                         ? "bg-emerald-50 border-emerald-300 text-emerald-950"
                         : "bg-red-50 border-red-300 text-red-950"
@@ -1687,7 +1687,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
         {/* TAB 7: LINUX & CISCO CLI REFERENCE                                   */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "cli" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
               <Terminal size={14} />
               <span>PRODUCTION COMMAND CHEATSHEET</span>
@@ -1696,7 +1696,7 @@ sudo tcpdump -ni eth0 -w incident-trace.pcap`}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Linux Block */}
-              <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-3">
+              <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs space-y-3">
                 <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-emerald-400 font-bold">
                   <span>Linux (iproute2 &amp; tcpdump)</span>
                   <button
@@ -1733,8 +1733,8 @@ sudo tcpdump -ni eth0 port 53`}
               </div>
 
               {/* Cisco IOS Block */}
-              <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-3">
-                <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-orange-400 font-bold">
+              <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs space-y-3">
+                <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-[#C2410C] font-bold">
                   <span>Cisco IOS Switch &amp; Router Security</span>
                   <button
                     onClick={() =>
@@ -1776,7 +1776,7 @@ ip arp inspection vlan 10,20`}
         {/* TAB 8: KNOWLEDGE CHECK ASSESSMENT                                    */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "quiz" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-8">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -1804,7 +1804,7 @@ ip arp inspection vlan 10,20`}
                 const userChoice = selectedAnswers[q.id];
                 const isCorrect = userChoice === q.correct;
                 return (
-                  <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
+                  <div key={q.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
                     <div className="font-bold text-sm text-[#111111]">
                       {idx + 1}. {q.question}
                     </div>
@@ -1822,7 +1822,7 @@ ip arp inspection vlan 10,20`}
                             optionStyle = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                           }
                         } else if (isSelected) {
-                          optionStyle = "bg-orange-50 border-[#C2410C] text-[#C2410C] font-bold";
+                          optionStyle = "bg-[#F4F4F5] border-[#C2410C] text-[#C2410C] font-bold";
                         }
 
                         return (
@@ -1862,7 +1862,7 @@ ip arp inspection vlan 10,20`}
               <button
                 onClick={() => setShowResults(true)}
                 disabled={Object.keys(selectedAnswers).length === 0}
-                className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-orange-600 text-white text-xs font-bold transition cursor-pointer shadow disabled:opacity-40"
+                className="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#111111] text-white text-xs font-bold transition cursor-pointer shadow disabled:opacity-40"
               >
                 Submit Assessment
               </button>
@@ -1874,7 +1874,7 @@ ip arp inspection vlan 10,20`}
         {/* TAB 9: LAB & INCIDENT REPORT CAPSTONE                                */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "lab-report" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -1897,7 +1897,7 @@ ip arp inspection vlan 10,20`}
             </div>
 
             {/* Checklist */}
-            <div className="p-5 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-3">
+            <div className="p-5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B]">
                 Interactive Diagnostic Milestone Checklist:
               </h4>
@@ -1915,7 +1915,7 @@ ip arp inspection vlan 10,20`}
                   <button
                     key={item.key}
                     onClick={() => toggleChecklistItem(item.key)}
-                    className="flex items-center gap-2 p-2.5 rounded-xl border border-[#E5E5E5] bg-white text-left text-[#111111] transition cursor-pointer hover:border-orange-300"
+                    className="flex items-center gap-2 p-2.5 rounded-xl border border-[#E5E5E5] bg-white text-left text-[#111111] transition cursor-pointer hover:border-[#E5E5E5]"
                   >
                     <div
                       className={`w-4 h-4 rounded-md border flex items-center justify-center ${
@@ -1933,7 +1933,7 @@ ip arp inspection vlan 10,20`}
             </div>
 
             {/* Markdown Report Preview */}
-            <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-2">
+            <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs space-y-2">
               <div className="text-neutral-400 text-[10px] uppercase font-bold flex items-center justify-between border-b border-[#111111] pb-2">
                 <span>Markdown Incident Report Preview (RFC 2350 Compliance)</span>
                 <span>Production Ready</span>
@@ -1949,7 +1949,7 @@ ip arp inspection vlan 10,20`}
         <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/networks/routing")}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 7 — Routing &amp; Router Architecture</span>
@@ -1960,7 +1960,7 @@ ip arp inspection vlan 10,20`}
               navigate("/learning/networks/tcp");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-xs font-bold text-white shadow-sm transition-all hover:scale-[1.02]"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-xs font-bold text-white transition-all hover:scale-[1.02]"
           >
             <span>Next: Module 9 — TCP: Reliable Transport</span>
             <ArrowRight size={16} />

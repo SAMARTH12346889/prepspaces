@@ -27,9 +27,9 @@ export default function MachineLearningSVMSections() {
   return (
     <div className="space-y-12">
       {/* SECTION 1: INTRODUCTION TO SVM */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 01
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Foundational Concepts</span>
@@ -42,9 +42,9 @@ export default function MachineLearningSVMSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]/80">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]/80">
             <h3 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
-              <ShieldCheck size={16} className="text-orange-600" />
+              <ShieldCheck size={16} className="text-[#C2410C]" />
               Real-World Problem: Email Spam Filtering
             </h3>
             <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
@@ -52,7 +52,7 @@ export default function MachineLearningSVMSections() {
             </p>
           </div>
 
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]/80">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]/80">
             <h3 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
               <Cpu size={16} className="text-emerald-600" />
               Classification (SVC) vs Regression (SVR)
@@ -65,28 +65,28 @@ export default function MachineLearningSVMSections() {
         </div>
 
         {/* Basic SVM Architecture Flow */}
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-6 text-neutral-100 font-mono text-xs">
-          <div className="text-orange-400 font-bold mb-3 uppercase tracking-wider text-[11px]">
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-6 text-neutral-100 font-mono text-xs">
+          <div className="text-[#C2410C] font-bold mb-3 uppercase tracking-wider text-[11px]">
             # High-Level Support Vector Machine Learning Architecture
           </div>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-neutral-300">
             <span className="bg-[#262626] px-3 py-1.5 rounded-lg border border-[#3F3F46] text-white font-bold">1. Training Data (X, y)</span>
-            <span className="text-orange-400">&rarr;</span>
+            <span className="text-[#C2410C]">&rarr;</span>
             <span className="bg-[#262626] px-3 py-1.5 rounded-lg border border-[#3F3F46] text-white font-bold">2. Standardize Features</span>
-            <span className="text-orange-400">&rarr;</span>
+            <span className="text-[#C2410C]">&rarr;</span>
             <span className="bg-[#262626] px-3 py-1.5 rounded-lg border border-[#3F3F46] text-white font-bold">3. Identify Support Vectors</span>
-            <span className="text-orange-400">&rarr;</span>
+            <span className="text-[#C2410C]">&rarr;</span>
             <span className="bg-[#262626] px-3 py-1.5 rounded-lg border border-[#3F3F46] text-white font-bold">4. Maximize Geometric Margin (2 / ||w||)</span>
-            <span className="text-orange-400">&rarr;</span>
-            <span className="bg-orange-500/20 text-orange-300 px-3 py-1.5 rounded-lg border border-orange-500/30 font-bold">5. Optimal Hyperplane Model</span>
+            <span className="text-[#C2410C]">&rarr;</span>
+            <span className="bg-[#111111] text-[#6B6B6B] px-3 py-1.5 rounded-lg border border-[#111111] font-bold">5. Optimal Hyperplane Model</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 2: MAXIMUM MARGIN CLASSIFIERS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 02
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Geometric Optimization</span>
@@ -99,7 +99,7 @@ export default function MachineLearningSVMSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
             <span className="text-neutral-400 uppercase block mb-1">Hyperplane Equation</span>
             <span className="text-base font-bold text-[#111111] font-sans block">w<sup>T</sup>x + b = 0</span>
             <p className="mt-2 text-[#555555] font-sans text-[11px] leading-relaxed">
@@ -107,15 +107,15 @@ export default function MachineLearningSVMSections() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-orange-50/60 border border-orange-200 font-mono text-xs">
-            <span className="text-orange-700 uppercase block mb-1">Margin Width Formula</span>
-            <span className="text-base font-bold text-orange-950 font-sans block">Margin = 2 / ||w||</span>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] font-mono text-xs">
+            <span className="text-[#C2410C] uppercase block mb-1">Margin Width Formula</span>
+            <span className="text-base font-bold text-[#111111] font-sans block">Margin = 2 / ||w||</span>
             <p className="mt-2 text-[#555555] font-sans text-[11px] leading-relaxed">
               Distance between positive margin (w<sup>T</sup>x + b = +1) and negative margin (w<sup>T</sup>x + b = -1).
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
             <span className="text-neutral-400 uppercase block mb-1">Point-to-Plane Distance</span>
             <span className="text-base font-bold text-[#111111] font-sans block">d = |w<sup>T</sup>x + b| / ||w||</span>
             <p className="mt-2 text-[#555555] font-sans text-[11px] leading-relaxed">
@@ -130,9 +130,9 @@ export default function MachineLearningSVMSections() {
       </section>
 
       {/* SECTION 3: SUPPORT VECTORS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 03
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Critical Training Instances</span>
@@ -144,8 +144,8 @@ export default function MachineLearningSVMSections() {
           Support vectors are the specific training observations that constrain the boundary. In the dual formulation, every training point has an associated Lagrange multiplier (&alpha;<sub>i</sub>). For all points safely beyond the margin, &alpha;<sub>i</sub> = 0. Only support vectors have &alpha;<sub>i</sub> &gt; 0, meaning the final model depends strictly on this sparse subset of data.
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
-          <div className="text-orange-400 font-bold"># Inspecting Support Vectors in Scikit-Learn</div>
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
+          <div className="text-[#C2410C] font-bold"># Inspecting Support Vectors in Scikit-Learn</div>
           <div className="text-neutral-300">
             from sklearn.svm import SVC<br />
             from sklearn.preprocessing import StandardScaler<br />
@@ -181,9 +181,9 @@ export default function MachineLearningSVMSections() {
       </section>
 
       {/* SECTION 4 & 5: HYPERPLANE & HARD-MARGIN SVM */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 04 &amp; 05
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Hyperplane Mechanics &amp; Hard Margin</span>
@@ -211,32 +211,32 @@ export default function MachineLearningSVMSections() {
                 <td className="p-3 font-mono font-bold text-[#111111]">1 Feature</td>
                 <td className="p-3">Single Point / Threshold</td>
                 <td className="p-3 font-mono">0-Dimensional</td>
-                <td className="p-3 font-mono text-orange-700">w₁x₁ + b = 0 &rarr; x₁ = -b/w₁</td>
+                <td className="p-3 font-mono text-[#C2410C]">w₁x₁ + b = 0 &rarr; x₁ = -b/w₁</td>
               </tr>
               <tr>
                 <td className="p-3 font-mono font-bold text-[#111111]">2 Features</td>
                 <td className="p-3">Straight Dividing Line</td>
                 <td className="p-3 font-mono">1-Dimensional Line</td>
-                <td className="p-3 font-mono text-orange-700">w₁x₁ + w₂x₂ + b = 0</td>
+                <td className="p-3 font-mono text-[#C2410C]">w₁x₁ + w₂x₂ + b = 0</td>
               </tr>
               <tr>
                 <td className="p-3 font-mono font-bold text-[#111111]">3 Features</td>
                 <td className="p-3">2D Flat Plane in 3D Space</td>
                 <td className="p-3 font-mono">2-Dimensional Plane</td>
-                <td className="p-3 font-mono text-orange-700">w₁x₁ + w₂x₂ + w₃x₃ + b = 0</td>
+                <td className="p-3 font-mono text-[#C2410C]">w₁x₁ + w₂x₂ + w₃x₃ + b = 0</td>
               </tr>
               <tr>
                 <td className="p-3 font-mono font-bold text-[#111111]">D &gt; 3 Features</td>
                 <td className="p-3">Hyperplane</td>
                 <td className="p-3 font-mono">(D - 1)-Dimensional</td>
-                <td className="p-3 font-mono text-orange-700">&Sigma; wᵢxᵢ + b = 0</td>
+                <td className="p-3 font-mono text-[#C2410C]">&Sigma; wᵢxᵢ + b = 0</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         {/* Hard Margin Constraints */}
-        <div className="mt-6 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm">
+        <div className="mt-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm">
           <h4 className="font-bold text-[#111111]">Hard-Margin Quadratic Programming Problem:</h4>
           <p className="font-mono text-[#111111] bg-white p-3 rounded-lg border border-[#E5E5E5]">
             min<sub>w, b</sub> &frac12; ||w||&sup2; &nbsp;&nbsp;subject to:&nbsp;&nbsp; yᵢ(w<sup>T</sup>xᵢ + b) &ge; 1, &nbsp;&forall; i &isin; &#123;1, ..., N&#125;
@@ -248,9 +248,9 @@ export default function MachineLearningSVMSections() {
       </section>
 
       {/* SECTION 6 & 7: SOFT-MARGIN & HINGE LOSS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 06 &amp; 07
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Slack Variables &amp; Loss Formulation</span>
@@ -264,7 +264,7 @@ export default function MachineLearningSVMSections() {
 
         {/* Slack Variable Thresholds */}
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
-          <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+          <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
             <span className="text-emerald-700 font-bold uppercase block">&xi;ᵢ = 0</span>
             <span className="text-emerald-950 font-bold font-sans text-sm block mt-1">Strict Margin Adherence</span>
             <p className="text-[#555555] font-sans mt-2">
@@ -272,7 +272,7 @@ export default function MachineLearningSVMSections() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+          <div className="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
             <span className="text-amber-700 font-bold uppercase block">0 &lt; &xi;ᵢ &le; 1</span>
             <span className="text-amber-950 font-bold font-sans text-sm block mt-1">Margin Penetration</span>
             <p className="text-[#555555] font-sans mt-2">
@@ -280,7 +280,7 @@ export default function MachineLearningSVMSections() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-rose-50/60 border border-rose-200">
+          <div className="p-4 rounded-xl bg-rose-50/60 border border-rose-200">
             <span className="text-rose-700 font-bold uppercase block">&xi;ᵢ &gt; 1</span>
             <span className="text-rose-950 font-bold font-sans text-sm block mt-1">Misclassification</span>
             <p className="text-[#555555] font-sans mt-2">
@@ -290,7 +290,7 @@ export default function MachineLearningSVMSections() {
         </div>
 
         {/* Hinge Loss Formula & Math */}
-        <div className="mt-6 bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5] space-y-3">
+        <div className="mt-6 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] space-y-3">
           <h4 className="font-bold text-[#111111] text-sm">Hinge Loss Function: L(y, f(x)) = max(0, 1 - y &middot; f(x))</h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
             Unlike 0/1 accuracy loss which only penalizes incorrect predictions, Hinge Loss penalizes predictions that are correct but lack sufficient margin confidence (y &middot; f(x) &lt; 1).
@@ -304,9 +304,9 @@ export default function MachineLearningSVMSections() {
       </section>
 
       {/* SECTION 8: REGULARIZATION PARAMETER C */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 08
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Hyperparameter Control</span>
@@ -359,9 +359,9 @@ export default function MachineLearningSVMSections() {
       </section>
 
       {/* SECTION 9 TO 13: THE KERNEL TRICK & KERNEL FAMILIES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 09 &ndash; 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Non-linear Projections</span>
@@ -374,33 +374,33 @@ export default function MachineLearningSVMSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <h3 className="font-bold text-[#111111] text-sm mb-1">1. Linear Kernel</h3>
-            <span className="font-mono text-orange-700 text-xs block mb-2">K(x, z) = x<sup>T</sup>z</span>
+            <span className="font-mono text-[#C2410C] text-xs block mb-2">K(x, z) = x<sup>T</sup>z</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Fastest computation; best for high-dimensional sparse data like text classification (TF-IDF) or gene expression where feature count exceeds sample count (D &gt; N).
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <h3 className="font-bold text-[#111111] text-sm mb-1">2. Polynomial Kernel</h3>
-            <span className="font-mono text-orange-700 text-xs block mb-2">K(x, z) = (&gamma; x<sup>T</sup>z + r)<sup>d</sup></span>
+            <span className="font-mono text-[#C2410C] text-xs block mb-2">K(x, z) = (&gamma; x<sup>T</sup>z + r)<sup>d</sup></span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Models feature interactions up to degree <code>d</code>. Parameter <code>r (coef0)</code> controls the influence of high-order versus low-order polynomial terms.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <h3 className="font-bold text-[#111111] text-sm mb-1">3. Radial Basis Function (RBF) Kernel</h3>
-            <span className="font-mono text-orange-700 text-xs block mb-2">K(x, z) = exp(-&gamma; ||x - z||&sup2;)</span>
+            <span className="font-mono text-[#C2410C] text-xs block mb-2">K(x, z) = exp(-&gamma; ||x - z||&sup2;)</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               The Gaussian kernel maps inputs into an infinite-dimensional Hilbert space based on Euclidean distance. <strong>Gamma (&gamma;)</strong> defines the inverse radius of influence.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <h3 className="font-bold text-[#111111] text-sm mb-1">4. Sigmoid Kernel</h3>
-            <span className="font-mono text-orange-700 text-xs block mb-2">K(x, z) = tanh(&gamma; x<sup>T</sup>z + r)</span>
+            <span className="font-mono text-[#C2410C] text-xs block mb-2">K(x, z) = tanh(&gamma; x<sup>T</sup>z + r)</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Originating from neural network multi-layer perceptron analogies. Non-positive semi-definite for certain parameters, requiring cautious validation.
             </p>
@@ -408,7 +408,7 @@ export default function MachineLearningSVMSections() {
         </div>
 
         {/* Gamma scaling explanation */}
-        <div className="mt-6 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555]">
+        <div className="mt-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555]">
           <strong>Scikit-Learn Default Gamma Scaling:</strong> When setting <code>gamma="scale"</code>, Scikit-learn automatically calculates &gamma; as:
           <div className="font-mono bg-white p-2 rounded-lg border border-[#E5E5E5] mt-2 text-[#111111]">
             &gamma; = 1 / (n_features &times; Var(X))
@@ -418,9 +418,9 @@ export default function MachineLearningSVMSections() {
       </section>
 
       {/* SECTION 14: SUPPORT VECTOR REGRESSION (SVR) */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Continuous Target Estimation</span>
@@ -433,7 +433,7 @@ export default function MachineLearningSVMSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <h3 className="font-bold text-[#111111] text-sm mb-2">&Epsilon;-Insensitive Loss Function</h3>
             <div className="font-mono bg-white p-3 rounded-xl border border-[#E5E5E5] text-xs text-[#111111]">
               L<sub>&epsilon;</sub>(y, &ycirc;) = max(0, |y - &ycirc;| - &epsilon;)
@@ -443,7 +443,7 @@ export default function MachineLearningSVMSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <h3 className="font-bold text-[#111111] text-sm mb-2">SVR Dual Coefficients</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Points lying strictly inside the tube have dual multipliers (&alpha;<sub>i</sub> - &alpha;<sub>i</sub><sup>*</sup>) = 0. Only observations that sit on the boundary or violate the &epsilon;-tube act as support vectors contributing to the final regression prediction:
@@ -454,8 +454,8 @@ export default function MachineLearningSVMSections() {
           </div>
         </div>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
-          <div className="text-orange-400 font-bold"># Non-Linear SVR with RBF Kernel in Scikit-Learn</div>
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
+          <div className="text-[#C2410C] font-bold"># Non-Linear SVR with RBF Kernel in Scikit-Learn</div>
           <div className="text-neutral-300">
             from sklearn.svm import SVR<br />
             from sklearn.preprocessing import StandardScaler<br />
@@ -472,9 +472,9 @@ export default function MachineLearningSVMSections() {
       </section>
 
       {/* SECTION 15 & 16: OPTIMIZATION & FEATURE SCALING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 15 &amp; 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Dual Solvers &amp; Preprocessing</span>
@@ -487,7 +487,7 @@ export default function MachineLearningSVMSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-rose-50/50 border border-rose-200">
+          <div className="p-5 rounded-xl bg-rose-50/50 border border-rose-200">
             <h3 className="font-bold text-rose-950 text-sm mb-2 flex items-center gap-2">
               <AlertTriangle size={16} className="text-rose-600" />
               The Hazard of Unscaled Features
@@ -497,7 +497,7 @@ export default function MachineLearningSVMSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-200">
+          <div className="p-5 rounded-xl bg-emerald-50/50 border border-emerald-200">
             <h3 className="font-bold text-emerald-950 text-sm mb-2 flex items-center gap-2">
               <CheckCircle2 size={16} className="text-emerald-600" />
               Pipeline Encapsulation Prevents Leakage
@@ -510,9 +510,9 @@ export default function MachineLearningSVMSections() {
       </section>
 
       {/* SECTION 17: COMPLETE END-TO-END PROJECT */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">End-to-End Implementation</span>
@@ -524,8 +524,8 @@ export default function MachineLearningSVMSections() {
           Full production-ready implementation on the Wisconsin Diagnostic Breast Cancer dataset (569 samples, 30 features) demonstrating scaling, stratified splitting, GridSearchCV tuning, decision scores, and ROC-AUC evaluation.
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
-          <div className="text-orange-400 font-bold"># Complete 10-Step Scikit-Learn SVM Master Pipeline</div>
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
+          <div className="text-[#C2410C] font-bold"># Complete 10-Step Scikit-Learn SVM Master Pipeline</div>
           <div className="text-neutral-300">
             import numpy as np, pandas as pd<br />
             from sklearn.datasets import load_breast_cancer<br />
@@ -571,9 +571,9 @@ export default function MachineLearningSVMSections() {
       </section>
 
       {/* SECTION 18: LINEARSVC VS SVC */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Engine Benchmark</span>
@@ -598,7 +598,7 @@ export default function MachineLearningSVMSections() {
               <tr>
                 <td className="p-3 font-bold text-[#111111]">Underlying C++ Solver</td>
                 <td className="p-3 font-mono">LIBSVM</td>
-                <td className="p-3 font-mono text-orange-700 font-bold">LIBLINEAR</td>
+                <td className="p-3 font-mono text-[#C2410C] font-bold">LIBLINEAR</td>
               </tr>
               <tr>
                 <td className="p-3 font-bold text-[#111111]">Computational Scaling</td>
@@ -626,9 +626,9 @@ export default function MachineLearningSVMSections() {
       </section>
 
       {/* SECTION 19: ALGORITHM COMPARISON MATRIX */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Architectural Comparison</span>
@@ -686,9 +686,9 @@ export default function MachineLearningSVMSections() {
       </section>
 
       {/* SECTION 22: INTERVIEW PREPARATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Technical Interview Q&amp;A</span>
@@ -727,7 +727,7 @@ export default function MachineLearningSVMSections() {
               a: "SVM decision functions output raw signed distances w^T x + b, not probabilities. To output calibrated probabilities, Scikit-learn runs Platt Scaling: a 5-fold cross-validated logistic regression fit on top of the SVM decision scores, which roughly quintuples the training time.",
             },
           ].map((item, idx) => (
-            <div key={idx} className="p-4 sm:p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <div key={idx} className="p-4 sm:p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <h3 className="font-bold text-[#111111] text-sm mb-2">{item.q}</h3>
               <p className="text-xs sm:text-sm text-[#555555] leading-relaxed font-sans">{item.a}</p>
             </div>
@@ -736,9 +736,9 @@ export default function MachineLearningSVMSections() {
       </section>
 
       {/* SECTION 23: MASTERY CHECKLIST */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Core Competency Audit</span>

@@ -150,8 +150,8 @@ export default function SystemDesignReliability() {
       readTime: "12 min",
       content: (
         <div className="space-y-6 text-[#111111] leading-relaxed text-sm">
-          <div className="rounded-2xl border border-orange-200 bg-orange-50/60 p-5">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-700 block mb-1">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
               Catastrophic Dependency Failure Scenario
             </span>
             <p className="text-[#111111] font-medium">
@@ -176,7 +176,7 @@ export default function SystemDesignReliability() {
 
           <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
             <h4 className="font-bold text-[#111111] mb-2 flex items-center gap-2">
-              <Compass size={16} className="text-orange-600" />
+              <Compass size={16} className="text-[#C2410C]" />
               Core Principle of Site Reliability Engineering
             </h4>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -218,7 +218,7 @@ export default function SystemDesignReliability() {
                   <td className="p-3 text-[#555555]">Candidates can load their dashboard and start an interview when requested.</td>
                 </tr>
                 <tr className="hover:bg-[#FAFAFA]">
-                  <td className="p-3 font-mono font-bold text-orange-700">Resilience</td>
+                  <td className="p-3 font-mono font-bold text-[#C2410C]">Resilience</td>
                   <td className="p-3">Recovers or maintains operating status when internal faults occur</td>
                   <td className="p-3 text-[#555555]">When an AI vendor fails, the system serves cached practice tests instead of crashing.</td>
                 </tr>
@@ -274,9 +274,9 @@ export default function SystemDesignReliability() {
               <p className="text-xs text-[#555555]">Permissible downtime per 30-day month. Single-node architecture with manual recovery.</p>
             </div>
 
-            <div className="p-4 rounded-xl border border-orange-200 bg-orange-50/50 space-y-2">
-              <span className="text-xs font-mono font-bold text-orange-700 uppercase">Three Nines (99.9%)</span>
-              <h4 className="text-xl font-extrabold text-orange-800 font-mono">43.2 mins</h4>
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] space-y-2">
+              <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Three Nines (99.9%)</span>
+              <h4 className="text-xl font-extrabold text-[#111111] font-mono">43.2 mins</h4>
               <p className="text-xs text-[#555555]">Permissible downtime per month. Multi-AZ redundant deployment with automated health checks.</p>
             </div>
 
@@ -309,7 +309,7 @@ export default function SystemDesignReliability() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-orange-600 block">1. The Indicator</span>
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C] block">1. The Indicator</span>
               <h4 className="font-bold text-[#111111] text-sm">Service Level Indicator (SLI)</h4>
               <p className="text-xs text-[#555555]">
                 A quantitative, user-centric measurement of service performance over time.
@@ -408,7 +408,7 @@ export default function SystemDesignReliability() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-orange-600 block">Signal 1: Metrics</span>
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C] block">Signal 1: Metrics</span>
               <h4 className="font-bold text-[#111111] text-sm">Numeric Aggregations</h4>
               <p className="text-xs text-[#555555]">
                 Time-series numeric measurements (counters, gauges, histograms) recorded at fixed intervals.
@@ -459,7 +459,7 @@ export default function SystemDesignReliability() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-1.5">
-              <span className="text-xs font-mono font-bold text-orange-600 block">1. Latency</span>
+              <span className="text-xs font-mono font-bold text-[#C2410C] block">1. Latency</span>
               <p className="text-xs text-[#555555]">
                 The time it takes to service a request. Crucially, distinguish the latency of successful requests from failed requests (fast 500 errors can deceptively mask real latency spikes). Always track p50, p95, and p99 percentiles.
               </p>
@@ -551,7 +551,7 @@ export default function SystemDesignReliability() {
             {"Sleep = random(0, min(MaxDelay, InitialDelay * 2^attempt))"}
           </div>
 
-          <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-4">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
             <span className="text-xs font-bold text-[#111111] block">Interactive Backoff &amp; Jitter Simulator:</span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
@@ -563,7 +563,7 @@ export default function SystemDesignReliability() {
                   step="50"
                   value={simInitialDelayMs}
                   onChange={(e) => setSimInitialDelayMs(Number(e.target.value))}
-                  className="w-full accent-orange-600 cursor-pointer"
+                  className="w-full accent-[#111111] cursor-pointer"
                 />
               </div>
               <div>
@@ -606,7 +606,7 @@ export default function SystemDesignReliability() {
                     <tr key={att.attempt}>
                       <td className="p-2.5 font-bold text-[#111111]">Retry #{att.attempt}</td>
                       <td className="p-2.5 text-[#6B6B6B]">{att.nominalDelayMs} ms</td>
-                      <td className="p-2.5 font-bold text-orange-600">{att.actualDelayMs} ms</td>
+                      <td className="p-2.5 font-bold text-[#C2410C]">{att.actualDelayMs} ms</td>
                     </tr>
                   ))}
                 </tbody>
@@ -702,7 +702,7 @@ export default function SystemDesignReliability() {
                   <tr className="bg-[#F4F4F5] text-[#555555] font-bold border-b border-[#E5E5E5]">
                     <th className="p-2.5">Feature</th>
                     <th className="p-2.5">Normal Mode</th>
-                    <th className="p-2.5 text-orange-700">Degraded Fallback Mode</th>
+                    <th className="p-2.5 text-[#C2410C]">Degraded Fallback Mode</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E5E5E5] text-[11px]">
@@ -746,7 +746,7 @@ export default function SystemDesignReliability() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white space-y-2">
-              <span className="text-xs font-mono font-bold uppercase text-orange-600 block">Probe 1</span>
+              <span className="text-xs font-mono font-bold uppercase text-[#C2410C] block">Probe 1</span>
               <h4 className="font-bold text-[#111111] text-sm">Liveness Probe</h4>
               <p className="text-xs text-[#555555]">
                 &quot;Is the process deadlocked or zombie?&quot; If this fails, the container engine kills and restarts the container.
@@ -792,7 +792,7 @@ export default function SystemDesignReliability() {
             Reliability is maintained through operational discipline during and after production incidents:
           </p>
 
-          <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] space-y-3">
+          <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] space-y-3">
             <h4 className="font-bold text-[#111111] text-sm">The 6-Step Incident Response Lifecycle</h4>
             <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center text-xs font-mono">
               <div className="p-2 rounded-lg bg-white border border-[#E5E5E5]">
@@ -860,7 +860,7 @@ return (
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#6B6B6B] mb-2">
             <span>System Design Masterclass</span>
             <span>&bull;</span>
-            <span className="text-orange-600 font-bold">Module 17</span>
+            <span className="text-[#C2410C] font-bold">Module 17</span>
             <span>&bull;</span>
             <span>Advanced Reliability Engineering &bull; Weeks 33–34</span>
           </div>
@@ -877,10 +877,10 @@ return (
 
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-white text-xs font-mono font-bold text-[#555555] shadow-2xs">
-                <Clock size={13} className="text-orange-600" />
+                <Clock size={13} className="text-[#C2410C]" />
                 35–45 study hrs
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-orange-200 bg-orange-50 text-xs font-mono font-bold text-orange-800 shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] text-xs font-mono font-bold text-[#555555] shadow-2xs">
                 <ShieldCheck size={13} />
                 SLO &bull; Traces &bull; Resilience
               </span>
@@ -907,11 +907,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? "bg-[#111111] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:text-[#111111] hover:bg-[#F4F4F5]"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-orange-400" : "text-[#6B6B6B]"} />
+                <Icon size={14} className={isActive ? "text-[#C2410C]" : "text-[#6B6B6B]"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -926,13 +926,13 @@ return (
             {/* Left Sidebar: Week & Lesson Selector */}
             <div className="lg:col-span-4 space-y-4">
               {/* Week Toggle */}
-              <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl border border-[#E5E5E5] bg-white">
+              <div className="grid grid-cols-2 gap-2 p-1.5 rounded-xl border border-[#E5E5E5] bg-white">
                 <button
                   type="button"
                   onClick={() => setActiveWeek(1)}
                   className={`py-2 px-3 rounded-xl text-xs font-bold text-center transition cursor-pointer ${
                     activeWeek === 1
-                      ? "bg-[#111111] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "text-[#555555] hover:text-[#111111]"
                   }`}
                 >
@@ -943,7 +943,7 @@ return (
                   onClick={() => setActiveWeek(2)}
                   className={`py-2 px-3 rounded-xl text-xs font-bold text-center transition cursor-pointer ${
                     activeWeek === 2
-                      ? "bg-[#111111] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "text-[#555555] hover:text-[#111111]"
                   }`}
                 >
@@ -952,7 +952,7 @@ return (
               </div>
 
               {/* Lesson List */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-3 space-y-1">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-3 space-y-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] px-2 block mb-1">
                   {activeWeek === 1 ? "Week 33 Curriculum (7 Lessons)" : "Week 34 Curriculum (7 Lessons)"}
                 </span>
@@ -968,14 +968,14 @@ return (
                         onClick={() => setActiveLesson(id)}
                         className={`w-full text-left p-2.5 rounded-xl text-xs transition flex items-center justify-between cursor-pointer ${
                           isSelected
-                            ? "bg-orange-50 border border-orange-200 font-bold text-orange-950"
+                            ? "bg-[#F4F4F5] border border-[#E5E5E5] font-bold text-[#111111]"
                             : "text-[#555555] hover:bg-[#FAFAFA]"
                         }`}
                       >
                         <div className="flex items-center gap-2 truncate">
                           <span
                             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                              isSelected ? "bg-orange-600" : "bg-[#D4D4D8]"
+                              isSelected ? "bg-[#111111]" : "bg-[#D4D4D8]"
                             }`}
                           />
                           <span className="truncate">{data.title}</span>
@@ -989,9 +989,9 @@ return (
               </div>
 
               {/* Quick Stat Card */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs space-y-2">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs space-y-2">
                 <span className="font-bold text-[#111111] block flex items-center gap-1.5">
-                  <ShieldAlert size={14} className="text-orange-600" />
+                  <ShieldAlert size={14} className="text-[#C2410C]" />
                   Key Takeaway
                 </span>
                 <p className="text-[#555555] text-[11px] leading-relaxed">
@@ -1002,10 +1002,10 @@ return (
 
             {/* Right Main Panel: Lesson Content */}
             <div className="lg:col-span-8">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
                 <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4 mb-6">
                   <div>
-                    <span className="text-[10px] font-mono uppercase font-bold text-orange-600 tracking-wider">
+                    <span className="text-[10px] font-mono uppercase font-bold text-[#C2410C] tracking-wider">
                       Module 17 &bull; Lesson {activeLesson}
                     </span>
                     <h2 className="text-xl font-bold text-[#111111] mt-1">
@@ -1053,7 +1053,7 @@ return (
                               setActiveLesson(nextKey);
                               setActiveWeek(lessons[nextKey].week);
                             }}
-                            className="flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-800 transition cursor-pointer"
+                            className="flex items-center gap-1.5 text-xs font-bold text-[#C2410C] hover:text-[#111111] transition cursor-pointer"
                           >
                             <span>Next: {nextKey}</span>
                             <ArrowRight size={13} />
@@ -1074,9 +1074,9 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* SIMULATOR 1: CIRCUIT BREAKER STATE MACHINE */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
                   Interactive Simulator 1
                 </span>
                 <h3 className="font-extrabold text-[#111111] text-base">
@@ -1087,9 +1087,9 @@ return (
             </div>
 
             {/* SIMULATOR 2: DISTRIBUTED TRACE WATERFALL */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
                   Interactive Simulator 2
                 </span>
                 <h3 className="font-extrabold text-[#111111] text-base">
@@ -1100,9 +1100,9 @@ return (
             </div>
 
             {/* SIMULATOR 3: ERROR BUDGET SLA CALCULATOR */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
                   Interactive Simulator 3
                 </span>
                 <h3 className="font-extrabold text-[#111111] text-base">
@@ -1119,7 +1119,7 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "qa" && (
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/60 mb-2">
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] mb-2">
               <h3 className="font-bold text-[#111111] text-sm">
                 15 Senior System Design Interview Questions &amp; Architectural Answers
               </h3>
@@ -1232,9 +1232,9 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assignments" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-xl border border-[#E5E5E5] bg-white space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase text-orange-600">Assignment 1 &bull; SLO Design</span>
+                <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C]">Assignment 1 &bull; SLO Design</span>
                 <span className="text-xs font-mono font-bold text-[#6B6B6B]">2–3 hours</span>
               </div>
               <h3 className="font-bold text-[#111111] text-sm">Define Reliability Objectives for PrepSpaces</h3>
@@ -1251,7 +1251,7 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-xl border border-[#E5E5E5] bg-white space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase text-[#111111]">Assignment 2 &bull; Observability</span>
                 <span className="text-xs font-mono font-bold text-[#6B6B6B]">3–4 hours</span>
@@ -1270,7 +1270,7 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-xl border border-[#E5E5E5] bg-white space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase text-emerald-600">Assignment 3 &bull; Resilience</span>
                 <span className="text-xs font-mono font-bold text-[#6B6B6B]">3–4 hours</span>
@@ -1289,7 +1289,7 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs">
+            <div className="p-5 rounded-xl border border-[#E5E5E5] bg-white space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C]">Assignment 4 &bull; Degradation</span>
                 <span className="text-xs font-mono font-bold text-[#6B6B6B]">3–4 hours</span>
@@ -1308,7 +1308,7 @@ return (
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3 shadow-xs md:col-span-2">
+            <div className="p-5 rounded-xl border border-[#E5E5E5] bg-white space-y-3 md:col-span-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase text-[#555555]">Assignment 5 &bull; Incident Management</span>
                 <span className="text-xs font-mono font-bold text-[#6B6B6B]">4–5 hours</span>
@@ -1333,10 +1333,10 @@ return (
         {/* TAB 5: KNOWLEDGE CHECK (QUIZ)                                      */}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assessment" && (
-          <div className="max-w-3xl mx-auto rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+          <div className="max-w-3xl mx-auto rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
             <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4 mb-6">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
                   Self-Assessment Assessment
                 </span>
                 <h3 className="font-extrabold text-[#111111] text-lg">
@@ -1348,7 +1348,7 @@ return (
                   <span className="text-xs font-mono font-bold block text-[#6B6B6B]">Score</span>
                   <span
                     className={`text-xl font-extrabold font-mono ${
-                      calculateScore() >= 5 ? "text-emerald-600" : "text-orange-600"
+                      calculateScore() >= 5 ? "text-emerald-600" : "text-[#C2410C]"
                     }`}
                   >
                     {calculateScore()} / {quizQuestions.length}
@@ -1378,7 +1378,7 @@ return (
                             btnStyle = "border-[#E5E5E5] bg-white text-neutral-400 opacity-60";
                           }
                         } else if (selectedOpt === idx) {
-                          btnStyle = "border-orange-500 bg-orange-50 text-orange-950 font-bold ring-1 ring-orange-500";
+                          btnStyle = "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold ring-1 ring-[#111111]/15";
                         }
 
                         return (
@@ -1417,7 +1417,7 @@ return (
                   type="button"
                   onClick={() => setQuizSubmitted(true)}
                   disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                  className="w-full py-3 rounded-xl bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-xs"
+                  className="w-full py-3 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   Submit &amp; Check Answers
                 </button>
@@ -1483,19 +1483,19 @@ return (
                   href={paper.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-5 rounded-2xl border border-[#E5E5E5] bg-white hover:border-orange-400 hover:shadow-xs transition group flex flex-col justify-between"
+                  className="p-5 rounded-xl border border-[#E5E5E5] bg-white hover:border-[#E5E5E5] transition group flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between text-[10px] font-mono text-[#6B6B6B] mb-2">
-                      <span className="font-bold text-orange-600">Resource {paper.id}</span>
+                      <span className="font-bold text-[#C2410C]">Resource {paper.id}</span>
                       <span>{paper.source}</span>
                     </div>
-                    <h4 className="font-bold text-sm text-[#111111] group-hover:text-orange-600 transition">
+                    <h4 className="font-bold text-sm text-[#111111] group-hover:text-[#C2410C] transition">
                       {paper.title}
                     </h4>
                     <p className="text-xs text-[#555555] mt-2 leading-relaxed">{paper.focus}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-orange-600">
+                  <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-[#C2410C]">
                     <span>Read Guide</span>
                     <ExternalLink size={13} />
                   </div>
@@ -1504,9 +1504,9 @@ return (
             </div>
 
             {/* What Comes Next Banner */}
-            <div className="mt-8 rounded-2xl border border-orange-200 bg-orange-50/70 p-5 flex items-center justify-between flex-wrap gap-4">
+            <div className="mt-8 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5 flex items-center justify-between flex-wrap gap-4">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
                   Masterclass Milestone &bull; Module 17 Complete
                 </span>
                 <span className="text-sm font-bold text-[#111111] block mt-0.5">
@@ -1520,7 +1520,7 @@ return (
                 <button
                   type="button"
                   onClick={() => navigate("/learning/system-design/multi-region")}
-                  className="flex items-center gap-1.5 rounded-xl border border-orange-300 bg-white px-3.5 py-2 text-xs font-bold text-orange-700 hover:bg-orange-50 transition cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-2 text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                 >
                   <ArrowLeft size={14} />
                   <span>Back to Module 16 (Multi-Region &amp; DR)</span>
@@ -1528,7 +1528,7 @@ return (
                 <button
                   type="button"
                   onClick={() => navigate("/learning/system-design/security")}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-white hover:bg-[#C2410C] transition cursor-pointer"
                 >
                   <span>Advance to Module 18 (Security &amp; Multi-Tenancy)</span>
                   <ArrowRight size={14} />

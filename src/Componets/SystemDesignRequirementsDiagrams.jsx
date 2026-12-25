@@ -69,7 +69,7 @@ export function RequirementsProcessDiagram() {
   const current = stages[activeStage];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -91,30 +91,30 @@ export function RequirementsProcessDiagram() {
             onClick={() => setActiveStage(idx)}
             className={`shrink-0 rounded-xl px-3 py-2 text-left border transition cursor-pointer ${
               activeStage === idx
-                ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold shadow-xs"
-                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-orange-200"
+                ? "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold"
+                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-[#D4D4D8]"
             }`}
           >
-            <span className="block font-mono text-[10px] text-orange-600">Stage {st.num}</span>
+            <span className="block font-mono text-[10px] text-[#C2410C]">Stage {st.num}</span>
             <span className="block text-xs font-bold whitespace-nowrap">{st.title}</span>
           </button>
         ))}
       </div>
 
       {/* Detailed Stage Card */}
-      <div className="rounded-2xl border border-orange-200 bg-orange-50/60 p-4 sm:p-5">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3 mb-2">
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-orange-700">
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
             Stage {current.num}: {current.title}
           </span>
-          <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-white border border-orange-200 text-orange-950">
+          <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-white border border-[#E5E5E5] text-[#111111]">
             Activity: {current.activity}
           </span>
         </div>
         <p className="text-xs sm:text-sm text-[#111111] font-medium mb-3">{current.desc}</p>
 
         <div className="grid gap-3 sm:grid-cols-2 text-xs">
-          <div className="rounded-xl bg-white border border-orange-100 p-3">
+          <div className="rounded-xl bg-white border border-[#E5E5E5] p-3">
             <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-400 block mb-1">
               Core Architectural Investigation
             </span>
@@ -184,7 +184,7 @@ export function StakeholderDiscoveryDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -206,7 +206,7 @@ export function StakeholderDiscoveryDiagram() {
             className={`p-2.5 rounded-xl border text-center transition cursor-pointer ${
               activePath === idx
                 ? `${p.color} font-bold shadow-xs scale-[1.02]`
-                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-orange-200"
+                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-[#D4D4D8]"
             }`}
           >
             <span className="block text-xs truncate">{p.name}</span>
@@ -214,7 +214,7 @@ export function StakeholderDiscoveryDiagram() {
         ))}
       </div>
 
-      <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs">
         <div className="flex items-center gap-2 mb-2">
           <span className={`h-2.5 w-2.5 rounded-full ${paths[activePath].accent}`} />
           <h5 className="font-bold text-sm text-[#111111]">{paths[activePath].name} Investigation</h5>
@@ -227,8 +227,8 @@ export function StakeholderDiscoveryDiagram() {
             "{paths[activePath].question}"
           </p>
         </div>
-        <div className="rounded-xl bg-orange-50/70 border border-orange-200 p-3 text-[#111111]">
-          <span className="font-mono text-[10px] text-orange-700 font-bold block uppercase mb-1">
+        <div className="rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] p-3 text-[#111111]">
+          <span className="font-mono text-[10px] text-[#C2410C] font-bold block uppercase mb-1">
             Real Learning Platform Architecture Example
           </span>
           <p className="leading-relaxed">{paths[activePath].example}</p>
@@ -292,7 +292,7 @@ export function RequirementsClassificationDiagram() {
   const current = categories[selectedCategory];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -316,7 +316,7 @@ export function RequirementsClassificationDiagram() {
               onClick={() => setSelectedCategory(key)}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
                 selectedCategory === key
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -326,7 +326,7 @@ export function RequirementsClassificationDiagram() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5 text-xs">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5 text-xs">
         <div className="mb-3">
           <h5 className="font-bold text-sm sm:text-base text-[#111111]">{current.title}</h5>
           <span className="text-[#6B6B6B] font-medium">{current.subtitle}</span>
@@ -393,7 +393,7 @@ export function RequirementsTraceabilityDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -419,8 +419,8 @@ export function RequirementsTraceabilityDiagram() {
           </thead>
           <tbody className="divide-y divide-[#E5E5E5]">
             {rtmData.map((row, idx) => (
-              <tr key={idx} className="hover:bg-orange-50/40 transition">
-                <td className="p-3 font-mono font-bold text-orange-600">{row.id}</td>
+              <tr key={idx} className="hover:bg-[#F4F4F5] transition">
+                <td className="p-3 font-mono font-bold text-[#C2410C]">{row.id}</td>
                 <td className="p-3 font-medium text-[#111111]">{row.req}</td>
                 <td className="p-3 text-[#555555] font-mono text-[11px]">{row.design}</td>
                 <td className="p-3 text-[#555555]">{row.verification}</td>
@@ -467,7 +467,7 @@ export function ChangeManagementWorkflowDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -488,21 +488,21 @@ export function ChangeManagementWorkflowDiagram() {
             onClick={() => setSelectedStep(idx)}
             className={`shrink-0 rounded-xl px-3 py-2 text-left border transition cursor-pointer ${
               selectedStep === idx
-                ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold shadow-xs"
-                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-orange-200"
+                ? "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold"
+                : "border-[#E5E5E5] bg-[#faf8f4] text-[#555555] hover:border-[#D4D4D8]"
             }`}
           >
-            <span className="block font-mono text-[10px] text-orange-600">Step {st.num}</span>
+            <span className="block font-mono text-[10px] text-[#C2410C]">Step {st.num}</span>
             <span className="block text-xs font-bold whitespace-nowrap">{st.name}</span>
           </button>
         ))}
       </div>
 
-      <div className="rounded-2xl border border-orange-200 bg-orange-50/70 p-4 text-xs">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-orange-700 block mb-1">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 text-xs">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
           Step {steps[selectedStep].num}: {steps[selectedStep].name}
         </span>
-        <div className="rounded-xl bg-white border border-orange-200/80 p-3 mt-2">
+        <div className="rounded-xl bg-white border border-[#E5E5E5] p-3 mt-2">
           <span className="font-bold text-[#111111] block mb-1">Real Learning Platform Case Example:</span>
           <p className="text-[#555555] leading-relaxed font-mono text-xs">
             {steps[selectedStep].action}
@@ -553,7 +553,7 @@ export function WorkloadProfileDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -597,7 +597,7 @@ export function WorkloadProfileDiagram() {
             <div>
               <div className="flex justify-between items-center mb-1">
                 <span className="font-bold text-[#111111]">{j.name}</span>
-                <span className="font-mono font-bold text-orange-600">{j.peakRps} RPS</span>
+                <span className="font-mono font-bold text-[#C2410C]">{j.peakRps} RPS</span>
               </div>
               <p className="text-[#555555] text-[11px] leading-relaxed mb-2">{j.dominant}</p>
             </div>
@@ -629,7 +629,7 @@ export function WorkedCapacityModelDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -650,7 +650,7 @@ export function WorkedCapacityModelDiagram() {
             <div>
               <div className="flex justify-between items-center text-[10px] text-neutral-400 font-mono font-bold mb-1">
                 <span>STEP {st.num}</span>
-                <span className="text-orange-600 font-bold">{st.title}</span>
+                <span className="text-[#C2410C] font-bold">{st.title}</span>
               </div>
               <span className="text-sm font-black text-[#111111] font-mono block mb-1">{st.val}</span>
             </div>
@@ -704,7 +704,7 @@ export function LoadTestingLifecycleDiagram() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -720,7 +720,7 @@ export function LoadTestingLifecycleDiagram() {
             type="button"
             onClick={() => setActiveCycle("types")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              activeCycle === "types" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              activeCycle === "types" ? "bg-white text-[#111111]" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             5 Test Methodologies
@@ -729,7 +729,7 @@ export function LoadTestingLifecycleDiagram() {
             type="button"
             onClick={() => setActiveCycle("phases")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-              activeCycle === "phases" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              activeCycle === "phases" ? "bg-white text-[#111111]" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Verification Workflow
@@ -756,14 +756,14 @@ export function LoadTestingLifecycleDiagram() {
         <div className="rounded-xl bg-[#faf8f4] border border-[#E5E5E5] p-4 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 text-center font-mono">
             <span className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E5E5]">1. Define Scenarios</span>
-            <span className="text-orange-500 font-bold">→</span>
+            <span className="text-[#C2410C] font-bold">→</span>
             <span className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E5E5]">2. Generate Traffic</span>
-            <span className="text-orange-500 font-bold">→</span>
+            <span className="text-[#C2410C] font-bold">→</span>
             <span className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E5E5]">3. Profile Bottlenecks</span>
-            <span className="text-orange-500 font-bold">→</span>
+            <span className="text-[#C2410C] font-bold">→</span>
             <span className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E5E5]">4. Retest at Peak</span>
-            <span className="text-orange-500 font-bold">→</span>
-            <span className="px-2.5 py-1.5 rounded-lg bg-orange-100 text-orange-950 font-bold border border-orange-300">
+            <span className="text-[#C2410C] font-bold">→</span>
+            <span className="px-2.5 py-1.5 rounded-lg bg-[#F4F4F5] text-[#111111] font-bold border border-[#E5E5E5]">
               5. Baseline Capacity
             </span>
           </div>

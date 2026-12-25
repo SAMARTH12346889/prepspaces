@@ -220,12 +220,12 @@ public Sort createSort(String sortBy, String direction) {
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       <ModuleNav track="backend-engineering" currentModuleId="api-security" />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
-              <Server size={12} className="text-orange-600" />
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <Server size={12} className="text-[#C2410C]" />
               Backend Engineering Track &bull; Module 09
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono text-emerald-700 font-bold">
@@ -245,7 +245,7 @@ public Sort createSort(String sortBy, String direction) {
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -257,7 +257,7 @@ public Sort createSort(String sortBy, String direction) {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -276,7 +276,7 @@ public Sort createSort(String sortBy, String direction) {
                 onClick={() => setActiveWorkbenchTab("owasp")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "owasp"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -286,7 +286,7 @@ public Sort createSort(String sortBy, String direction) {
                 onClick={() => setActiveWorkbenchTab("vulnfix")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "vulnfix"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -296,7 +296,7 @@ public Sort createSort(String sortBy, String direction) {
                 onClick={() => setActiveWorkbenchTab("hardening")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "hardening"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -306,7 +306,7 @@ public Sort createSort(String sortBy, String direction) {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -315,7 +315,7 @@ public Sort createSort(String sortBy, String direction) {
             </div>
 
             {activeWorkbenchTab === "owasp" && (
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   {OWASP_RISKS.map((r) => (
                     <button
@@ -323,19 +323,19 @@ public Sort createSort(String sortBy, String direction) {
                       onClick={() => setSelectedRisk(r)}
                       className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                         selectedRisk.id === r.id
-                          ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold"
+                          ? "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold"
                           : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555]"
                       }`}
                     >
-                      <div className="text-[11px] font-mono text-orange-700">{r.stride}</div>
+                      <div className="text-[11px] font-mono text-[#C2410C]">{r.stride}</div>
                       <div className="text-xs font-bold mt-1">{r.title}</div>
                     </button>
                   ))}
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
                   <div className="flex items-center gap-2 text-sm font-bold text-[#111111]">
-                    <ShieldAlert size={16} className="text-orange-600" />
+                    <ShieldAlert size={16} className="text-[#C2410C]" />
                     <span>{selectedRisk.title}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-rose-900 bg-rose-50 border border-rose-200 p-3 rounded-xl">
@@ -349,7 +349,7 @@ public Sort createSort(String sortBy, String direction) {
             )}
 
             {activeWorkbenchTab === "vulnfix" && (
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                 <div className="flex gap-2">
                   <button
                     onClick={() => setCodeMode("vulnerable")}
@@ -369,7 +369,7 @@ public Sort createSort(String sortBy, String direction) {
                   </button>
                 </div>
 
-                <pre className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
+                <pre className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
                   {codeMode === "vulnerable"
                     ? `// VULNERABLE: No ownership check, raw SQL concat, entity binding
 @GetMapping("/students/{id}/progress")
@@ -394,10 +394,10 @@ public UserResponse updateProfile(@Valid @RequestBody UpdateProfileRequest req,
             )}
 
             {activeWorkbenchTab === "hardening" && (
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                       Spring Security Hardening
                     </span>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
@@ -407,24 +407,24 @@ public UserResponse updateProfile(@Valid @RequestBody UpdateProfileRequest req,
 
                   <button
                     onClick={handleCopyHardening}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-[#262626] text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-[#262626] text-xs font-semibold cursor-pointer transition-all"
                   >
                     {copiedHardening ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                     <span>{copiedHardening ? "Copied!" : "Copy Snippet"}</span>
                   </button>
                 </div>
 
-                <pre className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed border border-[#111111]">
+                <pre className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed border border-[#111111]">
                   {hardeningSnippet}
                 </pre>
               </div>
             )}
 
             {activeWorkbenchTab === "quiz" && (
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                       Module 09 Knowledge Assessment
                     </span>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
@@ -434,13 +434,13 @@ public UserResponse updateProfile(@Valid @RequestBody UpdateProfileRequest req,
 
                   <div className="flex items-center gap-3">
                     {showResults && (
-                      <div className="px-4 py-1.5 rounded-full bg-orange-100 text-orange-800 text-xs font-bold font-mono">
+                      <div className="px-4 py-1.5 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold font-mono">
                         Score: {score} / {quizQuestions.length} ({Math.round((score / quizQuestions.length) * 100)}%)
                       </div>
                     )}
                     <button
                       onClick={() => setShowResults(!showResults)}
-                      className="px-4 py-2 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                      className="px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-[#111111] text-xs font-semibold cursor-pointer transition-all"
                     >
                       {showResults ? "Hide Explanations" : "Check Answers"}
                     </button>
@@ -453,7 +453,7 @@ public UserResponse updateProfile(@Valid @RequestBody UpdateProfileRequest req,
                     const isCorrect = selected === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 space-y-3">
+                      <div key={q.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/40 space-y-3">
                         <div className="font-bold text-[#111111] text-sm">{q.question}</div>
                         <div className="space-y-2">
                           {q.options.map((opt, oIdx) => {
@@ -467,7 +467,7 @@ public UserResponse updateProfile(@Valid @RequestBody UpdateProfileRequest req,
                                 btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
                               }
                             } else if (isChosen) {
-                              btnStyle = "border-[#FF6B2C] bg-orange-50 text-orange-950 font-semibold";
+                              btnStyle = "border-[#FF6B2C] bg-[#F4F4F5] text-[#111111] font-semibold";
                             }
 
                             return (
@@ -497,7 +497,7 @@ public UserResponse updateProfile(@Valid @RequestBody UpdateProfileRequest req,
         )}
 
         {/* Bottom Nav */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/backend-engineering/testing-quality")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -508,7 +508,7 @@ public UserResponse updateProfile(@Valid @RequestBody UpdateProfileRequest req,
 
           <button
             onClick={() => navigate("/learning/backend-engineering/production-observability")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer"
           >
             <span>Next: Module 10 &mdash; Production Backend, Deployment and Observability</span>
             <ArrowRight size={16} />

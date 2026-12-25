@@ -247,9 +247,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 right-12 w-[600px] h-[600px] bg-amber-500/[0.04] rounded-full blur-[160px]" />
-        <div className="absolute bottom-10 left-10 w-[550px] h-[550px] bg-orange-500/[0.03] rounded-full blur-[150px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:px-8">
@@ -260,12 +257,11 @@ return (
         />
 
         {/* HERO BANNER */}
-        <div className="mb-8 overflow-hidden rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white shadow-2xl md:p-9 relative">
-          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
+        <div className="mb-8 overflow-hidden rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white md:p-9 relative">
 
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between relative z-10">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/30 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF6B2C] mb-3">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF6B2C] mb-3">
                 <Database size={13} />
                 <span>From SQL Tables to Globally Distributed Databases</span>
               </div>
@@ -280,14 +276,14 @@ return (
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="rounded-2xl border border-[#111111] bg-[#111111]/90 p-4 text-center">
+              <div className="rounded-xl border border-[#111111] bg-[#111111]/90 p-4 text-center">
                 <div className="font-mono text-2xl font-extrabold text-[#FF6B2C]">CMU 15-445</div>
                 <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider mt-0.5">
                   Systems Theory Core
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#111111] bg-[#111111]/90 p-4 text-center">
+              <div className="rounded-xl border border-[#111111] bg-[#111111]/90 p-4 text-center">
                 <div className="font-mono text-2xl font-extrabold text-amber-400">12 Topics</div>
                 <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider mt-0.5">
                   Databases Track
@@ -310,10 +306,10 @@ return (
                   setSelectedTopic(index);
                   window.scrollTo({ top: 300, behavior: "smooth" });
                 }}
-                className={`flex shrink-0 items-center gap-2 rounded-2xl border px-3.5 py-2 text-xs font-bold transition shadow-xs ${
+                className={`flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
                   isSelected
-                    ? "border-[#FF6B2C] bg-[#FF6B2C] text-white shadow-md shadow-orange-500/20"
-                    : "border-[#E5E5E5] bg-white text-[#555555] hover:border-orange-300 hover:bg-orange-50/50"
+                    ? "border-[#111111] bg-[#111111] text-white"
+                    : "border-[#E5E5E5] bg-white text-[#555555] hover:border-[#D4D4D8] hover:bg-[#F4F4F5]"
                 }`}
               >
                 <Icon size={14} className={isSelected ? "text-white" : "text-[#6B6B6B]"} />
@@ -328,14 +324,14 @@ return (
           {/* LEFT 8 COLS: DEEP DIVE CONTENT */}
           <div className="lg:col-span-8 flex flex-col gap-6">
             {/* TOPIC HEADER CARD */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm md:p-8">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-[#FF6B2C]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4F4F5] text-[#FF6B2C]">
                     <CurrentIcon size={22} />
                   </div>
                   <div>
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-orange-600">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
                       Topic {topicNumber} • {currentTopic.category}
                     </span>
                     <h2 className="text-xl md:text-2xl font-bold text-[#111111]">
@@ -347,7 +343,7 @@ return (
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={previousTopic}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition"
                     title="Previous Topic"
                   >
                     <ArrowLeft size={14} />
@@ -357,7 +353,7 @@ return (
                   </span>
                   <button
                     onClick={nextTopic}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition"
                     title="Next Topic"
                   >
                     <ArrowRight size={14} />
@@ -366,8 +362,8 @@ return (
               </div>
 
               {/* SUMMARY BOX */}
-              <div className="rounded-2xl border border-orange-200 bg-orange-50/60 p-4 mb-6 text-xs md:text-sm leading-relaxed text-[#111111] font-medium">
-                <span className="font-bold text-orange-900 block mb-1">Architecture Summary:</span>
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 mb-6 text-xs md:text-sm leading-relaxed text-[#111111] font-medium">
+                <span className="font-bold text-[#111111] block mb-1">Architecture Summary:</span>
                 {currentTopic.summary}
               </div>
 
@@ -379,7 +375,7 @@ return (
               </div>
 
               {/* ARCHITECTURE DIAGRAM / VISUALIZATION CONTAINER */}
-              <div className="mt-8 rounded-2xl border border-[#E5E5E5] bg-[#111111] p-5 text-white shadow-inner">
+              <div className="mt-8 rounded-xl border border-[#E5E5E5] bg-[#111111] p-5 text-white">
                 <div className="flex items-center justify-between border-b border-[#111111] pb-3 mb-4">
                   <div className="flex items-center gap-2">
                     <Workflow size={15} className="text-[#FF6B2C]" />
@@ -387,7 +383,7 @@ return (
                       System Diagram: {currentTopic.shortTitle}
                     </span>
                   </div>
-                  <span className="rounded-full bg-orange-500/20 border border-orange-500/40 px-2.5 py-0.5 font-mono text-[10px] text-orange-300">
+                  <span className="rounded-full bg-[#111111] border border-[#111111] px-2.5 py-0.5 font-mono text-[10px] text-[#6B6B6B]">
                     CMU 15-445 Architecture
                   </span>
                 </div>
@@ -405,8 +401,8 @@ return (
                       </div>
                     </div>
                     <div className="text-center text-[#6B6B6B]">↓↓ Query Optimizer & Storage Manager Translation ↓↓</div>
-                    <div className="rounded-xl border border-orange-500/40 bg-orange-950/30 p-3">
-                      <div className="text-orange-400 font-bold mb-1">PHYSICAL VIEW (DBMS Engine Underneath)</div>
+                    <div className="rounded-xl border border-[#111111] bg-[#111111] p-3">
+                      <div className="text-[#C2410C] font-bold mb-1">PHYSICAL VIEW (DBMS Engine Underneath)</div>
                       <div className="text-neutral-300 text-[11px]">
                         Hash Join (Cost 142.1) → Bitmap Index Scan (users_country_idx) → Buffer Pool (Hit Ratio 99.4%) → WAL fsync
                       </div>
@@ -421,14 +417,14 @@ return (
                   <div className="space-y-2 font-mono text-xs">
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-2 text-center text-[11px]">
                       <div className="rounded-lg bg-[#262626] p-2 border border-[#3F3F46]">
-                        <span className="text-orange-400 font-bold">1. SQL Parser</span>
+                        <span className="text-[#C2410C] font-bold">1. SQL Parser</span>
                         <div className="text-[10px] text-neutral-400">AST Tree & Syntax</div>
                       </div>
                       <div className="rounded-lg bg-[#262626] p-2 border border-[#3F3F46]">
                         <span className="text-amber-400 font-bold">2. Rewriter</span>
                         <div className="text-[10px] text-neutral-400">Views & Rules</div>
                       </div>
-                      <div className="rounded-lg bg-[#262626] p-2 border border-orange-500/40">
+                      <div className="rounded-lg bg-[#262626] p-2 border border-[#111111]">
                         <span className="text-emerald-400 font-bold">3. Cost Optimizer</span>
                         <div className="text-[10px] text-neutral-400">Stats & Join Orders</div>
                       </div>
@@ -438,7 +434,7 @@ return (
                       </div>
                     </div>
                     <div className="rounded-xl bg-black/60 p-3 border border-[#111111] text-[10px] text-neutral-300">
-                      <span className="text-orange-400 font-bold">EXPLAIN Output Sample:</span><br/>
+                      <span className="text-[#C2410C] font-bold">EXPLAIN Output Sample:</span><br/>
                       Hash Join (cost=21.50..78.90 rows=45 width=32)<br/>
                       &nbsp;&nbsp;Hash Cond: (orders.user_id = users.id)<br/>
                       &nbsp;&nbsp;→ Index Scan using orders_created_idx on orders (cost=0.29..45.10)<br/>
@@ -459,7 +455,7 @@ return (
                         </div>
                       </div>
                       <div className="rounded-xl border border-[#3F3F46] bg-[#262626] p-3">
-                        <div className="text-orange-400 font-bold mb-1">WAL (Write-Ahead Log):</div>
+                        <div className="text-[#C2410C] font-bold mb-1">WAL (Write-Ahead Log):</div>
                         <div className="text-neutral-300">Sequential Append Stream</div>
                         <div className="text-neutral-400 text-[10px] mt-1">
                           Log record fsynced to disk BEFORE transaction commit succeeds. Enables instant crash recovery.
@@ -486,7 +482,7 @@ return (
                     </div>
                     <div className="grid grid-cols-2 gap-2 text-[10px]">
                       <div className="rounded-lg bg-[#262626] p-2 border border-[#3F3F46]">
-                        <span className="text-orange-400 font-bold">Composite (customer_id, created_at):</span><br/>
+                        <span className="text-[#C2410C] font-bold">Composite (customer_id, created_at):</span><br/>
                         Accelerates: WHERE customer_id = 123 AND created_at {'>'} '2026-01-01'
                       </div>
                       <div className="rounded-lg bg-[#262626] p-2 border border-[#3F3F46]">
@@ -518,7 +514,7 @@ return (
                           <td className="text-red-400 font-bold">Allowed</td>
                         </tr>
                         <tr>
-                          <td className="py-1.5 text-orange-400 font-bold">Read Committed (Default)</td>
+                          <td className="py-1.5 text-[#C2410C] font-bold">Read Committed (Default)</td>
                           <td className="text-emerald-400">Prevented</td>
                           <td className="text-red-400 font-bold">Allowed</td>
                           <td className="text-red-400 font-bold">Allowed</td>
@@ -546,7 +542,7 @@ return (
                 {currentTopic.diagramType === "mvcc-snapshot-tuples" && (
                   <div className="space-y-3 font-mono text-xs">
                     <div className="rounded-xl bg-[#262626] p-3 border border-[#3F3F46]">
-                      <div className="text-orange-400 font-bold mb-1">PostgreSQL Tuple Versioning:</div>
+                      <div className="text-[#C2410C] font-bold mb-1">PostgreSQL Tuple Versioning:</div>
                       <div className="text-neutral-300 text-[11px]">
                         Tuple 1: [xmin: 100, xmax: 105, balance: ₹100] → (expired/superseded)<br/>
                         Tuple 2: [xmin: 105, xmax: 0,   balance: ₹50]  → (currently visible)
@@ -584,8 +580,8 @@ return (
 
                 {currentTopic.diagramType === "aurora-storage-quorum" && (
                   <div className="space-y-3 font-mono text-xs">
-                    <div className="rounded-xl bg-black/60 p-3 border border-orange-500/40 text-center">
-                      <div className="text-orange-400 font-bold mb-1">Amazon Aurora 6-Way Quorum Consensus:</div>
+                    <div className="rounded-xl bg-black/60 p-3 border border-[#111111] text-center">
+                      <div className="text-[#C2410C] font-bold mb-1">Amazon Aurora 6-Way Quorum Consensus:</div>
                       <div className="text-neutral-300 text-[11px]">
                         AZ-A: [Copy 1] [Copy 2] &nbsp;|&nbsp; AZ-B: [Copy 3] [Copy 4] &nbsp;|&nbsp; AZ-C: [Copy 5] [Copy 6]
                       </div>
@@ -601,8 +597,8 @@ return (
 
                 {currentTopic.diagramType === "nosql-four-models-quadrant" && (
                   <div className="grid grid-cols-2 gap-2 font-mono text-[10px]">
-                    <div className="rounded-lg bg-[#262626] p-2.5 border border-orange-500/30">
-                      <span className="text-orange-400 font-bold">KEY-VALUE:</span> DynamoDB / Redis<br/>
+                    <div className="rounded-lg bg-[#262626] p-2.5 border border-[#111111]">
+                      <span className="text-[#C2410C] font-bold">KEY-VALUE:</span> DynamoDB / Redis<br/>
                       <span className="text-neutral-400">Access: Key → Blob | O(1) Lookup</span>
                     </div>
                     <div className="rounded-lg bg-[#262626] p-2.5 border border-[#3F3F46]/30">
@@ -630,8 +626,8 @@ return (
                       <span className="font-bold text-neutral-300">2. Bounded Staleness:</span>
                       <span>Lags by at most K versions or T seconds</span>
                     </div>
-                    <div className="rounded-lg bg-orange-950/40 border border-orange-500/40 p-2 flex justify-between">
-                      <span className="font-bold text-orange-300">3. Session (Default):</span>
+                    <div className="rounded-lg bg-[#111111] border border-[#111111] p-2 flex justify-between">
+                      <span className="font-bold text-[#6B6B6B]">3. Session (Default):</span>
                       <span>Read-your-own-writes per user session token</span>
                     </div>
                     <div className="rounded-lg bg-amber-950/40 border border-amber-500/40 p-2 flex justify-between">
@@ -669,7 +665,7 @@ return (
                 {currentTopic.diagramType === "polyglot-persistence-stack" && (
                   <div className="space-y-2 font-mono text-[10px]">
                     <div className="rounded-lg bg-[#262626] p-2 border border-[#3F3F46] flex justify-between items-center">
-                      <span className="text-orange-400 font-bold">PostgreSQL / Aurora:</span>
+                      <span className="text-[#C2410C] font-bold">PostgreSQL / Aurora:</span>
                       <span className="text-neutral-300">Orders, Payments, Ledgers (ACID & Constraints)</span>
                     </div>
                     <div className="rounded-lg bg-[#262626] p-2 border border-[#3F3F46] flex justify-between items-center">
@@ -689,9 +685,9 @@ return (
               </div>
 
               {/* ARCHITECTURAL DECISION CALLOUT */}
-              <div className="mt-6 rounded-2xl border border-[#D4D4D8] bg-[#F4F4F5] p-4">
+              <div className="mt-6 rounded-xl border border-[#D4D4D8] bg-[#F4F4F5] p-4">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <Lightbulb size={16} className="text-orange-600" />
+                  <Lightbulb size={16} className="text-[#C2410C]" />
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111]">
                     Lead Database Architect Invariant:
                   </span>
@@ -704,17 +700,17 @@ return (
               {/* INTERVIEW QUESTIONS ACCORDION */}
               <div className="mt-6 border-t border-[#E5E5E5] pt-6">
                 <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-3 flex items-center gap-2">
-                  <HelpCircle size={14} className="text-orange-600" />
+                  <HelpCircle size={14} className="text-[#C2410C]" />
                   <span>Senior Database Systems Interview Challenge:</span>
                 </h3>
 
                 {currentTopic.interviewQuestions.map((qa, idx) => (
-                  <div key={idx} className="rounded-2xl border border-orange-200 bg-orange-50/40 p-4">
+                  <div key={idx} className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4">
                     <div className="font-bold text-xs md:text-sm text-[#111111] mb-2 flex items-start gap-2">
-                      <span className="text-orange-600 font-mono font-black">Q:</span>
+                      <span className="text-[#C2410C] font-mono font-black">Q:</span>
                       <span>{qa.q}</span>
                     </div>
-                    <div className="text-xs md:text-sm leading-relaxed text-[#555555] pl-6 border-l-2 border-orange-400">
+                    <div className="text-xs md:text-sm leading-relaxed text-[#555555] pl-6 border-l-2 border-[#E5E5E5]">
                       <span className="font-bold text-[#111111] block mb-1">Architectural Answer:</span>
                       {qa.a}
                     </div>
@@ -732,9 +728,9 @@ return (
             </div>
 
             {/* INTERACTIVE DATABASE WORKLOAD MATCHER LAB */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm md:p-8">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-8">
               <div className="flex items-center gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-white">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111111] text-white">
                   <Sliders size={20} />
                 </div>
                 <div>
@@ -755,7 +751,7 @@ return (
                   <select
                     value={matcherModel}
                     onChange={(e) => setMatcherModel(e.target.value)}
-                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-orange-500 focus:outline-none"
+                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-[#111111] focus:outline-none"
                   >
                     <option value="relational">Relational (Tables, SQL, Foreign Keys)</option>
                     <option value="key-value">Key-Value (Opaque items, ultra-fast lookup)</option>
@@ -771,7 +767,7 @@ return (
                   <select
                     value={matcherTxScope}
                     onChange={(e) => setMatcherTxScope(e.target.value)}
-                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-orange-500 focus:outline-none"
+                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-[#111111] focus:outline-none"
                   >
                     <option value="acid-multi">ACID across multiple tables/entities</option>
                     <option value="single-row">Atomic single-row mutations only</option>
@@ -786,7 +782,7 @@ return (
                   <select
                     value={matcherQueryPattern}
                     onChange={(e) => setMatcherQueryPattern(e.target.value)}
-                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-orange-500 focus:outline-none"
+                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-[#111111] focus:outline-none"
                   >
                     <option value="complex-sql">Complex JOINs, Aggregations, Ad-hoc SQL</option>
                     <option value="key-lookup">Exact Key / Partition Lookups</option>
@@ -801,7 +797,7 @@ return (
                   <select
                     value={matcherScale}
                     onChange={(e) => setMatcherScale(e.target.value)}
-                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-orange-500 focus:outline-none"
+                    className="w-full rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-xs font-medium text-[#111111] focus:border-[#111111] focus:outline-none"
                   >
                     <option value="vertical-ha">Single-node primary with Multi-AZ Standby</option>
                     <option value="horizontal-sharded">Horizontally sharded petabyte cluster</option>
@@ -811,14 +807,14 @@ return (
               </div>
 
               {/* RECOMMENDED OUTCOME CARD */}
-              <div className="rounded-2xl border border-orange-300 bg-gradient-to-br from-orange-50/80 via-white to-amber-50/80 p-5 shadow-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-gradient-to-br from-[#F4F4F5] via-white to-amber-50/80 p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 size={18} className="text-orange-600" />
-                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-orange-800">
+                    <CheckCircle2 size={18} className="text-[#C2410C]" />
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111]">
                       Recommended Database Engine:
                     </span>
-                    <span className="rounded-full bg-orange-600 px-3 py-0.5 text-xs font-bold text-white">
+                    <span className="rounded-full bg-[#111111] px-3 py-0.5 text-xs font-bold text-white">
                       {recommendedDatabase.title}
                     </span>
                   </div>
@@ -828,11 +824,11 @@ return (
                 </div>
 
                 <div className="grid gap-3 md:grid-cols-2 mb-3 text-xs font-mono">
-                  <div className="rounded-xl bg-white/90 p-2.5 border border-[#E5E5E5]">
+                  <div className="rounded-xl bg-white p-2.5 border border-[#E5E5E5]">
                     <span className="text-neutral-400 block text-[10px]">BEST FOR:</span>
                     <span className="font-bold text-[#111111]">{recommendedDatabase.bestFor}</span>
                   </div>
-                  <div className="rounded-xl bg-white/90 p-2.5 border border-[#E5E5E5]">
+                  <div className="rounded-xl bg-white p-2.5 border border-[#E5E5E5]">
                     <span className="text-neutral-400 block text-[10px]">SYSTEM INVARIANTS:</span>
                     <span className="font-bold text-[#111111]">{recommendedDatabase.invariants}</span>
                   </div>
@@ -845,7 +841,7 @@ return (
             </div>
 
             {/* INTERACTIVE BUFFER POOL & CACHE HIT SIMULATOR */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm md:p-8">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-8">
               <div className="flex items-center gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white">
                   <Gauge size={20} />
@@ -865,7 +861,7 @@ return (
                 <div>
                   <div className="flex justify-between text-xs font-mono mb-1">
                     <span className="font-bold text-[#555555]">Total Database Size:</span>
-                    <span className="font-bold text-orange-600">{dbDataSizeGb} GB</span>
+                    <span className="font-bold text-[#C2410C]">{dbDataSizeGb} GB</span>
                   </div>
                   <input
                     type="range"
@@ -874,7 +870,7 @@ return (
                     step="50"
                     value={dbDataSizeGb}
                     onChange={(e) => setDbDataSizeGb(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                 </div>
 
@@ -913,7 +909,7 @@ return (
 
               {/* SIMULATION RESULTS */}
               <div className="grid gap-4 md:grid-cols-3">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
                   <span className="text-[11px] font-mono font-bold text-[#6B6B6B] uppercase tracking-wider block mb-1">
                     Cache Hit Ratio:
                   </span>
@@ -925,7 +921,7 @@ return (
                   </span>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4">
                   <span className="text-[11px] font-mono font-bold text-[#6B6B6B] uppercase tracking-wider block mb-1">
                     Average Query Latency:
                   </span>
@@ -935,14 +931,14 @@ return (
                   <span className="text-[10px] text-neutral-400 font-mono">RAM (100ns) vs Disk (1.2ms)</span>
                 </div>
 
-                <div className="rounded-2xl border border-orange-300 bg-orange-500 text-white p-4">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider block mb-1 text-orange-100">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] text-white p-4">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider block mb-1 text-[#6B6B6B]">
                     Disk IOPS Required:
                   </span>
                   <div className="text-2xl font-black font-mono">
                     ~{bufferPoolMetrics.estimatedIopsNeeded} IOPS
                   </div>
-                  <span className="text-[10px] font-mono text-orange-200">
+                  <span className="text-[10px] font-mono text-[#6B6B6B]">
                     {bufferPoolMetrics.isMemoryConstrained ? "Requires high provisioned EBS IOPS" : "Baseline disk I/O sufficient"}
                   </span>
                 </div>
@@ -950,10 +946,10 @@ return (
             </div>
 
             {/* DATABASE CRISIS INCIDENT SIMULATOR GAME */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm md:p-8">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-600 text-white shadow-md">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111111] text-white">
                     <Award size={20} />
                   </div>
                   <div>
@@ -1001,7 +997,7 @@ return (
 
                 return (
                   <div className="space-y-4">
-                    <div className="rounded-2xl border border-red-200 bg-red-50/50 p-4">
+                    <div className="rounded-xl border border-red-200 bg-red-50/50 p-4">
                       <div className="flex items-center gap-2 font-mono text-xs font-bold text-red-800 uppercase tracking-wider mb-1">
                         <AlertTriangle size={15} />
                         <span>{scenario.title}</span>
@@ -1019,7 +1015,7 @@ return (
                     <div className="space-y-3">
                       {scenario.options.map((option) => {
                         const isSelected = answered === option.id;
-                        let btnStyle = "border-[#E5E5E5] bg-white hover:border-orange-300 hover:bg-orange-50/30 text-[#111111]";
+                        let btnStyle = "border-[#E5E5E5] bg-white hover:border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#111111]";
 
                         if (answered) {
                           if (option.isCorrect) {
@@ -1035,7 +1031,7 @@ return (
                           <button
                             key={option.id}
                             onClick={() => handleGameAnswer(scenario.id, option.id)}
-                            className={`w-full text-left rounded-2xl border p-4 text-xs md:text-sm transition-all ${btnStyle}`}
+                            className={`w-full text-left rounded-xl border p-4 text-xs md:text-sm transition-all ${btnStyle}`}
                           >
                             <div className="flex items-start gap-3">
                               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F4F4F5] font-mono text-xs font-bold text-[#555555]">
@@ -1066,9 +1062,9 @@ return (
           {/* RIGHT 4 COLS: SYLLABUS OUTLINE, KEY INVARIANTS, QUICK JUMP */}
           <div className="lg:col-span-4 flex flex-col gap-6">
             {/* SYLLABUS DIRECTORY CARD */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
               <div className="flex items-center gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
-                <BookOpen size={16} className="text-orange-600" />
+                <BookOpen size={16} className="text-[#C2410C]" />
                 <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111]">
                   Module 5 Topic Index
                 </h3>
@@ -1086,8 +1082,8 @@ return (
                       }}
                       className={`w-full text-left rounded-xl px-3 py-2 text-xs font-medium transition flex items-center justify-between ${
                         isSelected
-                          ? "bg-orange-500 text-white font-bold shadow-xs"
-                          : "text-[#555555] hover:bg-orange-50 hover:text-[#111111]"
+                          ? "bg-[#111111] text-white font-bold"
+                          : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                       }`}
                     >
                       <span className="truncate">{topic.shortTitle}</span>
@@ -1101,40 +1097,40 @@ return (
             </div>
 
             {/* SYSTEMS ARCHITECTURE INVARIANTS CHEAT SHEET */}
-            <div className="rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white shadow-xl">
+            <div className="rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white">
               <div className="flex items-center gap-2 border-b border-[#111111] pb-3 mb-4">
                 <ShieldCheck size={18} className="text-[#FF6B2C]" />
-                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-orange-400">
+                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                   Core Database Invariants
                 </h3>
               </div>
 
               <div className="space-y-3 font-mono text-[11px] text-neutral-300">
                 <div className="rounded-xl bg-[#111111]/90 p-3 border border-[#111111]">
-                  <span className="text-orange-400 font-bold block mb-1">WAL Before Commit</span>
+                  <span className="text-[#C2410C] font-bold block mb-1">WAL Before Commit</span>
                   Log records must be fsynced to disk before transaction commit succeeds. Enables crash recovery.
                 </div>
 
                 <div className="rounded-xl bg-[#111111]/90 p-3 border border-[#111111]">
-                  <span className="text-orange-400 font-bold block mb-1">MVCC Invariant</span>
+                  <span className="text-[#C2410C] font-bold block mb-1">MVCC Invariant</span>
                   Readers never block writers, and writers never block readers. Snapshots prevent read lock contention.
                 </div>
 
                 <div className="rounded-xl bg-[#111111]/90 p-3 border border-[#111111]">
-                  <span className="text-orange-400 font-bold block mb-1">Replication ≠ Backup</span>
+                  <span className="text-[#C2410C] font-bold block mb-1">Replication ≠ Backup</span>
                   Replication duplicates drops and ransomware in 5ms. Always enable WAL Point-in-Time Recovery (PITR).
                 </div>
 
                 <div className="rounded-xl bg-[#111111]/90 p-3 border border-[#111111]">
-                  <span className="text-orange-400 font-bold block mb-1">NoSQL Access Patterns</span>
+                  <span className="text-[#C2410C] font-bold block mb-1">NoSQL Access Patterns</span>
                   Never design NoSQL around entities; design strictly around target read/write query patterns.
                 </div>
               </div>
             </div>
 
             {/* CURRICULUM ROADMAP BADGE */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm text-center">
-              <span className="inline-block rounded-full bg-orange-100 text-orange-700 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider mb-2">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 text-center">
+              <span className="inline-block rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider mb-2">
                 Cloud Architecture Track
               </span>
               <h4 className="text-sm font-bold text-[#111111]">

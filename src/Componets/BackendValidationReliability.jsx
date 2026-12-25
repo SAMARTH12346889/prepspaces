@@ -208,12 +208,12 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col antialiased selection:bg-[#FF6B2C] selection:text-white pb-24">
       <ModuleNav track="backend-engineering" currentModuleId="validation-reliability" />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
-              <Server size={12} className="text-orange-600" />
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <Server size={12} className="text-[#C2410C]" />
               Backend Engineering Track &bull; Module 06
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono text-emerald-700 font-bold">
@@ -233,7 +233,7 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -245,7 +245,7 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -264,7 +264,7 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
                 onClick={() => setActiveWorkbenchTab("circuit")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "circuit"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -274,7 +274,7 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
                 onClick={() => setActiveWorkbenchTab("patterns")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "patterns"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -284,7 +284,7 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
                 onClick={() => setActiveWorkbenchTab("code")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "code"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -294,7 +294,7 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -303,10 +303,10 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
             </div>
 
             {activeWorkbenchTab === "circuit" && (
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                       Fault Tolerance Simulator
                     </span>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
@@ -316,7 +316,7 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setCbStep((prev) => (prev + 1) % CB_STATES.length)}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer"
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-[#111111] text-xs font-semibold cursor-pointer"
                     >
                       <Play size={14} />
                       <span>Next State</span>
@@ -338,7 +338,7 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
                       onClick={() => setCbStep(idx)}
                       className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                         cbStep === idx
-                          ? "border-[#FF6B2C] bg-orange-50 text-orange-950 font-bold"
+                          ? "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold"
                           : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555]"
                       }`}
                     >
@@ -347,9 +347,9 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
                   ))}
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
                   <div className="flex items-center gap-2 text-sm font-bold text-[#111111]">
-                    <AlertTriangle size={16} className="text-orange-600" />
+                    <AlertTriangle size={16} className="text-[#C2410C]" />
                     <span>State: {currentCb.state}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-[#555555]">{currentCb.detail}</p>
@@ -361,7 +361,7 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
             )}
 
             {activeWorkbenchTab === "patterns" && (
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap gap-2">
                   {[
                     ["idempotency", "Idempotency-Key Flow"],
@@ -373,7 +373,7 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
                       onClick={() => setReliabilityPattern(id)}
                       className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer border ${
                         reliabilityPattern === id
-                          ? "border-[#FF6B2C] bg-orange-50 text-orange-950"
+                          ? "border-[#111111] bg-[#F4F4F5] text-[#111111]"
                           : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555]"
                       }`}
                     >
@@ -382,7 +382,7 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
                   ))}
                 </div>
 
-                <pre className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
+                <pre className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
                   {reliabilityPattern === "idempotency"
                     ? `POST /api/v1/enrollments
 Idempotency-Key: 9f8a7b6c-example-key
@@ -404,10 +404,10 @@ COMMIT;`}
             )}
 
             {activeWorkbenchTab === "code" && (
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                       Error Handling &amp; Resilience
                     </span>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
@@ -417,24 +417,24 @@ COMMIT;`}
 
                   <button
                     onClick={handleCopyCode}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-[#262626] text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-[#262626] text-xs font-semibold cursor-pointer transition-all"
                   >
                     {copiedCode ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                     <span>{copiedCode ? "Copied!" : "Copy Snippet"}</span>
                   </button>
                 </div>
 
-                <pre className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed border border-[#111111]">
+                <pre className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed border border-[#111111]">
                   {problemDetailSnippet}
                 </pre>
               </div>
             )}
 
             {activeWorkbenchTab === "quiz" && (
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                       Module 06 Knowledge Assessment
                     </span>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mt-1">
@@ -444,13 +444,13 @@ COMMIT;`}
 
                   <div className="flex items-center gap-3">
                     {showResults && (
-                      <div className="px-4 py-1.5 rounded-full bg-orange-100 text-orange-800 text-xs font-bold font-mono">
+                      <div className="px-4 py-1.5 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold font-mono">
                         Score: {score} / {quizQuestions.length} ({Math.round((score / quizQuestions.length) * 100)}%)
                       </div>
                     )}
                     <button
                       onClick={() => setShowResults(!showResults)}
-                      className="px-4 py-2 rounded-xl bg-[#FF6B2C] text-white hover:bg-orange-600 text-xs font-semibold cursor-pointer shadow-xs transition-all"
+                      className="px-4 py-2 rounded-xl bg-[#111111] text-white hover:bg-[#111111] text-xs font-semibold cursor-pointer transition-all"
                     >
                       {showResults ? "Hide Explanations" : "Check Answers"}
                     </button>
@@ -463,7 +463,7 @@ COMMIT;`}
                     const isCorrect = selected === q.correct;
 
                     return (
-                      <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/40 space-y-3">
+                      <div key={q.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/40 space-y-3">
                         <div className="font-bold text-[#111111] text-sm">{q.question}</div>
                         <div className="space-y-2">
                           {q.options.map((opt, oIdx) => {
@@ -477,7 +477,7 @@ COMMIT;`}
                                 btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
                               }
                             } else if (isChosen) {
-                              btnStyle = "border-[#FF6B2C] bg-orange-50 text-orange-950 font-semibold";
+                              btnStyle = "border-[#FF6B2C] bg-[#F4F4F5] text-[#111111] font-semibold";
                             }
 
                             return (
@@ -507,7 +507,7 @@ COMMIT;`}
         )}
 
         {/* Bottom Nav */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/backend-engineering/auth-security")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -518,7 +518,7 @@ COMMIT;`}
 
           <button
             onClick={() => navigate("/learning/backend-engineering/caching-async-messaging")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer"
           >
             <span>Next: Module 7 &mdash; Caching, Asynchronous Processing and Messaging</span>
             <ArrowRight size={16} />

@@ -536,12 +536,11 @@ export default function BlockchainConsensus() {
       <ModuleNav track="blockchain" currentModuleId="consensus" />
 
       {/* Hero Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6">
-        <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-10 shadow-xs relative overflow-hidden">
-          <div className="absolute -top-12 -right-12 w-96 h-96 rounded-full bg-gradient-to-br from-orange-200/40 via-amber-100/20 to-transparent blur-3xl pointer-events-none" />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-10 relative overflow-hidden">
 
           <div className="relative z-10 max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-4">
+            <div className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#C2410C] mb-4">
               <Network size={14} />
               <span>Blockchain Technology & Decentralized Systems — Module 3</span>
             </div>
@@ -593,7 +592,7 @@ export default function BlockchainConsensus() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-all whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "border-[#FF6B2C] text-[#C2410C] bg-orange-50/50 rounded-t-xl"
+                    ? "border-[#111111] text-[#C2410C] bg-[#F4F4F5] rounded-t-xl"
                     : "border-transparent text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -606,14 +605,14 @@ export default function BlockchainConsensus() {
       </div>
 
       {/* Main Content Area */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         {/* ========================================================= */}
         {/* TAB 1: THEORY CURRICULUM                                  */}
         {/* ========================================================= */}
         {activeTab === "theory" && (
           <div className="space-y-10">
             {/* Academic Foundation Box */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <h2 className="text-lg font-bold text-[#111111] flex items-center gap-2 mb-4">
                 <Globe className="text-[#FF6B2C]" size={20} />
                 <span>1. University Curriculum Foundation</span>
@@ -657,7 +656,7 @@ export default function BlockchainConsensus() {
             </div>
 
             {/* PART 1 */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Part 1
@@ -675,7 +674,7 @@ export default function BlockchainConsensus() {
                 </p>
 
                 <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                  <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                     <span className="text-xs font-bold text-[#111111]">Traditional Centralized Architecture</span>
                     <p className="text-xs text-[#555555] mt-1">
                       Every client communicates exclusively with a centralized server and monolithic database:
@@ -688,12 +687,12 @@ export default function BlockchainConsensus() {
                     </span>
                   </div>
 
-                  <div className="rounded-2xl border border-orange-200 bg-orange-50/50 p-4">
-                    <span className="text-xs font-bold text-orange-950">Distributed Computing Architecture</span>
+                  <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4">
+                    <span className="text-xs font-bold text-[#111111]">Distributed Computing Architecture</span>
                     <p className="text-xs text-[#555555] mt-1">
                       Multiple peer computers participate in processing, verifying, and replicating data:
                     </p>
-                    <div className="mt-2 text-[11px] font-mono bg-white p-2.5 rounded-lg border border-orange-200 text-[#111111]">
+                    <div className="mt-2 text-[11px] font-mono bg-white p-2.5 rounded-lg border border-[#E5E5E5] text-[#111111]">
                       NODE A ⟷ NODE B ⟷ NODE C ⟷ NODE D
                     </div>
                     <span className="text-[10px] text-emerald-700 font-semibold block mt-1">
@@ -743,7 +742,7 @@ export default function BlockchainConsensus() {
                 <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                   Unlike processes executing on a single computer, distributed nodes share no common clock, no shared memory, and no atomic locks. Communication occurs exclusively through asynchronous message passing over non-instantaneous networks. When a transaction is signed, it is broadcast via epidemic gossip protocols.
                 </p>
-                <div className="mt-3 rounded-2xl bg-[#111111] text-neutral-200 p-4 font-mono text-xs">
+                <div className="mt-3 rounded-xl bg-[#111111] text-neutral-200 p-4 font-mono text-xs">
                   <div className="text-amber-400 font-bold mb-1">// Real-world Network Challenges in Distributed Consensus</div>
                   <div>• Network Latency: Propagation delays (20ms to 2000ms+) prevent instant global synchronization.</div>
                   <div>• Message Omission: Packets are dropped due to congestion, firewall filtering, or buffer overflow.</div>
@@ -755,7 +754,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 2 */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Part 2
@@ -805,7 +804,7 @@ export default function BlockchainConsensus() {
                   </table>
                 </div>
 
-                <div className="mt-4 p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+                <div className="mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200/80">
                   <strong className="text-xs font-bold text-amber-900 block mb-1">Safety vs. Liveness</strong>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     <strong>Safety ("Nothing bad happens"):</strong> All honest nodes must agree on the same history; two honest nodes can never commit conflicting blocks at the same height.<br />
@@ -821,7 +820,7 @@ export default function BlockchainConsensus() {
                   Formulated by Leslie Lamport, Robert Shostak, and Marshall Pease in 1982, the Byzantine Generals Problem abstracts the difficulty of decentralized consensus. Several divisions of the Byzantine army camp outside an enemy city. Each division is commanded by a general. The generals must agree on a common plan (e.g., Attack or Retreat) exclusively via messengers. However, one or more generals—or the commander—may be traitors attempting to induce defeat by sending conflicting orders.
                 </p>
 
-                <div className="mt-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="mt-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">The Classical Bound</span>
                   <div className="text-lg font-mono font-bold text-[#111111] my-1">n ≥ 3f + 1</div>
                   <p className="text-xs text-[#555555]">
@@ -836,14 +835,14 @@ export default function BlockchainConsensus() {
                 <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                   A system is Byzantine Fault Tolerant if it satisfies safety and liveness despite up to <span className="font-mono font-bold">f = ⌊(n - 1) / 3⌋</span> Byzantine participants. To prevent conflicting commitments across split views, BFT protocols rely on Quorums.
                 </p>
-                <div className="mt-3 p-4 rounded-2xl bg-orange-50/60 border border-orange-200/80">
-                  <strong className="text-xs font-bold text-orange-950 block mb-1">
+                <div className="mt-3 p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                  <strong className="text-xs font-bold text-[#111111] block mb-1">
                     Quorum Intersection Principle: Q = 2f + 1
                   </strong>
                   <p className="text-xs text-[#555555] leading-relaxed">
                     In a system of <span className="font-mono">n = 3f + 1</span> replicas, a quorum requires <span className="font-mono">Q = 2f + 1</span> matching votes. Suppose two competing quorums <span className="font-mono">Q₁</span> and <span className="font-mono">Q₂</span> each collect 2f + 1 votes. Their overlap is:
                   </p>
-                  <div className="my-2 font-mono text-xs bg-white p-2.5 rounded-lg border border-orange-200 font-bold text-orange-900">
+                  <div className="my-2 font-mono text-xs bg-white p-2.5 rounded-lg border border-[#E5E5E5] font-bold text-[#111111]">
                     Overlap = |Q₁ ∩ Q₂| = (2f + 1) + (2f + 1) - (3f + 1) = f + 1
                   </div>
                   <p className="text-xs text-[#555555]">
@@ -876,7 +875,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 3: Consensus Algorithms */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Part 3
@@ -892,7 +891,7 @@ export default function BlockchainConsensus() {
                 <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                   A consensus algorithm is a formal protocol that enables a network of distributed participants to agree on a common decision, total transaction order, or system state despite asynchronous communication delays, packet drops, and arbitrary node failures.
                 </p>
-                <div className="mt-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                <div className="mt-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
                   <strong className="block text-[#111111] font-bold mb-2">General Consensus Workflow (7 Steps):</strong>
                   <ol className="list-decimal pl-4 space-y-1 text-[#555555] leading-relaxed">
                     <li><strong>Proposal Creation:</strong> A candidate block or transaction bundle is constructed by a node.</li>
@@ -934,7 +933,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 4: Proof of Work */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Part 4
@@ -951,7 +950,7 @@ export default function BlockchainConsensus() {
                   Proof of Work (invented by Cynthia Dwork & Moni Naor in 1993, applied by Adam Back in Hashcash, and adapted for distributed consensus by Satoshi Nakamoto) makes block proposal computationally costly while leaving verification trivial ($O(1)$).
                 </p>
 
-                <div className="mt-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="mt-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Mathematical Expectation</span>
                   <p className="text-xs text-[#555555] mt-1 leading-relaxed">
                     Given an ideal hash function where outputs are uniformly distributed random variables, the probability <span className="font-mono font-bold">p</span> of finding a hash with <span className="font-mono font-bold">d</span> leading zero hexadecimal nibbles is:
@@ -993,7 +992,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 5 & 6 */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Parts 5 & 6
@@ -1098,19 +1097,19 @@ export default function BlockchainConsensus() {
                 </p>
                 <div className="mt-3 grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
                   <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-                    <strong className="text-[#111111] block font-mono text-[11px] text-orange-600 mb-1">Phase 1: Pre-Prepare</strong>
+                    <strong className="text-[#111111] block font-mono text-[11px] text-[#C2410C] mb-1">Phase 1: Pre-Prepare</strong>
                     Leader assigns sequence number and broadcasts proposal to all backup replicas.
                   </div>
                   <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-                    <strong className="text-[#111111] block font-mono text-[11px] text-orange-600 mb-1">Phase 2: Prepare</strong>
+                    <strong className="text-[#111111] block font-mono text-[11px] text-[#C2410C] mb-1">Phase 2: Prepare</strong>
                     Replicas validate proposal and broadcast PREPARE. Replicas wait for 2f matching messages.
                   </div>
                   <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-                    <strong className="text-[#111111] block font-mono text-[11px] text-orange-600 mb-1">Phase 3: Commit</strong>
+                    <strong className="text-[#111111] block font-mono text-[11px] text-[#C2410C] mb-1">Phase 3: Commit</strong>
                     Replicas broadcast COMMIT and wait for 2f+1 commits, proving global order agreement.
                   </div>
                   <div className="p-3 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
-                    <strong className="text-[#111111] block font-mono text-[11px] text-orange-600 mb-1">Phase 4: Reply</strong>
+                    <strong className="text-[#111111] block font-mono text-[11px] text-[#C2410C] mb-1">Phase 4: Reply</strong>
                     Replicas execute state transition and send reply to client. Client requires f+1 matching replies.
                   </div>
                 </div>
@@ -1173,7 +1172,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 7: Nakamoto Consensus, Mining and Validators */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Part 7
@@ -1191,7 +1190,7 @@ export default function BlockchainConsensus() {
                 </p>
 
                 <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                     <h4 className="text-xs font-bold text-[#111111] uppercase tracking-wider mb-2">
                       A. Miner Responsibilities in Proof of Work
                     </h4>
@@ -1206,8 +1205,8 @@ export default function BlockchainConsensus() {
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/50">
-                    <h4 className="text-xs font-bold text-orange-950 uppercase tracking-wider mb-2">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+                    <h4 className="text-xs font-bold text-[#111111] uppercase tracking-wider mb-2">
                       B. Validator Responsibilities in Proof of Stake
                     </h4>
                     <ul className="text-xs text-[#555555] space-y-1.5 list-disc pl-4 leading-relaxed">
@@ -1261,7 +1260,7 @@ export default function BlockchainConsensus() {
                   </table>
                 </div>
 
-                <div className="mt-4 p-4 rounded-2xl bg-amber-50/80 border border-amber-200/90 text-xs text-amber-950">
+                <div className="mt-4 p-4 rounded-xl bg-amber-50/80 border border-amber-200/90 text-xs text-amber-950">
                   <strong className="block text-amber-900 font-bold mb-1">
                     Fundamental Architecture Principle: Why Full Nodes Remain Sovereign
                   </strong>
@@ -1273,7 +1272,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 8 & 9 */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Parts 8 & 9
@@ -1289,7 +1288,7 @@ export default function BlockchainConsensus() {
                 <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                   A fork arises when the blockchain history branches into competing valid paths due to network propagation delays (temporary fork), backward-compatible rule tightening (soft fork), or non-backward-compatible protocol divergences (hard fork).
                 </p>
-                <div className="mt-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="mt-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <strong className="text-xs font-bold text-[#111111] block mb-1">
                     What Happens During a Chain Reorganization?
                   </strong>
@@ -1303,14 +1302,14 @@ export default function BlockchainConsensus() {
               <div className="pt-4 border-t border-[#E5E5E5]">
                 <h3 className="text-base font-bold text-[#111111]">3.20 Finality in Blockchain</h3>
                 <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                     <strong className="text-[#111111] block mb-1">Probabilistic Finality (e.g., Bitcoin)</strong>
                     <p className="text-[#555555] leading-relaxed">
                       Confidence increases asymptotically with depth. After 6 confirmations (~60 minutes), the probability of an attacker with &lt;50% hash power catching up and reversing history drops below 0.1%, but it is never strictly 0.000% in a mathematical sense.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/50">
-                    <strong className="text-orange-950 block mb-1">Explicit Deterministic Finality (e.g., Ethereum Gasper, PBFT)</strong>
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+                    <strong className="text-[#111111] block mb-1">Explicit Deterministic Finality (e.g., Ethereum Gasper, PBFT)</strong>
                     <p className="text-[#555555] leading-relaxed">
                       Once a checkpoint receives a 2/3 supermajority of attestations across two consecutive epochs (Casper FFG), the block is finalized. Reverting it requires at least 1/3 of the entire network's staked assets to be burned through slashing.
                     </p>
@@ -1342,7 +1341,7 @@ export default function BlockchainConsensus() {
                 <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                   Network latency is the time required for a block or transaction to traverse the physical internet. High latency directly increases the orphan rate and temporary fork frequency because miners discover competing blocks before hearing about remote proposals.
                 </p>
-                <div className="mt-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
+                <div className="mt-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555]">
                   <strong className="block text-[#111111] font-bold mb-1">Partition Behavior Across Protocols:</strong>
                   In Bitcoin, both partitioned clusters continue mining independent chains (favoring Availability); upon partition heal, the cluster with higher cumulative work forces a massive reorg on the shorter cluster. In PBFT and Tendermint, consensus halts if neither partition commands a 2/3 quorum (favoring Consistency over Availability).
                 </div>
@@ -1350,7 +1349,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 10 */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Part 10
@@ -1380,7 +1379,7 @@ export default function BlockchainConsensus() {
                     The system continues functioning despite arbitrary network message drops.
                   </div>
                 </div>
-                <div className="mt-3 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-[#555555]">
+                <div className="mt-3 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-[#555555]">
                   <strong>The Trade-off During Partitions:</strong> Since network partitions in real-world internet routing are inevitable, a system must choose: favor <strong>CP</strong> (halt or refuse writes to guarantee consistency, e.g., PBFT, Tendermint) or favor <strong>AP</strong> (continue accepting writes and resolve temporary forks later, e.g., Bitcoin Nakamoto consensus).
                 </div>
               </div>
@@ -1391,7 +1390,7 @@ export default function BlockchainConsensus() {
                 <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                   Published in 1985 by Michael J. Fischer, Nancy A. Lynch, and Michael S. Paterson (MIT), the FLP theorem is one of the most celebrated results in theoretical computer science.
                 </p>
-                <div className="mt-3 p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs">
+                <div className="mt-3 p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs">
                   <div className="text-amber-400 font-bold mb-1">// The FLP Theorem Statement</div>
                   <div>
                     "In an asynchronous network, no deterministic consensus protocol can guarantee agreement in every execution if even a single process is subject to unannounced crash failure."
@@ -1404,7 +1403,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 11: Comparative Architecture and Engineering Decisions */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Part 11
@@ -1424,7 +1423,7 @@ export default function BlockchainConsensus() {
                 </p>
 
                 <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                     <strong className="text-[#111111] block font-bold mb-1">
                       Scenario 1 — Public Digital Currency (e.g., Bitcoin)
                     </strong>
@@ -1439,7 +1438,7 @@ export default function BlockchainConsensus() {
                     </span>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                     <strong className="text-[#111111] block font-bold mb-1">
                       Scenario 2 — Interbank Settlement Consortium
                     </strong>
@@ -1454,7 +1453,7 @@ export default function BlockchainConsensus() {
                     </span>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                     <strong className="text-[#111111] block font-bold mb-1">
                       Scenario 3 — University Credential &amp; Degree Verification
                     </strong>
@@ -1469,8 +1468,8 @@ export default function BlockchainConsensus() {
                     </span>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/50">
-                    <strong className="text-orange-950 block font-bold mb-1">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+                    <strong className="text-[#111111] block font-bold mb-1">
                       Scenario 4 — High-Throughput Global Decentralized Applications (DeFi / Web3)
                     </strong>
                     <p className="text-[#555555] leading-relaxed mb-2">
@@ -1502,28 +1501,28 @@ export default function BlockchainConsensus() {
                         <td className="p-2.5">Public / Permissionless</td>
                         <td className="p-2.5">Proof of Work (Hashrate)</td>
                         <td className="p-2.5">Probabilistic (Heaviest chain)</td>
-                        <td className="p-2.5 font-mono text-orange-700 font-bold">PoW (Nakamoto)</td>
+                        <td className="p-2.5 font-mono text-[#C2410C] font-bold">PoW (Nakamoto)</td>
                       </tr>
                       <tr>
                         <td className="p-2.5 font-bold text-[#111111]">Energy-Efficient Smart Contracts</td>
                         <td className="p-2.5">Public / Permissionless</td>
                         <td className="p-2.5">Capital Stake Lockup</td>
                         <td className="p-2.5">Explicit 2/3 Checkpoint</td>
-                        <td className="p-2.5 font-mono text-orange-700 font-bold">PoS (Gasper / CometBFT)</td>
+                        <td className="p-2.5 font-mono text-[#C2410C] font-bold">PoS (Gasper / CometBFT)</td>
                       </tr>
                       <tr>
                         <td className="p-2.5 font-bold text-[#111111]">Regulated Institutional Consortium</td>
                         <td className="p-2.5">Private / Consortium</td>
                         <td className="p-2.5">Cryptographic Identity / PKI</td>
                         <td className="p-2.5">Deterministic (Instant)</td>
-                        <td className="p-2.5 font-mono text-orange-700 font-bold">PBFT / Istanbul BFT</td>
+                        <td className="p-2.5 font-mono text-[#C2410C] font-bold">PBFT / Istanbul BFT</td>
                       </tr>
                       <tr>
                         <td className="p-2.5 font-bold text-[#111111]">Internal Enterprise Microservices</td>
                         <td className="p-2.5">Private / Single Admin</td>
                         <td className="p-2.5">Zero Malicious Adversaries</td>
                         <td className="p-2.5">Crash-Fault Tolerant</td>
-                        <td className="p-2.5 font-mono text-orange-700 font-bold">Raft / Paxos (CFT)</td>
+                        <td className="p-2.5 font-mono text-[#C2410C] font-bold">Raft / Paxos (CFT)</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1532,7 +1531,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 12: Practical Lab Documentation */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Part 12
@@ -1550,7 +1549,7 @@ export default function BlockchainConsensus() {
                 <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                   In this practical lab, students build two distinct Python consensus implementations from scratch using only standard libraries (<code className="font-mono">hashlib</code>, <code className="font-mono">json</code>, <code className="font-mono">time</code>, <code className="font-mono">random</code>) with zero third-party blockchain dependencies:
                 </p>
-                <div className="mt-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                <div className="mt-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div>
                       <span className="text-[#6B6B6B] block text-[10px] uppercase font-bold">Language</span>
@@ -1580,7 +1579,7 @@ export default function BlockchainConsensus() {
                 <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                   Implements canonical JSON serialization (<code className="font-mono">sort_keys=True, separators=(',', ':')</code>), SHA-256 header hashing, incrementing nonce search against dynamic leading zero targets (<code className="font-mono">"0" * difficulty</code>), and a full blockchain validator that verifies both hash difficulty and parent hash linkage.
                 </p>
-                <div className="mt-3 bg-[#111111] text-neutral-200 p-3.5 rounded-2xl font-mono text-xs">
+                <div className="mt-3 bg-[#111111] text-neutral-200 p-3.5 rounded-xl font-mono text-xs">
                   <div className="text-amber-400 font-bold mb-1">// Mining Output &amp; Tamper Verification</div>
                   <div>$ python proof_of_work.py</div>
                   <div className="text-emerald-400">BLOCK MINED: Block #0 | Nonce: 18451 | Hash: 0000a7f8... (Attempts: 18452, Time: 0.04s)</div>
@@ -1598,7 +1597,7 @@ export default function BlockchainConsensus() {
                 <p className="mt-2 text-xs sm:text-sm text-[#555555] leading-relaxed">
                   Implements dynamic validator registration with stake balances, weighted pseudo-random proposer selection using cumulative probability distributions, candidate block generation, and an attestation aggregation engine enforcing a 2/3 (66.67%) stake supermajority.
                 </p>
-                <div className="mt-3 bg-[#111111] text-neutral-200 p-3.5 rounded-2xl font-mono text-xs">
+                <div className="mt-3 bg-[#111111] text-neutral-200 p-3.5 rounded-xl font-mono text-xs">
                   <div className="text-amber-400 font-bold mb-1">// Validator Staking &amp; Quorum Decision</div>
                   <div>$ python proof_of_stake.py</div>
                   <div>Validator registered: Validator A, Stake: 50 (50.0%)</div>
@@ -1649,7 +1648,7 @@ export default function BlockchainConsensus() {
                   </table>
                 </div>
 
-                <div className="mt-4 p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111]">
+                <div className="mt-4 p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111]">
                   <strong className="block font-bold mb-1">
                     Final Practical Challenge (Section 3.29 Deliverable):
                   </strong>
@@ -1661,7 +1660,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 13: Advanced Distributed Systems Concepts */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Part 13
@@ -1735,7 +1734,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 14: Industry Case Studies */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Part 14
@@ -1747,32 +1746,32 @@ export default function BlockchainConsensus() {
 
               {/* 3.32 */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
-                  <span className="text-[10px] font-bold uppercase text-orange-600 block">Case Study 1</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <span className="text-[10px] font-bold uppercase text-[#C2410C] block">Case Study 1</span>
                   <strong className="text-[#111111] text-sm font-bold block mt-0.5">Bitcoin (Nakamoto Consensus)</strong>
                   <p className="text-[#555555] mt-2 leading-relaxed">
                     Pure Proof of Work over SHA-256 with 10-minute target block time. Cumulative-work chain selection. Dynamic difficulty retargeting every 2,016 blocks (~2 weeks). Delivers asymptotic probabilistic finality without validator lists.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
-                  <span className="text-[10px] font-bold uppercase text-orange-600 block">Case Study 2</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <span className="text-[10px] font-bold uppercase text-[#C2410C] block">Case Study 2</span>
                   <strong className="text-[#111111] text-sm font-bold block mt-0.5">Ethereum (Gasper Architecture)</strong>
                   <p className="text-[#555555] mt-2 leading-relaxed">
                     Combines Casper FFG (checkpoint finality) with LMD-GHOST (Latest Message Driven Greediest Heaviest Observed SubTree) fork-choice. Over 1,000,000 validators with 32 ETH stakes grouped into dynamic committees, finalized every 2 epochs (~12.8 minutes).
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
-                  <span className="text-[10px] font-bold uppercase text-orange-600 block">Case Study 3</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <span className="text-[10px] font-bold uppercase text-[#C2410C] block">Case Study 3</span>
                   <strong className="text-[#111111] text-sm font-bold block mt-0.5">Hyperledger Fabric (Enterprise Ordering)</strong>
                   <p className="text-[#555555] mt-2 leading-relaxed">
                     Modular permissioned architecture separating transaction execution from ordering. Employs Raft crash-tolerant or SmartBFT Byzantine fault-tolerant ordering clusters across enterprise consortium organizations without native tokens or mining.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
-                  <span className="text-[10px] font-bold uppercase text-orange-600 block">Case Study 4</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <span className="text-[10px] font-bold uppercase text-[#C2410C] block">Case Study 4</span>
                   <strong className="text-[#111111] text-sm font-bold block mt-0.5">PBFT (Castro &amp; Liskov Research)</strong>
                   <p className="text-[#555555] mt-2 leading-relaxed">
                     The seminal 1999 paper demonstrating practical Byzantine agreement with $O(R^2)$ communication complexity. Demonstrates view changes when leaders fail, proving safety across arbitrary message delays under partial synchrony.
@@ -1782,7 +1781,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 15: Module Assignments */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Part 15
@@ -1832,7 +1831,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 16: Recommended University & Technical Resources */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Part 16
@@ -1890,7 +1889,7 @@ export default function BlockchainConsensus() {
             </section>
 
             {/* PART 17: Module Completion Requirements & Learning Outcomes */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Part 17
@@ -1909,8 +1908,8 @@ export default function BlockchainConsensus() {
                   Upon completing Module 3, students are capable of rigorously evaluating distributed architectures, proving quorum bounds, explaining fork-choice rules, identifying network security threats, and implementing custom consensus algorithms in code.
                 </p>
 
-                <div className="mt-6 rounded-2xl bg-gradient-to-br from-[#111111] via-[#111111] to-orange-950 p-6 text-white">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-orange-400 block mb-1">
+                <div className="mt-6 rounded-xl bg-gradient-to-br from-[#111111] via-[#111111] to-orange-950 p-6 text-white">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                     Up Next in Track
                   </span>
                   <h4 className="text-lg font-bold">
@@ -1921,7 +1920,7 @@ export default function BlockchainConsensus() {
                   </p>
                   <button
                     onClick={() => navigate("/learning/blockchain/bitcoin-utxo")}
-                    className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
+                    className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
                   >
                     <span>Proceed to Module 4: Bitcoin Architecture</span>
                     <ArrowRight size={14} />
@@ -1938,10 +1937,10 @@ export default function BlockchainConsensus() {
         {activeTab === "interactive-tools" && (
           <div className="space-y-10">
             {/* TOOL 1: Byzantine Generals Simulator */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-orange-50 px-2.5 py-1 text-[11px] font-bold text-[#C2410C] mb-1">
+                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F4F4F5] px-2.5 py-1 text-[11px] font-bold text-[#C2410C] mb-1">
                     <Shield size={12} />
                     <span>Interactive Tool 1</span>
                   </div>
@@ -2036,7 +2035,7 @@ export default function BlockchainConsensus() {
               </div>
 
               {/* Visual Generals Matrix */}
-              <div className="mt-6 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="mt-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 <span className="text-xs font-bold text-[#111111] uppercase tracking-wider block mb-3">
                   Participating Generals & Vote Distribution
                 </span>
@@ -2104,10 +2103,10 @@ export default function BlockchainConsensus() {
             </div>
 
             {/* TOOL 2: Live Proof of Work Mining Simulator */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-orange-50 px-2.5 py-1 text-[11px] font-bold text-[#C2410C] mb-1">
+                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F4F4F5] px-2.5 py-1 text-[11px] font-bold text-[#C2410C] mb-1">
                     <Cpu size={12} />
                     <span>Interactive Tool 2</span>
                   </div>
@@ -2209,7 +2208,7 @@ export default function BlockchainConsensus() {
                       className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer ${
                         powIsMining
                           ? "bg-[#D4D4D8] text-[#6B6B6B] cursor-not-allowed"
-                          : "bg-[#FF6B2C] text-white hover:bg-[#C2410C] shadow-xs"
+                          : "bg-[#111111] text-white hover:bg-[#C2410C]"
                       }`}
                     >
                       {powIsMining ? (
@@ -2228,7 +2227,7 @@ export default function BlockchainConsensus() {
                 </div>
 
                 {/* Live Hash Output */}
-                <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs">
                   <div className="flex items-center justify-between text-neutral-400 mb-2">
                     <span>SHA-256 Block Header Hash</span>
                     <span>
@@ -2244,10 +2243,10 @@ export default function BlockchainConsensus() {
             </div>
 
             {/* TOOL 3: Proof of Stake Validator & Committee Simulator */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-orange-50 px-2.5 py-1 text-[11px] font-bold text-[#C2410C] mb-1">
+                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F4F4F5] px-2.5 py-1 text-[11px] font-bold text-[#C2410C] mb-1">
                     <Coins size={12} />
                     <span>Interactive Tool 3</span>
                   </div>
@@ -2303,14 +2302,14 @@ export default function BlockchainConsensus() {
                 </div>
 
                 {/* Proposer Lottery */}
-                <div className="flex items-center justify-between p-3.5 rounded-xl bg-orange-50 border border-orange-200">
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
                   <div className="text-xs">
                     <span className="text-[#6B6B6B]">Selected Proposer: </span>
-                    <strong className="text-orange-950 font-bold">{posProposer}</strong>
+                    <strong className="text-[#111111] font-bold">{posProposer}</strong>
                   </div>
                   <button
                     onClick={handleSelectProposerLottery}
-                    className="px-3 py-1.5 rounded-lg bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer flex items-center gap-1"
                   >
                     <RotateCcw size={12} />
                     <span>Run Proposer Lottery</span>
@@ -2349,10 +2348,10 @@ export default function BlockchainConsensus() {
             </div>
 
             {/* TOOL 4: CAP Theorem Network Partition Sandbox */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-orange-50 px-2.5 py-1 text-[11px] font-bold text-[#C2410C] mb-1">
+                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F4F4F5] px-2.5 py-1 text-[11px] font-bold text-[#C2410C] mb-1">
                     <Scale size={12} />
                     <span>Interactive Tool 4</span>
                   </div>
@@ -2377,7 +2376,7 @@ export default function BlockchainConsensus() {
               {/* Partitions Graph */}
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Partition A */}
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-bold text-[#111111] uppercase">
                       Partition A (Data Center 1)
@@ -2395,7 +2394,7 @@ export default function BlockchainConsensus() {
                 </div>
 
                 {/* Partition B */}
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-bold text-[#111111] uppercase">
                       Partition B (Data Center 2)
@@ -2456,10 +2455,10 @@ export default function BlockchainConsensus() {
         {activeTab === "python-code" && (
           <div className="space-y-8">
             {/* Project A: proof_of_work.py */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4 mb-4">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-orange-50 px-2.5 py-1 text-[11px] font-bold text-[#C2410C] mb-1">
+                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F4F4F5] px-2.5 py-1 text-[11px] font-bold text-[#C2410C] mb-1">
                     <FileCode size={12} />
                     <span>Project A</span>
                   </div>
@@ -2482,7 +2481,7 @@ export default function BlockchainConsensus() {
                 </button>
               </div>
 
-              <pre className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed">
+              <pre className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed">
 {`import hashlib
 import json
 import time
@@ -2560,10 +2559,10 @@ if __name__ == "__main__":
             </div>
 
             {/* Project B: proof_of_stake.py */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4 mb-4">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-orange-50 px-2.5 py-1 text-[11px] font-bold text-[#C2410C] mb-1">
+                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F4F4F5] px-2.5 py-1 text-[11px] font-bold text-[#C2410C] mb-1">
                     <FileCode size={12} />
                     <span>Project B</span>
                   </div>
@@ -2586,7 +2585,7 @@ if __name__ == "__main__":
                 </button>
               </div>
 
-              <pre className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed">
+              <pre className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed">
 {`import random
 import hashlib
 import json
@@ -2645,7 +2644,7 @@ if __name__ == "__main__":
         {/* ========================================================= */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                 <div>
                   <h3 className="text-xl font-bold text-[#111111]">
@@ -2659,7 +2658,7 @@ if __name__ == "__main__":
                 {quizSubmitted && (
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-[#555555]">Final Score:</span>
-                    <span className="text-sm font-mono font-black text-[#C2410C] px-3 py-1 bg-orange-50 rounded-xl border border-orange-200">
+                    <span className="text-sm font-mono font-black text-[#C2410C] px-3 py-1 bg-[#F4F4F5] rounded-xl border border-[#E5E5E5]">
                       {calculateQuizScore()} / {QUIZ_QUESTIONS.length} (
                       {Math.round((calculateQuizScore() / QUIZ_QUESTIONS.length) * 100)}%)
                     </span>
@@ -2676,7 +2675,7 @@ if __name__ == "__main__":
                   return (
                     <div
                       key={q.id}
-                      className="p-4 sm:p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3"
+                      className="p-4 sm:p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3"
                     >
                       <div className="flex items-start gap-2.5">
                         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E5E5E5] text-[#111111] text-xs font-bold font-mono">
@@ -2690,7 +2689,7 @@ if __name__ == "__main__":
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 pl-8">
                         {q.options.map((opt, optIdx) => {
                           const isOptionSelected = selected === optIdx;
-                          let btnStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:border-orange-300";
+                          let btnStyle = "border-[#E5E5E5] bg-white text-[#555555] hover:border-[#D4D4D8]";
 
                           if (quizSubmitted) {
                             if (optIdx === q.correct) {
@@ -2701,7 +2700,7 @@ if __name__ == "__main__":
                               btnStyle = "border-[#E5E5E5] bg-white text-neutral-400 opacity-60";
                             }
                           } else if (isOptionSelected) {
-                            btnStyle = "border-[#FF6B2C] bg-orange-50 text-[#C2410C] font-bold";
+                            btnStyle = "border-[#FF6B2C] bg-[#F4F4F5] text-[#C2410C] font-bold";
                           }
 
                           return (
@@ -2756,7 +2755,7 @@ if __name__ == "__main__":
                       className={`px-5 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         Object.keys(quizAnswers).length < QUIZ_QUESTIONS.length
                           ? "bg-[#D4D4D8] text-[#6B6B6B] cursor-not-allowed"
-                          : "bg-[#FF6B2C] text-white hover:bg-[#C2410C] shadow-xs"
+                          : "bg-[#111111] text-white hover:bg-[#C2410C]"
                       }`}
                     >
                       Submit Assessment
@@ -2773,7 +2772,7 @@ if __name__ == "__main__":
         {/* ========================================================= */}
         {activeTab === "checklist" && (
           <div className="space-y-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="border-b border-[#E5E5E5] pb-4 mb-6">
                 <h3 className="text-xl font-bold text-[#111111]">
                   3.36 Module 3 Learning Tracker & Completion Checklist
@@ -2806,14 +2805,14 @@ if __name__ == "__main__":
                       onClick={() => toggleChecklistItem(idx)}
                       className={`p-3 rounded-xl border text-left text-xs transition cursor-pointer flex items-center gap-3 ${
                         isChecked
-                          ? "bg-orange-50/70 border-orange-200 text-[#111111] font-medium"
+                          ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-medium"
                           : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]/70"
                       }`}
                     >
                       <div
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                           isChecked
-                            ? "bg-[#FF6B2C] border-[#FF6B2C] text-white"
+                            ? "bg-[#111111] border-[#111111] text-white"
                             : "bg-white border-[#D4D4D8] text-transparent"
                         }`}
                       >
@@ -2827,8 +2826,8 @@ if __name__ == "__main__":
             </div>
 
             {/* Next Module Preview Card */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-gradient-to-br from-[#111111] via-[#111111] to-orange-950 p-6 sm:p-8 text-white shadow-xs">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-400 block mb-1">
+            <div className="rounded-xl border border-[#E5E5E5] bg-gradient-to-br from-[#111111] via-[#111111] to-orange-950 p-6 sm:p-8 text-white">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 Up Next in Track
               </span>
               <h3 className="text-xl font-bold tracking-tight">
@@ -2840,7 +2839,7 @@ if __name__ == "__main__":
               <div className="mt-4 flex items-center gap-3">
                 <button
                   onClick={() => navigate("/learning/blockchain/bitcoin-utxo")}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF6B2C] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
                 >
                   <span>Preview Module 4</span>
                   <ArrowRight size={14} />

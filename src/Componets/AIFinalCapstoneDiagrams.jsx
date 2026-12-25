@@ -81,7 +81,7 @@ export function CapstoneArchitectureExplorer() {
   const current = architectureTiers[selectedTier];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs ">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
         <div>
           <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
@@ -107,7 +107,7 @@ export function CapstoneArchitectureExplorer() {
               onClick={() => setSelectedTier(key)}
               className={`rounded-xl border p-2.5 text-left transition-all ${
                 isActive
-                  ? "border-[#3F3F46] bg-[#3F3F46]/20 text-[#111111] shadow-md shadow-indigo-950/40"
+                  ? "border-[#3F3F46] bg-[#3F3F46]/20 text-[#111111] shadow-indigo-950/40"
                   : "border-[#E5E5E5] bg-[#faf8f4]/60 text-[#555555] hover:border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -261,7 +261,7 @@ export function InterviewStateMachineSimulator() {
   ];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs ">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
         <div>
           <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
@@ -291,7 +291,7 @@ export function InterviewStateMachineSimulator() {
               <div
                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all ${
                   isCurrent
-                    ? "bg-emerald-500 text-[#111111] ring-2 ring-emerald-400 shadow-md shadow-xs"
+                    ? "bg-emerald-500 text-[#111111] ring-2 ring-emerald-400"
                     : isPast
                     ? "bg-[#F4F4F5] text-neutral-300"
                     : "bg-[#faf8f4]/60 text-[#555555]"
@@ -433,7 +433,7 @@ export function GoldenDatasetEvaluatorTool() {
   const passedGate = passedSchemaGate && passedAgreementGate;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs ">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
         <div>
           <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
@@ -468,7 +468,7 @@ export function GoldenDatasetEvaluatorTool() {
               onClick={() => setSelectedConfig(key)}
               className={`rounded-xl border p-4 text-left transition-all ${
                 isSelected
-                  ? "border-[#3F3F46] bg-[#3F3F46]/20 text-[#111111] shadow-md shadow-indigo-950/40"
+                  ? "border-[#3F3F46] bg-[#3F3F46]/20 text-[#111111] shadow-indigo-950/40"
                   : "border-[#E5E5E5] bg-[#faf8f4]/60 text-[#555555] hover:border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -588,7 +588,7 @@ export function CapstoneRubricEvaluationCalculator() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs ">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
         <div>
           <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
@@ -698,7 +698,7 @@ export function LiveVoiceTurnTakingSimulator() {
   ];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs ">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
         <div>
           <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">

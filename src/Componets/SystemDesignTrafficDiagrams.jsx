@@ -43,10 +43,10 @@ export function Layer4VsLayer7Diagram() {
   const [activePath, setActivePath] = useState("/api/ai/evaluate"); // "/api/ai/evaluate" | "/api/reports" | "/api/catalog"
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Load Balancer Topology
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -70,7 +70,7 @@ export function Layer4VsLayer7Diagram() {
             onClick={() => setSelectedLayer("L7")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               selectedLayer === "L7"
-                ? "bg-orange-600 text-white"
+                ? "bg-[#111111] text-white"
                 : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
@@ -105,7 +105,7 @@ export function Layer4VsLayer7Diagram() {
               onClick={() => setActivePath(path)}
               className={`px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold transition cursor-pointer ${
                 activePath === path
-                  ? "bg-orange-100 border border-orange-300 text-orange-900"
+                  ? "bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111]"
                   : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -129,7 +129,7 @@ export function Layer4VsLayer7Diagram() {
               {selectedLayer === "L4" ? (
                 <div className="text-amber-300">TCP SYN [sport: 51204, dport: 443]</div>
               ) : (
-                <div className="text-orange-400">POST {activePath} HTTP/1.1</div>
+                <div className="text-[#C2410C]">POST {activePath} HTTP/1.1</div>
               )}
             </div>
           </div>
@@ -139,15 +139,15 @@ export function Layer4VsLayer7Diagram() {
         </div>
 
         {/* Step 2: Load Balancer Decision */}
-        <div className="p-4 rounded-xl border border-orange-200 bg-orange-50/50 flex flex-col justify-between">
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="font-bold text-xs text-orange-950">
+              <span className="font-bold text-xs text-[#111111]">
                 2. {selectedLayer === "L4" ? "Network Load Balancer (NLB)" : "Application Load Balancer (ALB)"}
               </span>
-              <Scale size={16} className="text-orange-600" />
+              <Scale size={16} className="text-[#C2410C]" />
             </div>
-            <div className="p-2.5 rounded-lg bg-white border border-orange-200 font-mono text-[10px] space-y-1 text-[#111111]">
+            <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5] font-mono text-[10px] space-y-1 text-[#111111]">
               {selectedLayer === "L4" ? (
                 <>
                   <div className="text-[#6B6B6B]">// Hash 5-tuple: (SIP, DIP, Sport, Dport, Proto)</div>
@@ -193,7 +193,7 @@ export function Layer4VsLayer7Diagram() {
                   <div
                     className={`p-2 rounded border transition ${
                       activePath.includes("ai")
-                        ? "bg-[#FFF4EE] border-[#FFD4C0] text-[#9A3412] font-bold"
+                        ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#9A3412] font-bold"
                         : "bg-[#FAFAFA] border-[#E5E5E5] text-neutral-400"
                     }`}
                   >
@@ -278,10 +278,10 @@ export function TokenBucketLifecycleDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Rate Limiting Algorithm
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -360,7 +360,7 @@ export function TokenBucketLifecycleDiagram() {
               <button
                 type="button"
                 onClick={() => handleConsume(5)}
-                className="py-1.5 px-2 rounded-lg bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition cursor-pointer"
+                className="py-1.5 px-2 rounded-lg bg-[#111111] text-white text-xs font-bold hover:bg-[#27272A] transition cursor-pointer"
               >
                 +5 Burst
               </button>
@@ -477,10 +477,10 @@ export function CircuitBreakerStateDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Fault Tolerance Pattern
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -503,7 +503,7 @@ export function CircuitBreakerStateDiagram() {
         <div
           className={`p-4 rounded-xl border transition ${
             state === "CLOSED"
-              ? "bg-emerald-50 border-emerald-300 ring-2 ring-emerald-500 shadow-xs"
+              ? "bg-emerald-50 border-emerald-300 ring-2 ring-emerald-500"
               : "bg-white border-[#E5E5E5] opacity-60"
           }`}
         >
@@ -523,7 +523,7 @@ export function CircuitBreakerStateDiagram() {
         <div
           className={`p-4 rounded-xl border transition ${
             state === "OPEN"
-              ? "bg-red-50 border-red-300 ring-2 ring-red-500 shadow-xs"
+              ? "bg-red-50 border-red-300 ring-2 ring-red-500"
               : "bg-white border-[#E5E5E5] opacity-60"
           }`}
         >
@@ -548,7 +548,7 @@ export function CircuitBreakerStateDiagram() {
         <div
           className={`p-4 rounded-xl border transition ${
             state === "HALF_OPEN"
-              ? "bg-amber-50 border-amber-300 ring-2 ring-amber-500 shadow-xs"
+              ? "bg-amber-50 border-amber-300 ring-2 ring-amber-500"
               : "bg-white border-[#E5E5E5] opacity-60"
           }`}
         >

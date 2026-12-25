@@ -290,8 +290,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 right-12 w-[600px] h-[600px] bg-amber-500/[0.04] rounded-full blur-[160px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:px-8">
@@ -302,9 +300,9 @@ return (
         />
 
         {/* Hero Header Card */}
-        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C] uppercase tracking-wider">
               <Cpu size={12} className="text-[#FF6B2C]" />
               Course: Cybersecurity Masterclass
             </span>
@@ -327,19 +325,19 @@ return (
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Duration</span>
               <span className="text-sm font-bold text-[#111111]">14–18 Hours</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Track</span>
               <span className="text-sm font-bold text-[#111111]">Host Administration</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Standards</span>
               <span className="text-sm font-bold text-[#111111]">MIT 6.1810 / Microsoft Internals</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Interactive Labs</span>
               <span className="text-sm font-bold text-[#111111]">Octal, ACLs, Sysinternals, Dual Shell</span>
             </div>
@@ -361,7 +359,7 @@ return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
+                className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition cursor-pointer ${
                   isActive
                     ? "bg-[#111111] text-white shadow-stone-900/10"
                     : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
@@ -380,9 +378,9 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Overview Card: 14 Core Objectives */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold text-[#C2410C]">
                   <Sparkles size={13} />
                   Host Administration Competencies
                 </span>
@@ -412,7 +410,7 @@ return (
                   "Perform cross-platform forensic triage using Sysinternals (Process Explorer, Autoruns).",
                   "Execute safe change management without causing unintended host downtime.",
                 ].map((obj, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 rounded-2xl border border-[#E5E5E5]/70 bg-[#FAFAFA]/70 p-3.5">
+                  <div key={idx} className="flex items-start gap-2.5 rounded-xl border border-[#E5E5E5]/70 bg-[#FAFAFA]/70 p-3.5">
                     <CheckCircle2 size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                     <span className="text-xs text-[#555555] leading-relaxed font-medium">{obj}</span>
                   </div>
@@ -421,7 +419,7 @@ return (
             </section>
 
             {/* PART A: Operating-System Fundamentals */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Cpu size={14} />
                 <span>Part A — Operating-System Fundamentals</span>
@@ -431,8 +429,8 @@ return (
               </h2>
 
               {/* Privilege Rings Visual */}
-              <div className="mt-6 rounded-2xl bg-[#111111] p-5 font-mono text-xs text-neutral-200 overflow-x-auto">
-                <div className="text-orange-400 font-bold mb-3">// HARDWARE PRIVILEGE RINGS & SYSTEM CALL INTERFACES</div>
+              <div className="mt-6 rounded-xl bg-[#111111] p-5 font-mono text-xs text-neutral-200 overflow-x-auto">
+                <div className="text-[#C2410C] font-bold mb-3">// HARDWARE PRIVILEGE RINGS & SYSTEM CALL INTERFACES</div>
                 <pre className="text-neutral-300 leading-relaxed">
 {` [RING 3: USER MODE]      --> Web Browser, Bash Shell, PowerShell, Python, Text Editors
                                   |
@@ -452,21 +450,21 @@ return (
               </div>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-3 text-xs">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <span className="font-bold text-[#111111] block mb-1">Process vs. Thread</span>
                   <p className="text-[#555555] leading-relaxed">
                     A <strong>process</strong> provides resource containment: virtual address space, file handles, security credentials. A <strong>thread</strong> is the basic execution unit scheduled on a CPU core. Threads inside a process share memory.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <span className="font-bold text-[#111111] block mb-1">Virtual Memory Isolation</span>
                   <p className="text-[#555555] leading-relaxed">
                     Each process receives a private virtual address space mapped to physical RAM via CPU page tables. Process A cannot read or write Process B's memory, preventing cross-application data corruption.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <span className="font-bold text-[#C2410C] block mb-1">Terminal vs. Shell vs. Utility</span>
                   <p className="text-[#555555] leading-relaxed">
                     <strong>Terminal:</strong> Text I/O window (Alacritty, Windows Terminal).<br />
@@ -478,7 +476,7 @@ return (
             </section>
 
             {/* PART B & C: Linux Fundamentals & Administration */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Terminal size={14} />
                 <span>Part B & C — Linux Fundamentals, Filesystem & Administration</span>
@@ -507,7 +505,7 @@ return (
               </div>
 
               {/* Linux Permissions Table */}
-              <div className="mt-6 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-5">
+              <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-5">
                 <h3 className="text-sm font-bold text-[#111111] mb-2">
                   Traditional Linux Permissions & Octal Calculation
                 </h3>
@@ -557,7 +555,7 @@ return (
             </section>
 
             {/* PART D & E: Windows Internals & PowerShell */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Monitor size={14} />
                 <span>Part D & E — Windows Internals, Security Model & PowerShell</span>
@@ -567,7 +565,7 @@ return (
               </h2>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2 text-xs">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <span className="font-bold text-[#111111] block mb-1">Windows Security Identifiers (SIDs)</span>
                   <p className="text-[#555555] leading-relaxed">
                     Windows tracks users and groups by immutable SIDs rather than account names:
@@ -580,7 +578,7 @@ return (
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
+                <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-4">
                   <span className="font-bold text-[#111111] block mb-1">DACL vs. SACL & Access Tokens</span>
                   <p className="text-[#555555] leading-relaxed">
                     <strong>Access Token:</strong> Created at logon; contains user SID, group SIDs, and privileges.<br />
@@ -591,7 +589,7 @@ return (
               </div>
 
               {/* Windows Registry Architecture */}
-              <div className="mt-6 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-5">
+              <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 p-5">
                 <h3 className="text-sm font-bold text-[#111111] mb-2">
                   The Windows Registry Hives & Forensic Persistence Points
                 </h3>
@@ -613,7 +611,7 @@ return (
             </section>
 
             {/* PART F & G: Cross-Platform Comparison & Structured Triage */}
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-2">
                 <Workflow size={14} />
                 <span>Part F & G — Cross-Platform Comparison & Forensic Triage</span>
@@ -698,7 +696,7 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "permissions-studio" && (
           <div className="space-y-8">
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
                 <KeyRound size={14} />
                 <span>Lab 1 & 5: Permissions & Access Control Studio</span>
@@ -727,7 +725,7 @@ return (
                   </div>
 
                   {/* Owner (User) */}
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                     <div className="flex justify-between items-center mb-2">
                       <span className="font-bold text-xs text-[#111111]">Owner (User) Permissions:</span>
                       <span className="font-mono font-bold text-[#C2410C] text-xs">Octal: {permissionsCalculations.uOct}</span>
@@ -749,7 +747,7 @@ return (
                   </div>
 
                   {/* Group */}
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                     <div className="flex justify-between items-center mb-2">
                       <span className="font-bold text-xs text-[#111111]">Group Permissions:</span>
                       <span className="font-mono font-bold text-[#C2410C] text-xs">Octal: {permissionsCalculations.gOct}</span>
@@ -771,7 +769,7 @@ return (
                   </div>
 
                   {/* Others */}
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                     <div className="flex justify-between items-center mb-2">
                       <span className="font-bold text-xs text-[#111111]">Others (World) Permissions:</span>
                       <span className="font-mono font-bold text-[#C2410C] text-xs">Octal: {permissionsCalculations.oOct}</span>
@@ -795,9 +793,9 @@ return (
 
                 {/* Scorecard Output */}
                 <div className="space-y-4">
-                  <div className="p-6 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-4">
+                  <div className="p-6 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-4">
                     <div className="flex justify-between border-b border-[#111111] pb-2">
-                      <span className="text-orange-400 font-bold">CALCULATED MODE BITS</span>
+                      <span className="text-[#C2410C] font-bold">CALCULATED MODE BITS</span>
                       <span className="text-neutral-400">chmod syntax</span>
                     </div>
 
@@ -814,7 +812,7 @@ return (
                     </div>
                   </div>
 
-                  <div className={`p-5 rounded-2xl border text-xs leading-relaxed ${
+                  <div className={`p-5 rounded-xl border text-xs leading-relaxed ${
                     permissionsCalculations.riskLevel === "critical"
                       ? "border-red-500 bg-red-50 text-red-950"
                       : permissionsCalculations.riskLevel === "medium"
@@ -837,7 +835,7 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "process-explorer" && (
           <div className="space-y-8">
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
@@ -876,7 +874,7 @@ return (
               </div>
 
               {/* Process Table */}
-              <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden mb-6">
+              <div className="rounded-xl border border-[#E5E5E5] overflow-hidden mb-6">
                 <div className="overflow-x-auto max-h-[300px]">
                   <table className="w-full text-left font-mono text-[11px] border-collapse">
                     <thead className="bg-[#F4F4F5]/90 text-[#555555] sticky top-0 border-b border-[#E5E5E5]">
@@ -899,7 +897,7 @@ return (
                             onClick={() => setSelectedProcess(p)}
                             className={`cursor-pointer transition-all ${
                               isSelected
-                                ? "bg-orange-100/80 font-semibold text-[#111111]"
+                                ? "bg-[#F4F4F5] font-semibold text-[#111111]"
                                 : "hover:bg-[#FAFAFA] text-[#555555]"
                             }`}
                           >
@@ -927,9 +925,9 @@ return (
               </div>
 
               {/* Selected Process Forensic Detail */}
-              <div className="rounded-2xl bg-[#111111] p-5 font-mono text-xs text-neutral-200 space-y-3">
+              <div className="rounded-xl bg-[#111111] p-5 font-mono text-xs text-neutral-200 space-y-3">
                 <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-[11px] text-neutral-400">
-                  <span className="font-bold text-orange-400">
+                  <span className="font-bold text-[#C2410C]">
                     FORENSIC INSPECTION: {selectedProcess.name} (PID: {selectedProcess.pid})
                   </span>
                   <span>PPID: {selectedProcess.ppid}</span>
@@ -941,7 +939,7 @@ return (
                 </div>
 
                 <div className="p-3 rounded-xl bg-[#262626]/80 text-[11px] text-neutral-300 leading-relaxed border border-[#3F3F46]">
-                  <strong className="text-orange-300">Security Analyst Commentary:</strong> {selectedProcess.note}
+                  <strong className="text-[#6B6B6B]">Security Analyst Commentary:</strong> {selectedProcess.note}
                 </div>
               </div>
             </section>
@@ -953,7 +951,7 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "cli-terminal" && (
           <div className="space-y-8">
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
@@ -999,7 +997,7 @@ return (
                     onClick={() => setActiveCommandIndex(idx)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer whitespace-nowrap ${
                       activeCommandIndex === idx
-                        ? "bg-[#C2410C] text-white"
+                        ? "bg-[#111111] text-white"
                         : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FAFAFA]"
                     }`}
                   >
@@ -1009,9 +1007,9 @@ return (
               </div>
 
               {/* Terminal Display */}
-              <div className="rounded-2xl bg-[#111111] p-5 font-mono text-xs text-neutral-200 space-y-4">
+              <div className="rounded-xl bg-[#111111] p-5 font-mono text-xs text-neutral-200 space-y-4">
                 <div className="flex items-center justify-between text-neutral-400 pb-2 border-b border-[#111111] text-[11px]">
-                  <span className="font-bold text-orange-400">
+                  <span className="font-bold text-[#C2410C]">
                     {terminalShell === "bash" ? "bash (Linux Ubuntu 24.04 LTS)" : "pwsh (Windows Server / PowerShell 7.4)"}
                   </span>
                   <span>Exit Code: 0</span>
@@ -1043,7 +1041,7 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
           <div className="space-y-8">
-            <section className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
+            <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-1">
@@ -1081,7 +1079,7 @@ return (
                   return (
                     <div
                       key={q.id}
-                      className={`p-5 rounded-2xl border transition-all ${
+                      className={`p-5 rounded-xl border transition-all ${
                         quizSubmitted
                           ? userAnswer === q.correctIndex
                             ? "border-emerald-200 bg-emerald-50/40"
@@ -1163,7 +1161,7 @@ return (
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(quizAnswers).length === 0}
-                    className="px-6 py-2.5 rounded-xl bg-[#C2410C] text-white font-bold text-xs hover:bg-[#c2410c] transition cursor-pointer disabled:opacity-50"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] text-white font-bold text-xs hover:bg-[#c2410c] transition cursor-pointer disabled:opacity-50"
                   >
                     Submit Assessment
                   </button>
@@ -1173,7 +1171,7 @@ return (
                       setQuizSubmitted(false);
                       setQuizAnswers({});
                     }}
-                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:border-orange-400 hover:text-[#C2410C] transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-[#D4D4D8] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
                   >
                     <RotateCcw size={14} />
                     <span>Retake Quiz</span>
@@ -1188,7 +1186,7 @@ return (
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/networking")}
-            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Previous: Module 2 (Networking & Protocols)</span>
@@ -1196,7 +1194,7 @@ return (
 
           <button
             onClick={() => navigate("/learning/cybersecurity/threat-modeling")}
-            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-xs font-bold text-white hover:bg-[#111111] transition cursor-pointer"
           >
             <span>Next: Module 4 (Threat Modeling & Risk)</span>
             <ArrowRight size={14} />

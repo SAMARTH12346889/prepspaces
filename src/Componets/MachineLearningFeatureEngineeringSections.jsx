@@ -46,9 +46,9 @@ export default function MachineLearningFeatureEngineeringSections() {
   return (
     <div className="space-y-10">
       {/* SECTION 1: INTRODUCTION TO FEATURE ENGINEERING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 01
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -101,26 +101,26 @@ export default function MachineLearningFeatureEngineeringSections() {
         </div>
 
         {/* Workflow Diagram */}
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
           <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555] flex items-center gap-2">
-            <GitBranch size={14} className="text-orange-600" />
+            <GitBranch size={14} className="text-[#C2410C]" />
             End-to-End Feature Engineering Pipeline Architecture
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
             <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
-              <span className="font-mono font-bold text-orange-600 block">1. Inspection &amp; Hygiene</span>
+              <span className="font-mono font-bold text-[#C2410C] block">1. Inspection &amp; Hygiene</span>
               <p className="text-[#555555]">Analyze skewness, null patterns (MCAR/MAR/MNAR), and cardinalities.</p>
             </div>
             <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
-              <span className="font-mono font-bold text-orange-600 block">2. Transformations</span>
+              <span className="font-mono font-bold text-[#C2410C] block">2. Transformations</span>
               <p className="text-[#555555]">Log/Yeo-Johnson transforms, robust scaling, categorical encodings.</p>
             </div>
             <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
-              <span className="font-mono font-bold text-orange-600 block">3. Feature Creation</span>
+              <span className="font-mono font-bold text-[#C2410C] block">3. Feature Creation</span>
               <p className="text-[#555555]">Cross-feature interactions, polynomial expansions, cyclical date parts.</p>
             </div>
             <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
-              <span className="font-mono font-bold text-orange-600 block">4. Leak-Free Selection</span>
+              <span className="font-mono font-bold text-[#C2410C] block">4. Leak-Free Selection</span>
               <p className="text-[#555555]">Filter, wrapper (RFE), and L1 embedded selection inside CV folds.</p>
             </div>
           </div>
@@ -128,9 +128,9 @@ export default function MachineLearningFeatureEngineeringSections() {
       </section>
 
       {/* SECTION 2: NUMERICAL FEATURE TRANSFORMATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 02
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -145,9 +145,9 @@ export default function MachineLearningFeatureEngineeringSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-[#111111] text-sm flex items-center gap-2">
-              <Hash size={15} className="text-orange-600" />
+              <Hash size={15} className="text-[#C2410C]" />
               Log Transformation: np.log1p(x)
             </h4>
             <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
@@ -158,7 +158,7 @@ export default function MachineLearningFeatureEngineeringSections() {
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-[#111111] text-sm flex items-center gap-2">
               <Zap size={15} className="text-amber-600" />
               PowerTransformer: Box-Cox vs Yeo-Johnson
@@ -178,9 +178,9 @@ export default function MachineLearningFeatureEngineeringSections() {
       </section>
 
       {/* SECTION 3, 4, 5, 6: CATEGORICAL ENCODING (ONE-HOT, ORDINAL, TARGET) */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 03 &ndash; 06
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -197,13 +197,13 @@ export default function MachineLearningFeatureEngineeringSections() {
         {/* Deep Dive Cards */}
         <div className="space-y-4 pt-2">
           {/* Card A: One-Hot Encoding */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <div className="flex justify-between items-center">
               <h4 className="font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-                <Binary size={16} className="text-orange-600" />
+                <Binary size={16} className="text-[#C2410C]" />
                 One-Hot Encoding &amp; The Dummy Variable Trap
               </h4>
-              <span className="text-xs font-mono px-2 py-0.5 rounded bg-orange-100 text-orange-700 font-bold">
+              <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-bold">
                 Nominal Variables
               </span>
             </div>
@@ -220,7 +220,7 @@ export default function MachineLearningFeatureEngineeringSections() {
           </div>
 
           {/* Card B: Ordinal Encoding */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <div className="flex justify-between items-center">
               <h4 className="font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
                 <Layers size={16} className="text-[#111111]" />
@@ -239,7 +239,7 @@ export default function MachineLearningFeatureEngineeringSections() {
           </div>
 
           {/* Card C: Target Encoding */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <div className="flex justify-between items-center">
               <h4 className="font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
                 <Target size={16} className="text-emerald-600" />
@@ -254,7 +254,7 @@ export default function MachineLearningFeatureEngineeringSections() {
             </p>
             <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs font-mono text-[#111111] space-y-1">
               <span className="text-[#6B6B6B] block">// Empirical Bayes Smoothed Target Formula:</span>
-              <span className="font-bold text-orange-600">TE<sub>i</sub> = (n<sub>i</sub> &times; y&#772;<sub>i</sub> + m &times; y&#772;<sub>global</sub>) / (n<sub>i</sub> + m)</span>
+              <span className="font-bold text-[#C2410C]">TE<sub>i</sub> = (n<sub>i</sub> &times; y&#772;<sub>i</sub> + m &times; y&#772;<sub>global</sub>) / (n<sub>i</sub> + m)</span>
               <p className="font-sans text-[#555555] pt-1">
                 Where <em>n<sub>i</sub></em> is the category count, <em>y&#772;<sub>i</sub></em> is the category target mean, <em>y&#772;<sub>global</sub></em> is the overall target mean, and <em>m</em> is the smoothing weight. Rare categories are safely pulled toward the global prior.
               </p>
@@ -272,9 +272,9 @@ export default function MachineLearningFeatureEngineeringSections() {
       </section>
 
       {/* SECTION 7, 8, 9: FEATURE SCALING COMPARISON */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 07 &ndash; 09
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -330,9 +330,9 @@ export default function MachineLearningFeatureEngineeringSections() {
       </section>
 
       {/* SECTION 10: MISSING VALUE IMPUTATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 10
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -347,7 +347,7 @@ export default function MachineLearningFeatureEngineeringSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="text-xs font-mono font-bold text-[#6B6B6B] uppercase block">Mechanism 1</span>
             <h4 className="font-bold text-[#111111] text-sm">MCAR (Completely at Random)</h4>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -355,7 +355,7 @@ export default function MachineLearningFeatureEngineeringSections() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="text-xs font-mono font-bold text-[#6B6B6B] uppercase block">Mechanism 2</span>
             <h4 className="font-bold text-[#111111] text-sm">MAR (Missing at Random)</h4>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -363,7 +363,7 @@ export default function MachineLearningFeatureEngineeringSections() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="text-xs font-mono font-bold text-[#6B6B6B] uppercase block">Mechanism 3</span>
             <h4 className="font-bold text-[#111111] text-sm">MNAR (Not at Random)</h4>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -372,7 +372,7 @@ export default function MachineLearningFeatureEngineeringSections() {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
           <div className="text-neutral-400">// Advanced Imputation Techniques:</div>
           <div>from sklearn.impute import SimpleImputer, KNNImputer</div>
           <div>from sklearn.experimental import enable_iterative_imputer</div>
@@ -390,9 +390,9 @@ export default function MachineLearningFeatureEngineeringSections() {
       </section>
 
       {/* SECTION 11, 12: OUTLIER TREATMENT & BINNING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 11 &ndash; 12
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -408,7 +408,7 @@ export default function MachineLearningFeatureEngineeringSections() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
           {/* Outlier Capping */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <h4 className="font-bold text-[#111111] text-sm flex items-center gap-2">
               <ShieldAlert size={16} className="text-rose-600" />
               Tukey's IQR Outlier Capping (Winsorization)
@@ -428,9 +428,9 @@ export default function MachineLearningFeatureEngineeringSections() {
           </div>
 
           {/* Binning Discretization */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <h4 className="font-bold text-[#111111] text-sm flex items-center gap-2">
-              <Sliders size={16} className="text-orange-600" />
+              <Sliders size={16} className="text-[#C2410C]" />
               Discretization via KBinsDiscretizer
             </h4>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -450,9 +450,9 @@ export default function MachineLearningFeatureEngineeringSections() {
       </section>
 
       {/* SECTION 13, 14: INTERACTIONS & CYCLICAL DATE FEATURES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 13 &ndash; 14
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -468,9 +468,9 @@ export default function MachineLearningFeatureEngineeringSections() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
           {/* Interaction terms */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <h4 className="font-bold text-[#111111] text-sm flex items-center gap-2">
-              <Cpu size={16} className="text-orange-600" />
+              <Cpu size={16} className="text-[#C2410C]" />
               PolynomialFeatures (Synergy Expansions)
             </h4>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -489,7 +489,7 @@ export default function MachineLearningFeatureEngineeringSections() {
           </div>
 
           {/* Cyclical Date Features */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <h4 className="font-bold text-[#111111] text-sm flex items-center gap-2">
               <Compass size={16} className="text-amber-600" />
               Cyclical Sine &amp; Cosine Date Encoding
@@ -511,9 +511,9 @@ export default function MachineLearningFeatureEngineeringSections() {
       </section>
 
       {/* SECTION 15, 16, 17, 18: FEATURE SELECTION (FILTER, WRAPPER, EMBEDDED) */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 15 &ndash; 18
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -529,9 +529,9 @@ export default function MachineLearningFeatureEngineeringSections() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
           {/* Method 1: Filter */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold text-orange-600 uppercase">1. Filter Methods</span>
+              <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">1. Filter Methods</span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Fastest</span>
             </div>
             <h4 className="font-bold text-[#111111] text-sm">Model-Free Statistics</h4>
@@ -550,7 +550,7 @@ export default function MachineLearningFeatureEngineeringSections() {
           </div>
 
           {/* Method 2: Wrapper */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono font-bold text-amber-600 uppercase">2. Wrapper Methods</span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">Iterative</span>
@@ -571,7 +571,7 @@ export default function MachineLearningFeatureEngineeringSections() {
           </div>
 
           {/* Method 3: Embedded */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono font-bold text-[#111111] uppercase">3. Embedded Methods</span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F4F5] text-[#111111] font-bold">Built-In</span>
@@ -594,9 +594,9 @@ export default function MachineLearningFeatureEngineeringSections() {
       </section>
 
       {/* SECTION 20, 21: PREVENTING LEAKAGE VIA COLUMNTARNSFORMER & PIPELINES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 20 &ndash; 21
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -611,7 +611,7 @@ export default function MachineLearningFeatureEngineeringSections() {
         </p>
 
         {/* Complete Python Pipeline Listing */}
-        <div className="rounded-2xl bg-[#111111] border border-[#111111] p-5 space-y-3">
+        <div className="rounded-xl bg-[#111111] border border-[#111111] p-5 space-y-3">
           <div className="flex justify-between items-center text-xs font-mono text-neutral-400">
             <span>production_churn_pipeline.py</span>
             <button
@@ -707,7 +707,7 @@ print(f"5-Fold CV Accuracy: {scores.mean():.4f}")`}
           </pre>
         </div>
 
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 flex items-start gap-3">
+        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 flex items-start gap-3">
           <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
           <div>
             <strong>Why this architecture is mathematically immune to data leakage:</strong> In every cross-validation iteration or out-of-sample prediction, the imputer's median values, scaler's mean/variance, and encoder's category vocabularies are strictly derived from the <em>training fold</em>. No test-fold statistics ever leak into preprocessing.
@@ -716,9 +716,9 @@ print(f"5-Fold CV Accuracy: {scores.mean():.4f}")`}
       </section>
 
       {/* SECTION 26: INTERVIEW PREPARATION Q&A */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 26
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -755,9 +755,9 @@ print(f"5-Fold CV Accuracy: {scores.mean():.4f}")`}
               a: "Performing feature selection or scaling on the entire dataset before cross-validation allows validation fold samples to inform which features are selected or what the global mean/variance is. This creates selection bias and yields overly optimistic validation scores that fail to generalize to real-world production data.",
             },
           ].map((item, idx) => (
-            <div key={idx} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <div key={idx} className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
               <h4 className="text-sm font-bold text-[#111111] flex items-start gap-2">
-                <span className="text-orange-600 font-mono font-bold shrink-0">Q{idx + 1}.</span>
+                <span className="text-[#C2410C] font-mono font-bold shrink-0">Q{idx + 1}.</span>
                 <span>{item.q}</span>
               </h4>
               <p className="text-xs sm:text-sm text-[#555555] pl-6 leading-relaxed">

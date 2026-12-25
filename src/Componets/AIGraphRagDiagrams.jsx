@@ -247,7 +247,7 @@ export function HybridSearchRrfFusionSandbox() {
                 key={item.docId}
                 className={`p-2 rounded border text-xs ${
                   idx === 0
-                    ? "bg-amber-950/30 border-amber-600/70 shadow-sm"
+                    ? "bg-amber-950/30 border-amber-600/70"
                     : "bg-[#111111] border-[#111111]/80"
                 }`}
               >
@@ -418,7 +418,7 @@ export function KnowledgeGraphVisualizer() {
                   onClick={() => setSelectedNode(node.id)}
                   className={`p-3 rounded-lg border text-left transition-all ${
                     isSelected
-                      ? "bg-emerald-950/60 border-emerald-500 shadow-md shadow-emerald-950/50"
+                      ? "bg-emerald-950/60 border-emerald-500 shadow-emerald-950/50"
                       : "bg-[#111111] border-[#111111] hover:border-[#3F3F46] hover:bg-[#1C1C1C]"
                   }`}
                 >

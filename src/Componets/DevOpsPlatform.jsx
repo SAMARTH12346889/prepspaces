@@ -266,7 +266,7 @@ export default function DevOpsPlatform() {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-rose-200 bg-rose-50/60 p-5 shadow-sm">
+            <div className="rounded-xl border border-rose-200 bg-rose-50/60 p-5">
               <span className="font-mono text-xs font-bold text-rose-700 uppercase">The Old Way</span>
               <h4 className="font-bold text-[#111111] text-sm mt-1 mb-2">Ticket Ops & Cognitive Saturation</h4>
               <p className="text-xs text-[#555555] leading-relaxed">
@@ -276,7 +276,7 @@ export default function DevOpsPlatform() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 shadow-sm">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-5">
               <span className="font-mono text-xs font-bold text-emerald-700 uppercase">The Platform Way</span>
               <h4 className="font-bold text-[#111111] text-sm mt-1 mb-2">Self-Service Golden Paths</h4>
               <p className="text-xs text-[#555555] leading-relaxed">
@@ -287,8 +287,8 @@ export default function DevOpsPlatform() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
-            <h4 className="font-mono text-xs uppercase tracking-wider text-orange-400 font-bold mb-3">
+          <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-[#C2410C] font-bold mb-3">
               Team Topologies Interaction Models
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
@@ -297,7 +297,7 @@ export default function DevOpsPlatform() {
                 Feature developers delivering user value directly. Consumers of the platform.
               </div>
               <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
-                <strong className="text-orange-400 block mb-1">Platform Team</strong>
+                <strong className="text-[#C2410C] block mb-1">Platform Team</strong>
                 Treats infrastructure as an internal product. Builds golden paths and self-service APIs.
               </div>
               <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
@@ -323,8 +323,8 @@ export default function DevOpsPlatform() {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
-              <span className="font-mono text-xs font-bold text-orange-600 uppercase">Developer Portal (The Front Door)</span>
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
+              <span className="font-mono text-xs font-bold text-[#C2410C] uppercase">Developer Portal (The Front Door)</span>
               <h4 className="font-bold text-[#111111] text-sm mt-1 mb-2">Discovery, UI & Catalog</h4>
               <p className="text-xs text-[#555555] leading-relaxed">
                 The user-facing pane of glass where developers discover existing services, view documentation (TechDocs),
@@ -332,7 +332,7 @@ export default function DevOpsPlatform() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
               <span className="font-mono text-xs font-bold text-[#111111] uppercase">Internal Developer Platform (The Building)</span>
               <h4 className="font-bold text-[#111111] text-sm mt-1 mb-2">Engines, APIs & Reconciliation</h4>
               <p className="text-xs text-[#555555] leading-relaxed">
@@ -342,7 +342,7 @@ export default function DevOpsPlatform() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 shadow-sm">
+          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-5">
             <h4 className="font-bold text-amber-950 text-sm mb-2 flex items-center gap-2">
               <AlertTriangle size={16} className="text-amber-700" />
               The Empty Portal Trap
@@ -369,31 +369,31 @@ export default function DevOpsPlatform() {
             engineering task. It embodies the organization's best practices by default.
           </p>
 
-          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
-            <h4 className="font-mono text-xs uppercase tracking-wider text-orange-400 font-bold mb-3">
+          <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-[#C2410C] font-bold mb-3">
               Standard Anatomy of a Golden Path Repository
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
               <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
-                <span className="text-orange-400 font-bold block mb-1">catalog-info.yaml</span>
+                <span className="text-[#C2410C] font-bold block mb-1">catalog-info.yaml</span>
                 Registers service name, owning team, runbook URL, and API contracts into Backstage.
               </div>
               <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
-                <span className="text-orange-400 font-bold block mb-1">.github/workflows/ci.yml</span>
+                <span className="text-[#C2410C] font-bold block mb-1">.github/workflows/ci.yml</span>
                 Inherits hardened organization workflows: SAST (Bandit), Trivy, Syft SBOM, and Cosign.
               </div>
               <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
-                <span className="text-orange-400 font-bold block mb-1">deploy/overlays/</span>
+                <span className="text-[#C2410C] font-bold block mb-1">deploy/overlays/</span>
                 Kustomize manifests ready for Argo CD GitOps synchronization across staging and production.
               </div>
               <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
-                <span className="text-orange-400 font-bold block mb-1">docs/runbook.md</span>
+                <span className="text-[#C2410C] font-bold block mb-1">docs/runbook.md</span>
                 Living troubleshooting guide with Prometheus alert queries and escalation paths.
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
             <h4 className="font-bold text-[#111111] text-sm mb-2">Golden Paths as Maintained Products</h4>
             <p className="text-xs text-[#555555] leading-relaxed">
               A template is not "fire-and-forget". If an unpatched CVE emerges or Kubernetes deprecates an API version,
@@ -415,13 +415,13 @@ export default function DevOpsPlatform() {
           <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
             During an incident at 2:00 AM, the first question is rarely "What code changed?" but rather:
             <strong> Who owns this service, where is the runbook, and what are its upstream dependencies?</strong>
-            The Backstage Software Catalog answers this definitively through version-controlled <code className="font-mono text-orange-600">catalog-info.yaml</code> files.
+            The Backstage Software Catalog answers this definitively through version-controlled <code className="font-mono text-[#C2410C]">catalog-info.yaml</code> files.
           </p>
 
-          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
+          <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white">
             <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
               <div className="flex items-center gap-2">
-                <FileCode size={14} className="text-orange-400" />
+                <FileCode size={14} className="text-[#C2410C]" />
                 <span>catalog-info.yaml • Declarative Service Ownership</span>
               </div>
               <button
@@ -475,8 +475,8 @@ spec:
             A <strong>Platform API</strong> (built via Kubernetes CRDs or Crossplane Compositions) exposes high-level capabilities.
           </p>
 
-          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
-            <h4 className="font-mono text-xs uppercase tracking-wider text-orange-400 font-bold mb-3">
+          <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-[#C2410C] font-bold mb-3">
               Developer Intent vs. Underlying Platform Implementation
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
@@ -500,7 +500,7 @@ spec:
               </div>
 
               <div className="p-3.5 rounded-xl bg-[#111111] border border-[#111111]">
-                <span className="text-orange-400 font-bold block mb-1">Platform Reconciles Automatically:</span>
+                <span className="text-[#C2410C] font-bold block mb-1">Platform Reconciles Automatically:</span>
                 <ul className="text-neutral-400 space-y-1 mt-2">
                   <li>✔ AWS RDS PostgreSQL + Private Subnet Group</li>
                   <li>✔ AWS IAM Role for ServiceAccount (IRSA)</li>
@@ -529,15 +529,15 @@ spec:
             Instead, it submits a pull request to a central GitOps configuration repository.
           </p>
 
-          <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
             <h4 className="font-bold text-[#111111] text-sm mb-3">The Platform GitOps Loop</h4>
             <div className="space-y-3 font-mono text-xs">
               <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
-                <span className="px-2 py-0.5 rounded bg-orange-600 font-bold text-white shrink-0">1. Build</span>
+                <span className="px-2 py-0.5 rounded bg-[#111111] font-bold text-white shrink-0">1. Build</span>
                 <span>GitHub Actions builds image, signs digest with Cosign, and opens PR to config repo.</span>
               </div>
               <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
-                <span className="px-2 py-0.5 rounded bg-orange-600 font-bold text-white shrink-0">2. Review</span>
+                <span className="px-2 py-0.5 rounded bg-[#111111] font-bold text-white shrink-0">2. Review</span>
                 <span>Automated policy checks verify image signature and test coverage before auto-merging.</span>
               </div>
               <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-3">
@@ -563,19 +563,19 @@ spec:
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-center">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
               <span className="block text-2xl font-black text-[#111111]">15m</span>
               <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Time to 1st Deploy</span>
             </div>
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
               <span className="block text-2xl font-black text-emerald-600">94%</span>
               <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Self-Service Rate</span>
             </div>
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-sm">
-              <span className="block text-2xl font-black text-orange-600">85%</span>
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
+              <span className="block text-2xl font-black text-[#C2410C]">85%</span>
               <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Golden Path Adoption</span>
             </div>
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
               <span className="block text-2xl font-black text-[#111111]">-70%</span>
               <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Support Tickets</span>
             </div>
@@ -596,15 +596,15 @@ spec:
             The developer fills out one form in Backstage and receives an end-to-end working ecosystem:
           </p>
 
-          <div className="rounded-2xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl">
-            <h4 className="font-mono text-xs uppercase tracking-wider text-orange-400 font-bold mb-3">
+          <div className="rounded-xl border border-[#111111] bg-[#111111] p-6 text-white">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-[#C2410C] font-bold mb-3">
               End-to-End Self-Service Fulfillment
             </h4>
             <div className="space-y-2 text-xs font-mono text-neutral-300">
               <p>✔ <strong>Scaffold:</strong> Creates GitHub repo with Python code, tests, and catalog-info.yaml.</p>
               <p>✔ <strong>CI/CD:</strong> Configures GitHub Actions with SAST (Bandit), Trivy, Syft, and Cosign.</p>
               <p>✔ <strong>GitOps:</strong> Generates Argo CD Application pointing to staging cluster overlay.</p>
-              <p>✔ <strong>Observability:</strong> Pre-wires Prometheus metrics endpoint (<code className="text-orange-400">/metrics</code>) and Grafana dashboard.</p>
+              <p>✔ <strong>Observability:</strong> Pre-wires Prometheus metrics endpoint (<code className="text-[#C2410C]">/metrics</code>) and Grafana dashboard.</p>
               <p>✔ <strong>Runbook:</strong> Links on-call escalation rotation and troubleshooting procedures.</p>
             </div>
           </div>
@@ -626,11 +626,9 @@ spec:
     return <ModuleErrorState track="devops" currentModuleId="platform" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#111111] selection:text-white">
       {/* BACKGROUND AMBIENT GLOW */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-16 left-1/3 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 right-12 w-96 h-96 bg-amber-500/[0.03] rounded-full blur-[150px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
@@ -641,10 +639,10 @@ return (
         />
 
         {/* HERO SECTION */}
-        <div className="mt-8 rounded-xl border border-[#E5E5E5]/80 bg-white/90 p-6 sm:p-10 shadow-sm ">
+        <div className="mt-8 rounded-xl border border-[#E5E5E5]/80 bg-white p-6 sm:p-10">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-50 border border-orange-200/60 px-3 py-1 text-xs font-mono font-bold text-orange-700 mb-4">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-mono font-bold text-[#555555] mb-4">
                 <Workflow size={14} />
                 <span>Internal Developer Platforms & Golden Paths</span>
               </div>
@@ -659,19 +657,19 @@ return (
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 text-center shrink-0">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
                 <span className="block text-2xl font-black text-[#111111]">CNCF</span>
                 <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Platform Standard</span>
               </div>
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
-                <span className="block text-2xl font-black text-orange-600">IDP</span>
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
+                <span className="block text-2xl font-black text-[#C2410C]">IDP</span>
                 <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Self-Service</span>
               </div>
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
                 <span className="block text-2xl font-black text-[#111111]">4</span>
                 <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Interactive Labs</span>
               </div>
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/80 p-3.5">
                 <span className="block text-2xl font-black text-emerald-600">15</span>
                 <span className="text-[11px] font-mono text-[#6B6B6B] uppercase">Mastery Qs</span>
               </div>
@@ -698,11 +696,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
                   isActive
-                    ? "bg-[#111111] text-white shadow-md"
-                    : "bg-white/80 text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]/60"
+                    ? "bg-[#111111] text-white"
+                    : "bg-white text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]/60"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-orange-400" : "text-neutral-400"} />
+                <Icon size={14} className={isActive ? "text-[#C2410C]" : "text-neutral-400"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -726,21 +724,21 @@ return (
                   <button
                     key={topic.id}
                     onClick={() => setSelectedTopic(idx)}
-                    className={`w-full text-left p-4 rounded-2xl border transition flex items-start gap-3.5 ${
+                    className={`w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 ${
                       isSelected
-                        ? "border-orange-500 bg-white shadow-sm ring-1 ring-orange-500"
+                        ? "border-[#111111] bg-white ring-1 ring-[#111111]/15"
                         : "border-[#E5E5E5]/70 bg-white/70 hover:bg-white hover:border-[#D4D4D8]"
                     }`}
                   >
                     <div
                       className={`p-2.5 rounded-xl shrink-0 ${
-                        isSelected ? "bg-orange-500 text-white" : "bg-[#F4F4F5] text-[#555555]"
+                        isSelected ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                       }`}
                     >
                       <Icon size={16} />
                     </div>
                     <div>
-                      <span className="font-mono text-[10px] font-bold uppercase text-orange-600 block">
+                      <span className="font-mono text-[10px] font-bold uppercase text-[#C2410C] block">
                         {topic.tag}
                       </span>
                       <h3 className="font-bold text-[#111111] text-xs sm:text-sm mt-0.5 leading-snug">
@@ -757,10 +755,10 @@ return (
 
             {/* RIGHT MAIN PANEL: SELECTED TOPIC CONTENT */}
             <div className="lg:col-span-8">
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4 mb-6">
                   <div>
-                    <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+                    <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                       {theoryTopics[selectedTopic].tag}
                     </span>
                     <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -799,8 +797,8 @@ return (
         {/* =================================================================== */}
         {activeTab === "scaffold-lab" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
-              <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
+              <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                 Interactive Platform Lab 1
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
@@ -814,9 +812,9 @@ return (
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* FORM CONTROLS */}
-              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm space-y-5">
+              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 space-y-5">
                 <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
-                  <Workflow size={16} className="text-orange-600" />
+                  <Workflow size={16} className="text-[#C2410C]" />
                   <span>Service Template Inputs</span>
                 </h3>
 
@@ -826,7 +824,7 @@ return (
                     type="text"
                     value={serviceName}
                     onChange={(e) => setServiceName(e.target.value)}
-                    className="w-full text-xs font-mono p-3 rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] focus:bg-white focus:border-orange-500 focus:outline-none"
+                    className="w-full text-xs font-mono p-3 rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] focus:bg-white focus:border-[#111111] focus:outline-none"
                   />
                 </div>
 
@@ -836,7 +834,7 @@ return (
                     type="text"
                     value={owningTeam}
                     onChange={(e) => setOwningTeam(e.target.value)}
-                    className="w-full text-xs font-mono p-3 rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] focus:bg-white focus:border-orange-500 focus:outline-none"
+                    className="w-full text-xs font-mono p-3 rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] focus:bg-white focus:border-[#111111] focus:outline-none"
                   />
                 </div>
 
@@ -853,7 +851,7 @@ return (
                         onClick={() => setRuntimeLanguage(rt.id)}
                         className={`p-2.5 rounded-xl border text-center text-xs font-bold transition ${
                           runtimeLanguage === rt.id
-                            ? "border-orange-500 bg-orange-50/80 text-orange-950"
+                            ? "border-[#111111] bg-[#F4F4F5] text-[#111111]"
                             : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                         }`}
                       >
@@ -865,7 +863,7 @@ return (
 
                 <div
                   onClick={() => setIncludeDatabase(!includeDatabase)}
-                  className={`cursor-pointer p-3.5 rounded-2xl border transition flex items-center justify-between ${
+                  className={`cursor-pointer p-3.5 rounded-xl border transition flex items-center justify-between ${
                     includeDatabase ? "border-emerald-500 bg-emerald-50/60" : "border-[#E5E5E5] bg-[#FAFAFA]"
                   }`}
                 >
@@ -887,7 +885,7 @@ return (
                         onClick={() => setTargetEnv(env)}
                         className={`p-2 rounded-xl border text-center text-xs font-mono font-bold uppercase transition ${
                           targetEnv === env
-                            ? "border-orange-500 bg-orange-50/80 text-orange-950"
+                            ? "border-[#111111] bg-[#F4F4F5] text-[#111111]"
                             : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FAFAFA]"
                         }`}
                       >
@@ -900,7 +898,7 @@ return (
                 <button
                   disabled={scaffoldingStatus === "generating"}
                   onClick={handleScaffoldRepository}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-orange-600 p-3 text-xs font-bold text-white shadow-sm hover:bg-orange-700 disabled:opacity-50 transition"
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#111111] p-3 text-xs font-bold text-white hover:bg-[#27272A] disabled:opacity-50 transition"
                 >
                   <Play size={14} />
                   <span>{scaffoldingStatus === "generating" ? "Scaffolding Repository..." : "Generate Golden Path Service"}</span>
@@ -908,11 +906,11 @@ return (
               </div>
 
               {/* GENERATED REPOSITORY VIEW */}
-              <div className="lg:col-span-7 rounded-xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl flex flex-col justify-between">
+              <div className="lg:col-span-7 rounded-xl border border-[#111111] bg-[#111111] p-6 text-white flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
                     <div className="flex items-center gap-2">
-                      <FolderTree size={14} className="text-orange-400" />
+                      <FolderTree size={14} className="text-[#C2410C]" />
                       <span>{serviceName}/ • Generated Repository Manifest</span>
                     </div>
                     <span>{generatedFiles.length} files scaffolded</span>
@@ -925,7 +923,7 @@ return (
                         className="p-3 rounded-xl bg-[#111111] border border-[#111111] flex items-center justify-between text-xs font-mono"
                       >
                         <div className="flex items-center gap-2.5">
-                          <FileCode size={14} className="text-orange-400" />
+                          <FileCode size={14} className="text-[#C2410C]" />
                           <span className="text-neutral-200 font-bold">{file.name}</span>
                         </div>
                         <span className="text-[#6B6B6B] text-[11px] hidden sm:inline">{file.desc}</span>
@@ -934,7 +932,7 @@ return (
                   </div>
 
                   {scaffoldingStatus === "completed" && (
-                    <div className="mt-5 p-4 rounded-2xl bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs font-mono space-y-1">
+                    <div className="mt-5 p-4 rounded-xl bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs font-mono space-y-1">
                       <div className="font-bold flex items-center gap-1.5">
                         <CheckCircle2 size={14} />
                         <span>Golden Path Successfully Initialized!</span>
@@ -960,8 +958,8 @@ return (
         {/* =================================================================== */}
         {activeTab === "catalog-lab" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
-              <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
+              <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                 Interactive Platform Lab 2
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
@@ -975,7 +973,7 @@ return (
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* CATALOG LIST */}
-              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm space-y-4">
+              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                   <h3 className="font-bold text-[#111111] text-sm">Registered Components</h3>
                   <select
@@ -997,9 +995,9 @@ return (
                       <div
                         key={idx}
                         onClick={() => setSelectedCatalogItem(idx)}
-                        className={`cursor-pointer p-3.5 rounded-2xl border transition ${
+                        className={`cursor-pointer p-3.5 rounded-xl border transition ${
                           isSelected
-                            ? "border-orange-500 bg-orange-50/70 shadow-sm ring-1 ring-orange-500"
+                            ? "border-[#111111] bg-[#F4F4F5] ring-1 ring-[#111111]/15"
                             : "border-[#E5E5E5] bg-white hover:bg-[#FAFAFA]"
                         }`}
                       >
@@ -1027,22 +1025,22 @@ return (
               </div>
 
               {/* COMPONENT DETAIL DRAWER */}
-              <div className="lg:col-span-7 rounded-xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl flex flex-col justify-between">
+              <div className="lg:col-span-7 rounded-xl border border-[#111111] bg-[#111111] p-6 text-white flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
                     <span>Component Detail • {filteredCatalog[selectedCatalogItem]?.name}</span>
-                    <span className="text-orange-400">catalog-info.yaml metadata</span>
+                    <span className="text-[#C2410C]">catalog-info.yaml metadata</span>
                   </div>
 
                   <div className="mt-4 space-y-4 text-xs font-mono">
-                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#111111] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#111111] border border-[#111111] space-y-2">
                       <div className="flex justify-between">
                         <span className="text-neutral-400">Component Name:</span>
                         <strong className="text-white">{filteredCatalog[selectedCatalogItem]?.name}</strong>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-neutral-400">Owning Team:</span>
-                        <strong className="text-orange-400">{filteredCatalog[selectedCatalogItem]?.owner}</strong>
+                        <strong className="text-[#C2410C]">{filteredCatalog[selectedCatalogItem]?.owner}</strong>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-neutral-400">Repository:</span>
@@ -1054,7 +1052,7 @@ return (
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#111111]">
+                    <div className="p-4 rounded-xl bg-[#111111] border border-[#111111]">
                       <span className="text-neutral-400 block mb-2 font-bold">API Contracts & Dependencies:</span>
                       <div className="space-y-1 text-neutral-300">
                         <p>Provides: {filteredCatalog[selectedCatalogItem]?.apis.join(", ") || "None"}</p>
@@ -1078,8 +1076,8 @@ return (
         {/* =================================================================== */}
         {activeTab === "api-lab" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
-              <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
+              <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                 Interactive Platform Lab 3
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
@@ -1093,15 +1091,15 @@ return (
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* CONTROLS */}
-              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm space-y-5">
+              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 space-y-5">
                 <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
-                  <Sliders size={16} className="text-orange-600" />
+                  <Sliders size={16} className="text-[#C2410C]" />
                   <span>Platform Feature Toggles</span>
                 </h3>
 
                 <div
                   onClick={() => setEnableCache(!enableCache)}
-                  className={`cursor-pointer p-3.5 rounded-2xl border transition flex items-center justify-between ${
+                  className={`cursor-pointer p-3.5 rounded-xl border transition flex items-center justify-between ${
                     enableCache ? "border-emerald-500 bg-emerald-50/60" : "border-[#E5E5E5] bg-[#FAFAFA]"
                   }`}
                 >
@@ -1116,7 +1114,7 @@ return (
 
                 <div
                   onClick={() => setEnableHighAvailability(!enableHighAvailability)}
-                  className={`cursor-pointer p-3.5 rounded-2xl border transition flex items-center justify-between ${
+                  className={`cursor-pointer p-3.5 rounded-xl border transition flex items-center justify-between ${
                     enableHighAvailability ? "border-emerald-500 bg-emerald-50/60" : "border-[#E5E5E5] bg-[#FAFAFA]"
                   }`}
                 >
@@ -1129,7 +1127,7 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-2">
                   <span className="font-bold text-[#111111] block">Why Platform APIs Win:</span>
                   <p className="text-[#555555] leading-relaxed">
                     The developer modifies <strong>2 lines of YAML</strong>. The platform control plane translates this into
@@ -1139,7 +1137,7 @@ return (
               </div>
 
               {/* CODE COMPARISON */}
-              <div className="lg:col-span-7 rounded-xl border border-[#111111] bg-[#111111] p-6 text-white shadow-xl flex flex-col justify-between">
+              <div className="lg:col-span-7 rounded-xl border border-[#111111] bg-[#111111] p-6 text-white flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs font-mono text-neutral-400">
                     <span>Developer Platform API Spec</span>
@@ -1181,8 +1179,8 @@ spec:
         {/* =================================================================== */}
         {activeTab === "devex-lab" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
-              <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
+              <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                 Interactive Platform Lab 4
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
@@ -1196,16 +1194,16 @@ spec:
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* SLIDERS */}
-              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-sm space-y-6">
+              <div className="lg:col-span-5 rounded-xl border border-[#E5E5E5] bg-white p-6 space-y-6">
                 <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
-                  <Sliders size={16} className="text-orange-600" />
+                  <Sliders size={16} className="text-[#C2410C]" />
                   <span>Organization Parameters</span>
                 </h3>
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
                     <span className="text-[#555555]">Engineering Team Size:</span>
-                    <span className="text-orange-600">{developerCount} Engineers</span>
+                    <span className="text-[#C2410C]">{developerCount} Engineers</span>
                   </div>
                   <input
                     type="range"
@@ -1214,14 +1212,14 @@ spec:
                     step="10"
                     value={developerCount}
                     onChange={(e) => setDeveloperCount(Number(e.target.value))}
-                    className="w-full accent-orange-500"
+                    className="w-full accent-[#111111]"
                   />
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-1.5">
                     <span className="text-[#555555]">New Services / Environments per Year:</span>
-                    <span className="text-orange-600">{newServicesPerYear} Services</span>
+                    <span className="text-[#C2410C]">{newServicesPerYear} Services</span>
                   </div>
                   <input
                     type="range"
@@ -1230,7 +1228,7 @@ spec:
                     step="5"
                     value={newServicesPerYear}
                     onChange={(e) => setNewServicesPerYear(Number(e.target.value))}
-                    className="w-full accent-orange-500"
+                    className="w-full accent-[#111111]"
                   />
                 </div>
 
@@ -1253,7 +1251,7 @@ spec:
 
               {/* IMPACT METRICS */}
               <div className="lg:col-span-7 space-y-6">
-                <div className="rounded-xl border border-emerald-300 bg-emerald-50/60 p-6 sm:p-8 shadow-sm">
+                <div className="rounded-xl border border-emerald-300 bg-emerald-50/60 p-6 sm:p-8">
                   <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]/60 text-xs font-mono">
                     <span className="font-bold uppercase tracking-wider text-emerald-950">
                       Annual Economic & Efficiency ROI
@@ -1292,10 +1290,10 @@ spec:
         {/* =================================================================== */}
         {activeTab === "failure-drills" && (
           <div className="mt-8 space-y-8 mb-16">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Section 16 Audit Standard
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
@@ -1306,15 +1304,15 @@ spec:
                     and handles failures gracefully with transparent diagnostics.
                   </p>
                 </div>
-                <div className="shrink-0 flex items-center gap-3 bg-[#FAFAFA] border border-[#E5E5E5] px-4 py-3 rounded-2xl">
-                  <Flame size={20} className="text-orange-600" />
+                <div className="shrink-0 flex items-center gap-3 bg-[#FAFAFA] border border-[#E5E5E5] px-4 py-3 rounded-xl">
+                  <Flame size={20} className="text-[#C2410C]" />
                   <div>
                     <span className="block text-xs font-mono font-bold text-[#111111]">
                       Drills Completed: {drillChecksCompleted} / 7
                     </span>
                     <div className="w-32 bg-[#E5E5E5] h-1.5 rounded-full overflow-hidden mt-1">
                       <div
-                        className="bg-orange-600 h-full transition-all duration-300"
+                        className="bg-[#111111] h-full transition-all duration-300"
                         style={{ width: `${(drillChecksCompleted / 7) * 100}%` }}
                       />
                     </div>
@@ -1373,10 +1371,10 @@ spec:
                   <div
                     key={drill.id}
                     onClick={() => toggleDrillCheck(drill.id)}
-                    className={`cursor-pointer rounded-2xl border p-5 transition flex flex-col justify-between ${
+                    className={`cursor-pointer rounded-xl border p-5 transition flex flex-col justify-between ${
                       isDone
-                        ? "border-emerald-500 bg-emerald-50/50 shadow-sm"
-                        : "border-[#E5E5E5] bg-white hover:border-orange-300"
+                        ? "border-emerald-500 bg-emerald-50/50"
+                        : "border-[#E5E5E5] bg-white hover:border-[#D4D4D8]"
                     }`}
                   >
                     <div>
@@ -1409,8 +1407,8 @@ spec:
         {/* =================================================================== */}
         {activeTab === "mastery" && (
           <div className="mt-8 space-y-6 mb-16">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-sm">
-              <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
+              <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                 Production Certification
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#111111] mt-1">
@@ -1428,14 +1426,14 @@ spec:
                 return (
                   <div
                     key={qIdx}
-                    className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm transition"
+                    className="rounded-xl border border-[#E5E5E5] bg-white p-5 transition"
                   >
                     <div
                       onClick={() => setOpenMasteryIndex(isOpen ? null : qIdx)}
                       className="cursor-pointer flex items-start justify-between gap-4"
                     >
                       <div className="flex items-start gap-3">
-                        <span className="font-mono text-xs font-bold text-orange-600 bg-orange-50 px-2.5 py-1 rounded-lg border border-orange-200 shrink-0">
+                        <span className="font-mono text-xs font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-lg border border-[#E5E5E5] shrink-0">
                           Q{qIdx + 1}
                         </span>
                         <h4 className="font-bold text-[#111111] text-sm sm:text-base leading-snug">
@@ -1473,8 +1471,8 @@ spec:
                           ))}
                         </div>
 
-                        <div className="p-4 rounded-xl bg-orange-50/80 border border-orange-200 text-xs text-[#111111] leading-relaxed font-sans">
-                          <strong className="text-orange-900 font-bold block mb-1">
+                        <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111] leading-relaxed font-sans">
+                          <strong className="text-[#111111] font-bold block mb-1">
                             Architectural Rationale:
                           </strong>
                           {mq.a}
@@ -1489,9 +1487,9 @@ spec:
         )}
 
         {/* BOTTOM CURRICULUM FOOTER */}
-        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
           <div>
-            <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
+            <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
               DevOps & SRE Track • Module 12 Complete
             </span>
             <h3 className="text-2xl font-black text-white mt-1">
@@ -1518,7 +1516,7 @@ spec:
             </button>
             <button
               onClick={() => navigate("/learning/devops/capstone")}
-              className="rounded-xl bg-orange-500 px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-orange-600 transition flex items-center gap-2"
+              className="rounded-xl bg-[#111111] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#111111] transition flex items-center gap-2"
             >
               Next: Module 13 — Capstone Project →
             </button>

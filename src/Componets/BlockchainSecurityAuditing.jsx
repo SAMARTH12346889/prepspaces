@@ -787,7 +787,7 @@ export default function BlockchainSecurityAuditing() {
       <ModuleNav track="blockchain" currentModuleId="security-auditing" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-xl p-2.5 sm:p-3 shadow-2xs">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
             <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
@@ -796,7 +796,7 @@ export default function BlockchainSecurityAuditing() {
                 onClick={() => setActiveTab("theory")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "theory"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -807,7 +807,7 @@ export default function BlockchainSecurityAuditing() {
                 onClick={() => setActiveTab("simulators")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "simulators"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -817,7 +817,7 @@ export default function BlockchainSecurityAuditing() {
           </div>
 
           <div className="hidden md:flex items-center gap-2 text-xs font-mono text-neutral-500 pr-1">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] animate-pulse" />
             <span>Module 18 · Smart Contract Security</span>
           </div>
         </div>
@@ -860,7 +860,7 @@ export default function BlockchainSecurityAuditing() {
         </div>
 
         {/* SIMULATOR 1: REENTRANCY CALL STACK SANDBOX */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
@@ -878,7 +878,7 @@ export default function BlockchainSecurityAuditing() {
                 onClick={() => { setReentrancyMode("vulnerable"); setReentrancyStep(0); }}
                 className={`px-3 py-1.5 rounded-lg transition ${
                   reentrancyMode === "vulnerable"
-                    ? "bg-rose-600 text-white shadow-sm"
+                    ? "bg-rose-600 text-white"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -888,7 +888,7 @@ export default function BlockchainSecurityAuditing() {
                 onClick={() => { setReentrancyMode("secure"); setReentrancyStep(0); }}
                 className={`px-3 py-1.5 rounded-lg transition ${
                   reentrancyMode === "secure"
-                    ? "bg-emerald-600 text-white shadow-sm"
+                    ? "bg-emerald-600 text-white"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -939,7 +939,7 @@ export default function BlockchainSecurityAuditing() {
                 <button
                   onClick={handleStepReentrancy}
                   disabled={reentrancyFinished}
-                  className={`flex-1 py-2.5 px-4 rounded-xl text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition shadow-sm ${
+                  className={`flex-1 py-2.5 px-4 rounded-xl text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition ${
                     reentrancyFinished
                       ? "bg-neutral-400 cursor-not-allowed"
                       : reentrancyMode === "vulnerable"
@@ -1011,7 +1011,7 @@ export default function BlockchainSecurityAuditing() {
         </div>
 
         {/* SIMULATOR 2: FLASH LOAN PRICE MANIPULATION */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 02
@@ -1132,7 +1132,7 @@ export default function BlockchainSecurityAuditing() {
         </div>
 
         {/* SIMULATOR 3: PROXY STORAGE COLLISION VISUALIZER */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
@@ -1149,7 +1149,7 @@ export default function BlockchainSecurityAuditing() {
               <button
                 onClick={() => setProxyStorageMode("unstructured")}
                 className={`px-3 py-1.5 rounded-lg transition ${
-                  proxyStorageMode === "unstructured" ? "bg-rose-600 text-white shadow-sm" : "text-neutral-600 hover:text-neutral-900"
+                  proxyStorageMode === "unstructured" ? "bg-rose-600 text-white" : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
                 Vulnerable (Slot 0 Overwrite)
@@ -1157,7 +1157,7 @@ export default function BlockchainSecurityAuditing() {
               <button
                 onClick={() => setProxyStorageMode("eip1967")}
                 className={`px-3 py-1.5 rounded-lg transition ${
-                  proxyStorageMode === "eip1967" ? "bg-emerald-600 text-white shadow-sm" : "text-neutral-600 hover:text-neutral-900"
+                  proxyStorageMode === "eip1967" ? "bg-emerald-600 text-white" : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
                 Secure (EIP-1967 Hash Slots)
@@ -1245,7 +1245,7 @@ export default function BlockchainSecurityAuditing() {
         </div>
 
         {/* SIMULATOR 4: SLITHER STATIC ANALYSIS & INVARIANT TERMINAL */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 04
@@ -1280,7 +1280,7 @@ export default function BlockchainSecurityAuditing() {
               <div className="flex gap-2">
                 <button
                   onClick={() => setAuditScanExecuted(true)}
-                  className="flex-1 py-2.5 px-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition shadow-sm"
+                  className="flex-1 py-2.5 px-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition"
                 >
                   <Cpu className="w-3.5 h-3.5 text-amber-400" />
                   Run Slither & Fuzz Tests
@@ -1302,7 +1302,7 @@ export default function BlockchainSecurityAuditing() {
             </div>
 
             {/* Terminal Output */}
-            <div className="lg:col-span-7 bg-[#1e1e24] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto shadow-inner min-h-[220px] flex flex-col justify-between">
+            <div className="lg:col-span-7 bg-[#1e1e24] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto min-h-[220px] flex flex-col justify-between">
               {!auditScanExecuted ? (
                 <div className="text-neutral-500 italic py-8 text-center text-xs">
                   $ slither . && forge test --fuzz-runs 10000<br/>
@@ -1825,7 +1825,7 @@ slither . --json slither-report.json`}
         </div>
 
         {/* SIMULATOR 1: REENTRANCY CALL STACK SANDBOX */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
@@ -1843,7 +1843,7 @@ slither . --json slither-report.json`}
                 onClick={() => { setReentrancyMode("vulnerable"); setReentrancyStep(0); }}
                 className={`px-3 py-1.5 rounded-lg transition ${
                   reentrancyMode === "vulnerable"
-                    ? "bg-rose-600 text-white shadow-sm"
+                    ? "bg-rose-600 text-white"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -1853,7 +1853,7 @@ slither . --json slither-report.json`}
                 onClick={() => { setReentrancyMode("secure"); setReentrancyStep(0); }}
                 className={`px-3 py-1.5 rounded-lg transition ${
                   reentrancyMode === "secure"
-                    ? "bg-emerald-600 text-white shadow-sm"
+                    ? "bg-emerald-600 text-white"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -1904,7 +1904,7 @@ slither . --json slither-report.json`}
                 <button
                   onClick={handleStepReentrancy}
                   disabled={reentrancyFinished}
-                  className={`flex-1 py-2.5 px-4 rounded-xl text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition shadow-sm ${
+                  className={`flex-1 py-2.5 px-4 rounded-xl text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition ${
                     reentrancyFinished
                       ? "bg-neutral-400 cursor-not-allowed"
                       : reentrancyMode === "vulnerable"
@@ -1976,7 +1976,7 @@ slither . --json slither-report.json`}
         </div>
 
         {/* SIMULATOR 2: FLASH LOAN PRICE MANIPULATION */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 02
@@ -2097,7 +2097,7 @@ slither . --json slither-report.json`}
         </div>
 
         {/* SIMULATOR 3: PROXY STORAGE COLLISION VISUALIZER */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
@@ -2114,7 +2114,7 @@ slither . --json slither-report.json`}
               <button
                 onClick={() => setProxyStorageMode("unstructured")}
                 className={`px-3 py-1.5 rounded-lg transition ${
-                  proxyStorageMode === "unstructured" ? "bg-rose-600 text-white shadow-sm" : "text-neutral-600 hover:text-neutral-900"
+                  proxyStorageMode === "unstructured" ? "bg-rose-600 text-white" : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
                 Vulnerable (Slot 0 Overwrite)
@@ -2122,7 +2122,7 @@ slither . --json slither-report.json`}
               <button
                 onClick={() => setProxyStorageMode("eip1967")}
                 className={`px-3 py-1.5 rounded-lg transition ${
-                  proxyStorageMode === "eip1967" ? "bg-emerald-600 text-white shadow-sm" : "text-neutral-600 hover:text-neutral-900"
+                  proxyStorageMode === "eip1967" ? "bg-emerald-600 text-white" : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
                 Secure (EIP-1967 Hash Slots)
@@ -2210,7 +2210,7 @@ slither . --json slither-report.json`}
         </div>
 
         {/* SIMULATOR 4: SLITHER STATIC ANALYSIS & INVARIANT TERMINAL */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
           <div className="border-b border-[#E5E5E5] pb-4 mb-6">
             <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
               Simulator 04
@@ -2245,7 +2245,7 @@ slither . --json slither-report.json`}
               <div className="flex gap-2">
                 <button
                   onClick={() => setAuditScanExecuted(true)}
-                  className="flex-1 py-2.5 px-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition shadow-sm"
+                  className="flex-1 py-2.5 px-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition"
                 >
                   <Cpu className="w-3.5 h-3.5 text-amber-400" />
                   Run Slither & Fuzz Tests
@@ -2267,7 +2267,7 @@ slither . --json slither-report.json`}
             </div>
 
             {/* Terminal Output */}
-            <div className="lg:col-span-7 bg-[#1e1e24] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto shadow-inner min-h-[220px] flex flex-col justify-between">
+            <div className="lg:col-span-7 bg-[#1e1e24] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto min-h-[220px] flex flex-col justify-between">
               {!auditScanExecuted ? (
                 <div className="text-neutral-500 italic py-8 text-center text-xs">
                   $ slither . && forge test --fuzz-runs 10000<br/>
@@ -2554,7 +2554,7 @@ contract VulnerableVaultTest is Test {
 
         <div className="space-y-4">
           {auditFindings.map((finding) => (
-            <div key={finding.id} className="bg-white rounded-xl border border-[#E5E5E5] p-5 shadow-sm space-y-3">
+            <div key={finding.id} className="bg-white rounded-xl border border-[#E5E5E5] p-5 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-300">
@@ -2694,7 +2694,7 @@ contract VulnerableVaultTest is Test {
             return (
               <div
                 key={iq.id}
-                className="bg-white rounded-xl border border-[#E5E5E5] overflow-hidden shadow-sm transition"
+                className="bg-white rounded-xl border border-[#E5E5E5] overflow-hidden transition"
               >
                 <button
                   onClick={() => toggleInterviewExpand(iq.id)}
@@ -2779,7 +2779,7 @@ contract VulnerableVaultTest is Test {
             return (
               <div
                 key={q.id}
-                className={`bg-white rounded-xl border p-5 transition shadow-sm ${
+                className={`bg-white rounded-xl border p-5 transition ${
                   isAnswered
                     ? isCorrect
                       ? "border-emerald-300 bg-emerald-50/20"
@@ -2902,7 +2902,7 @@ contract VulnerableVaultTest is Test {
               href={res.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-4 bg-white rounded-xl border border-[#E5E5E5] hover:border-amber-500 hover:shadow-sm transition flex flex-col justify-between group"
+              className="p-4 bg-white rounded-xl border border-[#E5E5E5] hover:border-amber-500 transition flex flex-col justify-between group"
             >
               <div>
                 <span className="text-[10px] font-mono font-bold uppercase text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
@@ -2927,7 +2927,7 @@ contract VulnerableVaultTest is Test {
       {/* ============================================================== */}
       {/* FINAL SUMMARY & CENTRAL ENGINEERING TAKEAWAY                   */}
       {/* ============================================================== */}
-      <section className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+      <section className="p-6 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
         <h3 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
           <CheckCircle2 className="w-5 h-5 text-amber-700" />
           <span>Module 18 Final Summary & Core Security Principle</span>
@@ -2935,7 +2935,7 @@ contract VulnerableVaultTest is Test {
         <p className="text-xs text-neutral-700 leading-relaxed">
           In this module, you explored smart contract systems from an adversarial perspective. You conducted systematic threat modeling, dissected classic and novel vulnerabilities (reentrancy, flash loan oracle manipulation, delegatecall storage collisions, and arithmetic precision errors), executed static analysis with Slither, and practiced invariant fuzzing with Foundry.
         </p>
-        <div className="p-4 bg-white rounded-xl border border-amber-300 shadow-sm text-xs text-amber-950 font-medium space-y-1">
+        <div className="p-4 bg-white rounded-xl border border-amber-300 text-xs text-amber-950 font-medium space-y-1">
           <div className="text-[11px] font-mono uppercase font-bold text-amber-800">
             Central Security Engineering Principle
           </div>
@@ -2948,7 +2948,7 @@ contract VulnerableVaultTest is Test {
       {/* ============================================================== */}
       {/* INTERACTIVE 28-OBJECTIVE COMPLETION CHECKLIST                  */}
       {/* ============================================================== */}
-      <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 shadow-sm space-y-4">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
           <div>
             <div className="flex items-center gap-2">

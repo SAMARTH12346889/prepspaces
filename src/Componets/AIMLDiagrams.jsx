@@ -88,10 +88,10 @@ export function PolynomialOverfittingTool() {
   }, [fitMetrics]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+          <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
             Regression Simulator 01
           </span>
           <h3 className="text-base font-bold text-[#111111]">
@@ -136,7 +136,7 @@ export function PolynomialOverfittingTool() {
 
           <div className="flex items-center justify-between w-full text-[11px] font-mono text-[#6B6B6B] pt-2 px-2 border-t border-[#E5E5E5] mt-2">
             <span>● Training Points</span>
-            <span className="text-orange-600 font-bold">— Polynomial Hypothesis \(\hat&#123;y&#125;\)</span>
+            <span className="text-[#C2410C] font-bold">— Polynomial Hypothesis \(\hat&#123;y&#125;\)</span>
           </div>
         </div>
 
@@ -145,7 +145,7 @@ export function PolynomialOverfittingTool() {
           <div>
             <label className="text-xs font-bold text-[#555555] flex justify-between">
               <span>Polynomial Degree (Complexity):</span>
-              <span className="font-mono text-orange-600">Degree {degree === 10 ? "9+ (High)" : degree}</span>
+              <span className="font-mono text-[#C2410C]">Degree {degree === 10 ? "9+ (High)" : degree}</span>
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-1.5">
               {[1, 2, 3, 10].map((d) => (
@@ -154,7 +154,7 @@ export function PolynomialOverfittingTool() {
                   onClick={() => setDegree(d)}
                   className={`py-1.5 text-xs font-mono font-bold rounded-lg border transition-all ${
                     degree === d
-                      ? "bg-orange-600 text-white border-orange-600"
+                      ? "bg-[#111111] text-white border-[#111111]"
                       : "bg-[#f5f2eb] text-[#555555] border-[#E5E5E5] hover:bg-white"
                   }`}
                 >
@@ -176,7 +176,7 @@ export function PolynomialOverfittingTool() {
               step="0.2"
               value={noiseLevel}
               onChange={(e) => setNoiseLevel(parseFloat(e.target.value))}
-              className="w-full accent-orange-600 mt-1 cursor-pointer"
+              className="w-full accent-[#111111] mt-1 cursor-pointer"
             />
           </div>
 
@@ -239,10 +239,10 @@ export function SigmoidThresholdSimulator() {
   }, []);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+          <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
             Classification Simulator 02
           </span>
           <h3 className="text-base font-bold text-[#111111]">
@@ -318,7 +318,7 @@ export function SigmoidThresholdSimulator() {
           <div>
             <label className="text-xs font-bold text-[#555555] flex justify-between">
               <span>Logit Input $z = \mathbf&#123;w&#125;^T \mathbf&#123;x&#125; + b$:</span>
-              <span className="font-mono text-orange-600">{logitZ.toFixed(2)}</span>
+              <span className="font-mono text-[#C2410C]">{logitZ.toFixed(2)}</span>
             </label>
             <input
               type="range"
@@ -327,7 +327,7 @@ export function SigmoidThresholdSimulator() {
               step="0.1"
               value={logitZ}
               onChange={(e) => setLogitZ(parseFloat(e.target.value))}
-              className="w-full accent-orange-600 mt-1 cursor-pointer"
+              className="w-full accent-[#111111] mt-1 cursor-pointer"
             />
           </div>
 
@@ -388,17 +388,17 @@ export function ConfusionMatrixMetricCalculator() {
   const f1 = precision + recall > 0 ? (2 * precision * recall) / (precision + recall) : 0;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+          <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
             Evaluation Simulator 03
           </span>
           <h3 className="text-base font-bold text-[#111111]">
             Confusion Matrix, Precision/Recall &amp; F1 Calculator
           </h3>
         </div>
-        <span className="text-xs font-mono bg-orange-50 text-orange-800 px-3 py-1 rounded-full border border-orange-200 font-bold">
+        <span className="text-xs font-mono bg-[#F4F4F5] text-[#555555] px-3 py-1 rounded-full border border-[#E5E5E5] font-bold">
           F1-Score: {(f1 * 100).toFixed(1)}%
         </span>
       </div>
@@ -482,7 +482,7 @@ export function ConfusionMatrixMetricCalculator() {
 
             <div className="bg-[#f5f2eb] p-3 rounded-xl border border-[#E5E5E5]">
               <span className="text-[#6B6B6B] block text-[10px]">Precision</span>
-              <span className="text-base font-bold text-orange-600">{(precision * 100).toFixed(1)}%</span>
+              <span className="text-base font-bold text-[#C2410C]">{(precision * 100).toFixed(1)}%</span>
               <span className="text-[10px] text-[#6B6B6B] block mt-0.5">TP / (TP + FP)</span>
             </div>
 
@@ -499,10 +499,10 @@ export function ConfusionMatrixMetricCalculator() {
             </div>
           </div>
 
-          <div className="bg-orange-50/60 p-3 rounded-xl border border-orange-200 text-xs font-mono">
+          <div className="bg-[#F4F4F5] p-3 rounded-xl border border-[#E5E5E5] text-xs font-mono">
             <div className="flex justify-between items-center mb-1">
-              <span className="font-bold text-orange-900">Harmonic Mean (F1-Score):</span>
-              <span className="font-bold text-orange-700 text-sm">{(f1 * 100).toFixed(2)}%</span>
+              <span className="font-bold text-[#111111]">Harmonic Mean (F1-Score):</span>
+              <span className="font-bold text-[#C2410C] text-sm">{(f1 * 100).toFixed(2)}%</span>
             </div>
             <p className="text-[10px] text-[#555555] font-sans leading-relaxed">
               F1 balances Precision and Recall, especially vital when class distribution is imbalanced (e.g., fraud or rare disease detection).
@@ -589,10 +589,10 @@ export function KMeansClusterSimulator() {
   }, [pointAssignments]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+          <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
             Unsupervised Simulator 04
           </span>
           <h3 className="text-base font-bold text-[#111111]">
@@ -603,7 +603,7 @@ export function KMeansClusterSimulator() {
           <span className="text-xs font-mono bg-[#F4F4F5] text-[#555555] px-3 py-1 rounded-full border border-[#E5E5E5] font-bold">
             Iteration: {step}/2 {step === 2 && "(Converged)"}
           </span>
-          <span className="text-xs font-mono bg-orange-50 text-orange-800 px-3 py-1 rounded-full border border-orange-200 font-bold">
+          <span className="text-xs font-mono bg-[#F4F4F5] text-[#555555] px-3 py-1 rounded-full border border-[#E5E5E5] font-bold">
             Inertia: {inertia}
           </span>
         </div>
@@ -674,7 +674,7 @@ export function KMeansClusterSimulator() {
             <button
               onClick={() => setStep((s) => Math.min(2, s + 1))}
               disabled={step >= 2}
-              className="flex-1 py-2 px-3 bg-orange-600 hover:bg-orange-700 disabled:opacity-40 text-white font-mono text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-xs"
+              className="flex-1 py-2 px-3 bg-[#111111] hover:bg-[#27272A] disabled:opacity-40 text-white font-mono text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all"
             >
               <Play size={14} /> Next Iteration
             </button>
@@ -763,17 +763,17 @@ export function PCADimensionProjectionTool() {
   const mapSvgY = (y) => 110 - y * 45;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+          <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
             Dimensionality Reduction Simulator 05
           </span>
           <h3 className="text-base font-bold text-[#111111]">
             PCA 2D to 1D Projection &amp; Variance Maximization
           </h3>
         </div>
-        <span className="text-xs font-mono bg-orange-50 text-orange-800 px-3 py-1 rounded-full border border-orange-200 font-bold">
+        <span className="text-xs font-mono bg-[#F4F4F5] text-[#555555] px-3 py-1 rounded-full border border-[#E5E5E5] font-bold">
           Explained Variance: {explainedRatio.toFixed(1)}%
         </span>
       </div>
@@ -837,7 +837,7 @@ export function PCADimensionProjectionTool() {
 
           <div className="flex justify-between w-full text-[11px] font-mono text-[#6B6B6B] pt-2 px-2 border-t border-[#E5E5E5] mt-2">
             <span>● 2D Observations</span>
-            <span className="text-orange-600 font-bold">— 1D Projection Line (PC Axis)</span>
+            <span className="text-[#C2410C] font-bold">— 1D Projection Line (PC Axis)</span>
           </div>
         </div>
 
@@ -846,7 +846,7 @@ export function PCADimensionProjectionTool() {
           <div>
             <label className="text-xs font-bold text-[#555555] flex justify-between">
               <span>Projection Vector Angle (&theta;):</span>
-              <span className="font-mono text-orange-600">{angleDeg}&deg;</span>
+              <span className="font-mono text-[#C2410C]">{angleDeg}&deg;</span>
             </label>
             <input
               type="range"
@@ -855,11 +855,11 @@ export function PCADimensionProjectionTool() {
               step="5"
               value={angleDeg}
               onChange={(e) => setAngleDeg(parseInt(e.target.value))}
-              className="w-full accent-orange-600 mt-1 cursor-pointer"
+              className="w-full accent-[#111111] mt-1 cursor-pointer"
             />
             <div className="flex justify-between text-[10px] font-mono text-neutral-400 mt-0.5">
               <span>0&deg;</span>
-              <span className="text-orange-600 font-bold">~28&deg; (PC1 Eigenvector)</span>
+              <span className="text-[#C2410C] font-bold">~28&deg; (PC1 Eigenvector)</span>
               <span>180&deg;</span>
             </div>
           </div>

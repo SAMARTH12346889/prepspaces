@@ -78,10 +78,10 @@ export function CapacityEstimationDiagram() {
   }, [dau, reqsPerUser, peakMultiplier, payloadKb, storagePerUserKb, avgLatencySec]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             System Design Math
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -96,7 +96,7 @@ export function CapacityEstimationDiagram() {
         <div>
           <div className="flex justify-between text-xs font-bold mb-1">
             <span className="text-[#555555]">Daily Active Users:</span>
-            <span className="font-mono text-orange-600">{dau.toLocaleString()}</span>
+            <span className="font-mono text-[#C2410C]">{dau.toLocaleString()}</span>
           </div>
           <input
             type="range"
@@ -105,14 +105,14 @@ export function CapacityEstimationDiagram() {
             step="10000"
             value={dau}
             onChange={(e) => setDau(Number(e.target.value))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
         </div>
 
         <div>
           <div className="flex justify-between text-xs font-bold mb-1">
             <span className="text-[#555555]">Requests / User / Day:</span>
-            <span className="font-mono text-orange-600">{reqsPerUser}</span>
+            <span className="font-mono text-[#C2410C]">{reqsPerUser}</span>
           </div>
           <input
             type="range"
@@ -121,14 +121,14 @@ export function CapacityEstimationDiagram() {
             step="10"
             value={reqsPerUser}
             onChange={(e) => setReqsPerUser(Number(e.target.value))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
         </div>
 
         <div>
           <div className="flex justify-between text-xs font-bold mb-1">
             <span className="text-[#555555]">Peak Multiplier:</span>
-            <span className="font-mono text-orange-600">{peakMultiplier}x Peak</span>
+            <span className="font-mono text-[#C2410C]">{peakMultiplier}x Peak</span>
           </div>
           <input
             type="range"
@@ -137,7 +137,7 @@ export function CapacityEstimationDiagram() {
             step="1"
             value={peakMultiplier}
             onChange={(e) => setPeakMultiplier(Number(e.target.value))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
         </div>
       </div>
@@ -149,7 +149,7 @@ export function CapacityEstimationDiagram() {
           <div className="flex items-baseline gap-1 mt-1 font-mono">
             <span className="text-lg font-extrabold text-[#111111]">{metrics.avgRps}</span>
             <span className="text-xs text-neutral-400">/</span>
-            <span className="text-lg font-extrabold text-orange-600">{metrics.peakRps} RPS</span>
+            <span className="text-lg font-extrabold text-[#C2410C]">{metrics.peakRps} RPS</span>
           </div>
           <span className="text-[10px] text-[#6B6B6B]">{(metrics.totalDailyRequests / 1e6).toFixed(1)}M daily reqs</span>
         </div>
@@ -170,12 +170,12 @@ export function CapacityEstimationDiagram() {
           <span className="text-[10px] text-[#6B6B6B] font-mono">{metrics.dailyStorageMb} MB/day</span>
         </div>
 
-        <div className="p-3.5 rounded-xl border border-orange-200 bg-orange-50/60">
-          <span className="text-[10px] font-mono uppercase text-orange-800 font-bold block">In-Flight Concurrency</span>
-          <span className="text-lg font-extrabold text-orange-950 font-mono mt-1 block">
+        <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+          <span className="text-[10px] font-mono uppercase text-[#111111] font-bold block">In-Flight Concurrency</span>
+          <span className="text-lg font-extrabold text-[#111111] font-mono mt-1 block">
             {metrics.inFlightConcurrency} reqs
           </span>
-          <span className="text-[10px] text-orange-700 font-mono">Little&apos;s Law \(L = \lambda W\)</span>
+          <span className="text-[10px] text-[#C2410C] font-mono">Little&apos;s Law \(L = \lambda W\)</span>
         </div>
       </div>
     </div>
@@ -212,10 +212,10 @@ export function QueueingHockeyStickDiagram() {
   }, [utilizationPercent]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Queueing Theory
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -231,7 +231,7 @@ export function QueueingHockeyStickDiagram() {
       <div className="mb-6">
         <div className="flex justify-between text-xs font-bold mb-1">
           <span className="text-[#555555]">System Utilization (ρ = Arrival / Capacity):</span>
-          <span className="font-mono text-orange-600 text-sm">{utilizationPercent}%</span>
+          <span className="font-mono text-[#C2410C] text-sm">{utilizationPercent}%</span>
         </div>
         <input
           type="range"
@@ -239,7 +239,7 @@ export function QueueingHockeyStickDiagram() {
           max="98"
           value={utilizationPercent}
           onChange={(e) => setUtilizationPercent(Number(e.target.value))}
-          className="w-full accent-orange-600 cursor-pointer"
+          className="w-full accent-[#111111] cursor-pointer"
         />
         <div className="flex justify-between text-[10px] font-mono text-neutral-400 mt-1">
           <span>0% (Idle)</span>
@@ -266,12 +266,12 @@ export function QueueingHockeyStickDiagram() {
           <span className="text-[11px] text-[#6B6B6B]">Time spent waiting in socket/OS queue</span>
         </div>
 
-        <div className="p-4 rounded-xl border border-orange-200 bg-orange-50/60">
-          <span className="text-[10px] font-mono uppercase text-orange-800 font-bold block">Total End-to-End Latency</span>
-          <span className="text-2xl font-extrabold text-orange-950 font-mono mt-1 block">
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+          <span className="text-[10px] font-mono uppercase text-[#111111] font-bold block">Total End-to-End Latency</span>
+          <span className="text-2xl font-extrabold text-[#111111] font-mono mt-1 block">
             {queueingMetrics.expectedResponseTimeMs} ms
           </span>
-          <span className="text-[11px] text-orange-700 font-mono">
+          <span className="text-[11px] text-[#C2410C] font-mono">
             {utilizationPercent > 70 ? `${(queueingMetrics.expectedResponseTimeMs / baseServiceTimeMs).toFixed(1)}x baseline!` : "Normal"}
           </span>
         </div>
@@ -341,10 +341,10 @@ export function BottleneckDiagnosticDiagram() {
   const current = diagnostics[selectedSymptom];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Performance Engineering
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -366,7 +366,7 @@ export function BottleneckDiagnosticDiagram() {
                 onClick={() => setSelectedSymptom(tab.id)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   selectedSymptom === tab.id
-                    ? "bg-orange-600 text-white"
+                    ? "bg-[#111111] text-white"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#FAFAFA]"
                 }`}
               >
@@ -381,7 +381,7 @@ export function BottleneckDiagnosticDiagram() {
       {/* Diagnostic Card */}
       <div className="rounded-xl border border-[#E5E5E5] bg-white p-4 space-y-3">
         <h5 className="font-extrabold text-sm text-[#111111] flex items-center gap-2">
-          <AlertTriangle size={15} className="text-orange-600" />
+          <AlertTriangle size={15} className="text-[#C2410C]" />
           <span>{current.title}</span>
         </h5>
 

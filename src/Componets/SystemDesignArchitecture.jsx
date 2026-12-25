@@ -285,8 +285,8 @@ export default function SystemDesignArchitecture() {
           <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
             <h5 className="font-bold text-[#111111] text-sm mb-2">Core Architectural Dimensions</h5>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-3 rounded-lg bg-orange-50/60 border border-orange-200">
-                <span className="font-bold text-orange-900 block">1. Components</span>
+              <div className="p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5]">
+                <span className="font-bold text-[#111111] block">1. Components</span>
                 <span className="text-xs text-[#555555] mt-1 block">
                   The computational units or data stores that process, transform, and persist business logic (e.g. CourseCatalog, QuizEngine).
                 </span>
@@ -385,8 +385,8 @@ export default function SystemDesignArchitecture() {
             strictly encapsulate their private logic behind explicit public facades and interfaces.
           </p>
 
-          <div className="rounded-xl border border-orange-200 bg-orange-50/40 p-4">
-            <h5 className="font-bold text-orange-950 text-sm mb-2">The Hexagonal Architecture Pattern (Ports & Adapters)</h5>
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4">
+            <h5 className="font-bold text-[#111111] text-sm mb-2">The Hexagonal Architecture Pattern (Ports & Adapters)</h5>
             <p className="text-xs text-[#555555] mb-3">
               Hexagonal architecture ensures the domain model is decoupled from frameworks, databases, and network transports.
             </p>
@@ -539,12 +539,12 @@ export class EnrollStudentUseCase {
           <div className="rounded-xl border border-[#E5E5E5] bg-white p-4">
             <h5 className="font-bold text-[#111111] text-sm mb-2">DDD Subdomain Categorization Framework</h5>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-3 rounded-xl bg-orange-50 border border-orange-200">
-                <span className="font-bold text-orange-900 block mb-1">Core Domain</span>
+              <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                <span className="font-bold text-[#111111] block mb-1">Core Domain</span>
                 <span className="text-[#555555] block mb-2">
                   The primary competitive advantage of your business. Deserves your best engineering talent and custom architecture.
                 </span>
-                <span className="font-mono text-[10px] text-orange-800 bg-white px-2 py-0.5 rounded border border-orange-200 block">
+                <span className="font-mono text-[10px] text-[#111111] bg-white px-2 py-0.5 rounded border border-[#E5E5E5] block">
                   PrepSpaces: AI Interview Evaluation & Architectural Feedback Engine
                 </span>
               </div>
@@ -633,8 +633,8 @@ async function submitAssessment(attemptData) {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3.5 rounded-xl border border-orange-200 bg-orange-50/50">
-              <span className="font-bold text-orange-950 block mb-1">High Cohesion (Desirable):</span>
+            <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+              <span className="font-bold text-[#111111] block mb-1">High Cohesion (Desirable):</span>
               <p className="text-[#555555]">
                 Code that changes together lives together. All functions, classes, and tables inside the `InterviewModule` relate exclusively to orchestrating, recording, and scoring interviews.
               </p>
@@ -729,25 +729,25 @@ async function submitAssessment(attemptData) {
             <h5 className="font-bold text-[#111111] text-sm mb-2">The 7 Architectural Evaluation Criteria</h5>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <div className="p-2 bg-white rounded border border-[#E5E5E5]">
-                <strong className="text-orange-700">1. Maintainability (20%):</strong> Clean module boundaries, ease of understanding, testability.
+                <strong className="text-[#C2410C]">1. Maintainability (20%):</strong> Clean module boundaries, ease of understanding, testability.
               </div>
               <div className="p-2 bg-white rounded border border-[#E5E5E5]">
-                <strong className="text-orange-700">2. Deployment Independence (15%):</strong> Can teams ship without cross-team synchronization?
+                <strong className="text-[#C2410C]">2. Deployment Independence (15%):</strong> Can teams ship without cross-team synchronization?
               </div>
               <div className="p-2 bg-white rounded border border-[#E5E5E5]">
-                <strong className="text-orange-700">3. Scaling Dimensions (15%):</strong> Can resource-heavy workloads (e.g. AI/GPU) scale separately?
+                <strong className="text-[#C2410C]">3. Scaling Dimensions (15%):</strong> Can resource-heavy workloads (e.g. AI/GPU) scale separately?
               </div>
               <div className="p-2 bg-white rounded border border-[#E5E5E5]">
-                <strong className="text-orange-700">4. Fault Isolation & Reliability (15%):</strong> Does a memory leak take down the entire system?
+                <strong className="text-[#C2410C]">4. Fault Isolation & Reliability (15%):</strong> Does a memory leak take down the entire system?
               </div>
               <div className="p-2 bg-white rounded border border-[#E5E5E5]">
-                <strong className="text-orange-700">5. Team Delivery Speed (15%):</strong> Fast local onboarding and low development ceremony.
+                <strong className="text-[#C2410C]">5. Team Delivery Speed (15%):</strong> Fast local onboarding and low development ceremony.
               </div>
               <div className="p-2 bg-white rounded border border-[#E5E5E5]">
-                <strong className="text-orange-700">6. Data Consistency (10%):</strong> Need for immediate ACID vs tolerance of eventual consistency.
+                <strong className="text-[#C2410C]">6. Data Consistency (10%):</strong> Need for immediate ACID vs tolerance of eventual consistency.
               </div>
               <div className="p-2 bg-white rounded border border-[#E5E5E5]">
-                <strong className="text-orange-700">7. Operational Cost & Complexity (10%):</strong> Cloud bills, observability tools, SRE overhead.
+                <strong className="text-[#C2410C]">7. Operational Cost & Complexity (10%):</strong> Cloud bills, observability tools, SRE overhead.
               </div>
             </div>
           </div>
@@ -769,8 +769,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] px-4 py-8 sm:px-8 md:px-12 antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-10 left-1/3 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 right-10 w-96 h-96 bg-amber-500/[0.04] rounded-full blur-[140px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl w-full">
@@ -781,9 +779,9 @@ return (
         />
 
         {/* Hero Section */}
-        <div className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs ">
+        <div className="mb-8 rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider text-orange-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#555555]">
               <Boxes size={12} className="text-[#FF6B2C]" />
               System Design Masterclass · Module 4
             </span>
@@ -820,7 +818,7 @@ return (
             <div className="rounded-xl bg-[#faf8f4] p-3 border border-[#E5E5E5]">
               <span className="text-[10px] font-mono uppercase text-neutral-400 font-bold block">Final Project</span>
               <span className="text-xs sm:text-sm font-bold text-[#111111]">Architecture Redesign</span>
-              <span className="text-[10px] text-orange-600 font-bold block">PrepSpaces Evolution</span>
+              <span className="text-[10px] text-[#C2410C] font-bold block">PrepSpaces Evolution</span>
             </div>
           </div>
         </div>
@@ -843,8 +841,8 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                   isActive
-                    ? "bg-[#FF6B2C] text-white shadow-xs"
-                    : "bg-white/80 text-[#555555] hover:text-[#111111] hover:bg-white border border-[#E5E5E5]"
+                    ? "bg-[#111111] text-white"
+                    : "bg-white text-[#555555] hover:text-[#111111] hover:bg-white border border-[#E5E5E5]"
                 }`}
               >
                 <Icon size={14} />
@@ -861,7 +859,7 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Left Lesson Navigation Column */}
             <div className="lg:col-span-4 space-y-2">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-white p-3 shadow-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-3">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400 px-2 py-1 block">
                   Module 4 Roadmap
                 </span>
@@ -874,7 +872,7 @@ return (
                         onClick={() => setActiveLesson(lesson.id)}
                         className={`w-full text-left p-2.5 rounded-xl transition text-xs font-medium cursor-pointer ${
                           isSelected
-                            ? "bg-orange-50 text-orange-950 font-bold border border-orange-200"
+                            ? "bg-[#F4F4F5] text-[#111111] font-bold border border-[#E5E5E5]"
                             : "text-[#555555] hover:bg-[#FAFAFA] hover:text-[#111111]"
                         }`}
                       >
@@ -892,10 +890,10 @@ return (
 
             {/* Right Detailed Lesson Card */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
                   <div>
-                    <span className="text-[10px] font-mono uppercase text-orange-600 font-bold block">
+                    <span className="text-[10px] font-mono uppercase text-[#C2410C] font-bold block">
                       {currentLessonData.week} · {currentLessonData.duration}
                     </span>
                     <h2 className="text-lg sm:text-xl font-bold text-[#111111] mt-0.5">
@@ -929,10 +927,10 @@ return (
         {activeTab === "calculators" && (
           <div className="space-y-8">
             {/* Tool 1: Weighted Architecture Decision Scorecard */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-4">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
                     Interactive Architecture Tool 1
                   </span>
                   <h3 className="text-lg font-bold text-[#111111]">
@@ -948,7 +946,7 @@ return (
                       key={p}
                       onClick={() => applyPreset(p)}
                       className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                        preset === p ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+                        preset === p ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
                       }`}
                     >
                       {p === "balanced" ? "Balanced" : p === "startup" ? "Early Startup" : "Scale-Up / Enterprise"}
@@ -962,7 +960,7 @@ return (
                 <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Maintainability</span>
-                    <span className="text-orange-600 font-mono">{weights.maintainability}%</span>
+                    <span className="text-[#C2410C] font-mono">{weights.maintainability}%</span>
                   </div>
                   <input
                     type="range"
@@ -970,7 +968,7 @@ return (
                     max="40"
                     value={weights.maintainability}
                     onChange={(e) => setWeights({ ...weights, maintainability: Number(e.target.value) })}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <span className="text-[10px] text-neutral-400">Modularity & code readability</span>
                 </div>
@@ -978,7 +976,7 @@ return (
                 <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Deployment Independence</span>
-                    <span className="text-orange-600 font-mono">{weights.deployment}%</span>
+                    <span className="text-[#C2410C] font-mono">{weights.deployment}%</span>
                   </div>
                   <input
                     type="range"
@@ -986,7 +984,7 @@ return (
                     max="40"
                     value={weights.deployment}
                     onChange={(e) => setWeights({ ...weights, deployment: Number(e.target.value) })}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <span className="text-[10px] text-neutral-400">Autonomous releases per domain</span>
                 </div>
@@ -994,7 +992,7 @@ return (
                 <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Targeted Scaling</span>
-                    <span className="text-orange-600 font-mono">{weights.scaling}%</span>
+                    <span className="text-[#C2410C] font-mono">{weights.scaling}%</span>
                   </div>
                   <input
                     type="range"
@@ -1002,7 +1000,7 @@ return (
                     max="40"
                     value={weights.scaling}
                     onChange={(e) => setWeights({ ...weights, scaling: Number(e.target.value) })}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <span className="text-[10px] text-neutral-400">Heterogeneous GPU/CPU workloads</span>
                 </div>
@@ -1010,7 +1008,7 @@ return (
                 <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Fault Isolation</span>
-                    <span className="text-orange-600 font-mono">{weights.reliability}%</span>
+                    <span className="text-[#C2410C] font-mono">{weights.reliability}%</span>
                   </div>
                   <input
                     type="range"
@@ -1018,7 +1016,7 @@ return (
                     max="40"
                     value={weights.reliability}
                     onChange={(e) => setWeights({ ...weights, reliability: Number(e.target.value) })}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <span className="text-[10px] text-neutral-400">Limited blast radius of failures</span>
                 </div>
@@ -1026,7 +1024,7 @@ return (
                 <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Team Velocity & Simplicity</span>
-                    <span className="text-orange-600 font-mono">{weights.teamSpeed}%</span>
+                    <span className="text-[#C2410C] font-mono">{weights.teamSpeed}%</span>
                   </div>
                   <input
                     type="range"
@@ -1034,7 +1032,7 @@ return (
                     max="40"
                     value={weights.teamSpeed}
                     onChange={(e) => setWeights({ ...weights, teamSpeed: Number(e.target.value) })}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <span className="text-[10px] text-neutral-400">Fast local build and onboarding</span>
                 </div>
@@ -1042,7 +1040,7 @@ return (
                 <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Data Consistency (ACID)</span>
-                    <span className="text-orange-600 font-mono">{weights.consistency}%</span>
+                    <span className="text-[#C2410C] font-mono">{weights.consistency}%</span>
                   </div>
                   <input
                     type="range"
@@ -1050,7 +1048,7 @@ return (
                     max="40"
                     value={weights.consistency}
                     onChange={(e) => setWeights({ ...weights, consistency: Number(e.target.value) })}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <span className="text-[10px] text-neutral-400">Immediate vs eventual consistency</span>
                 </div>
@@ -1058,7 +1056,7 @@ return (
                 <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Low Operational Cost</span>
-                    <span className="text-orange-600 font-mono">{weights.costComplexity}%</span>
+                    <span className="text-[#C2410C] font-mono">{weights.costComplexity}%</span>
                   </div>
                   <input
                     type="range"
@@ -1066,7 +1064,7 @@ return (
                     max="40"
                     value={weights.costComplexity}
                     onChange={(e) => setWeights({ ...weights, costComplexity: Number(e.target.value) })}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <span className="text-[10px] text-neutral-400">Infrastructure & SRE overhead</span>
                 </div>
@@ -1075,10 +1073,10 @@ return (
               {/* Scorecard Results Comparison Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div
-                  className={`p-4 rounded-2xl border text-center transition-all ${
+                  className={`p-4 rounded-xl border text-center transition-all ${
                     calculatedScores.monolith >= calculatedScores.modularMonolith &&
                     calculatedScores.monolith >= calculatedScores.microservices
-                      ? "border-orange-500 bg-orange-50/50 shadow-sm"
+                      ? "border-[#111111] bg-[#F4F4F5]"
                       : "border-[#E5E5E5] bg-white"
                   }`}
                 >
@@ -1093,14 +1091,14 @@ return (
                 </div>
 
                 <div
-                  className={`p-4 rounded-2xl border text-center transition-all ${
+                  className={`p-4 rounded-xl border text-center transition-all ${
                     calculatedScores.modularMonolith >= calculatedScores.monolith &&
                     calculatedScores.modularMonolith >= calculatedScores.microservices
-                      ? "border-orange-500 bg-orange-50/70 shadow-md ring-2 ring-orange-400/30"
+                      ? "border-[#111111] bg-[#F4F4F5] ring-2 ring-[#111111]/15"
                       : "border-[#E5E5E5] bg-white"
                   }`}
                 >
-                  <div className="inline-block px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[10px] font-bold uppercase mb-1">
+                  <div className="inline-block px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#555555] text-[10px] font-bold uppercase mb-1">
                     Industry Sweet Spot
                   </div>
                   <h4 className="font-bold text-[#111111] text-base">Modular Monolith</h4>
@@ -1113,10 +1111,10 @@ return (
                 </div>
 
                 <div
-                  className={`p-4 rounded-2xl border text-center transition-all ${
+                  className={`p-4 rounded-xl border text-center transition-all ${
                     calculatedScores.microservices >= calculatedScores.monolith &&
                     calculatedScores.microservices >= calculatedScores.modularMonolith
-                      ? "border-orange-500 bg-orange-50/50 shadow-sm"
+                      ? "border-[#111111] bg-[#F4F4F5]"
                       : "border-[#E5E5E5] bg-white"
                   }`}
                 >
@@ -1133,9 +1131,9 @@ return (
             </div>
 
             {/* Tool 2: Service Latency & Network Overhead Penalty Calculator */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
                   Interactive Architecture Tool 2
                 </span>
                 <h3 className="text-lg font-bold text-[#111111]">
@@ -1150,7 +1148,7 @@ return (
                 <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Number of Service Hops (n)</span>
-                    <span className="text-orange-600 font-mono">{numHops} hops</span>
+                    <span className="text-[#C2410C] font-mono">{numHops} hops</span>
                   </div>
                   <input
                     type="range"
@@ -1158,7 +1156,7 @@ return (
                     max="10"
                     value={numHops}
                     onChange={(e) => setNumHops(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <span className="text-[10px] text-neutral-400">Sequential synchronous RPCs</span>
                 </div>
@@ -1166,7 +1164,7 @@ return (
                 <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Network RTT Per Hop</span>
-                    <span className="text-orange-600 font-mono">{hopLatency} ms</span>
+                    <span className="text-[#C2410C] font-mono">{hopLatency} ms</span>
                   </div>
                   <input
                     type="range"
@@ -1174,7 +1172,7 @@ return (
                     max="50"
                     value={hopLatency}
                     onChange={(e) => setHopLatency(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <span className="text-[10px] text-neutral-400">VPC network transit + TLS handshake</span>
                 </div>
@@ -1182,7 +1180,7 @@ return (
                 <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-3">
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span>Per-Hop Failure Rate (p)</span>
-                    <span className="text-orange-600 font-mono">{failureRatePerHop}%</span>
+                    <span className="text-[#C2410C] font-mono">{failureRatePerHop}%</span>
                   </div>
                   <input
                     type="range"
@@ -1191,7 +1189,7 @@ return (
                     step="0.1"
                     value={failureRatePerHop}
                     onChange={(e) => setFailureRatePerHop(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <span className="text-[10px] text-neutral-400">Timeout / 500 error probability</span>
                 </div>
@@ -1228,9 +1226,9 @@ return (
             </div>
 
             {/* Tool 3: Strangler Fig Traffic Migration Simulator */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
                   Interactive Architecture Tool 3
                 </span>
                 <h3 className="text-lg font-bold text-[#111111]">
@@ -1245,7 +1243,7 @@ return (
                 <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold mb-2">
                     <span>Migrated Traffic to Extracted Service</span>
-                    <span className="text-orange-600 font-mono text-sm">{migratedTrafficPct}%</span>
+                    <span className="text-[#C2410C] font-mono text-sm">{migratedTrafficPct}%</span>
                   </div>
                   <input
                     type="range"
@@ -1253,7 +1251,7 @@ return (
                     max="100"
                     value={migratedTrafficPct}
                     onChange={(e) => setMigratedTrafficPct(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] text-neutral-400 font-mono mt-1">
                     <span>0% (Monolith Only)</span>
@@ -1300,8 +1298,8 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "qa" && (
           <div className="space-y-4">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs mb-6">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block mb-1">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 mb-6">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block mb-1">
                 Senior & Staff Level Systems Engineering
               </span>
               <h2 className="text-xl font-bold text-[#111111]">
@@ -1318,14 +1316,14 @@ return (
               return (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs transition hover:border-orange-200"
+                  className="rounded-xl border border-[#E5E5E5] bg-white p-5 transition hover:border-[#E5E5E5]"
                 >
                   <button
                     onClick={() => setExpandedQa({ ...expandedQa, [item.id]: !isOpen })}
                     className="w-full flex items-start justify-between gap-4 text-left cursor-pointer"
                   >
                     <div>
-                      <span className="text-[10px] font-mono uppercase text-orange-600 font-bold block">
+                      <span className="text-[10px] font-mono uppercase text-[#C2410C] font-bold block">
                         Scenario
                       </span>
                       <h4 className="font-bold text-[#111111] text-sm sm:text-base mt-0.5">
@@ -1355,17 +1353,17 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "project" && (
           <div className="space-y-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
                 <div>
-                  <span className="text-[10px] font-mono uppercase text-orange-600 font-bold block">
+                  <span className="text-[10px] font-mono uppercase text-[#C2410C] font-bold block">
                     Module 4 Capstone Assignment
                   </span>
                   <h2 className="text-xl font-bold text-[#111111]">
                     PrepSpaces Architecture Redesign: Monolith to Modular Monolith to Selective Extraction
                   </h2>
                 </div>
-                <span className="rounded-full bg-orange-100 text-orange-800 text-xs px-3 py-1 font-bold">
+                <span className="rounded-full bg-[#F4F4F5] text-[#555555] text-xs px-3 py-1 font-bold">
                   Major Portfolio Project
                 </span>
               </div>
@@ -1379,8 +1377,8 @@ return (
 
               {/* 6 Phases Accordion / Steps */}
               <div className="space-y-3">
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
-                  <span className="text-xs font-mono font-bold text-orange-600 block">Phase 1</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] block">Phase 1</span>
                   <h4 className="font-bold text-[#111111] text-sm mt-0.5">Map the Business Domain</h4>
                   <p className="text-xs text-[#555555] mt-1">
                     Identify at least 6 core business capabilities (Course Catalog, Enrollment & Progress, Assessment Engine, AI Interviews, Notification Dispatcher, Analytics).
@@ -1388,8 +1386,8 @@ return (
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
-                  <span className="text-xs font-mono font-bold text-orange-600 block">Phase 2</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] block">Phase 2</span>
                   <h4 className="font-bold text-[#111111] text-sm mt-0.5">Design Two Competing Alternatives</h4>
                   <p className="text-xs text-[#555555] mt-1">
                     Author two comprehensive architecture diagrams:
@@ -1399,8 +1397,8 @@ return (
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
-                  <span className="text-xs font-mono font-bold text-orange-600 block">Phase 3</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] block">Phase 3</span>
                   <h4 className="font-bold text-[#111111] text-sm mt-0.5">Establish & Challenge Service Boundaries</h4>
                   <p className="text-xs text-[#555555] mt-1">
                     For every proposed boundary, apply Microsoft and AWS boundary tests: well-defined purpose, limited synchronous interaction,
@@ -1408,8 +1406,8 @@ return (
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
-                  <span className="text-xs font-mono font-bold text-orange-600 block">Phase 4</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] block">Phase 4</span>
                   <h4 className="font-bold text-[#111111] text-sm mt-0.5">Implement a Production Modular Monolith</h4>
                   <p className="text-xs text-[#555555] mt-1">
                     Build a working backend containing Courses, Progress, and Assessments with explicit interfaces.
@@ -1417,8 +1415,8 @@ return (
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
-                  <span className="text-xs font-mono font-bold text-orange-600 block">Phase 5</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] block">Phase 5</span>
                   <h4 className="font-bold text-[#111111] text-sm mt-0.5">Extract One Service with Strangler Fig</h4>
                   <p className="text-xs text-[#555555] mt-1">
                     Stand up an independent AI Interview service with its own dedicated database.
@@ -1426,8 +1424,8 @@ return (
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4]">
-                  <span className="text-xs font-mono font-bold text-orange-600 block">Phase 6</span>
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#faf8f4]">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] block">Phase 6</span>
                   <h4 className="font-bold text-[#111111] text-sm mt-0.5">Evaluate the Quantitative Trade-Offs</h4>
                   <p className="text-xs text-[#555555] mt-1">
                     Measure p95 latency before and after extraction. Simulate network partitioning and downstream outage.
@@ -1443,19 +1441,19 @@ return (
                 </h5>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#555555]">
                   <li className="flex items-center gap-2 p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
-                    <CheckCircle2 size={14} className="text-orange-600" />
+                    <CheckCircle2 size={14} className="text-[#C2410C]" />
                     <span>Comprehensive Architecture Decision Report (ADR)</span>
                   </li>
                   <li className="flex items-center gap-2 p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
-                    <CheckCircle2 size={14} className="text-orange-600" />
+                    <CheckCircle2 size={14} className="text-[#C2410C]" />
                     <span>C4 Model Diagrams (Context, Container, Component)</span>
                   </li>
                   <li className="flex items-center gap-2 p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
-                    <CheckCircle2 size={14} className="text-orange-600" />
+                    <CheckCircle2 size={14} className="text-[#C2410C]" />
                     <span>Working Codebase with Boundary Fitness Tests</span>
                   </li>
                   <li className="flex items-center gap-2 p-2 bg-[#FAFAFA] rounded-lg border border-[#E5E5E5]">
-                    <CheckCircle2 size={14} className="text-orange-600" />
+                    <CheckCircle2 size={14} className="text-[#C2410C]" />
                     <span>Latency & Fault Injection Benchmark Report</span>
                   </li>
                 </ul>
@@ -1469,10 +1467,10 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "assessment" && (
           <div className="space-y-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-4">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
                     Module 4 Assessment
                   </span>
                   <h3 className="text-lg font-bold text-[#111111]">
@@ -1484,8 +1482,8 @@ return (
                 </div>
                 {quizSubmitted && (
                   <div className="flex items-center gap-3">
-                    <div className="text-sm font-bold text-[#111111] bg-orange-50 border border-orange-200 px-3 py-1.5 rounded-xl">
-                      Score: <span className="text-orange-600 font-mono font-bold">{calculateScore()} / 8</span>
+                    <div className="text-sm font-bold text-[#111111] bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1.5 rounded-xl">
+                      Score: <span className="text-[#C2410C] font-mono font-bold">{calculateScore()} / 8</span>
                     </div>
                     <button
                       onClick={resetQuiz}
@@ -1506,7 +1504,7 @@ return (
                   return (
                     <div
                       key={q.id}
-                      className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-4 sm:p-5"
+                      className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 sm:p-5"
                     >
                       <h4 className="font-bold text-[#111111] text-sm mb-3">{q.question}</h4>
 
@@ -1524,7 +1522,7 @@ return (
                               btnStyle = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                             }
                           } else if (isOptionSelected) {
-                            btnStyle = "bg-orange-50 border-orange-500 text-orange-950 font-bold shadow-xs";
+                            btnStyle = "bg-[#F4F4F5] border-[#111111] text-[#111111] font-bold shadow-xs";
                           }
 
                           return (
@@ -1569,7 +1567,7 @@ return (
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                    className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#FF6B2C] text-white font-bold text-xs shadow-xs hover:bg-[#C2410C] transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#111111] text-white font-bold text-xs hover:bg-[#C2410C] transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <span>Submit Assessment</span>
                     <ArrowRight size={14} />
@@ -1598,8 +1596,8 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block mb-1">
+            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block mb-1">
                 Foundations & Industry Standards
               </span>
               <h2 className="text-xl font-bold text-[#111111]">
@@ -1674,18 +1672,18 @@ return (
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] hover:border-orange-300 hover:bg-orange-50/20 transition-all flex flex-col justify-between group"
+                    className="p-5 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] hover:border-[#E5E5E5] hover:bg-[#F4F4F5] transition-all flex flex-col justify-between group"
                   >
                     <div>
-                      <span className="text-[10px] font-mono font-bold text-orange-600 block mb-1">
+                      <span className="text-[10px] font-mono font-bold text-[#C2410C] block mb-1">
                         {item.code}
                       </span>
-                      <h4 className="font-bold text-[#111111] text-sm group-hover:text-orange-600 transition">
+                      <h4 className="font-bold text-[#111111] text-sm group-hover:text-[#C2410C] transition">
                         {item.title}
                       </h4>
                       <p className="text-xs text-[#555555] mt-2 leading-relaxed">{item.focus}</p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-[#E5E5E5]/60 flex items-center justify-between text-xs font-bold text-orange-600">
+                    <div className="mt-4 pt-3 border-t border-[#E5E5E5]/60 flex items-center justify-between text-xs font-bold text-[#C2410C]">
                       <span>{item.linkText}</span>
                       <ExternalLink size={13} />
                     </div>
@@ -1694,9 +1692,9 @@ return (
               </div>
 
               {/* What Comes Next Banner */}
-              <div className="mt-8 rounded-2xl border border-orange-200 bg-orange-50/70 p-5 flex items-center justify-between flex-wrap gap-4">
+              <div className="mt-8 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5 flex items-center justify-between flex-wrap gap-4">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] block">
                     What Comes Next
                   </span>
                   <span className="text-sm font-bold text-[#111111] block mt-0.5">
@@ -1710,14 +1708,14 @@ return (
                   <button
                     type="button"
                     onClick={() => navigate("/learning/system-design/networking")}
-                    className="flex items-center gap-1.5 rounded-xl border border-orange-300 bg-white px-3.5 py-2 text-xs font-bold text-orange-700 hover:bg-orange-50 transition cursor-pointer"
+                    className="flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-2 text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                   >
                     <span>Back to Module 3 (APIs)</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => navigate("/learning/system-design/databases")}
-                    className="flex items-center gap-1.5 rounded-xl bg-[#FF6B2C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
+                    className="flex items-center gap-1.5 rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-white hover:bg-[#C2410C] transition cursor-pointer"
                   >
                     <span>Start Module 5</span>
                     <ArrowRight size={14} />

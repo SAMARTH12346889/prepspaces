@@ -849,7 +849,7 @@ export default function BlockchainDAOsGovernance() {
       <ModuleNav track="blockchain" currentModuleId="daos-governance" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-xl p-2.5 sm:p-3 shadow-2xs">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
             <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
@@ -858,7 +858,7 @@ export default function BlockchainDAOsGovernance() {
                 onClick={() => setActiveTab("theory")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "theory"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -869,7 +869,7 @@ export default function BlockchainDAOsGovernance() {
                 onClick={() => setActiveTab("simulators")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "simulators"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -879,7 +879,7 @@ export default function BlockchainDAOsGovernance() {
           </div>
 
           <div className="hidden md:flex items-center gap-2 text-xs font-mono text-neutral-500 pr-1">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] animate-pulse" />
             <span>Module 21 · DAOs & Governance</span>
           </div>
         </div>
@@ -920,7 +920,7 @@ export default function BlockchainDAOsGovernance() {
           </div>
 
           {/* Simulator 1: Governor Proposal & Voting Lifecycle */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 1</span>
@@ -958,7 +958,7 @@ export default function BlockchainDAOsGovernance() {
                     key={idx}
                     className={`p-2.5 rounded-xl border text-center transition-all ${
                       isActive
-                        ? "bg-amber-600 text-white border-amber-600 font-bold shadow-sm"
+                        ? "bg-amber-600 text-white border-amber-600 font-bold"
                         : isPassed
                         ? "bg-emerald-50 text-emerald-800 border-emerald-300 font-bold"
                         : "bg-neutral-50 text-neutral-400 border-neutral-200"
@@ -1058,7 +1058,7 @@ export default function BlockchainDAOsGovernance() {
                 <button
                   type="button"
                   onClick={handleQueueProposal}
-                  className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-mono font-bold transition-all shadow-sm"
+                  className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-mono font-bold transition-all"
                 >
                   Queue in TimelockController (60s Delay)
                 </button>
@@ -1068,7 +1068,7 @@ export default function BlockchainDAOsGovernance() {
                 <button
                   type="button"
                   onClick={handleExecuteProposal}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-mono font-bold transition-all shadow-sm animate-pulse"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-mono font-bold transition-all animate-pulse"
                 >
                   Execute Proposal (Release 100 PSG from Treasury)
                 </button>
@@ -1090,7 +1090,7 @@ export default function BlockchainDAOsGovernance() {
           </div>
 
           {/* Simulator 2: Quadratic Voting vs. Token-Weighted Voting Engine */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="pb-4 border-b border-neutral-200">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 2</span>
               <h3 className="text-xl font-bold text-neutral-900">Quadratic Voting vs. Token-Weighted Voting Engine</h3>
@@ -1170,7 +1170,7 @@ export default function BlockchainDAOsGovernance() {
                 </div>
 
                 {/* Quadratic Voting Result */}
-                <div className="p-4 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] space-y-2 font-mono text-xs">
+                <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-2 font-mono text-xs">
                   <div className="flex justify-between font-bold text-[#9A3412]">
                     <span>2. Quadratic Voting (Votes = &radic;Credits)</span>
                     <span className="text-emerald-700 font-bold">Community Dominates</span>
@@ -1189,7 +1189,7 @@ export default function BlockchainDAOsGovernance() {
           </div>
 
           {/* Simulator 3: TimelockController Role Handover & Security Auditor */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="pb-4 border-b border-neutral-200">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 3</span>
               <h3 className="text-xl font-bold text-neutral-900">TimelockController Role Handover & Security Auditor</h3>
@@ -1210,7 +1210,7 @@ export default function BlockchainDAOsGovernance() {
                   onClick={() => setHandoverStage(st.stage)}
                   className={`p-3.5 rounded-xl border text-left transition-all ${
                     handoverStage === st.stage
-                      ? "bg-neutral-900 text-white border-neutral-900 font-bold shadow-sm"
+                      ? "bg-neutral-900 text-white border-neutral-900 font-bold"
                       : "bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100"
                   }`}
                 >
@@ -1285,7 +1285,7 @@ export default function BlockchainDAOsGovernance() {
           </div>
 
           {/* Simulator 4: DAO Governance Attack & Defense Sandbox */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 4</span>
@@ -1300,7 +1300,7 @@ export default function BlockchainDAOsGovernance() {
                     onClick={() => setGovAttackMode(mode)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                       govAttackMode === mode
-                        ? "bg-neutral-900 text-white shadow-sm"
+                        ? "bg-neutral-900 text-white"
                         : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
                     }`}
                   >
@@ -1341,7 +1341,7 @@ export default function BlockchainDAOsGovernance() {
 
             {govAttackMode === "trojan" && (
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-xs font-mono text-[#9A3412] leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs font-mono text-[#9A3412] leading-relaxed">
                   <strong>Trojan Horse Payload:</strong> Attacker submits proposal titled "Community Grant: Fund Developer Documentation". However, the encoded calldata target is <code>DAOTreasury</code> with an unauthorized transfer of 100,000 PSG.
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
@@ -1415,7 +1415,7 @@ export default function BlockchainDAOsGovernance() {
               </p>
 
               {/* Concrete Scenario Callout */}
-              <div className="p-5 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-3">
+              <div className="p-5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-3">
                 <div className="flex items-center gap-2 text-amber-900 font-bold font-mono text-xs uppercase tracking-wider">
                   <span>Concrete Architectural Scenario: Treasury Allocation</span>
                 </div>
@@ -1463,7 +1463,7 @@ export default function BlockchainDAOsGovernance() {
               </ul>
 
               {/* Research Reality Check Callout */}
-              <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-xs text-orange-950 space-y-1">
+              <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111] space-y-1">
                 <span className="font-bold font-mono uppercase tracking-wide">Empirical Governance Research (Decentralization in Practice):</span>
                 <p>
                   However, a DAO is not automatically decentralized merely because it uses a smart contract. A small group of large token holders (whales) can still control outcomes if voting power is heavily concentrated. Research examining <strong>10,639 proposals across 151 DAOs</strong> found that a small number of entities often exercise substantial influence over proposal outcomes. Real decentralization requires intentional token distribution, delegation ecosystems, and defensive governance architecture.
@@ -2328,7 +2328,7 @@ export default function BlockchainDAOsGovernance() {
               </div>
 
               {/* Critical OpenZeppelin Counting Simple Quorum Nuance */}
-              <div className="p-5 rounded-2xl bg-amber-50/80 border-2 border-amber-300 text-neutral-900 space-y-3">
+              <div className="p-5 rounded-xl bg-amber-50/80 border-2 border-amber-300 text-neutral-900 space-y-3">
                 <div className="flex items-center gap-2 text-amber-900 font-bold font-mono text-xs uppercase tracking-wider">
                   <span>Crucial Smart Contract Nuance: OpenZeppelin GovernorCountingSimple Quorum Formula</span>
                 </div>
@@ -3276,7 +3276,7 @@ contract DAOTreasury is Ownable {
               {NUMERICAL_PROBLEMS.map((problem, idx) => {
                 const isOpen = openProblemIndex === idx;
                 return (
-                  <div key={problem.id} className="rounded-2xl border border-neutral-200 bg-white overflow-hidden shadow-sm">
+                  <div key={problem.id} className="rounded-xl border border-neutral-200 bg-white overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setOpenProblemIndex(isOpen ? null : idx)}
@@ -3358,7 +3358,7 @@ contract DAOTreasury is Ownable {
         <section id="assessment" className="space-y-16">
           {/* Part 19.A: Senior DAO Architect Interview Questions */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 19.A</span>
               <span>•</span>
               <span>SENIOR ARCHITECT INTERVIEWS</span>
@@ -3377,7 +3377,7 @@ contract DAOTreasury is Ownable {
                 onClick={() => setInterviewFilter("all")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                   interviewFilter === "all"
-                    ? "bg-neutral-900 text-white shadow-sm"
+                    ? "bg-neutral-900 text-white"
                     : "bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-50"
                 }`}
               >
@@ -3390,7 +3390,7 @@ contract DAOTreasury is Ownable {
                   onClick={() => setInterviewFilter(ctx)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                     interviewFilter === ctx
-                      ? "bg-amber-600 text-white shadow-sm"
+                      ? "bg-amber-600 text-white"
                       : "bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-50"
                   }`}
                 >
@@ -3404,7 +3404,7 @@ contract DAOTreasury is Ownable {
               {filteredInterviews.map((item) => {
                 const isExpanded = expandedInterviewId === item.id;
                 return (
-                  <div key={item.id} className="rounded-2xl border border-neutral-200 bg-white overflow-hidden shadow-sm">
+                  <div key={item.id} className="rounded-xl border border-neutral-200 bg-white overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setExpandedInterviewId(isExpanded ? null : item.id)}
@@ -3482,7 +3482,7 @@ contract DAOTreasury is Ownable {
                 const isCorrect = selectedOption === q.correctAnswer;
 
                 return (
-                  <div key={q.id} className="p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm space-y-4">
+                  <div key={q.id} className="p-6 rounded-xl bg-white border border-neutral-200 space-y-4">
                     <div className="flex items-start justify-between gap-4">
                       <div className="space-y-1">
                         <span className="text-xs font-mono font-bold text-amber-600 uppercase tracking-wider">
@@ -3607,7 +3607,7 @@ contract DAOTreasury is Ownable {
                   href={res.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-5 rounded-2xl bg-white border border-neutral-200 hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between group space-y-3"
+                  className="p-5 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 transition-all flex flex-col justify-between group space-y-3"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-neutral-400 group-hover:text-amber-600 transition-colors">
@@ -3712,7 +3712,7 @@ contract DAOTreasury is Ownable {
             </div>
 
             {/* Final Project Prompt */}
-            <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2 mt-4">
+            <div className="p-5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2 mt-4">
               <span className="text-amber-400 font-bold font-mono text-xs uppercase tracking-wider block">
                 Final Capstone Project &bull; PrepSpaces DAO Platform
               </span>
@@ -3814,7 +3814,7 @@ contract DAOTreasury is Ownable {
             </Link>
             <Link
               to="/learning/blockchain/hyperledger-fabric"
-              className="w-full sm:w-auto px-5 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-mono font-bold transition-all flex items-center justify-center gap-2 group shadow-sm"
+              className="w-full sm:w-auto px-5 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-mono font-bold transition-all flex items-center justify-center gap-2 group"
             >
               <span>Next: Module 22 (Hyperledger Fabric & Enterprise Blockchain)</span>
               <ArrowRight className="w-4 h-4 text-amber-400 group-hover:translate-x-1 transition-transform" />

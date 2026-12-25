@@ -346,7 +346,7 @@ uint64 sys_memstat(void) {
 return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#C2410C]/15">
       {/* Top Header & Navigation */}
-      <header className="sticky top-0 z-40 bg-[#FAFAFA]/90  border-b border-[#E5E5E5] px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-[#FAFAFA]/90 border-b border-[#E5E5E5] px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate("/learning")}
@@ -356,7 +356,7 @@ return (
             <ArrowLeft size={18} />
           </button>
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#C2410C] flex items-center justify-center text-white shadow-xs">
+            <div className="w-8 h-8 rounded-xl bg-[#111111] flex items-center justify-center text-white">
               <Award size={18} />
             </div>
             <div>
@@ -364,7 +364,7 @@ return (
                 <span className="text-xs font-bold tracking-wider uppercase text-[#C2410C]">
                   Operating Systems Master Course · Module 24
                 </span>
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-orange-100 text-[#C2410C] border border-orange-200/60">
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#C2410C] border border-[#E5E5E5]">
                   Final Engineering Lab
                 </span>
               </div>
@@ -390,10 +390,9 @@ return (
       />
 
         {/* Module Hero Banner */}
-        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs relative overflow-hidden">
-          <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-orange-500/5 blur-3xl pointer-events-none" />
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 relative overflow-hidden">
           <div className="space-y-4 max-w-4xl relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/70 text-[#C2410C] text-xs font-bold border border-orange-200/80">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#C2410C] text-xs font-bold border border-[#E5E5E5]">
               <Target size={13} />
               <span>Final Course Project · Portfolio Engineering · Systems Verification</span>
             </div>
@@ -408,19 +407,19 @@ return (
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Approved Tracks</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">7 Systems Projects</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Methodology</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">Baseline vs Candidate</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Quality Bar</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">ThreadSanitizer Clean</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Deliverable</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">12-Section Tech Report</div>
               </div>
@@ -445,7 +444,7 @@ return (
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                 activeTab === tab.id
-                  ? "bg-[#C2410C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5] hover:border-[#D4D4D8]"
               }`}
             >
@@ -479,7 +478,7 @@ return (
                   onClick={() => setSelectedTrack(k)}
                   className={`p-2.5 rounded-xl text-xs font-bold text-center border transition-all ${
                     selectedTrack === k
-                      ? "bg-[#C2410C] text-white border-[#C2410C] shadow-xs"
+                      ? "bg-[#111111] text-white border-[#C2410C]"
                       : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-white"
                   }`}
                 >
@@ -489,7 +488,7 @@ return (
             </div>
 
             {/* Selected Track Details */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div>
                   <h4 className="text-base font-bold text-[#111111]">{projectTracks[selectedTrack].title}</h4>
@@ -497,7 +496,7 @@ return (
                     Demonstrates: {projectTracks[selectedTrack].modules}
                   </span>
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#C2410C] border border-orange-200">
+                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#C2410C] border border-[#E5E5E5]">
                   {projectTracks[selectedTrack].difficulty}
                 </span>
               </div>
@@ -592,8 +591,8 @@ return (
                   deliverable: "docs/engineering-report.md & Live Demo",
                 },
               ].map((p, idx) => (
-                <div key={idx} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-xl bg-[#C2410C] text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+                <div key={idx} className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-start gap-4">
+                  <div className="w-8 h-8 rounded-xl bg-[#111111] text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
                     {idx + 1}
                   </div>
                   <div className="space-y-1 text-xs">
@@ -627,7 +626,7 @@ return (
             </div>
 
             {/* Interactive Simulator: Bounded Queue Backpressure */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
@@ -713,7 +712,7 @@ return (
                         key={i}
                         className={`h-9 rounded-lg border flex items-center justify-center font-mono text-[10px] font-bold transition-all ${
                           isOccupied
-                            ? "bg-[#C2410C] text-white border-[#C2410C] shadow-2xs"
+                            ? "bg-[#111111] text-white border-[#C2410C] shadow-2xs"
                             : "bg-white text-neutral-300 border-[#E5E5E5]"
                         }`}
                       >
@@ -728,7 +727,7 @@ return (
               <div className="flex items-center gap-3">
                 <button
                   onClick={handleQueueProduce}
-                  className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-bold text-xs shadow-2xs inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-bold text-xs shadow-2xs inline-flex items-center gap-1.5"
                 >
                   <Send size={14} />
                   <span>Produce Tasks (+{producerBurstRate})</span>
@@ -790,7 +789,7 @@ return (
             </div>
 
             {/* Interactive Benchmark Simulator */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
@@ -812,7 +811,7 @@ return (
                       onClick={() => setSyncMechanism(btn.id)}
                       className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
                         syncMechanism === btn.id
-                          ? "bg-[#C2410C] text-white shadow-2xs"
+                          ? "bg-[#111111] text-white shadow-2xs"
                           : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#FAFAFA]"
                       }`}
                     >
@@ -935,7 +934,7 @@ return (
                 </button>
               </div>
 
-              <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner leading-relaxed">
+              <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">
                 <div>os-engineering-capstone/</div>
                 <div>├── <span className="text-[#FF8A57]">README.md</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#6B6B6B]">// Prerequisites, build &amp; benchmark reproducibility commands</span></div>
                 <div>├── <span className="text-[#FF8A57]">Makefile</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#6B6B6B]">// Clean targets: make, make test, make tsan, make bench</span></div>
@@ -969,7 +968,7 @@ return (
             </div>
 
             {/* Readiness Score Bar */}
-            <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold text-[#111111]">
                   Submission Readiness: {readinessScore.completed} of {readinessScore.total} Deliverables Complete
@@ -1134,7 +1133,7 @@ return (
                   <span>{copiedSnippet === "final_report_template" ? "Copied" : "Copy Template"}</span>
                 </button>
               </div>
-              <div className="bg-[#111111] text-neutral-300 p-4 rounded-2xl font-mono text-xs leading-relaxed max-h-56 overflow-y-auto">
+              <div className="bg-[#111111] text-neutral-300 p-4 rounded-xl font-mono text-xs leading-relaxed max-h-56 overflow-y-auto">
                 <div className="text-[#FF8A57] font-bold"># Operating Systems Engineering Capstone Report</div>
                 <div>1. Executive Summary</div>
                 <div>2. Requirements &amp; Scope</div>
@@ -1172,7 +1171,7 @@ return (
                 const isCorrect = userAns === q.correct;
 
                 return (
-                  <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-start gap-3">
                       <span className="w-6 h-6 rounded-full bg-white border border-[#E5E5E5] text-[#555555] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                         {idx + 1}
@@ -1192,7 +1191,7 @@ return (
                             btnStyle =
                               showQuizResults && !isCorrect
                                 ? "bg-red-50 border-red-400 text-red-900 font-bold"
-                                : "bg-orange-50 border-[#C2410C] text-orange-950 font-bold";
+                                : "bg-[#F4F4F5] border-[#C2410C] text-[#111111] font-bold";
                           }
                         }
 
@@ -1237,7 +1236,7 @@ return (
               <button
                 onClick={() => setShowQuizResults(true)}
                 disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
+                className="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs"
               >
                 Check Answers
               </button>
@@ -1249,7 +1248,7 @@ return (
         <div className="module-footer-nav pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/capstone")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 23 (Capstone: xv6 RISC-V Component)</span>
@@ -1257,7 +1256,7 @@ return (
 
           <button
             onClick={() => navigate("/learning/os")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors"
           >
             <span>Course Complete: Operating Systems Engineering Hub</span>
             <CheckCircle2 size={16} />

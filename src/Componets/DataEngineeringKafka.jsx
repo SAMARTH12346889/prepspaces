@@ -617,10 +617,10 @@ export default function DataEngineeringKafka() {
   }, [quizQuestions, userAnswers]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans pb-24 selection:bg-orange-200">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans pb-24 selection:bg-[#F4F4F5]">
       {/* Top Universal Navigation */}
-      <div className="border-b border-[#E5E5E5] bg-white/80  sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <div className="border-b border-[#E5E5E5] bg-white sticky top-0 z-40">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
           <button
             onClick={() => goBack()}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#555555] hover:text-[#111111] transition-colors bg-[#F4F4F5] hover:bg-[#E5E5E5]/80 px-3 py-1.5 rounded-lg border border-[#E5E5E5]"
@@ -629,19 +629,19 @@ export default function DataEngineeringKafka() {
             <span>Back</span>
           </button>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FF6B2C] animate-pulse" />
             <span className="text-xs font-bold text-[#555555] tracking-wide uppercase font-mono">Module 16 · Real-Time Systems</span>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
         <ModuleNav />
 
         {/* Hero Header */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 mt-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 mt-6">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+            <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
               Module 16
             </span>
             <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-semibold">
@@ -665,7 +665,7 @@ export default function DataEngineeringKafka() {
               onClick={() => setActiveTab("curriculum")}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
                 activeTab === "curriculum"
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -676,8 +676,8 @@ export default function DataEngineeringKafka() {
               onClick={() => setActiveTab("workbench")}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
                 activeTab === "workbench"
-                  ? "bg-[#FF6B2C] text-white shadow-sm"
-                  : "bg-orange-50 text-orange-800 hover:bg-orange-100 border border-orange-200"
+                  ? "bg-[#111111] text-white"
+                  : "bg-[#F4F4F5] text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
               }`}
             >
               <Sparkles size={16} />
@@ -690,7 +690,7 @@ export default function DataEngineeringKafka() {
         {activeTab === "curriculum" && (
           <div className="mt-8 space-y-6">
             {/* Quick Section Navigator Bar */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-4 shadow-sm">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-4">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-bold text-[#555555] uppercase tracking-wider font-mono">
                   Quick Jump · 36 Core Curriculum Sections
@@ -740,7 +740,7 @@ export default function DataEngineeringKafka() {
                   <a
                     key={item.num}
                     href={item.num === 0 ? "#overview" : `#section-${item.num}`}
-                    className="px-2.5 py-1 text-xs rounded-lg bg-[#F4F4F5] hover:bg-orange-100 hover:text-orange-900 text-[#555555] font-medium transition-colors border border-[#E5E5E5]"
+                    className="px-2.5 py-1 text-xs rounded-lg bg-[#F4F4F5] hover:bg-[#F4F4F5] hover:text-[#111111] text-[#555555] font-medium transition-colors border border-[#E5E5E5]"
                   >
                     {item.label}
                   </a>
@@ -757,7 +757,7 @@ export default function DataEngineeringKafka() {
         {activeTab === "workbench" && (
           <div className="mt-8 space-y-6">
             {/* Workbench Selector Tabs */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-3 shadow-sm flex flex-wrap gap-2">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-3 flex flex-wrap gap-2">
               {[
                 { id: "cluster_partitions", label: "1. Cluster & Partitions", icon: Split },
                 { id: "consumer_groups", label: "2. Consumer Group Rebalance", icon: Boxes },
@@ -774,7 +774,7 @@ export default function DataEngineeringKafka() {
                     onClick={() => setActiveWorkbench(wb.id)}
                     className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
                       isActive
-                        ? "bg-[#FF6B2C] text-white shadow-sm"
+                        ? "bg-[#111111] text-white"
                         : "bg-[#FAFAFA] text-[#555555] hover:bg-[#F4F4F5] border border-[#E5E5E5]"
                     }`}
                   >
@@ -787,11 +787,11 @@ export default function DataEngineeringKafka() {
 
             {/* WORKBENCH 1: CLUSTER & PARTITIONS */}
             {activeWorkbench === "cluster_partitions" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
-                      <Split className="text-orange-500" />
+                      <Split className="text-[#C2410C]" />
                       <span>Cluster Topology, Topic &amp; Partition Router</span>
                     </h2>
                     <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -859,9 +859,9 @@ export default function DataEngineeringKafka() {
                 </div>
 
                 {/* Publish Event Interactive Form */}
-                <div className="p-5 rounded-2xl bg-orange-50/60 border border-orange-200/80 space-y-4">
-                  <div className="text-xs font-bold text-orange-950 uppercase tracking-wider font-mono flex items-center gap-1.5">
-                    <Zap size={14} className="text-orange-600" />
+                <div className="p-5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-4">
+                  <div className="text-xs font-bold text-[#111111] uppercase tracking-wider font-mono flex items-center gap-1.5">
+                    <Zap size={14} className="text-[#C2410C]" />
                     Kafka Producer Write Simulator
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -896,7 +896,7 @@ export default function DataEngineeringKafka() {
                     <div className="flex items-end">
                       <button
                         onClick={handlePublishRecord}
-                        className="w-full py-2 px-3 text-xs font-bold rounded-lg bg-[#FF6B2C] text-white hover:bg-orange-600 flex items-center justify-center gap-1.5 shadow-sm"
+                        className="w-full py-2 px-3 text-xs font-bold rounded-lg bg-[#111111] text-white hover:bg-[#111111] flex items-center justify-center gap-1.5"
                       >
                         <Send size={13} />
                         <span>Publish Record</span>
@@ -904,7 +904,7 @@ export default function DataEngineeringKafka() {
                     </div>
                   </div>
                   <div className="text-[11px] text-[#555555] font-mono">
-                    Target Partition: <span className="font-bold text-orange-700">Partition {hashKeyToPartition(inputCustomerId, partitionCount)}</span> (computed via <code className="bg-white px-1 py-0.5 rounded border">murmur2(key) % {partitionCount}</code>)
+                    Target Partition: <span className="font-bold text-[#C2410C]">Partition {hashKeyToPartition(inputCustomerId, partitionCount)}</span> (computed via <code className="bg-white px-1 py-0.5 rounded border">murmur2(key) % {partitionCount}</code>)
                   </div>
                 </div>
 
@@ -931,7 +931,7 @@ export default function DataEngineeringKafka() {
                               ) : (
                                 records.map((rec, rIdx) => (
                                   <div key={rIdx} className="p-2 rounded-lg bg-white border border-[#E5E5E5] text-[11px] font-mono space-y-0.5">
-                                    <div className="flex items-center justify-between text-orange-600 font-bold">
+                                    <div className="flex items-center justify-between text-[#C2410C] font-bold">
                                       <span>Offset {rec.offset}</span>
                                       <span className="text-neutral-400 text-[10px]">{rec.time}</span>
                                     </div>
@@ -955,11 +955,11 @@ export default function DataEngineeringKafka() {
 
             {/* WORKBENCH 2: CONSUMER GROUP REBALANCING */}
             {activeWorkbench === "consumer_groups" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
-                      <Boxes className="text-orange-500" />
+                      <Boxes className="text-[#C2410C]" />
                       <span>Consumer Group &amp; Dynamic Partition Rebalancing</span>
                     </h2>
                     <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -1030,7 +1030,7 @@ export default function DataEngineeringKafka() {
                         className={`p-4 rounded-xl border transition-all ${
                           isIdle
                             ? "bg-[#FAFAFA] border-[#D4D4D8] border-dashed opacity-75"
-                            : "bg-white border-[#E5E5E5] shadow-sm"
+                            : "bg-white border-[#E5E5E5]"
                         }`}
                       >
                         <div className="flex items-center justify-between mb-2">
@@ -1055,7 +1055,7 @@ export default function DataEngineeringKafka() {
                               {assigned.map(p => (
                                 <span
                                   key={p}
-                                  className="px-2 py-0.5 rounded bg-orange-100 text-orange-900 font-mono text-xs font-bold border border-orange-200"
+                                  className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#111111] font-mono text-xs font-bold border border-[#E5E5E5]"
                                 >
                                   {p}
                                 </span>
@@ -1073,11 +1073,11 @@ export default function DataEngineeringKafka() {
                 </div>
 
                 {/* Key Insight Callout */}
-                <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-xs text-orange-950 flex items-start gap-2.5">
-                  <Flame size={16} className="text-orange-600 shrink-0 mt-0.5" />
+                <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111] flex items-start gap-2.5">
+                  <Flame size={16} className="text-[#C2410C] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold">Golden Rule of Kafka Consumer Scaling:</span> Maximum parallel consumption within a single consumer group is bounded by the partition count:
-                    <div className="font-mono font-bold text-orange-900 mt-1">
+                    <div className="font-mono font-bold text-[#111111] mt-1">
                       Max Active Consumers ≤ Partition Count (6 Partitions = Max 6 Active Workers)
                     </div>
                   </div>
@@ -1087,11 +1087,11 @@ export default function DataEngineeringKafka() {
 
             {/* WORKBENCH 3: PRODUCER ACKS & REPLICATION */}
             {activeWorkbench === "acks_replication" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
-                      <ShieldCheck className="text-orange-500" />
+                      <ShieldCheck className="text-[#C2410C]" />
                       <span>Producer acks &amp; In-Sync Replica (ISR) Durability</span>
                     </h2>
                     <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -1125,7 +1125,7 @@ export default function DataEngineeringKafka() {
                           onClick={() => setAcksConfig(val)}
                           className={`py-1.5 px-2 text-xs font-mono font-bold rounded-lg border transition-colors ${
                             acksConfig === val
-                              ? "bg-orange-500 text-white border-orange-600"
+                              ? "bg-[#111111] text-white border-[#111111]"
                               : "bg-white text-[#555555] border-[#D4D4D8] hover:bg-[#F4F4F5]"
                           }`}
                         >
@@ -1160,7 +1160,7 @@ export default function DataEngineeringKafka() {
                     <span className="text-xs font-bold text-[#555555] block mb-1">Send Simulation:</span>
                     <button
                       onClick={handleSimulateWrite}
-                      className="w-full py-2 px-3 text-xs font-bold rounded-lg bg-[#FF6B2C] text-white hover:bg-orange-600 flex items-center justify-center gap-1.5 shadow-sm"
+                      className="w-full py-2 px-3 text-xs font-bold rounded-lg bg-[#111111] text-white hover:bg-[#111111] flex items-center justify-center gap-1.5"
                     >
                       <Play size={13} />
                       <span>Send Producer Write</span>
@@ -1172,7 +1172,7 @@ export default function DataEngineeringKafka() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {/* Leader Replica */}
                   <div className={`p-4 rounded-xl border transition-all ${
-                    brokerLeaderDead ? "bg-red-50/70 border-red-300 opacity-80" : "bg-white border-[#E5E5E5] shadow-sm"
+                    brokerLeaderDead ? "bg-red-50/70 border-red-300 opacity-80" : "bg-white border-[#E5E5E5]"
                   }`}>
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold font-mono text-[#111111] flex items-center gap-1.5">
@@ -1199,7 +1199,7 @@ export default function DataEngineeringKafka() {
 
                   {/* Follower 1 */}
                   <div className={`p-4 rounded-xl border transition-all ${
-                    broker2Dead ? "bg-red-50/70 border-red-300 opacity-80" : "bg-white border-[#E5E5E5] shadow-sm"
+                    broker2Dead ? "bg-red-50/70 border-red-300 opacity-80" : "bg-white border-[#E5E5E5]"
                   }`}>
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold font-mono text-[#111111] flex items-center gap-1.5">
@@ -1226,7 +1226,7 @@ export default function DataEngineeringKafka() {
 
                   {/* Follower 2 */}
                   <div className={`p-4 rounded-xl border transition-all ${
-                    broker3Dead ? "bg-red-50/70 border-red-300 opacity-80" : "bg-white border-[#E5E5E5] shadow-sm"
+                    broker3Dead ? "bg-red-50/70 border-red-300 opacity-80" : "bg-white border-[#E5E5E5]"
                   }`}>
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold font-mono text-[#111111] flex items-center gap-1.5">
@@ -1289,11 +1289,11 @@ export default function DataEngineeringKafka() {
 
             {/* WORKBENCH 4: SCHEMA REGISTRY LINTER */}
             {activeWorkbench === "schema_registry" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
-                      <FileCode className="text-orange-500" />
+                      <FileCode className="text-[#C2410C]" />
                       <span>Schema Registry &amp; Avro Compatibility Linter</span>
                     </h2>
                     <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -1357,7 +1357,7 @@ export default function DataEngineeringKafka() {
                   <div className="space-y-1.5">
                     <div className="text-xs font-bold text-[#555555] font-mono flex items-center justify-between">
                       <span>Proposed Schema (Version 2)</span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 font-mono">Pending Registration</span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-mono">Pending Registration</span>
                     </div>
                     <pre className="p-3.5 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800">
                       <code>{evolutionDetails.v2}</code>
@@ -1386,11 +1386,11 @@ export default function DataEngineeringKafka() {
 
             {/* WORKBENCH 5: DEBEZIUM CDC & OUTBOX */}
             {activeWorkbench === "cdc_outbox" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
-                      <Database className="text-orange-500" />
+                      <Database className="text-[#C2410C]" />
                       <span>Debezium Change Data Capture (CDC) &amp; Transactional Outbox</span>
                     </h2>
                     <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -1416,7 +1416,7 @@ export default function DataEngineeringKafka() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="text-xs font-bold text-[#111111] uppercase tracking-wider font-mono">
-                      Source PostgreSQL Table: <code className="text-orange-600">customers</code>
+                      Source PostgreSQL Table: <code className="text-[#C2410C]">customers</code>
                     </div>
                     <span className="text-xs text-[#6B6B6B] font-mono">Write-Ahead Log (WAL) Active</span>
                   </div>
@@ -1436,13 +1436,13 @@ export default function DataEngineeringKafka() {
                           <tr key={row.id}>
                             <td className="px-4 py-2 text-[#111111] font-bold">{row.id}</td>
                             <td className="px-4 py-2 text-[#555555]">{row.name}</td>
-                            <td className="px-4 py-2 text-orange-600 font-bold">{row.city}</td>
+                            <td className="px-4 py-2 text-[#C2410C] font-bold">{row.city}</td>
                             <td className="px-4 py-2 text-[#555555]">₹{row.balance}</td>
                             <td className="px-4 py-2 text-right">
                               <div className="inline-flex gap-1">
                                 <button
                                   onClick={() => handleUpdateCustomer(row.id, row.city === "Pune" ? "Nashik" : row.city === "Nashik" ? "Bengaluru" : "Pune")}
-                                  className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-orange-100 hover:text-orange-800 text-[#111111] text-[11px] font-semibold border border-[#D4D4D8]"
+                                  className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-[#F4F4F5] hover:text-[#111111] text-[#111111] text-[11px] font-semibold border border-[#D4D4D8]"
                                 >
                                   Update City
                                 </button>
@@ -1482,7 +1482,7 @@ export default function DataEngineeringKafka() {
                 {/* Debezium CDC Output Stream */}
                 <div className="space-y-2">
                   <div className="text-xs font-bold text-[#111111] uppercase tracking-wider font-mono">
-                    Debezium CDC Topic: <code className="text-orange-600">postgres.public.customers</code>
+                    Debezium CDC Topic: <code className="text-[#C2410C]">postgres.public.customers</code>
                   </div>
                   <div className="space-y-2 max-h-52 overflow-y-auto [scrollbar-width:thin]">
                     {cdcStream.length === 0 ? (
@@ -1505,11 +1505,11 @@ export default function DataEngineeringKafka() {
             {activeWorkbench === "lag_dlq_quiz" && (
               <div className="space-y-8">
                 {/* PART A: CONSUMER LAG & DLQ SIEVE */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
-                        <Activity className="text-orange-500" />
+                        <Activity className="text-[#C2410C]" />
                         <span>Consumer Lag Gauge &amp; Dead-Letter Queue (DLQ) Sieve</span>
                       </h2>
                       <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -1540,7 +1540,7 @@ export default function DataEngineeringKafka() {
                       <div className="text-2xl font-extrabold font-mono text-[#111111]">{logEndOffset}</div>
                       <button
                         onClick={handleSimulateProducerBurst}
-                        className="mt-2 text-xs text-orange-600 hover:text-orange-700 font-semibold flex items-center gap-1"
+                        className="mt-2 text-xs text-[#C2410C] hover:text-[#C2410C] font-semibold flex items-center gap-1"
                       >
                         <span>+ Burst Ingestion (+45)</span>
                       </button>
@@ -1583,7 +1583,7 @@ export default function DataEngineeringKafka() {
                     </div>
                     <button
                       onClick={handleInjectPoisonMessage}
-                      className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm"
+                      className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs flex items-center gap-1.5"
                     >
                       <AlertOctagon size={14} />
                       <span>Inject Poison Pill Record</span>
@@ -1614,11 +1614,11 @@ export default function DataEngineeringKafka() {
                 </div>
 
                 {/* PART B: 15-QUESTION COMPREHENSIVE CURRICULUM QUIZ */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-4">
                     <div>
                       <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
-                        <HelpCircle className="text-orange-500" />
+                        <HelpCircle className="text-[#C2410C]" />
                         <span>Module 16 Mastery Examination (15 Questions)</span>
                       </h2>
                       <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -1626,7 +1626,7 @@ export default function DataEngineeringKafka() {
                       </p>
                     </div>
                     {showScore && (
-                      <div className="px-4 py-2 rounded-xl bg-orange-100 border border-orange-300 text-orange-950 font-extrabold text-sm font-mono">
+                      <div className="px-4 py-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-extrabold text-sm font-mono">
                         Score: {calculatedScore} / {quizQuestions.length} ({Math.round((calculatedScore / quizQuestions.length) * 100)}%)
                       </div>
                     )}
@@ -1661,7 +1661,7 @@ export default function DataEngineeringKafka() {
                                   btnClass = "bg-red-100 text-red-950 border-red-300";
                                 }
                               } else if (isThisSelected) {
-                                btnClass = "bg-orange-500 text-white border-orange-600 font-semibold";
+                                btnClass = "bg-orange-500 text-white border-[#111111] font-semibold";
                               }
 
                               return (
@@ -1695,7 +1695,7 @@ export default function DataEngineeringKafka() {
                   <div className="pt-4 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-3">
                     <button
                       onClick={() => setShowScore(prev => !prev)}
-                      className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-black text-white text-xs sm:text-sm font-bold transition-all shadow-sm"
+                      className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-black text-white text-xs sm:text-sm font-bold transition-all"
                     >
                       {showScore ? "Hide Answers & Review" : "Submit Examination & Grade"}
                     </button>

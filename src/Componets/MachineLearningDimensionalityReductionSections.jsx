@@ -27,9 +27,9 @@ export default function MachineLearningDimensionalityReductionSections() {
   return (
     <div className="space-y-8">
       {/* SECTION 1: HIGH-DIMENSIONAL DATASETS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 01
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -44,18 +44,18 @@ export default function MachineLearningDimensionalityReductionSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
-              <Box size={16} className="text-orange-600" />
+              <Box size={16} className="text-[#C2410C]" />
               Low vs. High Dimensionality
             </h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Standard tabular benchmarks may contain 10&ndash;30 attributes. However, real-world systems deal with massive dimensions: customer event clickstreams (100&ndash;1,000), genomics gene expression (10,000&ndash;40,000), TF-IDF or bag-of-words text vocabularies (50,000&ndash;500,000), and raw image pixel intensities.
             </p>
           </div>
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
-              <Activity size={16} className="text-orange-600" />
+              <Activity size={16} className="text-[#C2410C]" />
               Image Feature Vector Scale
             </h3>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -64,7 +64,7 @@ export default function MachineLearningDimensionalityReductionSections() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
+        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
           <AlertTriangle size={16} className="text-amber-600 shrink-0 mt-0.5" />
           <div>
             <strong>The Core Objective:</strong> Dimensionality reduction is not merely deleting columns. It transforms raw observation coordinates into a compact latent representation that preserves maximal statistical variance, topological neighborhood structures, or class separability.
@@ -73,9 +73,9 @@ export default function MachineLearningDimensionalityReductionSections() {
       </section>
 
       {/* SECTION 2: CURSE OF DIMENSIONALITY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 02
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -90,24 +90,24 @@ export default function MachineLearningDimensionalityReductionSections() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">1. Exponential Sparsity</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">1. Exponential Sparsity</span>
             <h3 className="font-bold text-[#111111] text-sm">Empty Hypercubes</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               To partition a unit hypercube with 10 bins per dimension: <em>d</em>=1 requires 10 bins; <em>d</em>=2 needs 100; <em>d</em>=10 needs 10<sup>10</sup> = 10,000,000,000 bins. Observations become isolated islands in a vast vacuum.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">2. Distance Concentration</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">2. Distance Concentration</span>
             <h3 className="font-bold text-[#111111] text-sm">Equidistant Neighbors</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               As <em>d</em> &rarr; &infin;, the relative contrast (D<sub>max</sub> &minus; D<sub>min</sub>) / D<sub>min</sub> &rarr; 0. Every point becomes roughly equidistant from all others, rendering distance metrics in KNN, K-Means, and DBSCAN meaningless.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">3. Overfitting Explosion</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">3. Overfitting Explosion</span>
             <h3 className="font-bold text-[#111111] text-sm">Spurious Collinearity</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               When <em>p</em> &gt; <em>N</em>, models easily fit random sample noise. The parameter estimation space is ill-conditioned, leading to near-zero training loss but catastrophic generalization error on unseen test data.
@@ -115,7 +115,7 @@ export default function MachineLearningDimensionalityReductionSections() {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-1">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-1">
           <div className="text-neutral-400"># Mathematical proof of volume concentration in the hypersphere shell:</div>
           <div>{'Ratio = 1 - (1 - epsilon)**d'}</div>
           <div className="text-neutral-400"># For epsilon = 0.05 (outer 5% crust) and d = 100:</div>
@@ -124,9 +124,9 @@ export default function MachineLearningDimensionalityReductionSections() {
       </section>
 
       {/* SECTION 3: FEATURE SELECTION VS FEATURE EXTRACTION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 03
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -176,9 +176,9 @@ export default function MachineLearningDimensionalityReductionSections() {
       </section>
 
       {/* SECTION 4: VARIANCE & COVARIANCE MATRIX */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 04
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -193,7 +193,7 @@ export default function MachineLearningDimensionalityReductionSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">Sample Variance &amp; Covariance</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Variance measures single-variable spread: s<sub>X</sub><sup>2</sup> = (1 / (N &minus; 1)) &Sigma; (x<sub>i</sub> &minus; x&#772;)<sup>2</sup>. Covariance measures mutual linear association:
@@ -203,7 +203,7 @@ export default function MachineLearningDimensionalityReductionSections() {
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">The <em>p &times; p</em> Covariance Matrix &Sigma;</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               For a centered data matrix X &isin; &reals;<sup>N &times; p</sup>, the sample covariance matrix is symmetric and positive semi-definite:
@@ -216,9 +216,9 @@ export default function MachineLearningDimensionalityReductionSections() {
       </section>
 
       {/* SECTION 5: PRINCIPAL COMPONENT ANALYSIS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 05
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -232,7 +232,7 @@ export default function MachineLearningDimensionalityReductionSections() {
           PCA finds an orthogonal coordinate system where the first principal axis w<sub>1</sub> maximizes projected variance, the second axis w<sub>2</sub> maximizes remaining variance orthogonal to w<sub>1</sub>, and so on.
         </p>
 
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
           <h3 className="font-bold text-[#111111] text-sm">Lagrangian Constrained Optimization</h3>
           <p className="text-xs text-[#555555] leading-relaxed">
             The variance of the projected data z<sub>1</sub> = Xw<sub>1</sub> is w<sub>1</sub><sup>T</sup> &Sigma; w<sub>1</sub>. We enforce unit norm ||w<sub>1</sub>||<sup>2</sup> = w<sub>1</sub><sup>T</sup> w<sub>1</sub> = 1 using a Lagrange multiplier &lambda;:
@@ -252,8 +252,8 @@ export default function MachineLearningDimensionalityReductionSections() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Explained Variance Ratio (EVR)</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Explained Variance Ratio (EVR)</span>
             <div className="font-mono text-xs text-[#111111]">
               EVR<sub>k</sub> = &lambda;<sub>k</sub> / (&Sigma;<sub>j=1</sub><sup>p</sup> &lambda;<sub>j</sub>)
             </div>
@@ -261,8 +261,8 @@ export default function MachineLearningDimensionalityReductionSections() {
               Measures the proportion of total information retained by component <em>k</em>.
             </p>
           </div>
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Projection into Subspace</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Projection into Subspace</span>
             <div className="font-mono text-xs text-[#111111]">
               Z<sub>N &times; k</sub> = X<sub>centered</sub> W<sub>p &times; k</sub>
             </div>
@@ -274,9 +274,9 @@ export default function MachineLearningDimensionalityReductionSections() {
       </section>
 
       {/* SECTION 6: SCIKIT-LEARN PCA & SVD */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 06
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -290,7 +290,7 @@ export default function MachineLearningDimensionalityReductionSections() {
           Rather than computing the <em>p &times; p</em> covariance matrix explicitly (which is O(Np<sup>2</sup> + p<sup>3</sup>)), modern implementations perform <strong>Singular Value Decomposition (SVD)</strong> directly on centered data: X = U &Sigma; V<sup>T</sup>. The right singular vectors V are identical to the covariance eigenvectors.
         </p>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
           <div>from sklearn.datasets import load_wine</div>
           <div>from sklearn.preprocessing import StandardScaler</div>
           <div>from sklearn.decomposition import PCA</div>
@@ -310,9 +310,9 @@ export default function MachineLearningDimensionalityReductionSections() {
       </section>
 
       {/* SECTION 7: KERNEL PCA */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 07
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -329,7 +329,7 @@ export default function MachineLearningDimensionalityReductionSections() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="font-bold text-xs text-[#111111] block mb-1">RBF (Gaussian) Kernel</span>
-            <div className="font-mono text-[11px] text-orange-600">
+            <div className="font-mono text-[11px] text-[#C2410C]">
               K(x, z) = exp(&minus;&gamma; ||x &minus; z||<sup>2</sup>)
             </div>
             <p className="text-[11px] text-[#555555] mt-1">Excellent for concentric rings, complex topological clusters.</p>
@@ -337,7 +337,7 @@ export default function MachineLearningDimensionalityReductionSections() {
 
           <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="font-bold text-xs text-[#111111] block mb-1">Polynomial Kernel</span>
-            <div className="font-mono text-[11px] text-orange-600">
+            <div className="font-mono text-[11px] text-[#C2410C]">
               K(x, z) = (&gamma; x<sup>T</sup> z + c)<sup>d</sup>
             </div>
             <p className="text-[11px] text-[#555555] mt-1">Models degree-<em>d</em> polynomial interaction surfaces.</p>
@@ -345,14 +345,14 @@ export default function MachineLearningDimensionalityReductionSections() {
 
           <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="font-bold text-xs text-[#111111] block mb-1">Cosine Kernel</span>
-            <div className="font-mono text-[11px] text-orange-600">
+            <div className="font-mono text-[11px] text-[#C2410C]">
               K(x, z) = (x<sup>T</sup> z) / (||x|| ||z||)
             </div>
             <p className="text-[11px] text-[#555555] mt-1">Normalizes vector length; ideal for high-dimensional text.</p>
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-1">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-1">
           <div>from sklearn.decomposition import KernelPCA</div>
           <div>from sklearn.datasets import make_circles</div>
           <br />
@@ -363,9 +363,9 @@ export default function MachineLearningDimensionalityReductionSections() {
       </section>
 
       {/* SECTION 8: LINEAR DISCRIMINANT ANALYSIS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 08
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -379,7 +379,7 @@ export default function MachineLearningDimensionalityReductionSections() {
           While PCA is completely unsupervised (maximizing variance regardless of class identities), <strong>LDA</strong> is a supervised dimensionality reduction technique designed specifically to maximize class separation using Fisher's criterion:
         </p>
 
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
           <div className="font-mono text-xs text-center text-[#111111] font-bold">
             J(w) = (w<sup>T</sup> S<sub>B</sub> w) / (w<sup>T</sup> S<sub>W</sub> w)
           </div>
@@ -395,15 +395,15 @@ export default function MachineLearningDimensionalityReductionSections() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-900">
+        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900">
           <strong>Fundamental Rank Limitation:</strong> Because the <em>C</em> centered class mean vectors satisfy &Sigma; N<sub>c</sub>(&mu;<sub>c</sub> &minus; &mu;) = 0, the rank of S<sub>B</sub> is at most <em>C &minus; 1</em>. Consequently, standard LDA can extract at most <em>C &minus; 1</em> discriminant components, regardless of how many original features exist (e.g., 3 classes can yield at most 2 LDA components).
         </div>
       </section>
 
       {/* SECTION 9: INDEPENDENT COMPONENT ANALYSIS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 09
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -417,7 +417,7 @@ export default function MachineLearningDimensionalityReductionSections() {
           PCA creates <em>uncorrelated</em> components; <strong>ICA</strong> discovers <em>statistically independent</em> source signals. This is famously illustrated by the <strong>Cocktail Party Problem</strong>, where multiple microphones record linear mixtures of independent speakers:
         </p>
 
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
           <div className="font-mono text-xs text-center text-[#111111]">
             X = A S &rArr; S&#770; = W X
           </div>
@@ -426,15 +426,15 @@ export default function MachineLearningDimensionalityReductionSections() {
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#D4D4D8] text-xs text-[#555555]">
+        <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#D4D4D8] text-xs text-[#555555]">
           <strong>Identifiability Constraints:</strong> At most one source signal can be Gaussian; the original scale, amplitude, and exact ordering of components cannot be deterministically resolved (inherent sign/permutation ambiguity).
         </div>
       </section>
 
       {/* SECTION 10: T-SNE */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 10
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -448,7 +448,7 @@ export default function MachineLearningDimensionalityReductionSections() {
           t-SNE (van der Maaten &amp; Hinton, 2008) converts Euclidean distances between data points into conditional probabilities that represent similarities. It optimizes the positions of points in 2D or 3D space by minimizing the <strong>Kullback&ndash;Leibler (KL) divergence</strong> between high-dimensional distribution <em>P</em> and low-dimensional distribution <em>Q</em>:
         </p>
 
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
           <div className="font-mono text-xs text-center text-[#111111]">
             KL(P || Q) = &Sigma;<sub>i &ne; j</sub> p<sub>ij</sub> log(p<sub>ij</sub> / q<sub>ij</sub>)
           </div>
@@ -462,15 +462,15 @@ export default function MachineLearningDimensionalityReductionSections() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
           <strong>The Crowding Problem &amp; Global Distance Trap:</strong> The volume of a sphere in <em>d</em> dimensions scales exponentially, whereas 2D space runs out of room. The heavy tails of the Student-t distribution allow moderate high-dimensional distances to push apart in 2D without producing excessive repulsive forces. <em>Crucially:</em> Distances between separate clusters in a t-SNE plot have no quantitative meaning!
         </div>
       </section>
 
       {/* SECTION 11: UMAP */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 11
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -486,15 +486,15 @@ export default function MachineLearningDimensionalityReductionSections() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-600 block">n_neighbors</span>
+            <span className="text-xs font-mono font-bold text-[#C2410C] block">n_neighbors</span>
             <p className="text-xs text-[#555555] mt-1">Controls local vs. global focus (typical 5&ndash;50). Higher values preserve macro cluster arrangements.</p>
           </div>
           <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-600 block">min_dist</span>
+            <span className="text-xs font-mono font-bold text-[#C2410C] block">min_dist</span>
             <p className="text-xs text-[#555555] mt-1">Minimum distance between embedded points (typical 0.05&ndash;0.5). Lower values pack tight clusters.</p>
           </div>
           <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-600 block">metric</span>
+            <span className="text-xs font-mono font-bold text-[#C2410C] block">metric</span>
             <p className="text-xs text-[#555555] mt-1">Distance metric (Euclidean, Cosine, Manhattan, Correlation, Hamming).</p>
           </div>
           <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
@@ -505,9 +505,9 @@ export default function MachineLearningDimensionalityReductionSections() {
       </section>
 
       {/* SECTION 12: VISUALIZATION PARADIGMS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 12
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -522,21 +522,21 @@ export default function MachineLearningDimensionalityReductionSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">PCA (Global Variance)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Best for initial exploratory baselines. Axes represent interpretable linear feature loadings. Preserves global Euclidean distance between disparate observation clusters.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">t-SNE (Fine Local Substructures)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Superb at identifying isolated sub-populations and fine clusters in image embeddings (e.g. MNIST digits). Non-convex objective means runs with different random seeds look rotated.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">UMAP (Balanced Local + Global)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Significantly faster runtime on large datasets (<em>N</em> &gt; 50,000). Better preservation of inter-cluster trajectories and global continuum relationships than t-SNE.
@@ -546,9 +546,9 @@ export default function MachineLearningDimensionalityReductionSections() {
       </section>
 
       {/* SECTION 13: 6 PRACTICAL EMPIRICAL EXPERIMENTS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 13
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -560,37 +560,37 @@ export default function MachineLearningDimensionalityReductionSections() {
         </h2>
 
         <div className="space-y-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-600">Experiment 1: Wine Dataset PCA</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C]">Experiment 1: Wine Dataset PCA</span>
             <p className="text-xs text-[#555555] mt-1">Standardize 13 chemical features, compute cumulative variance curve, and verify that 5 components preserve &gt; 95% total variance.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-600">Experiment 2: Unsupervised PCA vs. Supervised LDA</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C]">Experiment 2: Unsupervised PCA vs. Supervised LDA</span>
             <p className="text-xs text-[#555555] mt-1">Contrast 2D projection scatter plots. Observe how LDA utilizes wine cultivar target labels to maximize between-class margin.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-600">Experiment 3: Kernel PCA on Concentric Rings</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C]">Experiment 3: Kernel PCA on Concentric Rings</span>
             <p className="text-xs text-[#555555] mt-1">Synthesize nonlinearly intertwined circles with make_circles. Demonstrate that linear PCA fails while RBF Kernel PCA cleanly separates the classes.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-600">Experiment 4: FastICA Blind Signal Separation</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C]">Experiment 4: FastICA Blind Signal Separation</span>
             <p className="text-xs text-[#555555] mt-1">Mix sine waves, sawteeth, and random audio noise through a 3 &times; 3 matrix; unmix with FastICA and reconstruct original waveforms.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-600">Experiment 5: MNIST Digits Embedding (t-SNE vs. UMAP)</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C]">Experiment 5: MNIST Digits Embedding (t-SNE vs. UMAP)</span>
             <p className="text-xs text-[#555555] mt-1">Embed 1,797 64-dimensional handwritten digits into 2D; evaluate perplexity sensitivity and compare execution times.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-600">Experiment 6: Leakage-Free Classification Pipeline</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C]">Experiment 6: Leakage-Free Classification Pipeline</span>
             <p className="text-xs text-[#555555] mt-1">Embed PCA(n_components=5) inside a Scikit-learn Pipeline with LogisticRegression, demonstrating identical test-set accuracy with 60% fewer features.</p>
           </div>
         </div>
       </section>
 
       {/* SECTION 14: ALGORITHM DECISION MATRIX */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 14
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -654,9 +654,9 @@ export default function MachineLearningDimensionalityReductionSections() {
       </section>
 
       {/* SECTION 15: PRODUCTION CONSIDERATIONS & DATA LEAKAGE */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 15
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -667,7 +667,7 @@ export default function MachineLearningDimensionalityReductionSections() {
           15. Production Engineering &amp; Preventing Preprocessing Leakage
         </h2>
 
-        <div className="p-5 rounded-2xl bg-rose-50 border border-rose-200 space-y-2">
+        <div className="p-5 rounded-xl bg-rose-50 border border-rose-200 space-y-2">
           <h3 className="font-bold text-rose-900 text-sm flex items-center gap-2">
             <AlertTriangle size={16} className="text-rose-600" />
             The Fatal Data Leakage Bug
@@ -677,7 +677,7 @@ export default function MachineLearningDimensionalityReductionSections() {
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-1">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-1">
           <div className="text-neutral-400"># Correct, Leak-Free Scikit-learn Production Pipeline</div>
           <div>from sklearn.pipeline import make_pipeline</div>
           <div>from sklearn.impute import SimpleImputer</div>
@@ -698,9 +698,9 @@ export default function MachineLearningDimensionalityReductionSections() {
       </section>
 
       {/* SECTION 16: REAL-WORLD APPLICATIONS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 16
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -712,28 +712,28 @@ export default function MachineLearningDimensionalityReductionSections() {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">Computer Vision &amp; Eigenfaces</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Early face recognition algorithms projected pixel arrays onto the top 100 eigenvectors (known as <em>Eigenfaces</em>). This enabled high-speed facial matching by comparing compact 100D coefficient vectors rather than 100,000 raw pixels.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">Genomics &amp; Single-Cell RNA Sequencing</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               scRNA-seq profiles 20,000+ genes across thousands of cells. Researchers use PCA to remove low-variance technical noise followed by UMAP to cluster and visualize developmental cellular lineages and rare cell types.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">Quantitative Finance &amp; Factor Models</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Asset managers decompose returns across 500 equities. PC1 typically captures broad market risk (beta), PC2 captures industry sector rotations, and PC3 captures interest rate sensitivity, drastically reducing risk covariance matrix instability.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">LLM Vector Search &amp; RAG Indexing</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Modern embedding models output 1536D or 3072D representations. PCA or Matryoshka representation learning trims embeddings to 512D or 256D with &lt; 1.5% retrieval degradation, cutting vector database memory and latency by up to 75%.
@@ -743,9 +743,9 @@ export default function MachineLearningDimensionalityReductionSections() {
       </section>
 
       {/* SECTION 17: ASSESSMENT QUESTIONS & MODEL ANSWERS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 17
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -757,7 +757,7 @@ export default function MachineLearningDimensionalityReductionSections() {
         </h2>
 
         <div className="space-y-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">
               Q1: Can PCA remove critical predictive information even when retaining 95% of total variance?
             </h3>
@@ -766,7 +766,7 @@ export default function MachineLearningDimensionalityReductionSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">
               Q2: Why can outliers heavily distort Principal Component axes?
             </h3>
@@ -775,7 +775,7 @@ export default function MachineLearningDimensionalityReductionSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">
               Q3: Why can't standard t-SNE be used directly in an inference pipeline with <code>transform()</code>?
             </h3>
@@ -787,9 +787,9 @@ export default function MachineLearningDimensionalityReductionSections() {
       </section>
 
       {/* SECTION 18: CAPSTONE PROJECT */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 18
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -805,36 +805,36 @@ export default function MachineLearningDimensionalityReductionSections() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
-            <span className="text-xs font-mono font-bold text-orange-600">Phase 1: EDA &amp; Sparsity</span>
+            <span className="text-xs font-mono font-bold text-[#C2410C]">Phase 1: EDA &amp; Sparsity</span>
             <p className="text-xs text-[#555555]">Analyze feature distributions, pairwise correlation matrices, and verify feature scales.</p>
           </div>
           <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
-            <span className="text-xs font-mono font-bold text-orange-600">Phase 2: Leak-Free Preprocessing</span>
+            <span className="text-xs font-mono font-bold text-[#C2410C]">Phase 2: Leak-Free Preprocessing</span>
             <p className="text-xs text-[#555555]">Build Scikit-learn Pipeline with median imputation and StandardScaler fit strictly on training splits.</p>
           </div>
           <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
-            <span className="text-xs font-mono font-bold text-orange-600">Phase 3: Multi-Algorithm Reduction</span>
+            <span className="text-xs font-mono font-bold text-[#C2410C]">Phase 3: Multi-Algorithm Reduction</span>
             <p className="text-xs text-[#555555]">Apply PCA, Kernel PCA, LDA, and UMAP. Generate scree plots and identify the 95% variance threshold.</p>
           </div>
           <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
-            <span className="text-xs font-mono font-bold text-orange-600">Phase 4: Comparative 2D Visuals</span>
+            <span className="text-xs font-mono font-bold text-[#C2410C]">Phase 4: Comparative 2D Visuals</span>
             <p className="text-xs text-[#555555]">Plot 2D projections side-by-side with class color coding; evaluate cluster separability.</p>
           </div>
           <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
-            <span className="text-xs font-mono font-bold text-orange-600">Phase 5: Downstream Model Benchmarks</span>
+            <span className="text-xs font-mono font-bold text-[#C2410C]">Phase 5: Downstream Model Benchmarks</span>
             <p className="text-xs text-[#555555]">Compare Logistic Regression and Random Forest test accuracy and inference latency across representations.</p>
           </div>
           <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
-            <span className="text-xs font-mono font-bold text-orange-600">Phase 6: Production Engineering Report</span>
+            <span className="text-xs font-mono font-bold text-[#C2410C]">Phase 6: Production Engineering Report</span>
             <p className="text-xs text-[#555555]">Synthesize trade-offs between information preservation, speedup, and interpretability.</p>
           </div>
         </div>
       </section>
 
       {/* SECTION 19: MASTERY CHECKLIST */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 19
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">

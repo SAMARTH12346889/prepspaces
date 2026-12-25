@@ -653,7 +653,7 @@ An authorized technical audit of the enterprise wireless infrastructure was cond
 return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans pb-16">
       {/* Top Breadcrumb & Navigation Bar */}
-      <div className="border-b border-[#E5E5E5] bg-[#fbfaf7]/80  sticky top-0 z-30">
+      <div className="border-b border-[#E5E5E5] bg-[#fbfaf7]/80 sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
@@ -664,7 +664,7 @@ return (
               <ArrowLeft size={16} />
             </button>
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-orange-600 font-mono">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                 Computer Networks &bull; Module 13
               </div>
               <h1 className="text-sm font-bold text-[#111111] leading-tight">
@@ -675,12 +675,12 @@ return (
 
           <div className="flex items-center gap-2">
             <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#555555] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
-              <Radio size={13} className="text-orange-600" />
+              <Radio size={13} className="text-[#C2410C]" />
               <span>RF &bull; 802.11ax/be &bull; WPA3 &bull; 5G Core</span>
             </span>
             <button
               onClick={() => setActiveTab("quiz")}
-              className="px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm shadow-orange-900/10"
+              className="px-3 py-1.5 rounded-lg bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
             >
               <Award size={14} />
               <span>Assessment</span>
@@ -691,10 +691,10 @@ return (
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         {/* Module Header Card */}
-        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-6">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] mb-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#E5E5E5]">
             <div className="space-y-2 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold font-mono">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] border border-[#E5E5E5] text-[#555555] text-xs font-bold font-mono">
                 <Wifi size={13} />
                 <span>IEEE 802.11 &bull; WPA3-SAE &bull; 802.1X &bull; BLE &bull; 5G Core &bull; WIPS</span>
               </div>
@@ -707,15 +707,15 @@ return (
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 self-start md:self-center shrink-0">
-              <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
                 <div className="text-xs font-mono text-[#6B6B6B]">Channels</div>
                 <div className="text-lg font-black text-[#111111] font-mono">1/6/11 &bull; 6GHz</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
                 <div className="text-xs font-mono text-[#6B6B6B]">Auth Engine</div>
                 <div className="text-lg font-black text-[#111111] font-mono">WPA3 / EAP</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center col-span-2 sm:col-span-1">
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center col-span-2 sm:col-span-1">
                 <div className="text-xs font-mono text-[#6B6B6B]">Mobile Core</div>
                 <div className="text-lg font-black text-[#111111] font-mono">5G UPF</div>
               </div>
@@ -743,11 +743,11 @@ return (
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? "bg-[#111111] text-white shadow-sm"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5]/70 hover:bg-[#E5E5E5]/70 text-[#555555] hover:text-[#111111]"
                   }`}
                 >
-                  <Icon size={14} className={isActive ? "text-orange-400" : "text-[#6B6B6B]"} />
+                  <Icon size={14} className={isActive ? "text-[#C2410C]" : "text-[#6B6B6B]"} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -767,7 +767,7 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
             {/* Sidebar Sticky Navigation */}
             <div className="lg:col-span-1 space-y-2">
-              <div className="bg-white rounded-2xl p-4 border border-[#E5E5E5] relative lg:sticky lg:top-20 shadow-sm">
+              <div className="bg-white rounded-xl p-4 border border-[#E5E5E5] relative lg:sticky lg:top-20">
                 <div className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-wider mb-3">
                   Module 13 Sections
                 </div>
@@ -791,12 +791,12 @@ return (
                       onClick={() => setActiveSection(sec.id)}
                       className={`w-full text-left px-3 py-2 rounded-lg text-xs font-bold transition flex items-center justify-between cursor-pointer ${
                         activeSection === sec.id
-                          ? "bg-orange-50 text-orange-700 border border-orange-200"
+                          ? "bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
                           : "text-[#555555] hover:bg-[#FAFAFA] hover:text-[#111111]"
                       }`}
                     >
                       <span>{sec.title}</span>
-                      {activeSection === sec.id && <ChevronRight size={13} className="text-orange-600" />}
+                      {activeSection === sec.id && <ChevronRight size={13} className="text-[#C2410C]" />}
                     </button>
                   ))}
                 </div>
@@ -813,9 +813,9 @@ return (
             <div className="lg:col-span-3 space-y-6">
               {/* SECTION 13.1 */}
               {activeSection === "13.1" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 13.1
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -828,9 +828,9 @@ return (
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="text-xs font-bold text-[#111111] font-mono flex items-center gap-2 mb-2">
-                        <Signal size={14} className="text-orange-600" />
+                        <Signal size={14} className="text-[#C2410C]" />
                         <span>Core Physical RF Metrics</span>
                       </div>
                       <ul className="text-xs text-[#555555] space-y-2 leading-relaxed">
@@ -846,9 +846,9 @@ return (
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="text-xs font-bold text-[#111111] font-mono flex items-center gap-2 mb-2">
-                        <Activity size={14} className="text-orange-600" />
+                        <Activity size={14} className="text-[#C2410C]" />
                         <span>Signal Quality &amp; Interference</span>
                       </div>
                       <ul className="text-xs text-[#555555] space-y-2 leading-relaxed">
@@ -865,7 +865,7 @@ return (
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                  <div className="p-4 rounded-xl bg-amber-50 border border-amber-200">
                     <div className="flex items-start gap-3">
                       <AlertTriangle size={18} className="text-amber-700 shrink-0 mt-0.5" />
                       <div className="text-xs text-amber-900 leading-relaxed">
@@ -875,19 +875,19 @@ return (
                   </div>
 
                   {/* Wireless Comm Path Diagram */}
-                  <div className="p-5 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                  <div className="p-5 rounded-xl bg-[#111111] text-white font-mono text-xs">
                     <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider mb-3">
                       Figure 13.1: The Enterprise Wireless Communication Path
                     </div>
                     <div className="space-y-2 leading-relaxed text-neutral-300">
                       <div>[Wireless Station (STA)] : Laptop / Phone / IoT Sensor</div>
-                      <div className="text-orange-400 pl-4">&darr; 802.11 RF Transmission (Over-the-Air Frames)</div>
+                      <div className="text-[#C2410C] pl-4">&darr; 802.11 RF Transmission (Over-the-Air Frames)</div>
                       <div>[Access Point (AP)] : Radio Demodulation &bull; 802.11 to 802.3 MAC Translation &bull; 802.1Q Tagging</div>
-                      <div className="text-orange-400 pl-4">&darr; 802.3 Ethernet Trunk (VLAN 10, 20, 30, 40)</div>
+                      <div className="text-[#C2410C] pl-4">&darr; 802.3 Ethernet Trunk (VLAN 10, 20, 30, 40)</div>
                       <div>[Managed Switch &amp; Distribution] : Layer 2 Switching &bull; PoE+ (802.3at) &bull; Port Security</div>
-                      <div className="text-orange-400 pl-4">&darr; Layer 3 Inter-VLAN Routing &amp; Firewall Inspection</div>
+                      <div className="text-[#C2410C] pl-4">&darr; Layer 3 Inter-VLAN Routing &amp; Firewall Inspection</div>
                       <div>[Security Gateway &amp; Firewall] : Stateful ACLs &bull; NAT &bull; DHCP Server &bull; DNS Resolver</div>
-                      <div className="text-orange-400 pl-4">&darr; WAN / Core Uplink</div>
+                      <div className="text-[#C2410C] pl-4">&darr; WAN / Core Uplink</div>
                       <div>[Enterprise Intranet &amp; Public Internet]</div>
                     </div>
                   </div>
@@ -900,9 +900,9 @@ return (
 
               {/* SECTION 13.2 */}
               {activeSection === "13.2" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 13.2
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -915,7 +915,7 @@ return (
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="text-xs font-mono font-bold text-[#111111] mb-1">
                         Basic Service Set (BSS) &amp; BSSID
                       </div>
@@ -924,7 +924,7 @@ return (
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="text-xs font-mono font-bold text-[#111111] mb-1">
                         Extended Service Set (ESS) &amp; SSID
                       </div>
@@ -969,7 +969,7 @@ return (
                           <td className="p-3">256-QAM, 80/160 MHz channels, Downlink Multi-User MIMO (MU-MIMO)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold font-mono text-orange-600">Wi-Fi 6 / 6E</td>
+                          <td className="p-3 font-bold font-mono text-[#C2410C]">Wi-Fi 6 / 6E</td>
                           <td className="p-3 font-mono">802.11ax</td>
                           <td className="p-3">2.4, 5 &amp; 6 GHz</td>
                           <td className="p-3">9.6 Gbps</td>
@@ -986,7 +986,7 @@ return (
                     </table>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <div className="text-xs font-bold font-mono text-[#111111]">
                       PHY Link Rate vs. Real Application Goodput
                     </div>
@@ -999,9 +999,9 @@ return (
 
               {/* SECTION 13.3 */}
               {activeSection === "13.3" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 13.3
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1010,21 +1010,21 @@ return (
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-                      <div className="text-xs font-mono font-bold text-orange-600">2.4 GHz Band (Crowded)</div>
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                      <div className="text-xs font-mono font-bold text-[#C2410C]">2.4 GHz Band (Crowded)</div>
                       <p className="text-xs text-[#555555] leading-relaxed">
                         Spans 2.400–2.4835 GHz. In North America (FCC), 11 channels are defined; in Europe (ETSI), 13 channels. Channels are spaced only 5 MHz apart, but each transmission occupies 20–22 MHz. Consequently, there are only <strong>three non-overlapping channels: 1, 6, and 11</strong>. Heavily congested by legacy IoT, Bluetooth, and microwaves.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-[#111111]">5 GHz Band (High Capacity)</div>
                       <p className="text-xs text-[#555555] leading-relaxed">
                         Spans UNII-1 (36–48), UNII-2A/C (52–144), and UNII-3 (149–165). Offers up to 25 non-overlapping 20 MHz channels. Enables channel bonding (40, 80, 160 MHz). UNII-2 channels require <strong>Dynamic Frequency Selection (DFS)</strong>: APs must listen for radar; if radar is detected, the AP must immediately vacate the channel.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-emerald-600">6 GHz Band (Pristine)</div>
                       <p className="text-xs text-[#555555] leading-relaxed">
                         Introduced with Wi-Fi 6E/7. Provides 1,200 MHz of contiguous unlicensed spectrum (5.925–7.125 GHz). Accommodates up to 59 non-overlapping 20 MHz channels or seven 160 MHz channels without radar DFS requirements for Low Power Indoor (LPI) devices. Completely free of legacy 802.11b/g clients.
@@ -1032,7 +1032,7 @@ return (
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                  <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-3">
                     <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                       Co-Channel Contention (CCC) vs. Adjacent-Channel Interference (ACI)
                     </div>
@@ -1056,9 +1056,9 @@ return (
 
               {/* SECTION 13.4 */}
               {activeSection === "13.4" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 13.4
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1071,7 +1071,7 @@ return (
                   </p>
 
                   {/* Association State Machine */}
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="text-xs font-mono font-bold text-[#111111]">
                       The 802.11 Association State Machine
                     </div>
@@ -1131,9 +1131,9 @@ return (
 
               {/* SECTION 13.5 */}
               {activeSection === "13.5" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 13.5
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1146,7 +1146,7 @@ return (
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-[#111111]">
                         WPA2-Personal (4-Way Handshake)
                       </div>
@@ -1158,7 +1158,7 @@ return (
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-emerald-800">
                         WPA3-Personal (SAE / Dragonfly Handshake)
                       </div>
@@ -1172,7 +1172,7 @@ return (
                   </div>
 
                   {/* PMF Deep Dive */}
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <div className="text-xs font-mono font-bold text-[#111111]">
                       Protected Management Frames (IEEE 802.11w / PMF)
                     </div>
@@ -1188,9 +1188,9 @@ return (
 
               {/* SECTION 13.6 */}
               {activeSection === "13.6" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 13.6
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1263,7 +1263,7 @@ return (
                     </table>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-2">
+                  <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-2">
                     <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                       Dynamic VLAN Assignment via RADIUS Attributes
                     </div>
@@ -1284,9 +1284,9 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
 
               {/* SECTION 13.7 */}
               {activeSection === "13.7" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 13.7
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1299,7 +1299,7 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-[#111111]">
                         Bluetooth Classic (BR/EDR)
                       </div>
@@ -1308,7 +1308,7 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-[#111111]">
                         Bluetooth Low Energy (BLE)
                       </div>
@@ -1319,7 +1319,7 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
                   </div>
 
                   {/* GATT Hierarchy */}
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="text-xs font-mono font-bold text-[#111111]">
                       The Generic Attribute Profile (GATT) Hierarchy
                     </div>
@@ -1345,7 +1345,7 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+                  <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
                     <div className="text-xs font-bold text-amber-900 font-mono">
                       Bluetooth Attack Surfaces &amp; Hardening
                     </div>
@@ -1366,9 +1366,9 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
 
               {/* SECTION 13.8 */}
               {activeSection === "13.8" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 13.8
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1381,13 +1381,13 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
                   </p>
 
                   {/* 5G Core Architecture Block */}
-                  <div className="p-5 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                  <div className="p-5 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-3">
                     <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                       Figure 13.2: 5G Core Service-Based Architecture (SBA)
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-neutral-300">
                       <div className="space-y-2">
-                        <strong className="text-orange-400">Control Plane (Signaling &amp; Policy):</strong>
+                        <strong className="text-[#C2410C]">Control Plane (Signaling &amp; Policy):</strong>
                         <ul className="text-[11px] space-y-1 text-neutral-400">
                           <li>&bull; <strong className="text-white">AMF:</strong> Access and Mobility Management Function (handles registration, mobility, and connection state).</li>
                           <li>&bull; <strong className="text-white">SMF:</strong> Session Management Function (manages PDU sessions and instructs UPF forwarding).</li>
@@ -1432,9 +1432,9 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
 
               {/* SECTION 13.9 */}
               {activeSection === "13.9" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 13.9
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1447,7 +1447,7 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-rose-700 flex items-center gap-2">
                         <AlertTriangle size={14} />
                         <span>Rogue Access Points</span>
@@ -1457,7 +1457,7 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-rose-700 flex items-center gap-2">
                         <AlertTriangle size={14} />
                         <span>Evil Twin &amp; Honeypot APs</span>
@@ -1469,7 +1469,7 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
                   </div>
 
                   {/* WIPS Workflow */}
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <div className="text-xs font-mono font-bold text-[#111111]">
                       Wireless Intrusion Detection &amp; Prevention Systems (WIDS / WIPS)
                     </div>
@@ -1500,9 +1500,9 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
 
               {/* SECTION 13.10 */}
               {activeSection === "13.10" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 13.10
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1515,15 +1515,15 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <div className="text-xs font-mono font-bold text-[#111111]">VLAN 10: Staff Corporate</div>
-                      <div className="text-xs font-mono text-orange-600">Subnet: 10.10.10.0/24 &bull; WPA3-Enterprise</div>
+                      <div className="text-xs font-mono text-[#C2410C]">Subnet: 10.10.10.0/24 &bull; WPA3-Enterprise</div>
                       <p className="text-xs text-[#555555] leading-relaxed mt-1">
                         Managed corporate laptops and phones. Authenticated via EAP-TLS certificates. Permitted access to internal application servers, databases, and monitored egress to internet.
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <div className="text-xs font-mono font-bold text-[#111111]">VLAN 20: Visitors &amp; Guests</div>
                       <div className="text-xs font-mono text-[#111111]">Subnet: 10.10.20.0/24 &bull; Client Isolation</div>
                       <p className="text-xs text-[#555555] leading-relaxed mt-1">
@@ -1531,7 +1531,7 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <div className="text-xs font-mono font-bold text-[#111111]">VLAN 30: Smart IoT &amp; Sensors</div>
                       <div className="text-xs font-mono text-amber-600">Subnet: 10.10.30.0/24 &bull; Private PSK / MPSK</div>
                       <p className="text-xs text-[#555555] leading-relaxed mt-1">
@@ -1539,7 +1539,7 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <div className="text-xs font-mono font-bold text-[#111111]">VLAN 40: Infrastructure Admin</div>
                       <div className="text-xs font-mono text-emerald-600">Subnet: 10.10.40.0/24 &bull; Out-of-Band</div>
                       <p className="text-xs text-[#555555] leading-relaxed mt-1">
@@ -1552,9 +1552,9 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
 
               {/* SECTION 13.11 */}
               {activeSection === "13.11" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 13.11
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1567,7 +1567,7 @@ Tunnel-Private-Group-ID = "10"  # Dynamically binds client to VLAN 10 (Staff)`}
                   </p>
 
                   <div className="space-y-4">
-                    <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-2">
+                    <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-2">
                       <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                         Linux Wireless Inspection &bull; iw, nmcli, wavemon
                       </div>
@@ -1585,7 +1585,7 @@ ip addr show dev wlan0`}
                       </pre>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-2">
+                    <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-2">
                       <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                         Windows Wireless Diagnostics &bull; netsh
                       </div>
@@ -1601,7 +1601,7 @@ netsh wlan show wlanreport`}
                       </pre>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-2">
+                    <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-2">
                       <div className="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">
                         Wireshark 802.11 Display Filter Master Matrix
                       </div>
@@ -1631,9 +1631,9 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
 
               {/* SECTION 13.12 */}
               {activeSection === "13.12" && (
-                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                   <div className="border-b border-[#E5E5E5] pb-4">
-                    <div className="text-xs font-mono font-bold text-orange-600 uppercase tracking-widest">
+                    <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-widest">
                       Section 13.12
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1646,7 +1646,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-[#111111]">
                         Defensive Audit Principles
                       </div>
@@ -1658,7 +1658,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-mono font-bold text-[#111111]">
                         Prioritized Remediation Hierarchy
                       </div>
@@ -1681,10 +1681,10 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "spectrum-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <Radio size={14} />
                     <span>RF Spectrum &amp; Channel Allocation Sandbox</span>
                   </div>
@@ -1703,7 +1703,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
                           if (band === "2.4") setChannelWidth(20);
                         }}
                         className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                          spectrumBand === band ? "bg-white text-[#111111] shadow-sm" : "text-[#6B6B6B] hover:text-[#111111]"
+                          spectrumBand === band ? "bg-white text-[#111111]" : "text-[#6B6B6B] hover:text-[#111111]"
                         }`}
                       >
                         {band} GHz
@@ -1790,10 +1790,10 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
               </div>
 
               {/* Graphical Spectral Visualization */}
-              <div className="p-6 bg-[#111111] rounded-2xl text-white font-mono space-y-4 mb-6">
+              <div className="p-6 bg-[#111111] rounded-xl text-white font-mono space-y-4 mb-6">
                 <div className="flex items-center justify-between text-xs text-neutral-400 pb-3 border-b border-[#111111]">
                   <span>RF Frequency Spectrum Display ({spectrumBand} GHz Band)</span>
-                  <span className="text-orange-400 font-bold">{spectrumAnalysis.spectrumRange}</span>
+                  <span className="text-[#C2410C] font-bold">{spectrumAnalysis.spectrumRange}</span>
                 </div>
 
                 {/* 2.4 GHz Visualization */}
@@ -1850,7 +1850,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
                       <div className="p-2 bg-[#3F3F46]/20 border border-[#D4D4D8] rounded-lg text-center text-[10px] text-neutral-300 w-1/4">
                         UNII-1 (Ch 36-48)<br />Indoor Standard
                       </div>
-                      <div className={`p-2 rounded-lg text-center text-[10px] w-2/5 border ${isDfsRadarSimulated ? "bg-rose-500/30 border-rose-500 text-rose-300 animate-pulse" : "bg-[#FF6B2C]/20 border-[#FF6B2C] text-[#FFD4C0]"}`}>
+                      <div className={`p-2 rounded-lg text-center text-[10px] w-2/5 border ${isDfsRadarSimulated ? "bg-rose-500/30 border-rose-500 text-rose-300 animate-pulse" : "bg-[#FF6B2C]/20 border-[#111111] text-[#FFD4C0]"}`}>
                         UNII-2A/C (Ch 52-144)<br />
                         {isDfsRadarSimulated ? "RADAR DETECTED! VACATED" : "Dynamic Frequency Selection (DFS)"}
                       </div>
@@ -1896,19 +1896,19 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
 
               {/* Metrics Table */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono text-[#6B6B6B]">Contention State</div>
                   <div className="text-sm font-bold font-mono text-[#111111] mt-1">
                     {spectrumAnalysis.contentionLevel}
                   </div>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono text-[#6B6B6B]">SNR Penalty</div>
                   <div className="text-sm font-bold font-mono text-[#111111] mt-1">
                     {spectrumAnalysis.snrImpact}
                   </div>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono text-[#6B6B6B]">Recommended Channel Reuse</div>
                   <div className="text-sm font-bold font-mono text-[#111111] mt-1">
                     {spectrumBand === "2.4" ? "Channels 1, 6, 11 (20 MHz)" : spectrumBand === "5" ? "40 or 80 MHz Plan" : "80 or 160 MHz Plan"}
@@ -1924,10 +1924,10 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "auth-handshake-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <KeyRound size={14} />
                     <span>Cryptographic Key Exchange Simulator</span>
                   </div>
@@ -1948,7 +1948,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
                         setSimulateCrackingAttempt(false);
                       }}
                       className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                        authMode === m.id ? "bg-white text-[#111111] shadow-sm" : "text-[#6B6B6B] hover:text-[#111111]"
+                        authMode === m.id ? "bg-white text-[#111111]" : "text-[#6B6B6B] hover:text-[#111111]"
                       }`}
                     >
                       {m.label}
@@ -1958,7 +1958,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
               </div>
 
               {/* Header Box */}
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h4 className="text-sm font-bold text-[#111111] font-mono">{handshakeDetails.title}</h4>
                   <p className="text-xs text-[#555555] mt-0.5">{handshakeDetails.summary}</p>
@@ -1973,7 +1973,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
 
               {/* Exploit Test Banner if triggered */}
               {handshakeDetails.crackResult && (
-                <div className={`p-4 rounded-2xl border mb-6 ${handshakeDetails.crackResult.color}`}>
+                <div className={`p-4 rounded-xl border mb-6 ${handshakeDetails.crackResult.color}`}>
                   <div className="text-xs font-bold font-mono uppercase tracking-wider mb-1">
                     {handshakeDetails.crackResult.status}
                   </div>
@@ -1986,7 +1986,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
               {/* Handshake Step-by-Step Sequence */}
               <div className="space-y-3">
                 {handshakeDetails.steps.map((st) => (
-                  <div key={st.step} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-[#FAFAFA] transition">
+                  <div key={st.step} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 hover:bg-[#FAFAFA] transition">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2 pb-2 border-b border-[#E5E5E5]">
                       <div className="flex items-center gap-2">
                         <span className="w-5 h-5 rounded-full bg-[#111111] text-white text-[10px] font-bold font-mono flex items-center justify-center">
@@ -1994,7 +1994,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
                         </span>
                         <span className="text-xs font-bold text-[#111111] font-mono">{st.name}</span>
                       </div>
-                      <span className="text-[11px] font-mono text-orange-600 bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-200">
+                      <span className="text-[11px] font-mono text-[#C2410C] bg-[#F4F4F5] px-2.5 py-0.5 rounded-full border border-[#E5E5E5]">
                         {st.direction}
                       </span>
                     </div>
@@ -2025,10 +2025,10 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "rf-range-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <Antenna size={14} />
                     <span>RF Path Loss &amp; Roaming Propagation Model</span>
                   </div>
@@ -2068,7 +2068,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
                     max="25"
                     value={txPowerDbm}
                     onChange={(e) => setTxPowerDbm(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                 </div>
 
@@ -2082,7 +2082,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
                     max="45"
                     value={distanceMeters}
                     onChange={(e) => setDistanceMeters(Number(e.target.value))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                 </div>
 
@@ -2115,7 +2115,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
 
               {/* Calculated Results Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono text-[#6B6B6B]">Free-Space Path Loss</div>
                   <div className="text-xl font-black font-mono text-[#111111] mt-1">
                     {rfMetrics.fspl} dB
@@ -2123,7 +2123,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
                   <div className="text-[10px] text-[#6B6B6B] mt-1">Wall Loss: +{rfMetrics.wallLoss} dB</div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono text-[#6B6B6B]">Received Power (RSSI)</div>
                   <div className="text-xl font-black font-mono text-[#111111] mt-1">
                     {rfMetrics.rssi} dBm
@@ -2131,7 +2131,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
                   <div className="text-[10px] text-[#6B6B6B] mt-1">Target: &gt; -67 dBm for VoIP</div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono text-[#6B6B6B]">Signal-to-Noise (SNR)</div>
                   <div className="text-xl font-black font-mono text-[#111111] mt-1">
                     {rfMetrics.snr} dB
@@ -2141,7 +2141,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-xs font-mono text-[#6B6B6B]">Modulation &amp; PHY Rate</div>
                   <div className="text-xl font-black font-mono text-[#111111] mt-1">
                     MCS {rfMetrics.mcsIndex}
@@ -2153,7 +2153,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
               </div>
 
               {/* Roaming Diagnostic Verdict Box */}
-              <div className="p-4 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-2">
+              <div className="p-4 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-2">
                 <div className="flex items-center justify-between pb-2 border-b border-[#111111]">
                   <span className="text-neutral-400 uppercase text-[10px] font-bold">
                     802.11k/v/r Client Roaming Status Indicator
@@ -2187,10 +2187,10 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "vlan-acl-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <Split size={14} />
                     <span>WLAN Segmentation &amp; Zero-Trust ACL Sandbox</span>
                   </div>
@@ -2240,7 +2240,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
               </div>
 
               {/* Traffic Flow & Firewall Verdict Card */}
-              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono space-y-4 mb-6">
+              <div className="p-6 rounded-xl bg-[#111111] text-white font-mono space-y-4 mb-6">
                 <div className="flex items-center justify-between pb-3 border-b border-[#111111] text-xs">
                   <span className="text-neutral-400 uppercase font-bold">Firewall Enforcement Decision</span>
                   <span
@@ -2296,10 +2296,10 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "rogue-wips-sim" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <ShieldAlert size={14} />
                     <span>Airspace Threat Defense &bull; WIPS Engine</span>
                   </div>
@@ -2332,7 +2332,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
                     onClick={() => setWipsScenario(sc.id)}
                     className={`p-3 rounded-xl border text-xs font-bold font-mono transition text-left cursor-pointer ${
                       wipsScenario === sc.id
-                        ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                        ? "bg-[#111111] text-white border-[#111111]"
                         : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                     }`}
                   >
@@ -2342,7 +2342,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
               </div>
 
               {/* Alert Status Banner */}
-              <div className={`p-4 rounded-2xl border mb-6 ${wipsEvaluation.alertColor}`}>
+              <div className={`p-4 rounded-xl border mb-6 ${wipsEvaluation.alertColor}`}>
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-bold font-mono uppercase tracking-wider">
                     {wipsEvaluation.alertLevel}
@@ -2405,9 +2405,9 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
         {/* ------------------------------------------------------------------ */}
         {activeTab === "cli" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="mb-6 pb-6 border-b border-[#E5E5E5]">
-                <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   <Terminal size={14} />
                   <span>Production Engineering Toolkit</span>
                 </div>
@@ -2418,7 +2418,7 @@ wlan.addr == 00:1a:2b:3c:4d:5e`}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Linux Commands */}
-                <div className="p-5 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                <div className="p-5 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                     <span>Linux Wireless Inspection (iw &amp; nmcli)</span>
                     <button
@@ -2451,7 +2451,7 @@ $ nmcli dev wifi list --rescan yes`}
                 </div>
 
                 {/* Windows Commands */}
-                <div className="p-5 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                <div className="p-5 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                     <span>Windows WLAN Diagnostics (netsh)</span>
                     <button
@@ -2493,10 +2493,10 @@ C:\\> netsh wlan show interfaces
         {/* ------------------------------------------------------------------ */}
         {activeTab === "quiz" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <Award size={14} />
                     <span>Evaluated Knowledge Check</span>
                   </div>
@@ -2506,13 +2506,13 @@ C:\\> netsh wlan show interfaces
                 </div>
                 <div className="flex items-center gap-3">
                   {showQuizResults && (
-                    <div className="text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-orange-700">
+                    <div className="text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#555555]">
                       Score: {calculateScore()} / {quizQuestions.length} ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                     </div>
                   )}
                   <button
                     onClick={() => setShowQuizResults(!showQuizResults)}
-                    className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold font-mono transition cursor-pointer shadow-sm"
+                    className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold font-mono transition cursor-pointer"
                   >
                     {showQuizResults ? "Hide Rationale" : "Submit & Grade Exam"}
                   </button>
@@ -2522,7 +2522,7 @@ C:\\> netsh wlan show interfaces
               {/* Questions List */}
               <div className="space-y-6">
                 {quizQuestions.map((q, idx) => (
-                  <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-start gap-3">
                       <span className="w-6 h-6 rounded-full bg-[#111111] text-white text-xs font-bold font-mono flex items-center justify-center shrink-0 mt-0.5">
                         {idx + 1}
@@ -2545,7 +2545,7 @@ C:\\> netsh wlan show interfaces
                             optionStyle = "bg-rose-50 border-rose-300 text-rose-800";
                           }
                         } else if (isSelected) {
-                          optionStyle = "bg-orange-50 border-orange-400 text-orange-900 font-bold";
+                          optionStyle = "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold";
                         }
 
                         return (
@@ -2578,10 +2578,10 @@ C:\\> netsh wlan show interfaces
         {/* ------------------------------------------------------------------ */}
         {activeTab === "lab-report" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                     <ListChecks size={14} />
                     <span>Hands-On Engineering Lab</span>
                   </div>
@@ -2612,7 +2612,7 @@ C:\\> netsh wlan show interfaces
                   <button
                     key={item.key}
                     onClick={() => toggleChecklist(item.key)}
-                    className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
+                    className={`p-3.5 rounded-xl border text-left transition cursor-pointer ${
                       checklist[item.key]
                         ? "bg-emerald-50/70 border-emerald-300 text-emerald-950"
                         : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
@@ -2632,7 +2632,7 @@ C:\\> netsh wlan show interfaces
               </div>
 
               {/* Copyable SRE Report Markdown */}
-              <div className="p-6 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+              <div className="p-6 rounded-xl bg-[#111111] text-white font-mono text-xs">
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111] text-neutral-400 text-[10px] uppercase font-bold">
                   <span>Markdown Wireless Security Assessment Report Template</span>
                   <button
@@ -2658,7 +2658,7 @@ C:\\> netsh wlan show interfaces
               navigate("/learning/networks/application-layer");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 12 — Application Protocols &amp; Web Networking</span>
@@ -2669,7 +2669,7 @@ C:\\> netsh wlan show interfaces
               navigate("/learning/networks/switching");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-xs font-bold text-white hover:bg-orange-600 transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-xs font-bold text-white hover:bg-[#111111] transition cursor-pointer"
           >
             <span>Next: Module 14 — Switching, VLANs &amp; Enterprise LAN</span>
             <ArrowRight size={16} />

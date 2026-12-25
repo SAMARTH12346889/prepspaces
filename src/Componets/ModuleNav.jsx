@@ -587,15 +587,15 @@ export default function ModuleNav({
     <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3 space-y-3">
       {/* Single unified lesson chrome bar: Breadcrumb + Syllabus toggle + Mark complete */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[14px] text-[#555555] min-w-0">
-          <Link to="/learning" state={{ restoreCourseScroll: true }} className="font-semibold text-[#C2410C] hover:underline">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] text-[#555555] min-w-0">
+          <Link to="/learning" state={{ restoreCourseScroll: true }} className="font-medium text-[#555555] hover:text-[#111111] transition-colors">
             Tracks
           </Link>
-          <ChevronRight size={14} aria-hidden="true" className="shrink-0" />
-          <Link to={trackOverviewUrl} className="font-semibold text-[#C2410C] hover:underline truncate max-w-[180px] sm:max-w-[260px]">
+          <ChevronRight size={13} aria-hidden="true" className="shrink-0 text-[#9CA3AF]" />
+          <Link to={trackOverviewUrl} className="font-medium text-[#555555] hover:text-[#111111] transition-colors truncate max-w-[180px] sm:max-w-[260px]">
             {courseDisplayLabel}
           </Link>
-          <ChevronRight size={14} aria-hidden="true" className="shrink-0" />
+          <ChevronRight size={13} aria-hidden="true" className="shrink-0 text-[#9CA3AF]" />
           <span aria-current="page" className="font-semibold text-[#111111]">
             Module {currentOrder} of {modules.length}
           </span>
@@ -607,9 +607,9 @@ export default function ModuleNav({
             onClick={() => setSyllabusOpen((prev) => !prev)}
             aria-expanded={syllabusOpen}
             aria-controls="lesson-syllabus-panel"
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#D4D4D8] bg-white hover:border-[#C2410C] px-3 py-1.5 text-[13px] font-semibold text-[#111111] transition-colors cursor-pointer"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-white hover:border-[#111111] px-3 py-1.5 text-[13px] font-medium text-[#111111] transition-colors cursor-pointer"
           >
-            <BookOpen size={14} className="text-[#C2410C]" aria-hidden="true" />
+            <BookOpen size={14} className="text-[#555555]" aria-hidden="true" />
             <span>Syllabus ({completedCount}/{modules.length})</span>
           </button>
 
@@ -617,10 +617,10 @@ export default function ModuleNav({
             type="button"
             onClick={handleMarkComplete}
             disabled={marking || currentIsCompleted}
-            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-semibold transition-colors ${
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
               currentIsCompleted
-                ? "border border-emerald-300 bg-emerald-50 text-emerald-900 cursor-default"
-                : "border border-[#D4D4D8] bg-white hover:border-[#111111] text-[#111111] cursor-pointer"
+                ? "border border-emerald-200 bg-emerald-50 text-emerald-800 cursor-default"
+                : "border border-[#E5E5E5] bg-white hover:border-[#111111] text-[#111111] cursor-pointer"
             }`}
           >
             <CheckCircle2 size={14} className={currentIsCompleted ? "text-emerald-700" : "text-[#555555]"} aria-hidden="true" />
@@ -629,15 +629,15 @@ export default function ModuleNav({
         </div>
       </div>
 
-      {/* Collapsible Syllabus Panel (replaces cut-off horizontal carousel & top concept chips) */}
+      {/* Collapsible Syllabus Panel */}
       {syllabusOpen && (
         <aside
           id="lesson-syllabus-panel"
           aria-label="Track syllabus"
-          className="rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-sm"
+          className="rounded-xl border border-[#E5E5E5] bg-white p-4"
         >
           <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E5E5E5]">
-            <p className="text-[14px] font-bold text-[#111111]">
+            <p className="text-[14px] font-semibold text-[#111111]">
               {courseDisplayLabel} syllabus — {completedCount} of {modules.length} completed
             </p>
             <button
@@ -660,18 +660,18 @@ export default function ModuleNav({
                     replace
                     onClick={() => setSyllabusOpen(false)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`flex items-center gap-2 rounded-xl px-3 py-2 text-[13px] transition-colors ${
+                    className={`flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] transition-colors ${
                       isActive
-                        ? "bg-[#FAFAFA] border border-[#C2410C] font-bold text-[#111111]"
-                        : "hover:bg-[#FAFAFA] text-[#555555] hover:text-[#111111]"
+                        ? "bg-[#111111] text-white font-medium"
+                        : "hover:bg-[#F4F4F5] text-[#555555] hover:text-[#111111]"
                     }`}
                   >
-                    <span className="font-mono text-[13px] font-bold text-[#C2410C] shrink-0">
+                    <span className={`font-mono text-[12px] font-medium shrink-0 ${isActive ? "text-[#FF6B2C]" : "text-[#6B6B6B]"}`}>
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="truncate flex-1">{mod.name.replace(/^\d+\.\s*/, "")}</span>
                     {isDone && (
-                      <CheckCircle2 size={14} className="text-emerald-700 shrink-0" aria-label="Completed" />
+                      <CheckCircle2 size={14} className={isActive ? "text-emerald-300 shrink-0" : "text-emerald-700 shrink-0"} aria-label="Completed" />
                     )}
                   </Link>
                 </li>
@@ -681,13 +681,13 @@ export default function ModuleNav({
           {(prevMod || nextMod) && (
             <div className="mt-3 pt-3 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-[13px]">
               {prevMod ? (
-                <Link to={prevMod.route} replace onClick={() => setSyllabusOpen(false)} className="inline-flex items-center gap-1 font-semibold text-[#555555] hover:text-[#C2410C]">
+                <Link to={prevMod.route} replace onClick={() => setSyllabusOpen(false)} className="inline-flex items-center gap-1 font-medium text-[#555555] hover:text-[#111111]">
                   <ChevronLeft size={14} />
                   <span>Previous module</span>
                 </Link>
               ) : <span />}
               {nextMod && (
-                <Link to={nextMod.route} replace onClick={() => setSyllabusOpen(false)} className="inline-flex items-center gap-1 font-bold text-[#C2410C] hover:underline">
+                <Link to={nextMod.route} replace onClick={() => setSyllabusOpen(false)} className="inline-flex items-center gap-1 font-semibold text-[#111111] hover:text-[#C2410C]">
                   <span>Next module</span>
                   <ChevronRight size={14} />
                 </Link>

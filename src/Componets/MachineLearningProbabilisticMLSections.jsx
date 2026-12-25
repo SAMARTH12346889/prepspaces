@@ -34,9 +34,9 @@ export default function MachineLearningProbabilisticMLSections() {
   return (
     <div className="space-y-8">
       {/* SECTION 1: PROBABILISTIC MODELING FUNDAMENTALS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 01
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -50,8 +50,8 @@ export default function MachineLearningProbabilisticMLSections() {
           Traditional deterministic machine learning trains a functional mapping <em>y&#770; = f(x)</em> that predicts a single, fixed numerical value or class label with no expression of confidence. In contrast, <strong>Probabilistic Machine Learning</strong> models the complete conditional probability distribution:
         </p>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs sm:text-sm space-y-3">
-          <div className="text-orange-400 font-sans font-bold text-sm">Deterministic Point Estimate vs Conditional Distribution</div>
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs sm:text-sm space-y-3">
+          <div className="text-[#C2410C] font-sans font-bold text-sm">Deterministic Point Estimate vs Conditional Distribution</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div className="p-3 bg-[#262626] rounded-xl space-y-1">
               <span className="text-neutral-400 font-sans font-bold block">Deterministic Model</span>
@@ -59,7 +59,7 @@ export default function MachineLearningProbabilisticMLSections() {
               <span className="text-[11px] text-neutral-400 font-sans">Zero indication of variance, noise, or error bounds.</span>
             </div>
             <div className="p-3 bg-[#262626] rounded-xl space-y-1">
-              <span className="text-orange-300 font-sans font-bold block">Probabilistic Model</span>
+              <span className="text-[#6B6B6B] font-sans font-bold block">Probabilistic Model</span>
               <div className="text-white font-mono">P(y | x) &sim; N(&mu;(x), &sigma;&sup2;(x))</div>
               <span className="text-[11px] text-neutral-300 font-sans">Mean ₹75L with 90% predictive interval [₹68L, ₹82L].</span>
             </div>
@@ -67,29 +67,29 @@ export default function MachineLearningProbabilisticMLSections() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Discrete Variables</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Discrete Variables</span>
             <h3 className="font-bold text-[#111111] text-sm">PMF (Mass Function)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Countable outcomes: spam classification, defective product counts, customer conversion status: <em>P(Y = Spam) = 0.85</em>.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Continuous Variables</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Continuous Variables</span>
             <h3 className="font-bold text-[#111111] text-sm">PDF (Density Function)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Real-valued measurements: patient blood pressure, delivery arrival times, stock returns, building temperature.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Generative Models</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Generative Models</span>
             <h3 className="font-bold text-[#111111] text-sm">Joint P(X, Y)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Models how data was generated: Naive Bayes, Gaussian Mixture Models, Hidden Markov Models, Variational Autoencoders.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Discriminative Models</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Discriminative Models</span>
             <h3 className="font-bold text-[#111111] text-sm">Conditional P(Y | X)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Directly learns decision boundaries: Logistic Regression, Conditional Random Fields, calibrated neural network softmax outputs.
@@ -99,9 +99,9 @@ export default function MachineLearningProbabilisticMLSections() {
       </section>
 
       {/* SECTION 2 & 3: CONDITIONAL PROBABILITY & BAYESIAN INFERENCE */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTIONS 02 &ndash; 03
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -115,7 +115,7 @@ export default function MachineLearningProbabilisticMLSections() {
           <strong>Bayesian Inference</strong> is the principled mathematical calculus for updating our beliefs about unknown model parameters &theta; upon observing empirical training evidence <em>D</em>:
         </p>
 
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
           <h3 className="font-bold text-[#111111] text-sm">Bayes&rsquo; Theorem for Machine Learning Parameters</h3>
           <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] font-mono text-xs sm:text-sm text-[#111111] text-center">
             P(&theta; | D) = [ P(D | &theta;) &times; P(&theta;) ] / P(D) &emsp;&prop;&emsp; Likelihood &times; Prior
@@ -140,8 +140,8 @@ export default function MachineLearningProbabilisticMLSections() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 text-orange-950 text-xs sm:text-sm space-y-1">
-          <span className="font-bold flex items-center gap-1.5 text-orange-800">
+        <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs sm:text-sm space-y-1">
+          <span className="font-bold flex items-center gap-1.5 text-[#111111]">
             <Sparkles size={15} /> The Beta-Binomial Conjugate Updating Example
           </span>
           <p className="leading-relaxed">
@@ -151,9 +151,9 @@ export default function MachineLearningProbabilisticMLSections() {
       </section>
 
       {/* SECTION 4: PRIOR AND POSTERIOR DISTRIBUTIONS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 04
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -167,7 +167,7 @@ export default function MachineLearningProbabilisticMLSections() {
           A prior is <strong>conjugate</strong> to a likelihood function if the resulting posterior distribution belongs to the exact same probability family as the prior. Conjugacy enables closed-form algebraic posterior updates without intractable numerical integration:
         </p>
 
-        <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+        <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
           <table className="w-full text-xs text-left">
             <thead className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider">
               <tr>
@@ -181,25 +181,25 @@ export default function MachineLearningProbabilisticMLSections() {
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">Bernoulli / Binomial</td>
                 <td className="p-3 font-mono">Beta(&alpha;, &beta;)</td>
-                <td className="p-3 font-mono font-bold text-orange-700">Beta(&alpha; + k, &beta; + n &minus; k)</td>
+                <td className="p-3 font-mono font-bold text-[#C2410C]">Beta(&alpha; + k, &beta; + n &minus; k)</td>
                 <td className="p-3">Binary click-through rate (CTR) modeling, A/B testing</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">Categorical / Multinomial</td>
                 <td className="p-3 font-mono">Dirichlet(&alpha;&#8407;)</td>
-                <td className="p-3 font-mono font-bold text-orange-700">Dirichlet(&alpha;&#8407; + c&#8407;)</td>
+                <td className="p-3 font-mono font-bold text-[#C2410C]">Dirichlet(&alpha;&#8407; + c&#8407;)</td>
                 <td className="p-3">Topic modeling (Latent Dirichlet Allocation), NLP vocabulary</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">Gaussian (Known Variance)</td>
                 <td className="p-3 font-mono">Gaussian N(&mu;<sub>0</sub>, &sigma;<sub>0</sub>&sup2;)</td>
-                <td className="p-3 font-mono font-bold text-orange-700">Gaussian N(&mu;<sub>N</sub>, &sigma;<sub>N</sub>&sup2;)</td>
+                <td className="p-3 font-mono font-bold text-[#C2410C]">Gaussian N(&mu;<sub>N</sub>, &sigma;<sub>N</sub>&sup2;)</td>
                 <td className="p-3">Bayesian linear regression weights, sensor calibration</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">Poisson (Event Counts)</td>
                 <td className="p-3 font-mono">Gamma(&alpha;, &beta;)</td>
-                <td className="p-3 font-mono font-bold text-orange-700">Gamma(&alpha; + &Sigma;y, &beta; + n)</td>
+                <td className="p-3 font-mono font-bold text-[#C2410C]">Gamma(&alpha; + &Sigma;y, &beta; + n)</td>
                 <td className="p-3">Server failure frequency, customer arrival rates</td>
               </tr>
             </tbody>
@@ -208,9 +208,9 @@ export default function MachineLearningProbabilisticMLSections() {
       </section>
 
       {/* SECTION 5 & 6: MLE VS MAP & REGULARIZATION CONNECTION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTIONS 05 &ndash; 06
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -225,7 +225,7 @@ export default function MachineLearningProbabilisticMLSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="text-xs font-mono font-bold text-[#555555] uppercase">1. MLE (Frequentist)</span>
             <h3 className="font-bold text-[#111111] text-sm">&theta;&#770;<sub>MLE</sub> = argmax P(D | &theta;)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -233,15 +233,15 @@ export default function MachineLearningProbabilisticMLSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">2. MAP (Bayesian Point)</span>
+          <div className="p-5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">2. MAP (Bayesian Point)</span>
             <h3 className="font-bold text-[#111111] text-sm">&theta;&#770;<sub>MAP</sub> = argmax P(D | &theta;)P(&theta;)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Finds the mode of the posterior distribution. Pulls parameters toward prior constraints, mathematically equivalent to regularization.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">3. Full Bayesian Inference</span>
             <h3 className="font-bold text-[#111111] text-sm">P(&theta; | D) Distribution</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -250,8 +250,8 @@ export default function MachineLearningProbabilisticMLSections() {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
-          <div className="text-orange-400 font-sans font-bold text-sm">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
+          <div className="text-[#C2410C] font-sans font-bold text-sm">
             The Fundamental Regularization Duality
           </div>
           <p className="text-neutral-300 font-sans text-xs leading-relaxed">
@@ -273,9 +273,9 @@ export default function MachineLearningProbabilisticMLSections() {
       </section>
 
       {/* SECTION 7: BAYESIAN DECISION THEORY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 07
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -293,7 +293,7 @@ export default function MachineLearningProbabilisticMLSections() {
           a<sup>*</sup> = argmin<sub>a</sub> &Sigma;<sub>y</sub> L(a, y) &times; P(y | x)
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+        <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
           <table className="w-full text-xs text-left">
             <thead className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider">
               <tr>
@@ -334,9 +334,9 @@ export default function MachineLearningProbabilisticMLSections() {
       </section>
 
       {/* SECTION 8 & 9: BAYESIAN REGRESSION & CLASSIFICATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTIONS 08 &amp; 09
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -360,9 +360,9 @@ export default function MachineLearningProbabilisticMLSections() {
       </section>
 
       {/* SECTION 10: GAUSSIAN PROCESSES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 10
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -377,7 +377,7 @@ export default function MachineLearningProbabilisticMLSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">Radial Basis Function (RBF) Kernel</span>
             <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] font-mono text-xs text-[#111111]">
               k(x, x&prime;) = &sigma;<sub>f</sub>&sup2; exp( &minus; ||x &minus; x&prime;||&sup2; / 2l&sup2; )
@@ -387,7 +387,7 @@ export default function MachineLearningProbabilisticMLSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">Closed-Form GP Predictive Equations</span>
             <div className="p-2.5 bg-white rounded-xl border border-[#E5E5E5] font-mono text-[11px] text-[#111111] space-y-1">
               <div>&mu;<sub>*</sub> = k<sub>*</sub><sup>T</sup> ( K + &sigma;<sub>n</sub>&sup2;I )<sup>&minus;1</sup> y</div>
@@ -399,7 +399,7 @@ export default function MachineLearningProbabilisticMLSections() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-amber-950 text-xs space-y-1">
+        <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-amber-950 text-xs space-y-1">
           <span className="font-bold text-amber-800 flex items-center gap-1.5">
             <AlertTriangle size={15} /> The GP Computational Complexity Bottleneck: O(n&sup3;)
           </span>
@@ -410,9 +410,9 @@ export default function MachineLearningProbabilisticMLSections() {
       </section>
 
       {/* SECTION 11: ALEATORIC VS EPISTEMIC UNCERTAINTY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 11
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -423,7 +423,7 @@ export default function MachineLearningProbabilisticMLSections() {
           11. Uncertainty Taxonomy: Aleatoric vs. Epistemic Uncertainty
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <span className="text-xs font-mono font-bold text-[#555555] uppercase">A. Aleatoric Uncertainty</span>
             <h3 className="font-bold text-[#111111] text-base">Inherent Stochastic Noise (Irreducible)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -434,13 +434,13 @@ export default function MachineLearningProbabilisticMLSections() {
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-3">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">B. Epistemic Uncertainty</span>
+          <div className="p-5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-3">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">B. Epistemic Uncertainty</span>
             <h3 className="font-bold text-[#111111] text-base">Model Knowledge Deficit (Reducible)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Ignorance resulting from limited or missing training samples in specific regions of feature space (e.g., predicting autonomous driving actions in snowy blizzard conditions after training only in sunny California).
             </p>
-            <div className="p-3 bg-white border border-orange-200 rounded-xl text-xs text-orange-950 font-bold">
+            <div className="p-3 bg-white border border-[#E5E5E5] rounded-xl text-xs text-[#111111] font-bold">
               <strong>Property:</strong> Can be systematically driven toward zero by collecting targeted training data in sparse regions (Active Learning).
             </div>
           </div>
@@ -448,9 +448,9 @@ export default function MachineLearningProbabilisticMLSections() {
       </section>
 
       {/* SECTION 12 & 13: PREDICTIVE DISTRIBUTIONS & CALIBRATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTIONS 12 &ndash; 13
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -465,19 +465,19 @@ export default function MachineLearningProbabilisticMLSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">Overconfident Model</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Predicts 95% confidence for outcomes that occur only 65% of the time. Common in deep neural networks with uncalibrated softmax logits.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+          <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
             <span className="font-bold text-emerald-900 text-sm">Well-Calibrated Model</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Confidence levels mirror empirical frequencies across all bins: Reliability diagram traces the ideal 45&deg; diagonal.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">Underconfident Model</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Predicts 55% confidence for outcomes that actually occur 85% of the time; overly conservative.
@@ -487,9 +487,9 @@ export default function MachineLearningProbabilisticMLSections() {
       </section>
 
       {/* SECTION 14: MODEL UNCERTAINTY EVALUATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 14
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -499,7 +499,7 @@ export default function MachineLearningProbabilisticMLSections() {
         <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
           14. Evaluating Probabilistic Models: Log Loss, Brier Score &amp; ECE
         </h2>
-        <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+        <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
           <table className="w-full text-xs text-left">
             <thead className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider">
               <tr>
@@ -520,7 +520,7 @@ export default function MachineLearningProbabilisticMLSections() {
                 <td className="p-3">Mean squared probability error &isin; [0, 1]. Decomposable into calibration, refinement, and uncertainty.</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-orange-700">Expected Calibration Error (ECE)</td>
+                <td className="p-3 font-semibold text-[#C2410C]">Expected Calibration Error (ECE)</td>
                 <td className="p-3 font-mono">&Sigma; (|B<sub>m</sub>|/N) | acc(B<sub>m</sub>) &minus; conf(B<sub>m</sub>) |</td>
                 <td className="p-3 font-semibold text-[#111111]">Directly measures the average gap between confidence and empirical accuracy across probability bins.</td>
               </tr>
@@ -535,9 +535,9 @@ export default function MachineLearningProbabilisticMLSections() {
       </section>
 
       {/* SECTION 15 & 16: WORKFLOW & PYTHON IMPLEMENTATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTIONS 15 &ndash; 16
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -551,7 +551,7 @@ export default function MachineLearningProbabilisticMLSections() {
           Below is an executable script performing conjugate Beta-Binomial updating, computing analytical MLE, MAP, and Posterior Mean estimators, and comparing their behavior:
         </p>
 
-        <pre className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
+        <pre className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
 {`import numpy as np
 from scipy.stats import beta
 
@@ -582,9 +582,9 @@ print(f"Posterior StdDev: {np.sqrt(post_var):.4f}")`}
       </section>
 
       {/* SECTION 17, 18, 19: SUMMARY & INTERVIEW MASTERY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTIONS 17 &ndash; 19
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -595,7 +595,7 @@ print(f"Posterior StdDev: {np.sqrt(post_var):.4f}")`}
           17&ndash;19. Conceptual Traps, Interview Questions &amp; Module Summary
         </h2>
         <div className="space-y-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">
               Interview Q: "Why doesn't MAP estimation qualify as full Bayesian inference?"
             </h3>
@@ -604,7 +604,7 @@ print(f"Posterior StdDev: {np.sqrt(post_var):.4f}")`}
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">
               Interview Q: "How does Bayesian Linear Regression handle query points far from the training data?"
             </h3>
@@ -614,7 +614,7 @@ print(f"Posterior StdDev: {np.sqrt(post_var):.4f}")`}
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
           <h3 className="font-bold text-[#111111] text-base">Key Module Competencies Mastered</h3>
           <ul className="text-xs sm:text-sm text-[#555555] space-y-2 list-disc list-inside leading-relaxed">
             <li><strong>Probabilistic vs Deterministic:</strong> Modeling complete conditional distributions <em>P(y|x)</em> to quantify confidence and risk.</li>

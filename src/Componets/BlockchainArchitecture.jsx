@@ -508,9 +508,9 @@ export default function BlockchainArchitecture() {
 
       {/* Hero Header Card */}
       <header className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <div className="flex flex-wrap items-center justify-between gap-4 bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-2">
+            <div className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#C2410C] mb-2">
               <Network size={14} />
               <span>Blockchain Engineering Track &bull; Module 9</span>
             </div>
@@ -524,11 +524,11 @@ export default function BlockchainArchitecture() {
 
           {/* Quick Metrics */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="px-4 py-2.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+            <div className="px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
               <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Progress</span>
-              <span className="text-sm font-bold text-orange-600 font-mono">{progressPercent}%</span>
+              <span className="text-sm font-bold text-[#C2410C] font-mono">{progressPercent}%</span>
             </div>
-            <div className="px-4 py-2.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+            <div className="px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
               <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Sections</span>
               <span className="text-sm font-bold text-[#111111] font-mono">24 / 24</span>
             </div>
@@ -536,7 +536,7 @@ export default function BlockchainArchitecture() {
         </div>
 
         {/* 5-Tab Navigation Controls */}
-        <div className="mt-4 flex items-center gap-1.5 overflow-x-auto p-1.5 rounded-2xl bg-white border border-[#E5E5E5] shadow-2xs">
+        <div className="mt-4 flex items-center gap-1.5 overflow-x-auto p-1.5 rounded-xl bg-white border border-[#E5E5E5] shadow-2xs">
           {[
             { id: "theory", label: "1. Architecture Theory (9.1–9.20)", icon: BookOpen },
             { id: "interactive", label: "2. Interactive Simulators (4 Tools)", icon: Cpu },
@@ -552,7 +552,7 @@ export default function BlockchainArchitecture() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                 }`}
               >
@@ -571,8 +571,8 @@ export default function BlockchainArchitecture() {
         {activeTab === "theory" && (
           <div className="space-y-12">
             {/* Hero Overview Card */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-4">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#C2410C] mb-4">
                 <Shield size={14} />
                 <span>Advanced Core Module &bull; Software Architecture Track</span>
               </div>
@@ -585,19 +585,19 @@ export default function BlockchainArchitecture() {
               </p>
 
               <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-[#E5E5E5]">
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                   <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Level</span>
                   <span className="text-xs font-bold text-[#111111] mt-0.5 block">Advanced Core</span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                   <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Focus</span>
                   <span className="text-xs font-bold text-[#111111] mt-0.5 block">DApp Systems &amp; Patterns</span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                   <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Est. Time</span>
-                  <span className="text-xs font-bold text-orange-600 mt-0.5 block font-mono">12–15 Hours</span>
+                  <span className="text-xs font-bold text-[#C2410C] mt-0.5 block font-mono">12–15 Hours</span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+                <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                   <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold block">Prerequisites</span>
                   <span className="text-xs font-bold text-[#111111] mt-0.5 block">Solidity (Mod 7 &amp; 8)</span>
                 </div>
@@ -605,9 +605,9 @@ export default function BlockchainArchitecture() {
             </div>
 
             {/* SECTION 9.1: SMART CONTRACT DEVELOPMENT LIFECYCLE */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-orange-600">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                   <span>Section 9.1</span>
                 </div>
                 <h3 className="text-xl font-bold text-[#111111] mt-1">Smart Contract Development Lifecycle</h3>
@@ -619,8 +619,8 @@ export default function BlockchainArchitecture() {
               </p>
 
               {/* Lifecycle Flowchart Box */}
-              <div className="p-5 rounded-2xl bg-neutral-950 border border-neutral-800 text-neutral-200 font-mono text-xs overflow-x-auto">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-orange-400 font-bold block mb-3">
+              <div className="p-5 rounded-xl bg-neutral-950 border border-neutral-800 text-neutral-200 font-mono text-xs overflow-x-auto">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block mb-3">
                   Production Engineering Pipeline
                 </span>
                 <pre className="leading-relaxed overflow-x-auto [scrollbar-width:thin]">{`[ 1. Requirements Analysis ] -> [ 2. Threat Modeling ] -> [ 3. Architecture Design ]
@@ -642,7 +642,7 @@ v
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="text-xs font-bold text-[#111111] mb-2">Stage 1: Requirements Analysis</h4>
                   <ul className="list-disc list-inside space-y-1 text-xs text-[#555555] leading-relaxed">
                     <li>Identify business objectives and multi-party workflows.</li>
@@ -652,7 +652,7 @@ v
                   </ul>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="text-xs font-bold text-[#111111] mb-2">Stage 2: Threat Modeling</h4>
                   <ul className="list-disc list-inside space-y-1 text-xs text-[#555555] leading-relaxed">
                     <li>Identify unauthorized fund withdrawal and reentrancy vectors.</li>
@@ -662,7 +662,7 @@ v
                   </ul>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="text-xs font-bold text-[#111111] mb-2">Stage 3: Architecture Design</h4>
                   <ul className="list-disc list-inside space-y-1 text-xs text-[#555555] leading-relaxed">
                     <li>Partition logic between On-Chain contracts and Off-Chain indexers.</li>
@@ -672,7 +672,7 @@ v
                   </ul>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="text-xs font-bold text-[#111111] mb-2">Stage 4: Testing &amp; Verification</h4>
                   <ul className="list-disc list-inside space-y-1 text-xs text-[#555555] leading-relaxed">
                     <li>Achieve 100% branch and statement test coverage with Hardhat/Foundry.</li>
@@ -683,7 +683,7 @@ v
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-3">
+              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-3">
                 <AlertTriangle size={18} className="text-amber-600 shrink-0" />
                 <span>
                   <strong>Critical Principle:</strong> A successful compilation is <em>never</em> evidence that a smart contract is secure. Rigorous threat modeling, formal verification, and external audits are mandatory before mainnet capital is at risk.
@@ -692,9 +692,9 @@ v
             </section>
 
             {/* SECTION 9.2: REQUIREMENTS ANALYSIS FOR DApps */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-orange-600">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                   <span>Section 9.2</span>
                 </div>
                 <h3 className="text-xl font-bold text-[#111111] mt-1">Requirements Analysis for Decentralized Applications</h3>
@@ -705,7 +705,7 @@ v
               </p>
 
               {/* Functional Requirements Table */}
-              <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+              <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                     <tr>
@@ -717,43 +717,43 @@ v
                   </thead>
                   <tbody className="divide-y divide-[#E5E5E5] font-mono text-[11px]">
                     <tr>
-                      <td className="p-3 font-bold text-orange-600">FR-01</td>
+                      <td className="p-3 font-bold text-[#C2410C]">FR-01</td>
                       <td className="p-3 text-[#111111] font-sans">Escrow Creation: Buyer instantiates agreement with valid deposit, seller, and arbitrator.</td>
                       <td className="p-3">Buyer</td>
                       <td className="p-3 text-[#555555]">Contract deployed, State = Created, EscrowCreated event emitted.</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-orange-600">FR-02</td>
+                      <td className="p-3 font-bold text-[#C2410C]">FR-02</td>
                       <td className="p-3 text-[#111111] font-sans">Deposit Validation: Validate that deposited value strictly equals agreement amount.</td>
                       <td className="p-3">Buyer</td>
                       <td className="p-3 text-[#555555]">Contract balance updated, State = Funded, FundsDeposited emitted.</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-orange-600">FR-03</td>
+                      <td className="p-3 font-bold text-[#C2410C]">FR-03</td>
                       <td className="p-3 text-[#111111] font-sans">Delivery Dispatch: Seller marks that physical/digital goods have been transferred.</td>
                       <td className="p-3">Seller</td>
                       <td className="p-3 text-[#555555]">State = Delivered, DeliveryMarked emitted.</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-orange-600">FR-04</td>
+                      <td className="p-3 font-bold text-[#C2410C]">FR-04</td>
                       <td className="p-3 text-[#111111] font-sans">Receipt Confirmation: Buyer confirms inspection, authorizing fund release to seller.</td>
                       <td className="p-3">Buyer</td>
                       <td className="p-3 text-[#555555]">State = Released, pendingWithdrawals[seller] credited.</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-orange-600">FR-05</td>
+                      <td className="p-3 font-bold text-[#C2410C]">FR-05</td>
                       <td className="p-3 text-[#111111] font-sans">Dispute Initiation: Either buyer or seller can dispute while contract is active.</td>
                       <td className="p-3">Buyer / Seller</td>
                       <td className="p-3 text-[#555555]">State = Disputed, all standard release actions frozen.</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-orange-600">FR-06</td>
+                      <td className="p-3 font-bold text-[#C2410C]">FR-06</td>
                       <td className="p-3 text-[#111111] font-sans">Arbitration Resolution: Arbitrator evaluates evidence and routes funds to seller or buyer.</td>
                       <td className="p-3">Arbitrator</td>
                       <td className="p-3 text-[#555555]">State = Released or Refunded, recipient balance credited.</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold text-orange-600">FR-07</td>
+                      <td className="p-3 font-bold text-[#C2410C]">FR-07</td>
                       <td className="p-3 text-[#111111] font-sans">Pull Withdrawal: Authorized party withdraws their credit independently via CEI.</td>
                       <td className="p-3">Recipient</td>
                       <td className="p-3 text-[#555555]">Balance transferred via call, internal accounting zeroed before transfer.</td>
@@ -763,7 +763,7 @@ v
               </div>
 
               {/* Requirements Traceability Matrix */}
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 <span className="text-[10px] font-mono font-bold uppercase text-[#6B6B6B] block mb-2">
                   Requirements Traceability Matrix (RTM)
                 </span>
@@ -783,31 +783,31 @@ v
                     <tbody className="divide-y divide-[#E5E5E5]/60 text-[11px] text-[#555555]">
                       <tr>
                         <td className="p-2 font-bold text-[#111111]">FR-01</td>
-                        <td className="p-2 text-orange-600">EscrowFactory.createEscrow()</td>
+                        <td className="p-2 text-[#C2410C]">EscrowFactory.createEscrow()</td>
                         <td className="p-2">Public</td>
                         <td className="p-2">test_FactoryDeployInstance()</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-bold text-[#111111]">FR-02</td>
-                        <td className="p-2 text-orange-600">Escrow.deposit()</td>
+                        <td className="p-2 text-[#C2410C]">Escrow.deposit()</td>
                         <td className="p-2">onlyBuyer inState(Created)</td>
                         <td className="p-2">test_BuyerDepositValidFunds()</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-bold text-[#111111]">FR-03</td>
-                        <td className="p-2 text-orange-600">Escrow.markDelivered()</td>
+                        <td className="p-2 text-[#C2410C]">Escrow.markDelivered()</td>
                         <td className="p-2">onlySeller inState(Funded)</td>
                         <td className="p-2">test_SellerMarksDelivery()</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-bold text-[#111111]">FR-04</td>
-                        <td className="p-2 text-orange-600">Escrow.confirmReceipt()</td>
+                        <td className="p-2 text-[#C2410C]">Escrow.confirmReceipt()</td>
                         <td className="p-2">onlyBuyer</td>
                         <td className="p-2">test_BuyerConfirmsRelease()</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-bold text-[#111111]">FR-06</td>
-                        <td className="p-2 text-orange-600">Escrow.resolveDispute()</td>
+                        <td className="p-2 text-[#C2410C]">Escrow.resolveDispute()</td>
                         <td className="p-2">onlyArbitrator inState(Disputed)</td>
                         <td className="p-2">test_ArbitratorResolution()</td>
                       </tr>
@@ -818,9 +818,9 @@ v
             </section>
 
             {/* SECTION 9.3: ON-CHAIN VS OFF-CHAIN ARCHITECTURE */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-orange-600">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                   <span>Section 9.3</span>
                 </div>
                 <h3 className="text-xl font-bold text-[#111111] mt-1">On-Chain vs. Off-Chain Architecture</h3>
@@ -832,11 +832,11 @@ v
 
               {/* Data Boundary Comparison Table */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-5 rounded-2xl bg-orange-50/50 border border-orange-200">
-                  <h4 className="text-xs font-bold text-orange-950 uppercase tracking-wider mb-2">
+                <div className="p-5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                  <h4 className="text-xs font-bold text-[#111111] uppercase tracking-wider mb-2">
                     On-Chain Responsibilities (Consensus Layer)
                   </h4>
-                  <ul className="space-y-1.5 text-xs text-orange-900 leading-relaxed list-disc list-inside">
+                  <ul className="space-y-1.5 text-xs text-[#111111] leading-relaxed list-disc list-inside">
                     <li>Financial balances and ERC-20 / ETH custody.</li>
                     <li>Cryptographic state transitions (finite state machine).</li>
                     <li>Access control and role privilege boundaries.</li>
@@ -846,7 +846,7 @@ v
                   </ul>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <h4 className="text-xs font-bold text-[#111111] uppercase tracking-wider mb-2">
                     Off-Chain Responsibilities (Auxiliary Layer)
                   </h4>
@@ -861,8 +861,8 @@ v
               </div>
 
               {/* Architecture Topology Box */}
-              <div className="p-5 rounded-2xl bg-neutral-950 border border-neutral-800 text-neutral-200 font-mono text-xs overflow-x-auto">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-orange-400 font-bold block mb-2">
+              <div className="p-5 rounded-xl bg-neutral-950 border border-neutral-800 text-neutral-200 font-mono text-xs overflow-x-auto">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block mb-2">
                   Full Stack DApp Component Topology
                 </span>
                 <pre className="leading-relaxed overflow-x-auto [scrollbar-width:thin]">{`+-------------------------------------------------------------+
@@ -886,9 +886,9 @@ v
             </section>
 
             {/* SECTION 9.4 - 9.10: SMART CONTRACT DESIGN PATTERNS */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-8">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-8">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-orange-600">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                   <span>Sections 9.4 – 9.10</span>
                 </div>
                 <h3 className="text-xl font-bold text-[#111111] mt-1">Core Smart Contract Design Patterns</h3>
@@ -897,13 +897,13 @@ v
               {/* 9.5 Factory Pattern */}
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-800">9.5</span>
+                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">9.5</span>
                   <h4 className="text-base font-bold text-[#111111]">The Factory Pattern</h4>
                 </div>
                 <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
                   The Factory Pattern allows a master contract to instantiate child contracts dynamically, maintaining an indexed registry of deployed addresses. In an escrow protocol, the <code>EscrowFactory</code> generates isolated agreement contracts for each trade, ensuring that storage and funds are isolated.
                 </p>
-                <div className="p-4 rounded-2xl bg-neutral-950 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
+                <div className="p-4 rounded-xl bg-neutral-950 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
                   <pre className="overflow-x-auto [scrollbar-width:thin]">{`// Factory instantiates child agreement and records address
 function createEscrow(address seller, address arbitrator, uint256 amount) external payable returns (address) {
     Escrow newEscrow = (new Escrow){value: msg.value}(msg.sender, seller, arbitrator, amount);
@@ -917,13 +917,13 @@ function createEscrow(address seller, address arbitrator, uint256 amount) extern
               {/* 9.6 Registry Pattern */}
               <div className="space-y-3 pt-6 border-t border-[#E5E5E5]">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-800">9.6</span>
+                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">9.6</span>
                   <h4 className="text-base font-bold text-[#111111]">The Registry Pattern</h4>
                 </div>
                 <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
                   A Registry maintains a mapping between service identifiers (e.g. <code>bytes32</code> hashes like <code>keccak256("ESCROW_CORE")</code>) and deployed contract addresses. Dependent contracts query the registry dynamically, allowing subsystems to be upgraded without modifying dependent contract code.
                 </p>
-                <div className="p-4 rounded-2xl bg-neutral-950 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
+                <div className="p-4 rounded-xl bg-neutral-950 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
                   <pre className="overflow-x-auto [scrollbar-width:thin]">{`contract ContractRegistry is Ownable {
     mapping(bytes32 => address) private _contracts;
     event ContractRegistered(bytes32 indexed nameHash, address indexed contractAddr);
@@ -944,7 +944,7 @@ function createEscrow(address seller, address arbitrator, uint256 amount) extern
               {/* 9.7 Escrow Pattern */}
               <div className="space-y-3 pt-6 border-t border-[#E5E5E5]">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-800">9.7</span>
+                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">9.7</span>
                   <h4 className="text-base font-bold text-[#111111]">The Escrow Pattern</h4>
                 </div>
                 <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
@@ -955,7 +955,7 @@ function createEscrow(address seller, address arbitrator, uint256 amount) extern
               {/* 9.8 Pull Payment Pattern */}
               <div className="space-y-3 pt-6 border-t border-[#E5E5E5]">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-800">9.8</span>
+                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">9.8</span>
                   <h4 className="text-base font-bold text-[#111111]">The Pull Payment (Withdrawal) Pattern</h4>
                 </div>
                 <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
@@ -966,7 +966,7 @@ function createEscrow(address seller, address arbitrator, uint256 amount) extern
               {/* 9.9 Checks-Effects-Interactions (CEI) */}
               <div className="space-y-3 pt-6 border-t border-[#E5E5E5]">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-800">9.9</span>
+                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">9.9</span>
                   <h4 className="text-base font-bold text-[#111111]">Checks-Effects-Interactions (CEI) Methodology</h4>
                 </div>
                 <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
@@ -974,15 +974,15 @@ function createEscrow(address seller, address arbitrator, uint256 amount) extern
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
-                    <span className="text-[10px] font-mono font-bold uppercase text-orange-700 block">1. Checks</span>
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] block">1. Checks</span>
                     <p className="text-xs text-[#555555] mt-1">Validate caller permissions, state machine constraints, and non-zero balances using custom errors.</p>
                   </div>
                   <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
-                    <span className="text-[10px] font-mono font-bold uppercase text-orange-700 block">2. Effects</span>
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] block">2. Effects</span>
                     <p className="text-xs text-[#555555] mt-1">Update all internal state variables (zero out balances, advance state) BEFORE any external call.</p>
                   </div>
                   <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
-                    <span className="text-[10px] font-mono font-bold uppercase text-orange-700 block">3. Interactions</span>
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] block">3. Interactions</span>
                     <p className="text-xs text-[#555555] mt-1">Perform low-level external calls (<code>msg.sender.call&#123;'value: amount'&#125;("")</code>) last, preventing reentrancy.</p>
                   </div>
                 </div>
@@ -991,7 +991,7 @@ function createEscrow(address seller, address arbitrator, uint256 amount) extern
               {/* 9.10 State Machine Design */}
               <div className="space-y-3 pt-6 border-t border-[#E5E5E5]">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-800">9.10</span>
+                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">9.10</span>
                   <h4 className="text-base font-bold text-[#111111]">State Machine Design with Enums and Modifiers</h4>
                 </div>
                 <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
@@ -1001,9 +1001,9 @@ function createEscrow(address seller, address arbitrator, uint256 amount) extern
             </section>
 
             {/* SECTIONS 9.11 – 9.15: ADVANCED ARCHITECTURE & UPGRADES */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-8">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-8">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-orange-600">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                   <span>Sections 9.11 – 9.15</span>
                 </div>
                 <h3 className="text-xl font-bold text-[#111111] mt-1">Multi-Contract Systems, OpenZeppelin &amp; Upgradeability</h3>
@@ -1012,7 +1012,7 @@ function createEscrow(address seller, address arbitrator, uint256 amount) extern
               {/* 9.12 Multi-Contract Architecture */}
               <div className="space-y-3">
                 <h4 className="text-base font-bold text-[#111111]">9.12 Multi-Contract Decomposition (Enterprise Marketplace)</h4>
-                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                       <tr>
@@ -1023,27 +1023,27 @@ function createEscrow(address seller, address arbitrator, uint256 amount) extern
                     </thead>
                     <tbody className="divide-y divide-[#E5E5E5] font-mono text-[11px]">
                       <tr>
-                        <td className="p-3 font-bold text-orange-600">MarketplaceFactory</td>
+                        <td className="p-3 font-bold text-[#C2410C]">MarketplaceFactory</td>
                         <td className="p-3 text-[#555555] font-sans">Spawns listing and escrow instances, enforces protocol fee shares</td>
                         <td className="p-3 text-[#6B6B6B]">EscrowManager, ListingManager</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-orange-600">ListingManager</td>
+                        <td className="p-3 font-bold text-[#C2410C]">ListingManager</td>
                         <td className="p-3 text-[#555555] font-sans">Stores item metadata, IPFS CIDs, and active seller offerings</td>
                         <td className="p-3 text-[#6B6B6B]">MarketplaceFactory</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-orange-600">EscrowManager</td>
+                        <td className="p-3 font-bold text-[#C2410C]">EscrowManager</td>
                         <td className="p-3 text-[#555555] font-sans">Locks buyer funds, tracks milestone deliveries, and releases payouts</td>
                         <td className="p-3 text-[#6B6B6B]">DisputeManager, FeeManager</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-orange-600">DisputeManager</td>
+                        <td className="p-3 font-bold text-[#C2410C]">DisputeManager</td>
                         <td className="p-3 text-[#555555] font-sans">Houses arbitrator registries, evidence records, and Schelling voting</td>
                         <td className="p-3 text-[#6B6B6B]">EscrowManager</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-orange-600">FeeManager</td>
+                        <td className="p-3 font-bold text-[#C2410C]">FeeManager</td>
                         <td className="p-3 text-[#555555] font-sans">Calculates platform take-rates, burns tokens, distributes staking yields</td>
                         <td className="p-3 text-[#6B6B6B]">EscrowManager</td>
                       </tr>
@@ -1080,7 +1080,7 @@ function createEscrow(address seller, address arbitrator, uint256 amount) extern
                 <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
                   In a proxy pattern, the <strong>Proxy Contract</strong> maintains persistent state and ETH balance, delegating all execution calls via <code>DELEGATECALL</code> to the <strong>Implementation Contract</strong>. Upgrading replaces the implementation address while preserving proxy storage.
                 </p>
-                <div className="p-4 rounded-2xl bg-neutral-950 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
+                <div className="p-4 rounded-xl bg-neutral-950 font-mono text-xs text-neutral-300 border border-neutral-800 overflow-x-auto">
                   <pre className="overflow-x-auto [scrollbar-width:thin]">{`// Upgradeable contracts use initialize() instead of constructors
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol";
@@ -1101,9 +1101,9 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
             </section>
 
             {/* SECTIONS 9.16 – 9.20: DEPLOYMENT, EVENTS, ADRs & REVIEWS */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-8">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-8">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-orange-600">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                   <span>Sections 9.16 – 9.20</span>
                 </div>
                 <h3 className="text-xl font-bold text-[#111111] mt-1">Deployment Pipeline, Event Indexing &amp; Architecture Documentation</h3>
@@ -1123,8 +1123,8 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                 <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
                   Enterprise Web3 projects formalize critical architectural decisions using ADRs:
                 </p>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs text-[#111111] space-y-2">
-                  <div className="font-bold text-orange-700">ADR-001: Adoption of Pull Payment Pattern for Escrow Settlement</div>
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs text-[#111111] space-y-2">
+                  <div className="font-bold text-[#C2410C]">ADR-001: Adoption of Pull Payment Pattern for Escrow Settlement</div>
                   <div><strong>Status:</strong> Accepted</div>
                   <div><strong>Context:</strong> Direct push transfers using <code>call&#123;value&#125;</code> expose the protocol to Denial of Service (DoS) if a recipient reverts during multi-party refunds.</div>
                   <div><strong>Decision:</strong> Replace all push transfers with an internal <code>pendingWithdrawals[account]</code> ledger and a dedicated <code>withdraw()</code> function guarded by CEI.</div>
@@ -1162,8 +1162,8 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
         {activeTab === "interactive" && (
           <div className="space-y-10">
             {/* Header */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
                 <Cpu size={14} />
                 <span>Architecture Sandboxes &bull; Real-Time System Simulators</span>
               </div>
@@ -1176,10 +1176,10 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
             </div>
 
             {/* SIMULATOR 1: ESCROW STATE MACHINE */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Simulator 1 &bull; Formal State Transitions
                   </span>
                   <h3 className="text-lg font-bold text-[#111111] mt-0.5">
@@ -1196,7 +1196,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
               </div>
 
               {/* State Machine Visualizer Bar */}
-              <div className="mb-6 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="mb-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <span className="text-[10px] font-mono font-bold uppercase text-[#6B6B6B] block mb-3">
                   Current Lifecycle State (enum EscrowState)
                 </span>
@@ -1217,14 +1217,14 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                         className={`p-3 rounded-xl border transition-all text-center ${
                           isCurrent
                             ? isTerminal
-                              ? "bg-emerald-50 border-emerald-500 shadow-xs ring-2 ring-emerald-500/20"
+                              ? "bg-emerald-50 border-emerald-500 ring-2 ring-emerald-500/20"
                               : s.state === 4
-                              ? "bg-rose-50 border-rose-500 shadow-xs ring-2 ring-rose-500/20"
-                              : "bg-orange-50 border-orange-500 shadow-xs ring-2 ring-orange-500/20"
+                              ? "bg-rose-50 border-rose-500 ring-2 ring-rose-500/20"
+                              : "bg-[#F4F4F5] border-[#111111] ring-2 ring-[#111111]/15"
                             : "bg-white border-[#E5E5E5] text-neutral-400 opacity-60"
                         }`}
                       >
-                        <div className={`text-xs font-bold ${isCurrent ? (isTerminal ? "text-emerald-700" : s.state === 4 ? "text-rose-700" : "text-orange-700") : "text-[#6B6B6B]"}`}>
+                        <div className={`text-xs font-bold ${isCurrent ? (isTerminal ? "text-emerald-700" : s.state === 4 ? "text-rose-700" : "text-[#C2410C]") : "text-[#6B6B6B]"}`}>
                           {s.label}
                         </div>
                         <div className="text-[10px] text-[#6B6B6B] mt-0.5">{s.desc}</div>
@@ -1236,10 +1236,10 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
 
               {/* Balances & Roles Grid */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                   <div className="flex items-center justify-between text-xs font-bold text-[#555555] mb-1">
                     <span>Buyer (Alice)</span>
-                    <span className="font-mono text-orange-600">0xAlice...1111</span>
+                    <span className="font-mono text-[#C2410C]">0xAlice...1111</span>
                   </div>
                   <div className="text-xl font-black text-[#111111] font-mono">
                     {escrowBuyerBalance.toFixed(2)} ETH
@@ -1247,21 +1247,21 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                   <span className="text-[10px] text-[#6B6B6B]">Wallet balance</span>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/50">
-                  <div className="flex items-center justify-between text-xs font-bold text-orange-900 mb-1">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#111111] mb-1">
                     <span>Escrow Contract</span>
-                    <span className="font-mono text-orange-700">0xEscrow...aB3</span>
+                    <span className="font-mono text-[#C2410C]">0xEscrow...aB3</span>
                   </div>
-                  <div className="text-xl font-black text-orange-700 font-mono">
+                  <div className="text-xl font-black text-[#C2410C] font-mono">
                     {escrowContractBalance.toFixed(2)} ETH
                   </div>
-                  <span className="text-[10px] text-orange-600/80">Locked under agreement</span>
+                  <span className="text-[10px] text-[#C2410C]/80">Locked under agreement</span>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70">
                   <div className="flex items-center justify-between text-xs font-bold text-[#555555] mb-1">
                     <span>Seller (Bob)</span>
-                    <span className="font-mono text-orange-600">0xBob...2222</span>
+                    <span className="font-mono text-[#C2410C]">0xBob...2222</span>
                   </div>
                   <div className="text-xl font-black text-[#111111] font-mono">
                     {escrowSellerBalance.toFixed(2)} ETH
@@ -1271,7 +1271,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
               </div>
 
               {/* Action Controls */}
-              <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 mb-6">
+              <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 mb-6">
                 <span className="text-xs font-bold text-[#111111] block mb-3">
                   Permitted Role Actions (Guarded by State Machine Modifiers):
                 </span>
@@ -1279,7 +1279,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                   <button
                     onClick={handleEscrowDeposit}
                     disabled={escrowState !== 0}
-                    className="px-4 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer shadow-xs"
+                    className="px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#27272A] disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
                   >
                     Buyer: Deposit 2.5 ETH
                   </button>
@@ -1287,7 +1287,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                   <button
                     onClick={handleEscrowConfirmDelivery}
                     disabled={escrowState !== 1}
-                    className="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer shadow-xs"
+                    className="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
                   >
                     Seller: Confirm Delivery
                   </button>
@@ -1295,7 +1295,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                   <button
                     onClick={handleEscrowRelease}
                     disabled={escrowState !== 1 && escrowState !== 2 && escrowState !== 4}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer shadow-xs"
+                    className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
                   >
                     Buyer: Release Funds to Seller
                   </button>
@@ -1303,7 +1303,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                   <button
                     onClick={handleEscrowRaiseDispute}
                     disabled={escrowState !== 1 && escrowState !== 2}
-                    className="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer shadow-xs"
+                    className="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
                   >
                     Buyer: Raise Formal Dispute
                   </button>
@@ -1311,7 +1311,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                   <button
                     onClick={handleEscrowRefund}
                     disabled={escrowState !== 4}
-                    className="px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-[#C2410C] disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer shadow-xs"
+                    className="px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
                   >
                     Arbitrator: Resolve Refund to Buyer
                   </button>
@@ -1323,7 +1323,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] block mb-2">
                   Live Contract Event &amp; State Transition Audit Log
                 </span>
-                <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs space-y-1.5 max-h-48 overflow-y-auto border border-neutral-800">
+                <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs space-y-1.5 max-h-48 overflow-y-auto border border-neutral-800">
                   {escrowLogs.map((log) => (
                     <div
                       key={log.id}
@@ -1345,9 +1345,9 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
             </div>
 
             {/* SIMULATOR 2: FACTORY PATTERN & REGISTRY */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="border-b border-[#E5E5E5] pb-4 mb-6">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Simulator 2 &bull; Factory &amp; Instance Registry
                 </span>
                 <h3 className="text-lg font-bold text-[#111111] mt-0.5">
@@ -1359,14 +1359,14 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
               </div>
 
               {/* Factory Deploy Inputs */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
                 <div>
                   <label className="text-[11px] font-bold text-[#555555] block mb-1">Buyer Address</label>
                   <input
                     type="text"
                     value={newAgreementBuyer}
                     onChange={(e) => setNewAgreementBuyer(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white font-mono text-xs text-[#111111] focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white font-mono text-xs text-[#111111] focus:outline-none focus:border-[#111111]"
                   />
                 </div>
                 <div>
@@ -1375,7 +1375,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                     type="text"
                     value={newAgreementSeller}
                     onChange={(e) => setNewAgreementSeller(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white font-mono text-xs text-[#111111] focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white font-mono text-xs text-[#111111] focus:outline-none focus:border-[#111111]"
                   />
                 </div>
                 <div>
@@ -1386,11 +1386,11 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                       step="0.25"
                       value={newAgreementAmount}
                       onChange={(e) => setNewAgreementAmount(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white font-mono text-xs text-[#111111] focus:outline-none focus:border-orange-500"
+                      className="w-full px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white font-mono text-xs text-[#111111] focus:outline-none focus:border-[#111111]"
                     />
                     <button
                       onClick={handleDeployAgreement}
-                      className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shrink-0 transition cursor-pointer shadow-xs active:scale-95"
+                      className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs shrink-0 transition cursor-pointer active:scale-95"
                     >
                       Deploy Child
                     </button>
@@ -1399,7 +1399,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
               </div>
 
               {/* Deployed Registry Table */}
-              <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+              <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-[#F4F4F5]/80 text-[#555555] font-bold border-b border-[#E5E5E5]">
                     <tr>
@@ -1414,9 +1414,9 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                   </thead>
                   <tbody className="divide-y divide-[#E5E5E5] font-mono text-[11px]">
                     {deployedAgreements.map((agr) => (
-                      <tr key={agr.id} className="hover:bg-orange-50/30 transition">
+                      <tr key={agr.id} className="hover:bg-[#F4F4F5] transition">
                         <td className="p-3 font-bold text-[#111111]">{agr.id} ({agr.salt})</td>
-                        <td className="p-3 text-orange-600 font-bold">{agr.address}</td>
+                        <td className="p-3 text-[#C2410C] font-bold">{agr.address}</td>
                         <td className="p-3 text-[#555555]">{agr.buyer}</td>
                         <td className="p-3 text-[#555555]">{agr.seller}</td>
                         <td className="p-3 text-[#6B6B6B]">{agr.arbitrator}</td>
@@ -1442,9 +1442,9 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
             </div>
 
             {/* SIMULATOR 3: PUSH VS PULL PAYMENT & REENTRANCY RESISTANCE */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="border-b border-[#E5E5E5] pb-4 mb-6">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Simulator 3 &bull; Security &amp; DoS Defense
                 </span>
                 <h3 className="text-lg font-bold text-[#111111] mt-0.5">
@@ -1457,7 +1457,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Vulnerable Push Side */}
-                <div className="p-5 rounded-2xl border border-rose-200 bg-rose-50/30 flex flex-col justify-between">
+                <div className="p-5 rounded-xl border border-rose-200 bg-rose-50/30 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold text-rose-900">Anti-Pattern: Push Payment</span>
@@ -1490,7 +1490,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                     <button
                       onClick={simulatePush}
                       disabled={pushStatus === "executing"}
-                      className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition cursor-pointer shadow-xs active:scale-95 disabled:opacity-40"
+                      className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition cursor-pointer active:scale-95 disabled:opacity-40"
                     >
                       {pushStatus === "executing" ? "Executing Push..." : "Simulate Vulnerable Push Transfer"}
                     </button>
@@ -1498,7 +1498,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                 </div>
 
                 {/* Secure Pull Side */}
-                <div className="p-5 rounded-2xl border border-emerald-200 bg-emerald-50/30 flex flex-col justify-between">
+                <div className="p-5 rounded-xl border border-emerald-200 bg-emerald-50/30 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold text-emerald-900">Best Practice: Pull Payment</span>
@@ -1530,14 +1530,14 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         onClick={simulatePullDeposit}
-                        className="py-2.5 rounded-xl border border-emerald-600 bg-white text-emerald-800 font-bold text-xs hover:bg-emerald-50 transition cursor-pointer shadow-xs"
+                        className="py-2.5 rounded-xl border border-emerald-600 bg-white text-emerald-800 font-bold text-xs hover:bg-emerald-50 transition cursor-pointer"
                       >
                         Credit 1.75 ETH
                       </button>
                       <button
                         onClick={simulatePullWithdraw}
                         disabled={pullBalance <= 0}
-                        className="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition cursor-pointer shadow-xs disabled:opacity-40"
+                        className="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition cursor-pointer disabled:opacity-40"
                       >
                         Execute Pull Withdraw()
                       </button>
@@ -1548,9 +1548,9 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
             </div>
 
             {/* SIMULATOR 4: EVENT-DRIVEN OFF-CHAIN INDEXING (THE GRAPH) */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="border-b border-[#E5E5E5] pb-4 mb-6">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Simulator 4 &bull; Event-Driven Architecture
                 </span>
                 <h3 className="text-lg font-bold text-[#111111] mt-0.5">
@@ -1562,12 +1562,12 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
               </div>
 
               {/* Event Trigger Bar */}
-              <div className="flex flex-wrap items-center gap-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
+              <div className="flex flex-wrap items-center gap-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
                 <span className="text-xs font-bold text-[#555555]">Emit Smart Contract Event:</span>
                 <select
                   value={simulatedEmitType}
                   onChange={(e) => setSimulatedEmitType(e.target.value)}
-                  className="px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white font-mono text-xs text-[#111111] focus:outline-none focus:border-orange-500 cursor-pointer"
+                  className="px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white font-mono text-xs text-[#111111] focus:outline-none focus:border-[#111111] cursor-pointer"
                 >
                   <option value="DeliveryConfirmed">DeliveryConfirmed(bytes32 id, address seller)</option>
                   <option value="DisputeRaised">DisputeRaised(bytes32 id, address claimant, string reason)</option>
@@ -1575,7 +1575,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                 </select>
                 <button
                   onClick={handleEmitContractEvent}
-                  className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs transition cursor-pointer shadow-xs active:scale-95"
+                  className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs transition cursor-pointer active:scale-95"
                 >
                   Broadcast On-Chain Event
                 </button>
@@ -1588,11 +1588,11 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] block mb-2">
                     EVM Block Log Stream (Transaction Receipts)
                   </span>
-                  <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs space-y-2 max-h-56 overflow-y-auto border border-neutral-800">
+                  <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs space-y-2 max-h-56 overflow-y-auto border border-neutral-800">
                     {indexerEvents.map((evt) => (
                       <div key={evt.id} className="p-2 rounded-lg bg-neutral-900 border border-neutral-800">
                         <div className="flex items-center justify-between text-neutral-400 text-[10px] mb-1">
-                          <span className="text-orange-400 font-bold">event {evt.event}</span>
+                          <span className="text-[#C2410C] font-bold">event {evt.event}</span>
                           <span>Block #{evt.block}</span>
                         </div>
                         <div className="text-neutral-300 text-[11px]">{evt.data}</div>
@@ -1606,7 +1606,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] block mb-2">
                     The Graph: Relational GraphQL Entity Store
                   </span>
-                  <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs max-h-56 overflow-y-auto border border-neutral-800 text-emerald-400">
+                  <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs max-h-56 overflow-y-auto border border-neutral-800 text-emerald-400">
                     <pre className="text-[11px] leading-relaxed overflow-x-auto [scrollbar-width:thin]">
                       {JSON.stringify(graphEntities, null, 2)}
                     </pre>
@@ -1621,8 +1621,8 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
         {activeTab === "labs" && (
           <div className="space-y-10">
             {/* Header Card */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
                 <Boxes size={14} />
                 <span>9.21 Hands-On Engineering Project &bull; Production Implementation</span>
               </div>
@@ -1637,12 +1637,12 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
             {/* Architecture & Roles Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Architecture Diagram */}
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                   Protocol Topology
                 </span>
                 <h3 className="text-base font-bold text-[#111111] mb-3">System Architecture</h3>
-                <div className="p-4 bg-neutral-950 rounded-2xl font-mono text-[11px] text-neutral-300 border border-neutral-800 leading-relaxed overflow-x-auto">
+                <div className="p-4 bg-neutral-950 rounded-xl font-mono text-[11px] text-neutral-300 border border-neutral-800 leading-relaxed overflow-x-auto">
                   <pre className="overflow-x-auto [scrollbar-width:thin]">{`               +--------------------+
                |   EscrowFactory    | (Deploys instances, registers IDs)
                +---------+----------+
@@ -1670,12 +1670,12 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
               </div>
 
               {/* Roles & Permissions Table */}
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                   Access Control Boundaries
                 </span>
                 <h3 className="text-base font-bold text-[#111111] mb-3">Roles &amp; Permissions Matrix</h3>
-                <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+                <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                       <tr>
@@ -1701,7 +1701,7 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
                         <td className="p-2.5 text-[#6B6B6B]">Only active in Disputed state; cannot siphoning funds to own wallet</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-bold text-orange-700">Contract</td>
+                        <td className="p-2.5 font-bold text-[#C2410C]">Contract</td>
                         <td className="p-2.5 text-[#555555]">Custody funds, enforce state machine transitions, emit indexable events</td>
                         <td className="p-2.5 text-[#6B6B6B]">Zero admin backdoors; immutable transition rules</td>
                       </tr>
@@ -1712,12 +1712,12 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
             </div>
 
             {/* Project File Tree */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 Project Structure
               </span>
               <h3 className="text-lg font-bold text-[#111111] mb-4">Production Hardhat / Foundry Repository Layout</h3>
-              <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800">
+              <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs text-neutral-300 border border-neutral-800">
                 <pre className="overflow-x-auto [scrollbar-width:thin]">{`escrow-protocol/
 ├── contracts/
 │   ├── interfaces/
@@ -1735,9 +1735,9 @@ contract UpgradeableVault is Initializable, UUPSUpgradeable, OwnableUpgradeable 
             </div>
 
             {/* Contract Source Code Tabs */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                   Contract 1 of 3
                 </span>
                 <div className="flex items-center justify-between">
@@ -1780,7 +1780,7 @@ interface IEscrow {
                 </div>
               </div>
 
-              <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs text-neutral-200 border border-neutral-800 overflow-x-auto leading-relaxed">
+              <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs text-neutral-200 border border-neutral-800 overflow-x-auto leading-relaxed">
                 <pre className="overflow-x-auto [scrollbar-width:thin]">{`// SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
 
@@ -1812,9 +1812,9 @@ interface IEscrow {
             </div>
 
             {/* Core Escrow Contract */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                   Contract 2 of 3
                 </span>
                 <div className="flex items-center justify-between">
@@ -1947,7 +1947,7 @@ contract Escrow is IEscrow {
                 </div>
               </div>
 
-              <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs text-neutral-200 border border-neutral-800 overflow-x-auto leading-relaxed max-h-[500px]">
+              <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs text-neutral-200 border border-neutral-800 overflow-x-auto leading-relaxed max-h-[500px]">
                 <pre className="overflow-x-auto [scrollbar-width:thin]">{`// SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
 
@@ -2069,9 +2069,9 @@ contract Escrow is IEscrow {
             </div>
 
             {/* Escrow Factory Contract */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                   Contract 3 of 3
                 </span>
                 <div className="flex items-center justify-between">
@@ -2133,7 +2133,7 @@ contract EscrowFactory {
                 </div>
               </div>
 
-              <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-xs text-neutral-200 border border-neutral-800 overflow-x-auto leading-relaxed">
+              <div className="bg-neutral-950 rounded-xl p-4 font-mono text-xs text-neutral-200 border border-neutral-800 overflow-x-auto leading-relaxed">
                 <pre className="overflow-x-auto [scrollbar-width:thin]">{`// SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
 
@@ -2184,9 +2184,9 @@ contract EscrowFactory {
             </div>
 
             {/* Test Suite & Test Cases Table */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                   Verification Suite
                 </span>
                 <h3 className="text-lg font-bold text-[#111111]">
@@ -2197,7 +2197,7 @@ contract EscrowFactory {
                 </p>
               </div>
 
-              <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+              <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                     <tr>
@@ -2330,7 +2330,7 @@ describe("Decentralized Escrow Protocol", function () {
                     <span>{copiedKey === "testjs" ? "Copied" : "Copy test.js"}</span>
                   </button>
                 </div>
-                <div className="bg-neutral-950 rounded-2xl p-4 font-mono text-[11px] text-neutral-300 border border-neutral-800 overflow-x-auto">
+                <div className="bg-neutral-950 rounded-xl p-4 font-mono text-[11px] text-neutral-300 border border-neutral-800 overflow-x-auto">
                   <pre className="overflow-x-auto [scrollbar-width:thin]">{`const { expect } = require("chai");
 const { ethers } = require("hardhat");
 
@@ -2372,21 +2372,21 @@ describe("Decentralized Escrow Protocol", function () {
             </div>
 
             {/* Terminal Commands Guide */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 Execution Workflow
               </span>
               <h3 className="text-lg font-bold text-[#111111] mb-4">CLI Terminal Step-by-Step Commands</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-neutral-950 font-mono text-xs text-neutral-300 border border-neutral-800">
-                  <span className="text-orange-400 font-bold block mb-2"># 1. Initialize &amp; Compile</span>
+                <div className="p-4 rounded-xl bg-neutral-950 font-mono text-xs text-neutral-300 border border-neutral-800">
+                  <span className="text-[#C2410C] font-bold block mb-2"># 1. Initialize &amp; Compile</span>
                   <code>
                     npm init -y<br />
                     npm install --save-dev hardhat @nomicfoundation/hardhat-toolbox<br />
                     npx hardhat compile
                   </code>
                 </div>
-                <div className="p-4 rounded-2xl bg-neutral-950 font-mono text-xs text-neutral-300 border border-neutral-800">
+                <div className="p-4 rounded-xl bg-neutral-950 font-mono text-xs text-neutral-300 border border-neutral-800">
                   <span className="text-emerald-400 font-bold block mb-2"># 2. Run Comprehensive Tests</span>
                   <code>
                     npx hardhat test<br />
@@ -2403,8 +2403,8 @@ describe("Decentralized Escrow Protocol", function () {
         {activeTab === "quiz" && (
           <div className="space-y-10">
             {/* Header Card */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
                 <FileCheck size={14} />
                 <span>9.22 &amp; 9.23 Comprehensive Evaluation &bull; Industry &amp; University Rigor</span>
               </div>
@@ -2417,14 +2417,14 @@ describe("Decentralized Escrow Protocol", function () {
             </div>
 
             {/* Assessment Structure Table */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 Curriculum Grading Weights
               </span>
               <h3 className="text-lg font-bold text-[#111111] mb-4">
                 9.23 Assessment Weighting Breakdown
               </h3>
-              <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+              <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                     <tr>
@@ -2436,27 +2436,27 @@ describe("Decentralized Escrow Protocol", function () {
                   <tbody className="divide-y divide-[#E5E5E5] text-[11px]">
                     <tr>
                       <td className="p-3 font-bold text-[#111111]">Architecture Theory &amp; Pattern Quiz</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">15%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">15%</td>
                       <td className="p-3 text-[#555555]">Mastery of CEI, pull payments, proxy upgrades, and data boundaries</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-bold text-[#111111]">System Design &amp; State Machine Exercises</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">20%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">20%</td>
                       <td className="p-3 text-[#555555]">Traceability matrices, STRIDE threat models, and finite state diagrams</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-bold text-[#111111]">Practical Escrow &amp; Factory Engineering Lab</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">30%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">30%</td>
                       <td className="p-3 text-[#555555]">Implementation of Escrow.sol, EscrowFactory.sol, and 10 Hardhat test cases</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-bold text-[#111111]">Vulnerability Code Review &amp; Gas Audit</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">15%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">15%</td>
                       <td className="p-3 text-[#555555]">Identification of reentrancy, DoS loops, and storage layout collisions</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-bold text-[#111111]">Final DApp Architecture Design Assignment</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">20%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">20%</td>
                       <td className="p-3 text-[#555555]">Full specification of multi-contract marketplace with ADR-001 format</td>
                     </tr>
                   </tbody>
@@ -2465,19 +2465,19 @@ describe("Decentralized Escrow Protocol", function () {
             </div>
 
             {/* Assignments 1, 2, and 3 */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 9.22 Practical Assignments
               </span>
               <h3 className="text-lg font-bold text-[#111111]">Core Engineering Assignments</h3>
 
               {/* Assignment 1 */}
-              <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+              <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                 <div className="flex items-center justify-between mb-2">
                   <h4 className="text-sm font-bold text-[#111111]">
                     Assignment 1: Decentralized Marketplace Architecture Design Document
                   </h4>
-                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 font-bold">
+                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#555555] font-bold">
                     System Design
                   </span>
                 </div>
@@ -2493,7 +2493,7 @@ describe("Decentralized Escrow Protocol", function () {
               </div>
 
               {/* Assignment 2 */}
-              <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+              <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                 <div className="flex items-center justify-between mb-2">
                   <h4 className="text-sm font-bold text-[#111111]">
                     Assignment 2: Milestone-Based Escrow State Machine Extension
@@ -2513,7 +2513,7 @@ describe("Decentralized Escrow Protocol", function () {
               </div>
 
               {/* Assignment 3 */}
-              <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+              <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                 <div className="flex items-center justify-between mb-2">
                   <h4 className="text-sm font-bold text-[#111111]">
                     Assignment 3: Vulnerability Code Review &amp; Gas Remediation
@@ -2536,10 +2536,10 @@ describe("Decentralized Escrow Protocol", function () {
             </div>
 
             {/* Interactive 10 MCQs Quiz */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                     Graded Assessment &bull; 10 Questions
                   </span>
                   <h3 className="text-lg font-bold text-[#111111] mt-0.5">
@@ -2547,7 +2547,7 @@ describe("Decentralized Escrow Protocol", function () {
                   </h3>
                 </div>
                 {quizSubmitted && (
-                  <div className="px-4 py-2 rounded-xl bg-orange-50 border border-orange-200 text-xs font-bold text-orange-800 font-mono">
+                  <div className="px-4 py-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs font-bold text-[#555555] font-mono">
                     Score: {quizScore} / {QUIZ_QUESTIONS.length} ({Math.round((quizScore / QUIZ_QUESTIONS.length) * 100)}%)
                   </div>
                 )}
@@ -2562,7 +2562,7 @@ describe("Decentralized Escrow Protocol", function () {
                   return (
                     <div
                       key={q.id}
-                      className={`p-5 rounded-2xl border transition-all ${
+                      className={`p-5 rounded-xl border transition-all ${
                         quizSubmitted
                           ? isCorrect
                             ? "bg-emerald-50/50 border-emerald-200"
@@ -2571,7 +2571,7 @@ describe("Decentralized Escrow Protocol", function () {
                       }`}
                     >
                       <div className="flex items-start gap-3 mb-3">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-800 font-mono text-xs font-bold">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#555555] font-mono text-xs font-bold">
                           {idx + 1}
                         </span>
                         <h4 className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
@@ -2591,7 +2591,7 @@ describe("Decentralized Escrow Protocol", function () {
                               optStyle = "bg-white/50 border-[#E5E5E5] text-neutral-400 opacity-60";
                             }
                           } else if (selected === optIdx) {
-                            optStyle = "bg-orange-50 border-orange-500 text-orange-950 font-bold";
+                            optStyle = "bg-[#F4F4F5] border-[#111111] text-[#111111] font-bold";
                           }
 
                           return (
@@ -2628,7 +2628,7 @@ describe("Decentralized Escrow Protocol", function () {
                   <button
                     onClick={() => setQuizSubmitted(true)}
                     disabled={Object.keys(selectedAnswers).length < QUIZ_QUESTIONS.length}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs transition cursor-pointer shadow-xs disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Submit &amp; Grade Assessment ({Object.keys(selectedAnswers).length}/{QUIZ_QUESTIONS.length} Answered)
                   </button>
@@ -2638,7 +2638,7 @@ describe("Decentralized Escrow Protocol", function () {
                       setQuizSubmitted(false);
                       setSelectedAnswers({});
                     }}
-                    className="px-6 py-2.5 rounded-xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#111111] font-bold text-xs transition cursor-pointer shadow-xs"
+                    className="px-6 py-2.5 rounded-xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#111111] font-bold text-xs transition cursor-pointer"
                   >
                     Retake Quiz
                   </button>
@@ -2647,8 +2647,8 @@ describe("Decentralized Escrow Protocol", function () {
             </div>
 
             {/* 15 Senior Developer Interview Questions */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 Senior Web3 Architect Career Track
               </span>
               <h3 className="text-lg font-bold text-[#111111] mb-2">
@@ -2664,14 +2664,14 @@ describe("Decentralized Escrow Protocol", function () {
                   return (
                     <div
                       key={item.id}
-                      className="rounded-2xl border border-[#E5E5E5] overflow-hidden transition-all"
+                      className="rounded-xl border border-[#E5E5E5] overflow-hidden transition-all"
                     >
                       <button
                         onClick={() => toggleInterview(item.id)}
                         className="w-full p-4 text-left flex items-center justify-between gap-4 bg-[#FAFAFA]/70 hover:bg-[#F4F4F5]/80 transition cursor-pointer"
                       >
                         <div className="flex items-center gap-3">
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-800 font-mono text-xs font-bold">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#555555] font-mono text-xs font-bold">
                             #{item.id}
                           </span>
                           <span className="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
@@ -2701,8 +2701,8 @@ describe("Decentralized Escrow Protocol", function () {
         {activeTab === "checklist" && (
           <div className="space-y-10">
             {/* Header Card */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/80 px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-bold text-[#C2410C] mb-3">
                 <ListChecks size={14} />
                 <span>9.24 Competency Verification &bull; 26 Core Curriculum Objectives</span>
               </div>
@@ -2714,16 +2714,16 @@ describe("Decentralized Escrow Protocol", function () {
               </p>
 
               {/* Progress Bar */}
-              <div className="mt-6 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="mt-6 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="flex items-center justify-between text-xs font-bold text-[#111111] mb-2">
                   <span>Architecture Competency Progress</span>
-                  <span className="font-mono text-orange-600">
+                  <span className="font-mono text-[#C2410C]">
                     {completedCount} of {CHECKLIST_ITEMS.length} Objectives Completed ({progressPercent}%)
                   </span>
                 </div>
                 <div className="w-full h-3 rounded-full bg-[#E5E5E5] overflow-hidden">
                   <div
-                    className="h-full bg-orange-600 transition-all duration-300"
+                    className="h-full bg-[#111111] transition-all duration-300"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
@@ -2731,8 +2731,8 @@ describe("Decentralized Escrow Protocol", function () {
             </div>
 
             {/* 26-Objective Interactive Checklist */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 Formal Syllabus Verification
               </span>
               <h3 className="text-lg font-bold text-[#111111] mb-4">
@@ -2746,10 +2746,10 @@ describe("Decentralized Escrow Protocol", function () {
                     <button
                       key={idx}
                       onClick={() => toggleChecklistItem(idx)}
-                      className={`p-3.5 rounded-2xl border text-left text-xs transition-all flex items-start gap-3 cursor-pointer ${
+                      className={`p-3.5 rounded-xl border text-left text-xs transition-all flex items-start gap-3 cursor-pointer ${
                         isChecked
                           ? "bg-emerald-50/60 border-emerald-300 text-emerald-950 font-medium"
-                          : "bg-[#FAFAFA]/50 border-[#E5E5E5] text-[#555555] hover:bg-white hover:border-orange-200"
+                          : "bg-[#FAFAFA]/50 border-[#E5E5E5] text-[#555555] hover:bg-white hover:border-[#D4D4D8]"
                       }`}
                     >
                       <div
@@ -2771,8 +2771,8 @@ describe("Decentralized Escrow Protocol", function () {
             </div>
 
             {/* Official References & Resources */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block mb-1">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 9.24 Authoritative References
               </span>
               <h3 className="text-lg font-bold text-[#111111] mb-4">
@@ -2784,7 +2784,7 @@ describe("Decentralized Escrow Protocol", function () {
                   href="https://docs.soliditylang.org/en/latest/"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-4 rounded-2xl border border-[#E5E5E5] hover:border-orange-300 hover:bg-orange-50/20 transition flex items-center justify-between"
+                  className="p-4 rounded-xl border border-[#E5E5E5] hover:border-[#E5E5E5] hover:bg-[#F4F4F5] transition flex items-center justify-between"
                 >
                   <div>
                     <h4 className="text-xs font-bold text-[#111111]">Official Solidity Documentation</h4>
@@ -2797,7 +2797,7 @@ describe("Decentralized Escrow Protocol", function () {
                   href="https://docs.openzeppelin.com/contracts/"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-4 rounded-2xl border border-[#E5E5E5] hover:border-orange-300 hover:bg-orange-50/20 transition flex items-center justify-between"
+                  className="p-4 rounded-xl border border-[#E5E5E5] hover:border-[#E5E5E5] hover:bg-[#F4F4F5] transition flex items-center justify-between"
                 >
                   <div>
                     <h4 className="text-xs font-bold text-[#111111]">OpenZeppelin Contracts Library</h4>
@@ -2810,7 +2810,7 @@ describe("Decentralized Escrow Protocol", function () {
                   href="https://hardhat.org/docs"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-4 rounded-2xl border border-[#E5E5E5] hover:border-orange-300 hover:bg-orange-50/20 transition flex items-center justify-between"
+                  className="p-4 rounded-xl border border-[#E5E5E5] hover:border-[#E5E5E5] hover:bg-[#F4F4F5] transition flex items-center justify-between"
                 >
                   <div>
                     <h4 className="text-xs font-bold text-[#111111]">Hardhat Framework Documentation</h4>
@@ -2823,7 +2823,7 @@ describe("Decentralized Escrow Protocol", function () {
                   href="https://eips.ethereum.org/"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-4 rounded-2xl border border-[#E5E5E5] hover:border-orange-300 hover:bg-orange-50/20 transition flex items-center justify-between"
+                  className="p-4 rounded-xl border border-[#E5E5E5] hover:border-[#E5E5E5] hover:bg-[#F4F4F5] transition flex items-center justify-between"
                 >
                   <div>
                     <h4 className="text-xs font-bold text-[#111111]">Ethereum Improvement Proposals (EIPs)</h4>
@@ -2835,8 +2835,8 @@ describe("Decentralized Escrow Protocol", function () {
             </div>
 
             {/* Completion Outcomes Card */}
-            <div className="bg-gradient-to-br from-[#111111] via-[#111111] to-orange-950 rounded-xl p-6 sm:p-8 text-white shadow-xs">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-400 block mb-1">
+            <div className="bg-gradient-to-br from-[#111111] via-[#111111] to-orange-950 rounded-xl p-6 sm:p-8 text-white">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
                 Career Track Milestone
               </span>
               <h3 className="text-xl font-bold tracking-tight">
@@ -2849,7 +2849,7 @@ describe("Decentralized Escrow Protocol", function () {
               <div className="mt-6 pt-6 border-t border-[#111111] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <button
                   onClick={() => navigate("/learning/blockchain/advanced-solidity")}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#3F3F46] bg-[#111111]/80 text-xs font-bold text-neutral-200 hover:border-orange-400 hover:text-white transition cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#3F3F46] bg-[#111111]/80 text-xs font-bold text-neutral-200 hover:border-[#E5E5E5] hover:text-white transition cursor-pointer"
                 >
                   <ArrowLeft size={16} />
                   <span>Previous: 8. Advanced Solidity &amp; Design</span>
@@ -2857,7 +2857,7 @@ describe("Decentralized Escrow Protocol", function () {
 
                 <button
                   onClick={() => navigate("/learning/blockchain/testing")}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition cursor-pointer shadow-sm shadow-orange-500/25 active:scale-95"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#27272A] transition cursor-pointer active:scale-95"
                 >
                   <span>Next: 10. Smart Contract Testing with Foundry &amp; Hardhat</span>
                   <ArrowRight size={16} />

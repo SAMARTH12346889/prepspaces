@@ -41,7 +41,7 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Course Roadmap
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -105,7 +105,7 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Course Roadmap
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -155,7 +155,7 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
             The complete engineering workflow looks like this:
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Modern DataOps Workflow</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -236,7 +236,7 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 1 · DataOps &amp; Software Engineering
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -244,7 +244,7 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>2.1 What is DataOps?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -293,7 +293,7 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
             Microsoft Learn+2
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>2.2 Why Do We Need DataOps?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -333,42 +333,42 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
             Typical problems include:
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Code inconsistency</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Different engineers use different Python versions, libraries, and coding practices.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Deployment failures</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             A pipeline works in development but fails in production.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Data quality problems</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             A pipeline successfully executes but produces incorrect output.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Lack of collaboration</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Two engineers change the same transformation logic without properly coordinating their modifications.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>E. Difficult recovery</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             A newly deployed pipeline introduces an error, and there is no easy way to restore the previous implementation.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>F. Limited visibility</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -378,13 +378,13 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
             DataOps addresses these problems by making data engineering workflows repeatable, testable, traceable, and observable.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>2.3 DataOps vs DevOps</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Although they share many engineering practices, their focus is different.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -394,42 +394,42 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Primary focus</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Software delivery</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data delivery</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Main artifact</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Applications</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data pipelines and data products</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Testing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Application functionality</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Code and data correctness</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Deployment</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Software releases</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Pipeline and data-model releases</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Monitoring</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Application health</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Pipeline and data quality</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Reliability</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Application availability</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data accuracy, availability and freshness</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Consumers</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Application users</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Analysts, scientists, business systems</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Example:</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">A developer changes an application's login functionality.</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">DevOps checks whether the application still works.</td>
@@ -444,11 +444,11 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
             DataOps checks whether the pipeline works and whether the resulting customer dataset remains accurate and compatible with downstream systems.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>2.4 Core Principles of DataOps</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Automation</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -473,14 +473,14 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
             Generate pipeline reports.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Collaboration</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Data engineers, analysts, administrators, and business teams should understand the impact of changes.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Continuous testing</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -490,7 +490,7 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
             Testing should cover both code functionality and actual data characteristics.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Observability</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -518,56 +518,56 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
             Whether data freshness requirements were missed.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>E. Reproducibility</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The same code, configuration, dependencies, and input data should allow an engineer to reproduce a previous processing result, subject to deterministic processing and external system behavior.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>F. Governance and security</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Access permissions, data lineage, sensitive information, and change management must be controlled.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>2.5 DataOps Lifecycle</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             A practical DataOps lifecycle consists of:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Ingestion
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Transformation
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Automated Validation
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Deployment
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Monitoring
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Feedback and Improvement
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Continuous Development
               </div>
             </div>
@@ -605,7 +605,7 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 1 · DataOps &amp; Software Engineering
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -622,7 +622,7 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
             That means engineers must follow software development practices.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.1 Modular Code Design</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -640,7 +640,7 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`ecommerce-data-platform/ │ ├── src/ │ ├── ingestion/ │ │ ├── extract.py │ │ └── sources.py │ │ │ ├── transformation/ │ │ ├── clean.py │ │ └── transform.py │ │ │ ├── validation/ │ │ └── quality_checks.py │ │ │ ├── loading/ │ │ └── warehouse.py │ │ │ └── main.py │ ├── tests/ │ ├── test_extract.py │ ├── test_transform.py │ └── test_quality.py │ ├── config/ ├── requirements.txt ├── Dockerfile └── README.md`}</code>
             </pre>
@@ -652,7 +652,7 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
             This makes the pipeline easier to understand, test, and maintain.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.2 Separation of Responsibilities</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -683,7 +683,7 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
             For example, the transformation function can be tested using a small in-memory dataset without connecting to the production database.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.3 Idempotency</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -725,7 +725,7 @@ export const DataOpsSection = memo(function DataOpsSection({ sectionId }) {
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example SQL:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`MERGE INTO target_orders AS target
 USING staging_orders AS source
@@ -741,7 +741,7 @@ WHEN NOT MATCHED THEN
             This is an example of an upsert-based strategy, subject to the database's supported SQL syntax and transaction semantics.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.4 Logging and Error Handling</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -750,7 +750,7 @@ WHEN NOT MATCHED THEN
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`import logging
 
@@ -801,7 +801,7 @@ def process_orders(data):
             Data freshness.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.5 Testing and Documentation</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -840,7 +840,7 @@ def process_orders(data):
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 2 · Version Control &amp; Git Collaboration
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -851,7 +851,7 @@ def process_orders(data):
             Essential Skill
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.1 What is Version Control?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -879,7 +879,7 @@ def process_orders(data):
             It records changes and allows developers to inspect, compare, and restore different versions of a project.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.2 What is Git?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -916,7 +916,7 @@ def process_orders(data):
             GitHub Docs
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.3 What is a Repository?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -925,7 +925,7 @@ def process_orders(data):
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`ecommerce-data-engineering/ │ ├── pipeline.py ├── transformation.py ├── requirements.txt ├── tests/ ├── Dockerfile ├── README.md └── .git/`}</code>
             </pre>
@@ -934,7 +934,7 @@ def process_orders(data):
             The .git directory stores Git's internal repository data.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.4 Git Installation</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -949,7 +949,7 @@ def process_orders(data):
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Configure your identity:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`git config --global user.name "Developer" git config --global user.email "developer@example.com"`}</code>
             </pre>
@@ -958,10 +958,10 @@ def process_orders(data):
             These values identify the author information recorded in commits. Use your own identity when configuring your repository.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.5 Important Git Commands</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -970,59 +970,59 @@ def process_orders(data):
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git init</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Initialize a repository</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git clone</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Copy a remote repository</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git status</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Inspect working-tree changes</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git add</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Stage changes</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git commit</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Save a snapshot</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git push</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Push commits to remote</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git pull</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Fetch and integrate changes</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git fetch</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Download remote changes</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git branch</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Manage branches</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git switch</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Switch branches</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git merge</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Merge branches</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git log</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">View commit history</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git diff</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Compare changes</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">git restore</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Restore working-tree content</td>
                 </tr>
@@ -1030,36 +1030,36 @@ def process_orders(data):
             </table>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.6 Understanding the Git Workflow</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Git has three important areas.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Working Directory</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Where you modify project files.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Staging Area</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Where you select changes to include in the next commit.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Repository</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Where Git records committed snapshots.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">clevertechie.com</span>
-            <a href="https://clevertechie.com/guides/git-workflow-fundamentals?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://clevertechie.com/guides/git-workflow-fundamentals?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -1101,7 +1101,7 @@ def process_orders(data):
             It is not the same as pushing code to GitHub.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.7 Git and GitHub</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1143,7 +1143,7 @@ def process_orders(data):
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 2 · Version Control &amp; Git Collaboration
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1151,7 +1151,7 @@ def process_orders(data):
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.1 What is a Git Branch?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1176,7 +1176,7 @@ def process_orders(data):
             The existing main branch remains unchanged.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.2 Why Are Branches Important?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1200,26 +1200,26 @@ def process_orders(data):
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 main
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v v feature/ feature/ feature/ customer orders validation
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.3 Common Branching Strategies</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Feature Branching</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1232,7 +1232,7 @@ def process_orders(data):
             feature/add-customer-source feature/improve-order-etl feature/add-quality-checks
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>GitHub Flow</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -1260,7 +1260,7 @@ def process_orders(data):
             This is useful for many small and medium-sized engineering teams.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Git Flow</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -1285,7 +1285,7 @@ def process_orders(data):
             It can support teams that need more formal release management, although it introduces additional branch-management overhead.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.4 Merge Conflicts</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1316,7 +1316,7 @@ def process_orders(data):
             The engineer must inspect the conflict and choose or combine the intended changes.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.5 Pull Requests</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1356,7 +1356,7 @@ def process_orders(data):
             Request modifications.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.6 Code Reviews and Repository Management</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1402,7 +1402,7 @@ def process_orders(data):
             Are tests included and passing?
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Repository management also includes:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1430,7 +1430,7 @@ def process_orders(data):
             Dependency management.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Understanding .gitignore</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1454,7 +1454,7 @@ def process_orders(data):
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 3 · Docker &amp; Containerization
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1465,7 +1465,7 @@ def process_orders(data):
             Essential for Production Data Engineering
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>6.1 What is Docker?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1520,7 +1520,7 @@ def process_orders(data):
             Docker Learn+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>6.2 What is a Container?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1545,7 +1545,7 @@ def process_orders(data):
             The container runs independently of many details of the host environment.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>6.3 What is a Docker Image?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1575,16 +1575,16 @@ def process_orders(data):
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             For example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Python ETL Image
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v Container 1 Container 2 Development Production
               </div>
             </div>
@@ -1593,10 +1593,10 @@ def process_orders(data):
             Both can run the same image while receiving different configuration.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>6.4 Container vs Image</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1605,19 +1605,19 @@ def process_orders(data):
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Packaged template</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Running instance</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Used to create containers</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Executes the application</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Generally immutable after build</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Has runtime state</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Stored in an image registry</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Runs on a container runtime</td>
                 </tr>
@@ -1625,15 +1625,15 @@ def process_orders(data):
             </table>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>6.5 Container vs Virtual Machine</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             This is a fundamental interview topic.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">digikey.co.nz</span>
-            <a href="https://www.digikey.co.nz/en/maker/projects/getting-started-with-docker/aa0d4c708c274ffd975f3b427e5c0ce6?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.digikey.co.nz/en/maker/projects/getting-started-with-docker/aa0d4c708c274ffd975f3b427e5c0ce6?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -1644,7 +1644,7 @@ def process_orders(data):
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             A container shares the host kernel and uses operating-system-level isolation.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1654,32 +1654,32 @@ def process_orders(data):
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Virtualization</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Hardware-level</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">OS-level</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Guest operating system</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Usually included</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Shares host kernel</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Size</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Usually larger</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Usually smaller</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Startup</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Generally slower</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Generally faster</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Isolation</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Separate guest OS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Process and resource isolation</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Use case</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Full OS environments</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Application packaging</td>
@@ -1691,11 +1691,11 @@ def process_orders(data):
             Containers are not equivalent to virtual machines in their isolation model. For workloads requiring a separate guest kernel or stronger isolation boundary, VMs may be appropriate.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>6.6 Docker Architecture</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important Docker concepts:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1743,18 +1743,18 @@ def process_orders(data):
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Azure Container Registry.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">linkedin.com</span>
-            <a href="https://www.linkedin.com/pulse/docker-architecture-what-actually-happens-internally-safaetul-ahasan-bf30c?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.linkedin.com/pulse/docker-architecture-what-actually-happens-internally-safaetul-ahasan-bf30c?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>6.7 Important Docker Commands</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1763,59 +1763,59 @@ def process_orders(data):
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">docker --version</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Check Docker version</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">docker pull python:3.12-slim</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Download image</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">docker images</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">List images</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">docker ps</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">List running containers</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">docker ps -a</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">List all containers</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">docker run</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Create and run a container</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">docker stop</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Stop a container</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">docker start</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Start an existing container</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">docker rm</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Remove a container</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">docker rmi</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Remove an image</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">docker logs</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">View container logs</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">docker exec</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Execute a command inside a container</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">docker build</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Build an image</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Example:</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">docker pull python:3.12-slim</td>
                 </tr>
@@ -1825,7 +1825,7 @@ def process_orders(data):
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Run a container:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`docker run -it python:3.12-slim python`}</code>
             </pre>
@@ -1839,7 +1839,7 @@ def process_orders(data):
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 3 · Docker &amp; Containerization
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1847,7 +1847,7 @@ def process_orders(data):
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.1 What is a Dockerfile?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1860,7 +1860,7 @@ def process_orders(data):
             Base image.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Working directory.</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1881,7 +1881,7 @@ def process_orders(data):
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Project:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`orders-pipeline/ │ ├── main.py ├── requirements.txt └── Dockerfile`}</code>
             </pre>
@@ -1895,7 +1895,7 @@ def process_orders(data):
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             main.py:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`import pandas as pd
 
@@ -1913,13 +1913,13 @@ if __name__ == "__main__":
             Now we create a Dockerfile.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.2 Understanding Dockerfile Instructions</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Important Dockerfile instructions:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1928,47 +1928,47 @@ if __name__ == "__main__":
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">FROM</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Select base image</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">WORKDIR</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Define working directory</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">COPY</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Copy local files into image</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ADD</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Copy files with additional supported behavior</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">RUN</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Execute build-time commands</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ENV</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Set environment variables</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ARG</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Define build-time variables</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">EXPOSE</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Document intended network port</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">USER</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Select runtime user</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">CMD</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Default execution command</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ENTRYPOINT</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Define primary executable</td>
                 </tr>
@@ -1976,10 +1976,10 @@ if __name__ == "__main__":
             </table>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.3 Creating a Dockerfile for a Data Pipeline</span>
           </h3>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`FROM python:3.12-slim
 
@@ -2033,13 +2033,13 @@ CMD ["python", "main.py"]`}</code>
             For a real project, use dependency versions that have been tested together.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.4 Building a Docker Image</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Inside the project directory:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`docker build -t orders-pipeline:v1 .`}</code>
             </pre>
@@ -2047,7 +2047,7 @@ CMD ["python", "main.py"]`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Here:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`docker build: Builds the image.`}</code>
             </pre>
@@ -2071,10 +2071,10 @@ CMD ["python", "main.py"]`}</code>
             docker images
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.5 Running the Pipeline</span>
           </h3>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`docker run --rm orders-pipeline:v1`}</code>
             </pre>
@@ -2085,7 +2085,7 @@ CMD ["python", "main.py"]`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             To pass configuration:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`docker run --rm \\ -e ENVIRONMENT=development \\ orders-pipeline:v1`}</code>
             </pre>
@@ -2100,7 +2100,7 @@ CMD ["python", "main.py"]`}</code>
             Do not put passwords or cloud credentials into the Dockerfile or image.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.6 Docker Image Layers</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2112,24 +2112,24 @@ CMD ["python", "main.py"]`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Base Python Image
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Install Dependencies
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Copy Application Files
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Final Image
               </div>
             </div>
@@ -2144,7 +2144,7 @@ CMD ["python", "main.py"]`}</code>
             That is why copying requirements.txt before copying frequently changing application code is a useful pattern.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.7 Docker Best Practices</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2186,7 +2186,7 @@ CMD ["python", "main.py"]`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 3 · Docker &amp; Containerization
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2194,7 +2194,7 @@ CMD ["python", "main.py"]`}</code>
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.1 What is Docker Compose?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2225,7 +2225,7 @@ CMD ["python", "main.py"]`}</code>
             Docker Docs+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.2 Why Do Data Engineers Need Docker Compose?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2244,29 +2244,29 @@ CMD ["python", "main.py"]`}</code>
             The pipeline and its dependencies become easier to reproduce.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.3 Docker Compose Architecture</span>
           </h3>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Docker Compose
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v v Python PostgreSQL Redis Pipeline Database Cache
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ---------------------- Network
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.4 Docker Compose Example</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -2275,7 +2275,7 @@ CMD ["python", "main.py"]`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             compose.yaml
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`services:
   pipeline:
@@ -2337,7 +2337,7 @@ volumes:
             Preserves database data even when the PostgreSQL container is removed.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.5 Important Docker Compose Commands</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -2380,10 +2380,10 @@ volumes:
             Be careful with -v: it removes the named database volume and its stored data.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.6 Docker vs Docker Compose</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -2392,19 +2392,19 @@ volumes:
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Builds and runs containers</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Defines multi-container applications</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Manages images</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Coordinates services</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Individual container commands</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Shared YAML configuration</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Useful for one application container</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Useful for complete development stacks</td>
                 </tr>
@@ -2417,7 +2417,7 @@ volumes:
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 3 · Docker &amp; Containerization
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2428,7 +2428,7 @@ volumes:
             Now let's apply Docker to a real data engineering workflow.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.1 Why Containerize a Data Pipeline?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -2459,41 +2459,41 @@ volumes:
             A container image can be built once, tested, and promoted through environments.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.2 Pipeline Containerization Architecture</span>
           </h3>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Python Pipeline
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Dockerfile
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Docker Image
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v Testing Registry
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ---------------
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v Staging Production
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.3 Containerizing Apache Spark</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2529,7 +2529,7 @@ volumes:
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 4 · Environments, CI/CD &amp; Testing
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2540,7 +2540,7 @@ volumes:
             This is one of the most important concepts in production engineering.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.1 Why Do We Need Multiple Environments?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2556,7 +2556,7 @@ volumes:
             Multiple environments provide controlled testing and release stages.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.2 Development Environment</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2590,7 +2590,7 @@ volumes:
             An engineer tests a new function for customer segmentation using 1,000 sample records.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.3 Staging Environment</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2627,7 +2627,7 @@ volumes:
             The updated transformation is tested with a representative dataset before release.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.4 Production Environment</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2664,10 +2664,10 @@ volumes:
             The sales pipeline processes the company's daily transactions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.5 Environment Comparison</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -2678,37 +2678,37 @@ volumes:
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Purpose</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Build</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Validate</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Serve business</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Sample/test</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Representative or masked</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Authorized live data</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Changes</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Frequent</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Controlled</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Approved</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Access</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Developers</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Approved team</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Restricted</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Monitoring</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Debugging</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Deployment validation</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Operational monitoring</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Stability</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Flexible</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Production-like</td>
@@ -2718,35 +2718,35 @@ volumes:
             </table>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.6 Environment Separation Architecture</span>
           </h3>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Developer Machine
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Development
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Automated Tests
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Staging
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Approval and Validation
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Production
               </div>
             </div>
@@ -2766,7 +2766,7 @@ volumes:
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 4 · Environments, CI/CD &amp; Testing
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2777,7 +2777,7 @@ volumes:
             Core Production Engineering Concept
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.1 What is CI/CD?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2802,7 +2802,7 @@ volumes:
             The two CD terms are related but have different meanings.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.2 Continuous Integration (CI)</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2847,38 +2847,38 @@ volumes:
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             CI workflow
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Developer Changes Code
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Git Commit
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Push to GitHub
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Automated CI
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v Tests Build
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Validation Result
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.3 Continuous Delivery</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2915,7 +2915,7 @@ volumes:
             A manager or authorized engineer approves the production release.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.4 Continuous Deployment</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2937,10 +2937,10 @@ volumes:
             For data systems, continuous deployment should be introduced carefully because a code deployment can modify production datasets or schemas.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.5 CI vs Continuous Delivery vs Continuous Deployment</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -2951,31 +2951,31 @@ volumes:
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Code integration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Yes</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Yes</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Yes</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Automated testing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Yes</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Yes</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Yes</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Release artifact</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Validated</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Prepared</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Prepared</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Production deployment</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Not required</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">May require approval</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Automatic</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Human approval</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Depends on workflow</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Often used</td>
@@ -2985,7 +2985,7 @@ volumes:
             </table>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.6 Why CI/CD Is Important for Data Engineering</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3036,7 +3036,7 @@ volumes:
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 4 · Environments, CI/CD &amp; Testing
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -3047,7 +3047,7 @@ volumes:
             Practical CI/CD Tool
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.1 What is GitHub Actions?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3087,11 +3087,11 @@ volumes:
             GitHub Docs+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.2 Important GitHub Actions Components</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Workflow</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3104,7 +3104,7 @@ volumes:
             python-tests.yml
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Event</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3126,7 +3126,7 @@ volumes:
             workflow_dispatch
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Runner</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3136,7 +3136,7 @@ volumes:
             GitHub provides hosted runners, and organizations can also configure self-hosted runners.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Job</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3146,7 +3146,7 @@ volumes:
             Jobs can run independently or depend on other jobs.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>E. Step</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3168,7 +3168,7 @@ volumes:
             Run tests.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>F. Action</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3178,13 +3178,13 @@ volumes:
             Examples include checking out a repository and configuring a Python runtime.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.3 Complete CI Workflow for a Python Data Pipeline</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Suppose our repository contains:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`data-platform/ │ ├── src/ │ ├── main.py │ └── transform.py │ ├── tests/ │ └── test_transform.py │ ├── requirements.txt └── .github/ └── workflows/ └── ci.yml`}</code>
             </pre>
@@ -3195,7 +3195,7 @@ volumes:
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             .github/workflows/ci.yml
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`name: Python Data Pipeline CI
 
@@ -3232,7 +3232,7 @@ jobs:
             This is an instructional example. In a production repository, pin third-party actions to verified full commit SHAs and update them through a controlled dependency-management process.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Understanding the workflow</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3284,7 +3284,7 @@ jobs:
             Executes automated tests.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.4 Docker Image Build Using GitHub Actions</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3309,7 +3309,7 @@ jobs:
             The next step in a production pipeline would generally push the image to a secure container registry.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.5 GitHub Actions Deployment Environments</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -3349,7 +3349,7 @@ jobs:
             GitHub Docs+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.6 Secure Cloud Deployment with OIDC</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3361,28 +3361,28 @@ jobs:
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             The basic flow is:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 GitHub Actions Workflow
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 OIDC Identity Token
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AWS IAM Trust Policy
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Temporary Credentials
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Approved AWS Access
               </div>
             </div>
@@ -3405,7 +3405,7 @@ jobs:
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 4 · Environments, CI/CD &amp; Testing
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -3416,7 +3416,7 @@ jobs:
             Critical Data Quality Skill
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.1 Why Is Automated Testing Necessary?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -3444,11 +3444,11 @@ jobs:
             Automated testing checks whether a pipeline produces the expected behavior.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.2 Types of Testing in Data Engineering</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Unit Testing</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3460,7 +3460,7 @@ jobs:
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             You have a function that removes duplicate orders.
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`import pandas as pd def clean_orders(data): return data.drop_duplicates( subset=["order_id"] )`}</code>
             </pre>
@@ -3468,7 +3468,7 @@ jobs:
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Test:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`from src.transform import clean_orders
 import pandas as pd
@@ -3487,7 +3487,7 @@ def test_duplicate_orders_are_removed():
             The test verifies the transformation using a small controlled dataset.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Integration Testing</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3512,7 +3512,7 @@ def test_duplicate_orders_are_removed():
             Integration tests check whether these components interact correctly.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>C. Data Quality Testing</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3521,7 +3521,7 @@ def test_duplicate_orders_are_removed():
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Common checks include:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -3530,31 +3530,31 @@ def test_duplicate_orders_are_removed():
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Completeness</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer ID cannot be null</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Uniqueness</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Order ID must be unique</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Validity</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Order amount must be positive</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Consistency</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Total amount must match line items</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Freshness</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Dataset must be updated by a deadline</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Referential integrity</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer ID must exist in customer records</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Schema validation</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Required fields must exist</td>
                 </tr>
@@ -3564,7 +3564,7 @@ def test_duplicate_orders_are_removed():
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`def validate_orders(data):
     assert data["order_id"].notnull().all()
@@ -3574,7 +3574,7 @@ def test_duplicate_orders_are_removed():
             </pre>
           </div>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>D. Regression Testing</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3590,7 +3590,7 @@ def test_duplicate_orders_are_removed():
             Tests should verify that the original tax calculation and revenue aggregation still produce the expected results.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>E. Contract Testing</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3615,7 +3615,7 @@ def test_duplicate_orders_are_removed():
             Contract tests can identify incompatible changes before deployment.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>F. End-to-End Testing</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3624,32 +3624,32 @@ def test_duplicate_orders_are_removed():
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Input CSV
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Extraction
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Transformation
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Validation
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Database Loading
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Expected Output
               </div>
             </div>
@@ -3658,11 +3658,11 @@ def test_duplicate_orders_are_removed():
             The objective is to verify the complete business workflow.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.3 Testing Pyramid for Data Engineering</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Data Pipeline Testing Pyramid</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3687,7 +3687,7 @@ def test_duplicate_orders_are_removed():
             A conceptual testing strategy: maintain many fast, focused tests and a smaller set of complete pipeline tests.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.4 Data Validation Tools</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -3715,46 +3715,46 @@ def test_duplicate_orders_are_removed():
             For example, pytest primarily tests application behavior, whereas Great Expectations and Soda provide data-quality-oriented validation capabilities.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.5 Integrating Data Quality into CI/CD</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             A mature pipeline can follow this process:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Pull Request
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Python Unit Tests
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 SQL Validation
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Schema Tests
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Quality Tests
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Docker Build
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Staging Execution
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Production Approval
               </div>
             </div>
@@ -3768,7 +3768,7 @@ def test_duplicate_orders_are_removed():
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 5 · Infrastructure as Code &amp; Terraform
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -3779,7 +3779,7 @@ def test_duplicate_orders_are_removed():
             Essential Cloud Engineering Skill
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>14.1 What Is Infrastructure as Code?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3825,7 +3825,7 @@ def test_duplicate_orders_are_removed():
             HashiCorp Developer+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>14.2 Why Do We Need IaC?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -3856,7 +3856,7 @@ def test_duplicate_orders_are_removed():
             IaC helps standardize infrastructure configuration.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important advantages:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3881,11 +3881,11 @@ def test_duplicate_orders_are_removed():
             Automation.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>14.3 Declarative vs Imperative Infrastructure</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Imperative approach</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3910,7 +3910,7 @@ def test_duplicate_orders_are_removed():
             Configure security.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Declarative approach</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3926,10 +3926,10 @@ def test_duplicate_orders_are_removed():
             Terraform determines the resource changes required to achieve that state.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>14.4 Popular IaC Tools</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -3938,23 +3938,23 @@ def test_duplicate_orders_are_removed():
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Terraform</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Multi-cloud infrastructure provisioning</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">AWS CloudFormation</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">AWS infrastructure management</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">AWS CDK</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Define cloud infrastructure using programming languages</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Pulumi</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Infrastructure management using general-purpose programming languages</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Ansible</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Configuration management and automation</td>
                 </tr>
@@ -3979,7 +3979,7 @@ def test_duplicate_orders_are_removed():
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 5 · Infrastructure as Code &amp; Terraform
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -3990,7 +3990,7 @@ def test_duplicate_orders_are_removed():
             Primary IaC Tool in This Module
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.1 What is Terraform?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4027,18 +4027,18 @@ def test_duplicate_orders_are_removed():
             It uses a declarative configuration language called HCL (HashiCorp Configuration Language).
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.2 Terraform Architecture</span>
           </h3>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">build5nines.com</span>
-            <a href="https://build5nines.com/terraform-workflow-process-explained/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://build5nines.com/terraform-workflow-process-explained/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important components:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4078,7 +4078,7 @@ def test_duplicate_orders_are_removed():
             Reusable groups of Terraform configuration.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.3 Terraform Core Workflow</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4094,21 +4094,21 @@ def test_duplicate_orders_are_removed():
             Apply.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 1 — Write</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Create the infrastructure configuration.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 2 — Plan</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Terraform previews the changes required to achieve the desired state.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 3 — Apply</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4121,7 +4121,7 @@ def test_duplicate_orders_are_removed():
             HashiCorp Developer+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.4 Installing Terraform</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4134,10 +4134,10 @@ def test_duplicate_orders_are_removed():
             terraform --version
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.5 Basic Terraform Project Structure</span>
           </h3>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`terraform-project/ │ ├── main.tf ├── variables.tf ├── outputs.tf ├── providers.tf ├── terraform.tfvars └── .terraform.lock.hcl
 main.tf`}</code>
@@ -4177,13 +4177,13 @@ main.tf`}</code>
             Locks selected provider dependency versions and checksums.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.6 Terraform Provider Configuration</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`terraform {
   required_version = ">= 1.9.0"
@@ -4210,7 +4210,7 @@ provider "aws" {
             For authentication, use an approved AWS credential profile or federated identity mechanism, rather than embedding access keys in the configuration.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.7 Terraform Resources</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4219,7 +4219,7 @@ provider "aws" {
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Example: Create an S3 bucket.
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`resource "aws_s3_bucket" "data_lake" {
   bucket = "my-example-data-lake-unique-name"
@@ -4237,7 +4237,7 @@ provider "aws" {
             This example defines the resource but is not a complete production security configuration. A real data lake also requires appropriate encryption, access blocking, policies, lifecycle settings, and permissions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.8 Terraform Variables</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4246,7 +4246,7 @@ provider "aws" {
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             variables.tf:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`variable "bucket_name" {
   description = "S3 data lake bucket name"
@@ -4263,7 +4263,7 @@ variable "environment" {
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             main.tf:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`resource "aws_s3_bucket" "data_lake" {
   bucket = var.bucket_name
@@ -4283,7 +4283,7 @@ variable "environment" {
             Variables allow the same configuration to be reused across environments.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.9 Terraform Init, Plan, Apply, and Destroy</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4326,7 +4326,7 @@ variable "environment" {
             terraform destroy can remove managed infrastructure and may cause permanent data loss, depending on the resources and their deletion protections. Do not use it casually against production infrastructure.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.10 Terraform State</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4357,7 +4357,7 @@ variable "environment" {
             HashiCorp Developer+2
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Local State</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4379,7 +4379,7 @@ variable "environment" {
             No shared coordination by default.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Remote State</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4404,11 +4404,11 @@ variable "environment" {
             A remote backend can allow engineers to share infrastructure state and coordinate changes.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>State Locking</span>
           </h4>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>State locking prevents conflicting Terraform operations from modifying the same state simultaneously, when supported by the backend.</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4427,7 +4427,7 @@ variable "environment" {
             HashiCorp Developer+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.11 Terraform Modules</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4442,7 +4442,7 @@ variable "environment" {
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`terraform/ │ ├── main.tf │ └── modules/ ├── s3-data-lake/ │ ├── main.tf │ ├── variables.tf │ └── outputs.tf │ └── iam-role/ ├── main.tf ├── variables.tf └── outputs.tf`}</code>
             </pre>
@@ -4451,7 +4451,7 @@ variable "environment" {
             Now different environments can use the same infrastructure definition.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.12 Terraform in Data Engineering</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4484,28 +4484,28 @@ variable "environment" {
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Terraform
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AWS Infrastructure
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v v S3 IAM VPC
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AWS Glue
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Pipeline
               </div>
             </div>
@@ -4516,7 +4516,7 @@ variable "environment" {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 5 · Infrastructure as Code &amp; Terraform
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4524,7 +4524,7 @@ variable "environment" {
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.1 What Is Infrastructure Provisioning?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4555,7 +4555,7 @@ variable "environment" {
             Monitoring infrastructure.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.2 Manual vs Automated Provisioning</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4580,45 +4580,45 @@ variable "environment" {
             The approved workflow applies the infrastructure changes.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.3 Infrastructure Provisioning Lifecycle</span>
           </h3>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Infrastructure Requirements
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Terraform Configuration
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Configuration Review
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Terraform Plan
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Approval and Apply
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Cloud Resources Ready
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Application Deployment
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.4 Infrastructure Drift</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4648,7 +4648,7 @@ variable "environment" {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 6 · Configuration, Secrets &amp; Migrations
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4656,7 +4656,7 @@ variable "environment" {
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.1 What Is Configuration Management?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4693,7 +4693,7 @@ variable "environment" {
             Feature flags.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.2 Why Separate Configuration from Code?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4724,7 +4724,7 @@ variable "environment" {
             The same application code can run in all three environments with different configuration.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.3 Configuration Files</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4743,7 +4743,7 @@ variable "environment" {
             The database password should not be placed in this file if the file is committed to source control.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.4 Configuration Management Tools</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4779,7 +4779,7 @@ variable "environment" {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 6 · Configuration, Secrets &amp; Migrations
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4790,7 +4790,7 @@ variable "environment" {
             Critical Security Topic
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.1 What Are Secrets?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4824,7 +4824,7 @@ variable "environment" {
             These values must be protected.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.2 Why Should Secrets Not Be Hardcoded?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4843,7 +4843,7 @@ variable "environment" {
             The secret must be rotated or revoked.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.3 Environment Variables</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4859,13 +4859,13 @@ variable "environment" {
             The actual secret is supplied by the runtime environment.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.4 Secret Management Tools</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Popular solutions include:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -4874,27 +4874,27 @@ variable "environment" {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">AWS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">AWS Secrets Manager / Systems Manager Parameter Store</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Azure</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Azure Key Vault</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Google Cloud</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Secret Manager</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">GitHub</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">GitHub Actions Secrets</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Kubernetes</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Kubernetes Secrets</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">HashiCorp</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Vault</td>
                 </tr>
@@ -4905,7 +4905,7 @@ variable "environment" {
             For AWS production pipelines, Secrets Manager can be used to manage database credentials and retrieve them at runtime.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.5 Secrets in Docker</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4921,7 +4921,7 @@ variable "environment" {
             Instead, inject secrets at runtime using an appropriate secret-management mechanism.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.6 Secrets in GitHub Actions</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4943,7 +4943,7 @@ variable "environment" {
             For cloud authentication, prefer short-lived federated credentials through OIDC where supported.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.7 Secrets in Kubernetes</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4976,7 +4976,7 @@ variable "environment" {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 6 · Configuration, Secrets &amp; Migrations
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4984,7 +4984,7 @@ variable "environment" {
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.1 What Is a Database Migration?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5033,7 +5033,7 @@ variable "environment" {
             This changes the database schema.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.2 Why Are Migrations Important?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -5052,7 +5052,7 @@ variable "environment" {
             Database changes must be coordinated with application and pipeline changes.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.3 Schema Migration Tools</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -5077,7 +5077,7 @@ variable "environment" {
             For example, Alembic is commonly used for SQLAlchemy-based Python applications.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.4 Migration Versioning</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5086,7 +5086,7 @@ variable "environment" {
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`migrations/ │ ├── 001_create_customers.sql ├── 002_add_email_column.sql ├── 003_add_customer_status.sql └── 004_create_orders_table.sql`}</code>
             </pre>
@@ -5101,7 +5101,7 @@ variable "environment" {
             This helps prevent accidentally executing an already applied migration again.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.5 Data Pipeline Migrations</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5162,7 +5162,7 @@ variable "environment" {
             Retain the ability to recover.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.6 Expand-and-Contract Migration Strategy</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5190,7 +5190,7 @@ variable "environment" {
             A safer expand-and-contract approach uses phases.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Phase 1 — Expand</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5200,7 +5200,7 @@ variable "environment" {
             ALTER TABLE customers ADD COLUMN full_name VARCHAR(255);
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Phase 2 — Migrate</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5210,7 +5210,7 @@ variable "environment" {
             For example, backfill existing data and ensure new records are written correctly.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Phase 3 — Validate</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5220,7 +5220,7 @@ variable "environment" {
             Check data completeness and consistency.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Phase 4 — Contract</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5230,7 +5230,7 @@ variable "environment" {
             This reduces compatibility risks during deployment.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.7 Migration Safety Principles</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5263,7 +5263,7 @@ variable "environment" {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 7 · Deployment, Recovery &amp; Kubernetes
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -5274,26 +5274,26 @@ variable "environment" {
             Deployment strategy describes how a new version of software or a data pipeline is introduced into an environment.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.1 Recreate Deployment</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The existing version is stopped, and the new version is started.
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Version 1 Running
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Version 1 Stopped
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Version 2 Started
               </div>
             </div>
@@ -5320,7 +5320,7 @@ variable "environment" {
             Useful for jobs where temporary downtime is acceptable.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.2 Rolling Deployment</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5357,7 +5357,7 @@ variable "environment" {
             They must remain compatible with shared databases and messages.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.3 Blue-Green Deployment</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5375,9 +5375,9 @@ variable "environment" {
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Once ready, traffic or processing ownership is switched to Green.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40salwan.mohamed/release-strategies-in-kubernetes-from-canary-deployments-to-progressive-delivery-b8ea8fdf7906?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40salwan.mohamed/release-strategies-in-kubernetes-from-canary-deployments-to-progressive-delivery-b8ea8fdf7906?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -5410,7 +5410,7 @@ variable "environment" {
             Data writes must be carefully handled during switching.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.4 Canary Deployment</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5447,7 +5447,7 @@ variable "environment" {
             If the new version performs correctly, deployment expands.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.5 Shadow Deployment</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5472,10 +5472,10 @@ variable "environment" {
             The results are compared before switching production consumers.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.6 Deployment Strategy Comparison</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -5486,31 +5486,31 @@ variable "environment" {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Recreate</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Possible</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Low</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Simple batch jobs</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Rolling</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Usually limited</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Moderate</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Replicated services</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Blue-Green</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Potentially very low</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Higher</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Controlled production switching</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Canary</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Potentially very low</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Moderate</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Gradual release</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Shadow</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">No traffic cutover initially</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Higher</td>
@@ -5525,7 +5525,7 @@ variable "environment" {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 7 · Deployment, Recovery &amp; Kubernetes
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -5533,7 +5533,7 @@ variable "environment" {
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>21.1 What Is Rollback?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5555,7 +5555,7 @@ variable "environment" {
             Rollback may involve restoring the previous application image and deployment configuration.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>21.2 Common Rollback Techniques</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5592,7 +5592,7 @@ variable "environment" {
             Restore affected outputs from backups, versioned objects, snapshots, or other recovery mechanisms.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>21.3 Why Rollback Is More Complicated in Data Engineering</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5626,7 +5626,7 @@ variable "environment" {
             Recalculating incorrect aggregates.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>21.4 Safe Recovery Strategy</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -5657,46 +5657,46 @@ variable "environment" {
             A tested restoration procedure.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>21.5 Recovery Example</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Suppose daily sales processing fails.
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Sales Pipeline v2 Deployed
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Incorrect Revenue Detected
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Stop New Processing
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Deploy Previous Code
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Identify Bad Partitions
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Reprocess Source Data
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Validate Sales Totals
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Resume Pipeline
               </div>
             </div>
@@ -5710,7 +5710,7 @@ variable "environment" {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 7 · Deployment, Recovery &amp; Kubernetes
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -5721,7 +5721,7 @@ variable "environment" {
             Advanced Container Orchestration
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.1 What is Kubernetes?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5764,7 +5764,7 @@ variable "environment" {
             Kubernetes+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.2 Why Do We Need Kubernetes?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5804,12 +5804,12 @@ variable "environment" {
             For many batch workloads, a managed service such as AWS Glue or EMR may be more appropriate.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.3 Kubernetes Architecture</span>
           </h3>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">cloudoptimo.com</span>
-            <a href="https://www.cloudoptimo.com/blog/how-kubernetes-clusters-work-a-production-focused-deep-dive/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.cloudoptimo.com/blog/how-kubernetes-clusters-work-a-production-focused-deep-dive/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -5818,14 +5818,14 @@ variable "environment" {
             A Kubernetes cluster contains two major logical parts.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>A. Control Plane</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The control plane manages cluster operations.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important components include:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5853,14 +5853,14 @@ variable "environment" {
             Distributed key-value store used by Kubernetes to preserve cluster state.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>B. Worker Nodes</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Worker nodes run applications.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important components include:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5885,7 +5885,7 @@ variable "environment" {
             Worker nodes host Pods, which contain one or more containers.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.4 Important Kubernetes Objects</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5964,7 +5964,7 @@ variable "environment" {
             Stores confidential configuration values for workloads, with appropriate security configuration.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.5 Kubernetes for Data Engineering</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6004,7 +6004,7 @@ variable "environment" {
             A Kubernetes cluster is useful when workloads need container orchestration and the organization has the operational capability to manage the platform.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.6 Example: Kubernetes Job for a Data Pipeline</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -6022,7 +6022,7 @@ variable "environment" {
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             orders-job.yaml
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`apiVersion: batch/v1
 kind: Job
@@ -6044,7 +6044,7 @@ spec:
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Deploy it:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`kubectl apply -f orders-job.yaml`}</code>
             </pre>
@@ -6071,7 +6071,7 @@ spec:
             The Job controller manages execution and retries according to its configuration.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.7 Example: Kubernetes CronJob</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6083,7 +6083,7 @@ spec:
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             orders-cronjob.yaml
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`apiVersion: batch/v1
 kind: CronJob
@@ -6118,7 +6118,7 @@ spec:
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Apply:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`kubectl apply -f orders-cronjob.yaml`}</code>
             </pre>
@@ -6130,13 +6130,13 @@ spec:
             Kubernetes+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.8 Kubernetes ConfigMaps and Secrets</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example ConfigMap:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`apiVersion: v1
 kind: ConfigMap
@@ -6150,7 +6150,7 @@ data:
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example Secret reference:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`apiVersion: v1
 kind: Secret
@@ -6174,7 +6174,7 @@ stringData:
             Kubernetes+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.9 Kubernetes Resource Management</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6199,10 +6199,10 @@ stringData:
             For data processing workloads, incorrect memory configuration may result in application failures or container termination due to out-of-memory conditions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>22.10 Kubernetes vs Docker Compose</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -6212,37 +6212,37 @@ stringData:
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Main purpose</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Multi-container application management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Container orchestration</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Complexity</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Lower</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Higher</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Scheduling</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Basic local service management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Cluster scheduling</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Scaling</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Manual or configured service scaling</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Desired replicas and workload controllers</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Recovery</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Container restart policies</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Controllers and probes</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Production orchestration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Limited</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Designed for cluster orchestration</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Learning use</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Local development</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Distributed workload management</td>
@@ -6280,7 +6280,7 @@ stringData:
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 8 · Production Project &amp; Advanced Topics
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -6297,7 +6297,7 @@ stringData:
             Now we will combine the concepts from this module into one realistic data engineering project.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.1 Project Objective</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6337,11 +6337,11 @@ stringData:
             Support controlled deployment and rollback.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.2 Complete Architecture</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Production DataOps Architecture</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6399,7 +6399,7 @@ stringData:
             Logs · Data quality · Metrics · Rollback
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.3 Step 1 — Create the Repository</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -6409,10 +6409,10 @@ stringData:
             ecommerce-dataops-platform
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Recommended structure:</span>
           </h4>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`ecommerce-dataops-platform/ │ ├── src/ │ ├── ingestion/ │ │ └── extract.py │ │ │ ├── transformation/ │ │ └── transform.py │ │ │ ├── validation/ │ │ └── validate.py │ │ │ ├── loading/ │ │ └── load.py │ │ │ └── main.py │ ├── tests/ │ ├── unit/ │ │ ├── test_transform.py │ │ └── test_validation.py │ │ │ ├── integration/ │ │ └── test_pipeline.py │ │ │ └── conftest.py │ ├── data/ │ └── sample_orders.csv │ ├── config/ │ └── config.yaml │ ├── migrations/ │ └── 001_create_orders.sql │ ├── terraform/ │ ├── main.tf │ ├── variables.tf │ └── outputs.tf │ ├── .github/ │ └── workflows/ │ ├── ci.yml │ └── deploy.yml │ ├── Dockerfile ├── compose.yaml ├── requirements.txt ├── .dockerignore ├── .gitignore └── README.md`}</code>
             </pre>
@@ -6421,13 +6421,13 @@ stringData:
             This organization separates application code, tests, configuration, infrastructure, and deployment automation.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.4 Step 2 — Create the Transformation</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Create src/transformation/transform.py.
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`import pandas as pd
 
@@ -6447,7 +6447,7 @@ def transform_orders(data):
             This function checks the schema, removes duplicate records, selects completed orders, and filters invalid amounts.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.5 Step 3 — Add Automated Tests</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6466,7 +6466,7 @@ def transform_orders(data):
             The expected output should show the test passing.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.6 Step 4 — Build the Docker Image</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6475,7 +6475,7 @@ def transform_orders(data):
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Build:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`docker build \\ -t ecommerce-pipeline:v1 .`}</code>
             </pre>
@@ -6483,7 +6483,7 @@ def transform_orders(data):
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Test:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`docker run --rm \\ ecommerce-pipeline:v1`}</code>
             </pre>
@@ -6492,7 +6492,7 @@ def transform_orders(data):
             Now your data pipeline runs in a packaged environment.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.7 Step 5 — Run the Local Development Stack</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6520,7 +6520,7 @@ def transform_orders(data):
             Test the connection and data extraction before proceeding.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.8 Step 6 — Implement Git Collaboration</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -6563,7 +6563,7 @@ def transform_orders(data):
             The changes should be reviewed before merging.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.9 Step 7 — Automate CI</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6597,7 +6597,7 @@ def transform_orders(data):
             A failed unit test should cause the CI workflow to fail.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.10 Step 8 — Provision Infrastructure with Terraform</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6634,7 +6634,7 @@ def transform_orders(data):
             Use a protected remote backend for shared state.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.11 Step 9 — Deploy to Staging</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6668,7 +6668,7 @@ def transform_orders(data):
             Run a representative test dataset.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.12 Step 10 — Deploy to Production</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -6699,7 +6699,7 @@ def transform_orders(data):
             The same tested image should be promoted rather than rebuilding an unrelated image for production.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.13 Step 11 — Implement Rollback</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6721,13 +6721,13 @@ def transform_orders(data):
             Rollback the application to the last verified version, then repair any data already affected by the failed release.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>23.14 Step 12 — Add Monitoring</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Monitor:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -6736,35 +6736,35 @@ def transform_orders(data):
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Job duration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Detect slow processing</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Input row count</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Track incoming data</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Output row count</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Detect unexpected changes</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Rejected rows</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Track bad records</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Failure count</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Identify reliability issues</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data freshness</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Check reporting timeliness</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Resource utilization</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Identify inefficient resource usage</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Deployment version</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Trace which code generated output</td>
                 </tr>
@@ -6780,7 +6780,7 @@ def transform_orders(data):
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 8 · Production Project &amp; Advanced Topics
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -6791,7 +6791,7 @@ def transform_orders(data):
             Once you understand the core module, study these additional topics.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>24.1 Data Observability</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6834,7 +6834,7 @@ def transform_orders(data):
             Data observability helps identify such problems.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>24.2 Data Lineage</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6843,32 +6843,32 @@ def transform_orders(data):
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 PostgreSQL Orders
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Raw S3 Dataset
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Customer Transformation
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Curated Sales Table
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Redshift Warehouse
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Sales Dashboard
               </div>
             </div>
@@ -6877,7 +6877,7 @@ def transform_orders(data):
             If a source column changes, data lineage helps identify downstream datasets and reports affected by that change.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>24.3 Workflow Orchestration</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6904,28 +6904,28 @@ def transform_orders(data):
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> DataOps Pipeline & Execution Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> DataOps Pipeline & Execution Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Extract Orders
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Validate Input
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Transform Orders
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Load Warehouse
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Refresh Reporting
               </div>
             </div>
@@ -6934,7 +6934,7 @@ def transform_orders(data):
             GitHub Actions is excellent for repository-driven automation and deployment. A dedicated orchestration platform is usually more appropriate for managing recurring production data workflows and their runtime dependencies.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>24.4 Container Registries</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -6986,7 +6986,7 @@ def transform_orders(data):
             Image signing and provenance.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>24.5 Dependency Management</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7023,7 +7023,7 @@ def transform_orders(data):
             These are illustrative version pins, not a recommendation that every project use these particular versions. Choose compatible, security-maintained releases and verify them against the runtime.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>24.6 Infrastructure Security</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -7057,7 +7057,7 @@ def transform_orders(data):
             Approved deployment policies.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>24.7 Disaster Recovery and Business Continuity</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7102,7 +7102,7 @@ def transform_orders(data):
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 9 · Interview Questions, Labs &amp; Capstone
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -7337,7 +7337,7 @@ def transform_orders(data):
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 9 · Interview Questions, Labs &amp; Capstone
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -7347,7 +7347,7 @@ def transform_orders(data):
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Complete these assignments in order.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -7357,102 +7357,102 @@ def transform_orders(data):
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">1</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Create a Python ETL repository using Git</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Version-controlled project</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">2</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Implement feature branches and pull requests</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Collaboration workflow</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">3</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Configure .gitignore and repository documentation</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Clean repository</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">4</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Write a Python Dockerfile</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Containerized pipeline</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">5</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Build and run Docker images</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Working containers</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">6</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Use Docker Compose with PostgreSQL</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Local development environment</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">7</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Create development, staging, and production configurations</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Environment separation</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">8</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Write pytest unit tests</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Automated code verification</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">9</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Implement data quality checks</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Validated datasets</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">10</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Build a GitHub Actions CI workflow</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Automatic testing</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">11</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Extend CI to build and publish Docker images</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Automated artifact generation</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">12</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Create an S3 bucket using Terraform</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Automated infrastructure</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">13</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Configure secure Terraform remote state</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Shared infrastructure management</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">14</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Implement secrets management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Protected credentials</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">15</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Create and execute database migrations</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Versioned schema changes</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">16</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Implement blue-green or canary deployment concepts</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Controlled releases</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">17</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Create a recovery and rollback procedure</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Production recovery</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">18</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Run a data pipeline using Kubernetes Job</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Container orchestration</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">19</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Schedule processing using Kubernetes CronJob</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Automated batch execution</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">20</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Document and demonstrate the complete DataOps lifecycle</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Capstone implementation</td>
@@ -7466,7 +7466,7 @@ def transform_orders(data):
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 9 · Interview Questions, Labs &amp; Capstone
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -7474,7 +7474,7 @@ def transform_orders(data):
             </h2>
           </div>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Production Engineering Challenge</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -7537,7 +7537,7 @@ def transform_orders(data):
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 9 · Interview Questions, Labs &amp; Capstone
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -7553,9 +7553,9 @@ def transform_orders(data):
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Learn version control, branching, commits, merging, and collaboration.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">Official Git documentation</span>
-            <a href="https://git-scm.com/doc?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://git-scm.com/doc?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -7566,9 +7566,9 @@ def transform_orders(data):
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Learn images, containers, Dockerfiles, networking, volumes, and Compose.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">Docker learning resources</span>
-            <a href="https://docs.docker.com/get-started/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.docker.com/get-started/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -7579,9 +7579,9 @@ def transform_orders(data):
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Learn automated CI/CD workflows, runners, secrets, and deployments.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">Official GitHub Actions documentation</span>
-            <a href="https://docs.github.com/en/actions?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.github.com/en/actions?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -7592,9 +7592,9 @@ def transform_orders(data):
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Learn providers, resources, modules, state, and infrastructure provisioning.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">Official Terraform documentation</span>
-            <a href="https://developer.hashicorp.com/terraform/docs?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://developer.hashicorp.com/terraform/docs?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -7605,9 +7605,9 @@ def transform_orders(data):
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Learn Pods, Deployments, Jobs, CronJobs, Services, configuration, and orchestration.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">Official Kubernetes documentation</span>
-            <a href="https://kubernetes.io/docs/home/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://kubernetes.io/docs/home/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -7618,9 +7618,9 @@ def transform_orders(data):
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Learn automated Python testing and test organization.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">Official pytest documentation</span>
-            <a href="https://docs.pytest.org/en/stable/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.pytest.org/en/stable/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -7631,9 +7631,9 @@ def transform_orders(data):
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Learn configuration management and infrastructure automation.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">Official Ansible documentation</span>
-            <a href="https://docs.ansible.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.ansible.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -7644,7 +7644,7 @@ def transform_orders(data):
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 9 · Interview Questions, Labs &amp; Capstone
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -7654,7 +7654,7 @@ def transform_orders(data):
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             By completing Module 19, you should understand how professional data engineering teams move from writing pipeline code to operating reliable production systems.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -7663,79 +7663,79 @@ def transform_orders(data):
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">DataOps</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Collaboration, automation, data reliability</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Software engineering</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Modular development, logging, idempotency</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Git</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Version control, commits, branching, merging</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Collaboration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Pull requests, code reviews, repository management</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Docker</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Images, containers, Dockerfiles</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Docker Compose</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Local multi-container development</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Pipeline containerization</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Reproducible execution environments</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Environment management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Development, staging, production</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">CI/CD</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Automated build, test, and deployment</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">GitHub Actions</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Workflow automation</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Pipeline testing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Unit, integration, regression, and quality tests</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Infrastructure as Code</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Declarative infrastructure management</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Terraform</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Providers, resources, modules, state</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Provisioning</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Automated cloud resource creation</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Configuration management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Consistent application and system settings</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Secrets management</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Secure credentials and environment configuration</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Migrations</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Database and pipeline change management</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Deployment</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Rolling, blue-green, canary, and shadow strategies</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Recovery</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Rollback, backup, and data restoration</td>
                 </tr>

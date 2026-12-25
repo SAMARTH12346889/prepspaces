@@ -36,9 +36,9 @@ export default function DataEngineeringSparkSections() {
   return (
     <div className="space-y-10">
       {/* SECTION 0: Module 11: Distributed Data Processing with Apache Spark Overview */}
-      <section id="overview" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="overview" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Roadmap
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Course Roadmap</span>
@@ -54,9 +54,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 1: 1. Introduction: What is distributed data processing? */}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 1
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Distributed Fundamentals</span>
@@ -88,7 +88,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The final results are generated.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">slideshare.net</span>
-            <a href="https://www.slideshare.net/slideshow/data-mining-lecture1pptx/261371038?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.slideshare.net/slideshow/data-mining-lecture1pptx/261371038?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -117,9 +117,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 2: 2. Big Data Processing Fundamentals */}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 2
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">5 Vs &amp; Scaling</span>
@@ -137,12 +137,12 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/nerd-for-tech/what-is-big-data-6c47407bfbe5?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/nerd-for-tech/what-is-big-data-6c47407bfbe5?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -225,9 +225,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 3: 3. Hadoop Ecosystem Overview */}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 3
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Ecosystem Comparison</span>
@@ -247,7 +247,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Hadoop is built around four major components.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40swabhab.panigrahi/the-complete-guide-to-apache-hadoop-in-2025-mastering-big-datas-most-powerful-framework-b8d7dc122723?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40swabhab.panigrahi/the-complete-guide-to-apache-hadoop-in-2025-mastering-big-datas-most-powerful-framework-b8d7dc122723?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -290,7 +290,7 @@ export default function DataEngineeringSparkSections() {
             <span>3.3 Other technologies in the Hadoop ecosystem</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Several technologies developed around Hadoop for different Big Data requirements.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -343,7 +343,7 @@ export default function DataEngineeringSparkSections() {
             <span>3.4 Hadoop vs Apache Spark</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An important distinction is that Hadoop is an ecosystem, whereas Spark is a distributed data processing engine.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -391,9 +391,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 4: 4. MapReduce Programming Model */}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 4
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Map, Shuffle &amp; Reduce</span>
@@ -408,7 +408,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Map</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Reduce</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider a dataset containing customer purchases:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -516,9 +516,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 5: 5. Hadoop Distributed File System (HDFS) */}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 5
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Distributed Storage</span>
@@ -537,7 +537,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">HDFS primarily consists of two types of components.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">analyticsvidhya.com</span>
-            <a href="https://www.analyticsvidhya.com/blog/2022/04/an-overview-of-hdfs-namenodes-and-datanodes/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.analyticsvidhya.com/blog/2022/04/an-overview-of-hdfs-namenodes-and-datanodes/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -566,7 +566,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose a company uploads a 500 MB file into HDFS.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">HDFS divides the file into blocks based on its configured block size.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For an illustrative block size of 128 MB:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -610,7 +610,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, if the replication factor is 3, HDFS attempts to maintain three copies of each block across suitable DataNodes.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40allensawant1995/understanding-hdfs-architecture-namenode-datanode-and-secondary-namenode-explained-ccd389964aac?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40allensawant1995/understanding-hdfs-architecture-namenode-datanode-and-secondary-namenode-explained-ccd389964aac?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -668,9 +668,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 6: 6. Apache Spark Architecture */}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 6
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Spark Core Engine</span>
@@ -697,7 +697,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Spark's architecture contains several important components.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40infinitylearnings1201/foundation-spark-day-4-inside-spark-4-0-architecture-sparksession-13f2cff65182?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40infinitylearnings1201/foundation-spark-day-4-inside-spark-4-0-architecture-sparksession-13f2cff65182?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -764,7 +764,7 @@ export default function DataEngineeringSparkSections() {
             <span>6.3 Spark execution hierarchy</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Understanding these five terms is extremely important.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -826,7 +826,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For production processing, distributed output operations are generally preferable:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -837,9 +837,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 7: 7. Spark Driver and Executors */}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 7
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Execution Topology</span>
@@ -877,7 +877,7 @@ export default function DataEngineeringSparkSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>7.3 Driver vs Executor</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -923,8 +923,8 @@ export default function DataEngineeringSparkSections() {
             {"Driver | Cluster Manager | --------------------- | | | Worker 1 Worker 2 Worker 3/4 | | | Executor Executor Executors | | | Tasks Tasks Tasks | | | Results Results Results --------------------- | Driver"}
           </pre>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The Driver schedules tasks and executors communicate as necessary for data exchanges, such as shuffle operations.</p>
-          <div className="mt-4 mb-2 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200 flex items-start gap-3 text-[#111111] text-sm">
-            <span className="px-2 py-0.5 rounded bg-orange-200 text-orange-900 font-bold text-xs uppercase tracking-wider shrink-0 mt-0.5">
+          <div className="mt-4 mb-2 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-start gap-3 text-[#111111] text-sm">
+            <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#111111] font-bold text-xs uppercase tracking-wider shrink-0 mt-0.5">
               Important
             </span>
             <span className="leading-relaxed font-medium">Each Spark application normally has its own executor processes. Executors are not automatically shared between independent Spark applications.</span>
@@ -945,9 +945,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 8: 8. Spark Clusters */}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 8
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Cluster Deployments</span>
@@ -970,7 +970,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">CPU and memory resources across the workers.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">cloudrps.com</span>
-            <a href="https://cloudrps.com/blog/apache-spark-architecture-explained/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://cloudrps.com/blog/apache-spark-architecture-explained/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -980,7 +980,7 @@ export default function DataEngineeringSparkSections() {
             <span>8.2 Example: Three-worker cluster</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose a company has three worker machines.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1019,7 +1019,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1040,9 +1040,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 9: 9. RDD Architecture — Resilient Distributed Datasets */}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 9
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Low-Level Core</span>
@@ -1071,7 +1071,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Using PySpark:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1086,7 +1086,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1120,9 +1120,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 10: 10. DataFrame and Dataset APIs */}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Structured Abstractions</span>
@@ -1168,7 +1168,7 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1182,7 +1182,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Select specific columns:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1202,7 +1202,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, in Scala:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1213,7 +1213,7 @@ export default function DataEngineeringSparkSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>10.5 DataFrame vs Dataset vs RDD</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1254,7 +1254,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">With a DataFrame, you can express your business logic:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1265,9 +1265,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 11: 11. Spark SQL */}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Catalyst Optimizer</span>
@@ -1290,7 +1290,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Using SQL:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1305,7 +1305,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Now you can execute SQL:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1321,7 +1321,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1346,7 +1346,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1363,7 +1363,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The query:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1389,9 +1389,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 12: 12. Transformations and Actions */}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Execution Semantics</span>
@@ -1414,7 +1414,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Examples:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1432,7 +1432,7 @@ export default function DataEngineeringSparkSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>12.3 Transformation vs Action</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1482,7 +1482,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">orderBy().</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">sparkplayground.com</span>
-            <a href="https://www.sparkplayground.com/tutorials/spark-theory/transformations-actions?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.sparkplayground.com/tutorials/spark-theory/transformations-actions?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -1498,9 +1498,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 13: 13. Lazy Evaluation */}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">DAG Planning</span>
@@ -1519,7 +1519,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1544,7 +1544,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The optimizer may simplify the two filters into one effective condition:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1559,7 +1559,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1570,9 +1570,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 14: 14. Data Partitioning */}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Parallelism &amp; Coalesce</span>
@@ -1614,7 +1614,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The repartition() operation changes the number of partitions and generally involves a full shuffle.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1628,7 +1628,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">coalesce() is commonly used to reduce the number of partitions while avoiding a full shuffle in the usual case.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1667,7 +1667,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, writing data partitioned by year:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1678,9 +1678,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 15: 15. Shuffling and Data Exchange */}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Shuffle Optimization</span>
@@ -1708,7 +1708,7 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">aboutamazon.in</span>
-            <a href="https://www.aboutamazon.in/how-big-data-workflows-can-become-more-efficient-in-apache-spark?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.aboutamazon.in/how-big-data-workflows-can-become-more-efficient-in-apache-spark?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -1751,8 +1751,8 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Use suitable data formats and partitioning.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Investigate skewed keys.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Avoid repeatedly repartitioning the same dataset without a reason.</p>
-          <div className="mt-4 mb-2 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200 flex items-start gap-3 text-[#111111] text-sm">
-            <span className="px-2 py-0.5 rounded bg-orange-200 text-orange-900 font-bold text-xs uppercase tracking-wider shrink-0 mt-0.5">
+          <div className="mt-4 mb-2 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-start gap-3 text-[#111111] text-sm">
+            <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#111111] font-bold text-xs uppercase tracking-wider shrink-0 mt-0.5">
               Engineering principle
             </span>
             <span className="leading-relaxed font-medium">Reduce the amount of data that needs to move across the cluster.</span>
@@ -1761,9 +1761,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 16: 16. Joins and Aggregations in Spark */}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Relational Operations</span>
@@ -1817,7 +1817,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">PySpark implementation:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1830,7 +1830,7 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">recodehive.com</span>
-            <a href="https://www.recodehive.com/docs/sql/SQL-joins/intro-sql-joins?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.recodehive.com/docs/sql/SQL-joins/intro-sql-joins?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -1879,7 +1879,7 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Aggregation means combining multiple records to calculate summary values.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Common aggregation functions include:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1931,7 +1931,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1947,7 +1947,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">You can join using multiple conditions:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -1973,9 +1973,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 17: 17. Broadcast Joins */}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Join Strategies</span>
@@ -2004,7 +2004,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A broadcast join copies the smaller dataset to the worker nodes so that each relevant executor can access it locally.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">advaitha.github.io</span>
-            <a href="https://advaitha.github.io/myDataScienceJourney/pyspark/05_spark_joins.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://advaitha.github.io/myDataScienceJourney/pyspark/05_spark_joins.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -2022,7 +2022,7 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2034,7 +2034,7 @@ export default function DataEngineeringSparkSections() {
             <span>17.4 Broadcast join example</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2086,7 +2086,7 @@ export default function DataEngineeringSparkSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>17.5 Broadcast join vs shuffle join</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2127,9 +2127,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 18: 18. Caching and Persistence */}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Memory Retention</span>
@@ -2161,7 +2161,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Caching stores a computed dataset for reuse.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">dzone.com</span>
-            <a href="https://dzone.com/articles/optimizing-apache-spark-jobs-in-databricks?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://dzone.com/articles/optimizing-apache-spark-jobs-in-databricks?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -2169,7 +2169,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2185,7 +2185,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For PySpark DataFrames:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2197,7 +2197,7 @@ export default function DataEngineeringSparkSections() {
             <span>18.4 Common persistence levels</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For RDDs, common storage levels include:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2249,8 +2249,8 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The dataset is too large for available resources.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Caching creates memory pressure.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Recomputing the data is cheaper than storing it.</p>
-          <div className="mt-4 mb-2 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200 flex items-start gap-3 text-[#111111] text-sm">
-            <span className="px-2 py-0.5 rounded bg-orange-200 text-orange-900 font-bold text-xs uppercase tracking-wider shrink-0 mt-0.5">
+          <div className="mt-4 mb-2 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-start gap-3 text-[#111111] text-sm">
+            <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#111111] font-bold text-xs uppercase tracking-wider shrink-0 mt-0.5">
               Remember
             </span>
             <span className="leading-relaxed font-medium">Caching is an optimization, not a requirement for every Spark pipeline.</span>
@@ -2260,9 +2260,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 19: 19. Data Skew and Optimization */}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Salting &amp; AQE</span>
@@ -2281,7 +2281,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose an e-commerce platform has 100 million orders.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The company wants to calculate revenue grouped by city.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider the following distribution:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2342,7 +2342,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2391,9 +2391,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 20: 20. Spark Memory Management */}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 20
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Unified Memory</span>
@@ -2477,8 +2477,8 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Processes partitions</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Can fail due to huge collected datasets</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Can fail due to heavy tasks or caching</p>
-          <div className="mt-4 mb-2 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200 flex items-start gap-3 text-[#111111] text-sm">
-            <span className="px-2 py-0.5 rounded bg-orange-200 text-orange-900 font-bold text-xs uppercase tracking-wider shrink-0 mt-0.5">
+          <div className="mt-4 mb-2 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-start gap-3 text-[#111111] text-sm">
+            <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#111111] font-bold text-xs uppercase tracking-wider shrink-0 mt-0.5">
               Practical lesson
             </span>
             <span className="leading-relaxed font-medium">Giving Spark more memory does not automatically fix an inefficient data-processing design.</span>
@@ -2487,9 +2487,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 21: 21. Spark Performance Tuning */}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Spark Web UI &amp; Profiling</span>
@@ -2509,7 +2509,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Inefficient:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2543,7 +2543,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Filter both datasets before joining whenever possible.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2557,7 +2557,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2587,14 +2587,14 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">spark.apache.org</span>
-            <a href="https://spark.apache.org/docs/3.5.6/web-ui.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://spark.apache.org/docs/3.5.6/web-ui.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The Spark Web UI is an essential diagnostic tool.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It helps data engineers examine:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2651,8 +2651,8 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Input size.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Garbage collection time.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Scheduler delay.</p>
-          <div className="mt-4 mb-2 p-3.5 rounded-xl bg-orange-50/70 border border-orange-200 flex items-start gap-3 text-[#111111] text-sm">
-            <span className="px-2 py-0.5 rounded bg-orange-200 text-orange-900 font-bold text-xs uppercase tracking-wider shrink-0 mt-0.5">
+          <div className="mt-4 mb-2 p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-start gap-3 text-[#111111] text-sm">
+            <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#111111] font-bold text-xs uppercase tracking-wider shrink-0 mt-0.5">
               Professional practice
             </span>
             <span className="leading-relaxed font-medium">Identify the bottleneck first, then optimize the operation responsible for it. Do not randomly change configuration values.</span>
@@ -2661,9 +2661,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 22: 22. Processing Parquet and Lakehouse Data */}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Parquet &amp; Lakehouse Formats</span>
@@ -2684,7 +2684,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Apache Parquet is a column-oriented file format designed for efficient data storage and analytical processing.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Unlike CSV, which stores records in a textual row-based structure, Parquet organizes data by columns.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider this dataset:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2724,7 +2724,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Customer: [Amit, Neha, Rahul, Priya] City: [Mumbai, Pune, Delhi, Mumbai] Product: [Laptop, Mobile, Tablet, Laptop] Amount: [50000, 20000, 15000, 45000]</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">blog.systemoverflow.com</span>
-            <a href="https://blog.systemoverflow.com/p/parquet-internals-why-your-file-format?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://blog.systemoverflow.com/p/parquet-internals-why-your-file-format?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -2733,7 +2733,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose an analyst runs:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2747,7 +2747,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A Parquet file uses a hierarchical structure.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">blog.systemoverflow.com</span>
-            <a href="https://blog.systemoverflow.com/p/parquet-internals-why-your-file-format?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://blog.systemoverflow.com/p/parquet-internals-why-your-file-format?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -2764,7 +2764,7 @@ export default function DataEngineeringSparkSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>22.4 Why Parquet is useful</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2806,7 +2806,7 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2819,7 +2819,7 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2834,7 +2834,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -2897,7 +2897,7 @@ export default function DataEngineeringSparkSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>22.11 Data Lake vs Data Warehouse</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2932,7 +2932,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A Data Lakehouse combines the flexibility and storage characteristics of data lakes with important data-management capabilities associated with data warehouses.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">quicklearnpro.com</span>
-            <a href="https://quicklearnpro.com/domains/data-analytics/databricks/overview?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://quicklearnpro.com/domains/data-analytics/databricks/overview?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -2976,7 +2976,7 @@ export default function DataEngineeringSparkSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>22.15 Parquet vs Delta Lake vs Iceberg vs Hudi</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3023,14 +3023,14 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A common way to organize data in a lakehouse is the Medallion Architecture.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/endtoenddata/databricks-the-medallion-architecture-a1ea27311feb?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/endtoenddata/databricks-the-medallion-architecture-a1ea27311feb?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It consists of three primary layers.</p>
           <div className="mt-4 mb-2 flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 text-xs font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-bold uppercase tracking-wider">
               Bronze Layer — Raw Data
             </span>
           </div>
@@ -3038,7 +3038,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">bronze/ orders/ customers/ payments/</p>
           <div className="mt-4 mb-2 flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 text-xs font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-bold uppercase tracking-wider">
               Silver Layer — Cleaned Data
             </span>
           </div>
@@ -3046,7 +3046,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">silver/ clean_orders/ clean_customers/ valid_payments/</p>
           <div className="mt-4 mb-2 flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 text-xs font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-bold uppercase tracking-wider">
               Gold Layer — Business-Ready Data
             </span>
           </div>
@@ -3072,9 +3072,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 23: 23. Building Large-Scale Distributed Pipelines */}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Pipeline Engineering</span>
@@ -3101,7 +3101,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Its objective is to create reliable datasets for business analytics.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">databricks.com</span>
-            <a href="https://www.databricks.com/resources/architectures/data-intelligence-architecture-end-to-end-with-azure-databricks?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.databricks.com/resources/architectures/data-intelligence-architecture-end-to-end-with-azure-databricks?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3211,9 +3211,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 24: 24. Practical Project — Build a Distributed E-Commerce Analytics Pipeline Using PySpark */}
-      <section id="section-24" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 24
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Capstone Implementation</span>
@@ -3233,13 +3233,13 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40srujankrishnac1/building-a-real-time-e-commerce-analytics-pipeline-923f5abad7e9?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40srujankrishnac1/building-a-real-time-e-commerce-analytics-pipeline-923f5abad7e9?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">We will implement:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3281,7 +3281,7 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3305,7 +3305,7 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3319,7 +3319,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For this example, assume the latest order record should be retained.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3332,7 +3332,7 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3352,7 +3352,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Calculate total sales by city and product.</p>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3370,7 +3370,7 @@ export default function DataEngineeringSparkSections() {
           </h3>
           <div className="my-3 rounded-xl bg-[#111111] border border-[#111111] p-4 overflow-x-auto">
             <div className="flex items-center justify-between text-xs text-neutral-400 font-mono mb-2 pb-2 border-b border-[#111111]">
-              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-orange-400" /> PySpark / SQL Execution Block</span>
+              <span className="flex items-center gap-1.5"><Code2 size={13} className="text-[#C2410C]" /> PySpark / SQL Execution Block</span>
               <span className="text-[#6B6B6B]">Distributed Code</span>
             </div>
             <pre className="font-mono text-xs sm:text-sm text-neutral-100 leading-relaxed overflow-x-auto">
@@ -3397,9 +3397,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 25: 25. Practical Labs and Assignments */}
-      <section id="section-25" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-25" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 25
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Hands-on Labs</span>
@@ -3478,9 +3478,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 26: 26. Advanced Assignments */}
-      <section id="section-26" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-26" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 26
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Platform Challenges</span>
@@ -3491,7 +3491,7 @@ export default function DataEngineeringSparkSections() {
         <div className="space-y-3">
 
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These assignments are designed to move beyond basic PySpark programming.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3559,9 +3559,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 27: 27. Interview Preparation — Apache Spark */}
-      <section id="section-27" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-27" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 27
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Technical Interviews</span>
@@ -3573,7 +3573,7 @@ export default function DataEngineeringSparkSections() {
 
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These are important questions for Data Engineer and Big Data Engineer interviews.</p>
           <div className="mt-4 mb-2 flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 text-xs font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-bold uppercase tracking-wider">
               Fundamental questions
             </span>
           </div>
@@ -3588,7 +3588,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">What are Driver and Executors?</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Explain Job, Stage and Task.</p>
           <div className="mt-4 mb-2 flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 text-xs font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-bold uppercase tracking-wider">
               Spark programming questions
             </span>
           </div>
@@ -3603,7 +3603,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Explain transformations and actions.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">What are narrow and wide transformations?</p>
           <div className="mt-4 mb-2 flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 text-xs font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-bold uppercase tracking-wider">
               Performance and optimization questions
             </span>
           </div>
@@ -3623,7 +3623,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">How do you optimize a Spark job?</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">How do you use Spark UI to debug a slow application?</p>
           <div className="mt-4 mb-2 flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 text-xs font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-bold uppercase tracking-wider">
               Advanced data engineering questions
             </span>
           </div>
@@ -3641,9 +3641,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 28: 28. Recommended Learning Resources */}
-      <section id="section-28" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-28" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 28
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Official Documentation</span>
@@ -3661,7 +3661,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Official documentation and programming guides</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">Explore Spark documentation</span>
-            <a href="https://spark.apache.org/docs/latest/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://spark.apache.org/docs/latest/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3673,7 +3673,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">HDFS, YARN and distributed storage</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">Explore Hadoop documentation</span>
-            <a href="https://hadoop.apache.org/docs/stable/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://hadoop.apache.org/docs/stable/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3685,7 +3685,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Columnar storage and file specification</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">Explore Parquet documentation</span>
-            <a href="https://parquet.apache.org/docs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://parquet.apache.org/docs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3697,7 +3697,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Transactions, schema evolution and lakehouse</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">Explore Delta Lake documentation</span>
-            <a href="https://docs.delta.io/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.delta.io/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3709,7 +3709,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Open table formats and table evolution</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">Explore Iceberg documentation</span>
-            <a href="https://iceberg.apache.org/docs/latest/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://iceberg.apache.org/docs/latest/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3721,7 +3721,7 @@ export default function DataEngineeringSparkSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Python implementation and API learning</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">Explore PySpark API</span>
-            <a href="https://spark.apache.org/docs/latest/api/python/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://spark.apache.org/docs/latest/api/python/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3730,9 +3730,9 @@ export default function DataEngineeringSparkSections() {
       </section>
 
       {/* SECTION 29: 29. Final Module Summary */}
-      <section id="section-29" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-29" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 29
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Mastery Synthesis</span>
@@ -3743,7 +3743,7 @@ export default function DataEngineeringSparkSections() {
         <div className="space-y-3">
 
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">After completing this module, you should understand how large datasets are processed across multiple machines and how Spark fits into a modern data engineering platform.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>

@@ -503,9 +503,9 @@ export default function BlockchainSolidity() {
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 sm:mt-6">
         {/* Module Header Banner */}
-        <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
+        <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 mb-6">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-2.5 py-1 bg-orange-50 border border-orange-200 text-orange-800 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+            <span className="px-2.5 py-1 bg-[#F4F4F5] border border-[#E5E5E5] text-[#555555] rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
               <FileCode size={13} /> Module 7 • Smart Contract Development
             </span>
             <span className="px-2.5 py-1 bg-neutral-100 border border-neutral-200 text-neutral-700 rounded-full text-xs font-semibold">
@@ -527,7 +527,7 @@ export default function BlockchainSolidity() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#ece8de] text-xs">
             <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl">
               <span className="text-neutral-500 block">Compiler Version</span>
-              <span className="font-bold text-orange-600 font-mono">Solidity 0.8.38</span>
+              <span className="font-bold text-[#C2410C] font-mono">Solidity 0.8.38</span>
             </div>
             <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl">
               <span className="text-neutral-500 block">Frameworks</span>
@@ -545,7 +545,7 @@ export default function BlockchainSolidity() {
         </div>
 
         {/* 5-Tab Navigation Controls */}
-        <div className="bg-white border border-[#E5E5E5] rounded-2xl p-2 shadow-sm mb-8 flex flex-wrap gap-2">
+        <div className="bg-white border border-[#E5E5E5] rounded-xl p-2 mb-8 flex flex-wrap gap-2">
           {[
             { id: "theory", label: "1. Core Theory (7.1–7.21)", icon: BookOpen },
             { id: "interactive-tools", label: "2. Interactive Lab (4 Simulators)", icon: Cpu },
@@ -561,7 +561,7 @@ export default function BlockchainSolidity() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex-1 min-w-[160px] py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
                   isActive
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-transparent text-neutral-600 hover:text-neutral-900 hover:bg-[#fbfaf7]"
                 }`}
               >
@@ -579,9 +579,9 @@ export default function BlockchainSolidity() {
         {activeTab === "theory" && (
           <div className="space-y-12">
             {/* 7.1 What is Solidity? */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.1 • Fundamentals &amp; Execution Environment
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -611,7 +611,7 @@ export default function BlockchainSolidity() {
                       <thead className="bg-[#fbfaf7] text-neutral-800 font-bold border-b border-[#E5E5E5]">
                         <tr>
                           <th className="p-3 border-r border-[#E5E5E5]">Feature</th>
-                          <th className="p-3 border-r border-[#E5E5E5] text-orange-600">Solidity</th>
+                          <th className="p-3 border-r border-[#E5E5E5] text-[#C2410C]">Solidity</th>
                           <th className="p-3 border-r border-[#E5E5E5]">JavaScript</th>
                           <th className="p-3">Java</th>
                         </tr>
@@ -625,7 +625,7 @@ export default function BlockchainSolidity() {
                         </tr>
                         <tr>
                           <td className="p-3 font-semibold border-r border-[#E5E5E5]">Execution Runtime</td>
-                          <td className="p-3 border-r border-[#E5E5E5] font-mono text-orange-700">EVM (256-bit stack)</td>
+                          <td className="p-3 border-r border-[#E5E5E5] font-mono text-[#C2410C]">EVM (256-bit stack)</td>
                           <td className="p-3 border-r border-[#E5E5E5]">V8 / Node.js runtime</td>
                           <td className="p-3">JVM (Java Virtual Machine)</td>
                         </tr>
@@ -700,9 +700,9 @@ contract HelloWorld {
             </section>
 
             {/* 7.2 Solidity Compiler Architecture */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.2 • solc &amp; Bytecode Compilation
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -718,9 +718,9 @@ contract HelloWorld {
                   </p>
                 </div>
 
-                <div className="p-4 bg-orange-50 border border-orange-200 rounded-xl">
-                  <h3 className="text-base font-bold text-orange-950 mb-1">7.2.2 Pinned Compiler Version: 0.8.38</h3>
-                  <p className="text-xs text-orange-900">
+                <div className="p-4 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl">
+                  <h3 className="text-base font-bold text-[#111111] mb-1">7.2.2 Pinned Compiler Version: 0.8.38</h3>
+                  <p className="text-xs text-[#111111]">
                     For this curriculum, use <strong>Solidity 0.8.38</strong>, verified as the active reference release. Pin the exact compiler version using <code>pragma solidity 0.8.38;</code> and configure <code>solc_version = "0.8.38"</code> in <code>foundry.toml</code> to ensure 100% reproducible builds and deterministic bytecode.
                   </p>
                 </div>
@@ -753,9 +753,9 @@ forge build`}</code></pre>
             </section>
 
             {/* 7.3 Setting Up Solidity Development Tools */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.3 • Modern Tooling &amp; Environment Setup
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -817,9 +817,9 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.4 Solidity Contract Structure */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.4 • Contract Anatomy
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -848,9 +848,9 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.5 Variables and Data Type Fundamentals */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.5 • Primitive &amp; Reference Types
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -877,31 +877,31 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] font-mono">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">uint8</td>
+                          <td className="p-3 font-bold text-[#C2410C] border-r border-[#E5E5E5]">uint8</td>
                           <td className="p-3 border-r border-[#E5E5E5]">8 bits (1 byte)</td>
                           <td className="p-3 border-r border-[#E5E5E5]">0</td>
                           <td className="p-3">255</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">uint16</td>
+                          <td className="p-3 font-bold text-[#C2410C] border-r border-[#E5E5E5]">uint16</td>
                           <td className="p-3 border-r border-[#E5E5E5]">16 bits (2 bytes)</td>
                           <td className="p-3 border-r border-[#E5E5E5]">0</td>
                           <td className="p-3">65,535</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">uint32</td>
+                          <td className="p-3 font-bold text-[#C2410C] border-r border-[#E5E5E5]">uint32</td>
                           <td className="p-3 border-r border-[#E5E5E5]">32 bits (4 bytes)</td>
                           <td className="p-3 border-r border-[#E5E5E5]">0</td>
                           <td className="p-3">4,294,967,295</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">uint64</td>
+                          <td className="p-3 font-bold text-[#C2410C] border-r border-[#E5E5E5]">uint64</td>
                           <td className="p-3 border-r border-[#E5E5E5]">64 bits (8 bytes)</td>
                           <td className="p-3 border-r border-[#E5E5E5]">0</td>
                           <td className="p-3">18,446,744,073,709,551,615 (2^64 - 1)</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">uint256</td>
+                          <td className="p-3 font-bold text-[#C2410C] border-r border-[#E5E5E5]">uint256</td>
                           <td className="p-3 border-r border-[#E5E5E5]">256 bits (32 bytes)</td>
                           <td className="p-3 border-r border-[#E5E5E5]">0</td>
                           <td className="p-3">~1.1579 × 10^77 (2^256 - 1)</td>
@@ -981,9 +981,9 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.6 Understanding Value and Reference Semantics */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.6 • Data Locations &amp; Memory Semantics
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -1029,7 +1029,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                         <tr>
                           <td className="p-3 font-semibold border-r border-[#E5E5E5]">Location Keyword Required</td>
                           <td className="p-3 border-r border-[#E5E5E5]">No (Stored on stack / in-place)</td>
-                          <td className="p-3 font-bold text-orange-600">Yes (storage, memory, calldata)</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Yes (storage, memory, calldata)</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-semibold border-r border-[#E5E5E5]">Typical Pitfall</td>
@@ -1044,9 +1044,9 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.7 Variable Scope and Lifetime */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.7 • Scope &amp; EVM Global Variables
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -1068,12 +1068,12 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                       </thead>
                       <tbody className="divide-y divide-[#ece8de] font-mono">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">msg.sender</td>
+                          <td className="p-3 font-bold text-[#C2410C] border-r border-[#E5E5E5]">msg.sender</td>
                           <td className="p-3 border-r border-[#E5E5E5]">address</td>
                           <td className="p-3 font-sans">Immediate sender of the current call (contract or EOA). Standard for access control.</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">msg.value</td>
+                          <td className="p-3 font-bold text-[#C2410C] border-r border-[#E5E5E5]">msg.value</td>
                           <td className="p-3 border-r border-[#E5E5E5]">uint256</td>
                           <td className="p-3 font-sans">Amount of Wei sent with the call. Requires the function to be marked <code>payable</code>.</td>
                         </tr>
@@ -1105,9 +1105,9 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.8 Constants and Immutable Storage */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.8 • Gas Optimization Patterns
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -1160,9 +1160,9 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.9 Solidity Functions */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.9 • Function Architecture &amp; Visibility
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -1186,14 +1186,14 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">public</td>
+                          <td className="p-3 font-bold text-[#C2410C] border-r border-[#E5E5E5]">public</td>
                           <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
                           <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
                           <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
                           <td className="p-3">Parameters copied to memory for internal calls</td>
                         </tr>
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">external</td>
+                          <td className="p-3 font-bold text-[#C2410C] border-r border-[#E5E5E5]">external</td>
                           <td className="p-3 border-r border-[#E5E5E5] text-[#6B6B6B]">Only via this.f()</td>
                           <td className="p-3 border-r border-[#E5E5E5] text-[#6B6B6B]">Only via this.f()</td>
                           <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
@@ -1221,9 +1221,9 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.10 Function Mutability */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.10 • State Mutability
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -1266,7 +1266,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                         <td className="p-3 font-mono">eth_sendRawTransaction</td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">payable</td>
+                        <td className="p-3 font-bold text-[#C2410C] border-r border-[#E5E5E5]">payable</td>
                         <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
                         <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes</td>
                         <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes (Deposits ETH)</td>
@@ -1279,9 +1279,9 @@ forge create src/StudentRegistry.sol:StudentRegistry \
             </section>
 
             {/* 7.11 & 7.12 Constructors and Modifiers */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Sections 7.11 &amp; 7.12 • Lifecycle &amp; Modifiers
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -1332,9 +1332,9 @@ modifier nonReentrant() {
             </section>
 
             {/* 7.13, 7.14, 7.15 Control Structures, Arrays, Enums & Structs */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Sections 7.13 – 7.15 • Collections &amp; Compound Types
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -1421,9 +1421,9 @@ modifier nonReentrant() {
             </section>
 
             {/* 7.16 Solidity Mapping Architecture */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.16 • Storage Layout &amp; Hash Slots
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -1448,9 +1448,9 @@ modifier nonReentrant() {
             </section>
 
             {/* 7.17 Solidity Events and Blockchain Logs */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.17 • Event Logging &amp; Off-Chain Indexing
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -1506,9 +1506,9 @@ modifier nonReentrant() {
             </section>
 
             {/* 7.18 require, revert, assert and Custom Errors */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.18 • Error Handling &amp; Gas Optimization
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -1531,7 +1531,7 @@ modifier nonReentrant() {
                       </thead>
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
-                          <td className="p-3 font-bold text-orange-600 border-r border-[#E5E5E5]">Custom Error (revert Error())</td>
+                          <td className="p-3 font-bold text-[#C2410C] border-r border-[#E5E5E5]">Custom Error (revert Error())</td>
                           <td className="p-3 border-r border-[#E5E5E5] font-mono">REVERT (0xFD)</td>
                           <td className="p-3 border-r border-[#E5E5E5] text-emerald-600 font-bold">Yes (All unused gas)</td>
                           <td className="p-3 font-semibold text-emerald-700">Best Practice: Minimal bytecode + dynamic error params</td>
@@ -1556,9 +1556,9 @@ modifier nonReentrant() {
             </section>
 
             {/* 7.19 & 7.20 ETH Payments and Fallback Architecture */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Sections 7.19 &amp; 7.20 • Ether Transfers &amp; Fallback
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -1571,15 +1571,15 @@ modifier nonReentrant() {
                   <h3 className="text-base font-bold text-neutral-900 mb-1">7.19.3 Ether Denomination Units</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono my-2">
                     <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl">
-                      <span className="text-orange-600 font-bold block">1 wei</span>
+                      <span className="text-[#C2410C] font-bold block">1 wei</span>
                       <span>1 (Smallest unit)</span>
                     </div>
                     <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl">
-                      <span className="text-orange-600 font-bold block">1 gwei</span>
+                      <span className="text-[#C2410C] font-bold block">1 gwei</span>
                       <span>10^9 wei (1,000,000,000)</span>
                     </div>
                     <div className="p-3 bg-[#fbfaf7] border border-[#ece8de] rounded-xl">
-                      <span className="text-orange-600 font-bold block">1 ether</span>
+                      <span className="text-[#C2410C] font-bold block">1 ether</span>
                       <span>10^18 wei</span>
                     </div>
                   </div>
@@ -1599,7 +1599,7 @@ modifier nonReentrant() {
                       <tbody className="divide-y divide-[#ece8de]">
                         <tr>
                           <td className="p-3 font-semibold border-r border-[#E5E5E5]">msg.data is empty &amp; ETH sent</td>
-                          <td className="p-3 border-r border-[#E5E5E5] font-mono text-orange-600 font-bold">receive() external payable</td>
+                          <td className="p-3 border-r border-[#E5E5E5] font-mono text-[#C2410C] font-bold">receive() external payable</td>
                           <td className="p-3">Must exist; if missing, falls back to fallback()</td>
                         </tr>
                         <tr>
@@ -1620,9 +1620,9 @@ modifier nonReentrant() {
             </section>
 
             {/* 7.21 Compiling, Testing and Deploying Solidity Contracts */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.21 • Deployment &amp; RPC Interaction
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -1665,10 +1665,10 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
         {activeTab === "interactive-tools" && (
           <div className="space-y-10">
             {/* Tool 1: Interactive Solidity Contract Simulator */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                     <Play size={16} /> Simulator 1: Solidity State Machine &amp; Dispatcher
                   </div>
                   <h3 className="text-xl font-bold text-neutral-900 mt-1">Live Smart Contract Dispatcher &amp; Event Logger</h3>
@@ -1683,7 +1683,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                       key={cName}
                       onClick={() => { setSimContract(cName); setSimResult(null); }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                        simContract === cName ? "bg-orange-600 text-white shadow-2xs" : "text-neutral-600 hover:text-neutral-900"
+                        simContract === cName ? "bg-[#111111] text-white shadow-2xs" : "text-neutral-600 hover:text-neutral-900"
                       }`}
                     >
                       {cName}
@@ -1707,7 +1707,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                         onClick={() => setSimCaller(c.id)}
                         className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition ${
                           simCaller === c.id
-                            ? "bg-orange-50 border-orange-300 text-orange-950 font-bold"
+                            ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold"
                             : "bg-white border-[#ece8de] text-neutral-600 hover:bg-neutral-50"
                         }`}
                       >
@@ -1730,7 +1730,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                       {/* Register Student Form */}
                       <div className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-3">
                         <span className="text-xs font-bold text-neutral-800 flex items-center gap-1.5">
-                          <Code size={14} className="text-orange-600" /> registerStudent(bytes32 referenceId, string displayLabel)
+                          <Code size={14} className="text-[#C2410C]" /> registerStudent(bytes32 referenceId, string displayLabel)
                         </span>
                         <div className="flex flex-col sm:flex-row gap-2">
                           <input
@@ -1753,7 +1753,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                               const lbl = document.getElementById("reg_label")?.value || "Bob Jenkins";
                               handleRegisterStudent(ref, lbl);
                             }}
-                            className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg text-xs font-bold transition shadow-2xs"
+                            className="px-4 py-2 bg-[#111111] hover:bg-[#27272A] text-white rounded-lg text-xs font-bold transition shadow-2xs"
                           >
                             Execute
                           </button>
@@ -1766,7 +1766,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                       {/* Admin Approve / Reject */}
                       <div className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-2">
                         <span className="text-xs font-bold text-neutral-800 flex items-center gap-1.5">
-                          <ShieldCheck size={14} className="text-orange-600" /> approveStudent(address studentAddress) [onlyAdministrator]
+                          <ShieldCheck size={14} className="text-[#C2410C]" /> approveStudent(address studentAddress) [onlyAdministrator]
                         </span>
                         <div className="flex flex-wrap gap-2">
                           <button
@@ -1792,18 +1792,18 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                       {/* Voting Actions */}
                       <div className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-3">
                         <span className="text-xs font-bold text-neutral-800 flex items-center gap-1.5">
-                          <CheckCircle2 size={14} className="text-orange-600" /> vote(uint256 candidateId) [1 Vote per Wallet]
+                          <CheckCircle2 size={14} className="text-[#C2410C]" /> vote(uint256 candidateId) [1 Vote per Wallet]
                         </span>
                         <div className="grid grid-cols-2 gap-3">
                           {Object.values(votingState.candidates).map((cand) => (
                             <div key={cand.id} className="p-3 bg-white border border-[#ece8de] rounded-lg flex flex-col justify-between gap-2">
                               <div>
                                 <span className="font-bold text-xs text-neutral-900">#{cand.id}: {cand.name}</span>
-                                <span className="text-[11px] font-mono text-orange-600 block mt-0.5">{cand.voteCount} votes</span>
+                                <span className="text-[11px] font-mono text-[#C2410C] block mt-0.5">{cand.voteCount} votes</span>
                               </div>
                               <button
                                 onClick={() => handleCastVote(cand.id)}
-                                className="w-full py-1.5 bg-orange-600 hover:bg-orange-700 text-white rounded text-xs font-bold transition shadow-2xs"
+                                className="w-full py-1.5 bg-[#111111] hover:bg-[#27272A] text-white rounded text-xs font-bold transition shadow-2xs"
                               >
                                 Cast Vote
                               </button>
@@ -1836,7 +1836,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                   <div className="p-4 bg-[#fbfaf7] border border-[#ece8de] rounded-xl text-xs space-y-2">
                     <span className="font-bold text-neutral-800 flex items-center justify-between pb-1 border-b border-[#ece8de]">
                       <span>CURRENT STORAGE STATE</span>
-                      <span className="text-orange-600 font-mono text-[10px]">{simContract}</span>
+                      <span className="text-[#C2410C] font-mono text-[10px]">{simContract}</span>
                     </span>
                     {simContract === "StudentRegistry" ? (
                       <div className="space-y-1 font-mono text-[11px] text-neutral-700">
@@ -1859,14 +1859,14 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                   <div className="p-4 bg-neutral-950 text-neutral-200 rounded-xl font-mono text-[11px] border border-neutral-800">
                     <div className="flex items-center justify-between pb-1.5 border-b border-neutral-800 mb-2">
                       <span className="text-neutral-400 font-bold flex items-center gap-1.5">
-                        <Terminal size={12} className="text-orange-400" /> EMITTED TRANSACTION LOGS
+                        <Terminal size={12} className="text-[#C2410C]" /> EMITTED TRANSACTION LOGS
                       </span>
                       <span className="text-[10px] text-neutral-500">Live RPC Event Stream</span>
                     </div>
                     <div className="space-y-1 max-h-36 overflow-y-auto">
                       {simLogs.map((log, idx) => (
                         <div key={idx} className="text-neutral-300">
-                          <span className="text-orange-400">&gt;</span> {log}
+                          <span className="text-[#C2410C]">&gt;</span> {log}
                         </div>
                       ))}
                     </div>
@@ -1876,10 +1876,10 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
             </div>
 
             {/* Tool 2: Solidity Data Type & Storage Packing Inspector */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                     <Database size={16} /> Simulator 2: Solidity Data Types &amp; Packing Inspector
                   </div>
                   <h3 className="text-xl font-bold text-neutral-900 mt-1">Value Type Specifications &amp; Byte Boundaries</h3>
@@ -1897,7 +1897,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                     onClick={() => setSelectedType(tName)}
                     className={`px-3 py-1.5 rounded-xl border text-xs font-mono transition ${
                       selectedType === tName
-                        ? "bg-orange-50 border-orange-300 text-orange-950 font-bold"
+                        ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold"
                         : "bg-[#fbfaf7] border-[#ece8de] text-neutral-700 hover:bg-white"
                     }`}
                   >
@@ -1934,10 +1934,10 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
             </div>
 
             {/* Tool 3: ETH Denomination & Gas Converter */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                     <Coins size={16} /> Simulator 3: Currency Denominations &amp; Payable Gas Fee Calculator
                   </div>
                   <h3 className="text-xl font-bold text-neutral-900 mt-1">Wei, Gwei &amp; Ether Conversion Engine</h3>
@@ -1955,7 +1955,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                     step="0.01"
                     value={ethAmount}
                     onChange={(e) => setEthAmount(e.target.value)}
-                    className="w-full p-2.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl font-mono text-xs text-neutral-900 focus:outline-none focus:border-orange-500"
+                    className="w-full p-2.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl font-mono text-xs text-neutral-900 focus:outline-none focus:border-[#111111]"
                   />
                 </div>
                 <div>
@@ -1964,7 +1964,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                     type="number"
                     value={calcGasUnits}
                     onChange={(e) => setCalcGasUnits(Number(e.target.value))}
-                    className="w-full p-2.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl font-mono text-xs text-neutral-900 focus:outline-none focus:border-orange-500"
+                    className="w-full p-2.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl font-mono text-xs text-neutral-900 focus:outline-none focus:border-[#111111]"
                   />
                 </div>
                 <div>
@@ -1973,7 +1973,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                     type="number"
                     value={calcGasPriceGwei}
                     onChange={(e) => setCalcGasPriceGwei(Number(e.target.value))}
-                    className="w-full p-2.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl font-mono text-xs text-neutral-900 focus:outline-none focus:border-orange-500"
+                    className="w-full p-2.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl font-mono text-xs text-neutral-900 focus:outline-none focus:border-[#111111]"
                   />
                 </div>
               </div>
@@ -1988,18 +1988,18 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                   <span className="text-neutral-500 block text-[10px]">IN GWEI (10^9)</span>
                   <span className="text-neutral-300 font-bold">{ethConversions.gwei} gwei</span>
                 </div>
-                <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl text-orange-950">
-                  <span className="text-orange-700 block text-[10px] font-sans font-semibold">TOTAL TRANSACTION GAS COST</span>
-                  <span className="text-orange-600 font-bold text-base">{ethConversions.gasFeeEth} ETH (~${ethConversions.gasFeeUsd})</span>
+                <div className="p-3 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl text-[#111111]">
+                  <span className="text-[#C2410C] block text-[10px] font-sans font-semibold">TOTAL TRANSACTION GAS COST</span>
+                  <span className="text-[#C2410C] font-bold text-base">{ethConversions.gasFeeEth} ETH (~${ethConversions.gasFeeUsd})</span>
                 </div>
               </div>
             </div>
 
             {/* Tool 4: Event Log & Topic Inspector */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#ece8de] gap-3">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                     <Hash size={16} /> Simulator 4: Event Signature, Topics &amp; Log Structure
                   </div>
                   <h3 className="text-xl font-bold text-neutral-900 mt-1">EVM Event Logging &amp; Topic Decomposition</h3>
@@ -2017,7 +2017,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                     onClick={() => setSelectedEventIndex(idx)}
                     className={`px-3 py-1.5 rounded-xl border text-xs font-mono transition ${
                       selectedEventIndex === idx
-                        ? "bg-orange-50 border-orange-300 text-orange-950 font-bold"
+                        ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold"
                         : "bg-[#fbfaf7] border-[#ece8de] text-neutral-700 hover:bg-white"
                     }`}
                   >
@@ -2030,7 +2030,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
               <div className="mt-4 p-4 bg-neutral-950 text-neutral-200 rounded-xl font-mono text-xs border border-neutral-800 space-y-2.5">
                 <div>
                   <span className="text-neutral-500">// Canonical Event Signature:</span>
-                  <div className="text-orange-400 font-bold">{EVENT_PRESETS[selectedEventIndex].sig}</div>
+                  <div className="text-[#C2410C] font-bold">{EVENT_PRESETS[selectedEventIndex].sig}</div>
                 </div>
                 <div>
                   <span className="text-neutral-500">// Topic 0 (keccak256 hash of signature):</span>
@@ -2068,10 +2068,10 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
         {activeTab === "labs-code" && (
           <div className="space-y-12">
             {/* 7.22 Project 1: Student Registration Smart Contract */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                     Section 7.22 • Practical Project 1
                   </span>
                   <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -2080,7 +2080,7 @@ cast send <CONTRACT_ADDRESS> "registerStudent(bytes32,string)" \
                 </div>
                 <button
                   onClick={() => copyCode("student-reg-sol", STUDENT_REGISTRY_SOL)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer self-start sm:self-auto"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-[#C2410C] transition cursor-pointer self-start sm:self-auto"
                 >
                   {copiedSnippet === "student-reg-sol" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{copiedSnippet === "student-reg-sol" ? "Copied Contract" : "Copy StudentRegistry.sol"}</span>
@@ -2197,13 +2197,13 @@ contract StudentRegistry {
                 
                 <div className="space-y-3 text-xs">
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
-                    <span className="font-bold text-orange-600 block font-sans">Step 1: Launch Local Anvil Blockchain Node</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">Step 1: Launch Local Anvil Blockchain Node</span>
                     <p className="font-sans text-neutral-600">Spin up an instant local EVM state machine on port 8545 with 10 pre-funded test accounts.</p>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">anvil</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
-                    <span className="font-bold text-orange-600 block font-sans">Step 2: Configure Environment Variables</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">Step 2: Configure Environment Variables</span>
                     <p className="font-sans text-neutral-600">Export private keys for Admin (Account 0) and Alice (Account 1).</p>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">export ADMIN_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
 export ALICE_KEY=0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d
@@ -2211,33 +2211,33 @@ export RPC=http://127.0.0.1:8545</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
-                    <span className="font-bold text-orange-600 block font-sans">Step 3: Deploy StudentRegistry with Forge</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">Step 3: Deploy StudentRegistry with Forge</span>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">forge create src/StudentRegistry.sol:StudentRegistry --private-key $ADMIN_KEY --rpc-url $RPC
 # Export deployed address
 export REGISTRY_ADDR=&lt;DEPLOYED_CONTRACT_ADDRESS&gt;</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
-                    <span className="font-bold text-orange-600 block font-sans">Step 4: Query Initial Registrations Count</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">Step 4: Query Initial Registrations Count</span>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast call $REGISTRY_ADDR "totalRegistrations()(uint256)" --rpc-url $RPC
 # Output: 0</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
-                    <span className="font-bold text-orange-600 block font-sans">Step 5: Alice Registers As a Student</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">Step 5: Alice Registers As a Student</span>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $REGISTRY_ADDR "registerStudent(bytes32,string)" \
   "0x53545544454e5430303100000000000000000000000000000000000000000000" "Alice Smith" \
   --private-key $ALICE_KEY --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
-                    <span className="font-bold text-orange-600 block font-sans">Step 6: Query Alice's Student Record</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">Step 6: Query Alice's Student Record</span>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast call $REGISTRY_ADDR "getStudent(address)((bytes32,string,uint64,uint8))" 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 --rpc-url $RPC
 # Output: (0x5354..., "Alice Smith", 1731..., 1 [Pending])</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
-                    <span className="font-bold text-orange-600 block font-sans">Step 7: Admin Approves Alice's Enrollment</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">Step 7: Admin Approves Alice's Enrollment</span>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $REGISTRY_ADDR "approveStudent(address)" 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 \
   --private-key $ADMIN_KEY --rpc-url $RPC</code>
                   </div>
@@ -2251,7 +2251,7 @@ export REGISTRY_ADDR=&lt;DEPLOYED_CONTRACT_ADDRESS&gt;</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1.5 font-mono">
-                    <span className="font-bold text-orange-600 block font-sans">Step 9: Inspect Emitted Event Logs in Receipt</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">Step 9: Inspect Emitted Event Logs in Receipt</span>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast receipt &lt;TX_HASH&gt; --rpc-url $RPC</code>
                   </div>
                 </div>
@@ -2259,10 +2259,10 @@ export REGISTRY_ADDR=&lt;DEPLOYED_CONTRACT_ADDRESS&gt;</code>
             </section>
 
             {/* 7.23 Project 2: Decentralized Voting System */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                     Section 7.23 • Practical Project 2
                   </span>
                   <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -2271,7 +2271,7 @@ export REGISTRY_ADDR=&lt;DEPLOYED_CONTRACT_ADDRESS&gt;</code>
                 </div>
                 <button
                   onClick={() => copyCode("voting-sol", VOTING_SOL)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-orange-600 transition cursor-pointer self-start sm:self-auto"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#fbfaf7] text-xs font-bold text-neutral-700 hover:text-[#C2410C] transition cursor-pointer self-start sm:self-auto"
                 >
                   {copiedSnippet === "voting-sol" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                   <span>{copiedSnippet === "voting-sol" ? "Copied Contract" : "Copy Voting.sol"}</span>
@@ -2440,30 +2440,30 @@ contract Voting {
                 
                 <div className="space-y-3 text-xs font-mono">
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
-                    <span className="font-bold text-orange-600 block font-sans">1. Deploy Contract</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">1. Deploy Contract</span>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">forge create src/Voting.sol:Voting --private-key $ADMIN_KEY --rpc-url $RPC
 export VOTING_ADDR=&lt;DEPLOYED_ADDRESS&gt;</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
-                    <span className="font-bold text-orange-600 block font-sans">2. Register Candidates</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">2. Register Candidates</span>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $VOTING_ADDR "addCandidate(string)" "Alice" --private-key $ADMIN_KEY --rpc-url $RPC
 cast send $VOTING_ADDR "addCandidate(string)" "Bob" --private-key $ADMIN_KEY --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
-                    <span className="font-bold text-orange-600 block font-sans">3. Authorize Eligible Voters</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">3. Authorize Eligible Voters</span>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $VOTING_ADDR "authorizeVoter(address)" 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 --private-key $ADMIN_KEY --rpc-url $RPC
 cast send $VOTING_ADDR "authorizeVoter(address)" 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC --private-key $ADMIN_KEY --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
-                    <span className="font-bold text-orange-600 block font-sans">4. Start 1-Day Election Window</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">4. Start 1-Day Election Window</span>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $VOTING_ADDR "startVoting(uint256)" 86400 --private-key $ADMIN_KEY --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
-                    <span className="font-bold text-orange-600 block font-sans">5. Voter Alice Casts Ballot for Candidate 1</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">5. Voter Alice Casts Ballot for Candidate 1</span>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $VOTING_ADDR "vote(uint256)" 1 --private-key $ALICE_KEY --rpc-url $RPC</code>
                   </div>
 
@@ -2474,19 +2474,19 @@ cast send $VOTING_ADDR "authorizeVoter(address)" 0x3C44CdDdB6a900fa2b585dd299e03
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
-                    <span className="font-bold text-orange-600 block font-sans">7. Voter Bob Casts Ballot for Candidate 1</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">7. Voter Bob Casts Ballot for Candidate 1</span>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $VOTING_ADDR "vote(uint256)" 1 --private-key $BOB_KEY --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
-                    <span className="font-bold text-orange-600 block font-sans">8. Warp EVM Timestamp Forward 24 Hours</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">8. Warp EVM Timestamp Forward 24 Hours</span>
                     <p className="font-sans text-neutral-600">Simulate time passing on the Anvil local chain using RPC calls.</p>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast rpc evm_increaseTime 86400 --rpc-url $RPC
 cast rpc evm_mine --rpc-url $RPC</code>
                   </div>
 
                   <div className="p-3.5 bg-[#fbfaf7] border border-[#ece8de] rounded-xl space-y-1">
-                    <span className="font-bold text-orange-600 block font-sans">9. Finalize Election</span>
+                    <span className="font-bold text-[#C2410C] block font-sans">9. Finalize Election</span>
                     <code className="bg-[#111111] text-neutral-100 p-2 rounded block">cast send $VOTING_ADDR "endVoting()" --private-key $ADMIN_KEY --rpc-url $RPC</code>
                   </div>
 
@@ -2500,9 +2500,9 @@ cast rpc evm_mine --rpc-url $RPC</code>
             </section>
 
             {/* 7.24 Solidity Testing and Secure Development */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.24 • Automated Testing &amp; Security Auditing
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -2524,7 +2524,7 @@ cast rpc evm_mine --rpc-url $RPC</code>
                     <span className="font-bold font-mono text-xs text-neutral-800">test/StudentRegistry.t.sol</span>
                     <button
                       onClick={() => copyCode("reg-test-sol", STUDENT_REGISTRY_TEST_SOL)}
-                      className="text-xs text-orange-600 hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs text-[#C2410C] hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <Copy size={12} /> Copy Test
                     </button>
@@ -2642,45 +2642,45 @@ contract StudentRegistryTest is Test {
                 <div className="pt-2">
                   <h3 className="text-base font-bold text-neutral-900 mb-2">7.24.6 Smart Contract Security Checklist (10 Tenets)</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl space-y-1">
-                      <span className="font-bold text-orange-950 block">1. Access Control</span>
-                      <p className="text-orange-900">Enforce modifiers or role checks on every state-mutating function.</p>
+                    <div className="p-3 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-1">
+                      <span className="font-bold text-[#111111] block">1. Access Control</span>
+                      <p className="text-[#111111]">Enforce modifiers or role checks on every state-mutating function.</p>
                     </div>
-                    <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl space-y-1">
-                      <span className="font-bold text-orange-950 block">2. Reentrancy Protection</span>
-                      <p className="text-orange-900">Apply Checks-Effects-Interactions and nonReentrant mutex modifiers before external calls.</p>
+                    <div className="p-3 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-1">
+                      <span className="font-bold text-[#111111] block">2. Reentrancy Protection</span>
+                      <p className="text-[#111111]">Apply Checks-Effects-Interactions and nonReentrant mutex modifiers before external calls.</p>
                     </div>
-                    <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl space-y-1">
-                      <span className="font-bold text-orange-950 block">3. Arithmetic Safety</span>
-                      <p className="text-orange-900">Rely on Solidity 0.8+ default checked math; use <code>{"unchecked { ... }"}</code> only when provably safe.</p>
+                    <div className="p-3 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-1">
+                      <span className="font-bold text-[#111111] block">3. Arithmetic Safety</span>
+                      <p className="text-[#111111]">Rely on Solidity 0.8+ default checked math; use <code>{"unchecked { ... }"}</code> only when provably safe.</p>
                     </div>
-                    <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl space-y-1">
-                      <span className="font-bold text-orange-950 block">4. Input Validation</span>
-                      <p className="text-orange-900">Verify all string lengths, non-zero addresses, and valid enum ranges immediately.</p>
+                    <div className="p-3 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-1">
+                      <span className="font-bold text-[#111111] block">4. Input Validation</span>
+                      <p className="text-[#111111]">Verify all string lengths, non-zero addresses, and valid enum ranges immediately.</p>
                     </div>
-                    <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl space-y-1">
-                      <span className="font-bold text-orange-950 block">5. Timestamp Assumptions</span>
-                      <p className="text-orange-900">Assume block.timestamp can drift ±15 seconds; never rely on it for fine-grained randomness.</p>
+                    <div className="p-3 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-1">
+                      <span className="font-bold text-[#111111] block">5. Timestamp Assumptions</span>
+                      <p className="text-[#111111]">Assume block.timestamp can drift ±15 seconds; never rely on it for fine-grained randomness.</p>
                     </div>
-                    <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl space-y-1">
-                      <span className="font-bold text-orange-950 block">6. Denial of Service (DoS)</span>
-                      <p className="text-orange-900">Avoid unbounded array iterations; implement pull-over-push withdrawal patterns.</p>
+                    <div className="p-3 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-1">
+                      <span className="font-bold text-[#111111] block">6. Denial of Service (DoS)</span>
+                      <p className="text-[#111111]">Avoid unbounded array iterations; implement pull-over-push withdrawal patterns.</p>
                     </div>
-                    <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl space-y-1">
-                      <span className="font-bold text-orange-950 block">7. Privacy on Public Ledgers</span>
-                      <p className="text-orange-900">Private state variables are readable by anyone via RPC eth_getStorageAt; never store secrets.</p>
+                    <div className="p-3 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-1">
+                      <span className="font-bold text-[#111111] block">7. Privacy on Public Ledgers</span>
+                      <p className="text-[#111111]">Private state variables are readable by anyone via RPC eth_getStorageAt; never store secrets.</p>
                     </div>
-                    <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl space-y-1">
-                      <span className="font-bold text-orange-950 block">8. External Call Failures</span>
-                      <p className="text-orange-900">Always check the boolean return of low-level <code>{'address.call{value: ...}("")'}</code>.</p>
+                    <div className="p-3 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-1">
+                      <span className="font-bold text-[#111111] block">8. External Call Failures</span>
+                      <p className="text-[#111111]">Always check the boolean return of low-level <code>{'address.call{value: ...}("")'}</code>.</p>
                     </div>
-                    <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl space-y-1">
-                      <span className="font-bold text-orange-950 block">9. Event Completeness</span>
-                      <p className="text-orange-900">Emit events for all key state mutations to enable reliable off-chain monitoring.</p>
+                    <div className="p-3 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-1">
+                      <span className="font-bold text-[#111111] block">9. Event Completeness</span>
+                      <p className="text-[#111111]">Emit events for all key state mutations to enable reliable off-chain monitoring.</p>
                     </div>
-                    <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl space-y-1">
-                      <span className="font-bold text-orange-950 block">10. Pinned Compiler Version</span>
-                      <p className="text-orange-900">Pin solc version (0.8.38) across pragma and foundry.toml to guarantee deterministic bytecode.</p>
+                    <div className="p-3 bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl space-y-1">
+                      <span className="font-bold text-[#111111] block">10. Pinned Compiler Version</span>
+                      <p className="text-[#111111]">Pin solc version (0.8.38) across pragma and foundry.toml to guarantee deterministic bytecode.</p>
                     </div>
                   </div>
                 </div>
@@ -2696,8 +2696,8 @@ contract StudentRegistryTest is Test {
         {activeTab === "quiz" && (
           <div className="space-y-12">
             {/* Header */}
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm">
-              <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+            <div className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                 Section 7.25 • Comprehensive Examination
               </span>
               <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -2712,7 +2712,7 @@ contract StudentRegistryTest is Test {
             <div className="space-y-4">
               <div className="flex items-center justify-between pb-2 border-b border-[#ece8de]">
                 <h3 className="text-lg font-bold text-neutral-900">Part A: Multiple-Choice Questions (10 Questions)</h3>
-                <span className="text-xs font-bold text-orange-600 font-mono">
+                <span className="text-xs font-bold text-[#C2410C] font-mono">
                   Score: {quizScore} / {MCQ_QUESTIONS.length}
                 </span>
               </div>
@@ -2726,7 +2726,7 @@ contract StudentRegistryTest is Test {
                   return (
                     <div key={q.id} className="bg-white border border-[#E5E5E5] rounded-xl p-5 shadow-2xs space-y-3">
                       <div className="flex items-start justify-between gap-3">
-                        <span className="text-xs font-bold text-orange-600 font-mono">Question {idx + 1}</span>
+                        <span className="text-xs font-bold text-[#C2410C] font-mono">Question {idx + 1}</span>
                         {hasAnswered && (
                           <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                             isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
@@ -2801,7 +2801,7 @@ contract StudentRegistryTest is Test {
                         className="w-full p-4 text-left flex items-center justify-between gap-3 hover:bg-[#fbfaf7] transition cursor-pointer"
                       >
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold font-mono text-orange-600">Q{idx + 1}</span>
+                          <span className="text-xs font-bold font-mono text-[#C2410C]">Q{idx + 1}</span>
                           <span className="text-xs font-semibold text-neutral-900">{sq.question}</span>
                         </div>
                         {isOpen ? <ChevronUp size={16} className="text-neutral-500 shrink-0" /> : <ChevronDown size={16} className="text-neutral-500 shrink-0" />}
@@ -2855,9 +2855,9 @@ contract StudentRegistryTest is Test {
             </div>
 
             {/* PART D: 100-Mark University Grading Rubric */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Part D • Examination Rubric
                 </span>
                 <h2 className="text-xl font-bold text-neutral-900 mt-1">
@@ -2879,7 +2879,7 @@ contract StudentRegistryTest is Test {
                     {RUBRIC_ROWS.map((row, idx) => (
                       <tr key={idx}>
                         <td className="p-3 font-bold text-neutral-900 border-r border-[#E5E5E5]">{row.criteria}</td>
-                        <td className="p-3 font-mono font-bold text-orange-600 border-r border-[#E5E5E5]">{row.marks}</td>
+                        <td className="p-3 font-mono font-bold text-[#C2410C] border-r border-[#E5E5E5]">{row.marks}</td>
                         <td className="p-3 text-neutral-600 border-r border-[#E5E5E5]">{row.description}</td>
                         <td className="p-3 font-semibold text-neutral-800">{row.gradingScale}</td>
                       </tr>
@@ -2898,9 +2898,9 @@ contract StudentRegistryTest is Test {
         {activeTab === "capstone-checklist" && (
           <div className="space-y-12">
             {/* Recommended Learning Resources */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#ece8de] pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                   Section 7.26 • Authoritative Literature &amp; Tooling
                 </span>
                 <h2 className="text-2xl font-bold text-neutral-900 mt-1">
@@ -2913,11 +2913,11 @@ contract StudentRegistryTest is Test {
                   href="https://docs.soliditylang.org/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-[#E5E5E5] transition group block"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-orange-600 font-mono">Documentation</span>
-                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-orange-600" />
+                    <span className="text-xs font-bold text-[#C2410C] font-mono">Documentation</span>
+                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-[#C2410C]" />
                   </div>
                   <h3 className="text-sm font-bold text-neutral-900 mt-1">Solidity Official Documentation</h3>
                   <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
@@ -2929,11 +2929,11 @@ contract StudentRegistryTest is Test {
                   href="https://github.com/ethereum/solidity"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-[#E5E5E5] transition group block"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-orange-600 font-mono">Compiler Repository</span>
-                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-orange-600" />
+                    <span className="text-xs font-bold text-[#C2410C] font-mono">Compiler Repository</span>
+                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-[#C2410C]" />
                   </div>
                   <h3 className="text-sm font-bold text-neutral-900 mt-1">Solidity Compiler (solc)</h3>
                   <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
@@ -2945,11 +2945,11 @@ contract StudentRegistryTest is Test {
                   href="https://book.getfoundry.sh/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-[#E5E5E5] transition group block"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-orange-600 font-mono">Framework</span>
-                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-orange-600" />
+                    <span className="text-xs font-bold text-[#C2410C] font-mono">Framework</span>
+                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-[#C2410C]" />
                   </div>
                   <h3 className="text-sm font-bold text-neutral-900 mt-1">Foundry Book</h3>
                   <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
@@ -2961,11 +2961,11 @@ contract StudentRegistryTest is Test {
                   href="https://docs.openzeppelin.com/contracts/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-[#E5E5E5] transition group block"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-orange-600 font-mono">Security Standards</span>
-                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-orange-600" />
+                    <span className="text-xs font-bold text-[#C2410C] font-mono">Security Standards</span>
+                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-[#C2410C]" />
                   </div>
                   <h3 className="text-sm font-bold text-neutral-900 mt-1">OpenZeppelin Contracts</h3>
                   <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
@@ -2977,11 +2977,11 @@ contract StudentRegistryTest is Test {
                   href="https://remix.ethereum.org/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-[#E5E5E5] transition group block"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-orange-600 font-mono">In-Browser IDE</span>
-                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-orange-600" />
+                    <span className="text-xs font-bold text-[#C2410C] font-mono">In-Browser IDE</span>
+                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-[#C2410C]" />
                   </div>
                   <h3 className="text-sm font-bold text-neutral-900 mt-1">Remix IDE</h3>
                   <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
@@ -2993,11 +2993,11 @@ contract StudentRegistryTest is Test {
                   href="https://github.com/ethereumbook/ethereumbook"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-[#E5E5E5] transition group block"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-orange-600 font-mono">Reference Textbook</span>
-                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-orange-600" />
+                    <span className="text-xs font-bold text-[#C2410C] font-mono">Reference Textbook</span>
+                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-[#C2410C]" />
                   </div>
                   <h3 className="text-sm font-bold text-neutral-900 mt-1">Mastering Ethereum (Antonopoulos &amp; Wood)</h3>
                   <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
@@ -3009,11 +3009,11 @@ contract StudentRegistryTest is Test {
                   href="https://consensys.github.io/smart-contract-best-practices/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-orange-300 hover:shadow-xs transition group block md:col-span-2"
+                  className="p-4 rounded-xl border border-[#E5E5E5] bg-[#fbfaf7] hover:border-[#E5E5E5] transition group block md:col-span-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-orange-600 font-mono">Security Guidelines</span>
-                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-orange-600" />
+                    <span className="text-xs font-bold text-[#C2410C] font-mono">Security Guidelines</span>
+                    <ExternalLink size={14} className="text-neutral-400 group-hover:text-[#C2410C]" />
                   </div>
                   <h3 className="text-sm font-bold text-neutral-900 mt-1">ConsenSys Smart Contract Best Practices</h3>
                   <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
@@ -3024,10 +3024,10 @@ contract StudentRegistryTest is Test {
             </section>
 
             {/* 26-Objective Student Mastery Checklist */}
-            <section className="bg-white border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ece8de] pb-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-orange-600 font-mono">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C] font-mono">
                     Module 7 Accreditation Tracker
                   </span>
                   <h2 className="text-xl font-bold text-neutral-900 mt-1">
@@ -3035,12 +3035,12 @@ contract StudentRegistryTest is Test {
                   </h2>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold font-mono text-orange-600">
+                  <span className="text-xs font-bold font-mono text-[#C2410C]">
                     {checklistCompletedCount} of {CHECKLIST_ITEMS.length} Completed
                   </span>
                   <div className="w-24 h-2 bg-[#ece8de] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-orange-600 transition-all duration-300"
+                      className="h-full bg-[#111111] transition-all duration-300"
                       style={{ width: `${(checklistCompletedCount / CHECKLIST_ITEMS.length) * 100}%` }}
                     />
                   </div>
@@ -3056,14 +3056,14 @@ contract StudentRegistryTest is Test {
                       onClick={() => toggleChecklistItem(idx)}
                       className={`p-3.5 rounded-xl border text-left text-xs transition cursor-pointer flex items-center gap-3 ${
                         isChecked
-                          ? "bg-orange-50/70 border-orange-200 text-[#111111] font-medium"
+                          ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-medium"
                           : "bg-[#fbfaf7] border-[#E5E5E5] text-[#555555] hover:bg-[#f0ede6]"
                       }`}
                     >
                       <div
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                           isChecked
-                            ? "bg-[#FF6B2C] border-[#FF6B2C] text-white"
+                            ? "bg-[#111111] border-[#111111] text-white"
                             : "bg-white border-[#D4D4D8] text-transparent"
                         }`}
                       >
@@ -3080,7 +3080,7 @@ contract StudentRegistryTest is Test {
             <div className="pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
               <button
                 onClick={() => navigate("/learning/blockchain/evm-internals")}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-neutral-800 hover:border-orange-300 hover:text-orange-600 transition cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-neutral-800 hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
               >
                 <ArrowLeft size={16} />
                 <span>Previous: 6. Ethereum Virtual Machine (EVM)</span>
@@ -3088,7 +3088,7 @@ contract StudentRegistryTest is Test {
 
               <button
                 onClick={() => navigate("/learning/blockchain/advanced-solidity")}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition cursor-pointer shadow-sm shadow-orange-500/25 active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#27272A] transition cursor-pointer active:scale-95"
               >
                 <span>Next Module: 8. Advanced Solidity &amp; Smart Contract Design</span>
                 <ArrowRight size={16} />

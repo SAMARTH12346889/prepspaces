@@ -33,9 +33,9 @@ export default function MachineLearningEnsembleSections() {
   return (
     <div className="space-y-12">
       {/* SECTION 1: INTRODUCTION TO ENSEMBLE LEARNING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 01
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Core Philosophy</span>
@@ -48,21 +48,21 @@ export default function MachineLearningEnsembleSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">High Bias (Underfitting)</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">High Bias (Underfitting)</span>
             <p className="mt-1 text-xs text-[#555555]">Oversimplified models (e.g. shallow decision stumps) miss underlying data relationships. <strong>Boosting</strong> sequentially reduces bias.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">High Variance (Overfitting)</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">High Variance (Overfitting)</span>
             <p className="mt-1 text-xs text-[#555555]">Overly complex models (e.g. unconstrained deep decision trees) memorize sample noise. <strong>Bagging</strong> aggregates parallel learners to reduce variance.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <span className="text-xs font-mono font-bold text-emerald-700 uppercase">Model Diversity</span>
             <p className="mt-1 text-xs text-[#555555]">Ensembles only succeed when individual models make <em>uncorrelated errors</em>. Identical models provide zero ensemble benefit.</p>
           </div>
         </div>
 
-        <div className="mt-6 p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+        <div className="mt-6 p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
           <div className="text-neutral-400 mb-2"># Mathematical Combination of M Base Models</div>
           <div>Regression (Uniform Average): &nbsp;&nbsp;&nbsp;ŷ = (1/M) Σ ŷᵢ</div>
           <div>Classification (Majority Vote): &nbsp;ŷ = mode(h₁(x), h₂(x), ..., h_M(x))</div>
@@ -71,9 +71,9 @@ export default function MachineLearningEnsembleSections() {
       </section>
 
       {/* SECTION 2: BAGGING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 02
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Parallel Ensembles</span>
@@ -86,12 +86,12 @@ export default function MachineLearningEnsembleSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
             <h3 className="font-bold text-[#111111] font-mono uppercase">2.3 The 63.2% Bootstrap Theorem</h3>
             <p>
               When sampling N observations with replacement from a dataset of size N, the probability of any given row <em>never</em> being selected is:
             </p>
-            <div className="p-2 bg-white rounded-lg border border-[#E5E5E5] font-mono text-orange-700 font-bold text-center">
+            <div className="p-2 bg-white rounded-lg border border-[#E5E5E5] font-mono text-[#C2410C] font-bold text-center">
               P(not selected) = (1 - 1/N)ᴺ &asymp; e⁻¹ &asymp; 0.368 (36.8%)
             </div>
             <p>
@@ -99,7 +99,7 @@ export default function MachineLearningEnsembleSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
             <h3 className="font-bold text-[#111111] font-mono uppercase">2.4 Out-of-Bag (OOB) Evaluation</h3>
             <p>
               Because each tree leaves out ~36.8% of the data during bootstrap sampling, those excluded samples serve as a built-in validation test set for that specific tree.
@@ -110,7 +110,7 @@ export default function MachineLearningEnsembleSections() {
           </div>
         </div>
 
-        <div className="mt-6 p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+        <div className="mt-6 p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
           <code>
             from sklearn.ensemble import BaggingClassifier<br />
             from sklearn.tree import DecisionTreeClassifier<br /><br />
@@ -129,9 +129,9 @@ export default function MachineLearningEnsembleSections() {
       </section>
 
       {/* SECTION 3: RANDOM FOREST */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 03
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Industry Standard</span>
@@ -144,17 +144,17 @@ export default function MachineLearningEnsembleSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
             <h3 className="font-bold text-[#111111] font-mono uppercase">Feature Subsampling Heuristics</h3>
             <p>At each candidate split, the tree considers only a random subset of m features from total p features:</p>
-            <ul className="list-disc list-inside space-y-1 pl-2 font-mono text-orange-700">
+            <ul className="list-disc list-inside space-y-1 pl-2 font-mono text-[#C2410C]">
               <li>Classification: m = &radic;p &nbsp;(e.g. for p=100 features, test m=10)</li>
               <li>Regression: m = p / 3 &nbsp;(e.g. for p=90 features, test m=30)</li>
             </ul>
             <p className="text-[#6B6B6B] mt-2">Forces individual trees to learn secondary and tertiary predictive patterns, dramatically reducing ensemble variance.</p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
             <h3 className="font-bold text-[#111111] font-mono uppercase">Key Hyperparameters to Tune</h3>
             <ul className="space-y-1.5 text-xs">
               <li><code>n_estimators</code>: Number of trees (typically 100&ndash;500; more trees never overfit).</li>
@@ -165,7 +165,7 @@ export default function MachineLearningEnsembleSections() {
           </div>
         </div>
 
-        <div className="mt-6 p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+        <div className="mt-6 p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
           <code>
             from sklearn.ensemble import RandomForestClassifier<br />
             from sklearn.metrics import classification_report<br /><br />
@@ -185,9 +185,9 @@ export default function MachineLearningEnsembleSections() {
       </section>
 
       {/* SECTION 4: EXTRA TREES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 04
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Extremely Randomized</span>
@@ -217,7 +217,7 @@ export default function MachineLearningEnsembleSections() {
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">Split Threshold Selection</td>
                 <td className="p-3">Exhaustively searches for optimal threshold</td>
-                <td className="p-3 font-semibold text-orange-700">Draws random thresholds for candidate features</td>
+                <td className="p-3 font-semibold text-[#C2410C]">Draws random thresholds for candidate features</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">Training Speed</td>
@@ -235,9 +235,9 @@ export default function MachineLearningEnsembleSections() {
       </section>
 
       {/* SECTION 5: FEATURE IMPORTANCE */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 05
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Model Explainability</span>
@@ -246,7 +246,7 @@ export default function MachineLearningEnsembleSections() {
           5. Feature Importance &mdash; Impurity vs. Permutation
         </h2>
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
             <h3 className="font-bold text-[#111111] font-mono uppercase">1. Impurity-Based Importance (MDI)</h3>
             <p>Calculates the sum of weighted Gini/variance reductions across all trees in the forest where a feature is used for splitting.</p>
             <p className="text-rose-800">
@@ -254,7 +254,7 @@ export default function MachineLearningEnsembleSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
             <h3 className="font-bold text-[#111111] font-mono uppercase">2. Permutation Feature Importance</h3>
             <p>Model-agnostic evaluation: randomly shuffles values in a feature column on <em>held-out validation data</em> and measures the drop in metric (e.g. ROC-AUC or R²).</p>
             <p className="text-emerald-800">
@@ -265,9 +265,9 @@ export default function MachineLearningEnsembleSections() {
       </section>
 
       {/* SECTION 6, 7 & 8: BOOSTING FUNDAMENTALS, ADABOOST & GRADIENT BOOSTING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 06 &ndash; 08
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Sequential Boosting</span>
@@ -280,8 +280,8 @@ export default function MachineLearningEnsembleSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <h3 className="text-xs font-bold font-mono text-orange-700 uppercase">AdaBoost (Adaptive Sample Weighting)</h3>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <h3 className="text-xs font-bold font-mono text-[#C2410C] uppercase">AdaBoost (Adaptive Sample Weighting)</h3>
             <ul className="text-xs text-[#555555] space-y-1.5">
               <li><strong>Base Learners:</strong> Decision stumps (trees of depth=1).</li>
               <li><strong>Mechanism:</strong> Increases sample weights for misclassified observations; decreases weights for correct ones.</li>
@@ -290,8 +290,8 @@ export default function MachineLearningEnsembleSections() {
             </ul>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <h3 className="text-xs font-bold font-mono text-orange-700 uppercase">Gradient Tree Boosting (GBDT)</h3>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <h3 className="text-xs font-bold font-mono text-[#C2410C] uppercase">Gradient Tree Boosting (GBDT)</h3>
             <ul className="text-xs text-[#555555] space-y-1.5">
               <li><strong>Base Learners:</strong> Shallow decision trees (depth 2&ndash;6).</li>
               <li><strong>Mechanism:</strong> Fits subsequent trees to <em>pseudo-residuals</em> (negative gradient of loss function -∂L/∂ŷ).</li>
@@ -303,9 +303,9 @@ export default function MachineLearningEnsembleSections() {
       </section>
 
       {/* SECTION 9: XGBOOST */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 09
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Extreme Gradient Boosting</span>
@@ -318,24 +318,24 @@ export default function MachineLearningEnsembleSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">1. Regularized Objective</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">1. Regularized Objective</span>
             <p className="mt-1 text-xs text-[#555555] font-mono">Obj = L + &gamma;T + (1/2)&lambda;Σwⱼ² + &alpha;Σ|wⱼ|</p>
             <p className="mt-1 text-[11px] text-[#6B6B6B]">Penalizes tree leaf counts T and shrinks leaf weights w with L1 (&alpha;) and L2 (&lambda;).</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">2. Second-Order Taylor</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">2. Second-Order Taylor</span>
             <p className="mt-1 text-xs text-[#555555] font-mono">gᵢ = ∂L/∂ŷ, &nbsp; hᵢ = ∂²L/∂ŷ²</p>
             <p className="mt-1 text-[11px] text-[#6B6B6B]">Uses curvature (Hessian hᵢ) alongside first-order gradients for fast, exact optimal leaf weight estimation.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">3. Sparsity Awareness</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">3. Sparsity Awareness</span>
             <p className="mt-1 text-xs text-[#555555] font-mono">Default Direction Routing</p>
             <p className="mt-1 text-[11px] text-[#6B6B6B]">Automatically learns the best direction (left vs right branch) for missing values during node splits.</p>
           </div>
         </div>
 
-        <div className="mt-6 p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+        <div className="mt-6 p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
           <code>
             from xgboost import XGBClassifier<br /><br />
             xgb = XGBClassifier(<br />
@@ -356,9 +356,9 @@ export default function MachineLearningEnsembleSections() {
       </section>
 
       {/* SECTION 10: LIGHTGBM */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Histogram Boosting</span>
@@ -371,29 +371,29 @@ export default function MachineLearningEnsembleSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="font-bold font-mono text-orange-700 uppercase">1. Histogram Binning</span>
+          <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="font-bold font-mono text-[#C2410C] uppercase">1. Histogram Binning</span>
             <p className="mt-1 text-[#555555]">Discretizes continuous float features into 256 discrete bins, reducing memory 8x and accelerating split evaluations.</p>
           </div>
-          <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="font-bold font-mono text-orange-700 uppercase">2. Leaf-Wise Growth</span>
+          <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="font-bold font-mono text-[#C2410C] uppercase">2. Leaf-Wise Growth</span>
             <p className="mt-1 text-[#555555]">Grows the leaf providing the maximum loss reduction rather than growing level-by-level, yielding faster convergence.</p>
           </div>
-          <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="font-bold font-mono text-orange-700 uppercase">3. GOSS</span>
+          <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="font-bold font-mono text-[#C2410C] uppercase">3. GOSS</span>
             <p className="mt-1 text-[#555555]">Gradient-based One-Side Sampling: keeps samples with large gradients and subsamples small-gradient rows.</p>
           </div>
-          <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
-            <span className="font-bold font-mono text-orange-700 uppercase">4. EFB</span>
+          <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <span className="font-bold font-mono text-[#C2410C] uppercase">4. EFB</span>
             <p className="mt-1 text-[#555555]">Exclusive Feature Bundling: merges mutually exclusive sparse columns (e.g. one-hot indicators) into dense features.</p>
           </div>
         </div>
       </section>
 
       {/* SECTION 11: CATBOOST */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Categorical Boosting</span>
@@ -406,11 +406,11 @@ export default function MachineLearningEnsembleSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm text-[#555555]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm text-[#555555]">
             <h3 className="font-bold text-[#111111] font-mono uppercase">Ordered Target Statistics</h3>
             <p>Converts high-cardinality categories (e.g. City, ZIP) into target statistics without target leakage by computing historical averages over randomized permutations.</p>
           </div>
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm text-[#555555]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs sm:text-sm text-[#555555]">
             <h3 className="font-bold text-[#111111] font-mono uppercase">Ordered Boosting</h3>
             <p>Solves prediction shift: standard GBDT uses the same data to calculate gradients and fit trees; CatBoost uses permutations to keep gradient calculations unbiased.</p>
           </div>
@@ -418,9 +418,9 @@ export default function MachineLearningEnsembleSections() {
       </section>
 
       {/* SECTION 12 & 13: VOTING & STACKING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 12 &amp; 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Meta-Ensembles</span>
@@ -429,8 +429,8 @@ export default function MachineLearningEnsembleSections() {
           12 &amp; 13. Voting Classifiers, Stacking &amp; Out-of-Fold (OOF) Predictions
         </h2>
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <h3 className="text-xs font-bold font-mono text-orange-700 uppercase">Voting Classifiers (Hard vs. Soft)</h3>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <h3 className="text-xs font-bold font-mono text-[#C2410C] uppercase">Voting Classifiers (Hard vs. Soft)</h3>
             <ul className="text-xs text-[#555555] space-y-1.5">
               <li><strong>Hard Voting:</strong> Selects majority class across independent base models.</li>
               <li><strong>Soft Voting:</strong> Averages predicted probability vectors (requires calibrated models; generally superior).</li>
@@ -438,8 +438,8 @@ export default function MachineLearningEnsembleSections() {
             </ul>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <h3 className="text-xs font-bold font-mono text-orange-700 uppercase">Stacking (Stacked Generalization)</h3>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <h3 className="text-xs font-bold font-mono text-[#C2410C] uppercase">Stacking (Stacked Generalization)</h3>
             <ul className="text-xs text-[#555555] space-y-1.5">
               <li><strong>Level 0 Base Models:</strong> Multiple diverse models (e.g. Random Forest, LightGBM, Logistic Regression).</li>
               <li><strong>Level 1 Meta-Learner:</strong> A second-stage model (e.g. Logistic Regression) trained to combine base model predictions.</li>
@@ -448,7 +448,7 @@ export default function MachineLearningEnsembleSections() {
           </div>
         </div>
 
-        <div className="mt-6 p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+        <div className="mt-6 p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
           <code>
             from sklearn.ensemble import StackingClassifier, RandomForestClassifier, GradientBoostingClassifier<br />
             from sklearn.linear_model import LogisticRegression<br />
@@ -469,9 +469,9 @@ export default function MachineLearningEnsembleSections() {
       </section>
 
       {/* SECTION 14: MASTER COMPARISON */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Master Comparison</span>
@@ -527,21 +527,21 @@ export default function MachineLearningEnsembleSections() {
                 <td className="p-3">Structured datasets</td>
               </tr>
               <tr>
-                <td className="p-3 font-bold text-orange-700">XGBoost</td>
+                <td className="p-3 font-bold text-[#C2410C]">XGBoost</td>
                 <td className="p-3">Second-Order GBDT</td>
                 <td className="p-3">Sequential + Parallel splits</td>
                 <td className="p-3">L1/L2 regularization; missing value routing</td>
                 <td className="p-3">Tabular competitions &amp; production</td>
               </tr>
               <tr>
-                <td className="p-3 font-bold text-orange-700">LightGBM</td>
+                <td className="p-3 font-bold text-[#C2410C]">LightGBM</td>
                 <td className="p-3">Histogram-Based GBDT</td>
                 <td className="p-3">Sequential + Fast bins</td>
                 <td className="p-3">Blazing fast; leaf-wise; low RAM footprint</td>
                 <td className="p-3">Large tabular datasets (&gt;100k rows)</td>
               </tr>
               <tr>
-                <td className="p-3 font-bold text-orange-700">CatBoost</td>
+                <td className="p-3 font-bold text-[#C2410C]">CatBoost</td>
                 <td className="p-3">Categorical GBDT</td>
                 <td className="p-3">Sequential + Permutations</td>
                 <td className="p-3">Native categorical target statistics</td>
@@ -560,9 +560,9 @@ export default function MachineLearningEnsembleSections() {
       </section>
 
       {/* SECTION 15 & 16: PRACTICAL WORKFLOW & PITFALLS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 15 &amp; 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Practical Engineering</span>
@@ -571,14 +571,14 @@ export default function MachineLearningEnsembleSections() {
           15 &amp; 16. Practical Implementation &amp; Critical Pitfalls
         </h2>
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-950 space-y-2">
+          <div className="p-5 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-950 space-y-2">
             <h3 className="font-bold font-mono uppercase">Common Ensemble Traps</h3>
             <p><strong>1. In-Sample Stacking Leakage:</strong> Training meta-learners on in-sample base predictions causes massive overfitting. Always use Out-of-Fold (OOF) cross-validation.</p>
             <p><strong>2. Noisy Data in Boosting:</strong> AdaBoost and Gradient Boosting relentlessly chase outliers, overfitting corrupt labels. Use Huber loss or Random Forest on noisy data.</p>
             <p><strong>3. Cardinality Bias in Feature Importance:</strong> Never rely exclusively on MDI (Gini importance); corroborate with Permutation Feature Importance.</p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 space-y-2">
+          <div className="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 space-y-2">
             <h3 className="font-bold font-mono uppercase">Production Engineering Guidelines</h3>
             <p><strong>1. Small/Medium Tabular:</strong> Start with Random Forest for a robust, zero-configuration benchmark.</p>
             <p><strong>2. Large Tabular (&gt;100K Rows):</strong> Use LightGBM with histogram binning and early stopping.</p>
@@ -589,9 +589,9 @@ export default function MachineLearningEnsembleSections() {
       </section>
 
       {/* SECTION 18 & 19: INTERVIEW PREP & FINAL ROADMAP */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 18 &ndash; 20
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Assessment &amp; Roadmap</span>
@@ -606,14 +606,14 @@ export default function MachineLearningEnsembleSections() {
             { q: "How do XGBoost, LightGBM, and CatBoost fundamentally differ?", a: "XGBoost uses exact or approximate second-order Taylor gradients with L1/L2 leaf regularization. LightGBM uses histogram binning, leaf-wise growth, GOSS, and EFB for blazing speed. CatBoost uses ordered target statistics and ordered boosting over permutations to natively model categorical features without leakage." },
             { q: "Why are Out-of-Fold (OOF) predictions mandatory in Stacking?", a: "If meta-features are generated using training data that base models have already seen, base models will output overly optimistic predictions. The meta-learner will overfit to this in-sample certainty, causing generalization failure on genuine test data." },
           ].map((item, idx) => (
-            <div key={idx} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm">
+            <div key={idx} className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm">
               <div className="font-bold text-[#111111] font-mono">Q: {item.q}</div>
               <div className="text-[#555555] mt-1 leading-relaxed"><strong>A:</strong> {item.a}</div>
             </div>
           ))}
         </div>
 
-        <div className="mt-6 p-4 rounded-2xl bg-orange-50 border border-orange-200 text-xs sm:text-sm text-orange-950 font-medium">
+        <div className="mt-6 p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] font-medium">
           Ready for live practice? Switch to the <strong>Interactive Workbenches &amp; Assessment</strong> tab above to launch the Bagging vs Boosting Simulator, the Random Forest Hyperparameter Lab, the Modern Gradient Boosting Comparator, and the 10-Question Knowledge Exam!
         </div>
       </section>

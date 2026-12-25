@@ -31,9 +31,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
   return (
     <div className="space-y-12">
       {/* SECTION 1: INTRODUCTION TO INSTANCE-BASED LEARNING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 01
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Foundational Paradigms</span>
@@ -46,9 +46,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]/80">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]/80">
             <h3 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
-              <CompassIcon size={16} className="text-orange-600" />
+              <CompassIcon size={16} className="text-[#C2410C]" />
               Instance-Based Learning (Lazy Learning)
             </h3>
             <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
@@ -57,7 +57,7 @@ export default function MachineLearningKNNNaiveBayesSections() {
             </p>
           </div>
 
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]/80">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]/80">
             <h3 className="font-bold text-[#111111] text-sm mb-2 flex items-center gap-2">
               <Cpu size={16} className="text-emerald-600" />
               Model-Based Learning (Eager Learning)
@@ -106,9 +106,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
       </section>
 
       {/* SECTION 2 & 3: KNN & DISTANCE METRICS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 02 &amp; 03
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Algorithm Architecture &amp; Similarity</span>
@@ -121,25 +121,25 @@ export default function MachineLearningKNNNaiveBayesSections() {
         </p>
 
         {/* 7-Step Workflow */}
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-6 text-neutral-100 font-mono text-xs">
-          <div className="text-orange-400 font-bold mb-3 uppercase tracking-wider text-[11px]">
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-6 text-neutral-100 font-mono text-xs">
+          <div className="text-[#C2410C] font-bold mb-3 uppercase tracking-wider text-[11px]">
             # KNN 7-Step Operational Pipeline
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-neutral-300">
             <div className="bg-[#262626]/80 p-3 rounded-xl border border-[#3F3F46]">
-              <span className="text-orange-400 font-bold block mb-1">1. Scale Features</span>
+              <span className="text-[#C2410C] font-bold block mb-1">1. Scale Features</span>
               Mandatory standardization (&mu;=0, &sigma;=1)
             </div>
             <div className="bg-[#262626]/80 p-3 rounded-xl border border-[#3F3F46]">
-              <span className="text-orange-400 font-bold block mb-1">2. Compute Distance</span>
+              <span className="text-[#C2410C] font-bold block mb-1">2. Compute Distance</span>
               Compute metric d(x<sub>q</sub>, x<sub>i</sub>) across all N
             </div>
             <div className="bg-[#262626]/80 p-3 rounded-xl border border-[#3F3F46]">
-              <span className="text-orange-400 font-bold block mb-1">3. Extract Top K</span>
+              <span className="text-[#C2410C] font-bold block mb-1">3. Extract Top K</span>
               Sort and isolate the K smallest distances
             </div>
             <div className="bg-[#262626]/80 p-3 rounded-xl border border-[#3F3F46]">
-              <span className="text-orange-400 font-bold block mb-1">4. Aggregate Target</span>
+              <span className="text-[#C2410C] font-bold block mb-1">4. Aggregate Target</span>
               Vote mode (class) or average (regression)
             </div>
           </div>
@@ -147,9 +147,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
       </section>
 
       {/* SECTION 4, 5 & 6: EUCLIDEAN, MANHATTAN, MINKOWSKI */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 04 &ndash; 06
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Distance Formulations</span>
@@ -162,7 +162,7 @@ export default function MachineLearningKNNNaiveBayesSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
             <span className="text-neutral-400 uppercase block mb-1">Manhattan (L1 / p = 1)</span>
             <span className="text-sm font-bold text-[#111111] font-sans block mb-2">d(x, z) = &Sigma; |xᵢ - zᵢ|</span>
             <p className="text-[#555555] font-sans text-[11px] leading-relaxed">
@@ -170,15 +170,15 @@ export default function MachineLearningKNNNaiveBayesSections() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-orange-50/60 border border-orange-200 font-mono text-xs">
-            <span className="text-orange-700 uppercase block mb-1">Euclidean (L2 / p = 2)</span>
-            <span className="text-sm font-bold text-orange-950 font-sans block mb-2">d(x, z) = &radic;(&Sigma; (xᵢ - zᵢ)&sup2;)</span>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] font-mono text-xs">
+            <span className="text-[#C2410C] uppercase block mb-1">Euclidean (L2 / p = 2)</span>
+            <span className="text-sm font-bold text-[#111111] font-sans block mb-2">d(x, z) = &radic;(&Sigma; (xᵢ - zᵢ)&sup2;)</span>
             <p className="text-[#555555] font-sans text-[11px] leading-relaxed">
               Standard straight-line geometric distance. Heavily penalizes large coordinate discrepancies due to squaring.
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs">
             <span className="text-neutral-400 uppercase block mb-1">Minkowski (Generalized L_p)</span>
             <span className="text-sm font-bold text-[#111111] font-sans block mb-2">d(x, z) = (&Sigma; |xᵢ - zᵢ|ᵖ)<sup>1/p</sup></span>
             <p className="text-[#555555] font-sans text-[11px] leading-relaxed">
@@ -188,7 +188,7 @@ export default function MachineLearningKNNNaiveBayesSections() {
         </div>
 
         {/* Worked Numerical Example */}
-        <div className="mt-6 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
+        <div className="mt-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm text-[#555555] space-y-2">
           <h4 className="font-bold text-[#111111]">Concrete Calculation: A = (2, 3), B = (5, 7)</h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs text-[#111111]">
             <div className="bg-white p-3 rounded-lg border border-[#E5E5E5]">
@@ -204,9 +204,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
       </section>
 
       {/* SECTION 7: CHOOSING THE OPTIMAL K */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 07
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Hyperparameter Tuning</span>
@@ -257,9 +257,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
       </section>
 
       {/* SECTION 8 & 9: CLASSIFICATION VS REGRESSION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 08 &amp; 09
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Supervised Tasks</span>
@@ -272,17 +272,17 @@ export default function MachineLearningKNNNaiveBayesSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <h3 className="font-bold text-[#111111] text-sm mb-1">KNN Classification (KNeighborsClassifier)</h3>
-            <span className="font-mono text-orange-700 text-xs block mb-2">Majority or Distance-Weighted Voting</span>
+            <span className="font-mono text-[#C2410C] text-xs block mb-2">Majority or Distance-Weighted Voting</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Under uniform voting, class prediction is the statistical mode: <code>&ycirc; = mode(y₁, ..., yₖ)</code>. Under distance-weighting, each neighbor receives weight <code>wᵢ = 1 / dᵢ</code>, scaling class evidence by spatial proximity.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <h3 className="font-bold text-[#111111] text-sm mb-1">KNN Regression (KNeighborsRegressor)</h3>
-            <span className="font-mono text-orange-700 text-xs block mb-2">Arithmetic Mean or Weighted Average</span>
+            <span className="font-mono text-[#C2410C] text-xs block mb-2">Arithmetic Mean or Weighted Average</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Continuous prediction is the mean of neighbor targets: <code>&ycirc; = (1/K) &Sigma; yᵢ</code>. With distance weighting, closer points carry greater influence: <code>&ycirc; = &Sigma;(wᵢ yᵢ) / &Sigma; wᵢ</code>.
             </p>
@@ -291,9 +291,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
       </section>
 
       {/* SECTION 10: CURSE OF DIMENSIONALITY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">High-Dimensional Bottleneck</span>
@@ -306,7 +306,7 @@ export default function MachineLearningKNNNaiveBayesSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-rose-50/50 border border-rose-200">
+          <div className="p-5 rounded-xl bg-rose-50/50 border border-rose-200">
             <h3 className="font-bold text-rose-950 text-sm mb-2 flex items-center gap-2">
               <AlertTriangle size={16} className="text-rose-600" />
               Distance Concentration Effect
@@ -320,7 +320,7 @@ export default function MachineLearningKNNNaiveBayesSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-200">
+          <div className="p-5 rounded-xl bg-emerald-50/50 border border-emerald-200">
             <h3 className="font-bold text-emerald-950 text-sm mb-2 flex items-center gap-2">
               <CheckCircle2 size={16} className="text-emerald-600" />
               Engineering Mitigations
@@ -335,9 +335,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
       </section>
 
       {/* SECTION 11 & 12: BAYES THEOREM & NAIVE BAYES ASSUMPTION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 11 &amp; 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Probabilistic Foundations</span>
@@ -356,9 +356,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
             <span className="font-bold text-[#111111] text-sm font-sans block mt-1">Class Frequency</span>
             <p className="text-[#555555] font-sans text-[11px] mt-1">Base probability of class before observing any evidence.</p>
           </div>
-          <div className="p-3.5 rounded-xl bg-orange-50/60 border border-orange-200">
-            <span className="text-orange-700 uppercase text-[10px] block">Likelihood: P(X | C)</span>
-            <span className="font-bold text-orange-950 text-sm font-sans block mt-1">Feature Generator</span>
+          <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <span className="text-[#C2410C] uppercase text-[10px] block">Likelihood: P(X | C)</span>
+            <span className="font-bold text-[#111111] text-sm font-sans block mt-1">Feature Generator</span>
             <p className="text-[#555555] font-sans text-[11px] mt-1">Probability of observing features X given that class C is true.</p>
           </div>
           <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
@@ -386,9 +386,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
       </section>
 
       {/* SECTION 13, 14, 15 & 16: GAUSSIAN, MULTINOMIAL, BERNOULLI */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 13 &ndash; 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Naive Bayes Distribution Families</span>
@@ -401,9 +401,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <h3 className="font-bold text-[#111111] text-sm mb-1">1. GaussianNB</h3>
-            <span className="font-mono text-orange-700 text-xs block mb-2">Continuous Gaussian Measurements</span>
+            <span className="font-mono text-[#C2410C] text-xs block mb-2">Continuous Gaussian Measurements</span>
             <p className="text-xs text-[#555555] leading-relaxed mb-3">
               Assumes continuous features follow a normal bell curve conditionally within each class, parameterized by mean (&mu;) and variance (&sigma;&sup2;).
             </p>
@@ -412,9 +412,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <h3 className="font-bold text-[#111111] text-sm mb-1">2. MultinomialNB</h3>
-            <span className="font-mono text-orange-700 text-xs block mb-2">Discrete Word Counts &amp; Frequencies</span>
+            <span className="font-mono text-[#C2410C] text-xs block mb-2">Discrete Word Counts &amp; Frequencies</span>
             <p className="text-xs text-[#555555] leading-relaxed mb-3">
               Models non-negative integer frequency vectors (CountVectorizer / TF-IDF). Incorporates <strong>Laplace smoothing (&alpha;=1)</strong> to prevent zero likelihoods.
             </p>
@@ -423,9 +423,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
             <h3 className="font-bold text-[#111111] text-sm mb-1">3. BernoulliNB</h3>
-            <span className="font-mono text-orange-700 text-xs block mb-2">Binary Word Presence / Absence &#123;0, 1&#125;</span>
+            <span className="font-mono text-[#C2410C] text-xs block mb-2">Binary Word Presence / Absence &#123;0, 1&#125;</span>
             <p className="text-xs text-[#555555] leading-relaxed mb-3">
               Models whether a word occurs or not. Crucially, explicitly penalizes the absence of a feature as well as its presence.
             </p>
@@ -437,9 +437,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
       </section>
 
       {/* SECTION 18: KNN SEARCH ALGORITHMS (KD-TREE & BALL TREE) */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Search Indexing</span>
@@ -486,9 +486,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
       </section>
 
       {/* SECTION 25: INTERVIEW PREPARATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 25
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Technical Interview Q&amp;A</span>
@@ -527,7 +527,7 @@ export default function MachineLearningKNNNaiveBayesSections() {
               a: "MultinomialNB models term frequencies (how many times word w appears in the document). BernoulliNB models binary indicators {0, 1} (whether word w appears at all) and explicitly multiplies the probability of absent words (1 - p_i) into the likelihood.",
             },
           ].map((item, idx) => (
-            <div key={idx} className="p-4 sm:p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+            <div key={idx} className="p-4 sm:p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
               <h3 className="font-bold text-[#111111] text-sm mb-2">{item.q}</h3>
               <p className="text-xs sm:text-sm text-[#555555] leading-relaxed font-sans">{item.a}</p>
             </div>
@@ -536,9 +536,9 @@ export default function MachineLearningKNNNaiveBayesSections() {
       </section>
 
       {/* SECTION 26: MASTERY CHECKLIST */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 26
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Core Competency Audit</span>

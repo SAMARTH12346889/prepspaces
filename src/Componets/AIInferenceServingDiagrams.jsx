@@ -119,7 +119,7 @@ export function KvCacheMemoryCalculator() {
                 onClick={() => setAttentionType(type.id)}
                 className={`flex-1 py-1 rounded text-[10px] font-mono font-bold transition-all ${
                   attentionType === type.id
-                    ? "bg-[#C2410C] text-white"
+                    ? "bg-[#111111] text-white"
                     : "bg-[#262626] text-neutral-400 hover:text-white"
                 }`}
               >

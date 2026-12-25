@@ -56,13 +56,13 @@ export default function MachineLearningFinalCapstoneSections() {
   return (
     <div className="space-y-10 text-[#111111]">
       {/* SECTION 1: END-TO-END PROJECT PLANNING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
         <div className="flex items-center gap-3 mb-4">
-          <div className="p-2.5 rounded-xl bg-orange-100 text-orange-700 font-bold text-sm">
+          <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#555555] font-bold text-sm">
             01
           </div>
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
               Part 1 &bull; End-to-End Capstone
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
@@ -88,8 +88,8 @@ export default function MachineLearningFinalCapstoneSections() {
             { step: "8", title: "Pipeline & Serialization", desc: "Encapsulate transformers into Scikit-learn Pipeline and serialize with joblib and schema checks." },
             { step: "9", title: "Deployment & Documentation", desc: "Define REST API schemas, error handling, Docker readiness, README documentation, and monitoring." },
           ].map((item) => (
-            <div key={item.step} className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] flex gap-3">
-              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-orange-600 text-white font-black text-xs flex items-center justify-center">
+            <div key={item.step} className="p-4 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#111111] text-white font-black text-xs flex items-center justify-center">
                 {item.step}
               </span>
               <div>
@@ -100,19 +100,19 @@ export default function MachineLearningFinalCapstoneSections() {
           ))}
         </div>
 
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm">
+        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm">
           <strong>The Running Example:</strong> Throughout this capstone, we follow a national telecommunications company predicting customer subscription churn. The goal is to accurately detect high-risk accounts 30 days prior to renewal so proactive retention campaigns can intervene.
         </div>
       </section>
 
       {/* SECTION 2 & 3: FORMULATION & DATASET RESEARCH */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-orange-100 text-orange-700 font-bold text-sm">
+          <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#555555] font-bold text-sm">
             02 &amp; 03
           </div>
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
               Formulation &amp; Data Sourcing
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
@@ -122,9 +122,9 @@ export default function MachineLearningFinalCapstoneSections() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-5 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-3">
             <h3 className="font-bold text-sm sm:text-base text-[#111111] flex items-center gap-2">
-              <Target size={18} className="text-orange-600" />
+              <Target size={18} className="text-[#C2410C]" />
               Problem Formulation Matrix
             </h3>
             <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
@@ -138,9 +138,9 @@ export default function MachineLearningFinalCapstoneSections() {
             </ul>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-3">
             <h3 className="font-bold text-sm sm:text-base text-[#111111] flex items-center gap-2">
-              <Search size={18} className="text-orange-600" />
+              <Search size={18} className="text-[#C2410C]" />
               The 7 Dataset Evaluation Criteria
             </h3>
             <div className="grid grid-cols-2 gap-2 text-xs text-[#555555]">
@@ -168,13 +168,13 @@ export default function MachineLearningFinalCapstoneSections() {
       </section>
 
       {/* SECTION 4, 5 & 6: PREPROCESSING, EDA & FEATURE ENGINEERING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-orange-100 text-orange-700 font-bold text-sm">
+          <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#555555] font-bold text-sm">
             04 &ndash; 06
           </div>
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
               Data Foundations
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
@@ -183,7 +183,7 @@ export default function MachineLearningFinalCapstoneSections() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-3">
+        <div className="p-4 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-3">
           <h3 className="font-bold text-sm text-[#111111]">1. Preprocessing Strategy &amp; Stratification</h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
             Raw datasets often contain subtle format bugs. For instance, in the standard Telco churn dataset, <code>TotalCharges</code> contains 11 whitespace strings for new customers (tenure = 0), causing silent object-dtype conversions. These must be coerced to numeric and imputed with 0.0 or median.
@@ -202,9 +202,9 @@ X_train, X_test, y_train, y_test = train_test_split(
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-xs sm:text-sm text-[#111111] flex items-center gap-2">
-              <BarChart2 size={16} className="text-orange-600" />
+              <BarChart2 size={16} className="text-[#C2410C]" />
               Key EDA Findings
             </h4>
             <ul className="text-xs space-y-1.5 text-[#555555] list-disc list-inside">
@@ -215,9 +215,9 @@ X_train, X_test, y_train, y_test = train_test_split(
             </ul>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-xs sm:text-sm text-[#111111] flex items-center gap-2">
-              <Zap size={16} className="text-orange-600" />
+              <Zap size={16} className="text-[#C2410C]" />
               High-Impact Engineered Features
             </h4>
             <div className="space-y-2 text-xs text-[#555555]">
@@ -239,13 +239,13 @@ X_train, X_test, y_train, y_test = train_test_split(
       </section>
 
       {/* SECTION 7, 8, 9 & 10: ALGORITHM SELECTION, CV & HPO */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-orange-100 text-orange-700 font-bold text-sm">
+          <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#555555] font-bold text-sm">
             07 &ndash; 10
           </div>
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
               Modeling &amp; Tuning
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
@@ -288,12 +288,12 @@ X_train, X_test, y_train, y_test = train_test_split(
                 <td className="p-3 text-emerald-700 font-bold">Excellent (Bagging)</td>
                 <td className="p-3 font-mono">0.852</td>
               </tr>
-              <tr className="hover:bg-[#FAFAFA] bg-orange-50/50">
-                <td className="p-3 font-bold text-orange-900">XGBoost / LightGBM (Champion)</td>
+              <tr className="hover:bg-[#FAFAFA] bg-[#F4F4F5]">
+                <td className="p-3 font-bold text-[#111111]">XGBoost / LightGBM (Champion)</td>
                 <td className="p-3 text-amber-700 font-bold">Medium (Fast TreeSHAP)</td>
                 <td className="p-3 font-mono">~ 0.3s</td>
                 <td className="p-3 text-emerald-700 font-bold">State of the Art</td>
-                <td className="p-3 font-mono font-bold text-orange-700">0.864</td>
+                <td className="p-3 font-mono font-bold text-[#C2410C]">0.864</td>
               </tr>
             </tbody>
           </table>
@@ -301,7 +301,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 
         {/* Cross-Validation & Optimization Code */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-xs sm:text-sm text-[#111111]">Stratified 5-Fold Cross-Validation</h4>
             <p className="text-xs text-[#555555] leading-relaxed">
               Standard $K$-Fold cross-validation splits data into 5 folds where each serves as validation once. With Stratified $K$-Fold, the ratio of churners to non-churners is guaranteed equal across all 5 folds:
@@ -311,7 +311,7 @@ X_train, X_test, y_train, y_test = train_test_split(
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-xs sm:text-sm text-[#111111]">Hyperparameter Optimization (RandomizedSearch)</h4>
             <pre className="p-2.5 rounded-xl bg-[#111111] text-neutral-200 text-[11px] font-mono overflow-x-auto">
 {`from sklearn.model_selection import RandomizedSearchCV
@@ -331,13 +331,13 @@ search.fit(X_train, y_train)`}
       </section>
 
       {/* SECTION 11, 12 & 13: EVALUATION, SHAP & ERROR ANALYSIS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-orange-100 text-orange-700 font-bold text-sm">
+          <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#555555] font-bold text-sm">
             11 &ndash; 13
           </div>
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
               Validation &amp; Diagnostics
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
@@ -347,7 +347,7 @@ search.fit(X_train, y_train)`}
         </div>
 
         {/* Business Economics of Metric Choice */}
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2 text-xs sm:text-sm text-amber-900">
+        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2 text-xs sm:text-sm text-amber-900">
           <h4 className="font-bold flex items-center gap-2">
             <DollarSign size={16} />
             Why Cost-Sensitive Recall Trumps Raw Accuracy
@@ -359,9 +359,9 @@ search.fit(X_train, y_train)`}
 
         {/* SHAP & Error Analysis */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-xs sm:text-sm text-[#111111] flex items-center gap-2">
-              <Brain size={16} className="text-orange-600" />
+              <Brain size={16} className="text-[#C2410C]" />
               SHAP Waterfall Attribution
             </h4>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -375,9 +375,9 @@ search.fit(X_train, y_train)`}
             </ul>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-xs sm:text-sm text-[#111111] flex items-center gap-2">
-              <AlertTriangle size={16} className="text-orange-600" />
+              <AlertTriangle size={16} className="text-[#C2410C]" />
               Systematic Error Analysis Checklist
             </h4>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -393,13 +393,13 @@ search.fit(X_train, y_train)`}
       </section>
 
       {/* SECTION 14 & 15: COMPLETE PIPELINE & SERIALIZATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-orange-100 text-orange-700 font-bold text-sm">
+          <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#555555] font-bold text-sm">
             14 &amp; 15
           </div>
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
               Production Engineering
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
@@ -412,7 +412,7 @@ search.fit(X_train, y_train)`}
           In production, models must never depend on manual preprocessing scripts executed outside the estimator. We encapsulate numeric imputation, scaling, categorical one-hot encoding, and the final gradient booster into a single serialized Scikit-learn Pipeline object.
         </p>
 
-        <pre className="p-4 rounded-2xl bg-[#111111] text-neutral-200 text-xs font-mono overflow-x-auto leading-relaxed">
+        <pre className="p-4 rounded-xl bg-[#111111] text-neutral-200 text-xs font-mono overflow-x-auto leading-relaxed">
 {`from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -450,7 +450,7 @@ full_pipeline.fit(X_train, y_train)
 joblib.dump(full_pipeline, "churn_pipeline_v1.0.joblib")`}
         </pre>
 
-        <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-xs sm:text-sm flex items-start gap-3">
+        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs sm:text-sm flex items-start gap-3">
           <ShieldAlert size={20} className="text-red-600 flex-shrink-0 mt-0.5" />
           <div>
             <strong>Serialization Security Advisory:</strong> Never load untrusted <code>.pickle</code> or <code>.joblib</code> files from external or unauthenticated sources. Python unpickling executes arbitrary bytecode via the object&apos;s <code>__reduce__</code> method. In production architectures, sign model artifacts cryptographically with SHA-256 and store them in secure internal object storage (S3/GCS) with strict IAM policies.
@@ -459,13 +459,13 @@ joblib.dump(full_pipeline, "churn_pipeline_v1.0.joblib")`}
       </section>
 
       {/* SECTION 16, 17, 18 & 19: API, DEPLOYMENT, GITHUB & PRESENTATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-orange-100 text-orange-700 font-bold text-sm">
+          <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#555555] font-bold text-sm">
             16 &ndash; 19
           </div>
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
               Delivery &amp; Communication
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
@@ -475,9 +475,9 @@ joblib.dump(full_pipeline, "churn_pipeline_v1.0.joblib")`}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-xs sm:text-sm text-[#111111] flex items-center gap-2">
-              <Server size={16} className="text-orange-600" />
+              <Server size={16} className="text-[#C2410C]" />
               Inference API Request/Response Contract
             </h4>
             <pre className="p-2.5 rounded-xl bg-[#111111] text-neutral-200 text-[11px] font-mono overflow-x-auto">
@@ -502,9 +502,9 @@ Response (200 OK):
             </pre>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-xs sm:text-sm text-[#111111] flex items-center gap-2">
-              <Code2 size={16} className="text-orange-600" />
+              <Code2 size={16} className="text-[#C2410C]" />
               Professional GitHub Repo Architecture
             </h4>
             <div className="font-mono text-xs text-[#555555] bg-white p-3 rounded-xl border border-[#E5E5E5] leading-relaxed">
@@ -520,25 +520,25 @@ Response (200 OK):
         </div>
 
         {/* 12-Step Interview Presentation Script */}
-        <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 space-y-3">
-          <h4 className="font-bold text-xs sm:text-sm text-orange-950 flex items-center gap-2">
-            <Award size={16} className="text-orange-700" />
+        <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-3">
+          <h4 className="font-bold text-xs sm:text-sm text-[#111111] flex items-center gap-2">
+            <Award size={16} className="text-[#C2410C]" />
             The 60-Second Senior ML Engineer Pitch
           </h4>
-          <blockquote className="text-xs text-[#555555] italic leading-relaxed border-l-2 border-orange-500 pl-3">
+          <blockquote className="text-xs text-[#555555] italic leading-relaxed border-l-2 border-[#111111] pl-3">
             &ldquo;I designed and shipped an end-to-end customer churn prediction engine for 7,000+ accounts. Beginning with business scoping, we formulated a 30-day binary churn target. During EDA, I identified strong churn hazard in months 1&ndash;6 and engineered interaction ratios like support calls per tenure. I encapsulated preprocessing inside Scikit-learn Pipelines, benchmarked Logistic Regression against LightGBM using Stratified 5-Fold CV, and optimized hyperparameters via RandomizedSearch. Because False Negatives cost 40x more than False Positives, I adjusted the classification threshold to 0.32, boosting Recall to 82% at 75% Precision. Finally, I used TreeSHAP to deliver actionable explanations to customer success teams and packaged the pipeline into a containerized FastAPI service.&rdquo;
           </blockquote>
         </div>
       </section>
 
       {/* PART 2: MACHINE LEARNING INTERVIEW MASTERY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-orange-100 text-orange-700 font-bold text-sm">
+          <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#555555] font-bold text-sm">
             20 &ndash; 24
           </div>
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
               Part 2 &bull; Interview Mastery
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
@@ -550,9 +550,9 @@ Response (200 OK):
         {/* 5 Interview Dimensions Accordion/Grid */}
         <div className="space-y-4">
           {/* Dimension 1: Python Coding */}
-          <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-sm text-[#111111] flex items-center gap-2">
-              <Terminal size={16} className="text-orange-600" />
+              <Terminal size={16} className="text-[#C2410C]" />
               1. Python Coding &amp; Complexity Optimization
             </h3>
             <p className="text-xs text-[#555555]">
@@ -572,9 +572,9 @@ def find_second_largest(nums):
           </div>
 
           {/* Dimension 2: Statistics & Probability */}
-          <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-sm text-[#111111] flex items-center gap-2">
-              <Scale size={16} className="text-orange-600" />
+              <Scale size={16} className="text-[#C2410C]" />
               2. Statistics, Probability &amp; Bayes&apos; Theorem
             </h3>
             <p className="text-xs text-[#555555]">
@@ -589,9 +589,9 @@ def find_second_largest(nums):
           </div>
 
           {/* Dimension 3: Classical ML Algorithm Defense */}
-          <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-sm text-[#111111] flex items-center gap-2">
-              <Brain size={16} className="text-orange-600" />
+              <Brain size={16} className="text-[#C2410C]" />
               3. Classical ML Algorithm Deep-Dives
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -608,9 +608,9 @@ def find_second_largest(nums):
           </div>
 
           {/* Dimension 4: ML Case Study 8-Step Framework */}
-          <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-sm text-[#111111] flex items-center gap-2">
-              <Compass size={16} className="text-orange-600" />
+              <Compass size={16} className="text-[#C2410C]" />
               4. The 8-Step Universal ML Case Study Framework
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-[#555555]">
@@ -626,9 +626,9 @@ def find_second_largest(nums):
           </div>
 
           {/* Dimension 5: ML System Design & Drift */}
-          <div className="p-4 rounded-2xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#fbf9f4] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-sm text-[#111111] flex items-center gap-2">
-              <Layers size={16} className="text-orange-600" />
+              <Layers size={16} className="text-[#C2410C]" />
               5. ML System Design &amp; Continuous Drift Monitoring
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -652,13 +652,13 @@ def find_second_largest(nums):
       </section>
 
       {/* PART 3: FINAL DELIVERABLES SUMMARY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-4">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-orange-100 text-orange-700 font-bold text-sm">
+          <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#555555] font-bold text-sm">
             FINAL
           </div>
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
               Part 3 &amp; 4 &bull; Completion
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-[#111111]">
@@ -672,20 +672,20 @@ def find_second_largest(nums):
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-          <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200">
-            <span className="text-2xl font-black text-orange-700">24</span>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <span className="text-2xl font-black text-[#C2410C]">24</span>
             <p className="text-xs text-[#555555] font-medium mt-1">Complete Modules</p>
           </div>
-          <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200">
-            <span className="text-2xl font-black text-orange-700">100%</span>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <span className="text-2xl font-black text-[#C2410C]">100%</span>
             <p className="text-xs text-[#555555] font-medium mt-1">Interactive Workbenches</p>
           </div>
-          <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200">
-            <span className="text-2xl font-black text-orange-700">10+</span>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <span className="text-2xl font-black text-[#C2410C]">10+</span>
             <p className="text-xs text-[#555555] font-medium mt-1">Core Algorithms</p>
           </div>
-          <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200">
-            <span className="text-2xl font-black text-orange-700">Full</span>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+            <span className="text-2xl font-black text-[#C2410C]">Full</span>
             <p className="text-xs text-[#555555] font-medium mt-1">Production Readiness</p>
           </div>
         </div>

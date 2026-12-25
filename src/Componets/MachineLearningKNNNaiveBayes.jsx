@@ -331,12 +331,12 @@ export default function MachineLearningKNNNaiveBayes() {
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="knn-naive-bayes" />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles size={12} className="text-orange-600" />
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <Sparkles size={12} className="text-[#C2410C]" />
               Machine Learning Track &bull; Module 11
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono text-emerald-700 font-bold">
@@ -357,7 +357,7 @@ export default function MachineLearningKNNNaiveBayes() {
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -369,7 +369,7 @@ export default function MachineLearningKNNNaiveBayes() {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -386,12 +386,12 @@ export default function MachineLearningKNNNaiveBayes() {
         {activeTab === "workbench" && (
           <div className="space-y-8">
             {/* Sub-workbench selector */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-2xl w-fit text-xs font-mono">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-xl w-fit text-xs font-mono">
               <button
                 onClick={() => setActiveWorkbenchTab("knn_sim")}
                 className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                   activeWorkbenchTab === "knn_sim"
-                    ? "bg-white text-[#111111] font-bold shadow-xs"
+                    ? "bg-white text-[#111111] font-bold"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -401,7 +401,7 @@ export default function MachineLearningKNNNaiveBayes() {
                 onClick={() => setActiveWorkbenchTab("curse_dim")}
                 className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                   activeWorkbenchTab === "curse_dim"
-                    ? "bg-white text-[#111111] font-bold shadow-xs"
+                    ? "bg-white text-[#111111] font-bold"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -411,7 +411,7 @@ export default function MachineLearningKNNNaiveBayes() {
                 onClick={() => setActiveWorkbenchTab("nb_explorer")}
                 className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                   activeWorkbenchTab === "nb_explorer"
-                    ? "bg-white text-[#111111] font-bold shadow-xs"
+                    ? "bg-white text-[#111111] font-bold"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -421,7 +421,7 @@ export default function MachineLearningKNNNaiveBayes() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-white text-[#111111] font-bold shadow-xs"
+                    ? "bg-white text-[#111111] font-bold"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -431,7 +431,7 @@ export default function MachineLearningKNNNaiveBayes() {
 
             {/* BENCH 1: KNN NEIGHBORHOOD SIMULATOR */}
             {activeWorkbenchTab === "knn_sim" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h3 className="text-lg font-bold text-[#111111]">
@@ -441,18 +441,18 @@ export default function MachineLearningKNNNaiveBayes() {
                       Adjust K, switch distance metrics, and compare uniform vs distance-weighted voting around query sample Q.
                     </p>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-orange-50 text-orange-700 border border-orange-200">
+                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
                     Predicted: {knnSimResults.predictedClass}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="space-y-5 bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5] text-xs font-mono">
+                  <div className="space-y-5 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] text-xs font-mono">
                     <div>
                       <div className="flex justify-between font-bold mb-1">
                         <span>Number of Neighbors (K):</span>
-                        <span className="text-orange-700 text-sm font-sans">{kNeighbors}</span>
+                        <span className="text-[#C2410C] text-sm font-sans">{kNeighbors}</span>
                       </div>
                       <input
                         type="range"
@@ -461,7 +461,7 @@ export default function MachineLearningKNNNaiveBayes() {
                         step="2"
                         value={kNeighbors}
                         onChange={(e) => setKNeighbors(parseInt(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <div className="flex justify-between text-[10px] text-neutral-400 mt-1">
                         <span>K=1 (High Variance / Overfit)</span>
@@ -504,7 +504,7 @@ export default function MachineLearningKNNNaiveBayes() {
                             onClick={() => setWeightingScheme(w.id)}
                             className={`py-2 rounded-xl text-center font-bold text-[11px] cursor-pointer border ${
                               weightingScheme === w.id
-                                ? "bg-orange-600 text-white border-orange-600"
+                                ? "bg-[#111111] text-white border-[#111111]"
                                 : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                             }`}
                           >
@@ -525,15 +525,15 @@ export default function MachineLearningKNNNaiveBayes() {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-[#6B6B6B]">Class B (Orange) Score:</span>
-                        <span className="font-bold text-orange-600">{knnSimResults.classBVotes} ({knnSimResults.probB}%)</span>
+                        <span className="font-bold text-[#C2410C]">{knnSimResults.classBVotes} ({knnSimResults.probB}%)</span>
                       </div>
                     </div>
                   </div>
 
                   {/* SVG Canvas */}
-                  <div className="lg:col-span-2 bg-[#1c1917] p-5 rounded-2xl border border-[#111111] text-white flex flex-col justify-between">
+                  <div className="lg:col-span-2 bg-[#1c1917] p-5 rounded-xl border border-[#111111] text-white flex flex-col justify-between">
                     <div className="flex justify-between items-center text-xs font-mono mb-2">
-                      <span className="text-orange-400 font-bold"># Feature Space &amp; Dynamic KNN Neighborhood</span>
+                      <span className="text-[#C2410C] font-bold"># Feature Space &amp; Dynamic KNN Neighborhood</span>
                       <span className="text-neutral-400">Metric: {distanceMetric} &bull; K={kNeighbors}</span>
                     </div>
 
@@ -602,7 +602,7 @@ export default function MachineLearningKNNNaiveBayes() {
                       </div>
                       <div className="bg-[#262626]/80 p-3 rounded-xl border border-[#3F3F46]">
                         <span className="text-neutral-400 block">Class B Posterior:</span>
-                        <span className="text-base font-bold text-orange-400">{knnSimResults.probB}%</span>
+                        <span className="text-base font-bold text-[#C2410C]">{knnSimResults.probB}%</span>
                       </div>
                     </div>
                   </div>
@@ -612,7 +612,7 @@ export default function MachineLearningKNNNaiveBayes() {
 
             {/* BENCH 2: CURSE OF DIMENSIONALITY LAB */}
             {activeWorkbenchTab === "curse_dim" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111]">
                     Curse of Dimensionality &amp; Distance Concentration Lab
@@ -624,11 +624,11 @@ export default function MachineLearningKNNNaiveBayes() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="space-y-4 bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5] text-xs font-mono">
+                  <div className="space-y-4 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] text-xs font-mono">
                     <div>
                       <div className="flex justify-between font-bold mb-1">
                         <span>Feature Dimensionality (D):</span>
-                        <span className="text-orange-700 text-sm font-sans">{dimensions} Dimensions</span>
+                        <span className="text-[#C2410C] text-sm font-sans">{dimensions} Dimensions</span>
                       </div>
                       <input
                         type="range"
@@ -637,7 +637,7 @@ export default function MachineLearningKNNNaiveBayes() {
                         step="2"
                         value={dimensions}
                         onChange={(e) => setDimensions(parseInt(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <div className="flex justify-between text-[10px] text-neutral-400 mt-1">
                         <span>2D (Dense / High Contrast)</span>
@@ -664,7 +664,7 @@ export default function MachineLearningKNNNaiveBayes() {
                   {/* Visual Comparison Cards */}
                   <div className="md:col-span-2 space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="p-5 rounded-2xl bg-rose-50/50 border border-rose-200 text-xs">
+                      <div className="p-5 rounded-xl bg-rose-50/50 border border-rose-200 text-xs">
                         <span className="font-mono text-rose-700 uppercase font-bold block mb-1">Raw KNN Accuracy</span>
                         <span className="text-3xl font-black text-rose-950 block">{dimMetrics.rawKnnAcc}%</span>
                         <p className="text-[#555555] mt-2 leading-relaxed">
@@ -672,7 +672,7 @@ export default function MachineLearningKNNNaiveBayes() {
                         </p>
                       </div>
 
-                      <div className="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-200 text-xs">
+                      <div className="p-5 rounded-xl bg-emerald-50/50 border border-emerald-200 text-xs">
                         <span className="font-mono text-emerald-700 uppercase font-bold block mb-1">PCA + KNN Pipeline Accuracy</span>
                         <span className="text-3xl font-black text-emerald-950 block">{dimMetrics.pcaKnnAcc}%</span>
                         <p className="text-[#555555] mt-2 leading-relaxed">
@@ -681,8 +681,8 @@ export default function MachineLearningKNNNaiveBayes() {
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 text-xs font-mono">
-                      <div className="text-orange-400 font-bold mb-1"># High-Dimensional Scikit-Learn Pipeline Fix:</div>
+                    <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 text-xs font-mono">
+                      <div className="text-[#C2410C] font-bold mb-1"># High-Dimensional Scikit-Learn Pipeline Fix:</div>
                       <div>
                         from sklearn.decomposition import PCA<br />
                         pipeline = make_pipeline(StandardScaler(), PCA(n_components=0.95), KNeighborsClassifier(n_neighbors=5))
@@ -695,7 +695,7 @@ export default function MachineLearningKNNNaiveBayes() {
 
             {/* BENCH 3: NAIVE BAYES EXPLORER */}
             {activeWorkbenchTab === "nb_explorer" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111]">
                     Naive Bayes Distribution &amp; Laplace Smoothing Lab
@@ -716,7 +716,7 @@ export default function MachineLearningKNNNaiveBayes() {
                       onClick={() => setSelectedNbModel(m.id)}
                       className={`px-4 py-2 rounded-xl text-xs font-mono font-bold cursor-pointer transition-all border ${
                         selectedNbModel === m.id
-                          ? "bg-orange-600 text-white border-orange-600 shadow-xs"
+                          ? "bg-[#111111] text-white border-[#111111]"
                           : "bg-[#FAFAFA] text-[#555555] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                       }`}
                     >
@@ -727,14 +727,14 @@ export default function MachineLearningKNNNaiveBayes() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="space-y-4 bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5] text-xs font-mono">
+                  <div className="space-y-4 bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5] text-xs font-mono">
                     <h4 className="font-bold text-[#111111] text-sm font-sans">{nbDetails.title}</h4>
 
                     {selectedNbModel !== "gaussian" && (
                       <div>
                         <div className="flex justify-between font-bold mb-1">
                           <span>Laplace Smoothing (&alpha;):</span>
-                          <span className="text-orange-700 font-sans">{laplaceAlpha}</span>
+                          <span className="text-[#C2410C] font-sans">{laplaceAlpha}</span>
                         </div>
                         <input
                           type="range"
@@ -743,7 +743,7 @@ export default function MachineLearningKNNNaiveBayes() {
                           step="0.2"
                           value={laplaceAlpha}
                           onChange={(e) => setLaplaceAlpha(parseFloat(e.target.value))}
-                          className="w-full accent-orange-600 cursor-pointer"
+                          className="w-full accent-[#111111] cursor-pointer"
                         />
                         <div className="flex justify-between text-[10px] text-neutral-400 mt-1">
                           <span>0.0 (Zero-Probability Risk)</span>
@@ -754,7 +754,7 @@ export default function MachineLearningKNNNaiveBayes() {
 
                     <div className="pt-3 border-t border-[#E5E5E5] space-y-1 font-sans text-[#555555]">
                       <div><strong>Mathematical Formulation:</strong></div>
-                      <div className="font-mono bg-white p-2 rounded-lg border border-[#E5E5E5] text-orange-700 text-[11px]">
+                      <div className="font-mono bg-white p-2 rounded-lg border border-[#E5E5E5] text-[#C2410C] text-[11px]">
                         {nbDetails.formula}
                       </div>
                     </div>
@@ -762,7 +762,7 @@ export default function MachineLearningKNNNaiveBayes() {
 
                   {/* Architectural Analysis */}
                   <div className="md:col-span-2 space-y-3">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
                       <span className="font-mono text-neutral-400 uppercase text-[10px] block">Expected Input Representation</span>
                       <span className="font-bold text-[#111111] text-sm block mt-0.5">{nbDetails.inputData}</span>
                       <p className="text-[#555555] mt-2">
@@ -770,13 +770,13 @@ export default function MachineLearningKNNNaiveBayes() {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 text-xs">
+                    <div className="p-4 rounded-xl bg-amber-50/60 border border-amber-200 text-xs">
                       <span className="font-bold text-amber-950 block mb-1">Zero-Frequency / Variance Handling</span>
                       <p className="text-[#555555] leading-relaxed">{nbDetails.zeroIssue}</p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 text-xs font-mono">
-                      <div className="text-orange-400 font-bold mb-1">Recommended Production Use Case:</div>
+                    <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 text-xs font-mono">
+                      <div className="text-[#C2410C] font-bold mb-1">Recommended Production Use Case:</div>
                       <div>{nbDetails.bestUse}</div>
                     </div>
                   </div>
@@ -786,7 +786,7 @@ export default function MachineLearningKNNNaiveBayes() {
 
             {/* BENCH 4: ASSESSMENT EXAM */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
                   <div>
                     <h3 className="text-lg font-bold text-[#111111]">
@@ -799,7 +799,7 @@ export default function MachineLearningKNNNaiveBayes() {
                   {showResults && (
                     <div className="text-right">
                       <span className="text-xs font-mono text-[#6B6B6B] block">Exam Score</span>
-                      <span className="text-xl font-black text-orange-600">
+                      <span className="text-xl font-black text-[#C2410C]">
                         {calculateScore()} / {quizQuestions.length} ({calculateScore() * 10}%)
                       </span>
                     </div>
@@ -808,9 +808,9 @@ export default function MachineLearningKNNNaiveBayes() {
 
                 <div className="space-y-6">
                   {quizQuestions.map((q, idx) => (
-                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex items-start gap-3">
-                        <span className="rounded-lg bg-orange-100 text-orange-700 px-2.5 py-1 text-xs font-mono font-bold shrink-0">
+                        <span className="rounded-lg bg-[#F4F4F5] text-[#555555] px-2.5 py-1 text-xs font-mono font-bold shrink-0">
                           Q{idx + 1}
                         </span>
                         <h4 className="text-sm font-bold text-[#111111] pt-0.5">{q.question}</h4>
@@ -862,7 +862,7 @@ export default function MachineLearningKNNNaiveBayes() {
                   </button>
                   <button
                     onClick={() => setShowResults(true)}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs cursor-pointer shadow-xs"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs cursor-pointer"
                   >
                     Submit &amp; Evaluate Answers
                   </button>
@@ -873,7 +873,7 @@ export default function MachineLearningKNNNaiveBayes() {
         )}
 
         {/* Bottom Nav: Previous Module / Return Overview */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/svm")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -884,7 +884,7 @@ export default function MachineLearningKNNNaiveBayes() {
 
           <button
             onClick={() => navigate("/learning/machine-learning/model-evaluation")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs transition-colors"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer transition-colors"
           >
             <span>Next: Module 12 &mdash; Model Evaluation &amp; Cross-Validation</span>
             <ArrowRight size={16} />

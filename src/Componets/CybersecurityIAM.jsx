@@ -340,8 +340,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 right-12 w-[600px] h-[600px] bg-amber-500/[0.04] rounded-full blur-[160px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:px-8">
@@ -352,9 +350,9 @@ return (
         />
 
         {/* HERO BANNER CARD */}
-        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
               <Shield size={12} className="text-[#FF6B2C]" />
               Prepspaces Cybersecurity Masterclass
             </span>
@@ -377,19 +375,19 @@ return (
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Duration</span>
               <span className="text-sm font-bold text-[#111111]">12–16 Hours</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Track</span>
               <span className="text-sm font-bold text-[#111111]">Identity Security · Zero Trust</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Standards</span>
               <span className="text-sm font-bold text-[#111111]">NIST SP 800-63-4</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Hands-on Labs</span>
               <span className="text-sm font-bold text-[#111111]">6 Interactive Labs</span>
             </div>
@@ -411,7 +409,7 @@ return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
+                className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition cursor-pointer ${
                   isActive
                     ? "bg-[#111111] text-white shadow-stone-900/10"
                     : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
@@ -459,9 +457,9 @@ return (
 
             {/* LESSON 1 */}
             {selectedLesson === 1 && (
-              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+              <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="border-b border-[#E5E5E5] pb-4">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                     Lesson 1 · Core Principles
                   </div>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -509,7 +507,7 @@ return (
                           <td className="p-3">Verifying a government ID and payroll match before provisioning.</td>
                         </tr>
                         <tr className="hover:bg-[#FAFAFA]">
-                          <td className="p-3 font-bold text-orange-600">Authentication</td>
+                          <td className="p-3 font-bold text-[#C2410C]">Authentication</td>
                           <td className="p-3 font-sans">Verifying a presented identity claim ('Who are you?').</td>
                           <td className="p-3">Signing in with a password and FIDO2 hardware security key.</td>
                         </tr>
@@ -540,7 +538,7 @@ return (
                     Authentication vs. Authorization
                   </h3>
                   <div className="p-4 bg-[#111111] text-neutral-200 rounded-xl font-mono text-xs space-y-2">
-                    <div className="text-orange-400 font-bold">The 4-Step Access Evaluation Lifecycle:</div>
+                    <div className="text-[#C2410C] font-bold">The 4-Step Access Evaluation Lifecycle:</div>
                     <div className="text-neutral-300">1. Identity Claim $\to$ User presents username/client_id.</div>
                     <div className="text-neutral-300">2. Authentication $\to$ Verify proof (passkey, password, certificate).</div>
                     <div className="text-emerald-400 font-bold">3. Authorization $\to$ Check roles, ownership, resource ACLs on the server.</div>
@@ -555,9 +553,9 @@ return (
 
             {/* LESSON 2 */}
             {selectedLesson === 2 && (
-              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+              <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="border-b border-[#E5E5E5] pb-4">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                     Lesson 2 · Governance & Lifecycle
                   </div>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -604,9 +602,9 @@ return (
 
             {/* LESSON 3 */}
             {selectedLesson === 3 && (
-              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+              <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="border-b border-[#E5E5E5] pb-4">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                     Lesson 3 · Authentication & Passwords
                   </div>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -664,9 +662,9 @@ return (
 
             {/* LESSON 4 */}
             {selectedLesson === 4 && (
-              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+              <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="border-b border-[#E5E5E5] pb-4">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                     Lesson 4 · Multifactor Authentication
                   </div>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -720,9 +718,9 @@ return (
 
             {/* LESSON 5 */}
             {selectedLesson === 5 && (
-              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+              <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="border-b border-[#E5E5E5] pb-4">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                     Lesson 5 · Authorization Architectures
                   </div>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -758,9 +756,9 @@ return (
 
             {/* LESSON 6 */}
             {selectedLesson === 6 && (
-              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+              <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="border-b border-[#E5E5E5] pb-4">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                     Lesson 6 · Federation & Protocols
                   </div>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -808,9 +806,9 @@ return (
 
             {/* LESSON 7 */}
             {selectedLesson === 7 && (
-              <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+              <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="border-b border-[#E5E5E5] pb-4">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                     Lesson 7 · Sessions, PAM & Workloads
                   </div>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -823,7 +821,7 @@ return (
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                   <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#111111] text-neutral-200 space-y-2">
-                    <div className="text-orange-400 font-bold">Secure Session Cookie Policy:</div>
+                    <div className="text-[#C2410C] font-bold">Secure Session Cookie Policy:</div>
                     <div className="text-neutral-300">Set-Cookie: session_id=x99aB7z...;</div>
                     <div className="text-emerald-400">Secure;               # HTTPS only</div>
                     <div className="text-emerald-400">HttpOnly;             # Blocks JavaScript XSS reading</div>
@@ -831,7 +829,7 @@ return (
                   </div>
 
                   <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#111111] text-neutral-200 space-y-2">
-                    <div className="text-orange-400 font-bold">PAM & Workload Identity Best Practices:</div>
+                    <div className="text-[#C2410C] font-bold">PAM & Workload Identity Best Practices:</div>
                     <div className="text-neutral-300">• Separate admin accounts from daily email accounts.</div>
                     <div className="text-neutral-300">• Enforce JIT (Just-In-Time) elevation with 30-min auto-expiry.</div>
                     <div className="text-neutral-300">• Eliminate hardcoded API keys; use cloud managed identities.</div>
@@ -841,7 +839,7 @@ return (
             )}
 
             {/* References Section */}
-            <div className="bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] p-6 space-y-4">
+            <div className="bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] p-6 space-y-4">
               <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#6B6B6B] uppercase tracking-wider">
                 <BookOpen className="w-4 h-4 text-[#555555]" />
                 Authoritative Reading & Reference Documentation
@@ -851,9 +849,9 @@ return (
                   href="https://pages.nist.gov/800-63-4/"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 bg-white rounded-xl border border-[#E5E5E5] hover:border-orange-500 transition block group"
+                  className="p-3 bg-white rounded-xl border border-[#E5E5E5] hover:border-[#111111] transition block group"
                 >
-                  <div className="font-bold text-[#111111] group-hover:text-orange-600 flex items-center justify-between">
+                  <div className="font-bold text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
                     NIST SP 800-63-4
                     <ExternalLink className="w-3.5 h-3.5" />
                   </div>
@@ -864,9 +862,9 @@ return (
                   href="https://www.cisa.gov/resources-tools/resources/implementing-phishing-resistant-mfa"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 bg-white rounded-xl border border-[#E5E5E5] hover:border-orange-500 transition block group"
+                  className="p-3 bg-white rounded-xl border border-[#E5E5E5] hover:border-[#111111] transition block group"
                 >
-                  <div className="font-bold text-[#111111] group-hover:text-orange-600 flex items-center justify-between">
+                  <div className="font-bold text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
                     CISA Phishing-Resistant MFA
                     <ExternalLink className="w-3.5 h-3.5" />
                   </div>
@@ -877,9 +875,9 @@ return (
                   href="https://fidoalliance.org/passkeys/"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 bg-white rounded-xl border border-[#E5E5E5] hover:border-orange-500 transition block group"
+                  className="p-3 bg-white rounded-xl border border-[#E5E5E5] hover:border-[#111111] transition block group"
                 >
-                  <div className="font-bold text-[#111111] group-hover:text-orange-600 flex items-center justify-between">
+                  <div className="font-bold text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
                     FIDO2 Passkeys
                     <ExternalLink className="w-3.5 h-3.5" />
                   </div>
@@ -890,9 +888,9 @@ return (
                   href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 bg-white rounded-xl border border-[#E5E5E5] hover:border-orange-500 transition block group"
+                  className="p-3 bg-white rounded-xl border border-[#E5E5E5] hover:border-[#111111] transition block group"
                 >
-                  <div className="font-bold text-[#111111] group-hover:text-orange-600 flex items-center justify-between">
+                  <div className="font-bold text-[#111111] group-hover:text-[#C2410C] flex items-center justify-between">
                     OWASP Authorization
                     <ExternalLink className="w-3.5 h-3.5" />
                   </div>
@@ -909,9 +907,9 @@ return (
         {activeTab === "labs" && (
           <div className="space-y-10">
             {/* Lab Intro Card */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-orange-600">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                   Hands-On IAM Sandboxes · 6 Interactive Labs
                 </span>
                 <h2 className="text-lg sm:text-xl font-black text-[#111111]">
@@ -929,9 +927,9 @@ return (
             </div>
 
             {/* LAB 1: IDENTITY LIFECYCLE (JML) */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 space-y-5 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-5">
               <div className="pb-3 border-b border-[#E5E5E5]">
-                <div className="text-xs font-mono font-bold text-orange-600 uppercase">
+                <div className="text-xs font-mono font-bold text-[#C2410C] uppercase">
                   Lab 1 · Foundation
                 </div>
                 <h3 className="text-base font-bold text-[#111111]">
@@ -1002,9 +1000,9 @@ return (
             </div>
 
             {/* LAB 2: COMPARE AUTHENTICATION METHODS */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 space-y-5 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-5">
               <div className="pb-3 border-b border-[#E5E5E5]">
-                <div className="text-xs font-mono font-bold text-orange-600 uppercase">
+                <div className="text-xs font-mono font-bold text-[#C2410C] uppercase">
                   Lab 2 · Authentication
                 </div>
                 <h3 className="text-base font-bold text-[#111111]">
@@ -1019,7 +1017,7 @@ return (
                     onClick={() => setSelectedAuthMethod(k)}
                     className={`p-2.5 rounded-xl border text-xs font-bold transition cursor-pointer text-left ${
                       selectedAuthMethod === k
-                        ? "bg-orange-600 text-white border-orange-600"
+                        ? "bg-[#111111] text-white border-[#111111]"
                         : "bg-white text-[#555555] border-[#E5E5E5] hover:bg-[#FAFAFA]"
                     }`}
                   >
@@ -1064,9 +1062,9 @@ return (
             </div>
 
             {/* LAB 3: BUILD AN RBAC POLICY */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 space-y-5 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-5">
               <div className="pb-3 border-b border-[#E5E5E5]">
-                <div className="text-xs font-mono font-bold text-orange-600 uppercase">
+                <div className="text-xs font-mono font-bold text-[#C2410C] uppercase">
                   Lab 3 · Authorization
                 </div>
                 <h3 className="text-base font-bold text-[#111111]">
@@ -1103,9 +1101,9 @@ return (
             </div>
 
             {/* LAB 4: OBJECT-LEVEL AUTHORIZATION (IDOR/BOLA) */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 space-y-5 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-5">
               <div className="pb-3 border-b border-[#E5E5E5]">
-                <div className="text-xs font-mono font-bold text-orange-600 uppercase">
+                <div className="text-xs font-mono font-bold text-[#C2410C] uppercase">
                   Lab 4 · Application Security
                 </div>
                 <h3 className="text-base font-bold text-[#111111]">
@@ -1124,7 +1122,7 @@ return (
                       <button
                         onClick={() => setClientRequestedId("rep-101")}
                         className={`px-3 py-1.5 rounded-lg border font-mono font-bold cursor-pointer ${
-                          clientRequestedId === "rep-101" ? "bg-orange-600 text-white" : "bg-white"
+                          clientRequestedId === "rep-101" ? "bg-[#111111] text-white" : "bg-white"
                         }`}
                       >
                         rep-101 (My Report)
@@ -1132,7 +1130,7 @@ return (
                       <button
                         onClick={() => setClientRequestedId("rep-999")}
                         className={`px-3 py-1.5 rounded-lg border font-mono font-bold cursor-pointer ${
-                          clientRequestedId === "rep-999" ? "bg-orange-600 text-white" : "bg-white"
+                          clientRequestedId === "rep-999" ? "bg-[#111111] text-white" : "bg-white"
                         }`}
                       >
                         rep-999 (Target User Report)
@@ -1172,7 +1170,7 @@ return (
 
                 {/* Response inspector */}
                 <div className="p-4 bg-[#111111] text-neutral-200 rounded-xl font-mono text-xs space-y-2 border border-[#111111]">
-                  <div className="text-orange-400 font-bold uppercase">HTTP Response:</div>
+                  <div className="text-[#C2410C] font-bold uppercase">HTTP Response:</div>
                   {idorResult ? (
                     <div className="space-y-1.5">
                       <div>Status: <span className={idorResult.status === 200 && idorResult.decision.includes("CRITICAL") ? "text-red-400 font-bold" : idorResult.status === 200 ? "text-emerald-400 font-bold" : "text-amber-400 font-bold"}>{idorResult.status} {idorResult.decision}</span></div>
@@ -1191,9 +1189,9 @@ return (
             </div>
 
             {/* LAB 5: OIDC & JWT TOKEN INSPECTOR */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 space-y-5 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-5">
               <div className="pb-3 border-b border-[#E5E5E5]">
-                <div className="text-xs font-mono font-bold text-orange-600 uppercase">
+                <div className="text-xs font-mono font-bold text-[#C2410C] uppercase">
                   Lab 5 · Federation & Tokens
                 </div>
                 <h3 className="text-base font-bold text-[#111111]">
@@ -1205,7 +1203,7 @@ return (
                 <button
                   onClick={() => setTokenType("id_token")}
                   className={`px-3 py-1.5 rounded-lg border font-mono text-xs font-bold cursor-pointer ${
-                    tokenType === "id_token" ? "bg-orange-600 text-white" : "bg-white"
+                    tokenType === "id_token" ? "bg-[#111111] text-white" : "bg-white"
                   }`}
                 >
                   ID Token (OpenID Connect)
@@ -1213,7 +1211,7 @@ return (
                 <button
                   onClick={() => setTokenType("access_token")}
                   className={`px-3 py-1.5 rounded-lg border font-mono text-xs font-bold cursor-pointer ${
-                    tokenType === "access_token" ? "bg-orange-600 text-white" : "bg-white"
+                    tokenType === "access_token" ? "bg-[#111111] text-white" : "bg-white"
                   }`}
                 >
                   Access Token (OAuth 2.0)
@@ -1222,7 +1220,7 @@ return (
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                 <div className="p-4 bg-[#111111] text-neutral-200 rounded-xl space-y-2 border border-[#111111]">
-                  <div className="text-orange-400 font-bold">Decoded Claims Payload:</div>
+                  <div className="text-[#C2410C] font-bold">Decoded Claims Payload:</div>
                   <pre className="text-emerald-300 text-[11px] overflow-x-auto">
                     {JSON.stringify(mockTokens[tokenType].payload, null, 2)}
                   </pre>
@@ -1242,9 +1240,9 @@ return (
             </div>
 
             {/* LAB 6: PRIVILEGED ACCESS & ACCESS REVIEW */}
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 space-y-5 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 space-y-5">
               <div className="pb-3 border-b border-[#E5E5E5]">
-                <div className="text-xs font-mono font-bold text-orange-600 uppercase">
+                <div className="text-xs font-mono font-bold text-[#C2410C] uppercase">
                   Lab 6 · Governance
                 </div>
                 <h3 className="text-base font-bold text-[#111111]">
@@ -1293,7 +1291,7 @@ return (
             </div>
 
             {/* LAB SUBMISSION CHECKLIST (8 Items) */}
-            <div className="bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] p-6 space-y-4">
+            <div className="bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                 <div>
                   <h3 className="text-sm font-bold text-[#111111]">
@@ -1303,7 +1301,7 @@ return (
                     Verify all IAM design, authentication benchmarks, and authorization tests prior to capstone submission.
                   </span>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-mono font-bold">
+                <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-mono font-bold">
                   {completedChecklistCount} / 8 Completed
                 </span>
               </div>
@@ -1328,7 +1326,7 @@ return (
                       type="checkbox"
                       checked={checklist[item.key]}
                       readOnly
-                      className="rounded text-orange-600 focus:ring-orange-500"
+                      className="rounded text-[#C2410C] focus:ring-[#111111]/15"
                     />
                     <span className={checklist[item.key] ? "line-through text-neutral-400" : "text-[#111111] font-medium"}>
                       {item.label}
@@ -1344,9 +1342,9 @@ return (
         {/* TAB 3: APPLIED CASE STUDY                                                 */}
         {/* ========================================================================= */}
         {activeTab === "case-study" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6 shadow-xs">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-4">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                 Applied Scenario & Architectural Autopsy
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1381,7 +1379,7 @@ return (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
                   <div className="font-bold text-[#111111] font-mono text-sm flex items-center gap-1.5">
-                    <Shield className="w-4 h-4 text-orange-600" />
+                    <Shield className="w-4 h-4 text-[#C2410C]" />
                     1. ReBAC Server Ownership Checks
                   </div>
                   <p className="text-[#555555]">
@@ -1417,9 +1415,9 @@ return (
         {/* TAB 4: KNOWLEDGE ASSESSMENT (6 Questions)                                 */}
         {/* ========================================================================= */}
         {activeTab === "assessment" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-8 shadow-xs">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-8">
             <div className="border-b border-[#E5E5E5] pb-4">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                 Interactive Knowledge Assessment · 6 Questions
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1441,7 +1439,7 @@ return (
                   >
                     <div className="flex items-start justify-between gap-2">
                       <h4 className="text-sm sm:text-base font-bold text-[#111111]">
-                        <span className="font-mono text-orange-600 mr-2">Question {idx + 1} of 6:</span>
+                        <span className="font-mono text-[#C2410C] mr-2">Question {idx + 1} of 6:</span>
                         {q.question}
                       </h4>
                       {quizSubmitted && (
@@ -1461,7 +1459,7 @@ return (
                       {q.options.map((opt, oIdx) => {
                         let btnStyle = "bg-white border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]";
                         if (selectedOpt === oIdx) {
-                          btnStyle = "bg-orange-50 border-orange-500 text-orange-950 font-semibold";
+                          btnStyle = "bg-[#F4F4F5] border-[#111111] text-[#111111] font-semibold";
                         }
                         if (quizSubmitted) {
                           if (oIdx === q.correct) {
@@ -1502,7 +1500,7 @@ return (
                 <button
                   onClick={() => setQuizSubmitted(true)}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className="px-6 py-2.5 rounded-xl bg-orange-600 text-white font-bold text-xs sm:text-sm hover:bg-orange-700 transition cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-[#111111] text-white font-bold text-xs sm:text-sm hover:bg-[#27272A] transition cursor-pointer disabled:opacity-50"
                 >
                   Submit Assessment ({Object.keys(quizAnswers).length}/6 Answered)
                 </button>
@@ -1531,9 +1529,9 @@ return (
         {/* TAB 5: CAPSTONE PROJECT & EVALUATION RUBRIC                                */}
         {/* ========================================================================= */}
         {activeTab === "capstone" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-8 shadow-xs">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-8">
             <div className="border-b border-[#E5E5E5] pb-4">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                 Portfolio Deliverable · Enterprise IAM Architecture
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-[#111111] mt-1">
@@ -1611,37 +1609,37 @@ return (
                   <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
                     <tr className="hover:bg-[#FAFAFA]">
                       <td className="p-3 font-bold text-[#111111]">Identity Inventory & Lifecycle Design</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">15%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">15%</td>
                       <td className="p-3">Complete catalog of human & service accounts; verified JML workflow preventing privilege creep.</td>
                     </tr>
                     <tr className="hover:bg-[#FAFAFA]">
                       <td className="p-3 font-bold text-[#111111]">Authentication & MFA Strategy</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">20%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">20%</td>
                       <td className="p-3">Phishing-resistant FIDO2 passkeys for admins, modern NIST password hashing (Argon2id), and recovery safety.</td>
                     </tr>
                     <tr className="hover:bg-[#FAFAFA]">
                       <td className="p-3 font-bold text-[#111111]">Authorization & Role Design</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">20%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">20%</td>
                       <td className="p-3">Rigorous RBAC + ReBAC model with empirical server-side validation against BOLA/IDOR exploits.</td>
                     </tr>
                     <tr className="hover:bg-[#FAFAFA]">
                       <td className="p-3 font-bold text-[#111111]">Federation & Session Security</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">15%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">15%</td>
                       <td className="p-3">Cryptographic token validation (OIDC/OAuth 2.0) and hardened HTTP session cookie flags.</td>
                     </tr>
                     <tr className="hover:bg-[#FAFAFA]">
                       <td className="p-3 font-bold text-[#111111]">Privileged Access & Governance</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">15%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">15%</td>
                       <td className="p-3">Time-limited JIT access, break-glass dual-custody procedures, and recurring access reviews.</td>
                     </tr>
                     <tr className="hover:bg-[#FAFAFA]">
                       <td className="p-3 font-bold text-[#111111]">Validation & Evidence Quality</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">10%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">10%</td>
                       <td className="p-3">Documented test cases for allowed vs denied operations with corresponding token and log evidence.</td>
                     </tr>
                     <tr className="hover:bg-[#FAFAFA]">
                       <td className="p-3 font-bold text-[#111111]">Reporting & Professional Judgment</td>
-                      <td className="p-3 font-mono font-bold text-orange-600">5%</td>
+                      <td className="p-3 font-mono font-bold text-[#C2410C]">5%</td>
                       <td className="p-3">Clear executive presentation, residual risk documentation, and post-capstone maintenance plan.</td>
                     </tr>
                   </tbody>
@@ -1655,7 +1653,7 @@ return (
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/os-security")}
-            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Previous: Module 10 (OS Security & Hardening)</span>
@@ -1663,7 +1661,7 @@ return (
 
           <button
             onClick={() => navigate("/learning/cybersecurity/cryptography")}
-            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-xs font-bold text-white hover:bg-[#111111] transition cursor-pointer"
           >
             <span>Next: Module 12 (Cryptography, PKI & TLS)</span>
             <ArrowRight className="w-3.5 h-3.5" />

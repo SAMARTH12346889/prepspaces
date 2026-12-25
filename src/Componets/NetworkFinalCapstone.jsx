@@ -462,11 +462,11 @@ return (
         <ModuleNav track="networks" currentModuleId="final-capstone" />
 
         {/* Capstone Header Banner */}
-        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm mb-6">
+        <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] mb-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200 flex items-center gap-1.5">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5] flex items-center gap-1.5">
                   <Trophy size={13} className="text-[#C2410C]" />
                   MODULE 24 &bull; FINAL CAPSTONE PROJECT
                 </span>
@@ -506,7 +506,7 @@ return (
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     isActive
-                      ? "bg-[#111111] text-white shadow-sm"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
@@ -522,9 +522,9 @@ return (
         {activeTab === "curriculum" && (
           <div className="space-y-6">
             {/* 24.1 & 24.2 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   1
                 </div>
                 <div>
@@ -541,31 +541,31 @@ return (
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-orange-50/50 border border-orange-200 space-y-2">
+                  <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-2">
                     <div className="flex items-center justify-between">
                       <h4 className="font-bold text-sm text-[#111111]">Project A: Secure Enterprise Network</h4>
-                      <span className="text-[10px] font-mono font-bold bg-[#C2410C] text-white px-2 py-0.5 rounded">RECOMMENDED</span>
+                      <span className="text-[10px] font-mono font-bold bg-[#111111] text-white px-2 py-0.5 rounded">RECOMMENDED</span>
                     </div>
                     <p className="text-xs text-[#555555]">
                       Multi-tier corporate campus: Staff, Server, Guest, and Management VLANs; inter-VLAN routing; stateful firewall policies; DNS/DHCP; and Wireshark verification.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <h4 className="font-bold text-sm text-[#111111]">Project B: Cloud Network Architecture</h4>
                     <p className="text-xs text-[#555555]">
                       Multi-tier cloud VPC: Public ingress gateway, private application microservices, database tier isolation, network security groups, and transit routing.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <h4 className="font-bold text-sm text-[#111111]">Project C: Network Security Monitoring (NSM)</h4>
                     <p className="text-xs text-[#555555]">
                       Detection lab: Suricata IDS, Zeek metadata extraction, synthetic attack generation (ARP spoofing, DNS exfiltration), and SIEM event correlation.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <h4 className="font-bold text-sm text-[#111111]">Project D: Resilient Routing &amp; Troubleshooting</h4>
                     <p className="text-xs text-[#555555]">
                       High-availability routing: Dual-homed BGP/OSPF multi-router fabric, HSRP/VRRP failover drills, synthetic fault injection, and iperf3 benchmarking.
@@ -576,9 +576,9 @@ return (
             </div>
 
             {/* 24.3 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   2
                 </div>
                 <div>
@@ -647,9 +647,9 @@ return (
             </div>
 
             {/* 24.4 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   3
                 </div>
                 <div>
@@ -661,8 +661,8 @@ return (
               </div>
 
               <div className="mt-4 text-[#555555] text-sm leading-relaxed space-y-4">
-                <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto">
-                  <div className="text-orange-400 font-bold mb-2">REFERENCE CAMPUS NETWORK ARCHITECTURE:</div>
+                <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto">
+                  <div className="text-[#C2410C] font-bold mb-2">REFERENCE CAMPUS NETWORK ARCHITECTURE:</div>
                   Clients (VLAN 10/30/40) &rarr; Access Switch (SW1/SW2) &rarr; 802.1Q Trunk &rarr; L3 Core Switch &rarr; Firewall &rarr; WAN Gateway (PAT)
                 </div>
 
@@ -696,9 +696,9 @@ return (
             </div>
 
             {/* 24.5 & 24.10 */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#F4F4F5] text-[#C2410C] flex items-center justify-center font-mono font-bold text-sm">
                   4
                 </div>
                 <div>
@@ -726,7 +726,7 @@ return (
                   ))}
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs text-[#555555]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs text-[#555555]">
                   <span className="font-bold text-[#111111]">Grading Target:</span> 80/100 or higher required for master certification. Attractive diagrams without verified test evidence, packet captures, or firewall logs receive a maximum of 40/100.
                 </div>
               </div>
@@ -738,10 +738,10 @@ return (
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* SIMULATOR 1: Packet Flow Simulator */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 1
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -820,9 +820,9 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-200 flex flex-col justify-between">
+                <div className="p-4 rounded-xl bg-[#111111] font-mono text-xs text-neutral-200 flex flex-col justify-between">
                   <div>
-                    <span className="text-orange-400 font-bold">FLOW INSPECTION LOG:</span>
+                    <span className="text-[#C2410C] font-bold">FLOW INSPECTION LOG:</span>
                     <p className="mt-2 text-white text-xs leading-relaxed">
                       {flowResult.desc}
                     </p>
@@ -837,10 +837,10 @@ return (
             </div>
 
             {/* SIMULATOR 2: VLAN Trunking & 802.1Q Tagging Engine */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 2
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -855,7 +855,7 @@ return (
                   <button
                     onClick={() => setRoutingArch("roas")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      routingArch === "roas" ? "bg-[#C2410C] text-white" : "bg-[#F4F4F5] text-[#555555]"
+                      routingArch === "roas" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Router-on-a-Stick
@@ -863,7 +863,7 @@ return (
                   <button
                     onClick={() => setRoutingArch("svi")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      routingArch === "svi" ? "bg-[#C2410C] text-white" : "bg-[#F4F4F5] text-[#555555]"
+                      routingArch === "svi" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Layer 3 Switch SVI
@@ -914,8 +914,8 @@ return (
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-300 space-y-3">
-                  <div className="text-orange-400 font-bold">802.1Q ETHERNET FRAME DISSECTION:</div>
+                <div className="p-5 rounded-xl bg-[#111111] font-mono text-xs text-neutral-300 space-y-3">
+                  <div className="text-[#C2410C] font-bold">802.1Q ETHERNET FRAME DISSECTION:</div>
                   <div className="p-3 rounded-xl bg-[#111111] border border-[#111111] text-[11px] leading-relaxed">
                     <span className="text-neutral-400">Preamble (7B) | SFD (1B) | D-MAC | S-MAC |</span><br />
                     <span className="text-emerald-400 font-bold">TPID: 0x8100 (2 Bytes)</span> &bull;{" "}
@@ -934,10 +934,10 @@ return (
             </div>
 
             {/* SIMULATOR 3: Stateful Firewall & NAT */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 3
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -997,9 +997,9 @@ return (
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-300 flex flex-col justify-between">
+                <div className="p-5 rounded-xl bg-[#111111] font-mono text-xs text-neutral-300 flex flex-col justify-between">
                   <div>
-                    <span className="text-orange-400 font-bold">STATE TABLE &amp; NAT TRANSLATION RECORD:</span>
+                    <span className="text-[#C2410C] font-bold">STATE TABLE &amp; NAT TRANSLATION RECORD:</span>
                     <p className="mt-3 text-white text-xs leading-relaxed">
                       {natTranslation.log}
                     </p>
@@ -1014,10 +1014,10 @@ return (
             </div>
 
             {/* SIMULATOR 4: Redundancy & VRRP Failover */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 4
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1068,9 +1068,9 @@ return (
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-300 flex flex-col justify-between">
+                <div className="p-5 rounded-xl bg-[#111111] font-mono text-xs text-neutral-300 flex flex-col justify-between">
                   <div>
-                    <span className="text-orange-400 font-bold">VRRP STATE MACHINE DRILL:</span>
+                    <span className="text-[#C2410C] font-bold">VRRP STATE MACHINE DRILL:</span>
                     <p className="mt-3 text-white text-xs leading-relaxed">
                       {failoverMetrics.log}
                     </p>
@@ -1085,10 +1085,10 @@ return (
             </div>
 
             {/* SIMULATOR 5: Throughput Benchmarking */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                  <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                     SIMULATOR 5
                   </span>
                   <h3 className="text-xl font-bold text-[#111111] mt-2">
@@ -1099,7 +1099,7 @@ return (
                   </p>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-[#111111] text-white font-mono text-xs">
+                <div className="p-3 rounded-xl bg-[#111111] text-white font-mono text-xs">
                   Sustained Rate: <span className="text-emerald-400 font-bold">{benchmarkResults.effectiveMbps} Mbps</span>
                 </div>
               </div>
@@ -1154,7 +1154,7 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 font-mono text-xs">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 font-mono text-xs">
                   <div className="text-[#555555]">Measured Throughput:</div>
                   <div className="text-lg font-bold text-[#111111]">{benchmarkResults.effectiveMbps} Mbps</div>
 
@@ -1168,9 +1168,9 @@ return (
                   <div className="text-sm font-bold text-[#111111]">{benchmarkResults.retransmits} pkts</div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#111111] font-mono text-xs text-neutral-300 flex flex-col justify-between">
+                <div className="p-4 rounded-xl bg-[#111111] font-mono text-xs text-neutral-300 flex flex-col justify-between">
                   <div>
-                    <span className="text-orange-400 font-bold">IPERF3 TERMINAL OUTPUT:</span>
+                    <span className="text-[#C2410C] font-bold">IPERF3 TERMINAL OUTPUT:</span>
                     <div className="text-[10px] mt-2 text-neutral-300 leading-relaxed font-mono whitespace-pre-wrap">
                       [ ID] Interval &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Transfer &nbsp;&nbsp;&nbsp;&nbsp;Bitrate<br />
                       [SUM] 0.00-10.00 sec &nbsp;1.10 GBytes &nbsp;{benchmarkResults.effectiveMbps} Mbits/sec<br />
@@ -1189,10 +1189,10 @@ return (
 
         {/* TAB 3: HANDS-ON CAPSTONE LAB */}
         {activeTab === "lab" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   FINAL CAPSTONE LAB 24.1
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1277,7 +1277,7 @@ return (
                 return (
                   <div
                     key={item.id}
-                    className={`p-5 rounded-2xl border transition ${
+                    className={`p-5 rounded-xl border transition ${
                       isDone ? "bg-emerald-50/50 border-emerald-200" : "bg-[#FAFAFA] border-[#E5E5E5]"
                     }`}
                   >
@@ -1314,10 +1314,10 @@ return (
 
         {/* TAB 4: READINESS ASSESSMENT QUIZ */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   CAPSTONE READINESS QUIZ
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1349,7 +1349,7 @@ return (
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     Object.keys(quizAnswers).length === quizQuestions.length
-                      ? "bg-[#C2410C] text-white hover:bg-orange-700"
+                      ? "bg-[#111111] text-white hover:bg-[#27272A]"
                       : "bg-[#E5E5E5] text-[#555555] cursor-not-allowed"
                   }`}
                 >
@@ -1366,7 +1366,7 @@ return (
                 return (
                   <div
                     key={q.id}
-                    className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3"
+                    className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3"
                   >
                     <div className="flex items-start gap-3">
                       <span className="w-6 h-6 rounded-full bg-[#E5E5E5] text-[#111111] flex items-center justify-center text-xs font-bold shrink-0">
@@ -1387,7 +1387,7 @@ return (
                             btnStyle = "border-red-300 bg-red-50 text-red-900 font-semibold";
                           }
                         } else if (isSelected) {
-                          btnStyle = "border-orange-300 bg-orange-50 text-[#C2410C] font-semibold";
+                          btnStyle = "border-[#E5E5E5] bg-[#F4F4F5] text-[#C2410C] font-semibold";
                         }
 
                         return (
@@ -1420,10 +1420,10 @@ return (
 
         {/* TAB 5: ENGINEERING REPORT DELIVERABLE */}
         {activeTab === "audit" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+                <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
                   FINAL DELIVERABLE
                 </span>
                 <h2 className="text-2xl font-bold text-[#111111] mt-2">
@@ -1436,7 +1436,7 @@ return (
 
               <button
                 onClick={() => handleCopy(capstoneReportTemplate, "capstone-report")}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#C2410C] transition cursor-pointer"
               >
                 {copiedKey === "capstone-report" ? (
                   <>
@@ -1452,7 +1452,7 @@ return (
               </button>
             </div>
 
-            <div className="bg-[#111111] rounded-2xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+            <div className="bg-[#111111] rounded-xl p-5 border border-[#111111] font-mono text-[11px] text-neutral-300 max-h-96 overflow-y-auto leading-relaxed whitespace-pre-wrap">
               {capstoneReportTemplate}
             </div>
           </div>
@@ -1465,7 +1465,7 @@ return (
               navigate("/learning/networks/security-architecture");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 23 — Modern Network Security Architecture</span>

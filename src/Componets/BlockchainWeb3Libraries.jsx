@@ -562,8 +562,8 @@ export default function BlockchainWeb3Libraries() {
   return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] pb-28 sm:pb-36 overflow-x-hidden">
       {/* TOP HEADER */}
-      <div className="bg-white border-b border-[#E5E5E5] sticky top-0 z-30 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div className="bg-white border-b border-[#E5E5E5] sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#C2410C] mb-1">
@@ -584,7 +584,7 @@ export default function BlockchainWeb3Libraries() {
                 onClick={() => setActiveTab("interactive")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "interactive"
-                    ? "bg-[#C2410C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
@@ -595,7 +595,7 @@ export default function BlockchainWeb3Libraries() {
                 onClick={() => setActiveTab("theory")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "theory"
-                    ? "bg-[#C2410C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
@@ -606,7 +606,7 @@ export default function BlockchainWeb3Libraries() {
                 onClick={() => setActiveTab("lab")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "lab"
-                    ? "bg-[#C2410C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
@@ -617,7 +617,7 @@ export default function BlockchainWeb3Libraries() {
                 onClick={() => setActiveTab("assessment")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "assessment"
-                    ? "bg-[#C2410C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
@@ -628,7 +628,7 @@ export default function BlockchainWeb3Libraries() {
                 onClick={() => setActiveTab("tracker")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                   activeTab === "tracker"
-                    ? "bg-[#C2410C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#27272a] hover:text-[#C2410C] hover:bg-white/60"
                 }`}
               >
@@ -641,17 +641,17 @@ export default function BlockchainWeb3Libraries() {
       </div>
 
       {/* MODULE NAVIGATION BAR */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
         <ModuleNav currentModuleId="web3-libraries" />
       </div>
 
       {/* MAIN CONTENT AREA */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         
           {/* TAB 2: INTERACTIVE SIMULATORS */}
           {activeTab === "interactive" && (
             <div className="space-y-10">
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C] block mb-1">
@@ -669,7 +669,7 @@ export default function BlockchainWeb3Libraries() {
                       onClick={() => setSimulatorTab("selector")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         simulatorTab === "selector"
-                          ? "bg-[#C2410C] text-white shadow-xs"
+                          ? "bg-[#111111] text-white"
                           : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
@@ -679,7 +679,7 @@ export default function BlockchainWeb3Libraries() {
                       onClick={() => setSimulatorTab("playground")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         simulatorTab === "playground"
-                          ? "bg-[#C2410C] text-white shadow-xs"
+                          ? "bg-[#111111] text-white"
                           : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
@@ -689,7 +689,7 @@ export default function BlockchainWeb3Libraries() {
                       onClick={() => setSimulatorTab("wallet")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         simulatorTab === "wallet"
-                          ? "bg-[#C2410C] text-white shadow-xs"
+                          ? "bg-[#111111] text-white"
                           : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
@@ -699,7 +699,7 @@ export default function BlockchainWeb3Libraries() {
                       onClick={() => setSimulatorTab("gas")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                         simulatorTab === "gas"
-                          ? "bg-[#C2410C] text-white shadow-xs"
+                          ? "bg-[#111111] text-white"
                           : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
@@ -711,7 +711,7 @@ export default function BlockchainWeb3Libraries() {
                 {/* SIMULATOR 1: ABI & FUNCTION SELECTOR EXPLORER */}
                 {simulatorTab === "selector" && (
                   <div className="mt-6 space-y-6">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
                       <strong className="block text-[#111111] font-bold mb-1">
                         EVM Calldata Construction &amp; Dispatcher Mechanics
                       </strong>
@@ -721,7 +721,7 @@ export default function BlockchainWeb3Libraries() {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-4">
+                      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
                         <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555]">
                           Function Signature Configuration
                         </h3>
@@ -781,7 +781,7 @@ export default function BlockchainWeb3Libraries() {
                       </div>
 
                       {/* Calldata & JSON-RPC Output */}
-                      <div className="rounded-2xl border border-[#111111] bg-[#111111] p-5 text-neutral-200 font-mono text-xs space-y-4">
+                      <div className="rounded-xl border border-[#111111] bg-[#111111] p-5 text-neutral-200 font-mono text-xs space-y-4">
                         <div className="flex items-center justify-between border-b border-[#111111] pb-2">
                           <span className="text-amber-400 font-bold">// Computed 4-Byte Function Selector</span>
                           <span className="text-neutral-400 text-[10px]">bytes4(keccak256(sig))</span>
@@ -789,18 +789,18 @@ export default function BlockchainWeb3Libraries() {
 
                         <div className="p-3 rounded-xl bg-[#111111] border border-[#111111]">
                           <span className="text-neutral-400 block text-[11px] mb-1">Selector Hash:</span>
-                          <span className="text-lg font-bold text-orange-400">{calculatedSelector}</span>
+                          <span className="text-lg font-bold text-[#C2410C]">{calculatedSelector}</span>
                         </div>
 
                         <div>
                           <span className="text-neutral-400 block text-[11px] mb-1">Assembled Calldata Payload:</span>
                           <div className="p-3 rounded-xl bg-[#111111] border border-[#111111] text-[11px] break-all leading-relaxed">
-                            <span className="text-orange-400 font-bold">{calculatedSelector}</span>
+                            <span className="text-[#C2410C] font-bold">{calculatedSelector}</span>
                             <span className="text-[#FF8A57]">{paddedAddress}</span>
                             <span className="text-neutral-300">{paddedAmount}</span>
                           </div>
                           <div className="flex gap-4 text-[10px] text-neutral-400 mt-1">
-                            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-orange-400" /> Selector (4B)</span>
+                            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#FF6B2C]" /> Selector (4B)</span>
                             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#FF6B2C]" /> Address (32B)</span>
                             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#3F3F46]" /> Amount (32B)</span>
                           </div>
@@ -831,7 +831,7 @@ export default function BlockchainWeb3Libraries() {
                 {/* SIMULATOR 2: ETHERS.JS VS VIEM PLAYGROUND */}
                 {simulatorTab === "playground" && (
                   <div className="mt-6 space-y-6">
-                    <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-[#111111]">Select Operation:</span>
                         <select
@@ -848,7 +848,7 @@ export default function BlockchainWeb3Libraries() {
 
                       <button
                         onClick={executePlaygroundQuery}
-                        className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#c2410c] text-white text-xs font-bold transition cursor-pointer shadow-xs flex items-center gap-1.5"
+                        className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#c2410c] text-white text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
                       >
                         <span>Execute Simulated Query</span>
                         <ArrowRight size={13} />
@@ -857,10 +857,10 @@ export default function BlockchainWeb3Libraries() {
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                       {/* Ethers.js v6 Box */}
-                      <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-3">
+                      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-3">
                         <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2">
                           <span className="text-xs font-mono font-bold text-[#C2410C]">Ethers.js v6 Implementation</span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">Class &amp; Provider Pattern</span>
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#555555]">Class &amp; Provider Pattern</span>
                         </div>
 
                         <pre className="p-3 rounded-xl bg-[#111111] text-neutral-200 font-mono text-[11px] overflow-x-auto leading-relaxed">
@@ -887,7 +887,7 @@ console.log(gasLimit.toString()); // returns BigInt 52400n`}
                       </div>
 
                       {/* Viem Box */}
-                      <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-3">
+                      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-3">
                         <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-2">
                           <span className="text-xs font-mono font-bold text-[#111111]">Viem Implementation</span>
                           <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#111111]">TypeScript-First Client Action</span>
@@ -922,7 +922,7 @@ console.log(formatEther(balance)); // returns string "142.84"`}
 
                     {/* Simulated Response Box */}
                     {playgroundResult && (
-                      <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2 border border-[#111111]">
+                      <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2 border border-[#111111]">
                         <div className="flex items-center justify-between text-amber-400">
                           <span className="font-bold">// RPC Response Payload Received ({playgroundLatency}ms)</span>
                           <span className="text-[10px] text-neutral-400">Status: 200 OK</span>
@@ -938,7 +938,7 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                 {/* SIMULATOR 3: METAMASK EIP-1193 SIMULATOR */}
                 {simulatorTab === "wallet" && (
                   <div className="mt-6 space-y-6">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
                           <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#111111]">
@@ -956,7 +956,7 @@ console.log(formatEther(balance)); // returns string "142.84"`}
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {/* Left: Wallet State Simulator */}
-                      <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 space-y-4">
+                      <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 space-y-4">
                         <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                           <span className="text-xs font-bold text-[#111111]">Wallet State:</span>
                           <button
@@ -964,7 +964,7 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                               isWalletConnected
                                 ? "bg-red-50 text-red-600 border border-red-200 hover:bg-red-100"
-                                : "bg-[#C2410C] text-white hover:bg-[#c2410c]"
+                                : "bg-[#111111] text-white hover:bg-[#c2410c]"
                             }`}
                           >
                             {isWalletConnected ? "Disconnect Wallet" : "Connect MetaMask (eth_requestAccounts)"}
@@ -1004,8 +1004,8 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                               </select>
                             </div>
 
-                            <div className="p-3 rounded-xl bg-orange-50 border border-orange-200">
-                              <span className="text-[10px] font-mono text-orange-800 uppercase block font-bold">ETH Balance:</span>
+                            <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                              <span className="text-[10px] font-mono text-[#111111] uppercase block font-bold">ETH Balance:</span>
                               <span className="text-base font-bold font-mono text-[#C2410C]">142.845 ETH</span>
                             </div>
                           </div>
@@ -1013,7 +1013,7 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                       </div>
 
                       {/* Right: Error Simulation Box */}
-                      <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 space-y-3">
+                      <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 space-y-3">
                         <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555]">
                           EIP-1193 Error Simulation Triggers
                         </h3>
@@ -1062,7 +1062,7 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                 {/* SIMULATOR 4: EIP-1559 GAS CALCULATOR */}
                 {simulatorTab === "gas" && (
                   <div className="mt-6 space-y-6">
-                    <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 space-y-6">
+                    <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 space-y-6">
                       <div className="border-b border-[#E5E5E5] pb-4">
                         <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#C2410C]">
                           EIP-1559 Fee Dynamics
@@ -1173,7 +1173,7 @@ console.log(formatEther(balance)); // returns string "142.84"`}
                       </div>
 
                       {/* Simulated Receipt Preview */}
-                      <div className="p-4 rounded-2xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
+                      <div className="p-4 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs space-y-2">
                         <div className="flex items-center justify-between text-amber-400">
                           <span className="font-bold">// Simulated Transaction Receipt (eth_getTransactionReceipt)</span>
                           <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px]">
@@ -1206,7 +1206,7 @@ console.log(formatEther(balance)); // returns string "142.84"`}
   {/* THEORY SECTION: PARTS 1 - 16 */}
 
   {/* PART 1: BLOCKCHAIN INTERACTION FROM JAVASCRIPT */}
-  <div id="part-1" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-1" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 1</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Blockchain Interaction from JavaScript</h2>
@@ -1312,7 +1312,7 @@ console.log(formatEther(balance)); // returns string "142.84"`}
   </div>
 
   {/* PART 2: JSON-RPC FUNDAMENTALS */}
-  <div id="part-2" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-2" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 2</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">JSON-RPC Fundamentals</h2>
@@ -1439,7 +1439,7 @@ getEthBalance("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045").then(console.log);`}
   </div>
 
   {/* PART 3: WEB3.JS ARCHITECTURE */}
-  <div id="part-3" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-3" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 3</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Web3.js Architecture &amp; Migration</h2>
@@ -1513,7 +1513,7 @@ console.log("Total Supply:", supply);`}</pre>
   </div>
 
   {/* PART 4: ETHERS.JS ARCHITECTURE */}
-  <div id="part-4" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-4" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 4</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Ethers.js Architecture</h2>
@@ -1621,7 +1621,7 @@ if (window.ethereum) {
   </div>
 
   {/* PART 5: ABI ENCODING AND DECODING */}
-  <div id="part-5" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-5" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 5</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">ABI Encoding &amp; Decoding</h2>
@@ -1694,7 +1694,7 @@ console.log("Decoded Amount:", ethers.formatUnits(decoded[1], 18));`}</pre>
   </div>
 
   {/* PART 6: CONTRACT INSTANCES */}
-  <div id="part-6" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-6" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 6</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Contract Instances</h2>
@@ -1748,7 +1748,7 @@ const tokenReadWrite = new ethers.Contract(contractAddress, abi, signer);`}</pre
   </div>
 
   {/* PART 7: READING SMART CONTRACT STATE */}
-  <div id="part-7" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-7" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 7</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Reading Smart Contract State</h2>
@@ -1799,7 +1799,7 @@ console.log("Token #42 Owner:", owner);`}</pre>
   </div>
 
   {/* PART 8: WRITING SMART CONTRACT TRANSACTIONS */}
-  <div id="part-8" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-8" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 8</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Writing Smart Contract Transactions</h2>
@@ -1862,7 +1862,7 @@ console.log("Status:", receipt.status === 1 ? "SUCCESS" : "REVERTED");`}</pre>
   </div>
 
   {/* PART 9: EVENT SUBSCRIPTIONS & LISTENING */}
-  <div id="part-9" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-9" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 9</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Event Subscriptions &amp; Blockchain Logs</h2>
@@ -1939,7 +1939,7 @@ useEffect(() => {
   </div>
 
   {/* PART 10: VIEM ARCHITECTURE */}
-  <div id="part-10" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-10" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 10</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Viem Architecture &amp; TypeScript Integration</h2>
@@ -2030,7 +2030,7 @@ const txHash = await walletClient.writeContract({
   </div>
 
   {/* PART 11: WEB3.JS VS ETHERS.JS VS VIEM */}
-  <div id="part-11" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-11" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 11</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Comprehensive Library Comparison</h2>
@@ -2078,7 +2078,7 @@ const txHash = await walletClient.writeContract({
   </div>
 
   {/* PART 12: WALLET INTEGRATION */}
-  <div id="part-12" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-12" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 12</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Wallet Integration &amp; EIP-1193</h2>
@@ -2145,7 +2145,7 @@ useEffect(() => {
   </div>
 
   {/* PART 13: GAS ESTIMATION */}
-  <div id="part-13" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-13" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 13</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Gas Estimation &amp; EIP-1559 Economics</h2>
@@ -2197,7 +2197,7 @@ const safeGasLimit = (estimatedGas * 120n) / 100n;`}</pre>
   </div>
 
   {/* PART 14: TRANSACTION RECEIPT HANDLING */}
-  <div id="part-14" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-14" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 14</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Transaction Receipt Handling</h2>
@@ -2254,7 +2254,7 @@ if (receipt.status === "success") {
   </div>
 
   {/* PART 15: RPC PROVIDER CONFIGURATION */}
-  <div id="part-15" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-15" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 15</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">RPC Provider Configuration &amp; Security</h2>
@@ -2318,7 +2318,7 @@ if (receipt.status === "success") {
   </div>
 
   {/* PART 16: ERROR HANDLING */}
-  <div id="part-16" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-16" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 16</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Error Handling in Production</h2>
@@ -2384,7 +2384,7 @@ async function handleSafeTransaction(contractAction) {
   {/* PRACTICAL LAB & PROJECT ASSIGNMENT: PARTS 17 - 18 */}
 
   {/* PART 17: PRACTICAL LAB */}
-  <div id="part-17" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-17" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 17</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Practical Lab: Build a React + TypeScript + Viem dApp</h2>
@@ -2698,7 +2698,7 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
   </div>
 
   {/* PART 18: ADVANCED PROJECT ASSIGNMENT */}
-  <div id="part-18" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div id="part-18" className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 18</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Advanced Project Assignment: Complete Web3 Token Dashboard</h2>
@@ -2790,7 +2790,7 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
   {/* PART 19: KNOWLEDGE ASSESSMENT & INTERVIEW SCENARIOS */}
 
   {/* SECTION HEADER */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 19</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Knowledge Assessment &amp; Senior Architect Scenarios</h2>
@@ -2801,7 +2801,7 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
   </div>
 
   {/* 20 MULTIPLE CHOICE QUESTIONS */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
       <div>
         <h3 className="text-lg sm:text-xl font-bold text-[#111111]">Part 19.1: Conceptual Knowledge Quiz (20 Questions)</h3>
@@ -2892,7 +2892,7 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
   </div>
 
   {/* 15 SENIOR WEB3 ARCHITECT INTERVIEW SCENARIOS */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="mb-6 pb-6 border-b border-[#E5E5E5]">
       <h3 className="text-lg sm:text-xl font-bold text-[#111111]">
         Part 19.2: Senior Web3 Architect Interview Scenarios (15 Real-World Case Studies)
@@ -2962,7 +2962,7 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
   {/* PART 20: MODULE SUMMARY, 26-OBJECTIVE TRACKER & OFFICIAL RESOURCES */}
 
   {/* PART 20: KEY CONCEPTS SUMMARY */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex items-center gap-3 mb-4">
       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C]">Part 20</span>
       <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">Module Summary &amp; Key Architectural Takeaways</h2>
@@ -3009,7 +3009,7 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
   </div>
 
   {/* 26-OBJECTIVE COMPLETION TRACKER */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[#E5E5E5]">
       <div>
         <h3 className="text-lg sm:text-xl font-bold text-[#111111]">Module 13 Mastery Checklist (26 Core Objectives)</h3>
@@ -3076,7 +3076,7 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
   </div>
 
   {/* OFFICIAL DOCUMENTATION & LEARNING RESOURCES */}
-  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm">
+  <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
     <h3 className="text-lg sm:text-xl font-bold text-[#111111] mb-4">Official Documentation &amp; Learning Resources</h3>
     <p className="text-xs sm:text-sm text-[#52525b] mb-6">
       Continue your studies with official references, documentation, and protocol specifications:
@@ -3169,11 +3169,11 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
       </main>
 
       {/* BOTTOM PREV / NEXT NAVIGATION BAR */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-[#E5E5E5]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-[#E5E5E5]">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/blockchain/tokens")}
-            className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] font-bold text-sm text-[#27272a] flex items-center justify-center gap-2 shadow-xs transition-colors"
+            className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] font-bold text-sm text-[#27272a] flex items-center justify-center gap-2 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 text-[#C2410C]" />
             <span>Previous: Module 12 — ERC Token Standards</span>
@@ -3181,7 +3181,7 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
 
           <button
             onClick={() => navigate("/learning/blockchain/dapp-development")}
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#C2410C] hover:bg-[#c2410c] font-bold text-sm text-white flex items-center justify-center gap-2 shadow-sm transition-colors"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#111111] hover:bg-[#c2410c] font-bold text-sm text-white flex items-center justify-center gap-2 transition-colors"
           >
             <span>Next: Module 14 — Full-Stack DApp Development</span>
             <ArrowRight className="w-4 h-4" />

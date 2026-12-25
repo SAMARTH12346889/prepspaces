@@ -34,17 +34,17 @@ export function NeuronActivationPlayground() {
   }, [x1, x2, x3, w1, w2, w3, b, actFunc]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+          <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
             Deep Learning Simulator 01
           </span>
           <h3 className="text-base font-bold text-[#111111]">
             Artificial Neuron &amp; Non-Linear Activation Playground
           </h3>
         </div>
-        <span className="text-xs font-mono bg-orange-50 text-orange-800 px-3 py-1 rounded-full border border-orange-200 font-bold">
+        <span className="text-xs font-mono bg-[#F4F4F5] text-[#555555] px-3 py-1 rounded-full border border-[#E5E5E5] font-bold">
           Activation Output: a = {a.toFixed(4)}
         </span>
       </div>
@@ -106,7 +106,7 @@ export function NeuronActivationPlayground() {
                   onClick={() => setActFunc(fn)}
                   className={`py-1 text-[11px] font-mono font-bold rounded-lg border transition-all ${
                     actFunc === fn
-                      ? "bg-orange-600 text-white border-orange-600"
+                      ? "bg-[#111111] text-white border-[#111111]"
                       : "bg-[#f5f2eb] text-[#555555] border-[#E5E5E5] hover:bg-white"
                   }`}
                 >
@@ -129,12 +129,12 @@ export function NeuronActivationPlayground() {
 
             <div className="flex justify-between pt-1">
               <span>Weights (w1, w2, w3):</span>
-              <span className="text-orange-600 font-bold">{w1}, {w2}, {w3}</span>
+              <span className="text-[#C2410C] font-bold">{w1}, {w2}, {w3}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-              <input type="range" min="-1" max="2" step="0.1" value={w1} onChange={(e) => setW1(parseFloat(e.target.value))} className="accent-orange-600" />
-              <input type="range" min="-1" max="2" step="0.1" value={w2} onChange={(e) => setW2(parseFloat(e.target.value))} className="accent-orange-600" />
-              <input type="range" min="-1" max="2" step="0.1" value={w3} onChange={(e) => setW3(parseFloat(e.target.value))} className="accent-orange-600" />
+              <input type="range" min="-1" max="2" step="0.1" value={w1} onChange={(e) => setW1(parseFloat(e.target.value))} className="accent-[#111111]" />
+              <input type="range" min="-1" max="2" step="0.1" value={w2} onChange={(e) => setW2(parseFloat(e.target.value))} className="accent-[#111111]" />
+              <input type="range" min="-1" max="2" step="0.1" value={w3} onChange={(e) => setW3(parseFloat(e.target.value))} className="accent-[#111111]" />
             </div>
 
             <div className="flex justify-between pt-1">
@@ -160,10 +160,10 @@ export function XORDecisionBoundaryTool() {
   const [modelType, setModelType] = useState("mlp"); // 'perceptron' | 'mlp'
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+          <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
             Deep Learning Simulator 02
           </span>
           <h3 className="text-base font-bold text-[#111111]">
@@ -222,7 +222,7 @@ export function XORDecisionBoundaryTool() {
 
           <div className="flex justify-between w-full text-[11px] font-mono text-[#6B6B6B] pt-2 px-2 border-t border-[#E5E5E5] mt-2">
             <span>● Class 0: (0,0), (1,1)</span>
-            <span className="text-orange-600 font-bold">● Class 1: (0,1), (1,0)</span>
+            <span className="text-[#C2410C] font-bold">● Class 1: (0,1), (1,0)</span>
           </div>
         </div>
 
@@ -304,17 +304,17 @@ export function BackpropagationGradientSimulator() {
   }, [x, w, y, lr]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+          <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
             Deep Learning Simulator 03
           </span>
           <h3 className="text-base font-bold text-[#111111]">
             Backpropagation Chain Rule &amp; Gradient Tracing
           </h3>
         </div>
-        <span className="text-xs font-mono bg-orange-50 text-orange-800 px-3 py-1 rounded-full border border-orange-200 font-bold">
+        <span className="text-xs font-mono bg-[#F4F4F5] text-[#555555] px-3 py-1 rounded-full border border-[#E5E5E5] font-bold">
           Loss L = {calc.loss.toFixed(4)}
         </span>
       </div>
@@ -343,22 +343,22 @@ export function BackpropagationGradientSimulator() {
           </div>
 
           <div className="flex items-center justify-between border-b border-[#E5E5E5] pt-2 pb-2">
-            <span className="text-orange-700 font-bold">&larr; 2. BACKWARD PASS (CHAIN RULE)</span>
+            <span className="text-[#C2410C] font-bold">&larr; 2. BACKWARD PASS (CHAIN RULE)</span>
             <span className="text-[#6B6B6B]">dL/dw = (dL/dz) &times; (dz/dw)</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-[11px]">
-            <div className="bg-orange-50 p-2 rounded-lg border border-orange-200">
+            <div className="bg-[#F4F4F5] p-2 rounded-lg border border-[#E5E5E5]">
               <span className="text-[#6B6B6B] block">&part;L/&part;z = p - y</span>
-              <span className="font-bold text-orange-900">{calc.dL_dz.toFixed(4)}</span>
+              <span className="font-bold text-[#111111]">{calc.dL_dz.toFixed(4)}</span>
             </div>
-            <div className="bg-orange-50 p-2 rounded-lg border border-orange-200">
+            <div className="bg-[#F4F4F5] p-2 rounded-lg border border-[#E5E5E5]">
               <span className="text-[#6B6B6B] block">&part;z/&part;w = x</span>
-              <span className="font-bold text-orange-900">{x.toFixed(1)}</span>
+              <span className="font-bold text-[#111111]">{x.toFixed(1)}</span>
             </div>
-            <div className="bg-orange-50 p-2 rounded-lg border border-orange-200">
+            <div className="bg-[#F4F4F5] p-2 rounded-lg border border-[#E5E5E5]">
               <span className="text-[#6B6B6B] block">&part;L/&part;w (Gradient)</span>
-              <span className="font-bold text-orange-700">{calc.dL_dw.toFixed(4)}</span>
+              <span className="font-bold text-[#C2410C]">{calc.dL_dw.toFixed(4)}</span>
             </div>
           </div>
 
@@ -375,17 +375,17 @@ export function BackpropagationGradientSimulator() {
           <div>
             <label className="text-xs font-bold text-[#555555] flex justify-between">
               <span>Input Signal (x):</span>
-              <span className="font-mono text-orange-600">{x.toFixed(1)}</span>
+              <span className="font-mono text-[#C2410C]">{x.toFixed(1)}</span>
             </label>
-            <input type="range" min="0.5" max="4.0" step="0.5" value={x} onChange={(e) => setX(parseFloat(e.target.value))} className="w-full accent-orange-600" />
+            <input type="range" min="0.5" max="4.0" step="0.5" value={x} onChange={(e) => setX(parseFloat(e.target.value))} className="w-full accent-[#111111]" />
           </div>
 
           <div>
             <label className="text-xs font-bold text-[#555555] flex justify-between">
               <span>Current Weight (w):</span>
-              <span className="font-mono text-orange-600">{w.toFixed(2)}</span>
+              <span className="font-mono text-[#C2410C]">{w.toFixed(2)}</span>
             </label>
-            <input type="range" min="-1.0" max="2.0" step="0.1" value={w} onChange={(e) => setW(parseFloat(e.target.value))} className="w-full accent-orange-600" />
+            <input type="range" min="-1.0" max="2.0" step="0.1" value={w} onChange={(e) => setW(parseFloat(e.target.value))} className="w-full accent-[#111111]" />
           </div>
 
           <div>
@@ -443,17 +443,17 @@ export function TensorDimensionArchitectureTool() {
   }, [dIn, h1, h2, nOut]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+          <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
             Deep Learning Simulator 04
           </span>
           <h3 className="text-base font-bold text-[#111111]">
             Tensor Dimensions &amp; Parameter Calculation Engine
           </h3>
         </div>
-        <span className="text-xs font-mono bg-orange-50 text-orange-800 px-3 py-1 rounded-full border border-orange-200 font-bold">
+        <span className="text-xs font-mono bg-[#F4F4F5] text-[#555555] px-3 py-1 rounded-full border border-[#E5E5E5] font-bold">
           Total Parameters: {totalParams.toLocaleString()}
         </span>
       </div>
@@ -471,8 +471,8 @@ export function TensorDimensionArchitectureTool() {
             </div>
           </div>
 
-          <div className="bg-white p-3 rounded-xl border border-orange-200 shadow-2xs">
-            <div className="flex justify-between items-center text-orange-600 text-[10px] font-bold">
+          <div className="bg-white p-3 rounded-xl border border-[#E5E5E5] shadow-2xs">
+            <div className="flex justify-between items-center text-[#C2410C] text-[10px] font-bold">
               <span>LAYER 1 (Dense + ReLU)</span>
               <span>{p1.toLocaleString()} params</span>
             </div>
@@ -481,8 +481,8 @@ export function TensorDimensionArchitectureTool() {
             </div>
           </div>
 
-          <div className="bg-white p-3 rounded-xl border border-orange-200 shadow-2xs">
-            <div className="flex justify-between items-center text-orange-600 text-[10px] font-bold">
+          <div className="bg-white p-3 rounded-xl border border-[#E5E5E5] shadow-2xs">
+            <div className="flex justify-between items-center text-[#C2410C] text-[10px] font-bold">
               <span>LAYER 2 (Dense + ReLU)</span>
               <span>{p2.toLocaleString()} params</span>
             </div>
@@ -507,19 +507,19 @@ export function TensorDimensionArchitectureTool() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
             <div>
               <label className="font-bold text-[#555555] block">Batch (B): {bSize}</label>
-              <input type="range" min="8" max="128" step="8" value={bSize} onChange={(e) => setBSize(parseInt(e.target.value))} className="w-full accent-orange-600" />
+              <input type="range" min="8" max="128" step="8" value={bSize} onChange={(e) => setBSize(parseInt(e.target.value))} className="w-full accent-[#111111]" />
             </div>
             <div>
               <label className="font-bold text-[#555555] block">Inputs (d): {dIn}</label>
-              <input type="range" min="2" max="32" step="2" value={dIn} onChange={(e) => setDIn(parseInt(e.target.value))} className="w-full accent-orange-600" />
+              <input type="range" min="2" max="32" step="2" value={dIn} onChange={(e) => setDIn(parseInt(e.target.value))} className="w-full accent-[#111111]" />
             </div>
             <div>
               <label className="font-bold text-[#555555] block">Hidden 1: {h1}</label>
-              <input type="range" min="16" max="256" step="16" value={h1} onChange={(e) => setH1(parseInt(e.target.value))} className="w-full accent-orange-600" />
+              <input type="range" min="16" max="256" step="16" value={h1} onChange={(e) => setH1(parseInt(e.target.value))} className="w-full accent-[#111111]" />
             </div>
             <div>
               <label className="font-bold text-[#555555] block">Hidden 2: {h2}</label>
-              <input type="range" min="8" max="128" step="8" value={h2} onChange={(e) => setH2(parseInt(e.target.value))} className="w-full accent-orange-600" />
+              <input type="range" min="8" max="128" step="8" value={h2} onChange={(e) => setH2(parseInt(e.target.value))} className="w-full accent-[#111111]" />
             </div>
             <div>
               <label className="font-bold text-[#555555] block">Classes (C): {nOut}</label>
@@ -582,10 +582,10 @@ export function OptimizerConvergenceSimulator() {
   const currentPath = trajectories[opt].slice(0, step + 1);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold text-orange-600 uppercase tracking-wider block">
+          <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase tracking-wider block">
             Deep Learning Simulator 05
           </span>
           <h3 className="text-base font-bold text-[#111111]">
@@ -637,7 +637,7 @@ export function OptimizerConvergenceSimulator() {
 
           <div className="flex justify-between w-full text-[11px] font-mono text-[#6B6B6B] pt-2 px-2 border-t border-[#E5E5E5] mt-2">
             <span>Start: (w1, w2)</span>
-            <span className="text-orange-600 font-bold">&rarr; Optimizer: {opt.toUpperCase()}</span>
+            <span className="text-[#C2410C] font-bold">&rarr; Optimizer: {opt.toUpperCase()}</span>
           </div>
         </div>
 
@@ -669,7 +669,7 @@ export function OptimizerConvergenceSimulator() {
             <button
               onClick={() => setStep((s) => Math.min(5, s + 1))}
               disabled={step >= 5}
-              className="flex-1 py-2 bg-orange-600 hover:bg-orange-700 disabled:opacity-40 text-white font-mono text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-xs"
+              className="flex-1 py-2 bg-[#111111] hover:bg-[#27272A] disabled:opacity-40 text-white font-mono text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all"
             >
               <Play size={14} /> Step Forward
             </button>

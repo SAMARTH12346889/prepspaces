@@ -180,9 +180,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* AMBIENT BACKGROUND GLOWS */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-orange-400/10 blur-[130px]" />
-        <div className="absolute top-1/2 -left-40 h-[600px] w-[600px] rounded-full bg-amber-400/10 blur-[150px]" />
-        <div className="absolute -bottom-40 right-1/4 h-[500px] w-[500px] rounded-full bg-orange-500/10 blur-[140px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
@@ -193,7 +190,7 @@ return (
         />
 
         {/* HERO BANNER */}
-        <header className="relative mb-6 overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 shadow-xs text-[#111111]">
+        <header className="relative mb-6 overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 text-[#111111]">
           <div className="relative z-10 max-w-4xl">
             <p className="text-[13px] font-semibold text-[#555555] mb-2">
               DevOps &amp; SRE · Module 01 · Linux System Administration
@@ -264,7 +261,7 @@ return (
           <div className="grid gap-8 lg:grid-cols-12 mb-16">
             {/* TOPIC SELECTOR (COL-4) */}
             <div className="lg:col-span-4 space-y-3">
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
                 <h2 className="text-[14px] font-bold text-[#111111] mb-3 px-2">
                   DevOps Module 1 Syllabus · 10 Topics
                 </h2>
@@ -290,7 +287,7 @@ return (
                         <span
                           className={`text-[13px] px-2 py-0.5 rounded-full font-mono ${
                             selectedTopic === idx
-                              ? "bg-orange-50 text-[#C2410C]"
+                              ? "bg-[#F4F4F5] text-[#C2410C]"
                               : "bg-[#F4F4F5] text-[#555555]"
                           }`}
                         >
@@ -304,8 +301,8 @@ return (
               </div>
 
               {/* QS TOP 10 ACADEMIC FOUNDATIONS CARD */}
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
-                <span className="inline-block rounded-full bg-orange-100 text-orange-700 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider mb-2">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
+                <span className="inline-block rounded-full bg-[#F4F4F5] text-[#555555] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider mb-2">
                   Top 10 QS Universities 2027
                 </span>
                 <h3 className="text-sm font-bold text-[#111111]">Academic OS Foundations</h3>
@@ -336,11 +333,11 @@ return (
 
             {/* MAIN TOPIC CONTENT (COL-8) */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10">
                 {/* TOPIC HEADER */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5E5E5]">
                   <div>
-                    <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">
+                    <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                       {currentTopic.badge}
                     </span>
                     <h2 className="text-2xl font-black text-[#111111] mt-1">{currentTopic.title}</h2>
@@ -380,21 +377,21 @@ return (
                   <h3 className="text-[13px] font-bold text-[#555555] mb-2">
                     Linux Architecture &amp; Kernel Flow Diagram
                   </h3>
-                  <pre className="rounded-2xl bg-[#111111] p-4 text-[11px] font-mono leading-relaxed text-neutral-200 overflow-x-auto shadow-inner border border-[#111111]">
+                  <pre className="rounded-xl bg-[#111111] p-4 text-[11px] font-mono leading-relaxed text-neutral-200 overflow-x-auto border border-[#111111]">
                     {currentTopic.diagram}
                   </pre>
                 </div>
 
                 {/* KEY TAKEAWAYS */}
-                <div className="mt-6 rounded-2xl bg-orange-50/60 border border-orange-200/80 p-5">
-                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-orange-800 mb-3 flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-orange-600" />
+                <div className="mt-6 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] p-5">
+                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#111111] mb-3 flex items-center gap-2">
+                    <CheckCircle2 size={16} className="text-[#C2410C]" />
                     Essential DevOps Administration Takeaways
                   </h4>
                   <ul className="space-y-2 text-xs text-[#555555]">
                     {currentTopic.keyTakeaways.map((takeaway, tIdx) => (
                       <li key={tIdx} className="flex items-start gap-2">
-                        <span className="text-orange-500 font-bold shrink-0">•</span>
+                        <span className="text-[#C2410C] font-bold shrink-0">•</span>
                         <span>{takeaway}</span>
                       </li>
                     ))}
@@ -407,7 +404,7 @@ return (
                     <FileCode size={14} />
                     Verified Terminal Commands & Production Snippets
                   </h4>
-                  <pre className="rounded-2xl bg-[#111111] p-4 text-[11px] font-mono leading-relaxed text-emerald-400 overflow-x-auto shadow-inner border border-[#111111]">
+                  <pre className="rounded-xl bg-[#111111] p-4 text-[11px] font-mono leading-relaxed text-emerald-400 overflow-x-auto border border-[#111111]">
                     {currentTopic.codeExample}
                   </pre>
                 </div>
@@ -420,9 +417,9 @@ return (
         {/* VIEW 2: LAB 1 - INTERACTIVE BASH TERMINAL COMMAND SIMULATOR */}
         {/* =================================================================== */}
         {activeTab === "terminal-lab" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs mb-16">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 mb-16">
             <div className="max-w-3xl mb-8">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-orange-600">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                 Interactive Engineering Lab 1 • Linux CLI Simulation
               </span>
               <h2 className="text-2xl font-black text-[#111111] mt-1">
@@ -451,7 +448,7 @@ return (
                 <button
                   key={cmd}
                   onClick={() => handleExecuteCommand(cmd)}
-                  className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-1.5 font-mono text-[11px] font-bold text-[#555555] hover:border-orange-400 hover:bg-orange-50/50 transition shadow-2xs"
+                  className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-1.5 font-mono text-[11px] font-bold text-[#555555] hover:border-[#E5E5E5] hover:bg-[#F4F4F5] transition shadow-2xs"
                 >
                   {cmd}
                 </button>
@@ -465,7 +462,7 @@ return (
             </div>
 
             {/* TERMINAL SURFACE */}
-            <div className="rounded-xl border border-[#111111] bg-[#141416] p-5 md:p-7 shadow-2xl font-mono text-xs">
+            <div className="rounded-xl border border-[#111111] bg-[#141416] p-5 md:p-7 font-mono text-xs">
               <div className="flex items-center justify-between pb-3 border-b border-[#111111] mb-4 text-neutral-400 text-[11px]">
                 <div className="flex items-center gap-2">
                   <div className="h-3 w-3 rounded-full bg-rose-500/80" />
@@ -481,7 +478,7 @@ return (
                 {terminalHistory.map((item, idx) => (
                   <div key={idx} className="space-y-1">
                     <div className="flex items-center gap-2 text-emerald-400 font-bold">
-                      <span className="text-orange-400">devops@ubuntu-server:~$</span>
+                      <span className="text-[#C2410C]">devops@ubuntu-server:~$</span>
                       <span>{item.cmd}</span>
                     </div>
                     <pre className="text-neutral-300 whitespace-pre-wrap leading-relaxed pl-4 border-l-2 border-[#111111] font-mono text-[11px]">
@@ -499,7 +496,7 @@ return (
                 }}
                 className="mt-5 flex items-center gap-2 border-t border-[#111111] pt-3"
               >
-                <span className="text-orange-400 font-bold">devops@ubuntu-server:~$</span>
+                <span className="text-[#C2410C] font-bold">devops@ubuntu-server:~$</span>
                 <input
                   type="text"
                   value={terminalInput}
@@ -509,7 +506,7 @@ return (
                 />
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#FF6B2C] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#C2410C] transition"
+                  className="rounded-xl bg-[#111111] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#C2410C] transition"
                 >
                   Run
                 </button>
@@ -522,9 +519,9 @@ return (
         {/* VIEW 3: LAB 2 - PERMISSIONS & OCTAL MODE SANDBOX */}
         {/* =================================================================== */}
         {activeTab === "permissions-lab" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs mb-16">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 mb-16">
             <div className="max-w-3xl mb-8">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-orange-600">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                 Interactive Engineering Lab 2 • Unix DAC & Permissions
               </span>
               <h2 className="text-2xl font-black text-[#111111] mt-1">
@@ -539,10 +536,10 @@ return (
             {/* INTERACTIVE BIT TOGGLE MATRIX */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               {/* OWNER */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
                 <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                   <span className="font-mono text-xs font-bold uppercase text-[#555555]">Owner (User / u)</span>
-                  <span className="font-mono text-base font-black text-orange-600">Value: {octalOwner}</span>
+                  <span className="font-mono text-base font-black text-[#C2410C]">Value: {octalOwner}</span>
                 </div>
                 <div className="mt-4 space-y-3">
                   {[
@@ -556,7 +553,7 @@ return (
                         type="checkbox"
                         checked={bit.val}
                         onChange={(e) => setPermOwner((prev) => ({ ...prev, [bit.key]: e.target.checked }))}
-                        className="h-4 w-4 rounded accent-orange-500 cursor-pointer"
+                        className="h-4 w-4 rounded accent-[#111111] cursor-pointer"
                       />
                     </label>
                   ))}
@@ -564,10 +561,10 @@ return (
               </div>
 
               {/* GROUP */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
                 <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                   <span className="font-mono text-xs font-bold uppercase text-[#555555]">Group (g)</span>
-                  <span className="font-mono text-base font-black text-orange-600">Value: {octalGroup}</span>
+                  <span className="font-mono text-base font-black text-[#C2410C]">Value: {octalGroup}</span>
                 </div>
                 <div className="mt-4 space-y-3">
                   {[
@@ -581,7 +578,7 @@ return (
                         type="checkbox"
                         checked={bit.val}
                         onChange={(e) => setPermGroup((prev) => ({ ...prev, [bit.key]: e.target.checked }))}
-                        className="h-4 w-4 rounded accent-orange-500 cursor-pointer"
+                        className="h-4 w-4 rounded accent-[#111111] cursor-pointer"
                       />
                     </label>
                   ))}
@@ -589,10 +586,10 @@ return (
               </div>
 
               {/* OTHERS */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
                 <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                   <span className="font-mono text-xs font-bold uppercase text-[#555555]">Others / World (o)</span>
-                  <span className="font-mono text-base font-black text-orange-600">Value: {octalOther}</span>
+                  <span className="font-mono text-base font-black text-[#C2410C]">Value: {octalOther}</span>
                 </div>
                 <div className="mt-4 space-y-3">
                   {[
@@ -606,7 +603,7 @@ return (
                         type="checkbox"
                         checked={bit.val}
                         onChange={(e) => setPermOther((prev) => ({ ...prev, [bit.key]: e.target.checked }))}
-                        className="h-4 w-4 rounded accent-orange-500 cursor-pointer"
+                        className="h-4 w-4 rounded accent-[#111111] cursor-pointer"
                       />
                     </label>
                   ))}
@@ -615,7 +612,7 @@ return (
             </div>
 
             {/* SPECIAL PERMISSIONS TOGGLES */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-4 mb-8">
+            <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 p-4 mb-8">
               <span className="font-mono text-xs font-bold uppercase text-[#555555] block mb-3">
                 Special Permission Bits (Advanced):
               </span>
@@ -625,7 +622,7 @@ return (
                     type="checkbox"
                     checked={specialBits.suid}
                     onChange={(e) => setSpecialBits((prev) => ({ ...prev, suid: e.target.checked }))}
-                    className="h-4 w-4 rounded accent-orange-500"
+                    className="h-4 w-4 rounded accent-[#111111]"
                   />
                   <span className="font-medium">SUID (4xxx: Exec as Owner, e.g. /usr/bin/passwd)</span>
                 </label>
@@ -634,7 +631,7 @@ return (
                     type="checkbox"
                     checked={specialBits.sgid}
                     onChange={(e) => setSpecialBits((prev) => ({ ...prev, sgid: e.target.checked }))}
-                    className="h-4 w-4 rounded accent-orange-500"
+                    className="h-4 w-4 rounded accent-[#111111]"
                   />
                   <span className="font-medium">SGID (2xxx: Inherit group in directories)</span>
                 </label>
@@ -643,7 +640,7 @@ return (
                     type="checkbox"
                     checked={specialBits.sticky}
                     onChange={(e) => setSpecialBits((prev) => ({ ...prev, sticky: e.target.checked }))}
-                    className="h-4 w-4 rounded accent-orange-500"
+                    className="h-4 w-4 rounded accent-[#111111]"
                   />
                   <span className="font-medium">Sticky Bit (1xxx: Only owner can delete, e.g. /tmp)</span>
                 </label>
@@ -651,8 +648,8 @@ return (
             </div>
 
             {/* REAL-TIME CALCULATION & CONTEXT CARD */}
-            <div className="rounded-xl border border-orange-200 bg-orange-50/40 p-6 md:p-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6 border-b border-orange-200/60">
+            <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-6 md:p-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6 border-b border-[#E5E5E5]">
                 <div>
                   <span className="font-mono text-xs font-bold uppercase text-[#6B6B6B]">Numeric Mode (chmod)</span>
                   <div className="text-3xl md:text-4xl font-black font-mono text-[#111111] mt-1">
@@ -661,14 +658,14 @@ return (
                 </div>
                 <div>
                   <span className="font-mono text-xs font-bold uppercase text-[#6B6B6B]">Symbolic String (ls -l)</span>
-                  <div className="text-3xl md:text-4xl font-black font-mono text-orange-600 mt-1">
+                  <div className="text-3xl md:text-4xl font-black font-mono text-[#C2410C] mt-1">
                     {symbolicString}
                   </div>
                 </div>
               </div>
 
               <div className="mt-6">
-                <span className="font-mono text-xs font-bold uppercase text-orange-800 block mb-1">
+                <span className="font-mono text-xs font-bold uppercase text-[#111111] block mb-1">
                   Production DevOps Analysis & Guidance:
                 </span>
                 <p className="text-xs md:text-sm text-[#111111] leading-relaxed font-medium">
@@ -683,10 +680,10 @@ return (
         {/* VIEW 4: LAB 3 - INCIDENT TROUBLESHOOTING GAMEDAY */}
         {/* =================================================================== */}
         {activeTab === "gameday" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs mb-16">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 mb-16">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
               <div>
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-orange-600">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                   Interactive Engineering Lab 3 • Production Troubleshooting
                 </span>
                 <h2 className="text-2xl font-black text-[#111111] mt-1">
@@ -697,13 +694,13 @@ return (
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-orange-200 bg-orange-50 px-4 py-2 font-mono text-xs font-bold text-orange-700">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2 font-mono text-xs font-bold text-[#555555]">
                 Score: {gameScore} XP • Incident {gameScenarioIndex + 1} / {gameScenarios.length}
               </div>
             </div>
 
             {/* INCIDENT CARD */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 md:p-8 mb-8">
+            <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 md:p-8 mb-8">
               <span className="inline-block rounded-full bg-rose-100 text-rose-800 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
                 {gameScenarios[gameScenarioIndex].title}
               </span>
@@ -713,7 +710,7 @@ return (
               <p className="text-sm text-[#555555] leading-relaxed mb-4">
                 {gameScenarios[gameScenarioIndex].symptom}
               </p>
-              <h4 className="text-sm font-bold text-orange-950 font-mono uppercase tracking-wide">
+              <h4 className="text-sm font-bold text-[#111111] font-mono uppercase tracking-wide">
                 Question: {gameScenarios[gameScenarioIndex].question}
               </h4>
             </div>
@@ -725,9 +722,9 @@ return (
                   key={option.id}
                   disabled={selectedGameChoice !== null}
                   onClick={() => handleSelectGameOption(option)}
-                  className={`w-full text-left rounded-2xl border p-4 text-xs md:text-sm transition flex items-start gap-3 ${
+                  className={`w-full text-left rounded-xl border p-4 text-xs md:text-sm transition flex items-start gap-3 ${
                     selectedGameChoice === null
-                      ? "border-[#E5E5E5] bg-white hover:border-orange-400 hover:bg-orange-50/30"
+                      ? "border-[#E5E5E5] bg-white hover:border-[#D4D4D8] hover:bg-[#F4F4F5]"
                       : option.isCorrect
                       ? "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold"
                       : selectedGameChoice === option.id
@@ -746,7 +743,7 @@ return (
             {/* FEEDBACK & NEXT BUTTON */}
             {gameFeedback && (
               <div
-                className={`rounded-2xl border p-5 mb-8 ${
+                className={`rounded-xl border p-5 mb-8 ${
                   gameFeedback.isCorrect
                     ? "border-emerald-300 bg-emerald-50/60 text-emerald-900"
                     : "border-rose-300 bg-rose-50/60 text-rose-900"
@@ -781,9 +778,9 @@ return (
         {/* VIEW 5: MASTERY TEST ACCORDION (12 QUESTIONS) */}
         {/* =================================================================== */}
         {activeTab === "mastery" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 shadow-xs mb-16">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 mb-16">
             <div className="max-w-3xl mb-8">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-orange-600">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                 Final Assessment • SRE Interview Prep
               </span>
               <h2 className="text-2xl font-black text-[#111111] mt-1">
@@ -801,21 +798,21 @@ return (
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f5] overflow-hidden transition"
+                    className="rounded-xl border border-[#E5E5E5] bg-[#faf8f5] overflow-hidden transition"
                   >
                     <button
                       onClick={() => setOpenMasteryIndex(isOpen ? null : idx)}
-                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#111111] hover:text-orange-600"
+                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm font-bold text-[#111111] hover:text-[#C2410C]"
                     >
                       <span className="flex items-center gap-3">
-                        <span className="font-mono text-xs text-orange-600">Q{idx + 1}.</span>
+                        <span className="font-mono text-xs text-[#C2410C]">Q{idx + 1}.</span>
                         <span>{mq.q}</span>
                       </span>
                       {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                     </button>
                     <AccordionPanel isOpen={Boolean(isOpen)}>
                       <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#555555] leading-relaxed border-t border-[#E5E5E5]/60 bg-white">
-                        <span className="font-mono text-[10px] font-bold uppercase text-orange-600 block mb-1">
+                        <span className="font-mono text-[10px] font-bold uppercase text-[#C2410C] block mb-1">
                           Authoritative Operating Systems Answer:
                         </span>
                         {mq.a}
@@ -829,9 +826,9 @@ return (
         )}
 
         {/* BOTTOM CURRICULUM FOOTER */}
-        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+        <div className="rounded-xl border border-[#27272a] bg-[#111111] p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
           <div>
-            <span className="font-mono text-xs font-bold text-orange-400 uppercase tracking-wider">
+            <span className="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">
               DevOps & SRE Track • Module 1 Complete
             </span>
             <h3 className="text-2xl font-black text-white mt-1">
@@ -852,7 +849,7 @@ return (
             </button>
             <button
               onClick={() => navigate("/learning/devops/git")}
-              className="rounded-xl bg-orange-500 px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-orange-600 transition flex items-center gap-1.5"
+              className="rounded-xl bg-[#111111] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#111111] transition flex items-center gap-1.5"
             >
               <span>Next: Module 2 — Git & Workflow</span>
               <ArrowRight size={14} />

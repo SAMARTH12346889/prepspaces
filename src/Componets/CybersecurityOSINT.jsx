@@ -250,8 +250,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 right-12 w-[600px] h-[600px] bg-amber-500/[0.04] rounded-full blur-[160px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:px-8">
@@ -259,9 +257,9 @@ return (
         <ModuleNav track="cybersecurity" currentModuleId="osint" />
 
         {/* HERO BANNER CARD */}
-        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
               <Shield size={12} className="text-[#FF6B2C]" />
               Prepspaces Cybersecurity Masterclass
             </span>
@@ -284,19 +282,19 @@ return (
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Duration</span>
               <span className="text-sm font-bold text-[#111111]">14–18 Hours</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Practical Labs</span>
               <span className="text-sm font-bold text-[#111111]">6 Guided Labs</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Sources</span>
               <span className="text-sm font-bold text-[#111111]">DNS · CT · RDAP · Archives</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Capstone</span>
               <span className="text-sm font-bold text-[#111111]">LearnSphere Assessment</span>
             </div>
@@ -318,7 +316,7 @@ return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
+                className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition cursor-pointer ${
                   isActive
                     ? "bg-[#111111] text-white shadow-stone-900/10"
                     : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
@@ -337,7 +335,7 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Quick Pill Selector for Theory Sections */}
-            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-2xl border border-[#E5E5E5]">
+            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-xl border border-[#E5E5E5]">
               {[
                 { id: "part-a", label: "Part A: Foundations of OSINT" },
                 { id: "part-b", label: "Part B: Intelligence Lifecycle" },
@@ -353,7 +351,7 @@ return (
                   onClick={() => setActiveTheorySection(pill.id)}
                   className={`text-xs px-3 py-1.5 rounded-lg font-bold transition cursor-pointer ${
                     activeTheorySection === pill.id
-                      ? "bg-[#C2410C] text-white"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
@@ -364,7 +362,7 @@ return (
 
             {/* PART A: FOUNDATIONS OF OSINT */}
             {(activeTheorySection === "part-a" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part A</span>
@@ -382,7 +380,7 @@ return (
                 </div>
 
                 {/* Data vs Information vs Intelligence Table */}
-                <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+                <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
                   <div className="bg-[#111111] text-white p-3 font-bold text-xs uppercase font-mono">
                     Lesson 1.2: The Intelligence Hierarchy · Data vs. Information vs. Intelligence
                   </div>
@@ -432,7 +430,7 @@ return (
                     Lesson 1.4: OSINT vs. Passive Reconnaissance vs. Active Reconnaissance
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/30">
+                    <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30">
                       <div className="flex items-center gap-2 text-xs font-bold text-emerald-800 uppercase">
                         <CheckCircle2 size={15} />
                         <span>Passive Reconnaissance (Zero Direct Target Packets)</span>
@@ -449,7 +447,7 @@ return (
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-2xl border border-rose-200 bg-rose-50/30">
+                    <div className="p-4 rounded-xl border border-rose-200 bg-rose-50/30">
                       <div className="flex items-center gap-2 text-xs font-bold text-rose-800 uppercase">
                         <AlertOctagon size={15} />
                         <span>Active Reconnaissance (Direct Interaction)</span>
@@ -472,7 +470,7 @@ return (
 
             {/* PART B: THE OSINT INTELLIGENCE LIFECYCLE */}
             {(activeTheorySection === "part-b" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part B</span>
@@ -499,7 +497,7 @@ return (
                     { step: "07", title: "Report Findings", desc: "Deliver actionable intelligence with explicit confidence ratings." },
                     { step: "08", title: "Review & Sanitization", desc: "Audit limitations, archive evidence, and securely purge temporary data." },
                   ].map((cycle, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 flex flex-col justify-between">
+                    <div key={idx} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 flex flex-col justify-between">
                       <span className="text-xs font-mono font-bold text-[#C2410C]">Step {cycle.step}</span>
                       <h4 className="text-xs font-extrabold text-[#111111] mt-1">{cycle.title}</h4>
                       <p className="text-[11px] text-[#555555] mt-1.5 leading-relaxed">{cycle.desc}</p>
@@ -508,7 +506,7 @@ return (
                 </div>
 
                 {/* Prepspaces Confidence Vocabulary Table */}
-                <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+                <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
                   <div className="bg-[#111111] text-white p-3 font-bold text-xs uppercase font-mono">
                     Lesson 2.5: Prepspaces Intelligence Confidence Vocabulary
                   </div>
@@ -554,7 +552,7 @@ return (
 
             {/* PART C: PUBLIC RESEARCH SOURCES */}
             {(activeTheorySection === "part-c" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part C</span>
@@ -603,7 +601,7 @@ return (
                       limitation: "Describes aspirational hiring requirements, not guaranteed production configurations.",
                     },
                   ].map((item, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-1.5">
+                    <div key={idx} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-1.5">
                       <h4 className="text-xs font-extrabold text-[#111111]">{item.source}</h4>
                       <p className="text-[11px] text-[#555555] leading-relaxed">
                         <strong className="text-[#111111]">Establishes:</strong> {item.whatItShows}
@@ -619,7 +617,7 @@ return (
 
             {/* PART D: CORRELATION & REASONING */}
             {(activeTheorySection === "part-d" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part D</span>
@@ -636,7 +634,7 @@ return (
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                     <span className="text-[11px] font-mono font-bold text-[#6B6B6B] uppercase">Category 1</span>
                     <h3 className="text-xs font-extrabold text-[#111111] mt-1">Direct Observation</h3>
                     <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
@@ -647,7 +645,7 @@ return (
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                     <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Category 2</span>
                     <h3 className="text-xs font-extrabold text-[#111111] mt-1">Reasonable Inference</h3>
                     <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
@@ -658,7 +656,7 @@ return (
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                     <span className="text-[11px] font-mono font-bold text-[#6B6B6B] uppercase">Category 3</span>
                     <h3 className="text-xs font-extrabold text-[#111111] mt-1">Open Hypothesis</h3>
                     <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
@@ -671,7 +669,7 @@ return (
                 </div>
 
                 {/* Common OSINT Errors Table */}
-                <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+                <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
                   <div className="bg-[#111111] text-white p-3 font-bold text-xs uppercase font-mono">
                     Lesson 4.4: 8 Common OSINT Pitfalls & Defensive Corrections
                   </div>
@@ -713,7 +711,7 @@ return (
 
             {/* PART E: ETHICAL SECURITY WORKFLOW */}
             {(activeTheorySection === "part-e" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part E</span>
@@ -729,7 +727,7 @@ return (
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                   <h3 className="text-xs font-extrabold text-[#111111] uppercase">
                     MITRE ATT&CK® Reconnaissance Tactic (TA0043) Mapping
                   </h3>
@@ -759,7 +757,7 @@ return (
 
             {/* PART F: PASSIVE TOOLS & HYGIENE */}
             {(activeTheorySection === "part-f" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part F</span>
@@ -776,7 +774,7 @@ return (
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
                     <h3 className="text-xs font-extrabold text-[#111111] uppercase">Core Passive Resources</h3>
                     <ul className="mt-2 space-y-2 text-xs text-[#555555]">
                       <li><strong>ICANN Lookup / RDAP:</strong> Query official registration records without contacting the target.</li>
@@ -786,7 +784,7 @@ return (
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
                     <h3 className="text-xs font-extrabold text-[#111111] uppercase">Tool Hygiene & Data Minimization</h3>
                     <ul className="mt-2 space-y-2 text-xs text-[#555555]">
                       <li>Collect only what is necessary to answer the explicit intelligence question.</li>
@@ -801,7 +799,7 @@ return (
 
             {/* PART G: PRIVACY & INDIAN CYBER LAW */}
             {(activeTheorySection === "part-g" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part G</span>
@@ -817,7 +815,7 @@ return (
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-3">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-3">
                   <h3 className="text-xs font-extrabold text-[#111111] uppercase">
                     India-Specific Cyber Law Context
                   </h3>
@@ -844,7 +842,7 @@ return (
                 </div>
 
                 {/* 8 Ethical Red Lines */}
-                <div className="p-4 rounded-2xl border border-rose-200 bg-rose-50/30">
+                <div className="p-4 rounded-xl border border-rose-200 bg-rose-50/30">
                   <div className="flex items-center gap-2 text-xs font-bold text-rose-800 uppercase">
                     <AlertOctagon size={16} />
                     <span>8 Strict Ethical Red Lines for Prepspaces OSINT Students</span>
@@ -865,7 +863,7 @@ return (
 
             {/* PART K: UNIVERSITY REFERENCES */}
             {(activeTheorySection === "part-k" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part K</span>
@@ -919,7 +917,7 @@ return (
                       url: "https://www.cert-in.org.in/RVDCP.jsp",
                     },
                   ].map((res, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 flex flex-col justify-between">
+                    <div key={idx} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 flex flex-col justify-between">
                       <div>
                         <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">{res.inst}</span>
                         <h3 className="text-xs font-extrabold text-[#111111] mt-1">{res.course}</h3>
@@ -950,7 +948,7 @@ return (
         {activeTab === "labs" && (
           <div className="space-y-6">
             {/* Lab Switcher Bar */}
-            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-2xl border border-[#E5E5E5]">
+            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-xl border border-[#E5E5E5]">
               {[
                 { id: 1, name: "Lab 1: Collection Plan" },
                 { id: 2, name: "Lab 2: DNS Intelligence" },
@@ -964,7 +962,7 @@ return (
                   onClick={() => setActiveLab(lab.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                     activeLab === lab.id
-                      ? "bg-[#111111] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
@@ -975,7 +973,7 @@ return (
 
             {/* LAB 1: COLLECTION PLAN */}
             {activeLab === 1 && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 1</span>
                   <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
@@ -1042,7 +1040,7 @@ return (
 
             {/* LAB 2: DNS INTELLIGENCE */}
             {activeLab === 2 && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 2</span>
                   <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
@@ -1053,13 +1051,13 @@ return (
                   </p>
                 </div>
 
-                <div className="divide-y divide-[#E5E5E5] rounded-2xl border border-[#E5E5E5] overflow-hidden bg-white">
+                <div className="divide-y divide-[#E5E5E5] rounded-xl border border-[#E5E5E5] overflow-hidden bg-white">
                   {dnsRecords.map((rec) => (
                     <div
                       key={rec.id}
                       onClick={() => setInspectedDns(rec)}
                       className={`p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer transition ${
-                        inspectedDns?.id === rec.id ? "bg-orange-50/60" : "hover:bg-[#FAFAFA]"
+                        inspectedDns?.id === rec.id ? "bg-[#F4F4F5]" : "hover:bg-[#FAFAFA]"
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -1081,7 +1079,7 @@ return (
                 </div>
 
                 {inspectedDns && (
-                  <div className="p-4 rounded-2xl border border-orange-200 bg-orange-50/40 space-y-1">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] space-y-1">
                     <span className="text-[10px] font-mono text-[#C2410C] font-bold uppercase">
                       Security Analysis for {inspectedDns.type} Record
                     </span>
@@ -1094,7 +1092,7 @@ return (
 
             {/* LAB 3: CERTIFICATE TRANSPARENCY */}
             {activeLab === 3 && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 3</span>
                   <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
@@ -1114,7 +1112,7 @@ return (
                         onClick={() => setSelectedCt(log)}
                         className={`p-3.5 rounded-xl border text-left cursor-pointer transition ${
                           selectedCt.id === log.id
-                            ? "border-orange-500 bg-orange-50/40 shadow-xs"
+                            ? "border-[#111111] bg-[#F4F4F5]"
                             : "border-[#E5E5E5] bg-[#FAFAFA]/60 hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -1127,7 +1125,7 @@ return (
                     ))}
                   </div>
 
-                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 space-y-3">
+                  <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 space-y-3">
                     <span className="text-[11px] font-mono text-[#C2410C] font-bold uppercase">Certificate Log Inspection</span>
                     <h4 className="text-sm font-extrabold text-[#111111] font-mono">{selectedCt.domain}</h4>
                     <div className="text-xs text-[#555555] space-y-1">
@@ -1145,7 +1143,7 @@ return (
 
             {/* LAB 4: HISTORICAL COMPARISON */}
             {activeLab === 4 && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 4</span>
                   <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
@@ -1172,7 +1170,7 @@ return (
                   ))}
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#111111] text-neutral-200 font-mono text-xs leading-relaxed">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#111111] text-neutral-200 font-mono text-xs leading-relaxed">
                   <div className="text-[10px] text-[#6B6B6B] uppercase mb-2">
                     Source: web.archive.org/web/{waybackYear}0101/https://learnsphere.org/docs/architecture
                   </div>
@@ -1193,7 +1191,7 @@ return (
                   )}
                 </div>
 
-                <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/40 text-xs text-[#555555]">
+                <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/40 text-xs text-[#555555]">
                   <strong>Analytical Lesson:</strong> The 2022 snapshot revealed <code>s3://learnsphere-legacy-backups</code>.
                   An ethical analyst documents this as a candidate asset to check with the client whether the bucket was
                   decommissioned or left publicly accessible—without downloading files.
@@ -1203,7 +1201,7 @@ return (
 
             {/* LAB 5: SOURCE RELIABILITY */}
             {activeLab === 5 && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 5</span>
                   <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
@@ -1216,7 +1214,7 @@ return (
 
                 <div className="space-y-4">
                   {sourceEvidence.map((ev) => (
-                    <div key={ev.id} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-2">
+                    <div key={ev.id} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-2">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <h4 className="text-xs font-bold text-[#111111]">{ev.claim}</h4>
                         <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-white border border-[#E5E5E5] text-[#C2410C]">
@@ -1238,7 +1236,7 @@ return (
 
             {/* LAB 6: OSINT REPORT BUILDER */}
             {activeLab === 6 && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 6</span>
                   <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
@@ -1249,8 +1247,8 @@ return (
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#111111] text-neutral-200 font-mono text-xs leading-relaxed space-y-4">
-                  <div className="text-orange-400 font-bold uppercase text-[11px] border-b border-[#111111] pb-2">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#111111] text-neutral-200 font-mono text-xs leading-relaxed space-y-4">
+                  <div className="text-[#C2410C] font-bold uppercase text-[11px] border-b border-[#111111] pb-2">
                     Executive Deliverable · External OSINT Exposure Assessment: LearnSphere
                   </div>
                   <div>
@@ -1278,7 +1276,7 @@ return (
         {/* TAB 3: APPLIED CASE STUDY */}
         {/* ========================================================= */}
         {activeTab === "casestudy" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
               <span>Applied Case Study</span>
               <span>·</span>
@@ -1293,7 +1291,7 @@ return (
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                 <h3 className="text-xs font-bold text-[#111111] uppercase">1. Reverse CDN Origin Discovery</h3>
                 <p className="text-xs text-[#555555] mt-1 leading-relaxed">
                   While <code>learnsphere.org</code> resolved to Cloudflare Anycast IPs, an older Certificate Transparency
@@ -1302,7 +1300,7 @@ return (
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
                 <h3 className="text-xs font-bold text-[#111111] uppercase">2. SPF Authentication Hardening</h3>
                 <p className="text-xs text-[#555555] mt-1 leading-relaxed">
                   The DNS TXT record for email authentication used <code>~all</code> (SoftFail). The assessment recommended
@@ -1317,7 +1315,7 @@ return (
         {/* TAB 4: KNOWLEDGE CHECK QUIZ */}
         {/* ========================================================= */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
                 <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Knowledge Check</span>
@@ -1333,7 +1331,7 @@ return (
                 <button
                   onClick={() => setShowQuizResults(true)}
                   disabled={Object.keys(quizAnswers).length === 0}
-                  className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white font-bold text-xs transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#27272A] disabled:opacity-50 text-white font-bold text-xs transition cursor-pointer"
                 >
                   Submit & Score Quiz
                 </button>
@@ -1348,9 +1346,9 @@ return (
             </div>
 
             {showQuizResults && (
-              <div className="p-5 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="p-5 rounded-xl bg-[#111111] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-400 uppercase">Score Report</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Score Report</span>
                   <h3 className="text-xl font-extrabold mt-0.5">
                     {calculateScore()} / {quizQuestions.length} Questions Correct
                   </h3>
@@ -1360,7 +1358,7 @@ return (
                       : "Good effort. Review the detailed pedagogical justifications below to strengthen analytical habits."}
                   </p>
                 </div>
-                <div className="text-2xl sm:text-3xl font-black font-mono text-orange-400 bg-white/10 px-4 py-2 rounded-xl text-center">
+                <div className="text-2xl sm:text-3xl font-black font-mono text-[#C2410C] bg-white/10 px-4 py-2 rounded-xl text-center">
                   {Math.round((calculateScore() / quizQuestions.length) * 100)}%
                 </div>
               </div>
@@ -1374,7 +1372,7 @@ return (
                 return (
                   <div
                     key={q.id}
-                    className={`p-5 rounded-2xl border transition ${
+                    className={`p-5 rounded-xl border transition ${
                       showQuizResults
                         ? isCorrect
                           ? "border-emerald-300 bg-emerald-50/20"
@@ -1433,7 +1431,7 @@ return (
         {/* TAB 5: CAPSTONE PROJECT & RUBRIC */}
         {/* ========================================================= */}
         {activeTab === "capstone" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
               <span>Capstone Project</span>
               <span>·</span>
@@ -1448,7 +1446,7 @@ return (
             </p>
 
             {/* Deliverables List */}
-            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+            <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
               <h3 className="text-xs font-extrabold text-[#111111] uppercase tracking-wide">
                 7 Required Capstone Deliverables
               </h3>
@@ -1478,12 +1476,12 @@ return (
             </div>
 
             {/* Grading Rubric */}
-            <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+            <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
               <div className="bg-[#111111] text-white p-4 flex items-center justify-between">
                 <span className="font-bold text-xs sm:text-sm">
                   Capstone Grading Rubric · 100% Comprehensive Scale
                 </span>
-                <span className="text-xs font-mono text-orange-400 font-bold">Academic Standard</span>
+                <span className="text-xs font-mono text-[#C2410C] font-bold">Academic Standard</span>
               </div>
               <div className="divide-y divide-[#E5E5E5] text-xs bg-white">
                 {[
@@ -1498,7 +1496,7 @@ return (
                 ].map((rub, idx) => (
                   <div key={idx} className="p-3 flex items-center justify-between hover:bg-[#FAFAFA]">
                     <span className="font-bold text-[#111111]">{rub.criterion}</span>
-                    <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2 py-0.5 rounded">
+                    <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded">
                       {rub.weight}
                     </span>
                   </div>
@@ -1512,7 +1510,7 @@ return (
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/methodology")}
-            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Previous: Module 5 (Methodology & RoE)</span>
@@ -1520,7 +1518,7 @@ return (
 
           <button
             onClick={() => navigate("/learning/cybersecurity/recon")}
-            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-xs font-bold text-white hover:bg-[#111111] transition cursor-pointer"
           >
             <span>Next: Module 7 (Active Recon & Enumeration)</span>
             <ArrowRight size={14} />

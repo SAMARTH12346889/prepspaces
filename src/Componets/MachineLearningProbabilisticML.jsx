@@ -373,7 +373,7 @@ export default function MachineLearningProbabilisticML() {
         course="machine-learning"
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8 flex-1">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8 flex-1">
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
@@ -404,10 +404,10 @@ export default function MachineLearningProbabilisticML() {
         </nav>
 
         {/* Hero Card */}
-        <header className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <header className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="relative z-10 space-y-4 max-w-4xl">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800 border border-orange-200">
+              <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
                 MODULE 20
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555]">
@@ -451,12 +451,12 @@ export default function MachineLearningProbabilisticML() {
 
         {/* Primary View Toggle: Curriculum vs Interactive Workbench */}
         <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
-          <div className="flex items-center gap-2 p-1 bg-[#E5E5E5]/60 rounded-2xl">
+          <div className="flex items-center gap-2 p-1 bg-[#E5E5E5]/60 rounded-xl">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-white text-[#111111] shadow-xs border border-[#E5E5E5]/80"
+                  ? "bg-white text-[#111111] border border-[#E5E5E5]/80"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -467,7 +467,7 @@ export default function MachineLearningProbabilisticML() {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-white text-[#111111] shadow-xs border border-[#E5E5E5]/80"
+                  ? "bg-white text-[#111111] border border-[#E5E5E5]/80"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -486,12 +486,12 @@ export default function MachineLearningProbabilisticML() {
         {activeTab === "workbench" && (
           <div className="space-y-6">
             {/* Workbench Navigation Sub-Tabs */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-white rounded-2xl border border-[#E5E5E5] shadow-xs">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-white rounded-xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveWorkbenchTab("conjugate_updating")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "conjugate_updating"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -502,7 +502,7 @@ export default function MachineLearningProbabilisticML() {
                 onClick={() => setActiveWorkbenchTab("decision_theory")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "decision_theory"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -513,7 +513,7 @@ export default function MachineLearningProbabilisticML() {
                 onClick={() => setActiveWorkbenchTab("gaussian_process")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "gaussian_process"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -524,7 +524,7 @@ export default function MachineLearningProbabilisticML() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-orange-600 text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -535,9 +535,9 @@ export default function MachineLearningProbabilisticML() {
 
             {/* LAB 1: CONJUGATE BETA-BINOMIAL UPDATING */}
             {activeWorkbenchTab === "conjugate_updating" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 1</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 1</span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Conjugate Beta-Binomial Updating &amp; Estimator Comparison
                   </h2>
@@ -548,7 +548,7 @@ export default function MachineLearningProbabilisticML() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
                     <span className="font-bold text-[#111111] uppercase tracking-wider block">
                       Prior &amp; Evidence Parameters
                     </span>
@@ -564,7 +564,7 @@ export default function MachineLearningProbabilisticML() {
                         max="10"
                         value={priorAlpha}
                         onChange={(e) => setPriorAlpha(parseInt(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
@@ -579,14 +579,14 @@ export default function MachineLearningProbabilisticML() {
                         max="10"
                         value={priorBeta}
                         onChange={(e) => setPriorBeta(parseInt(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
                     <div className="pt-2 border-t border-[#E5E5E5]">
                       <div className="flex justify-between font-mono mb-1">
                         <span>Observed Heads (k):</span>
-                        <strong className="text-orange-600">{obsHeads}</strong>
+                        <strong className="text-[#C2410C]">{obsHeads}</strong>
                       </div>
                       <input
                         type="range"
@@ -594,7 +594,7 @@ export default function MachineLearningProbabilisticML() {
                         max="20"
                         value={obsHeads}
                         onChange={(e) => setObsHeads(parseInt(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
@@ -609,27 +609,27 @@ export default function MachineLearningProbabilisticML() {
                         max="20"
                         value={obsTails}
                         onChange={(e) => setObsTails(parseInt(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
                     <div className="pt-2 border-t border-[#E5E5E5] font-mono text-[11px] text-[#555555] space-y-1">
                       <div>Prior Distribution: <strong>Beta({priorAlpha}, {priorBeta})</strong></div>
-                      <div>Posterior Distribution: <strong className="text-orange-600">Beta({betaBinomialStats.postAlpha}, {betaBinomialStats.postBeta})</strong></div>
+                      <div>Posterior Distribution: <strong className="text-[#C2410C]">Beta({betaBinomialStats.postAlpha}, {betaBinomialStats.postBeta})</strong></div>
                     </div>
                   </div>
 
                   {/* PDF Curves & Estimators */}
                   <div className="lg:col-span-2 space-y-4">
                     {/* Visual Curves */}
-                    <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex justify-between items-center text-xs">
                         <span className="font-bold text-[#111111]">
                           Prior vs Posterior Probability Density
                         </span>
                         <div className="flex items-center gap-3 font-mono text-[11px]">
                           <span className="text-neutral-400">&bull; Prior Beta</span>
-                          <span className="text-orange-600 font-bold">&bull; Updated Posterior</span>
+                          <span className="text-[#C2410C] font-bold">&bull; Updated Posterior</span>
                         </div>
                       </div>
 
@@ -643,7 +643,7 @@ export default function MachineLearningProbabilisticML() {
                             />
                             {/* Posterior Bar (Active) */}
                             <div
-                              className="w-2.5 bg-orange-600 rounded-t-xs"
+                              className="w-2.5 bg-[#111111] rounded-t-xs"
                               style={{ height: `${Math.max(2, pt.postNorm * 1.2)}px` }}
                             />
                             <span className="text-[9px] font-mono text-neutral-400 mt-1">
@@ -669,14 +669,14 @@ export default function MachineLearningProbabilisticML() {
                         <span className="text-[10px] text-neutral-400 block">k / n (Pure Data)</span>
                       </div>
 
-                      <div className="p-4 rounded-xl bg-orange-50/70 border border-orange-200 space-y-1">
-                        <span className="text-[11px] font-mono font-bold text-orange-700 uppercase block">
+                      <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-1">
+                        <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase block">
                           2. MAP (Posterior Mode)
                         </span>
-                        <div className="text-xl font-black font-mono text-orange-600">
+                        <div className="text-xl font-black font-mono text-[#C2410C]">
                           {betaBinomialStats.map.toFixed(3)}
                         </div>
-                        <span className="text-[10px] text-orange-800/80 block">(&alpha;<sub>post</sub>&minus;1) / (&alpha;+&beta;&minus;2)</span>
+                        <span className="text-[10px] text-[#111111]/80 block">(&alpha;<sub>post</sub>&minus;1) / (&alpha;+&beta;&minus;2)</span>
                       </div>
 
                       <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
@@ -696,9 +696,9 @@ export default function MachineLearningProbabilisticML() {
 
             {/* LAB 2: BAYESIAN DECISION OPTIMIZER */}
             {activeWorkbenchTab === "decision_theory" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 2</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 2</span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Bayesian Decision Theory &amp; Asymmetric Cost Matrix Optimizer
                   </h2>
@@ -709,7 +709,7 @@ export default function MachineLearningProbabilisticML() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
                     <span className="font-bold text-[#111111] uppercase tracking-wider block">
                       Model Predicted Probability
                     </span>
@@ -717,7 +717,7 @@ export default function MachineLearningProbabilisticML() {
                     <div>
                       <div className="flex justify-between font-mono mb-1">
                         <span>P(Fraud / Adverse Event):</span>
-                        <strong className="text-orange-600">{(predictedRiskProb * 100).toFixed(1)}%</strong>
+                        <strong className="text-[#C2410C]">{(predictedRiskProb * 100).toFixed(1)}%</strong>
                       </div>
                       <input
                         type="range"
@@ -726,7 +726,7 @@ export default function MachineLearningProbabilisticML() {
                         step="0.01"
                         value={predictedRiskProb}
                         onChange={(e) => setPredictedRiskProb(parseFloat(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                     </div>
 
@@ -771,7 +771,7 @@ export default function MachineLearningProbabilisticML() {
 
                   {/* Decision Evaluation Output */}
                   <div className="lg:col-span-2 space-y-4">
-                    <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                    <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                       <span className="text-xs font-bold text-[#111111] uppercase tracking-wider block">
                         Expected Loss Comparison
                       </span>
@@ -780,7 +780,7 @@ export default function MachineLearningProbabilisticML() {
                         <div
                           className={`p-4 rounded-xl border transition-all ${
                             decisionAnalysis.recommendedAction === "Approve Transaction"
-                              ? "bg-emerald-50 border-emerald-300 shadow-xs"
+                              ? "bg-emerald-50 border-emerald-300"
                               : "bg-white border-[#E5E5E5] opacity-80"
                           }`}
                         >
@@ -799,7 +799,7 @@ export default function MachineLearningProbabilisticML() {
                         <div
                           className={`p-4 rounded-xl border transition-all ${
                             decisionAnalysis.recommendedAction === "Block / Challenge"
-                              ? "bg-emerald-50 border-emerald-300 shadow-xs"
+                              ? "bg-emerald-50 border-emerald-300"
                               : "bg-white border-[#E5E5E5] opacity-80"
                           }`}
                         >
@@ -821,7 +821,7 @@ export default function MachineLearningProbabilisticML() {
                           <span className="text-xs font-bold text-[#6B6B6B] uppercase block">
                             Optimal Bayesian Action
                           </span>
-                          <div className="text-lg font-black text-orange-600">
+                          <div className="text-lg font-black text-[#C2410C]">
                             {decisionAnalysis.recommendedAction}
                           </div>
                         </div>
@@ -841,9 +841,9 @@ export default function MachineLearningProbabilisticML() {
 
             {/* LAB 3: GAUSSIAN PROCESS REGRESSION */}
             {activeWorkbenchTab === "gaussian_process" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-600 uppercase">Interactive Lab 3</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Interactive Lab 3</span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                     Gaussian Process Regression &amp; Epistemic Uncertainty
                   </h2>
@@ -854,7 +854,7 @@ export default function MachineLearningProbabilisticML() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Controls */}
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
                     <span className="font-bold text-[#111111] uppercase tracking-wider block">
                       RBF Kernel Hyperparameters
                     </span>
@@ -871,7 +871,7 @@ export default function MachineLearningProbabilisticML() {
                         step="0.2"
                         value={gpLengthScale}
                         onChange={(e) => setGpLengthScale(parseFloat(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <span className="text-[10px] text-[#6B6B6B]">Controls function smoothness and correlation range.</span>
                     </div>
@@ -888,7 +888,7 @@ export default function MachineLearningProbabilisticML() {
                         step="0.02"
                         value={gpNoiseVariance}
                         onChange={(e) => setGpNoiseVariance(parseFloat(e.target.value))}
-                        className="w-full accent-orange-600 cursor-pointer"
+                        className="w-full accent-[#111111] cursor-pointer"
                       />
                       <span className="text-[10px] text-[#6B6B6B]">Irreducible aleatoric measurement noise floor.</span>
                     </div>
@@ -907,13 +907,13 @@ export default function MachineLearningProbabilisticML() {
 
                   {/* Function & Uncertainty Band Visualizer */}
                   <div className="lg:col-span-2 space-y-3">
-                    <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex justify-between items-center text-xs">
                         <span className="font-bold text-[#111111]">
                           GP Predictive Mean &amp; 95% Confidence Band (&plusmn;1.96&sigma;<sub>*</sub>)
                         </span>
                         <div className="flex items-center gap-3 font-mono text-[11px]">
-                          <span className="text-orange-600 font-bold">&bull; Training Points</span>
+                          <span className="text-[#C2410C] font-bold">&bull; Training Points</span>
                           <span className="text-[#111111]">&bull; Mean &mu;<sub>*</sub></span>
                           <span className="text-[#71717A] font-bold">&bull; 95% CI Band</span>
                         </div>
@@ -959,10 +959,10 @@ export default function MachineLearningProbabilisticML() {
 
             {/* LAB 4: CERTIFICATION ASSESSMENT */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-mono font-bold text-orange-600 uppercase">Assessment Lab 4</span>
+                    <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Assessment Lab 4</span>
                     <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                       Probabilistic &amp; Bayesian Methods Certification
                     </h2>
@@ -973,7 +973,7 @@ export default function MachineLearningProbabilisticML() {
                   {showResults && (
                     <div className="text-right">
                       <span className="text-xs font-mono text-[#6B6B6B] uppercase">Score</span>
-                      <div className="text-2xl font-black font-mono text-orange-600">
+                      <div className="text-2xl font-black font-mono text-[#C2410C]">
                         {quizScore} / {quizQuestions.length}
                       </div>
                     </div>
@@ -982,9 +982,9 @@ export default function MachineLearningProbabilisticML() {
 
                 <div className="space-y-6">
                   {quizQuestions.map((q, idx) => (
-                    <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                       <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-800 font-mono text-xs flex items-center justify-center font-bold">
+                        <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-mono text-xs flex items-center justify-center font-bold">
                           {idx + 1}
                         </span>
                         <h3 className="font-bold text-[#111111] text-sm leading-snug">{q.question}</h3>
@@ -1000,7 +1000,7 @@ export default function MachineLearningProbabilisticML() {
                             if (isCorrect) btnStyle = "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold";
                             else if (isSelected && !isCorrect) btnStyle = "bg-red-50 border-red-300 text-red-950";
                           } else if (isSelected) {
-                            btnStyle = "bg-orange-50 border-orange-400 text-orange-950 font-bold";
+                            btnStyle = "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold";
                           }
 
                           return (
@@ -1046,7 +1046,7 @@ export default function MachineLearningProbabilisticML() {
                   </button>
                   <button
                     onClick={() => setShowResults(true)}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs cursor-pointer shadow-xs"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs cursor-pointer"
                   >
                     Submit &amp; Evaluate Answers
                   </button>
@@ -1057,7 +1057,7 @@ export default function MachineLearningProbabilisticML() {
         )}
 
         {/* Bottom Navigation: Previous Module / Overview */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/time-series-forecasting")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -1068,7 +1068,7 @@ export default function MachineLearningProbabilisticML() {
 
           <button
             onClick={() => navigate("/learning/machine-learning/advanced-statistical-learning")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs transition-colors"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer transition-colors"
           >
             <span>Next: Module 21 &mdash; Advanced Statistical Learning &amp; ML Research</span>
             <ArrowRight size={16} />

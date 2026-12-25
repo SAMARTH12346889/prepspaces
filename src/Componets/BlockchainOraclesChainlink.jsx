@@ -849,7 +849,7 @@ export default function BlockchainOraclesChainlink() {
       <ModuleNav track="blockchain" currentModuleId="oracles-chainlink" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-xl p-2.5 sm:p-3 shadow-2xs">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
             <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
@@ -858,7 +858,7 @@ export default function BlockchainOraclesChainlink() {
                 onClick={() => setActiveTab("theory")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "theory"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -869,7 +869,7 @@ export default function BlockchainOraclesChainlink() {
                 onClick={() => setActiveTab("simulators")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "simulators"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -879,7 +879,7 @@ export default function BlockchainOraclesChainlink() {
           </div>
 
           <div className="hidden md:flex items-center gap-2 text-xs font-mono text-neutral-500 pr-1">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] animate-pulse" />
             <span>Module 20 · Oracles & Chainlink</span>
           </div>
         </div>
@@ -920,7 +920,7 @@ export default function BlockchainOraclesChainlink() {
           </div>
 
           {/* Simulator 1: Chainlink Data Feed & Collateral Valuation Sandbox */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 1</span>
@@ -935,7 +935,7 @@ export default function BlockchainOraclesChainlink() {
                     onClick={() => handleSelectAsset(asset)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                       selectedAsset === asset
-                        ? "bg-amber-600 text-white shadow-sm"
+                        ? "bg-amber-600 text-white"
                         : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
                     }`}
                   >
@@ -1107,7 +1107,7 @@ export default function BlockchainOraclesChainlink() {
           </div>
 
           {/* Simulator 2: Oracle Aggregation & Outlier Rejection Engine */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 2</span>
@@ -1159,7 +1159,7 @@ export default function BlockchainOraclesChainlink() {
 
             {/* Sorted Array & Aggregation Results */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-[#FFF4EE]/60 border border-[#FFD4C0] space-y-2">
+              <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="font-bold text-[#9A3412]">Median Aggregation (Chainlink Model)</span>
                   <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">ROBUST</span>
@@ -1194,7 +1194,7 @@ export default function BlockchainOraclesChainlink() {
           </div>
 
           {/* Simulator 3: VRF v2.5 Verifiable Randomness & NFT Mystery Box Simulator */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 3</span>
@@ -1205,7 +1205,7 @@ export default function BlockchainOraclesChainlink() {
                 type="button"
                 onClick={handleRollVrf}
                 disabled={vrfRolling}
-                className="px-4 py-2 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white rounded-xl text-xs font-mono font-bold transition-all shadow-sm flex items-center gap-2"
+                className="px-4 py-2 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-2"
               >
                 {vrfRolling ? "Verifying VRF Proof..." : "Request Random Words & Open Box"}
               </button>
@@ -1223,7 +1223,7 @@ export default function BlockchainOraclesChainlink() {
                 <div className="text-base font-bold mt-0.5">Roll: 60 - 84</div>
                 <div className="text-[10px] text-[#111111] mt-1">Observed: {vrfStats.rare} ({totalVrfRolls ? Math.round((vrfStats.rare / totalVrfRolls) * 100) : 0}%)</div>
               </div>
-              <div className="p-3 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-[#9A3412]">
+              <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#9A3412]">
                 <div className="text-[#C2410C] text-[10px] font-bold">EPIC TIER (10%)</div>
                 <div className="text-base font-bold mt-0.5">Roll: 85 - 94</div>
                 <div className="text-[10px] text-[#C2410C] mt-1">Observed: {vrfStats.epic} ({totalVrfRolls ? Math.round((vrfStats.epic / totalVrfRolls) * 100) : 0}%)</div>
@@ -1258,7 +1258,7 @@ export default function BlockchainOraclesChainlink() {
           </div>
 
           {/* Simulator 4: Oracle Attack & Defense Sandbox */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 4</span>
@@ -1273,7 +1273,7 @@ export default function BlockchainOraclesChainlink() {
                     onClick={() => setAttackMode(mode)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                       attackMode === mode
-                        ? "bg-neutral-900 text-white shadow-sm"
+                        ? "bg-neutral-900 text-white"
                         : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
                     }`}
                   >
@@ -1343,7 +1343,7 @@ export default function BlockchainOraclesChainlink() {
 
             {attackMode === "circuit" && (
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-xs font-mono text-[#9A3412] leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs font-mono text-[#9A3412] leading-relaxed">
                   <strong>Circuit Breaker Bounds:</strong> Protocol configures <code>MIN_PRICE = $500</code> and <code>MAX_PRICE = $10,000</code>. If an extreme black-swan event or multi-sig key compromise broadcasts an impossible price, the circuit breaker automatically halts operations.
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
@@ -1423,7 +1423,7 @@ export default function BlockchainOraclesChainlink() {
               </p>
 
               {/* Example: Crypto Lending */}
-              <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
+              <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
                 <div className="text-amber-400 font-bold uppercase tracking-wider text-xs">
                   Example: Cryptocurrency Lending Collateral Calculation
                 </div>
@@ -1573,7 +1573,7 @@ export default function BlockchainOraclesChainlink() {
               </div>
 
               {/* 2.2 Example of an Oracle Attack */}
-              <div className="p-5 rounded-2xl bg-red-50/60 border border-red-200 space-y-3">
+              <div className="p-5 rounded-xl bg-red-50/60 border border-red-200 space-y-3">
                 <h3 className="text-base font-bold text-red-950 font-mono">2.2 Example of an Oracle Flash Loan Attack</h3>
                 <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
                   Imagine a lending platform accepts token XYZ as collateral. The token's legitimate fair-market price is <strong>$100</strong>. However, the lending contract relies on a single low-liquidity decentralized exchange (AMM) spot price as its oracle:
@@ -1606,7 +1606,7 @@ export default function BlockchainOraclesChainlink() {
             <div className="space-y-4 text-sm sm:text-base text-neutral-700 leading-relaxed">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Centralized */}
-                <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+                <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                   <h3 className="text-base font-bold text-neutral-900 font-mono">3.1 Centralized Oracles</h3>
                   <p className="text-xs text-neutral-600 leading-relaxed">
                     A centralized oracle receives information from a single server, organization, or proprietary API key.
@@ -1626,7 +1626,7 @@ export default function BlockchainOraclesChainlink() {
                 </div>
 
                 {/* Decentralized */}
-                <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+                <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                   <h3 className="text-base font-bold text-neutral-900 font-mono">3.2 Decentralized Oracles (DON)</h3>
                   <p className="text-xs text-neutral-600 leading-relaxed">
                     A Decentralized Oracle Network coordinates multiple independent node operators and data aggregators.
@@ -1694,7 +1694,7 @@ export default function BlockchainOraclesChainlink() {
 
           {/* Part 4: Oracle Architecture */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 4</span>
               <span>•</span>
               <span>END-TO-END PIPELINE</span>
@@ -1734,7 +1734,7 @@ export default function BlockchainOraclesChainlink() {
               </div>
 
               {/* Complete Architecture Flow */}
-              <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
+              <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
                 <div className="text-amber-400 font-bold uppercase tracking-wider text-xs">
                   The Complete 7-Step Oracle Execution Process
                 </div>
@@ -1868,7 +1868,7 @@ export default function BlockchainOraclesChainlink() {
               </div>
 
               {/* Understanding latestRoundData() parameters */}
-              <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
+              <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
                 <div className="text-amber-400 font-bold uppercase tracking-wider text-xs">
                   Dissecting the 5 Values of latestRoundData()
                 </div>
@@ -1933,7 +1933,7 @@ export default function BlockchainOraclesChainlink() {
                   <h3 className="text-lg font-bold text-neutral-900 font-mono">7.2 Complete Code: PriceFeedConsumer.sol</h3>
                   <span className="text-xs font-mono text-neutral-500">Solidity ^0.8.20</span>
                 </div>
-                <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs overflow-x-auto">
+                <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs overflow-x-auto">
                   <pre className="leading-relaxed overflow-x-auto [scrollbar-width:thin]">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -2074,7 +2074,7 @@ contract PriceFeedConsumer {
 
           {/* Part 8: Decentralized Oracle Networks & OCR */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 8</span>
               <span>•</span>
               <span>OFFCHAIN REPORTING (OCR)</span>
@@ -2089,7 +2089,7 @@ contract PriceFeedConsumer {
               <p>
                 <strong>Offchain Reporting (OCR)</strong> shifted consensus off-chain. Nodes communicate peer-to-peer, sort observations, compute the median, and generate threshold signatures off-chain, submitting a single authenticated transaction on-chain:
               </p>
-              <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
+              <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
                 <div className="text-amber-400 font-bold uppercase tracking-wider text-xs">
                   The 6-Step OCR Consensus Workflow
                 </div>
@@ -2138,7 +2138,7 @@ function performUpkeep(bytes calldata) external {
               </div>
 
               {/* Migration Alert */}
-              <div className="p-5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 space-y-2">
+              <div className="p-5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 space-y-2">
                 <div className="font-bold font-mono text-sm uppercase flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-amber-600"></span>
                   <span>Mandatory Version Migration Notice: Sunset of Automation v1.x & v2.1</span>
@@ -2152,7 +2152,7 @@ function performUpkeep(bytes calldata) external {
 
           {/* Part 10 & 11: Chainlink VRF v2.5 */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PARTS 10 & 11</span>
               <span>•</span>
               <span>VERIFIABLE RANDOMNESS</span>
@@ -2189,7 +2189,7 @@ function performUpkeep(bytes calldata) external {
               </div>
 
               {/* NFT Mystery Box Example */}
-              <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
+              <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
                 <div className="text-amber-400 font-bold uppercase tracking-wider text-xs">
                   11.2 NFT Mystery Box Weighted Probability Mapping
                 </div>
@@ -2232,7 +2232,7 @@ if (rewardRoll < 60) {
               <p>
                 <strong>Chainlink Runtime Environment (CRE)</strong> is the modern execution standard for decentralized off-chain computation, superseding legacy Chainlink Functions (sunsetted mid-2026).
               </p>
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-neutral-900 font-mono">CRE Workflow Architecture</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs font-mono">
                   <div className="p-3 rounded-lg bg-neutral-50 border border-neutral-200">
@@ -2516,7 +2516,7 @@ if (rewardRoll < 60) {
           </div>
 
           {/* Simulator 1: Chainlink Data Feed & Collateral Valuation Sandbox */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 1</span>
@@ -2531,7 +2531,7 @@ if (rewardRoll < 60) {
                     onClick={() => handleSelectAsset(asset)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                       selectedAsset === asset
-                        ? "bg-amber-600 text-white shadow-sm"
+                        ? "bg-amber-600 text-white"
                         : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
                     }`}
                   >
@@ -2703,7 +2703,7 @@ if (rewardRoll < 60) {
           </div>
 
           {/* Simulator 2: Oracle Aggregation & Outlier Rejection Engine */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 2</span>
@@ -2755,7 +2755,7 @@ if (rewardRoll < 60) {
 
             {/* Sorted Array & Aggregation Results */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-[#FFF4EE]/60 border border-[#FFD4C0] space-y-2">
+              <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="font-bold text-[#9A3412]">Median Aggregation (Chainlink Model)</span>
                   <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">ROBUST</span>
@@ -2790,7 +2790,7 @@ if (rewardRoll < 60) {
           </div>
 
           {/* Simulator 3: VRF v2.5 Verifiable Randomness & NFT Mystery Box Simulator */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 3</span>
@@ -2801,7 +2801,7 @@ if (rewardRoll < 60) {
                 type="button"
                 onClick={handleRollVrf}
                 disabled={vrfRolling}
-                className="px-4 py-2 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white rounded-xl text-xs font-mono font-bold transition-all shadow-sm flex items-center gap-2"
+                className="px-4 py-2 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-2"
               >
                 {vrfRolling ? "Verifying VRF Proof..." : "Request Random Words & Open Box"}
               </button>
@@ -2819,7 +2819,7 @@ if (rewardRoll < 60) {
                 <div className="text-base font-bold mt-0.5">Roll: 60 - 84</div>
                 <div className="text-[10px] text-[#111111] mt-1">Observed: {vrfStats.rare} ({totalVrfRolls ? Math.round((vrfStats.rare / totalVrfRolls) * 100) : 0}%)</div>
               </div>
-              <div className="p-3 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-[#9A3412]">
+              <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#9A3412]">
                 <div className="text-[#C2410C] text-[10px] font-bold">EPIC TIER (10%)</div>
                 <div className="text-base font-bold mt-0.5">Roll: 85 - 94</div>
                 <div className="text-[10px] text-[#C2410C] mt-1">Observed: {vrfStats.epic} ({totalVrfRolls ? Math.round((vrfStats.epic / totalVrfRolls) * 100) : 0}%)</div>
@@ -2854,7 +2854,7 @@ if (rewardRoll < 60) {
           </div>
 
           {/* Simulator 4: Oracle Attack & Defense Sandbox */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 4</span>
@@ -2869,7 +2869,7 @@ if (rewardRoll < 60) {
                     onClick={() => setAttackMode(mode)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                       attackMode === mode
-                        ? "bg-neutral-900 text-white shadow-sm"
+                        ? "bg-neutral-900 text-white"
                         : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
                     }`}
                   >
@@ -2939,7 +2939,7 @@ if (rewardRoll < 60) {
 
             {attackMode === "circuit" && (
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-xs font-mono text-[#9A3412] leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs font-mono text-[#9A3412] leading-relaxed">
                   <strong>Circuit Breaker Bounds:</strong> Protocol configures <code>MIN_PRICE = $500</code> and <code>MAX_PRICE = $10,000</code>. If an extreme black-swan event or multi-sig key compromise broadcasts an impossible price, the circuit breaker automatically halts operations.
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
@@ -3108,7 +3108,7 @@ if (rewardRoll < 60) {
             </div>
 
             {/* 9-Point Lab Completion Checklist */}
-            <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 space-y-4">
+            <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-amber-400 font-mono">Lab Completion Checklist (9 Core Objectives)</h3>
                 <span className="text-xs font-mono text-neutral-400">
@@ -3204,7 +3204,7 @@ if (rewardRoll < 60) {
               {NUMERICAL_PROBLEMS.map((problem, idx) => {
                 const isOpen = openProblemIndex === idx;
                 return (
-                  <div key={problem.id} className="rounded-2xl border border-neutral-200 bg-white overflow-hidden shadow-sm">
+                  <div key={problem.id} className="rounded-xl border border-neutral-200 bg-white overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setOpenProblemIndex(isOpen ? null : idx)}
@@ -3304,7 +3304,7 @@ if (rewardRoll < 60) {
         <section id="assessment" className="space-y-16">
           {/* Part 19.A: Senior Oracle Architect Interview Questions */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 19.A</span>
               <span>•</span>
               <span>SENIOR ARCHITECT INTERVIEWS</span>
@@ -3323,7 +3323,7 @@ if (rewardRoll < 60) {
                 onClick={() => setInterviewFilter("all")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                   interviewFilter === "all"
-                    ? "bg-neutral-900 text-white shadow-sm"
+                    ? "bg-neutral-900 text-white"
                     : "bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-50"
                 }`}
               >
@@ -3336,7 +3336,7 @@ if (rewardRoll < 60) {
                   onClick={() => setInterviewFilter(ctx)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                     interviewFilter === ctx
-                      ? "bg-amber-600 text-white shadow-sm"
+                      ? "bg-amber-600 text-white"
                       : "bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-50"
                   }`}
                 >
@@ -3350,7 +3350,7 @@ if (rewardRoll < 60) {
               {filteredInterviews.map((item) => {
                 const isExpanded = expandedInterviewId === item.id;
                 return (
-                  <div key={item.id} className="rounded-2xl border border-neutral-200 bg-white overflow-hidden shadow-sm">
+                  <div key={item.id} className="rounded-xl border border-neutral-200 bg-white overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setExpandedInterviewId(isExpanded ? null : item.id)}
@@ -3428,7 +3428,7 @@ if (rewardRoll < 60) {
                 const isCorrect = selectedOption === q.correctAnswer;
 
                 return (
-                  <div key={q.id} className="p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm space-y-4">
+                  <div key={q.id} className="p-6 rounded-xl bg-white border border-neutral-200 space-y-4">
                     <div className="flex items-start justify-between gap-4">
                       <div className="space-y-1">
                         <span className="text-xs font-mono font-bold text-amber-600 uppercase tracking-wider">
@@ -3558,7 +3558,7 @@ if (rewardRoll < 60) {
                   href={res.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-5 rounded-2xl bg-white border border-neutral-200 hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between group space-y-3"
+                  className="p-5 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 transition-all flex flex-col justify-between group space-y-3"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-neutral-400 group-hover:text-amber-600 transition-colors">
@@ -3647,7 +3647,7 @@ if (rewardRoll < 60) {
             </div>
 
             {/* Capstone Project Prompt */}
-            <div className="p-5 rounded-2xl bg-neutral-800/80 border border-neutral-700/80 text-xs font-mono space-y-2">
+            <div className="p-5 rounded-xl bg-neutral-800/80 border border-neutral-700/80 text-xs font-mono space-y-2">
               <div className="text-amber-400 font-bold uppercase text-[11px]">Final Module 20 Capstone Project:</div>
               <p className="text-neutral-200 leading-relaxed">
                 Build an oracle-powered DeFi collateral valuation application that retrieves ETH/USD from Chainlink, validates the returned price, calculates collateral value, applies borrowing limits, and prevents sensitive operations when the oracle data is invalid or outdated.
@@ -3659,7 +3659,7 @@ if (rewardRoll < 60) {
           </div>
 
           {/* Interactive Checklist Persistent Progress Tracker */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Progress Tracker</span>
@@ -3730,7 +3730,7 @@ if (rewardRoll < 60) {
             </Link>
             <Link
               to="/learning/blockchain/daos-governance"
-              className="w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-600 text-white hover:bg-amber-700 font-mono text-xs font-bold transition-all text-center shadow-sm"
+              className="w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-600 text-white hover:bg-amber-700 font-mono text-xs font-bold transition-all text-center"
             >
               Next: Module 21 (DAOs & Blockchain Governance) &rarr;
             </Link>

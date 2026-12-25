@@ -37,9 +37,9 @@ export default function DataEngineeringQualitySections() {
   return (
     <div className="space-y-10">
       {/* SECTION 0: Module 14: Data Quality, Testing, Metadata and Lineage Overview & Roadmap */}
-      <section id="overview" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="overview" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Roadmap
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Course Roadmap</span>
@@ -54,9 +54,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 1: 1. Introduction to Data Quality Engineering */}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 1
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Quality Lifecycle & Principles</span>
@@ -96,7 +96,7 @@ export default function DataEngineeringQualitySections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>1.2 Data engineering versus data quality engineering</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -161,7 +161,7 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Arjun</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">arjun@example.com</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Orders</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -213,9 +213,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 2: 2. Dimensions of Data Quality */}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 2
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · The 9 Quality Dimensions & Scoring</span>
@@ -283,12 +283,12 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Pipeline completeness: Have all expected source partitions or files been processed?</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, if a source system produces 100,000 orders but the warehouse contains only 92,000, there may be a dataset-level completeness problem.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A simple field completeness percentage is:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">\text&#123;Completeness&#125; = \frac&#123;\text&#123;Non-null required values&#125;&#125; &#123;\text&#123;Total required values&#125;&#125; \times 100</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">\text&#123;Completeness&#125; = \frac&#123;\text&#123;Non-null required values&#125;&#125; &#123;\text&#123;Total required values&#125;&#125; \times 100</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">If 950 out of 1,000 records have a required email:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">\text&#123;Completeness&#125; = \frac&#123;950&#125;&#123;1000&#125;\times100 = 95\%</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">\text&#123;Completeness&#125; = \frac&#123;950&#125;&#123;1000&#125;\times100 = 95\%</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
@@ -319,7 +319,7 @@ export default function DataEngineeringQualitySections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Uniqueness means that a record that should represent a single entity or event is not duplicated.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -390,8 +390,8 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose an orders table has a maximum event timestamp of November 9 at 10:00 AM, while the expected latest timestamp is November 9 at 11:00 AM.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The table may be one hour behind.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A simple freshness calculation is:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">\text&#123;Data Age&#125; = \text&#123;Current Time&#125; - \text&#123;Latest Data Timestamp&#125;</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">\text&#123;Data Age&#125; = \text&#123;Current Time&#125; - \text&#123;Latest Data Timestamp&#125;</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A dataset freshness requirement might be:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Orders: updated within 15 minutes.</p>
@@ -426,7 +426,7 @@ export default function DataEngineeringQualitySections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>2.10 Practical comparison of data quality dimensions</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -470,7 +470,7 @@ export default function DataEngineeringQualitySections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Organizations sometimes create quality scores to summarize dataset health.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -497,8 +497,8 @@ export default function DataEngineeringQualitySections() {
             </table>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A simple average is:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">\text&#123;Quality Score&#125; = \frac&#123;95+98+94+99+97&#125;&#123;5&#125; = 96.6\%</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">\text&#123;Quality Score&#125; = \frac&#123;95+98+94+99+97&#125;&#123;5&#125; = 96.6\%</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">However, this average can be misleading. A dataset might score 96.6% overall while failing a critical financial integrity check.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A better approach is to define:</p>
@@ -511,9 +511,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 3: 3. Data Profiling */}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 3
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Structural, Content & Statistical Profiling</span>
@@ -569,7 +569,7 @@ export default function DataEngineeringQualitySections() {
             </pre>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Possible output:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -672,7 +672,7 @@ export default function DataEngineeringQualitySections() {
             <span>3.4 Example of a data profiling report</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose a dataset contains 100,000 customer records.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -719,7 +719,7 @@ export default function DataEngineeringQualitySections() {
             <span>3.5 Data profiling versus data quality testing</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These concepts are related but different.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -747,9 +747,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 4: 4. Data Validation Techniques */}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 4
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Rules, Domains, Formats & Quarantine Sieve</span>
@@ -901,9 +901,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 5: 5. Schema Validation */}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 5
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · JSON Schema, Evolution & Schema Registry</span>
@@ -990,7 +990,7 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Forward-compatible change: A new producer can work with older consumers because those consumers can safely ignore or handle the new information.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Breaking change: A field is removed or changed in a way that causes existing consumers to fail or interpret data incorrectly.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1038,9 +1038,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 6: 6. Null and Duplicate Detection */}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 6
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Null Semantics & Window Deduplication</span>
@@ -1060,7 +1060,7 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">False.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The text "NULL".</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1153,7 +1153,7 @@ export default function DataEngineeringQualitySections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A duplicate occurs when a record is repeated unintentionally.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1213,9 +1213,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 7: 7. Referential Integrity Validation */}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 7
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Foreign Keys, Fact-Dims & Orphan Handling</span>
@@ -1227,7 +1227,7 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Referential integrity ensures that relationships between related tables remain valid.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider an e-commerce database.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Customers</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1248,7 +1248,7 @@ export default function DataEngineeringQualitySections() {
             </table>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Orders</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1312,7 +1312,7 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Data warehouses frequently contain fact and dimension tables.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Fact_orders</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1330,7 +1330,7 @@ export default function DataEngineeringQualitySections() {
             </table>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Dim_customer</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1348,7 +1348,7 @@ export default function DataEngineeringQualitySections() {
             </table>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Dim_product</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1384,9 +1384,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 8: 8. Data Freshness Checks */}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 8
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Event vs Ingestion Lag, SLAs & SLOs</span>
@@ -1422,7 +1422,7 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">event_timestamp: When the event actually happened.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">ingestion_timestamp: When the data entered the data platform.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1445,8 +1445,8 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Order 5003 arrived 45 minutes after it occurred.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This delay may indicate a source-system issue, queue backlog, network interruption, or batch-ingestion delay.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The difference is:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">\text&#123;Ingestion Delay&#125; = \text&#123;Ingestion Timestamp&#125; - \text&#123;Event Timestamp&#125;</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">\text&#123;Ingestion Delay&#125; = \text&#123;Ingestion Timestamp&#125; - \text&#123;Event Timestamp&#125;</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
@@ -1454,7 +1454,7 @@ export default function DataEngineeringQualitySections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Organizations define freshness expectations through service-level agreements or operational service-level objectives.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1513,9 +1513,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 9: 9. Data Reconciliation */}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 9
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Count, Financial & Record Checksum Audits</span>
@@ -1558,7 +1558,7 @@ export default function DataEngineeringQualitySections() {
             </pre>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1597,7 +1597,7 @@ export default function DataEngineeringQualitySections() {
             </pre>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1681,9 +1681,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 10: 10. Anomaly Detection */}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Z-Score, IQR Fences, Time-Series & ML Outliers</span>
@@ -1722,8 +1722,8 @@ export default function DataEngineeringQualitySections() {
             <span>10.2 Statistical anomaly detection</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">One basic method uses the Z-score.</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Z = \frac&#123;x-\mu&#125;&#123;\sigma&#125;</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Z = \frac&#123;x-\mu&#125;&#123;\sigma&#125;</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Where:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">\(x\) = observed value.</p>
@@ -1735,8 +1735,8 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Mean = 1,000.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Standard deviation = 100.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Today's orders = 1,350.</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Z = \frac&#123;1350-1000&#125;&#123;100&#125;=3.5</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Z = \frac&#123;1350-1000&#125;&#123;100&#125;=3.5</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The value is 3.5 standard deviations above the mean. It is potentially anomalous under a simple normal-distribution assumption.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This assumption is important: business data may be skewed, seasonal, or non-normal. A threshold such as 3 standard deviations is a useful starting point, not a universal definition of an anomaly.</p>
@@ -1745,18 +1745,18 @@ export default function DataEngineeringQualitySections() {
             <span>10.3 Interquartile range (IQR)</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">IQR is a statistical method that identifies unusual values using quartiles.</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">IQR = Q_3-Q_1</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">IQR = Q_3-Q_1</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Where:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">\(Q_1\) is the 25th percentile.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">\(Q_3\) is the 75th percentile.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Traditional outlier fences are:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Lower = Q_1-1.5(IQR)</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Lower = Q_1-1.5(IQR)</span>
           </div>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Upper = Q_3+1.5(IQR)</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Upper = Q_3+1.5(IQR)</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Values outside these limits are potential outliers.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">IQR is often more robust than the mean and standard deviation when a dataset contains extreme values.</p>
@@ -1766,7 +1766,7 @@ export default function DataEngineeringQualitySections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For time-series data, engineers compare current behavior with historical patterns.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, a data pipeline normally ingests 50,000 events every hour.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1791,12 +1791,12 @@ export default function DataEngineeringQualitySections() {
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The 11 AM ingestion volume is suspicious.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A simple percentage deviation is:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">\text&#123;Deviation \%&#125; = \frac&#123;|\text&#123;Actual&#125;-\text&#123;Expected&#125;|&#125; &#123;\text&#123;Expected&#125;&#125; \times 100</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">\text&#123;Deviation \%&#125; = \frac&#123;|\text&#123;Actual&#125;-\text&#123;Expected&#125;|&#125; &#123;\text&#123;Expected&#125;&#125; \times 100</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For 11 AM:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">\frac&#123;|7500-50000|&#125;&#123;50000&#125;\times100=85\%</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">\frac&#123;|7500-50000|&#125;&#123;50000&#125;\times100=85\%</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The pipeline may have experienced a source outage or ingestion failure.</p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1819,7 +1819,7 @@ export default function DataEngineeringQualitySections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>10.6 Anomaly detection versus validation</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1847,9 +1847,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 11: 11. Automated Data Quality Testing */}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 6 · Great Expectations, Soda, Deequ & dbt Tests</span>
@@ -1977,7 +1977,7 @@ export default function DataEngineeringQualitySections() {
             <span>11.4 Data quality testing tools</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Some commonly used tools and frameworks include:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2033,9 +2033,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 12: 12. Unit and Integration Testing */}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 6 · Transformation Unit Tests & Pytest Harnesses</span>
@@ -2076,8 +2076,8 @@ export default function DataEngineeringQualitySections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose a transformation calculates the total value of an order.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Business rules:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Total = Price \times Quantity</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Total = Price \times Quantity</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An engineer should test:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Normal positive values.</p>
@@ -2135,7 +2135,7 @@ export default function DataEngineeringQualitySections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>12.5 Unit testing versus integration testing</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2165,9 +2165,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 13: 13. Pipeline Testing */}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 7 · Ingestion, Idempotency & The Data Testing Pyramid</span>
@@ -2290,9 +2290,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 14: 14. Data Contracts */}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 7 · Schema, Semantic Agreements & Change Control</span>
@@ -2397,7 +2397,7 @@ export default function DataEngineeringQualitySections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>14.5 Data contracts versus schema validation</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2425,9 +2425,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 15: 15. Metadata Management */}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 8 · Technical, Business, Operational & Active Metadata</span>
@@ -2476,7 +2476,7 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Table creation time.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Data lineage.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2527,7 +2527,7 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Reporting rules.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Intended usage.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2566,7 +2566,7 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Retry count.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Data volume.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2628,9 +2628,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 16: 16. Data Catalog Architecture */}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 8 · DataHub, OpenMetadata & Enterprise Catalogs</span>
@@ -2675,7 +2675,7 @@ export default function DataEngineeringQualitySections() {
             <span>16.2 Components of a data catalog</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
             <span className="font-medium">Metadata ingestion</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Collects technical and operational metadata from data sources.</p>
@@ -2689,12 +2689,12 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">dbt.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Apache Airflow.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
             <span className="font-medium">Metadata storage</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Stores information about data assets and their relationships.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
             <span className="font-medium">Search and discovery</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Allows users to find data by:</p>
@@ -2706,24 +2706,24 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Tag.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Classification.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
             <span className="font-medium">Business glossary</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Contains standardized definitions for business terms.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Gross Revenue and Net Revenue should have clearly documented definitions.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
             <span className="font-medium">Data lineage</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Shows where a dataset comes from and which systems depend on it.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
             <span className="font-medium">Governance and access management</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Supports data classifications, ownership, permissions, and other governance information.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
             <span className="font-medium">Quality information</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Displays validation results, quality metrics, and freshness information.</p>
@@ -2752,7 +2752,7 @@ export default function DataEngineeringQualitySections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>16.4 Popular data catalog and metadata platforms</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2794,9 +2794,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 17: 17. Data Lineage and Impact Analysis */}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 9 · Source-to-Target, Column-Level & DAG Lineage</span>
@@ -2862,8 +2862,8 @@ export default function DataEngineeringQualitySections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Shows how an individual column is derived.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose the final table contains net_revenue.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Its transformation is:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Net\ Revenue = Gross\ Revenue - Discount - Refund</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Net\ Revenue = Gross\ Revenue - Discount - Refund</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Column-level lineage identifies the source columns used to calculate this value.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
@@ -2974,9 +2974,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 18: 18. Data Ownership and Stewardship */}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 9 · Owners, Stewards, Custodians & Data Domains</span>
@@ -3034,7 +3034,7 @@ export default function DataEngineeringQualitySections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>18.4 Data owner versus steward versus custodian</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3076,9 +3076,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 19: 19. Quality Monitoring and Reporting */}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 10 · Metrics, Dashboards, Severity & Incident Ops</span>
@@ -3102,45 +3102,45 @@ export default function DataEngineeringQualitySections() {
             <span>19.2 Important monitoring metrics</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
             <span className="font-medium">Null rate</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Percentage of missing values in a column.</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Null\ Rate = \frac&#123;Null\ Values&#125;&#123;Total\ Records&#125;\times100</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Null\ Rate = \frac&#123;Null\ Values&#125;&#123;Total\ Records&#125;\times100</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
             <span className="font-medium">Duplicate rate</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Percentage of records belonging to duplicate-key groups, according to a clearly defined calculation.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
             <span className="font-medium">Validity rate</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Percentage of records that satisfy a particular validation rule.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
             <span className="font-medium">Freshness lag</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Time difference between the latest expected data timestamp and the current or expected processing time.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
             <span className="font-medium">Volume change</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Measures how record counts change between pipeline runs or equivalent business periods.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
             <span className="font-medium">Reconciliation difference</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Measures differences between source and destination counts, values, or records.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
             <span className="font-medium">Test failure rate</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Percentage of executed data tests that fail.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">8</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">8</span>
             <span className="font-medium">Pipeline success rate</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Percentage of scheduled pipeline executions that complete successfully.</p>
@@ -3150,7 +3150,7 @@ export default function DataEngineeringQualitySections() {
             <span>19.3 Example quality dashboard</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Imagine a company monitoring its daily orders dataset.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3225,7 +3225,7 @@ export default function DataEngineeringQualitySections() {
             <span>19.6 Severity levels</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Organizations frequently classify quality issues according to their business impact.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3268,9 +3268,9 @@ export default function DataEngineeringQualitySections() {
       </section>
 
       {/* SECTION 20: 20. Putting Everything Together: Real-World Data Quality Engineering Workflow */}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 20
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 10 · Complete Architecture, SQL & Separation Pattern</span>
@@ -3440,7 +3440,7 @@ INSERT INTO customers VALUES (101, 'Rahul', 'rahul@gmail.com', 'Pune'), (102, 'P
             <span>20.8 Step 6 — Automate the entire process</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A possible technology arrangement:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3483,9 +3483,9 @@ INSERT INTO customers VALUES (101, 'Rahul', 'rahul@gmail.com', 'Pune'), (102, 'P
       </section>
 
       {/* SECTION 21: 21. Practical Laboratory */}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Labs · Comprehensive Hands-On Lab Workflows</span>
@@ -3509,7 +3509,7 @@ INSERT INTO customers VALUES (101, 'Rahul', 'rahul@gmail.com', 'Pune'), (102, 'P
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Payments.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Order items.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Tasks</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3610,9 +3610,9 @@ raw_customers | v stg_customers | v dim_customers | v customer_analytics | v cus
       </section>
 
       {/* SECTION 22: 22. Common Mistakes in Data Quality Engineering */}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Architecture · 10 Critical Production Pitfalls</span>
@@ -3623,52 +3623,52 @@ raw_customers | v stg_customers | v dim_customers | v customer_analytics | v cus
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Understanding common mistakes is as important as understanding the tools.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
             <span className="font-medium">Assuming successful execution means good data.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A pipeline can complete successfully while loading missing, duplicated, or incorrect records.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
             <span className="font-medium">Treating NULL and zero as identical.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Zero can be a valid value. NULL represents missing or unknown information.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
             <span className="font-medium">Removing every duplicate automatically.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Records can share certain values while representing distinct events. Define the business key first.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
             <span className="font-medium">Checking only schema and data types.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A column can have the correct data type while containing completely incorrect business values.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
             <span className="font-medium">Ignoring data freshness.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A dashboard can display accurate historical data but still be unusable if it is too old for its intended purpose.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
             <span className="font-medium">Creating tests without defining severity.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Not every failed test should stop the entire pipeline. Criticality must be determined by business impact.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
             <span className="font-medium">Silently deleting invalid records.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Rejected records should generally be preserved for debugging, correction, and audit purposes.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">8</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">8</span>
             <span className="font-medium">Treating an anomaly as proof of an error.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Unusual behavior may be a legitimate business event. Investigate before removing it.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">9</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">9</span>
             <span className="font-medium">Writing documentation without maintaining it.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Metadata and data contracts become unreliable when they do not reflect the current system.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">10</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">10</span>
             <span className="font-medium">Ignoring downstream dependencies.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A small upstream schema modification can break multiple models, dashboards, and applications.</p>
@@ -3676,9 +3676,9 @@ raw_customers | v stg_customers | v dim_customers | v customer_analytics | v cus
       </section>
 
       {/* SECTION 23: 23. Important Interview Questions and Answers */}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Interview · 15 Deep Technical Questions & Scenarios</span>
@@ -3689,78 +3689,78 @@ raw_customers | v stg_customers | v dim_customers | v customer_analytics | v cus
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These are common concepts worth understanding for data engineering interviews.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q1. What is data quality engineering?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Data quality engineering ensures that data meets defined requirements for accuracy, completeness, consistency, uniqueness, validity, and timeliness throughout the data lifecycle. It uses profiling, validation, automated testing, monitoring, and governance.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q2. What is the difference between accuracy and validity?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Accuracy checks whether a value correctly represents reality. Validity checks whether a value follows predefined structural, format, or business rules.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An age of 35 can be valid but inaccurate if the person's real age is 42.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q3. What is data profiling?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Data profiling is the process of examining data to discover its structure, patterns, statistics, missing values, duplicates, and relationships.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q4. What is the difference between NULL and an empty string?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">NULL represents a missing or unknown value. An empty string is a present string containing zero characters. They must be checked separately in SQL.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q5. What is referential integrity?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Referential integrity ensures that relationships between related tables remain valid. For example, every order's customer ID must reference an existing customer, unless the data model explicitly permits an alternative representation.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q6. What is a data reconciliation process?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Data reconciliation compares records, counts, or values across two systems to verify that data has been transferred and transformed correctly.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q7. What is the difference between data validation and anomaly detection?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Validation checks predefined requirements. Anomaly detection identifies unusual behavior or patterns that may not be covered by explicit rules.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q8. What is the difference between unit testing and integration testing?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Unit testing checks individual functions or transformations. Integration testing checks whether multiple components work together correctly.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q9. What is a data contract?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A data contract is a formal agreement between producers and consumers specifying the expected schema, meaning, quality, delivery, and ownership of data.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q10. What is metadata?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Metadata is information that describes data. It includes information such as schema, data types, descriptions, ownership, storage, update frequency, and lineage.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q11. What is a data catalog?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A data catalog is a searchable inventory of organizational data assets that helps users discover datasets and understand their meaning, structure, ownership, quality, and relationships.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q12. What is data lineage?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Data lineage describes where data originates, how it is transformed, and which downstream systems consume it.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q13. What is impact analysis?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Impact analysis identifies which downstream datasets, pipelines, reports, or applications may be affected by a change to an upstream data asset.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q14. What is the difference between a data owner and a data steward?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A data owner has business accountability for a dataset, while a data steward coordinates its day-to-day definitions, quality, documentation, and governance.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q15. Why is idempotency important in data pipelines?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Idempotency ensures that retrying a pipeline operation does not produce unintended additional effects, such as duplicate records. It is important for failure recovery and reliable processing.</p>
@@ -3768,9 +3768,9 @@ raw_customers | v stg_customers | v dim_customers | v customer_analytics | v cus
       </section>
 
       {/* SECTION 24: 24. Final Revision — What You Should Understand */}
-      <section id="section-24" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 24
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Revision · Complete Mastery Summary Table</span>
@@ -3779,7 +3779,7 @@ raw_customers | v stg_customers | v dim_customers | v customer_analytics | v cus
           24. Final Revision — What You Should Understand
         </h2>
         <div className="space-y-3">
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3863,9 +3863,9 @@ raw_customers | v stg_customers | v dim_customers | v customer_analytics | v cus
       </section>
 
       {/* SECTION 25: 25. Recommended Learning Resources & Module Wrap-up */}
-      <section id="section-25" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-25" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 25
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Reference · Documentation, Standards & Final Synthesis</span>
@@ -3875,7 +3875,7 @@ raw_customers | v stg_customers | v dim_customers | v customer_analytics | v cus
         </h2>
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These resources provide documentation and deeper technical reading for this module.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>

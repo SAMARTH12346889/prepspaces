@@ -75,10 +75,10 @@ export function ScaledDotProductAttentionVisualizer() {
   }, [selectedTokenIdx, dK]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
+          <span className="p-2 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
             <Sliders size={18} />
           </span>
           <div>
@@ -105,7 +105,7 @@ export function ScaledDotProductAttentionVisualizer() {
                 onClick={() => setSelectedTokenIdx(idx)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                   selectedTokenIdx === idx
-                    ? "bg-orange-600 text-white shadow-2xs"
+                    ? "bg-[#111111] text-white shadow-2xs"
                     : "bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -126,7 +126,7 @@ export function ScaledDotProductAttentionVisualizer() {
             step="1"
             value={dK}
             onChange={(e) => setDK(parseInt(e.target.value, 10))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
           <div className="flex justify-between text-[10px] font-mono text-[#6B6B6B] mt-1">
             <span>d_k = 2</span>
@@ -140,7 +140,7 @@ export function ScaledDotProductAttentionVisualizer() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mt-4 text-xs font-mono">
         {/* Step 1 */}
         <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
-          <div className="font-bold text-[#111111] text-[11px] uppercase tracking-wider mb-2 text-orange-700">
+          <div className="font-bold text-[#111111] text-[11px] uppercase tracking-wider mb-2 text-[#C2410C]">
             1. Raw Dot Products (QK^T)
           </div>
           <div className="space-y-1">
@@ -155,7 +155,7 @@ export function ScaledDotProductAttentionVisualizer() {
 
         {/* Step 2 */}
         <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-white">
-          <div className="font-bold text-[#111111] text-[11px] uppercase tracking-wider mb-2 text-orange-700">
+          <div className="font-bold text-[#111111] text-[11px] uppercase tracking-wider mb-2 text-[#C2410C]">
             2. Scaled Scores (/ sqrt(d_k))
           </div>
           <div className="space-y-1">
@@ -169,15 +169,15 @@ export function ScaledDotProductAttentionVisualizer() {
         </div>
 
         {/* Step 3 */}
-        <div className="p-3.5 rounded-xl border border-orange-300 bg-orange-50/50">
-          <div className="font-bold text-orange-950 text-[11px] uppercase tracking-wider mb-2">
+        <div className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+          <div className="font-bold text-[#111111] text-[11px] uppercase tracking-wider mb-2">
             3. Softmax Attention Weights
           </div>
           <div className="space-y-1">
             {calculation.attnWeights.map((weight, i) => (
-              <div key={i} className="flex justify-between p-1 rounded bg-white border border-orange-200">
-                <span className="text-orange-900 font-semibold">{sampleTokens[i]}:</span>
-                <span className="font-bold text-orange-600">{(weight * 100).toFixed(1)}%</span>
+              <div key={i} className="flex justify-between p-1 rounded bg-white border border-[#E5E5E5]">
+                <span className="text-[#111111] font-semibold">{sampleTokens[i]}:</span>
+                <span className="font-bold text-[#C2410C]">{(weight * 100).toFixed(1)}%</span>
               </div>
             ))}
           </div>
@@ -189,7 +189,7 @@ export function ScaledDotProductAttentionVisualizer() {
             4. Weighted Value Output
           </div>
           <p className="text-[11px] text-neutral-400 mb-2">Combined context vector:</p>
-          <div className="p-2 rounded bg-[#262626] text-orange-300 font-bold text-center">
+          <div className="p-2 rounded bg-[#262626] text-[#6B6B6B] font-bold text-center">
             [{calculation.outputVector.map((v) => v.toFixed(2)).join(", ")}]
           </div>
         </div>
@@ -230,10 +230,10 @@ export function CausalAndPaddingMaskPlayground() {
   }, [seqLen, enableCausalMask, padCount]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
+          <span className="p-2 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
             <Eye size={18} />
           </span>
           <div>
@@ -254,7 +254,7 @@ export function CausalAndPaddingMaskPlayground() {
             type="checkbox"
             checked={enableCausalMask}
             onChange={(e) => setEnableCausalMask(e.target.checked)}
-            className="rounded text-orange-600 focus:ring-orange-500"
+            className="rounded text-[#C2410C] focus:ring-[#111111]/15"
           />
           Enable Causal Lower-Triangular Mask (Decoder Next-Token)
         </label>
@@ -351,10 +351,10 @@ export function MultiHeadAttentionSplittingTool() {
   const dK = dModel / numHeads;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
+          <span className="p-2 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
             <Layers size={18} />
           </span>
           <div>
@@ -380,7 +380,7 @@ export function MultiHeadAttentionSplittingTool() {
               onClick={() => setNumHeads(h)}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                 numHeads === h
-                  ? "bg-orange-600 text-white shadow-2xs"
+                  ? "bg-[#111111] text-white shadow-2xs"
                   : "bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5]"
               }`}
             >
@@ -402,16 +402,16 @@ export function MultiHeadAttentionSplittingTool() {
           {Array.from({ length: numHeads }).map((_, idx) => (
             <div
               key={idx}
-              className="p-3.5 rounded-xl border border-orange-200 bg-orange-50/60 shadow-2xs flex flex-col justify-between"
+              className="p-3.5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] shadow-2xs flex flex-col justify-between"
             >
               <div>
-                <div className="text-xs font-bold text-orange-950 font-mono flex items-center justify-between">
+                <div className="text-xs font-bold text-[#111111] font-mono flex items-center justify-between">
                   <span>Head #{idx + 1}</span>
-                  <span className="text-[10px] bg-orange-100 text-orange-800 px-1.5 py-0.5 rounded font-bold">
+                  <span className="text-[10px] bg-[#F4F4F5] text-[#555555] px-1.5 py-0.5 rounded font-bold">
                     dim={dK}
                   </span>
                 </div>
-                <p className="text-[11px] text-orange-900 mt-2 leading-relaxed">
+                <p className="text-[11px] text-[#111111] mt-2 leading-relaxed">
                   {idx === 0
                     ? "Learns subject-verb dependencies"
                     : idx === 1
@@ -421,7 +421,7 @@ export function MultiHeadAttentionSplittingTool() {
                     : "Learns semantic topic clustering"}
                 </p>
               </div>
-              <div className="mt-3 pt-2 border-t border-orange-200/80 font-mono text-[10px] text-orange-800">
+              <div className="mt-3 pt-2 border-t border-[#E5E5E5] font-mono text-[10px] text-[#111111]">
                 Q, K, V &isin; R^{`B x S x ${dK}`}
               </div>
             </div>
@@ -431,7 +431,7 @@ export function MultiHeadAttentionSplittingTool() {
         {/* Output Concatenation Banner */}
         <div className="p-3 rounded-xl bg-[#111111] text-neutral-200 font-mono text-xs flex items-center justify-between">
           <span>Concat(head_1, ..., head_{numHeads}) = {numHeads} &times; {dK} = {dModel}</span>
-          <span className="text-orange-400 font-bold">&times; W_O &rarr; R^{`B x S x ${dModel}`}</span>
+          <span className="text-[#C2410C] font-bold">&times; W_O &rarr; R^{`B x S x ${dModel}`}</span>
         </div>
       </div>
     </div>
@@ -465,10 +465,10 @@ export function SinusoidalPositionalEncodingExplorer() {
   }, [dModel]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
+          <span className="p-2 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
             <Waves size={18} />
           </span>
           <div>
@@ -494,7 +494,7 @@ export function SinusoidalPositionalEncodingExplorer() {
               onClick={() => setSelectedPos(p)}
               className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all ${
                 selectedPos === p
-                  ? "bg-orange-600 text-white shadow-2xs"
+                  ? "bg-[#111111] text-white shadow-2xs"
                   : "bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#F4F4F5]"
               }`}
             >
@@ -512,7 +512,7 @@ export function SinusoidalPositionalEncodingExplorer() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {peTable[selectedPos].map((pair, idx) => (
             <div key={idx} className="p-2 rounded bg-[#111111] border border-[#111111]">
-              <div className="text-[10px] text-orange-400 font-bold">
+              <div className="text-[10px] text-[#C2410C] font-bold">
                 dim {pair.dim2i}: sin({pair.sinVal.toFixed(3)})
               </div>
               <div className="text-[10px] text-neutral-300 font-bold">
@@ -544,10 +544,10 @@ export function AutoregressiveGenerationSimulator() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
+          <span className="p-2 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
             <Code2 size={18} />
           </span>
           <div>
@@ -564,7 +564,7 @@ export function AutoregressiveGenerationSimulator() {
           <button
             onClick={handleNextStep}
             disabled={currentStep >= fullSentence.length}
-            className="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs disabled:opacity-40 transition-all"
+            className="px-3 py-1.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs disabled:opacity-40 transition-all"
           >
             <Play size={14} /> Generate Next Token
           </button>
@@ -593,17 +593,17 @@ export function AutoregressiveGenerationSimulator() {
         </div>
 
         {/* Decoder Generated Stream */}
-        <div className="p-4 rounded-xl border border-orange-300 bg-orange-50/50">
-          <div className="text-xs font-mono font-bold text-orange-950 uppercase tracking-wider mb-2">
+        <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5]">
+          <div className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider mb-2">
             Generated Target Prefix (Step {currentStep} of {fullSentence.length})
           </div>
-          <div className="flex flex-wrap gap-1.5 p-2 rounded bg-white border border-orange-200">
+          <div className="flex flex-wrap gap-1.5 p-2 rounded bg-white border border-[#E5E5E5]">
             {fullSentence.slice(0, currentStep).map((tok, idx) => (
               <span
                 key={idx}
                 className={`px-2 py-1 rounded text-xs font-bold ${
                   idx === currentStep - 1
-                    ? "bg-orange-600 text-white ring-2 ring-orange-300"
+                    ? "bg-[#111111] text-white ring-2 ring-[#111111]/15"
                     : "bg-[#F4F4F5] text-[#111111]"
                 }`}
               >
@@ -611,7 +611,7 @@ export function AutoregressiveGenerationSimulator() {
               </span>
             ))}
           </div>
-          <p className="text-[11px] text-orange-900 mt-2">
+          <p className="text-[11px] text-[#111111] mt-2">
             {currentStep < fullSentence.length
               ? `Next prediction conditioned on tokens 0..${currentStep - 1}`
               : "[EOS] reached! Autoregressive generation complete."}

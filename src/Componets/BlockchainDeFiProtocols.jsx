@@ -817,7 +817,7 @@ export default function BlockchainDeFiProtocols() {
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2 rounded-xl font-semibold transition ${
                 activeTab === tab.id
-                  ? "bg-neutral-900 text-white shadow-sm"
+                  ? "bg-neutral-900 text-white"
                   : "bg-white text-neutral-600 hover:text-neutral-900 border border-[#E5E5E5]"
               }`}
             >
@@ -836,7 +836,7 @@ export default function BlockchainDeFiProtocols() {
       {activeTab === "theory" && (
         <section className="space-y-12">
           {/* Module Banner */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
                 Core Curriculum • Module 16
@@ -877,7 +877,7 @@ export default function BlockchainDeFiProtocols() {
           </div>
 
           {/* SECTION 1: Introduction to DeFi */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 1</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1010,7 +1010,7 @@ export default function BlockchainDeFiProtocols() {
           </div>
 
           {/* SECTION 2: Traditional Finance vs DeFi */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 2</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1092,7 +1092,7 @@ export default function BlockchainDeFiProtocols() {
           </div>
 
           {/* SECTION 3: 5-Layer Ecosystem Architecture */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 3</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1136,7 +1136,7 @@ export default function BlockchainDeFiProtocols() {
           </div>
 
           {/* SECTION 4: Smart Contract Financial Logic */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 4</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1193,7 +1193,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 5: Protocols & Principles */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 5</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1236,7 +1236,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 6: Liquidity Pools */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 6</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1290,7 +1290,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 7: Automated Market Makers (AMMs) */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 7</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1355,7 +1355,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 8: Decentralized Exchanges */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 8</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1396,7 +1396,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 9: Lending & Borrowing */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 9</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1431,7 +1431,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 10: Collateralization & Liquidation */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 10</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1463,7 +1463,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 11: Interest Rate Models */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 11</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1496,7 +1496,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 12: Yield Farming */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 12</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1530,7 +1530,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 13: Liquidity Provision */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 13</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1551,7 +1551,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 14: Impermanent Loss */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 14</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1610,7 +1610,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 15: Flash Loans */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 15</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1633,7 +1633,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 16: Composability */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 16</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1651,7 +1651,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 17: Risk Management */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 17</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1702,7 +1702,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 18: DAO Governance */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 18</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1725,7 +1725,7 @@ contract SimpleVault {
           </div>
 
           {/* SECTION 19: Security Considerations */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 19</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -1764,7 +1764,7 @@ contract SimpleVault {
       {activeTab === "interactive" && (
         <section className="space-y-12">
           {/* Header */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
                 Interactive Financial Engineering Lab
@@ -1784,7 +1784,7 @@ contract SimpleVault {
           </div>
 
           {/* SIMULATOR 1: Constant Product AMM & Swap Calculator */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Simulator 1</span>
@@ -1952,7 +1952,7 @@ contract SimpleVault {
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={handleExecuteAmmSwap}
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white transition shadow-sm"
+                className="px-4 py-2 text-xs font-semibold rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white transition"
               >
                 Execute Swap & Rebalance Pool
               </button>
@@ -1966,7 +1966,7 @@ contract SimpleVault {
           </div>
 
           {/* SIMULATOR 2: DeFi Lending, Collateralization & Liquidation Engine */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Simulator 2</span>
@@ -2066,13 +2066,7 @@ contract SimpleVault {
             </div>
 
             {/* Lending Health Metrics Card */}
-            <div className="p-5 rounded-xl border font-mono text-xs space-y-4 transition ${
-              lendingHealthMetrics.isLiquidatable
-                ? 'bg-red-50/70 border-red-300 text-red-950'
-                : lendingHealthMetrics.healthFactor < 1.3
-                ? 'bg-amber-50/70 border-amber-300 text-amber-950'
-                : 'bg-green-50/50 border-green-300 text-green-950'
-            }">
+            <div className="p-5 rounded-xl border font-mono text-xs space-y-4 transition ${ lendingHealthMetrics.isLiquidatable ? 'bg-red-50/70 border-red-300 text-red-950' : lendingHealthMetrics.healthFactor < 1.3 ? 'bg-amber-50/70 border-amber-300 text-amber-950' : 'bg-green-50/50 border-green-300 text-green-950' }">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-current/20 pb-3">
                 <span className="font-bold uppercase tracking-wide text-sm">
                   Position Risk & Health Status: {lendingHealthMetrics.isLiquidatable ? "LIQUIDATABLE ⚠️" : "SOLVENT ✓"}
@@ -2083,28 +2077,28 @@ contract SimpleVault {
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px]">
-                <div className="p-3 bg-white/80 rounded-lg border border-current/20">
+                <div className="p-3 bg-white rounded-lg border border-current/20">
                   <div className="text-neutral-500 uppercase font-semibold">Collateral Value</div>
                   <div className="font-bold text-sm mt-1 text-neutral-900">
                     ${lendingHealthMetrics.collateralValueUSD.toLocaleString()}
                   </div>
                   <div className="text-neutral-500">{lendingCollateralAmount} {lendingCollateralAsset}</div>
                 </div>
-                <div className="p-3 bg-white/80 rounded-lg border border-current/20">
+                <div className="p-3 bg-white rounded-lg border border-current/20">
                   <div className="text-neutral-500 uppercase font-semibold">Collateralization Ratio</div>
                   <div className="font-bold text-sm mt-1 text-neutral-900">
                     {lendingHealthMetrics.collateralizationRatio.toFixed(1)}%
                   </div>
                   <div className="text-neutral-500">Min safe: 125%</div>
                 </div>
-                <div className="p-3 bg-white/80 rounded-lg border border-current/20">
+                <div className="p-3 bg-white rounded-lg border border-current/20">
                   <div className="text-neutral-500 uppercase font-semibold">Current LTV</div>
                   <div className="font-bold text-sm mt-1 text-neutral-900">
                     {lendingHealthMetrics.currentLTV.toFixed(1)}%
                   </div>
                   <div className="text-neutral-500">Max borrow: 70%</div>
                 </div>
-                <div className="p-3 bg-white/80 rounded-lg border border-current/20">
+                <div className="p-3 bg-white rounded-lg border border-current/20">
                   <div className="text-neutral-500 uppercase font-semibold">Liquidation Price</div>
                   <div className="font-bold text-sm mt-1 text-red-700">
                     ${lendingHealthMetrics.liquidationPrice.toFixed(2)}
@@ -2121,7 +2115,7 @@ contract SimpleVault {
                   </div>
                   <button
                     onClick={handleSimulateLiquidation}
-                    className="px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded font-bold text-xs transition shadow-xs"
+                    className="px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded font-bold text-xs transition"
                   >
                     Execute 50% Liquidation
                   </button>
@@ -2131,7 +2125,7 @@ contract SimpleVault {
           </div>
 
           {/* SIMULATOR 3: Impermanent Loss & Yield Farming ROI */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Simulator 3</span>
@@ -2242,7 +2236,7 @@ contract SimpleVault {
           </div>
 
           {/* SIMULATOR 4: Flash Loan Arbitrage & Atomic Reversion Simulator */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Simulator 4</span>
@@ -2363,7 +2357,7 @@ contract SimpleVault {
       {activeTab === "lab" && (
         <section className="space-y-12">
           {/* Header */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
                 Engineering Projects
@@ -2383,7 +2377,7 @@ contract SimpleVault {
           </div>
 
           {/* PROJECT 1: Basic Liquidity Pool Simulator */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Hands-on Project 1</span>
@@ -2565,7 +2559,7 @@ export default function App() {
           </div>
 
           {/* PROJECT 2: Testnet Token Swap DApp */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Hands-on Project 2</span>
@@ -2777,7 +2771,7 @@ contract LiquidityPool is ReentrancyGuard {
           </div>
 
           {/* SECTION 22: Numerical Problems & Step-by-Step Mathematical Derivations */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 22</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -2884,7 +2878,7 @@ contract LiquidityPool is ReentrancyGuard {
           </div>
 
           {/* SECTION 23: Mini Capstone & Evaluation Rubric */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 23</span>
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
@@ -2954,7 +2948,7 @@ contract LiquidityPool is ReentrancyGuard {
       {activeTab === "assessment" && (
         <section className="space-y-12">
           {/* Header */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
                 Knowledge & Career Readiness
@@ -2974,7 +2968,7 @@ contract LiquidityPool is ReentrancyGuard {
           </div>
 
           {/* SECTION 1: 20 MULTIPLE CHOICE QUESTIONS */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 1</span>
@@ -3068,7 +3062,7 @@ contract LiquidityPool is ReentrancyGuard {
           </div>
 
           {/* SECTION 2: 16 SENIOR ARCHITECT INTERVIEW SCENARIOS */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Section 2</span>
@@ -3151,7 +3145,7 @@ contract LiquidityPool is ReentrancyGuard {
       {activeTab === "tracker" && (
         <section className="space-y-12">
           {/* Header */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
                 Competency Matrix
@@ -3203,7 +3197,7 @@ contract LiquidityPool is ReentrancyGuard {
           </div>
 
           {/* 26-OBJECTIVE CHECKLIST GRID */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
             <h3 className="text-lg font-bold text-neutral-900 border-b border-[#E5E5E5] pb-3">
               Core Competencies Checklist (26 Items)
             </h3>
@@ -3234,7 +3228,7 @@ contract LiquidityPool is ReentrancyGuard {
 
           {/* MODULE SUMMARY & CENTRAL ENGINEERING PRINCIPLE */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Module Recap</span>
               <h3 className="text-xl font-bold text-neutral-900">Module 16 Architectural Summary</h3>
               <div className="text-xs sm:text-sm text-neutral-700 space-y-3 leading-relaxed">
@@ -3253,10 +3247,10 @@ contract LiquidityPool is ReentrancyGuard {
               </div>
             </div>
 
-            <div className="bg-amber-50/50 rounded-2xl border border-amber-200 p-6 sm:p-8 shadow-sm space-y-4">
+            <div className="bg-amber-50/50 rounded-xl border border-amber-200 p-6 sm:p-8 space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-800">Core Axiom</span>
               <h3 className="text-xl font-bold text-amber-950">Central Engineering Principle</h3>
-              <blockquote className="p-4 bg-white/80 rounded-xl border-l-4 border-amber-600 text-xs sm:text-sm italic text-amber-900 leading-relaxed">
+              <blockquote className="p-4 bg-white rounded-xl border-l-4 border-amber-600 text-xs sm:text-sm italic text-amber-900 leading-relaxed">
                 "DeFi developers must understand both smart contract programming and the financial mathematics governing the protocol.
                 Correct code alone is not enough to create a secure financial system."
               </blockquote>
@@ -3268,7 +3262,7 @@ contract LiquidityPool is ReentrancyGuard {
           </div>
 
           {/* OFFICIAL LEARNING RESOURCES */}
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Curated Technical Links</span>
               <h3 className="text-xl font-bold text-neutral-900 mt-1">Recommended Learning Resources</h3>

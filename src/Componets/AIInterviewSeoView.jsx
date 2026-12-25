@@ -56,7 +56,7 @@ export default function AIInterviewSeoView({ page }) {
   const rubricSectionId = `${page.slug}-rubric-table`;
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] selection:bg-orange-200 selection:text-[#111111] flex flex-col">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] selection:bg-[#F4F4F5] selection:text-[#111111] flex flex-col">
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-[1100px] flex-1 space-y-10 px-4 py-8 sm:px-6 sm:py-10">
@@ -97,7 +97,7 @@ export default function AIInterviewSeoView({ page }) {
         {/* Hero + Direct Answer Block */}
         <section
           aria-labelledby="seo-page-hero-title"
-          className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-9"
+          className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-9"
         >
           <div className="flex flex-wrap items-center gap-2 text-[14px] text-[#555555]">
             <span className="font-semibold text-[#C2410C]">
@@ -127,7 +127,7 @@ export default function AIInterviewSeoView({ page }) {
           </h1>
 
           {/* Direct Answer Box */}
-          <div className="mt-6 rounded-2xl border border-[#E5E5E5] border-l-4 border-l-[#C2410C] bg-[#FAFAFA] p-5 sm:p-6">
+          <div className="mt-6 rounded-xl border border-[#E5E5E5] border-l-4 border-l-[#C2410C] bg-[#FAFAFA] p-5 sm:p-6">
             <div className="text-[14px] font-semibold text-[#C2410C]">
               Quick answer
             </div>
@@ -169,7 +169,7 @@ export default function AIInterviewSeoView({ page }) {
           {page.isCompany && page.overview?.disclaimer && (
             <aside
               aria-label="Practice Simulation Independence Notice"
-              className="mt-5 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs leading-relaxed text-amber-950"
+              className="mt-5 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs leading-relaxed text-amber-950"
             >
               <strong className="font-semibold">Independent Simulation Notice:</strong>{" "}
               {page.overview.disclaimer}
@@ -181,7 +181,7 @@ export default function AIInterviewSeoView({ page }) {
         <section
           id="overview"
           aria-labelledby="overview-heading"
-          className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6"
+          className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6"
         >
           <h2 id="overview-heading" className="ps-h2">
             What {page.shortTitle} interviews evaluate
@@ -218,7 +218,7 @@ export default function AIInterviewSeoView({ page }) {
           {/* Deep Module Architecture & Common Mistakes (for Module Pages) */}
           {page.isModule && page.conceptDeepDive && (
             <div className="grid gap-5 md:grid-cols-2">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#111111] p-5 text-neutral-200">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#111111] p-5 text-neutral-200">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
                   Deep Technical Mechanics
                 </h3>
@@ -240,7 +240,7 @@ export default function AIInterviewSeoView({ page }) {
               </div>
 
               {Array.isArray(page.commonMistakes) && page.commonMistakes.length > 0 && (
-                <div className="rounded-2xl border border-rose-200/80 bg-rose-50/40 p-5">
+                <div className="rounded-xl border border-rose-200/80 bg-rose-50/40 p-5">
                   <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-rose-900">
                     Common Candidate Mistakes &amp; Red Flags
                   </h3>
@@ -334,7 +334,7 @@ export default function AIInterviewSeoView({ page }) {
           <section
             id="rounds"
             aria-labelledby={roundSectionId}
-            className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8"
+            className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8"
           >
             <h2 id={roundSectionId} className="ps-h2">
               {page.shortTitle} interview rounds
@@ -389,7 +389,7 @@ export default function AIInterviewSeoView({ page }) {
           <section
             id="modules"
             aria-labelledby="modules-heading"
-            className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8"
+            className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8"
           >
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 id="modules-heading" className="ps-h2">
@@ -465,7 +465,7 @@ export default function AIInterviewSeoView({ page }) {
         <section
           id="top-questions"
           aria-labelledby="questions-heading"
-          className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6"
+          className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6"
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="questions-heading" className="ps-h2">
@@ -509,7 +509,7 @@ export default function AIInterviewSeoView({ page }) {
               return (
                 <article
                   key={`${q.question.slice(0, 32)}-${idx}`}
-                  className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-4"
+                  className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -618,7 +618,7 @@ export default function AIInterviewSeoView({ page }) {
                   )}
 
                   {q.codeExample?.code && (
-                    <div className="rounded-2xl overflow-hidden border border-[#111111] bg-[#111111] text-neutral-100">
+                    <div className="rounded-xl overflow-hidden border border-[#111111] bg-[#111111] text-neutral-100">
                       <div
                         id={codeHeadingId}
                         className="flex items-center justify-between border-b border-[#111111] bg-[#111111] px-4 py-2 text-[11px] font-mono text-neutral-300"
@@ -666,7 +666,7 @@ export default function AIInterviewSeoView({ page }) {
         <section
           id="mock-guide"
           aria-labelledby={rubricSectionId}
-          className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6"
+          className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6"
         >
           <h2 id={rubricSectionId} className="ps-h2">
             How {page.shortTitle} answers are scored
@@ -756,7 +756,7 @@ export default function AIInterviewSeoView({ page }) {
           <section
             id="faq"
             aria-labelledby="seo-faq-heading"
-            className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8"
+            className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8"
           >
             <h2 id="seo-faq-heading" className="ps-h2">
               Frequently asked questions about {page.shortTitle} interviews
@@ -804,7 +804,7 @@ export default function AIInterviewSeoView({ page }) {
         <section
           id="related"
           aria-labelledby="related-heading"
-          className="rounded-2xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6"
+          className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6"
         >
           <h2 id="related-heading" className="ps-h2">
             Related topics and study resources
@@ -821,7 +821,7 @@ export default function AIInterviewSeoView({ page }) {
                   <li>
                     <Link
                       to={page.internalLinks.parentCategory.path}
-                      className="flex items-center justify-between rounded-xl border border-orange-200 bg-orange-50/60 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#111111] hover:bg-orange-100/70 transition-colors"
+                      className="flex items-center justify-between rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#111111] hover:bg-[#F4F4F5] transition-colors"
                     >
                       <span>Parent Track: {page.internalLinks.parentCategory.title}</span>
                       <span aria-hidden="true">→</span>

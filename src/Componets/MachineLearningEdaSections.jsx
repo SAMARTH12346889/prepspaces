@@ -21,9 +21,9 @@ export default function MachineLearningEdaSections() {
   return (
     <div className="space-y-12">
       {/* SECTION 1: LEARNING OBJECTIVES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 01
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Core Competencies</span>
@@ -58,9 +58,9 @@ export default function MachineLearningEdaSections() {
       </section>
 
       {/* SECTION 2: WHAT IS EDA? */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 02
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Foundation &amp; Role</span>
@@ -73,26 +73,26 @@ export default function MachineLearningEdaSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-[#FAFAFA] p-4 rounded-2xl border border-[#E5E5E5]">
-            <span className="text-xs font-bold text-orange-700 block mb-1">Problem 1: Skewed Data</span>
+          <div className="bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
+            <span className="text-xs font-bold text-[#C2410C] block mb-1">Problem 1: Skewed Data</span>
             <p className="text-xs text-[#555555]">
               Mean price is inflated by luxury outliers. Reveals when median or log-transformation is mathematically necessary.
             </p>
           </div>
-          <div className="bg-[#FAFAFA] p-4 rounded-2xl border border-[#E5E5E5]">
-            <span className="text-xs font-bold text-orange-700 block mb-1">Problem 2: Non-Linearity</span>
+          <div className="bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
+            <span className="text-xs font-bold text-[#C2410C] block mb-1">Problem 2: Non-Linearity</span>
             <p className="text-xs text-[#555555]">
               Scatter plots expose diminishing returns where linear models fail without polynomial or spline features.
             </p>
           </div>
-          <div className="bg-[#FAFAFA] p-4 rounded-2xl border border-[#E5E5E5]">
-            <span className="text-xs font-bold text-orange-700 block mb-1">Problem 3: Outliers</span>
+          <div className="bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
+            <span className="text-xs font-bold text-[#C2410C] block mb-1">Problem 3: Outliers</span>
             <p className="text-xs text-[#555555]">
               Separates genuine rare high-value transactions from data-entry errors (e.g. 500 sq.ft at ₹50 Cr).
             </p>
           </div>
-          <div className="bg-[#FAFAFA] p-4 rounded-2xl border border-[#E5E5E5]">
-            <span className="text-xs font-bold text-orange-700 block mb-1">Problem 4: Redundancy</span>
+          <div className="bg-[#FAFAFA] p-4 rounded-xl border border-[#E5E5E5]">
+            <span className="text-xs font-bold text-[#C2410C] block mb-1">Problem 4: Redundancy</span>
             <p className="text-xs text-[#555555]">
               Identifies collinear features (sq.ft vs sq.m) that destabilize linear regression coefficients.
             </p>
@@ -101,9 +101,9 @@ export default function MachineLearningEdaSections() {
       </section>
 
       {/* SECTION 3: SETTING UP THE ENVIRONMENT */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 03
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Libraries &amp; Architecture</span>
@@ -115,12 +115,12 @@ export default function MachineLearningEdaSections() {
           The Python statistical visualization stack combines Pandas for data manipulation, Matplotlib for low-level canvas layout control, and Seaborn for high-level statistical plotting.
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-1">
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-1">
           <div className="text-neutral-400"># Canonical Data Science EDA Imports</div>
-          <div className="text-orange-400">import pandas as pd</div>
-          <div className="text-orange-400">import numpy as np</div>
-          <div className="text-orange-400">import matplotlib.pyplot as plt</div>
-          <div className="text-orange-400">import seaborn as sns</div>
+          <div className="text-[#C2410C]">import pandas as pd</div>
+          <div className="text-[#C2410C]">import numpy as np</div>
+          <div className="text-[#C2410C]">import matplotlib.pyplot as plt</div>
+          <div className="text-[#C2410C]">import seaborn as sns</div>
           <div className="text-emerald-300 mt-2">sns.set_theme(style="whitegrid", palette="muted")</div>
         </div>
 
@@ -160,9 +160,9 @@ export default function MachineLearningEdaSections() {
       </section>
 
       {/* SECTION 4: EDA METHODOLOGY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 04
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Systematic Process</span>
@@ -186,8 +186,8 @@ export default function MachineLearningEdaSections() {
             { step: "Step 8", title: "Statistical & Outlier Synthesis", desc: "Measure Pearson/Spearman correlations, IQR fences, Z-scores, and multicollinearity." },
             { step: "Step 9", title: "Synthesis, Hypotheses & Preprocessing Spec", desc: "Formulate feature engineering plans, scaling requirements, and leakage safeguards." },
           ].map((s, i) => (
-            <div key={i} className="flex items-start gap-4 p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
-              <span className="px-2.5 py-1 rounded-lg bg-orange-600 text-white font-mono font-bold shrink-0">{s.step}</span>
+            <div key={i} className="flex items-start gap-4 p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+              <span className="px-2.5 py-1 rounded-lg bg-[#111111] text-white font-mono font-bold shrink-0">{s.step}</span>
               <div>
                 <span className="font-bold text-[#111111] text-sm block">{s.title}</span>
                 <p className="text-[#555555] mt-0.5">{s.desc}</p>
@@ -198,9 +198,9 @@ export default function MachineLearningEdaSections() {
       </section>
 
       {/* SECTION 5: UNIVARIATE ANALYSIS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 05
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Single-Variable Inspection</span>
@@ -217,9 +217,9 @@ export default function MachineLearningEdaSections() {
             <span className="font-bold text-[#111111] block mb-2">1. Histogram + KDE (Kernel Density)</span>
             <div className="bg-[#1c1917] p-3 rounded-lg text-neutral-200 space-y-1">
               <div className="text-neutral-400"># Seaborn histplot with density curve:</div>
-              <div className="text-orange-300">sns.histplot(df["Price"], bins=30, kde=True, color="#C2410C")</div>
+              <div className="text-[#6B6B6B]">sns.histplot(df["Price"], bins=30, kde=True, color="#C2410C")</div>
               <div className="text-neutral-400 mt-1"># Standalone continuous density estimate:</div>
-              <div className="text-orange-300">sns.kdeplot(df["Price"], fill=True, bw_adjust=0.8)</div>
+              <div className="text-[#6B6B6B]">sns.kdeplot(df["Price"], fill=True, bw_adjust=0.8)</div>
             </div>
           </div>
 
@@ -236,9 +236,9 @@ export default function MachineLearningEdaSections() {
       </section>
 
       {/* SECTION 6: DISTRIBUTION ANALYSIS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 06
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Statistical Moments</span>
@@ -273,7 +273,7 @@ export default function MachineLearningEdaSections() {
             <span className="font-bold text-[#111111] block mb-1">Log &amp; Power Transforms</span>
             <p className="text-[#555555] text-[11px] leading-relaxed">
               Compresses heavy right tails toward symmetry:
-              <br /><code className="text-orange-700 font-bold">np.log1p(x) = log(1 + x)</code>
+              <br /><code className="text-[#C2410C] font-bold">np.log1p(x) = log(1 + x)</code>
               <br />Handles zeros safely and stabilizes variance.
             </p>
           </div>
@@ -281,9 +281,9 @@ export default function MachineLearningEdaSections() {
       </section>
 
       {/* SECTION 7: BIVARIATE ANALYSIS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 07
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Pairwise Relationships</span>
@@ -300,7 +300,7 @@ export default function MachineLearningEdaSections() {
             <span className="font-bold text-[#111111] block mb-2">Num vs Num (Scatter + Reg)</span>
             <div className="text-[#555555] space-y-1">
               <div>sns.scatterplot(data=df, x="Area", y="Price")</div>
-              <div className="text-orange-700">sns.regplot(data=df, x="Area", y="Price", line_kws=&#123;"color": "red"&#125;)</div>
+              <div className="text-[#C2410C]">sns.regplot(data=df, x="Area", y="Price", line_kws=&#123;"color": "red"&#125;)</div>
             </div>
           </div>
 
@@ -323,9 +323,9 @@ export default function MachineLearningEdaSections() {
       </section>
 
       {/* SECTION 8: CORRELATION ANALYSIS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 08
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Association &amp; Multicollinearity</span>
@@ -353,14 +353,14 @@ export default function MachineLearningEdaSections() {
             <h4 className="font-bold text-[#111111] mb-2">Correlation Matrix &amp; Heatmap Code</h4>
             <div className="bg-[#1c1917] p-3 rounded-lg font-mono text-neutral-100 text-[11px] space-y-1">
               <div className="text-neutral-400"># Compute numeric-only pairwise matrix:</div>
-              <div className="text-orange-300">corr = df.corr(numeric_only=True)</div>
+              <div className="text-[#6B6B6B]">corr = df.corr(numeric_only=True)</div>
               <div className="text-neutral-400 mt-1"># Render diverging coolwarm heatmap:</div>
               <div className="text-emerald-300">sns.heatmap(corr, annot=True, cmap="coolwarm", center=0, fmt=".2f")</div>
             </div>
           </div>
         </div>
 
-        <div className="mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex items-start gap-3">
+        <div className="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex items-start gap-3">
           <AlertTriangle size={18} className="text-amber-700 shrink-0 mt-0.5" />
           <div>
             <strong>Correlation vs Causation &amp; Multicollinearity:</strong> Correlation does not imply causal effect; confounding variables (e.g. ice cream sales &amp; swimming accidents driven by temperature) create spurious correlations. In regression, pairs with \(|r| &gt; 0.85\) introduce high variance and unstable coefficients (multicollinearity).
@@ -369,9 +369,9 @@ export default function MachineLearningEdaSections() {
       </section>
 
       {/* SECTION 9: MULTIVARIATE ANALYSIS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 09
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Multi-Feature Interactions</span>
@@ -383,27 +383,27 @@ export default function MachineLearningEdaSections() {
           Uncover complex multidimensional structures and group-dependent slopes using pair plots, hue color mappings, and FacetGrid facets:
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-3">
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-3">
           <div>
-            <span className="text-orange-400 font-bold"># 1. Pairplot with Hue Classification</span><br />
+            <span className="text-[#C2410C] font-bold"># 1. Pairplot with Hue Classification</span><br />
             sns.pairplot(df[["Area", "Bedrooms", "Age", "Price", "Location"]], hue="Location", corner=True)
           </div>
           <div>
-            <span className="text-orange-400 font-bold"># 2. FacetGrid Partitioning Across Categories</span><br />
+            <span className="text-[#C2410C] font-bold"># 2. FacetGrid Partitioning Across Categories</span><br />
             g = sns.FacetGrid(df, col="Location", height=4, col_wrap=3)<br />
             g.map_dataframe(sns.scatterplot, x="Area", y="Price")
           </div>
           <div>
-            <span className="text-orange-400 font-bold"># 3. Non-Linear Interaction Modeling (LOWESS &amp; OLS)</span><br />
+            <span className="text-[#C2410C] font-bold"># 3. Non-Linear Interaction Modeling (LOWESS &amp; OLS)</span><br />
             sns.lmplot(data=df, x="Area", y="Price", hue="Location", height=5)
           </div>
         </div>
       </section>
 
       {/* SECTION 10 & 11: MATPLOTLIB & SEABORN MASTERY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 10 &amp; 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Visualization Architecture</span>
@@ -415,7 +415,7 @@ export default function MachineLearningEdaSections() {
           Master the professional Figure and Axes object-oriented interface for multi-panel dashboards and publication-quality exports:
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-4 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
           <div className="text-neutral-400"># Publication-Ready 2x2 Subplot Grid</div>
           <div className="text-neutral-200">fig, axes = plt.subplots(2, 2, figsize=(12, 8), dpi=300)</div>
           <div className="text-neutral-300 ml-2">sns.histplot(df["Price"], kde=True, ax=axes[0, 0])</div>
@@ -426,14 +426,14 @@ export default function MachineLearningEdaSections() {
           <div className="text-neutral-300 ml-2">axes[1, 0].tick_params(axis="x", rotation=30)</div>
           <div className="text-neutral-300 ml-2">sns.heatmap(df.corr(numeric_only=True), annot=True, ax=axes[1, 1], cmap="coolwarm")</div>
           <div className="text-neutral-200">plt.tight_layout()</div>
-          <div className="text-orange-400">plt.savefig("eda_dashboard.png", dpi=300, bbox_inches="tight")</div>
+          <div className="text-[#C2410C]">plt.savefig("eda_dashboard.png", dpi=300, bbox_inches="tight")</div>
         </div>
       </section>
 
       {/* SECTION 12 & 13: STATISTICAL VISUALIZATION & OUTLIERS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 12 &amp; 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Diagnostics &amp; Anomaly Detection</span>
@@ -450,8 +450,8 @@ export default function MachineLearningEdaSections() {
             <span className="font-bold text-[#111111] block mb-2">1. Interquartile Range (IQR) &mdash; Non-Parametric</span>
             <div className="text-[#555555] space-y-1">
               <div>IQR = Q3 - Q1</div>
-              <div className="text-orange-700 font-bold">Lower Fence = Q1 - 1.5 * IQR</div>
-              <div className="text-orange-700 font-bold">Upper Fence = Q3 + 1.5 * IQR</div>
+              <div className="text-[#C2410C] font-bold">Lower Fence = Q1 - 1.5 * IQR</div>
+              <div className="text-[#C2410C] font-bold">Upper Fence = Q3 + 1.5 * IQR</div>
               <div className="text-[#6B6B6B] mt-1"># Robust against skewed &amp; heavy-tailed distributions</div>
             </div>
           </div>
@@ -466,7 +466,7 @@ export default function MachineLearningEdaSections() {
           </div>
         </div>
 
-        <div className="mt-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+        <div className="mt-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
           <h4 className="font-bold text-[#111111] mb-1">Professional Outlier Decision Framework</h4>
           <p className="text-[#555555] leading-relaxed">
             Never delete outliers automatically. Follow: <strong>1. Confirm validity</strong> (data entry vs genuine rare event) &rarr; <strong>2. Contextual check</strong> (luxury penthouse vs regular apartment) &rarr; <strong>3. Transformation / Winsorization</strong> (apply <code>np.log1p</code> or clip between 1st and 99th percentiles) &rarr; <strong>4. Model consideration</strong> (Decision trees handle outliers naturally, whereas linear regression and KNN are heavily sensitive).
@@ -475,9 +475,9 @@ export default function MachineLearningEdaSections() {
       </section>
 
       {/* SECTION 15: COMPLETE CASE STUDY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">End-to-End Case Study</span>
@@ -489,8 +489,8 @@ export default function MachineLearningEdaSections() {
           Full worked example analyzing 500 property records with area, bedrooms, age, city premiums, deliberately introduced extreme outliers, and missing values.
         </p>
 
-        <div className="mt-6 bg-[#1c1917] rounded-2xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
-          <div className="text-orange-400 font-bold"># Reproducible Case Study Generator &amp; Audit Pipeline</div>
+        <div className="mt-6 bg-[#1c1917] rounded-xl p-5 border border-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
+          <div className="text-[#C2410C] font-bold"># Reproducible Case Study Generator &amp; Audit Pipeline</div>
           <div className="text-neutral-300">
             import numpy as np, pandas as pd, seaborn as sns, matplotlib.pyplot as plt<br />
             rng = np.random.default_rng(42)<br />
@@ -513,9 +513,9 @@ export default function MachineLearningEdaSections() {
       </section>
 
       {/* SECTION 18 & 21: FORMULAS, PITFALLS & CHECKLIST */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 18 &amp; 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Summary &amp; Verification</span>

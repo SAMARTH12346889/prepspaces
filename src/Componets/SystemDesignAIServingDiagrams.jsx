@@ -77,11 +77,11 @@ export function InferenceLifecycleDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-1">
-            <Cpu className="w-3.5 h-3.5 text-orange-600" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] mb-1">
+            <Cpu className="w-3.5 h-3.5 text-[#C2410C]" />
             Inference Engine Runtime
           </span>
           <h4 className="text-base font-bold text-[#111111]">
@@ -92,7 +92,7 @@ export function InferenceLifecycleDiagram() {
           {!isGenerating ? (
             <button
               onClick={startInference}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-orange-600 hover:bg-orange-700 text-white shadow-xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] hover:bg-[#27272A] text-white transition-all"
             >
               <Play className="w-3.5 h-3.5" />
               Run Generation Simulation
@@ -100,7 +100,7 @@ export function InferenceLifecycleDiagram() {
           ) : (
             <button
               onClick={resetInference}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#262626] hover:bg-[#3F3F46] text-white shadow-xs transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#262626] hover:bg-[#3F3F46] text-white transition-all"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset
@@ -114,7 +114,7 @@ export function InferenceLifecycleDiagram() {
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Input Prompt Context:</span>
-            <span className="font-mono text-orange-600 font-bold">{promptTokens} tokens</span>
+            <span className="font-mono text-[#C2410C] font-bold">{promptTokens} tokens</span>
           </div>
           <input
             type="range"
@@ -124,7 +124,7 @@ export function InferenceLifecycleDiagram() {
             disabled={isGenerating}
             value={promptTokens}
             onChange={(e) => setPromptTokens(parseInt(e.target.value))}
-            className="w-full accent-orange-600 mt-2"
+            className="w-full accent-[#111111] mt-2"
           />
           <div className="flex justify-between text-[10px] text-[#555555] mt-1">
             <span>200 (Short question)</span>
@@ -136,7 +136,7 @@ export function InferenceLifecycleDiagram() {
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Target Output Tokens:</span>
-            <span className="font-mono text-orange-600 font-bold">{outputTokensMax} tokens</span>
+            <span className="font-mono text-[#C2410C] font-bold">{outputTokensMax} tokens</span>
           </div>
           <input
             type="range"
@@ -146,7 +146,7 @@ export function InferenceLifecycleDiagram() {
             disabled={isGenerating}
             value={outputTokensMax}
             onChange={(e) => setOutputTokensMax(parseInt(e.target.value))}
-            className="w-full accent-orange-600 mt-2"
+            className="w-full accent-[#111111] mt-2"
           />
           <div className="flex justify-between text-[10px] text-[#555555] mt-1">
             <span>50 (Quick status)</span>
@@ -172,7 +172,7 @@ export function InferenceLifecycleDiagram() {
 
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="text-xs text-[#555555] font-medium">TTFT (Time to First Token)</div>
-          <div className="text-lg font-bold font-mono text-orange-600 mt-0.5">{ttftMs} ms</div>
+          <div className="text-lg font-bold font-mono text-[#C2410C] mt-0.5">{ttftMs} ms</div>
           <div className="text-[11px] text-[#555555]">Perceived user responsiveness</div>
         </div>
 
@@ -291,7 +291,7 @@ export function GpuMemoryCalculatorDiagram() {
   );
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-1">
@@ -313,7 +313,7 @@ export function GpuMemoryCalculatorDiagram() {
               onClick={() => setModelParamsB(m.p)}
               className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
                 modelParamsB === m.p
-                  ? "bg-[#111111] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
               }`}
             >
@@ -338,7 +338,7 @@ export function GpuMemoryCalculatorDiagram() {
                 onClick={() => setQuantFormat(q.id)}
                 className={`py-1 rounded text-[11px] font-medium transition-all ${
                   quantFormat === q.id
-                    ? "bg-orange-600 text-white font-bold"
+                    ? "bg-[#111111] text-white font-bold"
                     : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                 }`}
               >
@@ -351,7 +351,7 @@ export function GpuMemoryCalculatorDiagram() {
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Concurrent Sequences:</span>
-            <span className="font-mono text-orange-600 font-bold">{concurrentUsers}</span>
+            <span className="font-mono text-[#C2410C] font-bold">{concurrentUsers}</span>
           </div>
           <input
             type="range"
@@ -360,14 +360,14 @@ export function GpuMemoryCalculatorDiagram() {
             step="4"
             value={concurrentUsers}
             onChange={(e) => setConcurrentUsers(parseInt(e.target.value))}
-            className="w-full accent-orange-600 mt-2"
+            className="w-full accent-[#111111] mt-2"
           />
         </div>
 
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="flex justify-between text-xs font-semibold text-[#111111]">
             <span>Avg Context Length:</span>
-            <span className="font-mono text-orange-600 font-bold">{contextTokens}</span>
+            <span className="font-mono text-[#C2410C] font-bold">{contextTokens}</span>
           </div>
           <input
             type="range"
@@ -376,7 +376,7 @@ export function GpuMemoryCalculatorDiagram() {
             step="1024"
             value={contextTokens}
             onChange={(e) => setContextTokens(parseInt(e.target.value))}
-            className="w-full accent-orange-600 mt-2"
+            className="w-full accent-[#111111] mt-2"
           />
         </div>
 
@@ -405,7 +405,7 @@ export function GpuMemoryCalculatorDiagram() {
 
         <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
           <div className="text-xs text-[#555555] font-medium">Dynamic KV Cache</div>
-          <div className="text-xl font-bold font-mono text-orange-600 mt-0.5">{totalKvCacheGb} GB</div>
+          <div className="text-xl font-bold font-mono text-[#C2410C] mt-0.5">{totalKvCacheGb} GB</div>
           <div className="text-[11px] text-[#555555]">For {concurrentUsers} active streams</div>
         </div>
 
@@ -509,7 +509,7 @@ export function HybridRetrievalDiagram() {
     .sort((a, b) => b.rrfScore - a.rrfScore);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-1">
@@ -525,7 +525,7 @@ export function HybridRetrievalDiagram() {
             onClick={() => setEnableTenantFilter(!enableTenantFilter)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               enableTenantFilter
-                ? "bg-[#111111] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-rose-600 text-white"
             }`}
           >
@@ -538,7 +538,7 @@ export function HybridRetrievalDiagram() {
       <div className="p-3 mb-4 rounded-xl bg-white border border-[#E5E5E5] flex items-center justify-between gap-3">
         <div className="text-xs text-[#111111] flex items-center gap-2">
           <span className="font-semibold text-[#6B6B6B]">Query:</span>
-          <span className="font-mono text-orange-700 font-bold">"{query}"</span>
+          <span className="font-mono text-[#C2410C] font-bold">"{query}"</span>
         </div>
         <div className="text-[11px] text-[#555555]">
           {"Fusion Formula: RRF(d) = Σ 1 / (60 + rank(d))"}
@@ -572,7 +572,7 @@ export function HybridRetrievalDiagram() {
                 <p className="text-[11px] text-[#555555] mt-1">{doc.snippet}</p>
               </div>
               <div className="text-right shrink-0">
-                <div className="text-xs font-mono font-bold text-orange-600">
+                <div className="text-xs font-mono font-bold text-[#C2410C]">
                   RRF: {doc.rrfScore}
                 </div>
                 <div className="text-[10px] text-[#6B6B6B] mt-0.5">

@@ -54,7 +54,7 @@ export function GpuMemoryVramAllocationCalculator() {
   ];
 
   return (
-    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-xl border border-[#111111] space-y-5">
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
           <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
@@ -283,7 +283,7 @@ export function LittlesLawQueueSaturationSimulator() {
   const queueDelaySec = isOverloaded ? queuedRequests / maxSafeArrivalRate : 0;
 
   return (
-    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-xl border border-[#111111] space-y-5">
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
           <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
@@ -441,7 +441,7 @@ export function TtftTpotLatencyDistributionVisualizer() {
   const perceivedLatencyMs = isStreaming ? ttftMs : totalDurationMs;
 
   return (
-    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-xl border border-[#111111] space-y-5">
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
           <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
@@ -657,7 +657,7 @@ export function RedisSemanticAndPrefixCacheSimulator() {
   };
 
   return (
-    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-xl border border-[#111111] space-y-5">
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
           <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
@@ -670,7 +670,7 @@ export function RedisSemanticAndPrefixCacheSimulator() {
         </div>
         <button
           onClick={handleRunInference}
-          className="px-4 py-2 rounded-xl text-xs font-bold font-mono bg-amber-500 text-[#111111] hover:bg-amber-400 transition-all flex items-center gap-1.5 shadow-md self-start sm:self-center"
+          className="px-4 py-2 rounded-xl text-xs font-bold font-mono bg-amber-500 text-[#111111] hover:bg-amber-400 transition-all flex items-center gap-1.5 self-start sm:self-center"
         >
           <Play size={14} /> Send Test Request
         </button>
@@ -836,7 +836,7 @@ export function CircuitBreakerStateSimulator() {
   };
 
   return (
-    <div className="bg-[#111111] text-neutral-100 p-5 rounded-2xl border border-[#111111] shadow-xl space-y-5">
+    <div className="bg-[#111111] text-neutral-100 p-5 rounded-xl border border-[#111111] space-y-5">
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#111111] pb-3">
         <div>
           <h3 className="font-bold text-base text-neutral-100 flex items-center gap-2">
@@ -867,7 +867,7 @@ export function CircuitBreakerStateSimulator() {
         <div
           className={`p-4 rounded-xl border text-center transition-all ${
             state === "CLOSED"
-              ? "bg-emerald-950/40 border-emerald-500 text-emerald-200 shadow-md"
+              ? "bg-emerald-950/40 border-emerald-500 text-emerald-200"
               : "bg-[#111111] border-[#111111] text-[#6B6B6B]"
           }`}
         >
@@ -879,7 +879,7 @@ export function CircuitBreakerStateSimulator() {
         <div
           className={`p-4 rounded-xl border text-center transition-all ${
             state === "OPEN"
-              ? "bg-rose-950/40 border-rose-500 text-rose-200 shadow-md"
+              ? "bg-rose-950/40 border-rose-500 text-rose-200"
               : "bg-[#111111] border-[#111111] text-[#6B6B6B]"
           }`}
         >
@@ -891,7 +891,7 @@ export function CircuitBreakerStateSimulator() {
         <div
           className={`p-4 rounded-xl border text-center transition-all ${
             state === "HALF_OPEN"
-              ? "bg-amber-950/40 border-amber-500 text-amber-200 shadow-md"
+              ? "bg-amber-950/40 border-amber-500 text-amber-200"
               : "bg-[#111111] border-[#111111] text-[#6B6B6B]"
           }`}
         >

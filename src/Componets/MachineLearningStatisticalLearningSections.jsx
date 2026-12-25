@@ -40,16 +40,16 @@ export default function MachineLearningStatisticalLearningSections() {
   return (
     <div className="space-y-8">
       {/* SECTION 1: STATISTICAL LEARNING THEORY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Brain size={14} />
           <span>Section 01 &bull; Foundations</span>
         </div>
         <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
           1. Statistical Learning Theory: Foundations of Machine Learning
         </h2>
-        <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-xs sm:text-sm text-orange-950 flex items-start gap-3">
-          <Sparkles className="text-orange-600 shrink-0 mt-0.5" size={16} />
+        <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] flex items-start gap-3">
+          <Sparkles className="text-[#C2410C] shrink-0 mt-0.5" size={16} />
           <div>
             <strong>Core Insight:</strong> Statistical Learning Theory provides the formal mathematical framework explaining <em>why</em> and <em>how</em> algorithms learn from finite samples, quantifying the conditions under which empirical training success guarantees real-world generalization.
           </div>
@@ -73,32 +73,32 @@ export default function MachineLearningStatisticalLearningSections() {
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-mono font-bold text-orange-700 text-xs">1. Input Space &chi; and Output Space &Ycy;</div>
+              <div className="font-mono font-bold text-[#C2410C] text-xs">1. Input Space &chi; and Output Space &Ycy;</div>
               <p className="text-xs text-[#555555]">
                 &chi; denotes the space of all possible input feature vectors <strong>x</strong> &isin; &Ropf;<sup>d</sup>. &Ycy; denotes the set of possible targets (e.g. &Ycy; = &#123;0, 1&#125; for binary classification, or &Ycy; = &Ropf; for continuous regression).
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-mono font-bold text-orange-700 text-xs">2. Data Distribution &Dcy; over &chi; &times; &Ycy;</div>
+              <div className="font-mono font-bold text-[#C2410C] text-xs">2. Data Distribution &Dcy; over &chi; &times; &Ycy;</div>
               <p className="text-xs text-[#555555]">
                 There exists an unknown, fixed joint probability distribution &Pcy;(X, Y) over &chi; &times; &Ycy;. Observations (x<sub>i</sub>, y<sub>i</sub>) are drawn independently and identically distributed (i.i.d.) from &Dcy;.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-mono font-bold text-orange-700 text-xs">3. Hypothesis Space &Hcy;</div>
+              <div className="font-mono font-bold text-[#C2410C] text-xs">3. Hypothesis Space &Hcy;</div>
               <p className="text-xs text-[#555555]">
                 The candidate set of predictive functions &Hcy; = &#123;h : &chi; &rarr; &Ycy;&#125; available to the algorithm (e.g., all linear decision hyperplanes, all decision trees of depth &le; 5, or neural networks of a specific topology).
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-mono font-bold text-orange-700 text-xs">4. Loss Function L(h(x), y) &amp; True Risk R(h)</div>
+              <div className="font-mono font-bold text-[#C2410C] text-xs">4. Loss Function L(h(x), y) &amp; True Risk R(h)</div>
               <p className="text-xs text-[#555555]">
                 L(h(x), y) measures penalty for predicting h(x) when true label is y (e.g. 0-1 loss, squared error). Expected Risk (Population Risk) is R(h) = &Eopf;<sub>(X,Y)~&Dcy;</sub>[L(h(X), Y)].
               </p>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-2">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-2">
             <div className="text-neutral-400"># Core Statistical Learning Objective:</div>
             <div className="text-neutral-300">Expected Risk (True Risk): &nbsp;R(h) = &int;<sub>&chi;&times;&Ycy;</sub> L(h(x), y) d&Pcy;(x, y)</div>
             <div className="text-neutral-400"># Since &Pcy;(x, y) is unknown, we cannot directly compute R(h). Learning must proceed via finite sample S!</div>
@@ -107,8 +107,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 2: EMPIRICAL RISK MINIMIZATION (ERM) */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Target size={14} />
           <span>Section 02 &bull; Optimization Principle</span>
         </div>
@@ -121,7 +121,7 @@ export default function MachineLearningStatisticalLearningSections() {
             Because the true distribution &Dcy; is unknown, we cannot calculate R(h) directly. Instead, we observe a finite training sample S = &#123;(x<sub>1</sub>, y<sub>1</sub>), ..., (x<sub>N</sub>, y<sub>N</sub>)&#125;. The <strong>Empirical Risk</strong> is the average loss over this observed sample:
           </p>
 
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
             R<sub>emp</sub>(h) = (1 / N) &sum;<sub>i=1..N</sub> L(h(x<sub>i</sub>), y<sub>i</sub>)
           </div>
 
@@ -129,7 +129,7 @@ export default function MachineLearningStatisticalLearningSections() {
           <p>
             The <strong>Empirical Risk Minimization (ERM)</strong> principle states that an induction algorithm should select the hypothesis h<sup>*</sup><sub>ERM</sub> &isin; &Hcy; that minimizes this empirical loss:
           </p>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
             h<sup>*</sup><sub>ERM</sub> = argmin<sub>h &isin; &Hcy;</sub> R<sub>emp</sub>(h)
           </div>
 
@@ -176,8 +176,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 3: GENERALIZATION ERROR & BOUNDS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <TrendingUp size={14} />
           <span>Section 03 &bull; Theoretical Guarantees</span>
         </div>
@@ -190,7 +190,7 @@ export default function MachineLearningStatisticalLearningSections() {
           <p>
             The <strong>Generalization Error</strong> (or Generalization Gap) is the difference between the true population risk and the empirical training risk:
           </p>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
             Generalization Gap = |R(h) &minus; R<sub>emp</sub>(h)|
           </div>
 
@@ -226,7 +226,7 @@ export default function MachineLearningStatisticalLearningSections() {
           <p>
             For a finite hypothesis class |&Hcy;|, Hoeffding&rsquo;s Inequality and the Union Bound guarantee that with probability at least 1 &minus; &delta;:
           </p>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
             R(h) &le; R<sub>emp</sub>(h) + &radic;[ (ln|&Hcy;| + ln(2/&delta;)) / (2N) ]
           </div>
           <p className="text-xs text-[#555555]">
@@ -236,8 +236,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 4: BIAS-VARIANCE DECOMPOSITION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Scale size={14} />
           <span>Section 04 &bull; Error Decomposition</span>
         </div>
@@ -250,7 +250,7 @@ export default function MachineLearningStatisticalLearningSections() {
             Assume the true data-generating process is y = f(x) + &epsilon;, where &epsilon; is zero-mean random noise with variance &sigma;<sup>2</sup>. When an estimator h<sub>D</sub>(x) is trained on random dataset D, the expected prediction error decomposes into three orthogonal components:
           </p>
 
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-1">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-1">
             <div>&Eopf;<sub>D</sub>[(y &minus; h<sub>D</sub>(x))<sup>2</sup>] = Bias[h(x)]<sup>2</sup> + Var[h(x)] + &sigma;<sup>2</sup></div>
             <div className="text-neutral-400 text-[11px]">
               where Bias[h(x)] = &Eopf;<sub>D</sub>[h<sub>D</sub>(x)] &minus; f(x) <br />
@@ -260,19 +260,19 @@ export default function MachineLearningStatisticalLearningSections() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">Bias&sup2; (Underfitting)</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">Bias&sup2; (Underfitting)</div>
               <p className="text-xs text-[#555555]">
                 Error introduced by approximating complex reality with an overly simple model. High bias leads to systematic errors on both training and test data.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">Variance (Overfitting)</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">Variance (Overfitting)</div>
               <p className="text-xs text-[#555555]">
                 Error introduced by model sensitivity to fluctuations in the training sample. High variance models fit idiosyncratic noise, showing great training error but poor generalization.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">Irreducible Error (&sigma;&sup2;)</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">Irreducible Error (&sigma;&sup2;)</div>
               <p className="text-xs text-[#555555]">
                 The intrinsic noise variance in the data generation process itself. Cannot be eliminated by any algorithm regardless of complexity.
               </p>
@@ -282,8 +282,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 5: PAC LEARNING FUNDAMENTALS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Binary size={14} />
           <span>Section 05 &bull; Computational Learning Theory</span>
         </div>
@@ -315,7 +315,7 @@ export default function MachineLearningStatisticalLearningSections() {
           <p>
             For a finite hypothesis class &Hcy; under the realizable assumption (where the true concept c<sup>*</sup> &isin; &Hcy;), any algorithm that outputs an empirical zero-error hypothesis requires a sample size N satisfying:
           </p>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
             N &ge; (1 / &epsilon;) &middot; [ ln|&Hcy;| + ln(1 / &delta;) ]
           </div>
           <p className="text-xs text-[#555555]">
@@ -325,8 +325,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 6: VC DIMENSION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Box size={14} />
           <span>Section 06 &bull; Capacity Measurement</span>
         </div>
@@ -344,7 +344,7 @@ export default function MachineLearningStatisticalLearningSections() {
             A set of N points S = &#123;x<sub>1</sub>, ..., x<sub>N</sub>&#125; is said to be <strong>shattered</strong> by hypothesis class &Hcy; if for <em>every possible</em> binary labeling of the N points (all 2<sup>N</sup> combinations), there exists some hypothesis h &isin; &Hcy; that perfectly achieves that labeling.
           </p>
 
-          <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-xs sm:text-sm text-orange-950">
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs sm:text-sm text-[#111111]">
             <strong>VC Dimension (VC(&Hcy;)):</strong> The maximum number of points N that can be shattered by &Hcy;. If &Hcy; can shatter arbitrarily large sets of points, VC(&Hcy;) = &infin;.
           </div>
 
@@ -361,27 +361,27 @@ export default function MachineLearningStatisticalLearningSections() {
               <tbody className="divide-y divide-[#E5E5E5]">
                 <tr>
                   <td className="p-3 font-semibold">1D Thresholds: h(x) = sign(x &minus; &theta;)</td>
-                  <td className="p-3 font-mono text-orange-700 font-bold">1</td>
+                  <td className="p-3 font-mono text-[#C2410C] font-bold">1</td>
                   <td className="p-3">Cannot classify 2 points labeled (+, &minus;) if point 1 &lt; point 2</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-semibold">1D Intervals: h(x) = 1 if a &le; x &le; b</td>
-                  <td className="p-3 font-mono text-orange-700 font-bold">2</td>
+                  <td className="p-3 font-mono text-[#C2410C] font-bold">2</td>
                   <td className="p-3">Cannot shatter 3 points with labels (+, &minus;, +)</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-semibold">2D Linear Classifiers: sign(w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub> + b)</td>
-                  <td className="p-3 font-mono text-orange-700 font-bold">3</td>
+                  <td className="p-3 font-mono text-[#C2410C] font-bold">3</td>
                   <td className="p-3">Can shatter 3 non-collinear points. Cannot shatter XOR configuration of 4 points.</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-semibold">d-Dimensional Linear Hyperplanes in &Ropf;<sup>d</sup></td>
-                  <td className="p-3 font-mono text-orange-700 font-bold">d + 1</td>
+                  <td className="p-3 font-mono text-[#C2410C] font-bold">d + 1</td>
                   <td className="p-3">Can shatter d+1 points in general position (Radon&rsquo;s Theorem).</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-semibold">1D Sine Function: sign(sin(&omega;x))</td>
-                  <td className="p-3 font-mono text-orange-700 font-bold">&infin;</td>
+                  <td className="p-3 font-mono text-[#C2410C] font-bold">&infin;</td>
                   <td className="p-3">Can shatter an infinite number of points despite having only 1 parameter &omega;!</td>
                 </tr>
               </tbody>
@@ -392,15 +392,15 @@ export default function MachineLearningStatisticalLearningSections() {
           <p>
             Vapnik proved that with probability at least 1 &minus; &delta;, for all h &isin; &Hcy; with VC(&Hcy;) = d:
           </p>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
             R(h) &le; R<sub>emp</sub>(h) + &radic;[ (d &middot; [ln(2N / d) + 1] + ln(4 / &delta;)) / N ]
           </div>
         </div>
       </section>
 
       {/* SECTION 7: STRUCTURAL RISK MINIMIZATION (SRM) */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Layers size={14} />
           <span>Section 07 &bull; Inductive Principle</span>
         </div>
@@ -417,7 +417,7 @@ export default function MachineLearningStatisticalLearningSections() {
           <p>
             Define a nested hierarchy of hypothesis spaces with increasing VC dimension:
           </p>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
             &Hcy;<sub>1</sub> &sub; &Hcy;<sub>2</sub> &sub; &Hcy;<sub>3</sub> &sub; ... &sub; &Hcy;<sub>k</sub>, &nbsp; where d<sub>1</sub> &lt; d<sub>2</sub> &lt; d<sub>3</sub> &lt; ... &lt; d<sub>k</sub>
           </div>
 
@@ -425,7 +425,7 @@ export default function MachineLearningStatisticalLearningSections() {
           <p>
             For each hypothesis class &Hcy;<sub>k</sub>, SRM computes the empirical minimizer h<sub>k</sub> and selects the index k<sup>*</sup> that minimizes the joint bound:
           </p>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
             min<sub>k</sub> [ R<sub>emp</sub>(h<sub>k</sub>) + &Phi;(d<sub>k</sub>, N, &delta;) ]
           </div>
           <p className="text-xs text-[#555555]">
@@ -435,8 +435,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 8: REGULARIZATION THEORY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Sliders size={14} />
           <span>Section 08 &bull; Mathematical Regularization</span>
         </div>
@@ -448,27 +448,27 @@ export default function MachineLearningStatisticalLearningSections() {
           <p>
             Regularization is the practical realization of Structural Risk Minimization. By augmenting the empirical loss function with a norm penalty &Omega;(w), we constrain effective capacity:
           </p>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
             L<sub>reg</sub>(w) = R<sub>emp</sub>(w) + &lambda; &Omega;(w)
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">L2 Regularization (Ridge)</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">L2 Regularization (Ridge)</div>
               <p className="text-xs text-[#555555] font-mono">&Omega;(w) = ||w||<sub>2</sub><sup>2</sup> = &sum; w<sub>j</sub><sup>2</sup></p>
               <p className="text-xs text-[#555555]">
                 Equivalent to a zero-mean Gaussian prior. Shrinks coefficients continuously toward zero; handles multicollinearity by distributing weight across correlated features.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">L1 Regularization (Lasso)</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">L1 Regularization (Lasso)</div>
               <p className="text-xs text-[#555555] font-mono">&Omega;(w) = ||w||<sub>1</sub> = &sum; |w<sub>j</sub>|</p>
               <p className="text-xs text-[#555555]">
                 Equivalent to a Laplacian prior. Non-differentiable sharp corners at w<sub>j</sub>=0 induce exact feature sparsity, performing automatic feature selection.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">Elastic Net</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">Elastic Net</div>
               <p className="text-xs text-[#555555] font-mono">&Omega;(w) = &alpha;||w||<sub>1</sub> + ((1&minus;&alpha;)/2)||w||<sub>2</sub><sup>2</sup></p>
               <p className="text-xs text-[#555555]">
                 Convex combination of L1 and L2 penalties. Combines Lasso sparsity with Ridge stability when features exceed observations (p &gt; n) or features are collinear.
@@ -479,8 +479,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 9: MODEL ASSUMPTIONS & VALIDATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <CheckCircle2 size={14} />
           <span>Section 09 &bull; Statistical Diagnostics</span>
         </div>
@@ -541,8 +541,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 10: SEMI-SUPERVISED LEARNING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Share2 size={14} />
           <span>Section 10 &bull; Low-Resource Learning</span>
         </div>
@@ -562,19 +562,19 @@ export default function MachineLearningStatisticalLearningSections() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">1. Smoothness Assumption</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">1. Smoothness Assumption</div>
               <p className="text-xs text-[#555555]">
                 If two points x<sub>1</sub> and x<sub>2</sub> in high-density regions are close in input space, their labels y<sub>1</sub> and y<sub>2</sub> should be identical.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">2. Cluster Assumption</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">2. Cluster Assumption</div>
               <p className="text-xs text-[#555555]">
                 Points belonging to the same cluster share the same label. Consequently, decision boundaries must traverse low-density regions between clusters.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">3. Manifold Assumption</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">3. Manifold Assumption</div>
               <p className="text-xs text-[#555555]">
                 High-dimensional input data lies on or near a lower-dimensional manifold. Unlabeled data allows learning the intrinsic geometry of this manifold.
               </p>
@@ -584,8 +584,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 11 & 12: SELF-TRAINING & PSEUDO-LABELING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Code size={14} />
           <span>Sections 11 &amp; 12 &bull; Algorithms &amp; Implementation</span>
         </div>
@@ -607,12 +607,12 @@ export default function MachineLearningStatisticalLearningSections() {
             <li>Retrain base model f on augmented dataset and iterate until convergence or max iterations.</li>
           </ol>
 
-          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1">
+          <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1">
             <strong>Pitfall &mdash; Confirmation Bias:</strong> If the model makes early high-confidence errors, it introduces corrupt pseudo-labels into L, progressively reinforcing its own mistakes in subsequent iterations.
           </div>
 
           <h3 className="text-base font-bold text-[#111111] pt-2">Production Python Implementation</h3>
-          <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-1">
+          <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto space-y-1">
             <div className="text-neutral-400"># Scikit-learn SelfTrainingClassifier Implementation:</div>
             <div>import numpy as np</div>
             <div>from sklearn.datasets import make_classification</div>
@@ -647,8 +647,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 13: ACTIVE LEARNING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Eye size={14} />
           <span>Section 13 &bull; Human-in-the-Loop</span>
         </div>
@@ -664,21 +664,21 @@ export default function MachineLearningStatisticalLearningSections() {
           <h3 className="text-base font-bold text-[#111111]">13.1 Major Query Strategies</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">1. Least Confidence</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">1. Least Confidence</div>
               <p className="text-xs text-[#555555] font-mono">x<sup>*</sup> = argmax<sub>x</sub> [ 1 &minus; max<sub>c</sub> P(y=c|x) ]</p>
               <p className="text-xs text-[#555555]">
                 Selects the sample whose most likely class probability is smallest. Queries instances where the model is most doubtful about its top prediction.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">2. Margin Sampling</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">2. Margin Sampling</div>
               <p className="text-xs text-[#555555] font-mono">x<sup>*</sup> = argmin<sub>x</sub> [ P(&ycirc;<sub>1</sub>|x) &minus; P(&ycirc;<sub>2</sub>|x) ]</p>
               <p className="text-xs text-[#555555]">
                 Selects the instance with the smallest difference between the two highest class probabilities. Directly isolates points closest to the decision boundary.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <div className="font-bold text-orange-700 text-xs uppercase">3. Entropy Uncertainty</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">3. Entropy Uncertainty</div>
               <p className="text-xs text-[#555555] font-mono">x<sup>*</sup> = argmax<sub>x</sub> [ &minus;&sum; P(y|x) log P(y|x) ]</p>
               <p className="text-xs text-[#555555]">
                 Considers the entire class probability distribution, maximizing Shannon entropy. Captures overall predictive ambiguity in multiclass problems.
@@ -719,8 +719,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 14: TRANSFER LEARNING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Sparkles size={14} />
           <span>Section 14 &bull; Cross-Domain Generalization</span>
         </div>
@@ -741,8 +741,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 15, 16 & 17: RESEARCH METHODOLOGY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <FlaskConical size={14} />
           <span>Sections 15, 16 &amp; 17 &bull; Scientific Research Methodology</span>
         </div>
@@ -850,8 +850,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 18: READING & IMPLEMENTING RESEARCH PAPERS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <BookOpen size={14} />
           <span>Section 18 &bull; Literature Mastery</span>
         </div>
@@ -866,19 +866,19 @@ export default function MachineLearningStatisticalLearningSections() {
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
-              <div className="font-bold text-orange-700 text-xs uppercase">Pass 1: Birds-Eye View (5&ndash;10 min)</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">Pass 1: Birds-Eye View (5&ndash;10 min)</div>
               <p className="text-xs text-[#555555]">
                 Read title, abstract, introduction, section headings, and conclusion. Skim figures and table captions. Goal: Determine the core claim, novelty, and relevance.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
-              <div className="font-bold text-orange-700 text-xs uppercase">Pass 2: Grasp Content (1 hour)</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">Pass 2: Grasp Content (1 hour)</div>
               <p className="text-xs text-[#555555]">
                 Read the methodology and experimental sections with care. Understand main diagrams, algorithms, and metric comparisons. Mark uncomprehended proofs or terms.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
-              <div className="font-bold text-orange-700 text-xs uppercase">Pass 3: Virtual Re-Implementation (2&ndash;4 hours)</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">Pass 3: Virtual Re-Implementation (2&ndash;4 hours)</div>
               <p className="text-xs text-[#555555]">
                 Mentally recreate the paper: assume you are building the system from scratch. Verify every mathematical step, boundary condition, and experimental loophole.
               </p>
@@ -897,8 +897,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 19: PRACTICAL CAPSTONE PROJECT */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Microscope size={14} />
           <span>Section 19 &bull; Capstone Project</span>
         </div>
@@ -961,8 +961,8 @@ export default function MachineLearningStatisticalLearningSections() {
       </section>
 
       {/* SECTION 20 & 22 & 23: ASSIGNMENTS, TOOLS, SUMMARY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <CheckCircle2 size={14} />
           <span>Sections 20, 22 &amp; 23 &bull; Assignments &amp; Synthesis</span>
         </div>
@@ -1035,7 +1035,7 @@ export default function MachineLearningStatisticalLearningSections() {
           </div>
 
           <h3 className="text-base font-bold text-[#111111] pt-2">23. Final Track Synthesis</h3>
-          <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-xs sm:text-sm text-[#111111] leading-relaxed">
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] leading-relaxed">
             Congratulations! You have completed all 21 comprehensive modules of the Machine Learning Curriculum. From core Python numerical foundations (NumPy, Pandas, EDA) through classical supervised algorithms (Regression, Logistic Regression, Trees, Random Forests, Boosting, SVMs, KNN, Naive Bayes), evaluation &amp; pipelines, unsupervised clustering, dimensionality reduction, anomaly detection, recommendation systems, time-series forecasting, probabilistic Bayesian methods, and statistical learning research theory &mdash; you possess a world-class foundation spanning mathematical theory, algorithmic implementation, and production-grade engineering.
           </div>
         </div>

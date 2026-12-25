@@ -332,11 +332,8 @@ export default function CybersecurityFinalCapstone() {
     return <ModuleErrorState track="cybersecurity" currentModuleId="final-capstone" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased font-sans relative pb-20 selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased font-sans relative pb-20 selection:bg-[#111111] selection:text-white">
       {/* Top Atmospheric Glows */}
-      <div className="fixed top-0 left-1/4 w-96 h-96 bg-emerald-200/25 rounded-full blur-[100px] pointer-events-none" />
-      <div className="fixed top-20 right-1/4 w-96 h-96 bg-orange-200/25 rounded-full blur-[90px] pointer-events-none" />
-      <div className="fixed bottom-20 left-1/3 w-80 h-80 bg-[#FFD4C0]/20 rounded-full blur-[100px] pointer-events-none" />
 
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
@@ -346,7 +343,7 @@ return (
         {/* ========================================================================= */}
         {/* HERO CARD - FINAL CAPSTONE                                                */}
         {/* ========================================================================= */}
-        <div className="rounded-xl border border-[#E5E5E5] bg-white/80 p-6 md:p-10  shadow-xs mb-8 relative overflow-hidden">
+        <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-10 mb-8 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-linear-to-bl from-emerald-400/10 via-orange-400/5 to-transparent rounded-bl-full pointer-events-none" />
 
           <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -360,7 +357,7 @@ return (
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#FAFAFA] text-[#111111] border border-[#E5E5E5]">
               Full Security Lifecycle
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#FFF4EE] text-[#C2410C] border border-[#FFD4C0]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#C2410C] border border-[#E5E5E5]">
               Assess • Secure • Retest • Defend
             </span>
           </div>
@@ -386,7 +383,7 @@ return (
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-[#FF6B2C]">
+              <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-center text-[#FF6B2C]">
                 <Target className="w-5 h-5" />
               </div>
               <div>
@@ -406,7 +403,7 @@ return (
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] flex items-center justify-center text-[#C2410C]">
+              <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex items-center justify-center text-[#C2410C]">
                 <GraduationCap className="w-5 h-5" />
               </div>
               <div>
@@ -425,7 +422,7 @@ return (
             onClick={() => setActiveTab("overview")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === "overview"
-                ? "bg-[#111111] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
@@ -437,7 +434,7 @@ return (
             onClick={() => setActiveTab("labs")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === "labs"
-                ? "bg-[#111111] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
@@ -449,7 +446,7 @@ return (
             onClick={() => setActiveTab("findings")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === "findings"
-                ? "bg-[#111111] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
@@ -461,7 +458,7 @@ return (
             onClick={() => setActiveTab("tabletop")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === "tabletop"
-                ? "bg-[#111111] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
@@ -473,7 +470,7 @@ return (
             onClick={() => setActiveTab("quiz")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === "quiz"
-                ? "bg-[#111111] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
@@ -485,7 +482,7 @@ return (
             onClick={() => setActiveTab("rubric")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === "rubric"
-                ? "bg-[#111111] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
@@ -497,7 +494,7 @@ return (
             onClick={() => setActiveTab("certificate")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === "certificate"
-                ? "bg-[#111111] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5]"
             }`}
           >
@@ -512,7 +509,7 @@ return (
         {activeTab === "overview" && (
           <div className="space-y-8">
             {/* The 6 Core Phases Flow */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8 shadow-xs space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-emerald-600 tracking-wider uppercase">Project Methodology</span>
                 <h2 className="text-2xl md:text-3xl font-extrabold text-[#111111] mt-1">
@@ -538,7 +535,7 @@ return (
                     onClick={() => setActivePhase(p.num)}
                     className={`p-3 rounded-xl border text-center font-bold transition cursor-pointer ${
                       activePhase === p.num
-                        ? "border-emerald-500 bg-emerald-50 text-emerald-950 shadow-xs"
+                        ? "border-emerald-500 bg-emerald-50 text-emerald-950"
                         : "border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
@@ -548,7 +545,7 @@ return (
               </div>
 
               {/* Active Phase Details */}
-              <div className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs leading-relaxed text-[#555555]">
+              <div className="p-6 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs leading-relaxed text-[#555555]">
                 {activePhase === 1 && (
                   <div className="space-y-3">
                     <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
@@ -607,7 +604,7 @@ return (
                 {activePhase === 4 && (
                   <div className="space-y-3">
                     <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
-                      <Scale className="w-4 h-4 text-orange-600" />
+                      <Scale className="w-4 h-4 text-[#C2410C]" />
                       Phase 4: Prioritize Risk and Remediate Root Causes
                     </h3>
                     <p>
@@ -649,7 +646,7 @@ return (
             </div>
 
             {/* Interactive Architecture & Trust Boundary Explorer */}
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8 shadow-xs space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-[#111111] tracking-wider uppercase">Interactive Architecture</span>
                 <h2 className="text-2xl font-extrabold text-[#111111] mt-1">
@@ -670,7 +667,7 @@ return (
                       onClick={() => setSelectedBoundary(b.id)}
                       className={`w-full text-left p-3 rounded-xl border text-xs font-medium transition cursor-pointer ${
                         selectedBoundary === b.id
-                          ? "border-[#3F3F46] bg-[#FAFAFA] text-[#111111] font-bold shadow-xs"
+                          ? "border-[#3F3F46] bg-[#FAFAFA] text-[#111111] font-bold"
                           : "border-[#E5E5E5] bg-white hover:bg-[#FAFAFA] text-[#555555]"
                       }`}
                     >
@@ -689,7 +686,7 @@ return (
                     const active = trustBoundaries.find((b) => b.id === selectedBoundary);
                     if (!active) return null;
                     return (
-                      <div className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
+                      <div className="p-6 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4 text-xs">
                         <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                           <div>
                             <span className="text-[10px] font-bold text-[#111111] uppercase">Boundary Inspection</span>
@@ -739,7 +736,7 @@ return (
         {/* ========================================================================= */}
         {activeTab === "labs" && (
           <div className="space-y-8">
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8 shadow-xs space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
                 <span className="text-xs font-bold text-[#111111] tracking-wider uppercase">Hands-On Practice</span>
                 <h2 className="text-2xl font-extrabold text-[#111111] mt-1">
@@ -752,7 +749,7 @@ return (
 
               {/* 6 Implementation Labs Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
                   <div className="flex items-center gap-2 font-bold text-[#111111] text-sm">
                     <Compass className="w-4 h-4 text-[#111111]" />
                     <span>Lab 1: Architecture, Inventory &amp; Threat Model</span>
@@ -763,18 +760,18 @@ return (
                   <p className="text-[11px] font-mono text-[#111111]">Deliverable: architecture.md, asset-inventory.csv</p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
                   <div className="flex items-center gap-2 font-bold text-[#111111] text-sm">
-                    <Key className="w-4 h-4 text-orange-600" />
+                    <Key className="w-4 h-4 text-[#C2410C]" />
                     <span>Lab 2: Application &amp; IAM Security Assessment</span>
                   </div>
                   <p className="text-[#555555]">
                     Audit sample workload IAM policy (CAP-001) and API authorization controller (CAP-002); formulate least-privilege JSON policies and server-side tenant checks.
                   </p>
-                  <p className="text-[11px] font-mono text-orange-700">Deliverable: iam-remediation.json, api-auth-test.sh</p>
+                  <p className="text-[11px] font-mono text-[#C2410C]">Deliverable: iam-remediation.json, api-auth-test.sh</p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
                   <div className="flex items-center gap-2 font-bold text-[#111111] text-sm">
                     <Server className="w-4 h-4 text-[#C2410C]" />
                     <span>Lab 3: Container &amp; Configuration Hardening</span>
@@ -785,7 +782,7 @@ return (
                   <p className="text-[11px] font-mono text-[#C2410C]">Deliverable: hardened-deployment.yaml</p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
                   <div className="flex items-center gap-2 font-bold text-[#111111] text-sm">
                     <Activity className="w-4 h-4 text-rose-600" />
                     <span>Lab 4: SIEM Detection &amp; Incident Tabletop</span>
@@ -796,7 +793,7 @@ return (
                   <p className="text-[11px] font-mono text-rose-700">Deliverable: detection-spec.md, incident-timeline.md</p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
                   <div className="flex items-center gap-2 font-bold text-[#111111] text-sm">
                     <HardDrive className="w-4 h-4 text-emerald-600" />
                     <span>Lab 5: Backup &amp; Recovery Validation</span>
@@ -807,7 +804,7 @@ return (
                   <p className="text-[11px] font-mono text-emerald-700">Deliverable: recovery-validation-report.md</p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-2">
                   <div className="flex items-center gap-2 font-bold text-[#111111] text-sm">
                     <FileCheck className="w-4 h-4 text-[#555555]" />
                     <span>Lab 6: Final Evidence QA &amp; Report Sign-Off</span>
@@ -820,7 +817,7 @@ return (
               </div>
 
               {/* 10-Point Readiness Checklist */}
-              <div className="mt-8 p-6 rounded-2xl border border-[#E5E5E5] bg-white space-y-4">
+              <div className="mt-8 p-6 rounded-xl border border-[#E5E5E5] bg-white space-y-4">
                 <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                   <div>
                     <h3 className="font-bold text-[#111111] text-sm flex items-center gap-2">
@@ -879,10 +876,10 @@ return (
         {/* ========================================================================= */}
         {activeTab === "findings" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
-                  <span className="text-xs font-bold text-orange-600 tracking-wider uppercase">Training Findings Dossier</span>
+                  <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">Training Findings Dossier</span>
                   <h2 className="text-2xl font-extrabold text-[#111111] mt-1">
                     5 Seeded Assessment Findings (CAP-001 – CAP-005)
                   </h2>
@@ -894,7 +891,7 @@ return (
 
               <div className="space-y-4">
                 {capstoneFindings.map((f) => (
-                  <div key={f.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3 text-xs">
+                  <div key={f.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-2">
                       <div className="flex items-center gap-2">
                         <span className="font-mono font-bold text-[#C2410C] text-sm">{f.id}</span>
@@ -902,7 +899,7 @@ return (
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#111111] font-medium text-[10px]">{f.category}</span>
-                        <span className="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-mono font-bold text-[10px]">CVSS v4: {f.cvss} ({f.severity})</span>
+                        <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555] font-mono font-bold text-[10px]">CVSS v4: {f.cvss} ({f.severity})</span>
                         <span className={`px-2 py-0.5 rounded font-bold text-[10px] ${
                           f.status === "Closed (Fixed)"
                             ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
@@ -937,7 +934,7 @@ return (
                         onClick={() => toggleVerifyFinding(f.id)}
                         className={`px-3 py-1.5 rounded-xl font-bold text-xs transition cursor-pointer flex items-center gap-1.5 ${
                           f.verified
-                            ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs"
+                            ? "bg-emerald-600 text-white hover:bg-emerald-700"
                             : "bg-[#111111] text-white hover:bg-[#262626]"
                         }`}
                       >
@@ -956,7 +953,7 @@ return (
         {/* TAB 4: INCIDENT-RESPONSE TABLETOP SIMULATOR                                */}
         {/* ========================================================================= */}
         {activeTab === "tabletop" && (
-          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8 shadow-xs space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold text-[#C2410C] tracking-wider uppercase">NIST SP 800-61 Tabletop</span>
@@ -977,7 +974,7 @@ return (
             </div>
 
             {tabletopStep === 1 && (
-              <div className="p-5 rounded-2xl border border-rose-200 bg-rose-50/40 space-y-3 text-xs">
+              <div className="p-5 rounded-xl border border-rose-200 bg-rose-50/40 space-y-3 text-xs">
                 <div className="flex items-center gap-2 text-rose-700 font-bold">
                   <Activity className="w-4 h-4 animate-pulse" />
                   <span>ALERT 1 (10:14:02 UTC): Unapproved IAM Privileged Role Delegation</span>
@@ -1003,7 +1000,7 @@ return (
             )}
 
             {tabletopStep === 2 && (
-              <div className="p-5 rounded-2xl border border-amber-200 bg-amber-50/40 space-y-3 text-xs">
+              <div className="p-5 rounded-xl border border-amber-200 bg-amber-50/40 space-y-3 text-xs">
                 <div className="flex items-center gap-2 text-amber-700 font-bold">
                   <Flame className="w-4 h-4" />
                   <span>ALERT 2 (10:18:40 UTC): Container Configuration Drift Detected</span>
@@ -1029,7 +1026,7 @@ return (
             )}
 
             {tabletopStep >= 3 && (
-              <div className="p-5 rounded-2xl border border-emerald-200 bg-emerald-50/40 space-y-3 text-xs">
+              <div className="p-5 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-3 text-xs">
                 <p className="font-bold text-emerald-950 text-sm">Tabletop Investigation Complete!</p>
                 <p className="text-[#555555]">
                   You successfully executed the NIST SP 800-61 Rev. 3 incident lifecycle: Identification → Containment → Eradication → Recovery. Tabletop Score: <strong>{tabletopScore} / 50</strong>.
@@ -1052,7 +1049,7 @@ return (
         {/* TAB 5: KNOWLEDGE CHECK (QUIZ)                                             */}
         {/* ========================================================================= */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8 shadow-xs space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
                 <span className="text-xs font-bold text-emerald-600 tracking-wider uppercase">Course Evaluation</span>
@@ -1065,10 +1062,10 @@ return (
               </div>
 
               {quizSubmitted && (
-                <div className="flex items-center gap-3 bg-[#FAFAFA] px-4 py-2 rounded-2xl border border-[#E5E5E5]">
+                <div className="flex items-center gap-3 bg-[#FAFAFA] px-4 py-2 rounded-xl border border-[#E5E5E5]">
                   <span className="text-xs font-bold text-[#555555]">Final Score:</span>
                   <span className={`text-base font-black ${
-                    calculateQuizScore() >= 5 ? "text-emerald-600" : "text-orange-600"
+                    calculateQuizScore() >= 5 ? "text-emerald-600" : "text-[#C2410C]"
                   }`}>
                     {calculateQuizScore()} / {quizQuestions.length} ({Math.round((calculateQuizScore() / quizQuestions.length) * 100)}%)
                   </span>
@@ -1078,7 +1075,7 @@ return (
 
             <div className="space-y-6">
               {quizQuestions.map((q, idx) => (
-                <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
+                <div key={q.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
                   <div className="flex items-start gap-2">
                     <span className="w-6 h-6 rounded-lg bg-emerald-100 border border-emerald-200 flex items-center justify-center text-xs font-bold text-emerald-950 shrink-0">
                       {idx + 1}
@@ -1135,14 +1132,14 @@ return (
                 <button
                   onClick={() => setQuizSubmitted(true)}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold text-xs transition shadow-xs cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold text-xs transition cursor-pointer"
                 >
                   Submit &amp; Grade Final Exam
                 </button>
               ) : (
                 <button
                   onClick={resetQuiz}
-                  className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#262626] text-white font-bold text-xs transition shadow-xs cursor-pointer flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#262626] text-white font-bold text-xs transition cursor-pointer flex items-center gap-2"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Retake Exam
@@ -1156,7 +1153,7 @@ return (
         {/* TAB 6: 100-POINT GRADING RUBRIC                                           */}
         {/* ========================================================================= */}
         {activeTab === "rubric" && (
-          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8 shadow-xs space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-8 space-y-6">
             <div className="border-b border-[#E5E5E5] pb-4">
               <span className="text-xs font-bold text-[#111111] tracking-wider uppercase">Academic Evaluation</span>
               <h2 className="text-2xl md:text-3xl font-extrabold text-[#111111] mt-1">
@@ -1222,7 +1219,7 @@ return (
             </div>
 
             {/* Mandatory Quality Gates */}
-            <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-950 space-y-1">
+            <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-950 space-y-1">
               <strong className="block font-bold">Mandatory Zero-Tolerance Quality Gates:</strong>
               <ul className="list-disc list-inside space-y-0.5 text-rose-900">
                 <li>No unapproved testing beyond defined scope boundaries.</li>
@@ -1240,7 +1237,7 @@ return (
         {/* ========================================================================= */}
         {activeTab === "certificate" && (
           <div className="space-y-8">
-            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-10 shadow-xs text-center space-y-6">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 md:p-10 text-center space-y-6">
               <div className="max-w-xl mx-auto space-y-3">
                 <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
                   <GraduationCap className="w-3.5 h-3.5 text-emerald-600" />
@@ -1264,7 +1261,7 @@ return (
               </div>
 
               {/* Printable Certificate Frame */}
-              <div className="max-w-3xl mx-auto p-8 rounded-xl border-4 border-double border-amber-300 bg-linear-to-b from-[#FAFAFA] via-white to-[#FAFAFA] text-[#111111] shadow-lg relative overflow-hidden">
+              <div className="max-w-3xl mx-auto p-8 rounded-xl border-4 border-double border-amber-300 bg-linear-to-b from-[#FAFAFA] via-white to-[#FAFAFA] text-[#111111] relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-40 h-40 bg-amber-400/10 rounded-bl-full pointer-events-none" />
                 <div className="space-y-4">
                   <div className="flex items-center justify-center gap-2 text-amber-600 font-bold text-sm tracking-widest uppercase">
@@ -1295,7 +1292,7 @@ return (
               </div>
 
               {/* Final Course Takeaway */}
-              <div className="max-w-2xl mx-auto p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed font-medium">
+              <div className="max-w-2xl mx-auto p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] leading-relaxed font-medium">
                 <strong>Final Course Takeaway:</strong> Assess carefully. Document accurately. Secure the root cause. Retest the fix. Defend with evidence. Improve continuously.
               </div>
             </div>
@@ -1305,7 +1302,7 @@ return (
         {/* ========================================================================= */}
         {/* QUICK REVISION & STANDARDS SHEET                                         */}
         {/* ========================================================================= */}
-        <div className="mt-8 rounded-xl border border-[#E5E5E5] bg-white/70 p-6 md:p-8  shadow-xs">
+        <div className="mt-8 rounded-xl border border-[#E5E5E5] bg-white/70 p-6 md:p-8">
           <div className="flex items-center gap-2 mb-4">
             <BookOpen className="w-5 h-5 text-emerald-600" />
             <h2 className="text-xl font-bold text-[#111111]">Quick Revision: 12 Core Principles of Security Assessment &amp; Defense</h2>
@@ -1446,7 +1443,7 @@ return (
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/pentest-reports")}
-            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-emerald-300 hover:text-emerald-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-emerald-300 hover:text-emerald-600 transition cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Previous: Module 23 (Pentest Reports, CVSS v4 &amp; Retesting)</span>
@@ -1454,7 +1451,7 @@ return (
 
           <button
             onClick={() => navigate("/learning/cybersecurity")}
-            className="flex items-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-xs font-bold text-white hover:bg-emerald-700 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-xs font-bold text-white hover:bg-emerald-700 transition cursor-pointer"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Return to Cybersecurity Masterclass Overview</span>

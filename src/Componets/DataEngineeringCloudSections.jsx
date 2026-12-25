@@ -36,7 +36,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Course Roadmap
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -94,7 +94,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 1 · Cloud Fundamentals &amp; Security
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -102,7 +102,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>1.1 What is Cloud Computing?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -210,15 +210,15 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             The company pays according to its resource consumption and pricing model.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">agilityportal.io</span>
-            <a href="https://agilityportal.io/blog/cloud-vs-dedicated-server?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://agilityportal.io/blog/cloud-vs-dedicated-server?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>1.2 Important Characteristics of Cloud Computing</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -312,7 +312,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             This makes resource monitoring an important part of data engineering.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>1.3 Scalability vs Elasticity</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -375,9 +375,9 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Distributed data processing frameworks such as Apache Spark benefit from horizontal scaling.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">cloudavocado.com</span>
-            <a href="https://cloudavocado.com/blog/horizontal-vs-vertical-scaling-key-differences-and-the-right-path-for-your-business/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://cloudavocado.com/blog/horizontal-vs-vertical-scaling-key-differences-and-the-right-path-for-your-business/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -391,7 +391,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 1 · Cloud Fundamentals &amp; Security
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -414,7 +414,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Each model provides a different level of infrastructure management.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>2.1 Infrastructure as a Service (IaaS)</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -427,7 +427,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             The cloud provider manages the physical infrastructure, while the customer manages much of the operating environment.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example: Amazon EC2</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -488,7 +488,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Applications requiring infrastructure-level control.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>2.2 Platform as a Service (PaaS)</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -531,7 +531,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Reduced infrastructure administration.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>2.3 Software as a Service (SaaS)</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -541,7 +541,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Users consume the software without managing its infrastructure.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -563,10 +563,10 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             For example, a business analyst uses a SaaS-based analytics platform to create dashboards without managing the underlying servers.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>2.4 IaaS vs PaaS vs SaaS</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -577,37 +577,37 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Physical hardware</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Provider</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Provider</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Provider</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Virtualization</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Provider</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Provider</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Provider</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Operating system</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Provider</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Provider</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Runtime</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Provider</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Provider</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Application configuration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Provider</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Application usage</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Customer</td>
@@ -620,10 +620,10 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             This is a simplified comparison. The exact responsibility boundary depends on the service.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Data engineering example:</span>
           </h4>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -633,17 +633,17 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Configure a custom Spark server</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">IaaS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">EC2</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Run managed ETL pipelines</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">PaaS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">AWS Glue</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Use an online BI application</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">SaaS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Tableau Cloud</td>
@@ -657,7 +657,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 1 · Cloud Fundamentals &amp; Security
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -668,7 +668,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Before working with AWS data engineering services, you must understand the underlying cloud infrastructure.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.1 Regions</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -720,7 +720,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Cost.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -733,7 +733,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             A region is not a single data center.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.2 Availability Zones (AZs)</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -769,15 +769,15 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             If one AZ becomes unavailable, the system can continue using healthy infrastructure, depending on the configured failover architecture.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">mathanrajka.medium.com</span>
-            <a href="https://mathanrajka.medium.com/key-strategies-for-resilient-cloud-infrastructure-on-aws-cloud-dd35e70833d7?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://mathanrajka.medium.com/key-strategies-for-resilient-cloud-infrastructure-on-aws-cloud-dd35e70833d7?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important distinction:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -787,7 +787,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Availability Zone: isolated infrastructure location within a region.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.3 Compute Services</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -854,7 +854,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             They are useful when data engineering applications are packaged into Docker containers and deployed as container workloads.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.4 Storage Services</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -930,7 +930,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             For example, S3 is suitable for a data lake, while Amazon RDS is suitable for operational relational database workloads.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>3.5 Cloud Networking Fundamentals</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -969,9 +969,9 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             A typical architecture might look like this:
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">epratik.medium.com</span>
-            <a href="https://epratik.medium.com/your-first-project-on-aws-the-basics-bfb9303664dd?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://epratik.medium.com/your-first-project-on-aws-the-basics-bfb9303664dd?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -986,7 +986,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             It can host resources that need direct internet connectivity, provided their security configuration also permits the required traffic.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1002,7 +1002,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             It is commonly used for internal application servers, databases, and data processing resources.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1021,7 +1021,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             A NAT Gateway allows resources in private subnets to initiate outbound IPv4 internet connections without allowing unsolicited inbound internet connections through that gateway.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1043,7 +1043,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             They control inbound and outbound traffic.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -1068,10 +1068,10 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             They provide another layer of network traffic control.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Security Group vs Network ACL</span>
           </h4>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1081,22 +1081,22 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Scope</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Resource/network interface</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Subnet</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Stateful</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Yes</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">No</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Rules</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Allow rules</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Allow and deny rules</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Traffic filtering</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Inbound/outbound</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Inbound/outbound</td>
@@ -1110,7 +1110,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 1 · Cloud Fundamentals &amp; Security
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1148,7 +1148,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             IAM provides a way to enforce access permissions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.1 IAM Users</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1179,14 +1179,14 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             In modern AWS environments, federated access and IAM Identity Center are often preferable to creating long-lived credentials for every employee.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.2 IAM Groups</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             An IAM group allows administrators to manage permissions for multiple IAM users together.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1196,7 +1196,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             A DataEngineers group might receive additional permissions to run Glue jobs and manage approved data pipelines.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.3 IAM Roles</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1206,7 +1206,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Roles are especially important for data engineering applications.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -1228,7 +1228,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             This improves security and credential management.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.4 IAM Policies</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1238,10 +1238,10 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Policies are typically written in JSON.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`{
   "Version": "2012-10-17",
@@ -1279,7 +1279,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             The policy allows reading objects from the specified bucket, but does not grant permission to upload or delete objects.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>4.5 Principle of Least Privilege</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1339,7 +1339,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 1 · Cloud Fundamentals &amp; Security
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1353,7 +1353,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Cloud security requires correct architecture and configuration.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.1 Shared Responsibility Model</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1411,7 +1411,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Backup and recovery configuration.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.2 Encryption at Rest</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1430,7 +1430,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Encryption does not replace access control. An unauthorized identity should still be denied access.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.3 Encryption in Transit</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1455,7 +1455,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             HTTPS and TLS are commonly used to protect communication.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.4 Key Management</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1465,7 +1465,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             It can be used with services such as S3, Redshift, and other AWS services.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important concepts:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1487,7 +1487,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Encryption auditing.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>5.5 Data Governance</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1580,7 +1580,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 2 · Storage &amp; Managed ETL
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1596,9 +1596,9 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Instead of using one product for everything, engineers combine specialized services.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">docs.aws.amazon.com</span>
-            <a href="https://docs.aws.amazon.com/architecture-diagrams/latest/modern-data-analytics-on-aws/modern-data-analytics-on-aws.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.aws.amazon.com/architecture-diagrams/latest/modern-data-analytics-on-aws/modern-data-analytics-on-aws.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -1606,7 +1606,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             A typical AWS data engineering platform may contain:
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1616,52 +1616,52 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data ingestion</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Kinesis</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Real-time ingestion</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data storage</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">S3</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data lake storage</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ETL</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">AWS Glue</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data transformation</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Metadata</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Glue Data Catalog</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Schema and metadata</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">SQL analytics</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Athena</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Query S3 data</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Distributed processing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">EMR</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Spark and Hadoop workloads</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data warehouse</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Redshift</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Analytical database</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Governance</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Lake Formation</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data access governance</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Compute</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">EC2, Lambda</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Application processing</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Security</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">IAM, KMS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Access and encryption</td>
@@ -1684,7 +1684,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 2 · Storage &amp; Managed ETL
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -1695,7 +1695,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Core AWS Data Engineering Service
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.1 What is Amazon S3?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1744,7 +1744,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Amazon Simple Storage Service
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.2 Understanding Buckets</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1769,7 +1769,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             This is a logical prefix-based organization. S3 does not require actual filesystem directories.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.3 Understanding Objects and Object Keys</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1800,7 +1800,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             The object's key identifies its location within the bucket namespace.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1813,7 +1813,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             raw/orders/year=2026/month=11/day=09/orders.csv
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.4 Object Storage vs File Storage</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1822,7 +1822,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Object storage uses objects identified by keys.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1832,27 +1832,27 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Organization</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Directory hierarchy</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Bucket and object keys</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Access</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">File operations</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Object APIs</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Metadata</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Filesystem metadata</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Object metadata</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Scaling</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Depends on filesystem</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Designed for massive object storage</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Common use</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Shared file systems</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data lakes, backups, logs</td>
@@ -1864,7 +1864,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             S3 is particularly useful when large quantities of data need to be stored independently of the processing infrastructure.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.5 S3 Storage Classes</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1886,10 +1886,10 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             S3 provides different storage classes for different access patterns.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important examples include:</span>
           </h4>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -1898,31 +1898,31 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">S3 Standard</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Frequently accessed data</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">S3 Intelligent-Tiering</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data with changing or unknown access patterns</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">S3 Standard-IA</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Infrequently accessed data</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">S3 One Zone-IA</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Infrequently accessed data stored in one AZ</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">S3 Glacier Instant Retrieval</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Archive data requiring fast retrieval</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">S3 Glacier Flexible Retrieval</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Archive data with retrieval delay</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">S3 Glacier Deep Archive</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Long-term archival</td>
                 </tr>
@@ -1933,7 +1933,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Storage class selection affects storage cost, retrieval charges, minimum storage durations, and availability characteristics.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -1952,7 +1952,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Lifecycle policies can automate transitions between eligible storage classes.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.6 S3 Versioning</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1977,7 +1977,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             This helps recover from accidental modifications or deletions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.7 S3 Lifecycle Management</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -1999,7 +1999,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             This is useful when data volumes grow continuously.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.8 S3 in a Data Lake Architecture</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2033,7 +2033,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Contains data that has been transformed and prepared for reporting and analytics.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2043,7 +2043,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             This allows the organization to preserve original data and create progressively more useful datasets.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>7.9 File Formats in S3</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2131,7 +2131,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             This can reduce the amount of data read during analytical queries.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important practical recommendation: For analytical datasets stored in S3, Parquet is often preferable to raw CSV after the initial ingestion and transformation stages.</span>
           </h4>
         </div>
@@ -2140,7 +2140,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 2 · Storage &amp; Managed ETL
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2151,7 +2151,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Essential Data Engineering Service
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.1 What is AWS Glue?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2191,11 +2191,11 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             AWS Glue can help coordinate this transformation.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.2 AWS Glue Architecture</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important Glue components include:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2220,7 +2220,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Let's understand each.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.3 AWS Glue Data Catalog</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2266,7 +2266,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Table properties.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2285,7 +2285,7 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Glue Data Catalog stores metadata describing the data.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.4 AWS Glue Crawlers</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2310,18 +2310,18 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             It can then create or update corresponding tables in the Glue Data Catalog.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important: Schema inference is not guaranteed to be correct. Engineers should validate data types, schema evolution, and partition behavior, particularly for production datasets.</span>
           </h4>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.5 AWS Glue ETL Jobs</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             An ETL job performs transformations.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -2400,10 +2400,10 @@ export const CloudSection = memo(function CloudSection({ sectionId }) {
             Write the transformed output into the curated zone.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example transformation logic</span>
           </h4>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`from pyspark.sql import SparkSession
 from pyspark.sql.functions import col
@@ -2441,7 +2441,7 @@ spark.stop()`}</code>
             This is a simplified Spark ETL example illustrating the transformation logic. A production AWS Glue job would also use Glue-specific job configuration, an appropriate IAM role, monitoring, and a carefully designed write strategy.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.6 Glue Workflows</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2450,40 +2450,40 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             For example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Architectural Data Pipeline Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Architectural Data Pipeline Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Start
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Extract Customer Data
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Extract Order Data
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Clean Customer Data
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Clean Order Data
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Join Datasets
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Create Sales Analytics
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Finish
               </div>
             </div>
@@ -2492,7 +2492,7 @@ spark.stop()`}</code>
             Glue workflows help organize and orchestrate related Glue jobs and crawlers.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>8.7 When Should You Use AWS Glue?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -2525,7 +2525,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 3 · Analytics, Warehousing &amp; Big Data
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2533,7 +2533,7 @@ spark.stop()`}</code>
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.1 What is Amazon Athena?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2551,15 +2551,15 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Amazon Athena+1
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">aws.amazon.com</span>
-            <a href="https://aws.amazon.com/blogs/big-data/enhance-query-performance-using-aws-glue-data-catalog-column-level-statistics/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://aws.amazon.com/blogs/big-data/enhance-query-performance-using-aws-glue-data-catalog-column-level-statistics/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.2 Why Is Athena Useful?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2575,10 +2575,10 @@ spark.stop()`}</code>
             With Athena, the analyst can execute SQL.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`SELECT customer_id, SUM(order_amount) AS total_sales FROM ecommerce.orders WHERE order_status = 'completed' GROUP BY customer_id ORDER BY total_sales DESC;`}</code>
             </pre>
@@ -2590,7 +2590,7 @@ spark.stop()`}</code>
             It does not require the entire dataset to be imported into a traditional database first.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.3 Creating an Athena Table</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -2603,10 +2603,10 @@ spark.stop()`}</code>
             You can register the Parquet data using a catalog table.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example DDL:</span>
           </h4>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`CREATE EXTERNAL TABLE orders ( order_id STRING, customer_id STRING, order_amount DOUBLE, order_status STRING ) STORED AS PARQUET LOCATION 's3://company-lake/curated/orders/';`}</code>
             </pre>
@@ -2618,7 +2618,7 @@ spark.stop()`}</code>
             It does not mean that Athena has copied the files into a new database.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.4 Athena Partitioning</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2643,10 +2643,10 @@ spark.stop()`}</code>
             Now, an analyst can query only the required period.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`SELECT SUM(order_amount) FROM orders WHERE year = '2026' AND month = '11';`}</code>
             </pre>
@@ -2673,7 +2673,7 @@ spark.stop()`}</code>
             This can improve performance and reduce query costs.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.5 Athena Pricing Concept</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2701,13 +2701,13 @@ spark.stop()`}</code>
             Avoid repeatedly scanning the entire lake.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Query A:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`SELECT * FROM orders;`}</code>
             </pre>
@@ -2715,7 +2715,7 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Query B:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`SELECT customer_id, SUM(order_amount) FROM orders WHERE year = '2026' AND month = '11' GROUP BY customer_id;`}</code>
             </pre>
@@ -2724,7 +2724,7 @@ spark.stop()`}</code>
             Query B is often more efficient because it selects fewer columns and filters the relevant partitions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>9.6 When Should You Use Athena?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -2746,7 +2746,7 @@ spark.stop()`}</code>
             You want to query data without managing database infrastructure.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Athena vs Glue:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2761,7 +2761,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 3 · Analytics, Warehousing &amp; Big Data
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -2769,11 +2769,11 @@ spark.stop()`}</code>
             </h2>
           </div>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important Analytics Platform</span>
           </h4>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.1 What is Amazon Redshift?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2791,15 +2791,15 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Amazon Redshift
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">docs.aws.amazon.com</span>
-            <a href="https://docs.aws.amazon.com/pt_br/redshift/latest/dg/c_high_level_system_architecture.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.aws.amazon.com/pt_br/redshift/latest/dg/c_high_level_system_architecture.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.2 Data Lake vs Data Warehouse</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2844,7 +2844,7 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Amazon Redshift is a cloud data warehouse.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -2854,27 +2854,27 @@ spark.stop()`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">AWS example</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">S3</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Redshift</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data types</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Structured and unstructured</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Primarily structured analytical data</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Schema approach</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Often applied during reading</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Commonly defined as data is loaded or modeled</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Primary purpose</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Flexible storage</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Analytics and reporting</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Users</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data engineers, scientists, analysts</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Analysts, BI teams, decision-makers</td>
@@ -2886,14 +2886,14 @@ spark.stop()`}</code>
             Modern architectures often use both.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.3 Redshift Architecture</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Redshift is built to support distributed analytical processing.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important concepts include:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2927,7 +2927,7 @@ spark.stop()`}</code>
             Columnar systems organize data by columns.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example table:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -2994,7 +2994,7 @@ spark.stop()`}</code>
             This makes distributed processing valuable for large analytical workloads.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.4 Distribution Keys</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3013,7 +3013,7 @@ spark.stop()`}</code>
             The best choice depends on query patterns, data volume, skew, and the current Redshift table optimization capabilities.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.5 Sort Keys</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3032,7 +3032,7 @@ spark.stop()`}</code>
             Amazon Redshift
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.6 Redshift Serverless</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3057,7 +3057,7 @@ spark.stop()`}</code>
             Teams that want to reduce cluster administration.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.7 Redshift and S3</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3066,32 +3066,32 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             A common architecture is:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Architectural Data Pipeline Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Architectural Data Pipeline Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Source Systems
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 S3
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AWS Glue ETL
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Curated Data
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Amazon Redshift
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 BI Dashboards
               </div>
             </div>
@@ -3100,7 +3100,7 @@ spark.stop()`}</code>
             Organizations can also use lake-querying capabilities, such as Redshift Spectrum, to work with eligible data stored externally in S3.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>10.8 When Should You Use Redshift?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -3125,10 +3125,10 @@ spark.stop()`}</code>
             You need centralized analytical models.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Athena vs Redshift</span>
           </h4>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -3138,32 +3138,32 @@ spark.stop()`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Main purpose</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Query S3 data</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data warehouse</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Infrastructure</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Serverless SQL service</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Managed provisioned or serverless warehouse</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data location</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Directly queries supported data sources</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Managed warehouse storage and supported external sources</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Workload</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Ad-hoc SQL analysis</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Repeated, complex analytical queries</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data modeling</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Catalog-based datasets</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Warehouse schemas and tables</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Best for</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data lake exploration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Enterprise analytical workloads</td>
@@ -3177,7 +3177,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 3 · Analytics, Warehousing &amp; Big Data
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -3185,7 +3185,7 @@ spark.stop()`}</code>
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.1 What is Amazon EMR?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3215,15 +3215,15 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Amazon EMR+1
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40prasku/aws-emr-big-data-processing-with-spark-and-hadoop-649509bddd56?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40prasku/aws-emr-big-data-processing-with-spark-and-hadoop-649509bddd56?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.2 Why Do We Need EMR?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3239,7 +3239,7 @@ spark.stop()`}</code>
             EMR provides managed infrastructure for running these big data frameworks in AWS.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.3 EMR Architecture</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -3267,7 +3267,7 @@ spark.stop()`}</code>
             The exact architecture depends on the selected EMR deployment model.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.4 EMR and Apache Spark</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3297,7 +3297,7 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Simplified PySpark example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`from pyspark.sql import SparkSession
 from pyspark.sql.functions import count, col
@@ -3329,7 +3329,7 @@ spark.stop()`}</code>
             This code can run on a properly configured Spark environment hosted on EMR.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.5 EMR Deployment Options</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3363,7 +3363,7 @@ spark.stop()`}</code>
             Useful when organizations already operate Kubernetes-based environments.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>11.6 EMR vs AWS Glue</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3372,7 +3372,7 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             However, they address somewhat different requirements.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -3382,37 +3382,37 @@ spark.stop()`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Primary purpose</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Managed data integration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Managed big data platforms</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Spark support</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Yes</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Yes</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Infrastructure control</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">More abstracted</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">More deployment choices</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data Catalog integration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Native</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Integrates with Glue Catalog</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">ETL automation</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Strong integration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Requires additional orchestration</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Custom framework control</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">More constrained</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Greater flexibility</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Typical user</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Data engineers building managed ETL</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Engineers building custom big data workloads</td>
@@ -3432,7 +3432,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 4 · Real-Time Streaming &amp; Databases
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -3440,11 +3440,11 @@ spark.stop()`}</code>
             </h2>
           </div>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important for Streaming Systems</span>
           </h4>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.1 What is Amazon Kinesis?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3454,7 +3454,7 @@ spark.stop()`}</code>
             It helps ingest and process continuous streams of data.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples of streaming sources:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3485,7 +3485,7 @@ spark.stop()`}</code>
             Kinesis services support this type of architecture.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.2 Streaming vs Batch Processing</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3495,7 +3495,7 @@ spark.stop()`}</code>
             Processes accumulated data at scheduled intervals.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3508,13 +3508,13 @@ spark.stop()`}</code>
             Processes incoming events continuously or near real time.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             A company detects suspicious payments immediately after transactions occur.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -3524,22 +3524,22 @@ spark.stop()`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Processing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Scheduled groups</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Continuous events</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Latency</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Minutes or hours</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Milliseconds to seconds depending on design</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Bounded batches</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Unbounded event streams</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Example</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Daily sales reports</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Fraud alerts</td>
@@ -3548,7 +3548,7 @@ spark.stop()`}</code>
             </table>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.3 Kinesis Data Streams</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3566,7 +3566,7 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             For example:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`{
   "event_id": "EVT1001",
@@ -3584,12 +3584,12 @@ spark.stop()`}</code>
             Consumers can read the records and process them.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.4 Kinesis Architecture</span>
           </h3>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">notes.kodekloud.com</span>
-            <a href="https://notes.kodekloud.com/docs/AWS-Certified-Developer-Associate/Data-Analytics/Kinesis-Data-Streams/page?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://notes.kodekloud.com/docs/AWS-Certified-Developer-Associate/Data-Analytics/Kinesis-Data-Streams/page?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -3604,7 +3604,7 @@ spark.stop()`}</code>
             Generates and publishes events.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example: An e-commerce application.</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3626,7 +3626,7 @@ spark.stop()`}</code>
             Reads and processes stream records.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3645,7 +3645,7 @@ spark.stop()`}</code>
             Amazon Kinesis Data Streams+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.5 Amazon Data Firehose</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3654,28 +3654,28 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             For example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Architectural Data Pipeline Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Architectural Data Pipeline Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Website Events
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Kinesis Data Streams
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Amazon Data Firehose
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 S3 Data Lake
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Athena Analytics
               </div>
             </div>
@@ -3684,7 +3684,7 @@ spark.stop()`}</code>
             This is useful when you want streaming ingestion with managed data delivery.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.6 Real-Time Processing Example</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3693,7 +3693,7 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Every transaction generates an event.
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`{
   "transaction_id": "TX1001",
@@ -3729,7 +3729,7 @@ spark.stop()`}</code>
             This architecture allows organizations to build near-real-time analytics systems.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>12.7 When Should You Use Kinesis?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -3751,7 +3751,7 @@ spark.stop()`}</code>
             You need multiple consumers for streaming data.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important: Kinesis Data Streams is not the same thing as Amazon Data Firehose. The first provides a stream with consumer-oriented processing capabilities; the second focuses on managed delivery of streaming data to destinations.</span>
           </h4>
         </div>
@@ -3760,7 +3760,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 4 · Real-Time Streaming &amp; Databases
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -3774,7 +3774,7 @@ spark.stop()`}</code>
             AWS has multiple database services with different data models and workloads.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.1 Amazon RDS</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3799,7 +3799,7 @@ spark.stop()`}</code>
             Microsoft SQL Server.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -3824,7 +3824,7 @@ spark.stop()`}</code>
             The service handles many operational tasks, although database configuration, schema design, query optimization, and access policies remain important responsibilities.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.2 Amazon Aurora</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3837,7 +3837,7 @@ spark.stop()`}</code>
             It is suitable for applications requiring relational consistency, transactions, and scalable database architecture.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.3 Amazon DynamoDB</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3847,13 +3847,13 @@ spark.stop()`}</code>
             It supports key-value and document data models.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             A real-time application stores customer session details.
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`{
   "customer_id": "C101",
@@ -3870,10 +3870,10 @@ spark.stop()`}</code>
             It is not intended to replace a relational database in every situation.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.4 Other AWS Data Services</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -3882,27 +3882,27 @@ spark.stop()`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon RDS</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Managed relational databases</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon Aurora</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Cloud relational database</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">DynamoDB</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Managed NoSQL database</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon ElastiCache</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">In-memory caching</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon OpenSearch Service</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Search and operational analytics</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon Redshift</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Analytical data warehouse</td>
                 </tr>
@@ -3910,18 +3910,18 @@ spark.stop()`}</code>
             </table>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>13.5 OLTP vs OLAP in Cloud Databases</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             This distinction is especially important.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>OLTP (Online Transaction Processing) handles day-to-day business operations.</span>
           </h4>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3937,11 +3937,11 @@ spark.stop()`}</code>
             RDS, Aurora, and DynamoDB can support transactional application workloads.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>OLAP (Online Analytical Processing) supports business analysis.</span>
           </h4>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -3968,7 +3968,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 5 · Cloud Architectures &amp; Serverless
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -3979,7 +3979,7 @@ spark.stop()`}</code>
             Now let's combine the AWS services to build a complete ETL architecture.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>14.1 What Is Cloud ETL?</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4016,12 +4016,12 @@ spark.stop()`}</code>
             The company wants to create a central analytical platform.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>14.2 AWS ETL Architecture</span>
           </h3>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">dzone.com</span>
-            <a href="https://dzone.com/articles/etl-data-modeling-for-sample-crypto-data?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://dzone.com/articles/etl-data-modeling-for-sample-crypto-data?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -4029,74 +4029,74 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             A typical architecture:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Architectural Data Pipeline Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Architectural Data Pipeline Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 DATA SOURCES
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ----------------------
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 RDS APIs Logs
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ----------------------
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 DATA INGESTION
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AMAZON S3 RAW ZONE
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AWS GLUE ETL PROCESSING
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AMAZON S3 TRUSTED ZONE
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 DATA QUALITY AND VALIDATION
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AMAZON S3 CURATED ZONE
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 --------------
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v ATHENA REDSHIFT
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 --------------
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 BI DASHBOARDS
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>14.3 Understanding the Pipeline</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 1: Data extraction</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4121,7 +4121,7 @@ spark.stop()`}</code>
             Streaming ingestion.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 2: Ingestion</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4143,7 +4143,7 @@ spark.stop()`}</code>
             Kinesis for streaming ingestion.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 3: Raw storage</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4153,7 +4153,7 @@ spark.stop()`}</code>
             Preserve the original source information so that it can be reprocessed if transformation logic changes.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 4: Transformation</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4178,14 +4178,14 @@ spark.stop()`}</code>
             Aggregate values.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 5: Data validation</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Check whether the transformed data meets expected quality standards.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4204,7 +4204,7 @@ spark.stop()`}</code>
             Required columns must exist.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 6: Curated storage</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4214,7 +4214,7 @@ spark.stop()`}</code>
             Store analytical datasets in efficient formats, often Parquet.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 7: Analytics</span>
           </h4>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4230,14 +4230,14 @@ spark.stop()`}</code>
             EMR for additional large-scale processing where necessary.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Step 8: Reporting</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Connect BI tools to the analytical environment and create dashboards.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>14.4 ETL vs ELT in Cloud Architecture</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4265,49 +4265,49 @@ spark.stop()`}</code>
             Cloud data lakes commonly support ELT patterns because scalable object storage allows organizations to retain large volumes of source data.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Architectural Data Pipeline Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Architectural Data Pipeline Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ETL: PostgreSQL
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Glue
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Cleaned Data
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 S3
               </div>
             </div>
           </div>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Architectural Data Pipeline Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Architectural Data Pipeline Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ELT: PostgreSQL
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 S3 Raw
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Glue / SQL Transformations
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 S3 Curated
               </div>
             </div>
@@ -4321,7 +4321,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 5 · Cloud Architectures &amp; Serverless
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4329,7 +4329,7 @@ spark.stop()`}</code>
             </h2>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.1 What Is Serverless Computing?</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4342,14 +4342,14 @@ spark.stop()`}</code>
             Servers are still used by the cloud provider, but their provisioning and much of their management are abstracted from users.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.2 Serverless AWS Services</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important examples include:</span>
           </h4>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -4358,27 +4358,27 @@ spark.stop()`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">AWS Lambda</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Event-driven code execution</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">AWS Glue</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Managed ETL</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon Athena</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">SQL queries</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon Redshift Serverless</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Managed warehouse capacity</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon EMR Serverless</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Managed big data application execution</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon Data Firehose</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Managed streaming delivery</td>
                 </tr>
@@ -4386,11 +4386,11 @@ spark.stop()`}</code>
             </table>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.3 Serverless vs Server-Based Architecture</span>
           </h3>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Traditional server-based architecture</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4424,7 +4424,7 @@ spark.stop()`}</code>
             You must also consider idle server capacity.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Serverless architecture</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4440,46 +4440,46 @@ spark.stop()`}</code>
             You focus primarily on application logic and configuration.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.4 Event-Driven Architecture</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             A key concept in modern cloud systems is event-driven execution.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Architectural Data Pipeline Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Architectural Data Pipeline Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 New CSV File Uploaded
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Amazon S3
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 S3 Event Trigger
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AWS Lambda
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Start Glue Job
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Transform Dataset
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Curated S3
               </div>
             </div>
@@ -4491,7 +4491,7 @@ spark.stop()`}</code>
             This is useful for file ingestion, automated processing, and event-based workflows.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>15.5 Limitations of Serverless Computing</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4536,7 +4536,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 5 · Cloud Architectures &amp; Serverless
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4553,7 +4553,7 @@ spark.stop()`}</code>
             Cloud data warehouses provide managed infrastructure and flexible deployment options.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.1 Major Cloud Data Warehouse Platforms</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4581,7 +4581,7 @@ spark.stop()`}</code>
             Cloud data platform with separate storage and compute architecture.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.2 Cloud Data Warehouse Architecture</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4606,45 +4606,45 @@ spark.stop()`}</code>
             BI and reporting.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Architectural Data Pipeline Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Architectural Data Pipeline Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Operational Databases
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Ingestion
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Cloud Data Lake
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Data Transformation
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Cloud Data Warehouse
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 SQL Analytics
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 BI Dashboards
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>16.3 Data Lakehouse Architecture</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4665,32 +4665,32 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             For example:
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Architectural Data Pipeline Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Architectural Data Pipeline Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AMAZON S3
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 APACHE ICEBERG
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 --------------
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v SQL SPARK ANALYTICS PROCESSING
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 --------------
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 REPORTING
               </div>
             </div>
@@ -4704,7 +4704,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 5 · Cloud Architectures &amp; Serverless
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -4721,7 +4721,7 @@ spark.stop()`}</code>
             Data engineers must understand how service design affects cloud bills.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.1 Understanding Cloud Costs</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4755,7 +4755,7 @@ spark.stop()`}</code>
             Different services have different pricing models.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.2 Storage Cost Optimization</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4789,7 +4789,7 @@ spark.stop()`}</code>
             Expire eligible temporary files.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.3 Compute Cost Optimization</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4820,7 +4820,7 @@ spark.stop()`}</code>
             Consider EMR Serverless or Glue for suitable workloads.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.4 Athena Query Cost Optimization</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4848,7 +4848,7 @@ spark.stop()`}</code>
             Efficient SQL filters.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.5 Data Transfer Cost Optimization</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4864,7 +4864,7 @@ spark.stop()`}</code>
             Keep frequently communicating components close to their data when possible.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.6 Monitoring Cloud Expenses</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -4895,23 +4895,23 @@ spark.stop()`}</code>
             Cost Optimization Pillar+1
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example: Expensive Architecture</span>
           </h4>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Architectural Data Pipeline Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Architectural Data Pipeline Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Always Running EC2 Cluster
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Permanently Running Spark Jobs
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 S3 Storage
               </div>
             </div>
@@ -4922,32 +4922,32 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Improved Architecture
           </p>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Architectural Data Pipeline Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Architectural Data Pipeline Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 New Data Arrives
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 S3 Storage
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Event Trigger
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Glue / EMR Job
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Curated Dataset
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Athena Query
               </div>
             </div>
@@ -4956,7 +4956,7 @@ spark.stop()`}</code>
             This can reduce idle compute expenditure, although the exact financial benefit depends on workload frequency, execution duration, service pricing, and data volumes.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>17.7 Important Cloud Cost Design Principles</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -4995,7 +4995,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 6 · Multi-Cloud &amp; Practical Project
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -5012,10 +5012,10 @@ spark.stop()`}</code>
             The goal is to understand the underlying capability, not memorize product names.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.1 AWS vs Azure vs GCP — Core Services</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -5026,79 +5026,79 @@ spark.stop()`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Object storage</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Amazon S3</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Azure Blob Storage / ADLS Gen2</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Cloud Storage</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Virtual machines</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">EC2</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Azure Virtual Machines</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Compute Engine</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Serverless functions</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">AWS Lambda</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Azure Functions</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Cloud Run functions</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">IAM</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">AWS IAM</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Microsoft Entra ID / Azure RBAC</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Cloud IAM</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data integration</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">AWS Glue</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Azure Data Factory / Fabric Data Factory</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Cloud Data Fusion / Dataflow and other integration services</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Spark processing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Amazon EMR</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Azure Databricks / other managed Spark options</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Dataproc</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">SQL lake queries</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Amazon Athena</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Microsoft Fabric / Synapse serverless SQL options</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">BigQuery external tables</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Data warehouse</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Amazon Redshift</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Microsoft Fabric Warehouse / Azure Synapse</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">BigQuery</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Stream ingestion</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Kinesis</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Azure Event Hubs</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Pub/Sub</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Stream processing</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Managed Service for Apache Flink</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Azure Stream Analytics</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Dataflow</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Managed relational database</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Amazon RDS / Aurora</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Azure SQL Database</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Cloud SQL</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">NoSQL database</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">DynamoDB</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Azure Cosmos DB</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Firestore / Bigtable</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">These are functional comparisons, not exact one-to-one replacements. Microsoft and Google offer several ways to implement the same architecture.</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Microsoft's comparison guidance, for example, compares AWS Glue with Azure Data Factory and Fabric Data Factory, and EMR with managed Spark offerings such as Azure Databricks.</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Microsoft Learn+1</td>
@@ -5147,7 +5147,7 @@ spark.stop()`}</code>
             The data engineering principle is the same: separate scalable data storage from the processing engine where appropriate.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.3 AWS Glue vs Azure Data Factory vs Google Cloud Dataflow</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5178,7 +5178,7 @@ spark.stop()`}</code>
             Google Cloud Documentation+1
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.4 AWS Redshift vs Azure/Fabric Warehouse vs BigQuery</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5230,7 +5230,7 @@ spark.stop()`}</code>
             Team expertise.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>18.5 Real-World Cloud Architecture Comparison</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5240,7 +5240,7 @@ spark.stop()`}</code>
             The architecture in each cloud may look like this:
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>AWS implementation</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5265,7 +5265,7 @@ spark.stop()`}</code>
             BI dashboards
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Microsoft Azure implementation</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5287,7 +5287,7 @@ spark.stop()`}</code>
             Power BI
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Google Cloud implementation</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5335,7 +5335,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 6 · Multi-Cloud &amp; Practical Project
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -5343,14 +5343,14 @@ spark.stop()`}</code>
             </h2>
           </div>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Major Hands-on Project</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Now we will bring together everything in this module.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Project Objective</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5396,91 +5396,91 @@ spark.stop()`}</code>
             Secure access to all datasets.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.1 Final Architecture</span>
           </h3>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40xiaotiancheng.orange/building-end-to-end-data-engineering-pipelines-with-aws-ecosystem-tools-a9c4c2c84ff6?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40xiaotiancheng.orange/building-end-to-end-data-engineering-pipelines-with-aws-ecosystem-tools-a9c4c2c84ff6?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
           </div>
-          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111] shadow-md">
-            <div className="text-[11px] font-mono tracking-wider text-orange-400 uppercase mb-3 flex items-center gap-1.5 font-semibold">
-              <ArrowRight size={13} className="text-orange-400" /> Architectural Data Pipeline Flow
+          <div className="my-4 p-4 rounded-xl bg-[#111111] text-neutral-100 border border-[#111111]">
+            <div className="text-[11px] font-mono tracking-wider text-[#C2410C] uppercase mb-3 flex items-center gap-1.5 font-semibold">
+              <ArrowRight size={13} className="text-[#C2410C]" /> Architectural Data Pipeline Flow
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 DATA SOURCES
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ---------------------------
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 Customers Products Orders
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 ---------------------------
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 INGESTION LAYER
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AMAZON S3 RAW ZONE
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AWS GLUE CRAWLER
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 GLUE DATA CATALOG
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AWS GLUE ETL
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 DATA QUALITY
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 AMAZON S3 CURATED ZONE
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 -------------------
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 v ATHENA REDSHIFT
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 -------------------
               </div>
-              <span className="text-orange-400 font-bold text-xs">→</span>
-              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200 shadow-sm">
+              <span className="text-[#C2410C] font-bold text-xs">→</span>
+              <div className="px-3 py-1.5 rounded-lg bg-[#262626] border border-[#3F3F46] text-xs font-mono font-medium text-neutral-200">
                 BI DASHBOARDS REAL-TIME EXTENSION: Applications → Kinesis → S3
               </div>
             </div>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.2 Step 1 — Create an S3 Data Lake</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Create an S3 bucket for the project.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5496,14 +5496,14 @@ spark.stop()`}</code>
             Upload sample CSV datasets into the raw zone.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example orders.csv:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             order_id,customer_id,product_id,amount,status 101,C001,P001,500,completed 102,C002,P002,700,cancelled 103,C003,P001,900,completed 104,C001,P003,300,completed
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.3 Step 2 — Create AWS Glue Crawler</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5528,7 +5528,7 @@ spark.stop()`}</code>
             After completion, inspect the generated table schema.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.4 Step 3 — Create an AWS Glue ETL Job</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -5556,17 +5556,17 @@ spark.stop()`}</code>
             You should now have a transformed dataset.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.5 Step 4 — Query the Data with Athena</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Use Athena to inspect the data.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`SELECT * FROM ecommerce.orders LIMIT 10;`}</code>
             </pre>
@@ -5574,7 +5574,7 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Calculate total sales:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`SELECT SUM(amount) AS total_revenue FROM ecommerce.orders WHERE status = 'completed';`}</code>
             </pre>
@@ -5582,20 +5582,20 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
             Calculate customer-wise revenue:
           </p>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`SELECT customer_id, SUM(amount) AS revenue FROM ecommerce.orders WHERE status = 'completed' GROUP BY customer_id ORDER BY revenue DESC;`}</code>
             </pre>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.6 Step 5 — Improve the Dataset</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Partition the output by year, month, or another suitable dimension.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5605,7 +5605,7 @@ spark.stop()`}</code>
             Update the catalog so analytical queries can use the partition metadata.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.7 Step 6 — Extend to Redshift</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5630,17 +5630,17 @@ spark.stop()`}</code>
             Sales growth.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.8 Step 7 — Add Real-Time Data with Kinesis</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Generate sample customer events.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Example:</span>
           </h4>
-          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3 shadow-inner">
+          <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
             <pre className="overflow-x-auto [scrollbar-width:thin]">
               <code>{`{
   "customer_id": "C001",
@@ -5660,14 +5660,14 @@ spark.stop()`}</code>
             Now the project supports batch and streaming data ingestion.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.9 Step 8 — Implement Security</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Create IAM roles with permissions specific to each component.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Examples:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5683,7 +5683,7 @@ spark.stop()`}</code>
             Enable appropriate S3 encryption, monitor access, and avoid unrestricted permissions.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>19.10 Step 9 — Monitor Costs</span>
           </h3>
           <p className="text-xs sm:text-sm font-semibold text-[#111111] mt-3 mb-1.5">
@@ -5711,7 +5711,7 @@ spark.stop()`}</code>
             Delete experimental resources when they are no longer needed.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important practical note: AWS usage can generate charges even during learning. Set a budget and billing alerts before starting. Do not assume that every service or experiment is covered by a free tier.</span>
           </h4>
         </div>
@@ -5720,7 +5720,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 6 · Multi-Cloud &amp; Practical Project
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -5731,7 +5731,7 @@ spark.stop()`}</code>
             After completing the core AWS services, you should understand these architectural concepts.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.1 Data Lake Architecture</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5768,7 +5768,7 @@ spark.stop()`}</code>
             Data governance.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.2 Data Lakehouse</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5802,7 +5802,7 @@ spark.stop()`}</code>
             Multiple processing engines.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.3 Multi-Cloud Data Engineering</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5833,7 +5833,7 @@ spark.stop()`}</code>
             Vendor lock-in.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.4 High Availability and Disaster Recovery</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5873,14 +5873,14 @@ spark.stop()`}</code>
             RTO: How long the organization can tolerate a system being unavailable.
           </p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-6 mb-2 tracking-tight flex items-center gap-2 border-b border-[#E5E5E5] pb-2">
-            <span className="w-2 h-2 rounded-full bg-orange-500 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] inline-block"></span>
             <span>20.5 Infrastructure as Code (IaC)</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Infrastructure as Code means creating and managing cloud infrastructure through code rather than configuring everything manually.
           </p>
           <h4 className="text-sm font-bold text-[#111111] mt-4 mb-1.5 flex items-center gap-2 font-mono">
-            <span className="text-orange-600">▸</span>
+            <span className="text-[#C2410C]">▸</span>
             <span>Important AWS technologies:</span>
           </h4>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
@@ -5901,7 +5901,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 7 · Interview Preparation &amp; Assignments
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -6091,7 +6091,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 7 · Interview Preparation &amp; Assignments
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -6227,7 +6227,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 7 · Interview Preparation &amp; Assignments
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -6243,9 +6243,9 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Official documentation for S3, Glue, Athena, Redshift, EMR, Kinesis, IAM, and cloud architecture.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">Explore AWS documentation</span>
-            <a href="https://docs.aws.amazon.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.aws.amazon.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -6256,9 +6256,9 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Cloud learning paths, digital training, and hands-on learning resources.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">Explore AWS Skill Builder</span>
-            <a href="https://skillbuilder.aws/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://skillbuilder.aws/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -6269,9 +6269,9 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Azure data engineering, Data Factory, Azure storage, and cloud architecture.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">Explore Microsoft Learn</span>
-            <a href="https://learn.microsoft.com/en-us/training/azure/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://learn.microsoft.com/en-us/training/azure/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -6282,9 +6282,9 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             Google Cloud data engineering, BigQuery, Dataflow, and practical labs.
           </p>
-          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm hover:border-orange-300 transition-colors">
+          <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs hover:border-[#E5E5E5] transition-colors">
             <span className="font-semibold text-[#111111] truncate">Explore Google Cloud learning</span>
-            <a href="https://www.cloudskillsboost.google/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.cloudskillsboost.google/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Documentation</span>
               <ExternalLink size={12} />
             </a>
@@ -6307,7 +6307,7 @@ spark.stop()`}</code>
       return (
         <div className="space-y-4">
           <div className="border-b border-[#E5E5E5] pb-3 mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-orange-600 font-semibold bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C2410C] font-semibold bg-[#F4F4F5] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
               Part 7 · Interview Preparation &amp; Assignments
             </span>
             <h2 className="text-lg sm:text-2xl font-bold text-[#111111] mt-2 tracking-tight">
@@ -6317,7 +6317,7 @@ spark.stop()`}</code>
           <p className="text-xs sm:text-sm text-[#555555] leading-relaxed my-2">
             By completing Module 18, you should understand how to move from traditional data engineering systems to modern cloud-based data platforms.
           </p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm [scrollbar-width:thin]">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white [scrollbar-width:thin]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#F4F4F5]/90 text-[#555555] font-semibold border-b border-[#E5E5E5]">
@@ -6326,59 +6326,59 @@ spark.stop()`}</code>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] text-[#555555]">
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Cloud fundamentals</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Understand cloud infrastructure and service models</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Cloud architecture</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Understand regions, AZs, VPCs, compute, and storage</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">IAM</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Design secure cloud access permissions</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Cloud security</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Apply encryption and security practices</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon S3</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Build and organize data lakes</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">AWS Glue</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Build managed ETL pipelines</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon Athena</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Execute SQL analytics on S3</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon Redshift</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Design analytical warehouse systems</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon EMR</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Run distributed Spark workloads</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Amazon Kinesis</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Ingest and process streaming events</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Managed databases</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Select the correct cloud database</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Serverless</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Design event-driven processing systems</td>
                 </tr>
-                <tr className="bg-white hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-white hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Cost optimization</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Reduce unnecessary cloud expenditure</td>
                 </tr>
-                <tr className="bg-[#FAFAFA]/50 hover:bg-orange-50/40 transition-colors">
+                <tr className="bg-[#FAFAFA]/50 hover:bg-[#F4F4F5] transition-colors">
                   <td className="py-2.5 px-3.5 leading-relaxed font-medium text-[#111111]">Multi-cloud</td>
                   <td className="py-2.5 px-3.5 leading-relaxed text-[#555555]">Translate architecture across AWS, Azure, and GCP</td>
                 </tr>

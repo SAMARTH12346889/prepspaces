@@ -57,7 +57,7 @@ export function VideoTranscodingPipelineDiagram() {
   else abrQuality = "1080p";
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 mb-1">
@@ -75,7 +75,7 @@ export function VideoTranscodingPipelineDiagram() {
               onClick={() => setSelectedResolution(res)}
               className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
                 selectedResolution === res
-                  ? "bg-red-600 text-white shadow-sm"
+                  ? "bg-red-600 text-white"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -218,7 +218,7 @@ export function RideHailingDispatchDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-1">
@@ -232,13 +232,13 @@ export function RideHailingDispatchDiagram() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => simulateDispatch(false)}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm"
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700"
           >
             Normal Dispatch
           </button>
           <button
             onClick={() => simulateDispatch(true)}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700 shadow-sm"
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700"
           >
             Simulate 2-Worker Race
           </button>
@@ -378,7 +378,7 @@ export function PaymentStateLedgerDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-1">
@@ -392,7 +392,7 @@ export function PaymentStateLedgerDiagram() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => handleCharge(false)}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] shadow-sm"
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626]"
           >
             Process Payment
           </button>
@@ -529,10 +529,10 @@ export function AIServiceSchedulerDiagram() {
   const kvCacheGb = Math.round((concurrency * (avgInputTokens + avgOutputTokens) * 2 * 32 * 4) / (1024 * 1024 * 1024)); // rough formula
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF4EE] text-[#C2410C] mb-1">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#C2410C] mb-1">
             <Cpu className="w-3.5 h-3.5 text-[#C2410C]" />
             AI Serving Scheduler Simulator
           </div>
@@ -545,7 +545,7 @@ export function AIServiceSchedulerDiagram() {
             onClick={() => setBatchingMode("continuous")}
             className={`px-3 py-1 rounded-lg font-semibold transition-all ${
               batchingMode === "continuous"
-                ? "bg-[#C2410C] text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "text-[#555555] hover:text-[#111111]"
             }`}
           >
@@ -555,7 +555,7 @@ export function AIServiceSchedulerDiagram() {
             onClick={() => setBatchingMode("static")}
             className={`px-3 py-1 rounded-lg font-semibold transition-all ${
               batchingMode === "static"
-                ? "bg-[#C2410C] text-white shadow-sm"
+                ? "bg-[#111111] text-white"
                 : "text-[#555555] hover:text-[#111111]"
             }`}
           >
@@ -617,7 +617,7 @@ export function AIServiceSchedulerDiagram() {
             </div>
           </div>
 
-          <div className="mt-3 p-3 rounded-lg bg-[#FFF4EE] border border-[#FFD4C0] text-xs text-[#9A3412]">
+          <div className="mt-3 p-3 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#9A3412]">
             {batchingMode === "continuous" ? (
               <span>
                 <strong>Continuous Batching Active (Iteration-Level Scheduling):</strong> The GPU does not wait for slow sequences to finish. As soon as Request A finishes a token, Request B can be admitted on the very next decoding step. Eliminates GPU idle bubbles!

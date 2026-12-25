@@ -383,7 +383,7 @@ return (
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-700">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
                 <span>System Design Masterclass</span>
                 <span className="text-neutral-400">/</span>
                 <span>Advanced Application Architecture</span>
@@ -400,8 +400,8 @@ return (
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800 border border-orange-200">
-                <Search className="w-3.5 h-3.5 mr-1 text-orange-600" />
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
+                <Search className="w-3.5 h-3.5 mr-1 text-[#C2410C]" />
                 Discovery & Delivery
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
@@ -428,11 +428,11 @@ return (
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg transition-all border-b-2 ${
                     activeTab === tab.id
-                      ? "border-orange-600 bg-white text-[#111111] shadow-sm"
+                      ? "border-[#111111] bg-white text-[#111111]"
                       : "border-transparent text-[#555555] hover:text-[#111111] hover:bg-[#F4F4F5]/60"
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${activeTab === tab.id ? "text-orange-600" : "text-[#6B6B6B]"}`} />
+                  <Icon className={`w-4 h-4 ${activeTab === tab.id ? "text-[#C2410C]" : "text-[#6B6B6B]"}`} />
                   {tab.label}
                 </button>
               );
@@ -458,7 +458,7 @@ return (
               <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-3 flex items-center justify-between">
                   <span>Syllabus Breakdown</span>
-                  <span className="text-orange-600 font-mono">16 Lessons</span>
+                  <span className="text-[#C2410C] font-mono">16 Lessons</span>
                 </div>
                 <div className="space-y-1">
                   {[
@@ -512,8 +512,8 @@ return (
             <div className="lg:col-span-3 space-y-6">
               {/* LESSON 20.1 */}
               {activeLesson === "20.1" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 20.1</span>
                     <span>•</span>
                     <span>Overview</span>
@@ -551,8 +551,8 @@ return (
 
               {/* LESSON 20.2 */}
               {activeLesson === "20.2" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 20.2</span>
                     <span>•</span>
                     <span>Systems Comparison</span>
@@ -567,7 +567,7 @@ return (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                       <div className="text-xs font-bold text-[#111111] flex items-center gap-1.5">
-                        <Search className="w-4 h-4 text-orange-600" />
+                        <Search className="w-4 h-4 text-[#C2410C]" />
                         1. Search
                       </div>
                       <p className="text-xs text-[#555555] mt-1">
@@ -622,8 +622,8 @@ return (
 
               {/* LESSON 20.3 */}
               {activeLesson === "20.3" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 20.3</span>
                     <span>•</span>
                     <span>Search Pipeline</span>
@@ -642,8 +642,8 @@ return (
 
               {/* LESSON 20.4 */}
               {activeLesson === "20.4" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 20.4</span>
                     <span>•</span>
                     <span>Technology Selection</span>
@@ -694,8 +694,8 @@ return (
 
               {/* LESSON 20.5 */}
               {activeLesson === "20.5" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 20.5</span>
                     <span>•</span>
                     <span>Relevance</span>
@@ -710,7 +710,7 @@ return (
                   </p>
                   <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#111111] space-y-2">
                     <div className="font-bold text-[#111111]">Conceptual Scoring Formula:</div>
-                    <div className="font-mono text-sm text-orange-700">
+                    <div className="font-mono text-sm text-[#C2410C]">
                       Score(d, q) = w_t * T + w_s * S + w_p * P + w_f * F
                     </div>
                     <p className="text-[#555555]">
@@ -728,8 +728,8 @@ return (
 
               {/* LESSON 20.6 */}
               {activeLesson === "20.6" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 20.6</span>
                     <span>•</span>
                     <span>Pagination & Facets</span>
@@ -739,7 +739,7 @@ return (
                   </h2>
                   <p className="text-sm text-[#555555] leading-relaxed">
                     Offset pagination degrades rapidly at scale. When requesting{" "}
-                    <code className="text-orange-700">OFFSET 100000 LIMIT 20</code>, the database must
+                    <code className="text-[#C2410C]">OFFSET 100000 LIMIT 20</code>, the database must
                     fetch and discard 100,000 rows. Cursor pagination solves this.
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -769,8 +769,8 @@ LIMIT 20;
 
               {/* LESSON 20.7 */}
               {activeLesson === "20.7" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 20.7</span>
                     <span>•</span>
                     <span>Index Freshness</span>
@@ -794,8 +794,8 @@ LIMIT 20;
 
               {/* LESSON 20.8 */}
               {activeLesson === "20.8" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 20.8</span>
                     <span>•</span>
                     <span>Feed Architecture</span>
@@ -814,8 +814,8 @@ LIMIT 20;
 
               {/* LESSON 20.9 */}
               {activeLesson === "20.9" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 20.9</span>
                     <span>•</span>
                     <span>Feed Engineering</span>
@@ -846,8 +846,8 @@ LIMIT 20;
 
               {/* LESSON 20.10 & 20.11 */}
               {(activeLesson === "20.10" || activeLesson === "20.11") && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson {activeLesson}</span>
                     <span>•</span>
                     <span>Recommendation Systems</span>
@@ -873,7 +873,7 @@ LIMIT 20;
                             type="checkbox"
                             checked={hideCompleted}
                             onChange={(e) => setHideCompleted(e.target.checked)}
-                            className="accent-orange-600"
+                            className="accent-[#111111]"
                           />
                           Filter Completed Lessons
                         </label>
@@ -882,7 +882,7 @@ LIMIT 20;
                             type="checkbox"
                             checked={diversityFilterEnabled}
                             onChange={(e) => setDiversityFilterEnabled(e.target.checked)}
-                            className="accent-orange-600"
+                            className="accent-[#111111]"
                           />
                           Enforce Diversity (Max 2/Cat)
                         </label>
@@ -894,7 +894,7 @@ LIMIT 20;
                       <div className="p-2 rounded bg-white border border-[#E5E5E5]">
                         <div className="flex justify-between font-semibold">
                           <span>Relevance:</span>
-                          <span className="text-orange-600 font-mono">{wRelevance}</span>
+                          <span className="text-[#C2410C] font-mono">{wRelevance}</span>
                         </div>
                         <input
                           type="range"
@@ -903,13 +903,13 @@ LIMIT 20;
                           step="0.05"
                           value={wRelevance}
                           onChange={(e) => setWRelevance(parseFloat(e.target.value))}
-                          className="w-full accent-orange-600"
+                          className="w-full accent-[#111111]"
                         />
                       </div>
                       <div className="p-2 rounded bg-white border border-[#E5E5E5]">
                         <div className="flex justify-between font-semibold">
                           <span>Skill Match:</span>
-                          <span className="text-orange-600 font-mono">{wSkill}</span>
+                          <span className="text-[#C2410C] font-mono">{wSkill}</span>
                         </div>
                         <input
                           type="range"
@@ -918,13 +918,13 @@ LIMIT 20;
                           step="0.05"
                           value={wSkill}
                           onChange={(e) => setWSkill(parseFloat(e.target.value))}
-                          className="w-full accent-orange-600"
+                          className="w-full accent-[#111111]"
                         />
                       </div>
                       <div className="p-2 rounded bg-white border border-[#E5E5E5]">
                         <div className="flex justify-between font-semibold">
                           <span>Freshness:</span>
-                          <span className="text-orange-600 font-mono">{wFreshness}</span>
+                          <span className="text-[#C2410C] font-mono">{wFreshness}</span>
                         </div>
                         <input
                           type="range"
@@ -933,13 +933,13 @@ LIMIT 20;
                           step="0.05"
                           value={wFreshness}
                           onChange={(e) => setWFreshness(parseFloat(e.target.value))}
-                          className="w-full accent-orange-600"
+                          className="w-full accent-[#111111]"
                         />
                       </div>
                       <div className="p-2 rounded bg-white border border-[#E5E5E5]">
                         <div className="flex justify-between font-semibold">
                           <span>Popularity:</span>
-                          <span className="text-orange-600 font-mono">{wPopularity}</span>
+                          <span className="text-[#C2410C] font-mono">{wPopularity}</span>
                         </div>
                         <input
                           type="range"
@@ -948,7 +948,7 @@ LIMIT 20;
                           step="0.05"
                           value={wPopularity}
                           onChange={(e) => setWPopularity(parseFloat(e.target.value))}
-                          className="w-full accent-orange-600"
+                          className="w-full accent-[#111111]"
                         />
                       </div>
                     </div>
@@ -967,7 +967,7 @@ LIMIT 20;
                               {item.category}
                             </span>
                           </div>
-                          <span className="font-mono font-bold text-orange-600">
+                          <span className="font-mono font-bold text-[#C2410C]">
                             Score: {item.compositeScore}
                           </span>
                         </div>
@@ -979,8 +979,8 @@ LIMIT 20;
 
               {/* LESSON 20.12 */}
               {activeLesson === "20.12" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 20.12</span>
                     <span>•</span>
                     <span>Evaluation</span>
@@ -1015,8 +1015,8 @@ LIMIT 20;
 
               {/* LESSON 20.13, 20.14, 20.15 */}
               {(activeLesson === "20.13" || activeLesson === "20.14" || activeLesson === "20.15") && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson {activeLesson}</span>
                     <span>•</span>
                     <span>CDN & Content Delivery</span>
@@ -1035,8 +1035,8 @@ LIMIT 20;
 
               {/* LESSON 20.16 */}
               {activeLesson === "20.16" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 20.16</span>
                     <span>•</span>
                     <span>Case Study</span>
@@ -1101,7 +1101,7 @@ LIMIT 20;
                       <h4 className="text-sm font-bold text-[#111111]">{qa.question}</h4>
                       <p className="text-xs text-[#555555] mt-0.5">{qa.summary}</p>
                     </div>
-                    <span className="text-xs font-bold text-orange-600 px-2 py-1 rounded bg-orange-50 border border-orange-200">
+                    <span className="text-xs font-bold text-[#C2410C] px-2 py-1 rounded bg-[#F4F4F5] border border-[#E5E5E5]">
                       {expandedQA[qa.id] ? "Collapse" : "Expand"}
                     </span>
                   </button>
@@ -1141,9 +1141,9 @@ LIMIT 20;
 
             <div className="grid grid-cols-1 gap-4">
               {/* LAB 1 */}
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Lab 1 · Search
                   </span>
                   <span className="text-xs font-mono text-[#555555]">Relevance & Filters</span>
@@ -1163,9 +1163,9 @@ LIMIT 20;
               </div>
 
               {/* LAB 2 */}
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Lab 2 · Indexing
                   </span>
                   <span className="text-xs font-mono text-[#555555]">Transactional Outbox</span>
@@ -1186,9 +1186,9 @@ LIMIT 20;
               </div>
 
               {/* LAB 3 */}
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Lab 3 · Feeds
                   </span>
                   <span className="text-xs font-mono text-[#555555]">Write Amplification</span>
@@ -1208,9 +1208,9 @@ LIMIT 20;
               </div>
 
               {/* LAB 4 */}
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Lab 4 · Recommendations
                   </span>
                   <span className="text-xs font-mono text-[#555555]">Candidate Generation & Diversity</span>
@@ -1229,9 +1229,9 @@ LIMIT 20;
               </div>
 
               {/* LAB 5 */}
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Lab 5 · CDN Security
                   </span>
                   <span className="text-xs font-mono text-[#555555]">Edge Caching & Signed URLs</span>
@@ -1256,7 +1256,7 @@ LIMIT 20;
             TAB 5: KNOWLEDGE CHECK QUIZ (7 QUESTIONS)
             ===================================================================== */}
         {activeTab === "assessment" && (
-          <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
                 <h3 className="text-xl font-bold text-[#111111]">Module 20 Knowledge Check</h3>
@@ -1269,7 +1269,7 @@ LIMIT 20;
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-bold text-[#111111]">
                     Your Score:{" "}
-                    <span className="text-orange-600 font-mono">
+                    <span className="text-[#C2410C] font-mono">
                       {calculateScore()} / {quizQuestions.length}
                     </span>
                   </span>
@@ -1342,9 +1342,9 @@ LIMIT 20;
                 <button
                   onClick={() => setQuizSubmitted(true)}
                   disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                  className={`px-6 py-2.5 rounded-xl text-xs font-bold text-white transition-all shadow-sm ${
+                  className={`px-6 py-2.5 rounded-xl text-xs font-bold text-white transition-all ${
                     Object.keys(selectedAnswers).length === quizQuestions.length
-                      ? "bg-orange-600 hover:bg-orange-700 cursor-pointer"
+                      ? "bg-[#111111] hover:bg-[#27272A] cursor-pointer"
                       : "bg-[#D4D4D8] cursor-not-allowed"
                   }`}
                 >
@@ -1485,7 +1485,7 @@ LIMIT 20;
         {/* =====================================================================
             MODULE COMPLETION BANNER
             ===================================================================== */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#faf8f4] border border-[#E5E5E5]">
+        <div className="mt-12 p-6 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
@@ -1511,7 +1511,7 @@ LIMIT 20;
               </button>
               <button
                 onClick={() => navigate("/learning/system-design/ai-systems")}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B2C] text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#111111] text-white hover:bg-[#C2410C] transition cursor-pointer"
               >
                 <span>Next: Module 21 (AI Systems & Inference)</span>
                 <ArrowRight className="w-3.5 h-3.5" />

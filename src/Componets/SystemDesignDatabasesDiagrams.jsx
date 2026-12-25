@@ -14,8 +14,8 @@ export function PolyglotStorageDiagram() {
       dataShape: "Normalized tables with primary/foreign keys and CHECK constraints.",
       exampleQuery: "SELECT * FROM enrollments WHERE user_id = 42 AND status = 'active';",
       badge: "ACID Guaranteed",
-      color: "border-orange-500 bg-orange-50/60",
-      accent: "text-orange-800",
+      color: "border-[#111111] bg-[#F4F4F5]",
+      accent: "text-[#111111]",
     },
     cache: {
       title: "In-Memory Key-Value Store (Redis)",
@@ -52,10 +52,10 @@ export function PolyglotStorageDiagram() {
   const current = storageTiers[activeTier];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             Architectural Topology
           </span>
           <h4 className="font-bold text-[#111111] text-sm">Polyglot Storage in Modern Systems</h4>
@@ -67,7 +67,7 @@ export function PolyglotStorageDiagram() {
               onClick={() => setActiveTier(tierKey)}
               className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 activeTier === tierKey
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -80,7 +80,7 @@ export function PolyglotStorageDiagram() {
       {/* Visual System Flow */}
       <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 mb-4">
         <div className="flex flex-col items-center">
-          <div className="w-full max-w-sm rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-center shadow-xs">
+          <div className="w-full max-w-sm rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-center">
             <span className="text-[10px] font-mono font-bold text-neutral-400 uppercase block">Client Request Layer</span>
             <span className="text-xs font-bold text-[#111111]">Backend API (Node.js / Go)</span>
           </div>
@@ -91,10 +91,10 @@ export function PolyglotStorageDiagram() {
             <button
               onClick={() => setActiveTier("rdbms")}
               className={`p-3 rounded-xl border text-center transition cursor-pointer ${
-                activeTier === "rdbms" ? "border-orange-500 bg-orange-50 ring-2 ring-orange-400/30" : "border-[#E5E5E5] bg-white"
+                activeTier === "rdbms" ? "border-[#111111] bg-[#F4F4F5] ring-2 ring-[#111111]/15" : "border-[#E5E5E5] bg-white"
               }`}
             >
-              <span className="text-[10px] font-mono uppercase font-bold text-orange-600 block">Transactional</span>
+              <span className="text-[10px] font-mono uppercase font-bold text-[#C2410C] block">Transactional</span>
               <span className="text-xs font-bold text-[#111111] block mt-0.5">PostgreSQL</span>
               <span className="text-[9px] text-[#6B6B6B] mt-1 block">ACID Schemas</span>
             </button>
@@ -139,7 +139,7 @@ export function PolyglotStorageDiagram() {
       <div className={`rounded-xl border p-4 ${current.color}`}>
         <div className="flex justify-between items-center mb-1">
           <h5 className={`font-bold text-sm ${current.accent}`}>{current.title}</h5>
-          <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-white/80 border border-[#E5E5E5] text-[#555555]">
+          <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-white border border-[#E5E5E5] text-[#555555]">
             {current.badge}
           </span>
         </div>
@@ -254,10 +254,10 @@ export function RelationalErdDiagram() {
   const active = entities[selectedEntity];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             Relational Modeling
           </span>
           <h4 className="font-bold text-[#111111] text-sm">PrepSpaces Relational Schema (ERD)</h4>
@@ -273,7 +273,7 @@ export function RelationalErdDiagram() {
             onClick={() => setSelectedEntity(k)}
             className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition cursor-pointer ${
               selectedEntity === k
-                ? "bg-[#FF6B2C] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
             }`}
           >
@@ -289,7 +289,7 @@ export function RelationalErdDiagram() {
             <span className="font-bold text-sm text-[#111111] font-mono">TABLE: {active.name}</span>
             <span className="text-[11px] text-[#6B6B6B] block">Primary Key: {active.pk}</span>
           </div>
-          <span className="text-[10px] font-mono bg-white px-2.5 py-1 rounded border border-[#E5E5E5] text-orange-700 font-bold">
+          <span className="text-[10px] font-mono bg-white px-2.5 py-1 rounded border border-[#E5E5E5] text-[#C2410C] font-bold">
             PostgreSQL 16+ DDL
           </span>
         </div>
@@ -308,7 +308,7 @@ export function RelationalErdDiagram() {
               {active.columns.map((col, idx) => (
                 <tr key={idx} className="border-b border-[#E5E5E5] hover:bg-white/60">
                   <td className="py-1.5 px-2 font-bold text-[#111111]">{col.name}</td>
-                  <td className="py-1.5 px-2 text-orange-700">{col.type}</td>
+                  <td className="py-1.5 px-2 text-[#C2410C]">{col.type}</td>
                   <td className="py-1.5 px-2 text-[#6B6B6B] font-sans">{col.note}</td>
                 </tr>
               ))}
@@ -333,10 +333,10 @@ export function BTreeIndexTraversalDiagram() {
   const keys = ["C", "H", "M", "P", "T", "Z"];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             Storage Engine Internals
           </span>
           <h4 className="font-bold text-[#111111] text-sm">B-Tree Balanced Index Traversal (O(log N))</h4>
@@ -348,7 +348,7 @@ export function BTreeIndexTraversalDiagram() {
               key={k}
               onClick={() => setSearchKey(k)}
               className={`h-6 w-6 rounded-md text-xs font-mono font-bold transition cursor-pointer ${
-                searchKey === k ? "bg-[#FF6B2C] text-white shadow-xs" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
+                searchKey === k ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
               {k}
@@ -359,7 +359,7 @@ export function BTreeIndexTraversalDiagram() {
 
       <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-center">
         {/* Root Page */}
-        <div className="inline-block p-3 rounded-xl border-2 border-[#3F3F46] bg-white shadow-xs mb-3">
+        <div className="inline-block p-3 rounded-xl border-2 border-[#3F3F46] bg-white mb-3">
           <span className="text-[9px] font-mono uppercase text-neutral-400 block font-bold">Root Page (Memory Buffer)</span>
           <span className="font-mono text-xs font-bold text-[#111111]">Keys: [ K , R ]</span>
         </div>
@@ -373,7 +373,7 @@ export function BTreeIndexTraversalDiagram() {
         <div className="grid grid-cols-3 gap-2 max-w-lg mx-auto mb-3">
           <div
             className={`p-2.5 rounded-lg border text-xs font-mono transition ${
-              searchKey < "K" ? "border-orange-500 bg-orange-50 font-bold text-orange-950" : "border-[#E5E5E5] bg-white text-[#555555]"
+              searchKey < "K" ? "border-[#111111] bg-[#F4F4F5] font-bold text-[#111111]" : "border-[#E5E5E5] bg-white text-[#555555]"
             }`}
           >
             <span>Branch Page 1</span>
@@ -383,7 +383,7 @@ export function BTreeIndexTraversalDiagram() {
           <div
             className={`p-2.5 rounded-lg border text-xs font-mono transition ${
               searchKey >= "K" && searchKey <= "R"
-                ? "border-orange-500 bg-orange-50 font-bold text-orange-950"
+                ? "border-[#111111] bg-[#F4F4F5] font-bold text-[#111111]"
                 : "border-[#E5E5E5] bg-white text-[#555555]"
             }`}
           >
@@ -393,7 +393,7 @@ export function BTreeIndexTraversalDiagram() {
 
           <div
             className={`p-2.5 rounded-lg border text-xs font-mono transition ${
-              searchKey > "R" ? "border-orange-500 bg-orange-50 font-bold text-orange-950" : "border-[#E5E5E5] bg-white text-[#555555]"
+              searchKey > "R" ? "border-[#111111] bg-[#F4F4F5] font-bold text-[#111111]" : "border-[#E5E5E5] bg-white text-[#555555]"
             }`}
           >
             <span>Branch Page 3</span>
@@ -406,7 +406,7 @@ export function BTreeIndexTraversalDiagram() {
         {/* Leaf Page */}
         <div className="rounded-xl border border-[#D4D4D8] bg-white p-3 max-w-md mx-auto text-xs">
           <span className="font-bold text-[#111111] block text-[11px] mb-1">Leaf Page (Points to Table Heap Disk Block)</span>
-          <div className="font-mono text-xs text-orange-700 bg-[#FAFAFA] p-2 rounded border border-[#E5E5E5]">
+          <div className="font-mono text-xs text-[#C2410C] bg-[#FAFAFA] p-2 rounded border border-[#E5E5E5]">
             Target &apos;{searchKey}&apos; located in 3 page reads: Root (Page 0) → Branch → Leaf (Row Tuple ID: 0x4A10)
           </div>
         </div>
@@ -427,10 +427,10 @@ export function DocumentEmbedVsReferenceDiagram() {
   const [modelType, setModelType] = useState("embed");
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             NoSQL Schema Design
           </span>
           <h4 className="font-bold text-[#111111] text-sm">MongoDB: Embedding vs Referencing</h4>
@@ -439,7 +439,7 @@ export function DocumentEmbedVsReferenceDiagram() {
           <button
             onClick={() => setModelType("embed")}
             className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-              modelType === "embed" ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              modelType === "embed" ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Embedded Model
@@ -447,7 +447,7 @@ export function DocumentEmbedVsReferenceDiagram() {
           <button
             onClick={() => setModelType("reference")}
             className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-              modelType === "reference" ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              modelType === "reference" ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Referenced Model
@@ -457,8 +457,8 @@ export function DocumentEmbedVsReferenceDiagram() {
 
       {modelType === "embed" ? (
         <div className="space-y-3">
-          <div className="rounded-xl border border-orange-200 bg-orange-50/40 p-4">
-            <span className="font-bold text-orange-950 text-xs sm:text-sm block mb-1">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4">
+            <span className="font-bold text-[#111111] text-xs sm:text-sm block mb-1">
               Embedded Pattern: Course with Nested Lessons Array
             </span>
             <p className="text-xs text-[#555555] mb-2">
@@ -525,10 +525,10 @@ export function PartitioningVsShardingDiagram() {
   const [strategy, setStrategy] = useState("partition");
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             Scale Architecture
           </span>
           <h4 className="font-bold text-[#111111] text-sm">Partitioning vs Horizontal Sharding</h4>
@@ -537,7 +537,7 @@ export function PartitioningVsShardingDiagram() {
           <button
             onClick={() => setStrategy("partition")}
             className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-              strategy === "partition" ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              strategy === "partition" ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Table Partitioning (1 Server)
@@ -545,7 +545,7 @@ export function PartitioningVsShardingDiagram() {
           <button
             onClick={() => setStrategy("shard")}
             className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-              strategy === "shard" ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              strategy === "shard" ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Horizontal Sharding (N Nodes)
@@ -562,19 +562,19 @@ export function PartitioningVsShardingDiagram() {
             Activity table divided logically by month on disk. The database planner prunes irrelevant partitions for date queries.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
-            <div className="p-3 rounded-lg border border-orange-200 bg-orange-50 text-orange-950 font-bold">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] text-[#111111] font-bold">
               <span>activity_2026_01</span>
               <span className="text-[9px] text-[#6B6B6B] block font-normal">Jan 01 - Jan 31</span>
             </div>
-            <div className="p-3 rounded-lg border border-orange-200 bg-orange-50 text-orange-950 font-bold">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] text-[#111111] font-bold">
               <span>activity_2026_02</span>
               <span className="text-[9px] text-[#6B6B6B] block font-normal">Feb 01 - Feb 28</span>
             </div>
-            <div className="p-3 rounded-lg border border-orange-200 bg-orange-50 text-orange-950 font-bold">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] text-[#111111] font-bold">
               <span>activity_2026_03</span>
               <span className="text-[9px] text-[#6B6B6B] block font-normal">Mar 01 - Mar 31</span>
             </div>
-            <div className="p-3 rounded-lg border border-orange-200 bg-orange-50 text-orange-950 font-bold">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] text-[#111111] font-bold">
               <span>activity_2026_04</span>
               <span className="text-[9px] text-[#6B6B6B] block font-normal">Apr 01 - Apr 30</span>
             </div>
@@ -592,19 +592,19 @@ export function PartitioningVsShardingDiagram() {
             Data physically divided across separate database servers using a Shard Key (e.g. `hash(user_id) % 3`).
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-            <div className="p-3 rounded-xl border-2 border-[#3F3F46] bg-white text-[#111111] font-bold shadow-xs">
+            <div className="p-3 rounded-xl border-2 border-[#3F3F46] bg-white text-[#111111] font-bold">
               <span>Shard Node 1</span>
-              <div className="text-[10px] text-orange-700 mt-1">Users [0 - 33,333]</div>
+              <div className="text-[10px] text-[#C2410C] mt-1">Users [0 - 33,333]</div>
               <div className="text-[9px] text-neutral-400 font-sans mt-0.5">Independent CPU, RAM & Disk</div>
             </div>
-            <div className="p-3 rounded-xl border-2 border-[#3F3F46] bg-white text-[#111111] font-bold shadow-xs">
+            <div className="p-3 rounded-xl border-2 border-[#3F3F46] bg-white text-[#111111] font-bold">
               <span>Shard Node 2</span>
-              <div className="text-[10px] text-orange-700 mt-1">Users [33,334 - 66,666]</div>
+              <div className="text-[10px] text-[#C2410C] mt-1">Users [33,334 - 66,666]</div>
               <div className="text-[9px] text-neutral-400 font-sans mt-0.5">Independent CPU, RAM & Disk</div>
             </div>
-            <div className="p-3 rounded-xl border-2 border-[#3F3F46] bg-white text-[#111111] font-bold shadow-xs">
+            <div className="p-3 rounded-xl border-2 border-[#3F3F46] bg-white text-[#111111] font-bold">
               <span>Shard Node 3</span>
-              <div className="text-[10px] text-orange-700 mt-1">Users [66,667 - 100,000]</div>
+              <div className="text-[10px] text-[#C2410C] mt-1">Users [66,667 - 100,000]</div>
               <div className="text-[9px] text-neutral-400 font-sans mt-0.5">Independent CPU, RAM & Disk</div>
             </div>
           </div>

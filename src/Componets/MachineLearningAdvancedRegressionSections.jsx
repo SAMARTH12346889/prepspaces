@@ -24,9 +24,9 @@ export default function MachineLearningAdvancedRegressionSections() {
   return (
     <div className="space-y-12">
       {/* SECTION 1: LEARNING OBJECTIVES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 01
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Core Competencies</span>
@@ -51,8 +51,8 @@ export default function MachineLearningAdvancedRegressionSections() {
             "Deconstruct the Bias-Variance tradeoff: Expected Error = Bias² + Variance + Irreducible Noise.",
             "Construct a complete 16-step production housing price regression pipeline with Joblib export.",
           ].map((item, idx) => (
-            <div key={idx} className="flex items-start gap-3 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
-              <CheckCircle2 size={18} className="text-orange-600 shrink-0 mt-0.5" />
+            <div key={idx} className="flex items-start gap-3 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <CheckCircle2 size={18} className="text-[#C2410C] shrink-0 mt-0.5" />
               <span className="text-xs sm:text-sm font-medium text-[#111111] leading-snug">{item}</span>
             </div>
           ))}
@@ -60,9 +60,9 @@ export default function MachineLearningAdvancedRegressionSections() {
       </section>
 
       {/* SECTION 2 & 3: MATHEMATICAL PREREQUISITES & MOTIVATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 02 &amp; 03
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Foundations &amp; Motivation</span>
@@ -75,29 +75,29 @@ export default function MachineLearningAdvancedRegressionSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]">
             <h3 className="text-sm font-bold text-[#111111] mb-1">1. Nonlinear Curvature</h3>
             <p className="text-xs text-[#555555]">House prices rise rapidly for initial square footage but taper off for massive estates. Straight lines systematically underfit both tails.</p>
           </div>
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]">
             <h3 className="text-sm font-bold text-[#111111] mb-1">2. Multicollinearity</h3>
             <p className="text-xs text-[#555555]">Features like Area_sqft and Area_sqm contain identical rank information, causing singular (XᵀX) matrices and explosive coefficient standard errors.</p>
           </div>
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]">
             <h3 className="text-sm font-bold text-[#111111] mb-1">3. Generalization Collapse</h3>
             <p className="text-xs text-[#555555]">High-dimensional models fit random noise in the training sample, yielding near-zero training loss but catastrophic errors on held-out test data.</p>
           </div>
         </div>
 
-        <div className="mt-6 p-4 rounded-2xl bg-orange-50/70 border border-orange-200 text-xs text-orange-950 font-medium">
+        <div className="mt-6 p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#111111] font-medium">
           <strong>The Advanced Solution:</strong> Combine feature power expansions (PolynomialFeatures) with shrinkage penalties (Ridge, Lasso, Elastic Net) and rigorous cross-validation to discover the optimal bias-variance equilibrium.
         </div>
       </section>
 
       {/* SECTION 4: POLYNOMIAL REGRESSION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 04
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Nonlinear Feature Expansions</span>
@@ -109,7 +109,7 @@ export default function MachineLearningAdvancedRegressionSections() {
           Polynomial regression models curved relationships by creating powers of existing features. Although the mapping from x to y is nonlinear, the model remains <strong>linear in its parameters β</strong>:
         </p>
 
-        <div className="mt-6 bg-[#1c1917] p-5 rounded-2xl border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+        <div className="mt-6 bg-[#1c1917] p-5 rounded-xl border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
           <div className="text-neutral-400"># Degree 2 Quadratic Model:</div>
           <div className="text-emerald-300">ŷ = β₀ + β₁X + β₂X²</div>
           <div className="text-neutral-400 mt-2"># Degree 3 Cubic Model:</div>
@@ -124,9 +124,9 @@ export default function MachineLearningAdvancedRegressionSections() {
       </section>
 
       {/* SECTION 5: NONLINEAR REGRESSION (SCIPY) */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 05
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">SciPy Optimization</span>
@@ -138,7 +138,7 @@ export default function MachineLearningAdvancedRegressionSections() {
           When physical phenomena follow known laws—such as exponential decay y = a·e^(bx) or logistic growth y = L / (1 + e^(-k(x - x₀)))—the model is nonlinear in its parameters and cannot be solved with linear least squares. SciPy uses the iterative Levenberg-Marquardt algorithm:
         </p>
 
-        <div className="mt-6 bg-[#1c1917] p-5 rounded-2xl border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+        <div className="mt-6 bg-[#1c1917] p-5 rounded-xl border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
           <div className="text-neutral-400"># Nonlinear Exponential Curve Fitting in SciPy</div>
           <div className="text-emerald-300">
             import numpy as np<br />
@@ -154,9 +154,9 @@ export default function MachineLearningAdvancedRegressionSections() {
       </section>
 
       {/* SECTION 6, 7, 8, 9: REGULARIZATION (RIDGE, LASSO, ELASTIC NET) */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 06 - 09
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Shrinkage &amp; Sparsity</span>
@@ -169,7 +169,7 @@ export default function MachineLearningAdvancedRegressionSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]">
             <span className="px-2 py-0.5 rounded-md bg-[#F4F4F5] text-[#111111] font-mono text-[10px] font-bold uppercase">L2 Penalty</span>
             <h3 className="text-sm font-bold text-[#111111] mt-2 mb-1">Ridge Regression</h3>
             <div className="font-mono text-xs text-[#111111] bg-white p-2 rounded-lg border border-[#E5E5E5] mb-2">
@@ -178,7 +178,7 @@ export default function MachineLearningAdvancedRegressionSections() {
             <p className="text-xs text-[#555555]">Shrinks coefficients smoothly toward zero. Excellent for multicollinear features. Retains all features (no sparsity).</p>
           </div>
 
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]">
             <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold uppercase">L1 Penalty</span>
             <h3 className="text-sm font-bold text-[#111111] mt-2 mb-1">Lasso Regression</h3>
             <div className="font-mono text-xs text-emerald-900 bg-white p-2 rounded-lg border border-[#E5E5E5] mb-2">
@@ -187,8 +187,8 @@ export default function MachineLearningAdvancedRegressionSections() {
             <p className="text-xs text-[#555555]">Forces uninformative coefficients to exact zero. Performs automated embedded feature selection and creates sparse models.</p>
           </div>
 
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
-            <span className="px-2 py-0.5 rounded-md bg-[#FFF4EE] text-[#C2410C] font-mono text-[10px] font-bold uppercase">L1 + L2 Combo</span>
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]">
+            <span className="px-2 py-0.5 rounded-md bg-[#F4F4F5] text-[#C2410C] font-mono text-[10px] font-bold uppercase">L1 + L2 Combo</span>
             <h3 className="text-sm font-bold text-[#111111] mt-2 mb-1">Elastic Net</h3>
             <div className="font-mono text-xs text-[#111111] bg-white p-2 rounded-lg border border-[#E5E5E5] mb-2">
               Loss = RSS + α·r Σ|β| + (α(1-r)/2) Σβ²
@@ -199,9 +199,9 @@ export default function MachineLearningAdvancedRegressionSections() {
       </section>
 
       {/* SECTION 10: GEOMETRY OF REGULARIZATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Constrained Optimization</span>
@@ -214,7 +214,7 @@ export default function MachineLearningAdvancedRegressionSections() {
         </p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]">
             <h3 className="font-bold text-[#111111] mb-2">L1 Constraint (Diamond Geometry)</h3>
             <p className="text-[#555555] mb-3">
               The L1 boundary |β₁| + |β₂| ≤ t forms a diamond with sharp corners located directly on the coordinate axes. As the elliptical RSS contours expand from the unconstrained OLS minimum, they almost always touch a sharp corner first, forcing β₁ or β₂ to <strong>exactly zero</strong>.
@@ -224,7 +224,7 @@ export default function MachineLearningAdvancedRegressionSections() {
             </div>
           </div>
 
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-[#E5E5E5]">
+          <div className="bg-[#FAFAFA] p-5 rounded-xl border border-[#E5E5E5]">
             <h3 className="font-bold text-[#111111] mb-2">L2 Constraint (Circular Geometry)</h3>
             <p className="text-[#555555] mb-3">
               The L2 boundary β₁² + β₂² ≤ t forms a smooth circle without corners. The expanding RSS ellipse touches the smooth circular boundary tangentially at off-axis points, shrinking all coefficients proportionally without driving them to exact zero.
@@ -237,9 +237,9 @@ export default function MachineLearningAdvancedRegressionSections() {
       </section>
 
       {/* SECTION 11 & 12: MULTICOLLINEARITY & FEATURE SELECTION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 11 &amp; 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Feature Engineering</span>
@@ -286,9 +286,9 @@ export default function MachineLearningAdvancedRegressionSections() {
       </section>
 
       {/* SECTION 13 & 14: MODEL COMPARISON & BIAS-VARIANCE */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Sections 13 &amp; 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Generalization Theory</span>
@@ -320,7 +320,7 @@ export default function MachineLearningAdvancedRegressionSections() {
           </div>
         </div>
 
-        <div className="mt-6 bg-[#1c1917] p-5 rounded-2xl border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
+        <div className="mt-6 bg-[#1c1917] p-5 rounded-xl border border-[#111111] text-neutral-100 font-mono text-xs space-y-2">
           <div className="text-neutral-400"># Leak-Free Cross-Validation Pipeline with GridSearchCV:</div>
           <div className="text-emerald-300">
             from sklearn.model_selection import GridSearchCV, KFold<br />
@@ -339,9 +339,9 @@ export default function MachineLearningAdvancedRegressionSections() {
       </section>
 
       {/* SECTION 16: COMPLETE HOUSING PROJECT */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Capstone Implementation</span>
@@ -353,7 +353,7 @@ export default function MachineLearningAdvancedRegressionSections() {
           Comparing baseline OLS against degree-2 Polynomial Regression, Ridge, Lasso, and Elastic Net on the 1,200-property dataset:
         </p>
 
-        <div className="mt-6 bg-[#1c1917] p-5 rounded-2xl border border-[#111111] text-neutral-100 font-mono text-xs space-y-3">
+        <div className="mt-6 bg-[#1c1917] p-5 rounded-xl border border-[#111111] text-neutral-100 font-mono text-xs space-y-3">
           <div className="text-neutral-400"># Production ColumnTransformer with Polynomials &amp; Categorical One-Hot Encoding:</div>
           <div className="text-emerald-300">
             from sklearn.compose import ColumnTransformer<br />
@@ -377,9 +377,9 @@ export default function MachineLearningAdvancedRegressionSections() {
       </section>
 
       {/* SECTION 22: MASTER CHECKLIST */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B] uppercase">Verification Rubric</span>

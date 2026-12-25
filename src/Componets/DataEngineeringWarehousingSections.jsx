@@ -33,9 +33,9 @@ export default function DataEngineeringWarehousingSections() {
   return (
     <div className="space-y-10">
       {/* SECTION 0: Module 7: Data Warehousing and Analytical Systems Overview */}
-      <section id="overview" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="overview" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Roadmap
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Course Roadmap</span>
@@ -53,35 +53,35 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Now we bring those concepts together to understand how modern analytical data platforms are designed and operated.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider a large e-commerce company operating across multiple countries. It generates data from:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer registration systems.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Order management databases.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Payment gateways.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Product catalogs.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inventory management systems.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Marketing platforms.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Website and mobile application activity.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Delivery and logistics platforms.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The company wants to answer questions such as:</p>
@@ -108,7 +108,7 @@ export default function DataEngineeringWarehousingSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Operational databases are designed primarily to support daily transactions. Large-scale analytical workloads require a different architecture.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is where data warehouses become important.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A data warehouse is a centralized analytical data platform that integrates data from multiple sources and organizes it for querying, reporting, historical analysis, and business intelligence.</p>
@@ -122,16 +122,16 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Analytical storage architecture: Columnar storage, MPP, partitioning, clustering, and sorting.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Analytical query optimization: Materialized views, query optimization, workload management, and cost control.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Modern cloud warehouses: Snowflake, BigQuery, Amazon Redshift, and ClickHouse architecture.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 1 — Data Warehousing Foundations
           </div>
         </div>
       </section>
 
       {/* SECTION 1: 1. Introduction to Data Warehousing */}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 1
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · DW Foundations</span>
@@ -185,17 +185,17 @@ export default function DataEngineeringWarehousingSections() {
             <span>Product quantities, warehouses</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Each system maintains data for its operational requirements.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The business wants a single place to analyze all these records.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A data warehouse brings the information together through an ingestion and transformation process.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">dasca.org</span>
-            <a href="https://www.dasca.org/world-of-data-science/article/what-is-a-data-warehouse-and-why-is-it-important?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.dasca.org/world-of-data-science/article/what-is-a-data-warehouse-and-why-is-it-important?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -205,7 +205,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>Main characteristics of a data warehouse</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A traditional definition of data warehousing identifies four important characteristics.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -213,28 +213,28 @@ export default function DataEngineeringWarehousingSections() {
             <span>1. Subject-oriented</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data is organized around important business subjects.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Examples:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customers.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sales.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Products.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Finance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inventory.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -242,7 +242,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>2. Integrated</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data from different source systems is brought into a consistent representation.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, one system may store a country as India, while another stores it as IN. Integration creates consistent business representations.</p>
@@ -253,15 +253,15 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A warehouse maintains historical information so that businesses can analyze how things change over time.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue in 2024.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue in 2025.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue in 2026.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -275,15 +275,15 @@ export default function DataEngineeringWarehousingSections() {
             <span>Why organizations need data warehouses</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Consolidate data from multiple systems.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Maintain historical business information.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Support complex analytical queries.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -292,15 +292,15 @@ export default function DataEngineeringWarehousingSections() {
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Enable reporting and dashboards.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Support strategic business decisions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Provide a foundation for advanced analytics and machine learning.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -361,9 +361,9 @@ export default function DataEngineeringWarehousingSections() {
       </section>
 
       {/* SECTION 2: 2. Evolution of Data Warehouses */}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 2
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · History & Evolution</span>
@@ -376,7 +376,7 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Understanding this evolution explains why modern analytical systems use cloud storage, distributed processing, columnar formats, and separation of compute and storage.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">techitaka.com</span>
-            <a href="https://techitaka.com/data-warehouse-data-lake-and-data-lakehouse-why-its-crucial-to-know-them-as-data-scientist/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://techitaka.com/data-warehouse-data-lake-and-data-lakehouse-why-its-crucial-to-know-them-as-data-scientist/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -388,23 +388,23 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Early enterprise data warehouses were commonly deployed using on-premises database infrastructure.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Organizations maintained:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dedicated database servers.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Centralized storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>ETL processes.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reporting systems.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Business intelligence applications.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These systems often required substantial hardware investment and specialized administration.</p>
@@ -415,27 +415,27 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Organizations began integrating information from multiple departments into centralized enterprise repositories.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sales.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Finance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Human resources.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Marketing.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Operations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The goal was to establish a consistent enterprise-wide view of business data.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -445,23 +445,23 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">As organizations started generating large volumes of logs, clickstream data, sensor information, and unstructured data, traditional warehouse architectures faced new challenges.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Technologies such as:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Apache Hadoop.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Apache Hive.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Apache Spark.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Apache HBase.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>became important in large-scale data processing and storage architectures.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Distributed storage and computation allowed businesses to work with datasets beyond the capacity of individual database servers.</p>
@@ -470,21 +470,21 @@ export default function DataEngineeringWarehousingSections() {
             <span>Stage 4 — Cloud Data Warehouses</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Cloud computing changed how organizations deploy and operate data warehouses.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Instead of purchasing and maintaining all infrastructure, organizations could use managed cloud platforms.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Examples:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snowflake.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Google BigQuery.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Amazon Redshift.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These platforms offer managed infrastructure, scalable analytical processing, and consumption-based pricing models, although their architectures and billing models differ.</p>
@@ -495,32 +495,32 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Modern data platforms increasingly combine data lake flexibility with warehouse-style data management and analytical capabilities.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A lakehouse architecture commonly uses:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Cloud object storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Open columnar formats such as Parquet.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Table formats such as Apache Iceberg or Delta Lake.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Distributed processing engines.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Metadata and governance services.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>SQL-based analytical interfaces.</span>
           </div>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/snowflake/why-apache-iceberg-is-not-just-another-table-format-88bee645c0ed?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/snowflake/why-apache-iceberg-is-not-just-another-table-format-88bee645c0ed?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -602,17 +602,17 @@ export default function DataEngineeringWarehousingSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>Flexible storage and warehouse capabilities</span>
           </h3>
-          <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-950 text-xs sm:text-sm my-3">
-            <strong className="text-orange-900 font-bold block mb-1">Architecture Insight:</strong>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs sm:text-sm my-3">
+            <strong className="text-[#111111] font-bold block mb-1">Architecture Insight:</strong>
             These generations overlap. Modern organizations may operate traditional warehouses, cloud warehouses, and lakehouses at the same time.
           </div>
         </div>
       </section>
 
       {/* SECTION 3: 3. Operational vs Analytical Databases */}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 3
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · OLTP vs OLAP</span>
@@ -628,53 +628,53 @@ export default function DataEngineeringWarehousingSections() {
             <span>A. Operational Database</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>An operational database supports daily business activities.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Examples:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Creating customer accounts.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Processing orders.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Updating product inventory.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Recording payments.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Managing employee information.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>These systems are generally designed for OLTP workloads.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Typical characteristics:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Frequent INSERT, UPDATE, and DELETE operations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fast individual record retrieval.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>High transaction concurrency.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Strong transaction consistency requirements.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Normalized relational schemas are common.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -684,7 +684,7 @@ export default function DataEngineeringWarehousingSections() {
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This retrieves a particular order for an application.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -692,32 +692,32 @@ export default function DataEngineeringWarehousingSections() {
             <span>B. Analytical Database</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>An analytical database is optimized for analyzing large datasets.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Examples:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Calculating yearly revenue.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Comparing product performance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Analyzing customer retention.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Generating financial reports.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Measuring business growth.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>These systems are designed primarily for OLAP workloads.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -727,7 +727,7 @@ export default function DataEngineeringWarehousingSections() {
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This query may need to analyze millions of historical order records.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -851,32 +851,32 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">At the same time, the finance team runs a query that calculates five years of sales revenue across millions of records.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Running this analytical query directly against the production order database could:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Consume substantial CPU and memory.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Increase disk I/O.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compete with application transactions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Increase query latency.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Affect the customer experience.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A separate analytical platform isolates these workloads.</span>
           </div>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">smartbridge.medium.com</span>
-            <a href="https://smartbridge.medium.com/a-brief-overview-of-the-data-warehouse-and-bi-architecture-83edaa0a8e6e?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://smartbridge.medium.com/a-brief-overview-of-the-data-warehouse-and-bi-architecture-83edaa0a8e6e?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -888,53 +888,53 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A banking organization may maintain:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Operational system:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Account balances.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Transfers.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Deposits.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Withdrawals.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Analytical system:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Monthly transaction patterns.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer profitability.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Regional loan performance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fraud trends.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Credit risk analysis.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Both systems are important, but their optimization goals are different.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 4: 4. Data Warehouse Architecture */}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 4
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Multi-Tier Architecture</span>
@@ -947,7 +947,7 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A properly designed architecture makes the data platform scalable, maintainable, reliable, and accessible.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">capellasolutions.com</span>
-            <a href="https://www.capellasolutions.com/blog/enterprise-data-warehouse?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.capellasolutions.com/blog/enterprise-data-warehouse?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -961,36 +961,36 @@ export default function DataEngineeringWarehousingSections() {
             <span>Layer 1 — Data Sources</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>These are the systems that generate the original data.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Examples:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Relational databases.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>REST APIs.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>CRM platforms.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>ERP platforms.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Kafka topics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>CSV and JSON files.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Application logs.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -998,7 +998,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>Layer 2 — Data Ingestion</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This layer extracts or receives data from source systems.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1006,27 +1006,27 @@ export default function DataEngineeringWarehousingSections() {
             <span>Common methods:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Batch ingestion.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Streaming ingestion.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>CDC (Change Data Capture).</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>API ingestion.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>File ingestion.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Database replication.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1036,23 +1036,23 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The staging layer temporarily stores incoming data before it is integrated into analytical models.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It can be used for:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data validation.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Deduplication.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Type conversion.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Schema validation.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data reconciliation.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1062,23 +1062,23 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Data is cleaned, standardized, enriched, and transformed into business-oriented structures.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Examples:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Joining customer and order records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Calculating revenue.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Removing duplicate transactions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Standardizing currency values.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Creating historical customer records.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1086,28 +1086,28 @@ export default function DataEngineeringWarehousingSections() {
             <span>Layer 5 — Data Warehouse Storage</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The transformed data is stored in analytical tables.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Typical structures include:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fact tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dimension tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Aggregate tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Historical snapshots.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Analytical datasets.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1117,23 +1117,23 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The semantic layer provides consistent business definitions and metrics to analytical consumers.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Total revenue.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Net profit.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Active customers.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer lifetime value.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Monthly recurring revenue.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It ensures that different departments use consistent definitions instead of independently calculating the same business metrics.</p>
@@ -1143,27 +1143,27 @@ export default function DataEngineeringWarehousingSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Business users and applications access the data through:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BI dashboards.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>SQL queries.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reports.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Notebooks.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data science platforms.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Machine learning applications.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1177,39 +1177,39 @@ export default function DataEngineeringWarehousingSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A production warehouse also needs:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Metadata management.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data cataloging.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data quality monitoring.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Access control.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Audit logging.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data lineage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Backup and disaster recovery.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Cost monitoring.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Workload management.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These services are not optional extras in enterprise environments. They are important parts of operating a dependable analytical platform.</p>
@@ -1217,9 +1217,9 @@ export default function DataEngineeringWarehousingSections() {
       </section>
 
       {/* SECTION 5: 5. Enterprise Data Warehouse (EDW) */}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 5
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Enterprise Architecture</span>
@@ -1230,7 +1230,7 @@ export default function DataEngineeringWarehousingSections() {
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An Enterprise Data Warehouse is a centralized analytical repository that integrates information from across an organization.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>It provides a unified view of business information.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Imagine a large company with separate departments.</p>
@@ -1283,16 +1283,16 @@ export default function DataEngineeringWarehousingSections() {
             <span>Inventory, deliveries, logistics</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Each department may have its own applications and databases.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>An EDW integrates these datasets into a consistent enterprise analytical environment.</span>
           </div>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">unstop.com</span>
-            <a href="https://unstop.com/blog/characteristics-of-data-warehouse?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://unstop.com/blog/characteristics-of-data-warehouse?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -1306,7 +1306,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>1. Enterprise-wide integration</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Connects information from different business departments.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1314,7 +1314,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>2. Common data definitions</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Ensures consistency in important concepts.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, different departments should agree on what qualifies as a completed sale.</p>
@@ -1323,7 +1323,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>3. Historical storage</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Maintains historical information for long-term analysis.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1331,7 +1331,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>4. Data governance</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Manages ownership, security, definitions, quality, and accessibility.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1339,7 +1339,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>5. Analytical support</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Supports enterprise reporting, dashboards, forecasting, and advanced analytics.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1349,7 +1349,7 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose the sales department reports ₹10 crore in revenue, while finance reports ₹9.5 crore.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This discrepancy may arise because the departments use different definitions of revenue or different data sources.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>An EDW with governed business definitions can provide a consistent revenue calculation.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1363,27 +1363,27 @@ export default function DataEngineeringWarehousingSections() {
             <span>Benefits</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Centralized analytical information.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Consistent business metrics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Cross-department reporting.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Improved data governance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Better historical analysis.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reduced data silos.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1391,32 +1391,32 @@ export default function DataEngineeringWarehousingSections() {
             <span>Challenges</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Complex source integration.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data quality differences.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Large implementation effort.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Governance and ownership requirements.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Migration and maintenance costs.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 6: 6. Centralized and Distributed Warehouses */}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 6
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Centralized vs Distributed</span>
@@ -1432,12 +1432,12 @@ export default function DataEngineeringWarehousingSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A centralized warehouse maintains enterprise analytical information in one primary logical repository.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Different departments access governed data from the shared platform.</span>
           </div>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">igmguru.com</span>
-            <a href="https://www.igmguru.com/blog/informatica-interview-questions?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.igmguru.com/blog/informatica-interview-questions?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -1447,23 +1447,23 @@ export default function DataEngineeringWarehousingSections() {
             <span>Advantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Centralized governance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Consistent business definitions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Easier cross-department integration.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reduced duplication of analytical logic.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Centralized security management.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1471,19 +1471,19 @@ export default function DataEngineeringWarehousingSections() {
             <span>Disadvantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Can become a bottleneck if workloads are not managed.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Greater dependency on a shared platform.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Complex scaling and governance requirements.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A large number of teams may compete for shared resources.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1493,24 +1493,24 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A distributed warehouse architecture distributes data storage and processing across multiple nodes, clusters, regions, or independent analytical environments.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>North America analytical cluster.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Europe analytical cluster.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Asia-Pacific analytical cluster.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Different components process portions of the overall analytical workload.</span>
           </div>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">slideserve.com</span>
-            <a href="https://www.slideserve.com/olathe/tipe-tipe-solusi-data-warehouse?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.slideserve.com/olathe/tipe-tipe-solusi-data-warehouse?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -1520,23 +1520,23 @@ export default function DataEngineeringWarehousingSections() {
             <span>Advantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Horizontal scalability.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Parallel query processing.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Regional data locality.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Workload isolation.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Increased analytical capacity.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1544,23 +1544,23 @@ export default function DataEngineeringWarehousingSections() {
             <span>Disadvantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Distributed coordination complexity.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data consistency challenges.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>More complicated governance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Cross-region data movement costs.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Distributed query performance challenges.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1651,20 +1651,20 @@ export default function DataEngineeringWarehousingSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>Large-scale global analytics</span>
           </h3>
-          <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-950 text-xs sm:text-sm my-3">
-            <strong className="text-orange-900 font-bold block mb-1">Architecture Insight:</strong>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs sm:text-sm my-3">
+            <strong className="text-[#111111] font-bold block mb-1">Architecture Insight:</strong>
             Centralization and distribution are not mutually exclusive. A company can have one centrally governed enterprise warehouse that is physically distributed across many compute nodes.
           </div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 2 — OLAP and Multidimensional Analytical Systems
           </div>
         </div>
       </section>
 
       {/* SECTION 7: 7. OLAP Architecture */}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 7
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · OLAP Systems</span>
@@ -1674,63 +1674,63 @@ export default function DataEngineeringWarehousingSections() {
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>OLAP stands for Online Analytical Processing.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It refers to technologies and techniques designed to analyze large amounts of business data from multiple perspectives.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">OLAP enables users to explore:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue by year.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue by country.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sales by product.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer growth by month.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Profit by region.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inventory by category.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Unlike operational queries, OLAP workloads often involve complex aggregations across multiple dimensions.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example: Business sales cube</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Imagine that a company wants to analyze sales using three dimensions:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Time.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Product.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Geography.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>It can represent the data as a multidimensional cube.</span>
           </div>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">linkedin.com</span>
-            <a href="https://www.linkedin.com/pulse/olap-cubes-columnar-databases-vincent-rainardi-dtcde?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.linkedin.com/pulse/olap-cubes-columnar-databases-vincent-rainardi-dtcde?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A particular cell represents a business measure for a combination of dimension values.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
@@ -1744,7 +1744,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>1. Data Sources</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Operational databases, ERP, CRM, APIs, and other systems.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1752,7 +1752,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>2. Data Integration</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Extracts, cleans, and transforms information.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1760,7 +1760,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>3. Data Warehouse</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Stores integrated analytical data.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1768,7 +1768,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>4. OLAP Engine</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Processes multidimensional queries and analytical operations.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1781,7 +1781,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>OLAP operations</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>These are particularly important for understanding analytical systems.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1789,7 +1789,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>A. Roll-Up</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Aggregates data from a lower level to a higher level.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -1808,7 +1808,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>B. Drill-Down</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Moves from summarized information to more detailed information.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -1818,12 +1818,12 @@ export default function DataEngineeringWarehousingSections() {
             <span>C. Slice</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Selects one specific value from a dimension.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Show sales only for 2026.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -1836,12 +1836,12 @@ export default function DataEngineeringWarehousingSections() {
             <span>D. Dice</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Selects a subset using conditions across multiple dimensions.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Show laptop sales in India during October 2026.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -1854,16 +1854,16 @@ export default function DataEngineeringWarehousingSections() {
             <span>E. Pivot</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Rotates dimensions to view data from a different analytical perspective.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Initially, the report displays revenue by country.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>After pivoting, countries become columns and product categories become rows.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1923,7 +1923,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>Types of OLAP architecture</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>There are three important traditional OLAP approaches.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1938,19 +1938,19 @@ export default function DataEngineeringWarehousingSections() {
             <span>Advantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Works with large relational datasets.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Uses SQL.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Supports detailed data.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Can leverage relational warehouse infrastructure.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1958,15 +1958,15 @@ export default function DataEngineeringWarehousingSections() {
             <span>Disadvantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Complex queries may require many joins and aggregations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Performance depends on warehouse optimization.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Some multidimensional operations require additional query processing.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1975,21 +1975,21 @@ export default function DataEngineeringWarehousingSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">MOLAP stores or precomputes multidimensional analytical structures, commonly called cubes.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>These structures can contain pre-aggregated values.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A sales cube organizes revenue by:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Year.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Country.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Product category.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1997,15 +1997,15 @@ export default function DataEngineeringWarehousingSections() {
             <span>Advantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fast access to precomputed aggregates.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Convenient multidimensional analysis.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Useful for highly repetitive analytical queries.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2013,19 +2013,19 @@ export default function DataEngineeringWarehousingSections() {
             <span>Disadvantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Cube processing and refresh requirements.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Additional storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>More complexity when dimensions change frequently.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Possible scalability limitations for very high-cardinality data.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2033,17 +2033,17 @@ export default function DataEngineeringWarehousingSections() {
             <span>C. HOLAP — Hybrid OLAP</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>HOLAP combines ROLAP and MOLAP approaches.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Summarized information can be maintained in multidimensional structures, while detailed information remains in relational storage.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Monthly revenue is precomputed in a cube.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Individual transaction details remain in the relational warehouse.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2151,9 +2151,9 @@ export default function DataEngineeringWarehousingSections() {
       </section>
 
       {/* SECTION 8: 8. Multidimensional Data Modeling */}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 8
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Multidimensional Modeling</span>
@@ -2164,7 +2164,7 @@ export default function DataEngineeringWarehousingSections() {
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Multidimensional data modeling organizes information so that business users can analyze measures across different dimensions.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>It is a core concept in OLAP and dimensional warehouse design.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2172,32 +2172,32 @@ export default function DataEngineeringWarehousingSections() {
             <span>Measures</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Measures are numerical business values that can be analyzed.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Examples:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Profit.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Quantity sold.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Discount.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Cost.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Number of transactions.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2205,32 +2205,32 @@ export default function DataEngineeringWarehousingSections() {
             <span>Dimensions</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dimensions provide context for analyzing measures.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Examples:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Time.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Product.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Location.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sales channel.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Promotion.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2238,7 +2238,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>Example</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A retail business wants to measure sales revenue.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Its multidimensional model may contain:</p>
@@ -2302,31 +2302,31 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">DIM_TIME | | DIM_PRODUCT -- FACT_SALES -- DIM_LOCATION | | DIM_CUSTOMER | | DIM_CHANNEL</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Important concept: Additive measures</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Measures should be selected according to their aggregation behavior.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Additive: Can be summed across all relevant dimensions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Example: Sales amount.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Semi-additive: Can be summed across some dimensions but not others.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Example: Account balance across accounts, but generally not across time.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Non-additive: Cannot meaningfully be summed.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Example: Percentage margin and ratios.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2336,28 +2336,28 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It enables users to ask business questions without needing to understand the full operational database structure.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue by month and country.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Profit by brand and sales channel.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer acquisition by campaign and quarter.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inventory by warehouse and product.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 9: 9. Fact and Dimension Tables */}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 9
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Fact & Dimension Design</span>
@@ -2367,7 +2367,7 @@ export default function DataEngineeringWarehousingSections() {
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fact and dimension tables are the central structures of dimensional warehouses.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Module 4 introduced these concepts. Here we apply them specifically to analytical warehouse architecture.</p>
@@ -2376,7 +2376,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>Fact table</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A fact table stores business events and measurable values.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -2637,11 +2637,11 @@ export default function DataEngineeringWarehousingSections() {
             <span>1. Transaction Fact Table</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Stores individual business events.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Example: Every product purchased.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2649,11 +2649,11 @@ export default function DataEngineeringWarehousingSections() {
             <span>2. Periodic Snapshot Fact Table</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Stores measurements at predefined intervals.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Example: Daily inventory balances.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2661,11 +2661,11 @@ export default function DataEngineeringWarehousingSections() {
             <span>3. Accumulating Snapshot Fact Table</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Tracks a business process as it moves through predefined milestones.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Example: An order lifecycle from order creation through shipment and delivery.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2673,11 +2673,11 @@ export default function DataEngineeringWarehousingSections() {
             <span>4. Factless Fact Table</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Stores event occurrences or relationships without numerical measures.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Example: Records that a student attended a class.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2685,24 +2685,24 @@ export default function DataEngineeringWarehousingSections() {
             <span>Grain and granularity</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The grain defines the exact meaning of one fact-table row.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>One row per order.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>One row per product within an order.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>One row per customer per day.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Granularity describes the level of detail represented in the data.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A warehouse must define these carefully because mixing different grains can produce misleading aggregations.</p>
@@ -2720,9 +2720,9 @@ export default function DataEngineeringWarehousingSections() {
       </section>
 
       {/* SECTION 10: 10. Star and Snowflake Schemas */}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Dimensional Schemas</span>
@@ -2732,7 +2732,7 @@ export default function DataEngineeringWarehousingSections() {
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Both are dimensional warehouse designs.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2742,7 +2742,7 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A star schema has a central fact table connected directly to denormalized dimension tables.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">keboola.com</span>
-            <a href="https://www.keboola.com/blog/star-schema-vs-snowflake-schema?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.keboola.com/blog/star-schema-vs-snowflake-schema?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -2754,19 +2754,19 @@ export default function DataEngineeringWarehousingSections() {
             <span>Advantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Simple structure.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fewer joins.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Easy for BI tools.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Straightforward analytical queries.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2778,7 +2778,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>B. Snowflake Schema</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A snowflake schema further normalizes dimensions into related tables.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -2788,19 +2788,19 @@ export default function DataEngineeringWarehousingSections() {
             <span>Advantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reduces repeated descriptive information.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Handles complex dimension hierarchies.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Supports reusable reference data.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Makes some centralized dimension maintenance easier.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2808,15 +2808,15 @@ export default function DataEngineeringWarehousingSections() {
             <span>Disadvantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>More tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Additional joins.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Greater query complexity.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2912,7 +2912,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>Which should you use?</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A star schema is usually a strong starting point for business-facing analytics.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A snowflake schema is useful when dimension hierarchies and reuse requirements justify additional normalization.</p>
@@ -2920,9 +2920,9 @@ export default function DataEngineeringWarehousingSections() {
       </section>
 
       {/* SECTION 11: 11. Data Marts */}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Data Marts</span>
@@ -2939,28 +2939,28 @@ export default function DataEngineeringWarehousingSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A large company may maintain:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sales Data Mart.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Finance Data Mart.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Marketing Data Mart.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>HR Data Mart.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inventory Data Mart.</span>
           </div>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">astera.com</span>
-            <a href="https://www.astera.com/type/blog/data-warehouse-definition?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.astera.com/type/blog/data-warehouse-definition?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -2974,13 +2974,13 @@ export default function DataEngineeringWarehousingSections() {
             <span>A. Dependent Data Mart</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Created using information from an enterprise data warehouse.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Enterprise Data Warehouse | ------------- | | | Sales Finance HR Mart Mart Mart</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The departmental data marts use centralized enterprise data.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2991,7 +2991,7 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Sales Database ---&gt; Sales Data Mart Finance Database -&gt; Finance Data Mart</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This can provide quicker departmental delivery but may lead to inconsistent definitions.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3093,40 +3093,40 @@ export default function DataEngineeringWarehousingSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A marketing team needs:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Campaign impressions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Clicks.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Advertising expenditure.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Leads.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Conversions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer acquisition cost.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>It can work with a marketing data mart instead of querying every enterprise table.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 12: 12. Enterprise Reporting Architectures */}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · BI & Reporting</span>
@@ -3143,7 +3143,7 @@ export default function DataEngineeringWarehousingSections() {
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">sliceofbi.com</span>
-            <a href="https://www.sliceofbi.com/2015/07/life-of-bi-business-intelligence.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.sliceofbi.com/2015/07/life-of-bi-business-intelligence.html?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3157,7 +3157,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>1. Data Integration Layer</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Collects information from multiple business systems.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3165,7 +3165,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>2. Enterprise Data Warehouse</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Stores integrated historical data.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3173,7 +3173,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>3. Reporting Data Marts</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Organize information for particular business domains.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3181,7 +3181,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>4. Semantic Layer</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Defines reusable measures and dimensions.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3189,7 +3189,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>5. BI Platform</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Provides dashboards, scheduled reports, and self-service analytics.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3197,7 +3197,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>6. Business Users</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Consume insights for decision-making.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3209,23 +3209,23 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Metric: Net Revenue Definition: Gross Sales - Discounts - Refunds</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A semantic layer should also define:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue currency.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Time-zone rules.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Treatment of canceled orders.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Refund accounting rules.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer identity definitions.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Without consistent definitions, two dashboards may report different numbers even when both query the same warehouse.</p>
@@ -3238,7 +3238,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>Microsoft Power BI</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Business intelligence dashboards and interactive reporting.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3246,7 +3246,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>Tableau</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Visual analytics and enterprise dashboards.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3254,7 +3254,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>Looker</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Governed data exploration and semantic modeling.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3262,7 +3262,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>Metabase</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Accessible SQL analytics and dashboard development.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3271,51 +3271,51 @@ export default function DataEngineeringWarehousingSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A production reporting architecture should support:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Scheduled data refresh.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Role-based access.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Row-level security where required.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Report versioning.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Metric consistency.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data lineage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data freshness indicators.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Auditability.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dashboard performance monitoring.</span>
           </div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 3 — Analytical Storage and Parallel Processing
           </div>
         </div>
       </section>
 
       {/* SECTION 13: 13. Columnar Storage */}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Columnar Processing</span>
@@ -3325,13 +3325,13 @@ export default function DataEngineeringWarehousingSections() {
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Columnar storage organizes data by columns rather than storing complete records together.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It is especially valuable for analytical workloads because most reports need only a subset of all available columns.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40satyamsahu_87283/how-sql-queries-run-inside-a-data-warehouse-00da04a3f890?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40satyamsahu_87283/how-sql-queries-run-inside-a-data-warehouse-00da04a3f890?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3437,7 +3437,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>1. Column pruning</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reads only the columns required by the query.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3445,7 +3445,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>2. Compression</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Similar values stored together can often be compressed effectively.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3453,7 +3453,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>3. Vectorized processing</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Processes batches of values rather than individual records.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3461,7 +3461,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>4. Predicate evaluation</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Can skip irrelevant storage regions using metadata and statistics.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3469,7 +3469,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>5. Analytical aggregation</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Supports efficient scans and aggregations over large datasets.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3482,7 +3482,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>India India India India India USA USA USA USA</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Repeated values provide opportunities for dictionary and other compression techniques.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Similarly, a date column ordered by date can be represented efficiently with suitable encodings.</p>
@@ -3491,19 +3491,19 @@ export default function DataEngineeringWarehousingSections() {
             <span>Columnar storage limitations</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Single-record modifications may be less efficient.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reconstructing complete records can require multiple column reads.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Small random lookup workloads may need different storage strategies.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compression and background maintenance have computational costs.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -3515,9 +3515,9 @@ export default function DataEngineeringWarehousingSections() {
       </section>
 
       {/* SECTION 14: 14. Massively Parallel Processing (MPP) */}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · MPP Architecture</span>
@@ -3527,12 +3527,12 @@ export default function DataEngineeringWarehousingSections() {
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>MPP stands for Massively Parallel Processing.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It is an architecture in which a large analytical workload is divided across multiple processing nodes that execute operations simultaneously.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>MPP is particularly useful when analyzing very large datasets.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3541,17 +3541,17 @@ export default function DataEngineeringWarehousingSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Imagine a company has 10 billion sales records.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Running a complex aggregation on a single processor or server may take considerable time.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Instead, an MPP warehouse divides the data and query workload across multiple compute nodes.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Each node processes a portion of the data.</span>
           </div>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">synxdata.com</span>
-            <a href="https://www.synxdata.com/blog/ultimate-guide-to-enterprise-data-warehouse-modern-data-infrastructure-explained/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.synxdata.com/blog/ultimate-guide-to-enterprise-data-warehouse-modern-data-infrastructure-explained/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3563,31 +3563,31 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose the company wants to calculate total sales by country.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The system can:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Parse the SQL query.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Develop a distributed execution plan.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Divide the data across compute nodes.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Execute local scans and aggregations in parallel.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Exchange intermediate results where necessary.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Combine the partial results.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Return the final output.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3661,7 +3661,7 @@ export default function DataEngineeringWarehousingSections() {
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Total revenue: ₹420 crore</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This illustrates a distributed aggregation.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3673,7 +3673,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>1. Coordinator / Leader</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Coordinates queries and execution across nodes.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3681,7 +3681,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>2. Worker / Compute Node</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Processes the allocated portion of the data.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3689,7 +3689,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>3. Data Distribution</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Determines how records are distributed among processing nodes.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3697,7 +3697,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>4. Parallel Execution</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Allows multiple nodes to process different portions of the same query.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3710,7 +3710,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>6. Final Aggregation</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Combines partial outputs into a final result.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3718,11 +3718,11 @@ export default function DataEngineeringWarehousingSections() {
             <span>Data distribution strategies</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Hash distribution: Rows are distributed based on a hash of a selected key.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Even distribution: Rows are distributed evenly without using a specific business key.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Replicated or all distribution: Smaller tables are copied to multiple nodes to reduce data movement during joins.</p>
@@ -3731,7 +3731,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>Data skew</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data skew occurs when records are not evenly distributed across processing nodes.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -3776,11 +3776,11 @@ export default function DataEngineeringWarehousingSections() {
             <span>8 million</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Node 3 has considerably more data.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Even if the other nodes finish quickly, the entire query may need to wait for Node 3.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Ways to reduce skew:</p>
@@ -3790,19 +3790,19 @@ export default function DataEngineeringWarehousingSections() {
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Avoid highly skewed join keys.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Understand data cardinality.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Pre-aggregate when appropriate.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Choose suitable join strategies.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3810,23 +3810,23 @@ export default function DataEngineeringWarehousingSections() {
             <span>MPP advantages</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>High analytical throughput.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Horizontal processing capacity.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Large dataset support.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Parallel scans and aggregations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Distributed computation.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3834,40 +3834,40 @@ export default function DataEngineeringWarehousingSections() {
             <span>MPP challenges</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Network communication overhead.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data skew.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Distributed join complexity.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Worker coordination.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Resource contention.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Intermediate data movement.</span>
           </div>
-          <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-950 text-xs sm:text-sm my-3">
-            <strong className="text-orange-900 font-bold block mb-1">Architecture Insight:</strong>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs sm:text-sm my-3">
+            <strong className="text-[#111111] font-bold block mb-1">Architecture Insight:</strong>
             More processing nodes do not always mean proportionally faster queries. Coordination, network transfer, data distribution, and the query's parallelizable portion limit scaling.
           </div>
         </div>
       </section>
 
       {/* SECTION 15: 15. Data Warehouse Partitioning */}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Partitioning Strategies</span>
@@ -3878,7 +3878,7 @@ export default function DataEngineeringWarehousingSections() {
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Partitioning divides a large logical table into smaller storage segments based on a predefined key.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>It helps analytical engines skip irrelevant portions of large datasets.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3889,7 +3889,7 @@ export default function DataEngineeringWarehousingSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Instead of treating the table as one undivided storage object, we can partition it by year or date.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/data-and-beyond/the-data-warehouse-engineers-playbook-931c262ebf19?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/data-and-beyond/the-data-warehouse-engineers-playbook-931c262ebf19?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3903,20 +3903,20 @@ export default function DataEngineeringWarehousingSections() {
             <span>1. Range Partitioning</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Divides data using ranges.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>2024 sales.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>2025 sales.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>2026 sales.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3924,24 +3924,24 @@ export default function DataEngineeringWarehousingSections() {
             <span>2. List Partitioning</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Divides data using selected categorical values.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>India.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>USA.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>UK.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Germany.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3949,11 +3949,11 @@ export default function DataEngineeringWarehousingSections() {
             <span>3. Hash Partitioning</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Distributes data using a hash function.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Useful when reasonably even distribution across partitions is required.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3969,7 +3969,7 @@ export default function DataEngineeringWarehousingSections() {
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">If the table is partitioned by month, the engine may scan only the January 2026 partition.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This can reduce data scanned and improve query efficiency.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">BigQuery documents partition pruning as a method for reducing query processing and associated query costs.</p>
@@ -3989,28 +3989,28 @@ export default function DataEngineeringWarehousingSections() {
             <span>Partitioning best practices</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Choose a partition key used frequently in filters.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Avoid creating excessive tiny partitions.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider the volume of data per partition.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Avoid partition keys with unsuitable cardinality.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use partition pruning in analytical queries.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Plan for late-arriving historical records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Define retention and archival requirements.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4018,11 +4018,11 @@ export default function DataEngineeringWarehousingSections() {
             <span>Partitioning vs sharding</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Partitioning divides a logical table into storage segments.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sharding distributes data across independent database nodes.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A warehouse may partition data internally and distribute those partitions across multiple compute resources.</p>
@@ -4030,9 +4030,9 @@ export default function DataEngineeringWarehousingSections() {
       </section>
 
       {/* SECTION 16: 16. Clustering and Sorting */}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Clustering & Sorting</span>
@@ -4048,7 +4048,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>A. Sorting</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sorting arranges records by one or more columns.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
@@ -4059,28 +4059,28 @@ export default function DataEngineeringWarehousingSections() {
             <span>B. Clustering</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Clustering places related records close together based on selected columns.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, customer records can be clustered by:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer ID.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Region.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Product category.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Event date.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This can improve selective analytical queries.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4093,7 +4093,7 @@ export default function DataEngineeringWarehousingSections() {
             <span>Snowflake Documentation+1</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BigQuery: Uses clustered columns to organize storage blocks, enabling block pruning.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4217,7 +4217,7 @@ export default function DataEngineeringWarehousingSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider a large sales table.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Partition it by month and cluster it by customer ID.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Then this query can benefit from both:</p>
@@ -4247,9 +4247,9 @@ export default function DataEngineeringWarehousingSections() {
       </section>
 
       {/* SECTION 17: 17. Materialized Views */}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Materialized Views</span>
@@ -4259,7 +4259,7 @@ export default function DataEngineeringWarehousingSections() {
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A materialized view is a database object that stores the precomputed results of a query.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Unlike an ordinary view, which generally represents a saved query definition, a materialized view persists query results for subsequent access.</p>
@@ -4275,12 +4275,12 @@ export default function DataEngineeringWarehousingSections() {
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">If the underlying fact table contains billions of records, recalculating the aggregation repeatedly can be expensive.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Instead, we can create a materialized view that stores precomputed daily revenue.</span>
           </div>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">blog.bytebytego.com</span>
-            <a href="https://blog.bytebytego.com/p/database-schema-design-simplified?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://blog.bytebytego.com/p/database-schema-design-simplified?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -4299,7 +4299,7 @@ REFRESH MATERIALIZED VIEW daily_sales_summary;`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The refresh behavior and support for incremental maintenance depend on the database.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4363,7 +4363,7 @@ REFRESH MATERIALIZED VIEW daily_sales_summary;`}</code>
             <span>1. Aggregate Materialized Views</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Precompute revenue, quantities, counts, and averages.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4371,7 +4371,7 @@ REFRESH MATERIALIZED VIEW daily_sales_summary;`}</code>
             <span>2. Join Materialized Views</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Precompute common combinations of related tables.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4379,7 +4379,7 @@ REFRESH MATERIALIZED VIEW daily_sales_summary;`}</code>
             <span>3. Dashboard Materialized Views</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Prepare frequently requested metrics for reporting.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4414,40 +4414,40 @@ REFRESH MATERIALIZED VIEW daily_sales_summary;`}</code>
             <span>Materialized view limitations</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Additional storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Refresh processing cost.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data freshness considerations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Restrictions on supported query patterns.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Maintenance of dependent materialized views.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Possible delays between source updates and refreshed results.</span>
           </div>
-          <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-950 text-xs sm:text-sm my-3">
-            <strong className="text-orange-900 font-bold block mb-1">Architecture Insight:</strong>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs sm:text-sm my-3">
+            <strong className="text-[#111111] font-bold block mb-1">Architecture Insight:</strong>
             A materialized view is not automatically faster or cheaper. The savings from repeated queries must justify its storage and refresh costs.
           </div>
         </div>
       </section>
 
       {/* SECTION 18: 18. Query Optimization for Analytical Workloads */}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Query Optimization</span>
@@ -4463,7 +4463,7 @@ REFRESH MATERIALIZED VIEW daily_sales_summary;`}</code>
             <span>A. Projection Optimization</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Read only the columns needed by the query.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Avoid:</p>
@@ -4475,7 +4475,7 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Columnar warehouses benefit particularly from column pruning.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4483,7 +4483,7 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>B. Predicate Pushdown</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Apply filters as close to the storage scan as possible.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -4498,7 +4498,7 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>C. Partition Pruning</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Filter by the partition key to avoid reading unrelated partitions.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4506,23 +4506,23 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>D. Join Optimization</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Join tables using suitable keys.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Avoid unnecessary many-to-many joins.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reduce input data where semantically valid.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Understand data distribution and skew.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Avoid joining massive datasets unnecessarily.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4535,11 +4535,11 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>F. Avoid SELECT DISTINCT Without Understanding the Cost</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>DISTINCT may require substantial sorting or hash-based deduplication.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use it only when duplicate elimination is required.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4552,40 +4552,40 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>H. Inspect Query Execution Plans</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Modern analytical warehouses expose query plans and profiles.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Investigate:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Bytes scanned.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Rows processed.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Network data exchange.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Join distribution.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Shuffle operations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Slot or compute utilization.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Spilling to disk.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Skewed execution stages.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Google's BigQuery query plan documentation specifically explains examining execution stages, data processing, and query bottlenecks.</p>
@@ -4602,7 +4602,7 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The application retrieves all data and performs filtering and aggregation itself.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Better:</p>
@@ -4616,9 +4616,9 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
       </section>
 
       {/* SECTION 19: 19. Warehouse Performance and Cost Optimization */}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Cost & Performance</span>
@@ -4630,35 +4630,35 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A data warehouse must not only return fast results. It must do so at a sustainable operating cost.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Cloud analytical systems can incur costs through:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compute usage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Query processing.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data transfer.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Background maintenance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Materialized view refresh.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Ingestion services.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Cross-region operations.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4666,24 +4666,24 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>A. Storage optimization</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use suitable file formats.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For large analytical datasets:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Parquet.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>ORC.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Apply appropriate compression and avoid unnecessary duplicated datasets.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Define retention policies for raw and processed data.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4691,27 +4691,27 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>B. Compute optimization</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Choose appropriate compute capacity.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Avoid oversized warehouses for small workloads.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Separate workloads where isolation is beneficial.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Schedule non-urgent large operations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Monitor concurrent queries.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use autoscaling or auto-suspend features where available.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4719,27 +4719,27 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>C. Query optimization</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reduce unnecessary bytes scanned.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use partition pruning.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use clustering where beneficial.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Avoid excessive JOIN operations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use precomputed aggregates.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inspect query execution profiles.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4747,7 +4747,7 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>D. Workload management</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Separate workloads based on their requirements.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -4829,31 +4829,31 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Track:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Daily and monthly compute expenditure.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Query-level cost where available.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Storage growth.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Expensive scheduled queries.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Idle compute time.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Unnecessary data replication.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data transfer costs.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4945,11 +4945,11 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>CPU for compression/decompression</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The correct target is not always the fastest possible query. It is the best balance between latency, throughput, reliability, freshness, and total cost.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 4 — Modern Cloud Data Warehouse Architectures
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is one of the most industry-relevant parts of Module 7.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Snowflake, BigQuery, Amazon Redshift, and ClickHouse all support analytical workloads, but they have different architectural approaches.</p>
@@ -4958,9 +4958,9 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
       </section>
 
       {/* SECTION 20: 20. Snowflake Architecture */}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 20
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Cloud DW: Snowflake</span>
@@ -4986,13 +4986,13 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">daisuke.masuda.tokyo</span>
-            <a href="https://daisuke.masuda.tokyo/article-2026-05-25-1132?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://daisuke.masuda.tokyo/article-2026-05-25-1132?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>There are three major layers.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5002,31 +5002,31 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Snowflake stores table data in cloud storage using an internally optimized compressed columnar format.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Important concepts:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Micro-partitions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Columnar storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compression.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Metadata.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Partition statistics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Automatic data organization.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A micro-partition is a contiguous storage unit.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Snowflake automatically creates micro-partitions when data is loaded and maintains metadata that can support pruning during queries.</p>
@@ -5039,22 +5039,22 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>B. Query Processing Layer</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snowflake uses virtual warehouses to provide compute resources.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A virtual warehouse is an independent compute cluster that processes SQL queries and other supported workloads.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Important concepts:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Virtual Warehouse: Compute cluster used for query execution.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Warehouse Scaling: Increasing or decreasing compute resources.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Multi-cluster Warehouses: Supporting additional compute clusters for concurrency where configured.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Workload Isolation: Different compute warehouses can execute workloads independently.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -5070,31 +5070,31 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This layer coordinates activities such as:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Authentication.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Access control.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Metadata management.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Query parsing.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Query optimization.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Infrastructure coordination.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Query dispatch.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5103,7 +5103,7 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Imagine a table containing 100 million sales records.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snowflake automatically organizes its data into micro-partitions.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Each micro-partition includes metadata that helps the query engine determine what data may be relevant to a query.</p>
@@ -5115,7 +5115,7 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">If metadata indicates that a micro-partition cannot contain qualifying dates, Snowflake can skip it.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is called micro-partition pruning.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5139,51 +5139,51 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>Important Snowflake features to study</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Virtual warehouses.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Micro-partitions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Automatic clustering.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Query profiles.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Time Travel.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Zero-copy cloning.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snowpipe.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snowpipe Streaming.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Materialized views.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Secure data sharing.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dynamic tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snowflake Horizon Catalog.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5191,36 +5191,36 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>When Snowflake is useful</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Enterprise analytical platforms.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Multi-team data warehouses.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Managed cloud data engineering.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Cross-department reporting.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Large-scale SQL analytics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Governed data collaboration.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 21: 21. Google BigQuery Architecture */}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Cloud DW: BigQuery</span>
@@ -5234,11 +5234,11 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>Google BigQuery</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Managed analytical warehouse built around independently scalable storage and compute.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BigQuery is a fully managed analytical data warehouse on Google Cloud.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Its architecture separates data storage and computation, allowing the two layers to scale independently.</p>
@@ -5252,7 +5252,7 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">sqltechhead.github.io</span>
-            <a href="https://sqltechhead.github.io/posts/QueryProcessing/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://sqltechhead.github.io/posts/QueryProcessing/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -5262,28 +5262,28 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>A. Storage Layer</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BigQuery maintains managed analytical storage optimized for large-scale queries.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Important characteristics include:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Columnar data organization.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Managed storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compression.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Metadata and statistics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Integration with analytical table formats.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5291,32 +5291,32 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>B. Compute Layer</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BigQuery uses distributed compute resources to execute analytical SQL.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">When a query is executed:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The SQL query is parsed.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A query plan is generated.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Work is distributed across workers.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Workers process relevant data in parallel.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Intermediate results are exchanged as required.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Results are combined and returned.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">BigQuery's storage and compute layers communicate over Google's high-performance network infrastructure.</p>
@@ -5329,40 +5329,40 @@ SELECT order_date, revenue FROM fact_sales;`}</code>
             <span>C. Slots and reservations</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A slot is a unit of computational capacity used by BigQuery to execute query work.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BigQuery supports different capacity-management and pricing approaches.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Important concepts:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>On-demand query processing.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Capacity-based compute.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Slots.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reservations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Assignments.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Concurrency.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Workload management.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A company can manage compute capacity for different workloads based on its configuration and needs.</p>
@@ -5387,7 +5387,7 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BigQuery organizes data into storage blocks based on clustered columns.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Queries that filter or aggregate on suitable clustering columns can benefit from block pruning.</p>
@@ -5400,47 +5400,47 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>Important BigQuery features to study</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Datasets and tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Columnar storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Slots and reservations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Partitioning.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Clustering.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Materialized views.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Query execution plans.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BigQuery Storage API.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BigQuery Storage Write API.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>External and BigLake tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Cost and workload management.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5448,36 +5448,36 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>When BigQuery is useful</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Large-scale analytics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Serverless warehouse workloads.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Enterprise reporting.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Google Cloud data platforms.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data lake and warehouse integration.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Large SQL analytical workloads.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 22: 22. Amazon Redshift Architecture */}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Cloud DW: Redshift</span>
@@ -5491,7 +5491,7 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>Amazon Redshift</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>MPP-based analytical database designed for large-scale SQL analytics.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Amazon Redshift is a cloud data warehouse service on AWS designed for analytical workloads.</p>
@@ -5502,7 +5502,7 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">aws.amazon.com</span>
-            <a href="https://aws.amazon.com/blogs/big-data/automate-your-amazon-redshift-performance-tuning-with-automatic-table-optimization/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://aws.amazon.com/blogs/big-data/automate-your-amazon-redshift-performance-tuning-with-automatic-table-optimization/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -5513,27 +5513,27 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The leader node:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Receives client queries.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Parses SQL.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Develops execution plans.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Coordinates compute nodes.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Distributes work.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Combines intermediate results.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5541,7 +5541,7 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>B. Compute Nodes</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compute nodes execute distributed query operations using their CPU and memory resources.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">They process portions of the workload and send intermediate results back for final processing.</p>
@@ -5550,11 +5550,11 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>C. Node Slices</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Each compute node is divided into slices.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Slices process assigned data in parallel.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The Redshift architecture uses leader nodes, compute nodes, and slices to coordinate distributed processing.</p>
@@ -5568,7 +5568,7 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For RA3-based architectures, Redshift Managed Storage uses Amazon S3-backed storage and local SSD-based caching.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This supports independent scaling of compute and managed storage.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5580,7 +5580,7 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>E. Data Distribution Styles</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Redshift supports different data distribution strategies.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5588,7 +5588,7 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>KEY Distribution</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Rows are distributed according to a specified distribution key.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Useful when related tables commonly join on that key and distribution reduces network movement.</p>
@@ -5597,11 +5597,11 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>EVEN Distribution</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Rows are distributed relatively evenly across nodes.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Useful when no suitable distribution key is available.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5609,15 +5609,15 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>ALL Distribution</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A complete copy of a smaller table is distributed across the compute nodes.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Useful for certain relatively small dimension tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Redshift also provides automatic distribution optimization.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5636,11 +5636,11 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>F. Sort Keys</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Redshift uses sort keys to organize stored columnar data.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Appropriate sort keys can help skip blocks that do not match query filters.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5648,11 +5648,11 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>Common considerations:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Date-range filtering.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Frequently used JOIN columns.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5660,7 +5660,7 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>Common sorting operations.</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data loading patterns.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Redshift also provides automatic table optimization to reduce the need for manually selecting distribution and sort keys in supported workloads.</p>
@@ -5673,55 +5673,55 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>Important Redshift features to study</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>MPP architecture.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Leader and compute nodes.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Node slices.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>RA3 architecture.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Redshift Managed Storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Distribution styles.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sort keys.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Automatic table optimization.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Materialized views.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Concurrency scaling.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Redshift Spectrum.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data sharing.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Query monitoring.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5729,32 +5729,32 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>When Redshift is useful</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>AWS-centered enterprise analytics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Large SQL data warehouses.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>MPP-based analytical processing.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Integrated AWS data platforms.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BI and reporting workloads.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 23: 23. ClickHouse Architecture */}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Analytical Engine: ClickHouse</span>
@@ -5768,37 +5768,37 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>ClickHouse</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>High-performance columnar database for real-time analytics and large-scale event data.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">ClickHouse is a column-oriented analytical DBMS designed for fast queries over large datasets.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It is commonly used for:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Application analytics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Observability.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Event analytics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Product analytics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Time-series analysis.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Log analytics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Real-time dashboards.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5807,7 +5807,7 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">clickhouse.com</span>
-            <a href="https://clickhouse.com/docs/academic_overview?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://clickhouse.com/docs/academic_overview?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -5827,33 +5827,33 @@ CREATE TABLE analytics.sales ( order_id INT64, customer_id INT64, order_date DAT
             <span>B. MergeTree Storage Engine</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>MergeTree is a major family of ClickHouse storage engines.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Important concepts:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Parts: Immutable data segments created during insertion.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Ordering Key: Defines how data is sorted within each part.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Primary Index: A sparse index used to identify relevant ranges.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Marks: Metadata used to locate data blocks.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Merges: Background operations that combine smaller parts into larger parts.</span>
           </div>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">jusdb.com</span>
-            <a href="https://www.jusdb.com/blog/clickhouse-explained-the-complete-guide-to-high-performance-analytics?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.jusdb.com/blog/clickhouse-explained-the-complete-guide-to-high-performance-analytics?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -5874,19 +5874,19 @@ This creates:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Monthly partitions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data ordered by event date and user ID.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>MergeTree storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A sparse primary index based on the ordering key.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5894,44 +5894,44 @@ This creates:`}</code>
             <span>D. Distributed ClickHouse</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>ClickHouse can distribute analytical queries across multiple servers.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A Distributed table provides access to local tables across a cluster and coordinates remote query execution and result merging.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">clickhouse.com</span>
-            <a href="https://clickhouse.com/docs/deployment-guides/parallel-replicas?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://clickhouse.com/docs/deployment-guides/parallel-replicas?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Important concepts:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Shards.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Replicas.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Distributed tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>ReplicatedMergeTree.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Query forwarding.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Parallel aggregation.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Intermediate result merging.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5939,51 +5939,51 @@ This creates:`}</code>
             <span>Important ClickHouse features to study</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>MergeTree family.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Columnar storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sparse primary indexes.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Partitioning.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data parts.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Background merges.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Vectorized execution.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Materialized views.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Replication.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Distributed tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Projections.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Query profiling.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5991,27 +5991,27 @@ This creates:`}</code>
             <span>When ClickHouse is useful</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>High-volume event analytics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Observability platforms.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Real-time product analytics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Application logs.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Large-scale time-series analytics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fast analytical dashboards.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6163,9 +6163,9 @@ This creates:`}</code>
       </section>
 
       {/* SECTION 24: Part 5 — Practical Capstone: Build an Enterprise Data Warehouse */}
-      <section id="section-24" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 24
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Capstone Architecture</span>
@@ -6185,7 +6185,7 @@ This creates:`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This project combines all the topics covered in Module 7 and challenges learners to design a production-style analytical warehouse.</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">evonence.com</span>
-            <a href="https://www.evonence.com/blog/google-bigquery-for-retail-turning-fragmented-data-into-real-time-advantage?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.evonence.com/blog/google-bigquery-for-retail-turning-fragmented-data-into-real-time-advantage?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -6197,23 +6197,23 @@ This creates:`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Imagine an e-commerce company operating in India, the USA, the UK, and Germany.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The organization processes:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>50 million customer records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>500 million order records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>2 billion order-item records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>100 million payment records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Billions of customer activity events.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The management team needs an enterprise analytical platform to monitor performance across all regions.</p>
@@ -6223,43 +6223,43 @@ This creates:`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The warehouse must support:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Total revenue by country.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Monthly and yearly sales analysis.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Best-performing product categories.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer retention analysis.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inventory performance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Payment and refund analysis.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Marketing campaign performance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Regional business comparisons.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Historical reporting.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Executive dashboards.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6272,39 +6272,39 @@ This creates:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Source databases.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>API ingestion.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>CDC pipelines.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Kafka event ingestion.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Cloud object storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data warehouse.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Transformation layer.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BI reporting layer.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Choose an architecture appropriate to the selected warehouse technology.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6321,23 +6321,23 @@ This creates:`}</code>
             <span>Operational source data</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customers.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Products.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Orders.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Payments.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inventory.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6345,19 +6345,19 @@ This creates:`}</code>
             <span>Analytical fact tables</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fact_Sales.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fact_Payments.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fact_Inventory.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fact_Web_Events.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6365,27 +6365,27 @@ This creates:`}</code>
             <span>Analytical dimension tables</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dim_Customer.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dim_Product.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dim_Date.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dim_Location.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dim_Channel.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dim_Campaign.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Define the grain, relationships, measures, and historical tracking requirements for every fact table.</p>
@@ -6394,12 +6394,12 @@ This creates:`}</code>
             <span>Step 3 — Implement a star schema</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build a sales reporting model.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">DIM_CUSTOMER | | DIM_PRODUCT ------ FACT_SALES ------ DIM_DATE | | DIM_LOCATION | | DIM_CHANNEL</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Implement primary and foreign keys where supported and appropriate.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6413,31 +6413,31 @@ Experiment with:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Columnar storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compression.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Partitioning.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Clustering or sorting.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data distribution.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Materialized views.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compare query performance before and after optimization.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6486,27 +6486,27 @@ Experiment with:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Daily sales.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Monthly revenue.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer lifetime value.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Product performance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Regional sales.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Evaluate refresh frequency, storage requirements, and query improvement.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6519,7 +6519,7 @@ Experiment with:`}</code>
             <span>Snowflake</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Micro-partitions and virtual warehouses.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6527,7 +6527,7 @@ Experiment with:`}</code>
             <span>BigQuery</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Storage-compute separation and slots.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6535,7 +6535,7 @@ Experiment with:`}</code>
             <span>Redshift</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>MPP, distribution styles, and sort keys.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6543,36 +6543,36 @@ Experiment with:`}</code>
             <span>ClickHouse</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>MergeTree and vectorized analytics.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Compare:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data loading performance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Query execution time.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Analytical concurrency.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Partitioning and clustering.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Storage consumption.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Operational complexity.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Cost.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Do not assume that performance observed on a small development dataset will predict performance at enterprise scale.</p>
@@ -6582,23 +6582,23 @@ Experiment with:`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Use Power BI, Tableau, Looker, or Metabase to create:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Executive revenue dashboard.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sales performance dashboard.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer analytics dashboard.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Product performance dashboard.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Regional operations dashboard.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Include governed metrics and ensure the reporting numbers match the underlying warehouse queries.</p>
@@ -6608,51 +6608,51 @@ Experiment with:`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The project should include:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Complete warehouse architecture diagram.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Source-to-warehouse data mapping.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Enterprise data model.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fact and dimension tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Star schema implementation.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Partitioning and clustering configuration.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Materialized views.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Optimized analytical SQL queries.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Warehouse performance benchmarks.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Platform comparison report.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BI dashboards.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Documentation explaining architecture and design decisions.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Final objective: Design and implement an enterprise-style analytical platform that can integrate data from multiple systems and support large-scale business reporting.</p>
@@ -6660,9 +6660,9 @@ Experiment with:`}</code>
       </section>
 
       {/* SECTION 25: Module 7 — Learning Outcomes */}
-      <section id="section-25" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-25" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 25
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Review · Learning Outcomes</span>
@@ -6678,19 +6678,19 @@ Experiment with:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Differentiate operational databases from analytical databases.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Design end-to-end data warehouse architectures.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Understand Enterprise Data Warehouse concepts.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Design centralized and distributed analytical platforms.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6699,31 +6699,31 @@ Experiment with:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Perform roll-up, drill-down, slice, dice, and pivot operations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Understand ROLAP, MOLAP, and HOLAP.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Design multidimensional fact and dimension models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build star and snowflake schemas.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Understand dependent, independent, and hybrid data marts.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Design enterprise reporting architectures and semantic layers.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Understand columnar storage and analytical query execution.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6732,11 +6732,11 @@ Experiment with:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Implement warehouse partitioning and partition pruning.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Understand clustering, sorting, and data organization.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6745,11 +6745,11 @@ Experiment with:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Optimize complex analytical queries.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Monitor warehouse performance and operating costs.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6758,7 +6758,7 @@ Experiment with:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Understand BigQuery's storage-compute separation and slots.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6767,20 +6767,20 @@ Experiment with:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Understand ClickHouse's MergeTree architecture and distributed processing.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Choose an appropriate warehouse architecture based on workload requirements.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 26: Recommended Practical Assignments (22 Tasks) */}
-      <section id="section-26" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-26" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 26
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Review · Practical Assignments</span>
@@ -6790,7 +6790,7 @@ Experiment with:`}</code>
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>No.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6810,7 +6810,7 @@ Experiment with:`}</code>
             <span>Warehouse Foundations</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Design an OLTP-to-OLAP architecture.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6822,7 +6822,7 @@ Experiment with:`}</code>
             <span>Warehouse Evolution</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compare traditional warehouses, cloud warehouses, and lakehouses.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6834,7 +6834,7 @@ Experiment with:`}</code>
             <span>EDW Architecture</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Design a centralized enterprise warehouse.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6846,7 +6846,7 @@ Experiment with:`}</code>
             <span>Distributed Warehouse</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Design a multi-region analytical architecture.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6858,7 +6858,7 @@ Experiment with:`}</code>
             <span>OLAP Operations</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Implement roll-up, drill-down, slice, dice, and pivot queries.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6870,7 +6870,7 @@ Experiment with:`}</code>
             <span>Multidimensional Modeling</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Design a multidimensional sales cube.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6882,7 +6882,7 @@ Experiment with:`}</code>
             <span>Fact and Dimensions</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build transaction, periodic snapshot, and accumulating snapshot fact tables.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6894,7 +6894,7 @@ Experiment with:`}</code>
             <span>Schema Design</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Implement star and snowflake schemas.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6906,7 +6906,7 @@ Experiment with:`}</code>
             <span>Data Marts</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Design separate sales, finance, and marketing data marts.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6931,7 +6931,7 @@ Experiment with:`}</code>
             <span>Columnar Storage</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compare row and columnar storage using analytical workloads.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6943,7 +6943,7 @@ Experiment with:`}</code>
             <span>MPP Architecture</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Simulate distributed query processing and data skew.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6955,7 +6955,7 @@ Experiment with:`}</code>
             <span>Partitioning</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Partition a large sales table and test partition pruning.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6967,7 +6967,7 @@ Experiment with:`}</code>
             <span>Clustering and Sorting</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compare query performance with different data organizations.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6979,7 +6979,7 @@ Experiment with:`}</code>
             <span>Materialized Views</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build precomputed analytical summaries.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6991,7 +6991,7 @@ Experiment with:`}</code>
             <span>Query Optimization</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Optimize analytical SQL and inspect query plans.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7003,7 +7003,7 @@ Experiment with:`}</code>
             <span>Snowflake</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Explore virtual warehouses and micro-partitions.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7015,7 +7015,7 @@ Experiment with:`}</code>
             <span>BigQuery</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Implement partitioning, clustering, and slot management.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7027,7 +7027,7 @@ Experiment with:`}</code>
             <span>Redshift</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Experiment with distribution styles and sort keys.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7039,7 +7039,7 @@ Experiment with:`}</code>
             <span>ClickHouse</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build analytical tables using MergeTree.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7051,7 +7051,7 @@ Experiment with:`}</code>
             <span>Cost Optimization</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compare storage, compute, and query expenditure.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7063,16 +7063,16 @@ Experiment with:`}</code>
             <span>Enterprise Capstone</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build an end-to-end analytical warehouse.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 27: Recommended Learning Resources & Standards */}
-      <section id="section-27" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-27" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 27
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Review · Learning Resources</span>
@@ -7163,9 +7163,9 @@ Experiment with:`}</code>
       </section>
 
       {/* SECTION 28: Data Engineering Curriculum Roadmap & Next Steps */}
-      <section id="section-28" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-28" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 28
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Roadmap · Curriculum Alignment</span>
@@ -7179,7 +7179,7 @@ Experiment with:`}</code>
             <span>Module 1 — Data Engineering Foundations</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data engineering concepts, ecosystems, and architecture.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7187,12 +7187,12 @@ Experiment with:`}</code>
             <span>Module 2 — Python Programming for Data Engineering</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Programming, data structures, automation, and data processing.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Module 3 — Advanced SQL and Relational Database Systems</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>SQL, relational models, joins, and database operations.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7200,17 +7200,17 @@ Experiment with:`}</code>
             <span>Module 4 — Data Modeling and Database Design</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Database schemas, normalization, dimensional models, and SCD.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Module 5 — Database Internals and Performance Engineering</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Storage engines, indexing, query execution, and transactions.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Module 6 — Data Formats, Serialization and Data Integration</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>JSON, Avro, Parquet, APIs, serialization, and data contracts.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7222,7 +7222,7 @@ Experiment with:`}</code>
             <span>Module 7 — Data Warehousing and Analytical Systems</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Enterprise warehouses, OLAP, MPP, columnar storage, and cloud analytical platforms.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Next: Module 8 — Data Ingestion and ETL/ELT Pipeline Engineering</p>
@@ -7234,35 +7234,35 @@ Experiment with:`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Keep all 20 topics in Module 7. This module should be one of the major technical components of the Data Engineering course.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Give particular depth to:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Enterprise Data Warehouse architecture.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>OLAP and multidimensional modeling.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Star and snowflake schemas.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Columnar storage and MPP.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Partitioning, clustering, and sorting.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Materialized views and analytical query optimization.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snowflake, BigQuery, Redshift, and ClickHouse internals.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Warehouse cost and performance engineering.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">One important curriculum decision: Do not teach Snowflake, BigQuery, Redshift, and ClickHouse only as four separate SQL tools. Teach their internal architecture, storage organization, compute execution, scalability, and cost trade-offs. That is what will help learners develop the skills needed to design real enterprise data platforms.</p>

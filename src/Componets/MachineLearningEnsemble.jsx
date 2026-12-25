@@ -245,12 +245,12 @@ export default function MachineLearningEnsemble() {
       {/* Top Module Navigation */}
       <ModuleNav track="machine-learning" currentModuleId="ensemble-learning" />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 w-full space-y-8">
         {/* Module Header Badge & Title */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles size={12} className="text-orange-600" />
+            <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <Sparkles size={12} className="text-[#C2410C]" />
               Machine Learning Track &bull; Module 09
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono text-emerald-700 font-bold">
@@ -271,7 +271,7 @@ export default function MachineLearningEnsemble() {
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-orange-600 text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555]"
               }`}
             >
@@ -283,13 +283,13 @@ export default function MachineLearningEnsemble() {
               onClick={() => setActiveTab("workbench")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-orange-600 text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555]"
               }`}
             >
               <Terminal size={16} />
               <span>Interactive Workbenches &amp; Assessment</span>
-              <span className="rounded-full bg-orange-200 text-orange-900 px-2 py-0.5 text-[10px] font-mono font-bold">
+              <span className="rounded-full bg-[#F4F4F5] text-[#111111] px-2 py-0.5 text-[10px] font-mono font-bold">
                 4 Live Labs
               </span>
             </button>
@@ -303,12 +303,12 @@ export default function MachineLearningEnsemble() {
         {activeTab === "workbench" && (
           <div className="space-y-8">
             {/* Workbench Navigation Pills */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/70 rounded-2xl w-fit">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/70 rounded-xl w-fit">
               <button
                 onClick={() => setActiveWorkbenchTab("bagging_boosting")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "bagging_boosting"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -320,7 +320,7 @@ export default function MachineLearningEnsemble() {
                 onClick={() => setActiveWorkbenchTab("rf_vs_et")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "rf_vs_et"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -332,7 +332,7 @@ export default function MachineLearningEnsemble() {
                 onClick={() => setActiveWorkbenchTab("modern_boosting")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "modern_boosting"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -344,7 +344,7 @@ export default function MachineLearningEnsemble() {
                 onClick={() => setActiveWorkbenchTab("quiz")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeWorkbenchTab === "quiz"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -355,10 +355,10 @@ export default function MachineLearningEnsemble() {
 
             {/* LAB 1: BAGGING VS BOOSTING SIMULATOR */}
             {activeWorkbenchTab === "bagging_boosting" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   <div>
-                    <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+                    <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
                       Interactive Workbench 01
                     </span>
                     <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-2">
@@ -374,7 +374,7 @@ export default function MachineLearningEnsemble() {
                       onClick={() => setEnsembleType("bagging")}
                       className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold cursor-pointer ${
                         ensembleType === "bagging"
-                          ? "bg-orange-600 text-white"
+                          ? "bg-[#111111] text-white"
                           : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555]"
                       }`}
                     >
@@ -384,7 +384,7 @@ export default function MachineLearningEnsemble() {
                       onClick={() => setEnsembleType("boosting")}
                       className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold cursor-pointer ${
                         ensembleType === "boosting"
-                          ? "bg-orange-600 text-white"
+                          ? "bg-[#111111] text-white"
                           : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555]"
                       }`}
                     >
@@ -393,10 +393,10 @@ export default function MachineLearningEnsemble() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div>
                     <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
-                      Number of Estimators (M): <span className="text-orange-700">{nEstimators}</span>
+                      Number of Estimators (M): <span className="text-[#C2410C]">{nEstimators}</span>
                     </label>
                     <input
                       type="range"
@@ -404,14 +404,14 @@ export default function MachineLearningEnsemble() {
                       max="20"
                       value={nEstimators}
                       onChange={(e) => setNEstimators(parseInt(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
                   {ensembleType === "boosting" && (
                     <div>
                       <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
-                        Learning Rate (&eta;): <span className="text-orange-700">{learningRate}</span>
+                        Learning Rate (&eta;): <span className="text-[#C2410C]">{learningRate}</span>
                       </label>
                       <input
                         type="range"
@@ -420,7 +420,7 @@ export default function MachineLearningEnsemble() {
                         step="0.02"
                         value={learningRate}
                         onChange={(e) => setLearningRate(parseFloat(e.target.value))}
-                        className="w-full accent-orange-600"
+                        className="w-full accent-[#111111]"
                       />
                     </div>
                   )}
@@ -428,17 +428,17 @@ export default function MachineLearningEnsemble() {
 
                 {ensembleType === "bagging" ? (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <span className="text-xs font-mono text-[#6B6B6B] uppercase">In-Sample Ratio</span>
                       <div className="text-2xl font-black font-mono text-[#111111] mt-1">63.2%</div>
                       <div className="text-[11px] text-[#6B6B6B] mt-1">Appears &ge;1 time per tree</div>
                     </div>
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <span className="text-xs font-mono text-[#6B6B6B] uppercase">Out-of-Bag (OOB)</span>
-                      <div className="text-2xl font-black font-mono text-orange-700 mt-1">36.8%</div>
+                      <div className="text-2xl font-black font-mono text-[#C2410C] mt-1">36.8%</div>
                       <div className="text-[11px] text-[#6B6B6B] mt-1">Free internal test set</div>
                     </div>
-                    <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                    <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
                       <span className="text-xs font-mono text-emerald-900 uppercase font-bold">Variance Reduction</span>
                       <div className="text-2xl font-black font-mono text-emerald-800 mt-1">{ensembleSimMetrics.varianceReduction}%</div>
                       <div className="text-[11px] text-emerald-700 mt-1">Via averaging M={nEstimators} models</div>
@@ -446,17 +446,17 @@ export default function MachineLearningEnsemble() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <span className="text-xs font-mono text-[#6B6B6B] uppercase">Boosting Rounds</span>
                       <div className="text-2xl font-black font-mono text-[#111111] mt-1">{nEstimators} Stages</div>
                       <div className="text-[11px] text-[#6B6B6B] mt-1">Additive tree updates</div>
                     </div>
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                       <span className="text-xs font-mono text-[#6B6B6B] uppercase">Residual Error Decay</span>
-                      <div className="text-2xl font-black font-mono text-orange-700 mt-1">{ensembleSimMetrics.residualDecay}%</div>
+                      <div className="text-2xl font-black font-mono text-[#C2410C] mt-1">{ensembleSimMetrics.residualDecay}%</div>
                       <div className="text-[11px] text-[#6B6B6B] mt-1">Remaining unexplained error</div>
                     </div>
-                    <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                    <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
                       <span className="text-xs font-mono text-emerald-900 uppercase font-bold">Bias Reduction</span>
                       <div className="text-2xl font-black font-mono text-emerald-800 mt-1">{ensembleSimMetrics.biasReduction}%</div>
                       <div className="text-[11px] text-emerald-700 mt-1">Sequential correction</div>
@@ -464,7 +464,7 @@ export default function MachineLearningEnsemble() {
                   </div>
                 )}
 
-                <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs font-mono text-[#111111]">
+                <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs font-mono text-[#111111]">
                   <strong>Mechanism:</strong> {ensembleSimMetrics.desc}
                 </div>
               </div>
@@ -472,9 +472,9 @@ export default function MachineLearningEnsemble() {
 
             {/* LAB 2: RANDOM FOREST VS EXTRA TREES */}
             {activeWorkbenchTab === "rf_vs_et" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+                  <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
                     Interactive Workbench 02
                   </span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-2">
@@ -485,10 +485,10 @@ export default function MachineLearningEnsemble() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div>
                     <label className="text-xs font-mono text-[#555555] font-bold block mb-1">
-                      Estimators (n_estimators): <span className="text-orange-700">{rfTrees}</span>
+                      Estimators (n_estimators): <span className="text-[#C2410C]">{rfTrees}</span>
                     </label>
                     <input
                       type="range"
@@ -497,7 +497,7 @@ export default function MachineLearningEnsemble() {
                       step="50"
                       value={rfTrees}
                       onChange={(e) => setRfTrees(parseInt(e.target.value))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
@@ -524,7 +524,7 @@ export default function MachineLearningEnsemble() {
                       onClick={() => setIsExtraTrees(!isExtraTrees)}
                       className={`w-full p-2 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
                         isExtraTrees
-                          ? "bg-orange-600 text-white"
+                          ? "bg-[#111111] text-white"
                           : "bg-white border border-[#D4D4D8] text-[#111111]"
                       }`}
                     >
@@ -534,25 +534,25 @@ export default function MachineLearningEnsemble() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-mono text-[#6B6B6B] uppercase">Features Evaluated / Split</span>
                     <div className="text-2xl font-black font-mono text-[#111111] mt-1">{rfMetrics.m} / {rfMetrics.totalP}</div>
                     <div className="text-[11px] text-[#6B6B6B] mt-1">m out of p features</div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-mono text-[#6B6B6B] uppercase">Tree Decorrelation Score</span>
-                    <div className="text-2xl font-black font-mono text-orange-700 mt-1">{rfMetrics.decorrelation}%</div>
+                    <div className="text-2xl font-black font-mono text-[#C2410C] mt-1">{rfMetrics.decorrelation}%</div>
                     <div className="text-[11px] text-[#6B6B6B] mt-1">Reduces ensemble variance</div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-mono text-[#6B6B6B] uppercase">Relative Training Speed</span>
                     <div className="text-2xl font-black font-mono text-[#111111] mt-1">{rfMetrics.trainingSpeed}</div>
                     <div className="text-[11px] text-[#6B6B6B] mt-1">Skipping threshold sorts</div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
                     <span className="text-xs font-mono text-emerald-900 uppercase font-bold">Estimated OOB Score</span>
                     <div className="text-2xl font-black font-mono text-emerald-800 mt-1">{rfMetrics.expectedOOB}%</div>
                     <div className="text-[11px] text-emerald-700 mt-1">Cross-validation proxy</div>
@@ -563,9 +563,9 @@ export default function MachineLearningEnsemble() {
 
             {/* LAB 3: MODERN GRADIENT BOOSTING COMPARATOR */}
             {activeWorkbenchTab === "modern_boosting" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
                 <div>
-                  <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+                  <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
                     Interactive Workbench 03
                   </span>
                   <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-2">
@@ -587,7 +587,7 @@ export default function MachineLearningEnsemble() {
                       onClick={() => setSelectedFramework(fw.id)}
                       className={`px-4 py-2 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
                         selectedFramework === fw.id
-                          ? "bg-[#111111] text-white shadow-xs"
+                          ? "bg-[#111111] text-white"
                           : "bg-[#F4F4F5] hover:bg-[#E5E5E5] text-[#555555]"
                       }`}
                     >
@@ -597,15 +597,15 @@ export default function MachineLearningEnsemble() {
                 </div>
 
                 {selectedFramework === "xgboost" && (
-                  <div className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                  <div className="p-6 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                     <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
-                      <h3 className="font-bold font-mono text-orange-700 uppercase">XGBoost Architecture</h3>
-                      <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-900 text-xs font-mono font-bold">Competitive Standard</span>
+                      <h3 className="font-bold font-mono text-[#C2410C] uppercase">XGBoost Architecture</h3>
+                      <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">Competitive Standard</span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-[#555555]">
                       <div>
                         <strong>Regularized Objective:</strong>
-                        <div className="p-2.5 bg-white rounded-xl border border-[#E5E5E5] font-mono text-xs text-orange-700 mt-1">
+                        <div className="p-2.5 bg-white rounded-xl border border-[#E5E5E5] font-mono text-xs text-[#C2410C] mt-1">
                           Obj = L + &gamma;T + (1/2)&lambda;Σwⱼ² + &alpha;Σ|wⱼ|
                         </div>
                         <p className="mt-1.5 text-[#555555]">Explicitly controls tree complexity: &gamma; penalizes leaf count, while &lambda; (L2) and &alpha; (L1) shrink leaf weights.</p>
@@ -622,9 +622,9 @@ export default function MachineLearningEnsemble() {
                 )}
 
                 {selectedFramework === "lightgbm" && (
-                  <div className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                  <div className="p-6 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                     <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
-                      <h3 className="font-bold font-mono text-orange-700 uppercase">LightGBM Architecture</h3>
+                      <h3 className="font-bold font-mono text-[#C2410C] uppercase">LightGBM Architecture</h3>
                       <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-mono font-bold">10x Speedup on Big Data</span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-[#555555]">
@@ -641,9 +641,9 @@ export default function MachineLearningEnsemble() {
                 )}
 
                 {selectedFramework === "catboost" && (
-                  <div className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                  <div className="p-6 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                     <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
-                      <h3 className="font-bold font-mono text-orange-700 uppercase">CatBoost Architecture</h3>
+                      <h3 className="font-bold font-mono text-[#C2410C] uppercase">CatBoost Architecture</h3>
                       <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#111111] text-xs font-mono font-bold">Zero-Preprocessing Categoricals</span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-[#555555]">
@@ -663,10 +663,10 @@ export default function MachineLearningEnsemble() {
 
             {/* LAB 4: KNOWLEDGE EXAM */}
             {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-8">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <div>
-                    <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono text-orange-700 font-bold uppercase tracking-wider">
+                    <span className="rounded-full bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-[11px] font-mono text-[#555555] font-bold uppercase tracking-wider">
                       Module Assessment
                     </span>
                     <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-2">
@@ -696,7 +696,7 @@ export default function MachineLearningEnsemble() {
                     return (
                       <div
                         key={q.id}
-                        className={`p-5 rounded-2xl border transition-all ${
+                        className={`p-5 rounded-xl border transition-all ${
                           quizSubmitted
                             ? isCorrect
                               ? "bg-emerald-50/50 border-emerald-200"
@@ -705,7 +705,7 @@ export default function MachineLearningEnsemble() {
                         }`}
                       >
                         <div className="flex items-start gap-3">
-                          <span className="font-mono text-xs font-bold text-orange-700 mt-0.5">
+                          <span className="font-mono text-xs font-bold text-[#C2410C] mt-0.5">
                             Q{q.id}.
                           </span>
                           <div className="flex-1">
@@ -734,7 +734,7 @@ export default function MachineLearningEnsemble() {
                             </div>
 
                             {quizSubmitted && (
-                              <div className="mt-3 p-3 rounded-xl bg-white/80 border border-[#E5E5E5] text-xs text-[#555555]">
+                              <div className="mt-3 p-3 rounded-xl bg-white border border-[#E5E5E5] text-xs text-[#555555]">
                                 <strong>Explanation:</strong> {q.explanation}
                               </div>
                             )}
@@ -748,7 +748,7 @@ export default function MachineLearningEnsemble() {
                 <div className="flex items-center gap-3 pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => setQuizSubmitted(true)}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs transition-colors"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer transition-colors"
                   >
                     Submit Assessment
                   </button>
@@ -769,7 +769,7 @@ export default function MachineLearningEnsemble() {
         )}
 
         {/* Bottom Nav: Previous Module / Next Step */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/machine-learning/decision-trees")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
@@ -780,7 +780,7 @@ export default function MachineLearningEnsemble() {
 
           <button
             onClick={() => navigate("/learning/machine-learning/svm")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-xs transition-colors"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white font-bold text-xs sm:text-sm cursor-pointer transition-colors"
           >
             <span>Next: Module 10 &mdash; Support Vector Machines (SVM)</span>
             <ArrowRight size={16} />

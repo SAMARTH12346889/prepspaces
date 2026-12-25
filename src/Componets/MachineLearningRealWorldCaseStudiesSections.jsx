@@ -46,16 +46,16 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
   return (
     <div className="space-y-8">
       {/* PART 1: REAL-WORLD ML WORKFLOW */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Target size={14} />
           <span>Part 1 &bull; Engineering Workflow</span>
         </div>
         <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
           1, 2 &amp; 3. Problem Formulation, Data Acquisition &amp; Quality Assessment
         </h2>
-        <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-xs sm:text-sm text-orange-950 flex items-start gap-3">
-          <Sparkles className="text-orange-600 shrink-0 mt-0.5" size={16} />
+        <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] flex items-start gap-3">
+          <Sparkles className="text-[#C2410C] shrink-0 mt-0.5" size={16} />
           <div>
             <strong>Core Principle:</strong> In industry, machine learning begins with a business decision, not an algorithm. Formulating the prediction unit, timestamp, and horizon precedes modeling. Data quality and leakage prevention dictate real-world success.
           </div>
@@ -144,8 +144,8 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
       </section>
 
       {/* SECTION 4, 5 & 6: BASELINES, BENCHMARKING & METRICS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Scale size={14} />
           <span>Sections 4, 5 &amp; 6 &bull; Baselines &amp; Metrics</span>
         </div>
@@ -160,19 +160,19 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
-              <div className="font-bold text-orange-700 text-xs uppercase">1. Constant Baseline</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">1. Constant Baseline</div>
               <p className="text-xs text-[#555555]">
                 Predicts majority class in classification or sample mean in regression. Reveals baseline difficulty caused by class imbalance or variance.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
-              <div className="font-bold text-orange-700 text-xs uppercase">2. Linear / Heuristic Baseline</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">2. Linear / Heuristic Baseline</div>
               <p className="text-xs text-[#555555]">
                 Logistic Regression, Ridge Regression, or existing manual business rules (e.g., &quot;Flag transaction if amount &gt; $5,000&quot;).
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
-              <div className="font-bold text-orange-700 text-xs uppercase">3. Temporal Naive Baseline</div>
+              <div className="font-bold text-[#C2410C] text-xs uppercase">3. Temporal Naive Baseline</div>
               <p className="text-xs text-[#555555]">
                 Predicts &ycirc;<sub>t+1</sub> = y<sub>t</sub> (yesterday&rsquo;s sales). Critical for proving whether time-series models genuinely extract signal beyond lag persistence.
               </p>
@@ -182,8 +182,8 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
       </section>
 
       {/* SECTION 7 & 8: EXPERIMENT TRACKING & REPRODUCIBILITY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <FolderGit2 size={14} />
           <span>Sections 7 &amp; 8 &bull; Rigor &amp; Reproducibility</span>
         </div>
@@ -219,8 +219,8 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
       </section>
 
       {/* PART 2: SIX REAL-WORLD INDUSTRY CASE STUDIES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Building2 size={14} />
           <span>Part 2 &bull; Industry Case Studies</span>
         </div>
@@ -230,8 +230,8 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
 
         <div className="space-y-6 text-xs sm:text-sm text-[#555555] leading-relaxed">
           {/* CASE 1: CREDIT RISK */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <div className="flex items-center gap-2 text-orange-700 font-bold text-sm">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <div className="flex items-center gap-2 text-[#C2410C] font-bold text-sm">
               <CreditCard size={16} />
               <span>Case Study 1: Banking &mdash; Credit Risk &amp; Default Prediction</span>
             </div>
@@ -248,8 +248,8 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
           </div>
 
           {/* CASE 2: FRAUD DETECTION */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <div className="flex items-center gap-2 text-orange-700 font-bold text-sm">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <div className="flex items-center gap-2 text-[#C2410C] font-bold text-sm">
               <ShieldAlert size={16} />
               <span>Case Study 2: Fintech &mdash; Real-Time Financial Fraud Detection</span>
             </div>
@@ -263,8 +263,8 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
           </div>
 
           {/* CASE 3: CUSTOMER CHURN */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <div className="flex items-center gap-2 text-orange-700 font-bold text-sm">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <div className="flex items-center gap-2 text-[#C2410C] font-bold text-sm">
               <UserX size={16} />
               <span>Case Study 3: SaaS &amp; Telecom &mdash; Customer Churn Prediction</span>
             </div>
@@ -278,8 +278,8 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
           </div>
 
           {/* CASE 4: RECOMMENDATION SYSTEMS */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <div className="flex items-center gap-2 text-orange-700 font-bold text-sm">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <div className="flex items-center gap-2 text-[#C2410C] font-bold text-sm">
               <ShoppingBag size={16} />
               <span>Case Study 4: E-Commerce &amp; Media &mdash; Personalized Recommendations</span>
             </div>
@@ -293,8 +293,8 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
           </div>
 
           {/* CASE 5: SALES FORECASTING */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <div className="flex items-center gap-2 text-orange-700 font-bold text-sm">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <div className="flex items-center gap-2 text-[#C2410C] font-bold text-sm">
               <LineChart size={16} />
               <span>Case Study 5: Retail Supply Chain &mdash; Demand &amp; Sales Forecasting</span>
             </div>
@@ -308,8 +308,8 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
           </div>
 
           {/* CASE 6: MEDICAL RISK */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <div className="flex items-center gap-2 text-orange-700 font-bold text-sm">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <div className="flex items-center gap-2 text-[#C2410C] font-bold text-sm">
               <Stethoscope size={16} />
               <span>Case Study 6: Healthcare &mdash; Clinical Risk &amp; Readmission Prediction</span>
             </div>
@@ -325,8 +325,8 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
       </section>
 
       {/* PART 3: RESPONSIBLE ML & DOCUMENTATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <BookOpen size={14} />
           <span>Part 3 &bull; Governance &amp; Artifacts</span>
         </div>
@@ -352,15 +352,15 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
           </div>
 
           <h3 className="text-base font-bold text-[#111111] pt-2">19. Architecture Scope: Machine Learning vs. AI Engineering M18&ndash;M20</h3>
-          <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-xs sm:text-sm text-[#111111] leading-relaxed">
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] leading-relaxed">
             <strong>Clear Curriculum Boundary:</strong> This Machine Learning course governs problem formulation, data preparation, feature engineering, modeling, evaluation, and explanation. Full production serving APIs (FastAPI/Docker), automated MLOps pipelines, Kubernetes cluster scalability, and real-time production drift monitoring are systematically taught in <strong>AI Engineering Modules 18&ndash;20</strong>, ensuring zero duplicated content.
           </div>
         </div>
       </section>
 
       {/* PART 4: CAPSTONE PROJECT & FINAL TRACK SYNTHESIS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-orange-600 uppercase">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C2410C] uppercase">
           <Microscope size={14} />
           <span>Part 4 &bull; Capstone &amp; Track Completion</span>
         </div>
@@ -382,49 +382,49 @@ export default function MachineLearningRealWorldCaseStudiesSections() {
               <tbody className="divide-y divide-[#E5E5E5] font-mono">
                 <tr>
                   <td className="p-3 font-semibold font-sans">Business Problem Formulation</td>
-                  <td className="p-3 font-bold text-orange-700">10%</td>
+                  <td className="p-3 font-bold text-[#C2410C]">10%</td>
                   <td className="p-3 font-sans">Rigorous mapping of business objectives to prediction target, timestamp, and decision actions.</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-semibold font-sans">Dataset Selection &amp; Quality Audit</td>
-                  <td className="p-3 font-bold text-orange-700">15%</td>
+                  <td className="p-3 font-bold text-[#C2410C]">15%</td>
                   <td className="p-3 font-sans">Data documentation, missing value strategy, outlier handling, and leakage verification.</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-semibold font-sans">Feature Engineering</td>
-                  <td className="p-3 font-bold text-orange-700">10%</td>
+                  <td className="p-3 font-bold text-[#C2410C]">10%</td>
                   <td className="p-3 font-sans">Domain-specific transformations (DTI, velocity, lags) constructed inside leak-free pipelines.</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-semibold font-sans">Baseline &amp; Candidate Models</td>
-                  <td className="p-3 font-bold text-orange-700">20%</td>
+                  <td className="p-3 font-bold text-[#C2410C]">20%</td>
                   <td className="p-3 font-sans">Transparent baseline comparison against at least 3 distinct tuned algorithms.</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-semibold font-sans">Experimental Evaluation &amp; Metrics</td>
-                  <td className="p-3 font-bold text-orange-700">15%</td>
+                  <td className="p-3 font-bold text-[#C2410C]">15%</td>
                   <td className="p-3 font-sans">Business-aligned metrics (PR-AUC, NDCG, cost matrix) with cross-validation.</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-semibold font-sans">Model Interpretation &amp; Error Analysis</td>
-                  <td className="p-3 font-bold text-orange-700">10%</td>
+                  <td className="p-3 font-bold text-[#C2410C]">10%</td>
                   <td className="p-3 font-sans">SHAP feature attributions and systematic confusion matrix slice debugging.</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-semibold font-sans">Responsible ML &amp; Governance</td>
-                  <td className="p-3 font-bold text-orange-700">10%</td>
+                  <td className="p-3 font-bold text-[#C2410C]">10%</td>
                   <td className="p-3 font-sans">Fairness audit across sensitive groups, data privacy check, and documented limitations.</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-semibold font-sans">Documentation &amp; Reproducibility</td>
-                  <td className="p-3 font-bold text-orange-700">10%</td>
+                  <td className="p-3 font-bold text-[#C2410C]">10%</td>
                   <td className="p-3 font-sans">Full 12-section project report, Model Card, dependency lockfiles, and seed configuration.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-xs sm:text-sm text-[#111111] leading-relaxed mt-4">
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs sm:text-sm text-[#111111] leading-relaxed mt-4">
             <strong>Grand Track Synthesis:</strong> Congratulations! You have mastered the entire 23-module Machine Learning Masterclass on PrepSpaces. From Python numerical foundations (NumPy, Pandas, EDA) through core linear and non-linear algorithms, evaluation pipelines, unsupervised clustering, dimensionality reduction, anomaly detection, recommender systems, time-series forecasting, Bayesian methods, statistical research theory, hyperparameter optimization &amp; XAI, to complete industry engineering case studies &mdash; you are equipped to plan, build, validate, and document world-class machine learning systems.
           </div>
         </div>

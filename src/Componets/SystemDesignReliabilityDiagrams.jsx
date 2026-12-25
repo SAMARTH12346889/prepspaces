@@ -84,10 +84,10 @@ export function CircuitBreakerDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Resilience Pattern Simulator
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -123,7 +123,7 @@ export function CircuitBreakerDiagram() {
         <div
           className={`p-4 rounded-xl border text-center transition ${
             state === "CLOSED"
-              ? "bg-emerald-50 border-emerald-400 ring-2 ring-emerald-500 shadow-xs"
+              ? "bg-emerald-50 border-emerald-400 ring-2 ring-emerald-500"
               : "bg-white border-[#E5E5E5] opacity-50"
           }`}
         >
@@ -140,7 +140,7 @@ export function CircuitBreakerDiagram() {
         <div
           className={`p-4 rounded-xl border text-center transition ${
             state === "OPEN"
-              ? "bg-red-50 border-red-400 ring-2 ring-red-500 shadow-xs"
+              ? "bg-red-50 border-red-400 ring-2 ring-red-500"
               : "bg-white border-[#E5E5E5] opacity-50"
           }`}
         >
@@ -157,7 +157,7 @@ export function CircuitBreakerDiagram() {
         <div
           className={`p-4 rounded-xl border text-center transition ${
             state === "HALF_OPEN"
-              ? "bg-amber-50 border-amber-400 ring-2 ring-amber-500 shadow-xs"
+              ? "bg-amber-50 border-amber-400 ring-2 ring-amber-500"
               : "bg-white border-[#E5E5E5] opacity-50"
           }`}
         >
@@ -290,10 +290,10 @@ export function DistributedTraceDiagram() {
   const totalDuration = 1950; // Total 1,950 ms
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             OpenTelemetry Distributed Trace
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -323,7 +323,7 @@ export function DistributedTraceDiagram() {
               onClick={() => setSelectedSpan(span.id)}
               className={`p-3 rounded-xl border transition cursor-pointer ${
                 isSelected
-                  ? "bg-white border-orange-400 ring-2 ring-orange-500 shadow-xs"
+                  ? "bg-white border-[#E5E5E5] ring-2 ring-[#111111]/15"
                   : "bg-white border-[#E5E5E5] hover:border-[#D4D4D8]"
               }`}
             >
@@ -424,10 +424,10 @@ export function ErrorBudgetDiagram() {
       : { label: "RED: Full Release Freeze (Reliability Work Only)", color: "text-red-700 bg-red-50 border-red-300" };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-orange-600 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C2410C] block">
             Google SRE Error Budget Engine
           </span>
           <h4 className="font-extrabold text-[#111111] text-sm">
@@ -444,7 +444,7 @@ export function ErrorBudgetDiagram() {
         <div className="space-y-1">
           <label className="text-xs font-bold text-[#555555] flex justify-between">
             <span>Availability Target (SLO)</span>
-            <span className="font-mono text-orange-600 font-bold">{targetAvailability}%</span>
+            <span className="font-mono text-[#C2410C] font-bold">{targetAvailability}%</span>
           </label>
           <select
             value={targetAvailability}
@@ -472,7 +472,7 @@ export function ErrorBudgetDiagram() {
             step="100000"
             value={totalMonthlyRequests}
             onChange={(e) => setTotalMonthlyRequests(Number(e.target.value))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
         </div>
 

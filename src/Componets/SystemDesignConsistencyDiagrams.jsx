@@ -73,10 +73,10 @@ export function ConsistencyHierarchyDiagram() {
   const current = models[selectedModel];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 1
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -91,7 +91,7 @@ export function ConsistencyHierarchyDiagram() {
               onClick={() => setSelectedModel(key)}
               className={`px-2.5 py-1 rounded-md transition cursor-pointer whitespace-nowrap ${
                 selectedModel === key
-                  ? "bg-white text-orange-600 shadow-xs font-bold"
+                  ? "bg-white text-[#C2410C] font-bold"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -104,14 +104,14 @@ export function ConsistencyHierarchyDiagram() {
       <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <span className="text-sm font-bold text-[#111111] flex items-center gap-1.5">
-            <Scale size={16} className="text-orange-600" />
+            <Scale size={16} className="text-[#C2410C]" />
             {current.name}
           </span>
           <div className="flex gap-2 text-xs font-mono">
             <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
               Latency: {current.latency}
             </span>
-            <span className="px-2 py-0.5 rounded bg-orange-100 text-orange-800">
+            <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">
               Availability: {current.availability}
             </span>
           </div>
@@ -153,10 +153,10 @@ export function QuorumIntersectionDiagram() {
   const isStrictQuorum = readR + writeW > rfN;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 2
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -174,7 +174,7 @@ export function QuorumIntersectionDiagram() {
         <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] text-xs">
           <div className="flex justify-between font-bold mb-1">
             <span>Replication Factor (N)</span>
-            <span className="text-orange-600 font-mono">{rfN} Replicas</span>
+            <span className="text-[#C2410C] font-mono">{rfN} Replicas</span>
           </div>
           <div className="flex gap-2">
             {[3, 5].map((val) => (
@@ -187,7 +187,7 @@ export function QuorumIntersectionDiagram() {
                   setReadR(Math.ceil(val / 2));
                 }}
                 className={`flex-1 py-1 rounded border text-xs font-bold cursor-pointer transition ${
-                  rfN === val ? "bg-orange-600 text-white border-orange-600" : "bg-white text-[#555555] border-[#E5E5E5]"
+                  rfN === val ? "bg-[#111111] text-white border-[#111111]" : "bg-white text-[#555555] border-[#E5E5E5]"
                 }`}
               >
                 N = {val}
@@ -199,7 +199,7 @@ export function QuorumIntersectionDiagram() {
         <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] text-xs">
           <div className="flex justify-between font-bold mb-1">
             <span>Write Quorum (W)</span>
-            <span className="text-orange-600 font-mono">{writeW} Nodes</span>
+            <span className="text-[#C2410C] font-mono">{writeW} Nodes</span>
           </div>
           <input
             type="range"
@@ -207,14 +207,14 @@ export function QuorumIntersectionDiagram() {
             max={rfN}
             value={writeW}
             onChange={(e) => setWriteW(Number(e.target.value))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
         </div>
 
         <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#faf8f4] text-xs">
           <div className="flex justify-between font-bold mb-1">
             <span>Read Quorum (R)</span>
-            <span className="text-orange-600 font-mono">{readR} Nodes</span>
+            <span className="text-[#C2410C] font-mono">{readR} Nodes</span>
           </div>
           <input
             type="range"
@@ -222,7 +222,7 @@ export function QuorumIntersectionDiagram() {
             max={rfN}
             value={readR}
             onChange={(e) => setReadR(Number(e.target.value))}
-            className="w-full accent-orange-600 cursor-pointer"
+            className="w-full accent-[#111111] cursor-pointer"
           />
         </div>
       </div>
@@ -296,10 +296,10 @@ export function ReadRepairLifecycleDiagram() {
   const [step, setStep] = useState(1);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 3
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -310,7 +310,7 @@ export function ReadRepairLifecycleDiagram() {
           <button
             type="button"
             onClick={() => setStep(step === 3 ? 1 : step + 1)}
-            className="px-3 py-1 bg-orange-600 text-white rounded-lg text-xs font-bold hover:bg-orange-700 transition cursor-pointer flex items-center gap-1.5"
+            className="px-3 py-1 bg-[#111111] text-white rounded-lg text-xs font-bold hover:bg-[#27272A] transition cursor-pointer flex items-center gap-1.5"
           >
             <span>Next Step ({step}/3)</span>
             <ArrowRight size={13} />
@@ -329,8 +329,8 @@ export function ReadRepairLifecycleDiagram() {
       <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs font-mono">
         {step === 1 && (
           <div className="space-y-3 font-sans">
-            <div className="p-3 rounded-lg border border-orange-200 bg-white">
-              <span className="font-bold text-orange-600 text-xs block mb-1">
+            <div className="p-3 rounded-lg border border-[#E5E5E5] bg-white">
+              <span className="font-bold text-[#C2410C] text-xs block mb-1">
                 Step 1: Quorum Write (\(W=2, N=3\))
               </span>
               <p className="text-xs text-[#555555]">
@@ -404,10 +404,10 @@ export function ConcurrentWritesCasDiagram() {
   const [policy, setPolicy] = useState("cas"); // "lww" | "cas"
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase text-orange-600 tracking-wider block">
+          <span className="text-[10px] font-mono font-bold uppercase text-[#C2410C] tracking-wider block">
             Interactive Architecture Diagram 4
           </span>
           <h4 className="text-sm font-bold text-[#111111]">
@@ -420,7 +420,7 @@ export function ConcurrentWritesCasDiagram() {
             onClick={() => setPolicy("lww")}
             className={`px-3 py-1 rounded-md transition cursor-pointer ${
               policy === "lww"
-                ? "bg-white text-orange-600 shadow-xs font-bold"
+                ? "bg-white text-[#C2410C] font-bold"
                 : "text-[#555555] hover:text-[#111111]"
             }`}
           >
@@ -431,7 +431,7 @@ export function ConcurrentWritesCasDiagram() {
             onClick={() => setPolicy("cas")}
             className={`px-3 py-1 rounded-md transition cursor-pointer ${
               policy === "cas"
-                ? "bg-white text-orange-600 shadow-xs font-bold"
+                ? "bg-white text-[#C2410C] font-bold"
                 : "text-[#555555] hover:text-[#111111]"
             }`}
           >

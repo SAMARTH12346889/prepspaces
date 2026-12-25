@@ -32,9 +32,9 @@ export default function MachineLearningTimeSeriesSections() {
   return (
     <div className="space-y-8">
       {/* SECTION 1: TIME SERIES FUNDAMENTALS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 01
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -48,43 +48,43 @@ export default function MachineLearningTimeSeriesSections() {
           A <strong>Time Series</strong> is an ordered sequence of observations recorded at successive, equally or unequally spaced intervals over time. In traditional machine learning, observations are assumed to be independent and identically distributed (i.i.d.). In time series, <strong>chronological ordering is paramount</strong>, and past values inherently dictate future trajectories.
         </p>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs sm:text-sm space-y-3">
-          <div className="text-orange-400 font-sans font-bold text-sm">Mathematical Formulation</div>
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs sm:text-sm space-y-3">
+          <div className="text-[#C2410C] font-sans font-bold text-sm">Mathematical Formulation</div>
           <div className="p-3 bg-[#262626] rounded-xl text-center text-white">
             Y = &lbrace; y<sub>1</sub>, y<sub>2</sub>, y<sub>3</sub>, &hellip;, y<sub>t</sub> &rbrace;
           </div>
           <p className="text-neutral-300 font-sans text-xs leading-relaxed">
             Where <em>y<sub>t</sub></em> is the observation recorded at timestamp <em>t</em>. A forecasting model estimates future values over a forecasting horizon <em>h</em>:
           </p>
-          <div className="p-2.5 bg-[#262626]/80 rounded-xl text-center text-orange-300 font-mono text-xs">
+          <div className="p-2.5 bg-[#262626]/80 rounded-xl text-center text-[#6B6B6B] font-mono text-xs">
             y&#770;<sub>t+1</sub>, y&#770;<sub>t+2</sub>, &hellip;, y&#770;<sub>t+h</sub> &emsp; (where h is the prediction horizon)
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Univariate</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Univariate</span>
             <h3 className="font-bold text-[#111111] text-sm">Single Metric Over Time</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Tracking a single variable: daily city temperature, server CPU utilization, or monthly company revenue: <em>Y<sub>t</sub> = f(t)</em>.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Multivariate</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Multivariate</span>
             <h3 className="font-bold text-[#111111] text-sm">Interdependent Features</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Predicting sales while modeling concurrent dynamic regressors: product pricing, advertising spend, promotions, and web traffic.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Regular Series</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Regular Series</span>
             <h3 className="font-bold text-[#111111] text-sm">Consistent Intervals</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Observations arrive at fixed time steps: every millisecond, every minute, hourly energy load, or monthly payroll.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Irregular Series</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Irregular Series</span>
             <h3 className="font-bold text-[#111111] text-sm">Event-Driven Timing</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Data occurs at random times: hospital emergency admissions, seismic vibrations, or credit card fraud events.
@@ -92,7 +92,7 @@ export default function MachineLearningTimeSeriesSections() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-amber-950 text-xs sm:text-sm space-y-1">
+        <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-amber-950 text-xs sm:text-sm space-y-1">
           <span className="font-bold flex items-center gap-1.5 text-amber-800">
             <AlertTriangle size={15} /> The Cardinal Law of Time Series Forecasting
           </span>
@@ -103,9 +103,9 @@ export default function MachineLearningTimeSeriesSections() {
       </section>
 
       {/* SECTION 2: TREND AND SEASONALITY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 02
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -120,9 +120,9 @@ export default function MachineLearningTimeSeriesSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <div className="flex items-center gap-2">
-              <TrendingUp className="text-orange-600" size={18} />
+              <TrendingUp className="text-[#C2410C]" size={18} />
               <h3 className="font-bold text-[#111111] text-sm">1. Trend (T<sub>t</sub>)</h3>
             </div>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -133,7 +133,7 @@ export default function MachineLearningTimeSeriesSections() {
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <div className="flex items-center gap-2">
               <Calendar className="text-[#111111]" size={18} />
               <h3 className="font-bold text-[#111111] text-sm">2. Seasonality (S<sub>t</sub>)</h3>
@@ -143,7 +143,7 @@ export default function MachineLearningTimeSeriesSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <div className="flex items-center gap-2">
               <Activity className="text-[#C2410C]" size={18} />
               <h3 className="font-bold text-[#111111] text-sm">3. Cyclical Patterns</h3>
@@ -153,7 +153,7 @@ export default function MachineLearningTimeSeriesSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <div className="flex items-center gap-2">
               <Zap className="text-amber-600" size={18} />
               <h3 className="font-bold text-[#111111] text-sm">4. Irregular Residual Noise (R<sub>t</sub>)</h3>
@@ -165,13 +165,13 @@ export default function MachineLearningTimeSeriesSections() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">Additive Model: Y<sub>t</sub> = T<sub>t</sub> + S<sub>t</sub> + R<sub>t</sub></span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Use when the seasonal oscillations remain roughly <strong>constant in absolute size</strong> as the baseline series trend grows over time.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">Multiplicative Model: Y<sub>t</sub> = T<sub>t</sub> &times; S<sub>t</sub> &times; R<sub>t</sub></span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Use when seasonal variations <strong>widen proportionally</strong> with the growth of the overall series (e.g. holiday peaks double as revenue doubles).
@@ -181,9 +181,9 @@ export default function MachineLearningTimeSeriesSections() {
       </section>
 
       {/* SECTION 3: TIME SERIES DECOMPOSITION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 03
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -198,7 +198,7 @@ export default function MachineLearningTimeSeriesSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <span className="text-xs font-mono font-bold text-[#555555] uppercase">Classical Decomposition</span>
             <h3 className="font-bold text-[#111111] text-sm">Moving Average Smoothing</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -212,13 +212,13 @@ export default function MachineLearningTimeSeriesSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-3">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">STL Decomposition (Cleveland et al.)</span>
+          <div className="p-5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-3">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">STL Decomposition (Cleveland et al.)</span>
             <h3 className="font-bold text-[#111111] text-sm">Loess Locally Weighted Regression</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Uses locally estimated scatterplot smoothing (Loess) to estimate changing trends and evolving seasonal patterns dynamically, with outlier-resistant weighting.
             </p>
-            <div className="p-3 bg-white rounded-xl border border-orange-200 font-mono text-xs text-[#111111]">
+            <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] font-mono text-xs text-[#111111]">
               STL(df["sales"], period=12, robust=True).fit()
             </div>
             <p className="text-xs text-emerald-800 font-bold">
@@ -229,9 +229,9 @@ export default function MachineLearningTimeSeriesSections() {
       </section>
 
       {/* SECTION 4: STATIONARITY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 04
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -246,18 +246,18 @@ export default function MachineLearningTimeSeriesSections() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
             <strong>1. Constant Mean:</strong> E[Y<sub>t</sub>] = &mu; for all timestamps <em>t</em> (no sustained upward/downward trend).
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
             <strong>2. Constant Variance:</strong> Var(Y<sub>t</sub>) = &sigma;&sup2; across all windows (homoscedasticity).
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
             <strong>3. Lagged Covariance:</strong> Cov(Y<sub>t</sub>, Y<sub>t-k</sub>) = &gamma;<sub>k</sub> depends only on lag <em>k</em>, not calendar time <em>t</em>.
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+        <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
           <table className="w-full text-xs text-left">
             <thead className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider">
               <tr>
@@ -282,7 +282,7 @@ export default function MachineLearningTimeSeriesSections() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-xs uppercase font-mono">First-Order Differencing</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Removes linear trends by subtracting consecutive observations:
@@ -292,7 +292,7 @@ export default function MachineLearningTimeSeriesSections() {
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-xs uppercase font-mono">Variance-Stabilizing Log Transform</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Stabilizes exponentially expanding variance over time:
@@ -305,9 +305,9 @@ export default function MachineLearningTimeSeriesSections() {
       </section>
 
       {/* SECTION 5 & 6 & 7: AUTOCORRELATION & PARTIAL AUTOCORRELATION (ACF & PACF) */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTIONS 05 &ndash; 07
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -322,7 +322,7 @@ export default function MachineLearningTimeSeriesSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">Autocorrelation Function (ACF) Formula</span>
             <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] font-mono text-xs text-[#111111]">
               &rho;<sub>k</sub> = Cov(Y<sub>t</sub>, Y<sub>t-k</sub>) / Var(Y<sub>t</sub>) &isin; [&minus;1.0, 1.0]
@@ -332,7 +332,7 @@ export default function MachineLearningTimeSeriesSections() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">Partial Autocorrelation Function (PACF)</span>
             <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] font-mono text-xs text-[#111111]">
               PACF(k) = Corr( Y<sub>t</sub>, Y<sub>t-k</sub> | Y<sub>t-1</sub>, &hellip;, Y<sub>t-k+1</sub> )
@@ -343,7 +343,7 @@ export default function MachineLearningTimeSeriesSections() {
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+        <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
           <table className="w-full text-xs text-left">
             <thead className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider">
               <tr>
@@ -356,11 +356,11 @@ export default function MachineLearningTimeSeriesSections() {
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">AutoRegressive AR(p)</td>
                 <td className="p-3">Geometric or sinusoidal gradual decay</td>
-                <td className="p-3 font-semibold text-orange-700">Cuts off abruptly after lag p</td>
+                <td className="p-3 font-semibold text-[#C2410C]">Cuts off abruptly after lag p</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">Moving Average MA(q)</td>
-                <td className="p-3 font-semibold text-orange-700">Cuts off abruptly after lag q</td>
+                <td className="p-3 font-semibold text-[#C2410C]">Cuts off abruptly after lag q</td>
                 <td className="p-3">Geometric or sinusoidal gradual decay</td>
               </tr>
               <tr>
@@ -374,9 +374,9 @@ export default function MachineLearningTimeSeriesSections() {
       </section>
 
       {/* SECTION 8 & 9: LAG FEATURES & ROLLING STATISTICS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTIONS 08 &amp; 09
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -390,7 +390,7 @@ export default function MachineLearningTimeSeriesSections() {
           Tabular machine learning algorithms (Random Forest, LightGBM, XGBoost) lack innate awareness of temporal sequencing. We must engineer chronological features representing historical context, recent volatility, and cyclical anchors.
         </p>
 
-        <pre className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
+        <pre className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
 {`# 1. Historical Lag Features (Prior Days / Weeks / Months)
 df['lag_1']  = df['sales'].shift(1)    # Yesterday's actual sales
 df['lag_7']  = df['sales'].shift(7)    # Same day last week (weekly seasonality)
@@ -410,7 +410,7 @@ df['month']       = df.index.month
 df['is_weekend']  = df.index.dayofweek.isin([5, 6]).astype(int)`}
         </pre>
 
-        <div className="p-4 rounded-2xl bg-red-50/70 border border-red-200 text-red-950 text-xs space-y-1">
+        <div className="p-4 rounded-xl bg-red-50/70 border border-red-200 text-red-950 text-xs space-y-1">
           <span className="font-bold flex items-center gap-1.5 text-red-800">
             <AlertTriangle size={15} /> Dangerous Mistake: Unshifted Rolling Windows
           </span>
@@ -421,9 +421,9 @@ df['is_weekend']  = df.index.dayofweek.isin([5, 6]).astype(int)`}
       </section>
 
       {/* SECTION 10 & 11: TIME-BASED & WALK-FORWARD VALIDATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTIONS 10 &amp; 11
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -438,7 +438,7 @@ df['is_weekend']  = df.index.dayofweek.isin([5, 6]).astype(int)`}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">TimeSeriesSplit (Expanding Window)</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Successive splits where the training set grows incrementally over time:
@@ -450,7 +450,7 @@ df['is_weekend']  = df.index.dayofweek.isin([5, 6]).astype(int)`}
             </ul>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">Walk-Forward Backtesting (Rolling Window)</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Maintains a fixed historical window (e.g. past 90 days), retraining or updating weights as time moves forward one step at a time:
@@ -463,9 +463,9 @@ df['is_weekend']  = df.index.dayofweek.isin([5, 6]).astype(int)`}
       </section>
 
       {/* SECTION 12 & 13: MOVING AVERAGES & EXPONENTIAL SMOOTHING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTIONS 12 &amp; 13
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -480,7 +480,7 @@ df['is_weekend']  = df.index.dayofweek.isin([5, 6]).astype(int)`}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="text-xs font-mono font-bold text-[#555555] uppercase">Simple Exp Smoothing (SES)</span>
             <h3 className="font-bold text-[#111111] text-sm">Level Only (&alpha;)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -491,7 +491,7 @@ df['is_weekend']  = df.index.dayofweek.isin([5, 6]).astype(int)`}
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="text-xs font-mono font-bold text-[#555555] uppercase">Holt's Linear Trend</span>
             <h3 className="font-bold text-[#111111] text-sm">Level (&alpha;) + Trend (&beta;)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -502,13 +502,13 @@ df['is_weekend']  = df.index.dayofweek.isin([5, 6]).astype(int)`}
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">Holt-Winters Triple Smoothing</span>
+          <div className="p-5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Holt-Winters Triple Smoothing</span>
             <h3 className="font-bold text-[#111111] text-sm">Level (&alpha;) + Trend (&beta;) + Season (&gamma;)</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Models recurring cycles with period <em>m</em> (e.g. 7 or 12) via additive or multiplicative factors.
             </p>
-            <div className="p-2 bg-white rounded-lg border border-orange-200 font-mono text-[11px] text-orange-950">
+            <div className="p-2 bg-white rounded-lg border border-[#E5E5E5] font-mono text-[11px] text-[#111111]">
               ExponentialSmoothing(..., trend="add", seasonal="add", seasonal_periods=12)
             </div>
           </div>
@@ -516,9 +516,9 @@ df['is_weekend']  = df.index.dayofweek.isin([5, 6]).astype(int)`}
       </section>
 
       {/* SECTION 14 & 15 & 16: ARIMA & SARIMA */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTIONS 14 &ndash; 16
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -532,8 +532,8 @@ df['is_weekend']  = df.index.dayofweek.isin([5, 6]).astype(int)`}
           The Box-Jenkins methodology unites autoregression (AR), moving average shocks (MA), and differencing (I) into a cohesive mathematical framework:
         </p>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs sm:text-sm space-y-3">
-          <div className="text-orange-400 font-sans font-bold text-sm">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs sm:text-sm space-y-3">
+          <div className="text-[#C2410C] font-sans font-bold text-sm">
             ARIMA(p, d, q) Structural Components
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
@@ -549,10 +549,10 @@ df['is_weekend']  = df.index.dayofweek.isin([5, 6]).astype(int)`}
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="font-bold text-[#111111] text-sm">SARIMA(p, d, q)(P, D, Q, m) Multi-Seasonal Extension</h3>
-            <span className="text-xs font-mono bg-orange-100 text-orange-800 px-2.5 py-0.5 rounded-full font-bold">
+            <span className="text-xs font-mono bg-[#F4F4F5] text-[#555555] px-2.5 py-0.5 rounded-full font-bold">
               Production Standard
             </span>
           </div>
@@ -571,9 +571,9 @@ forecast = fitted.forecast(steps=12)`}
       </section>
 
       {/* SECTION 17 & 18: REGRESSION & GRADIENT BOOSTING FORECASTING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTIONS 17 &amp; 18
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -588,24 +588,24 @@ forecast = fitted.forecast(steps=12)`}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">1. Recursive Forecasting</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">1. Recursive Forecasting</span>
             <h3 className="font-bold text-[#111111] text-sm">One-Step Loop</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Predicts <em>t+1</em>, feeds that prediction into lag features to predict <em>t+2</em>, and repeats. Compact, but forecast errors compound rapidly over long horizons.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">2. Direct Forecasting</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">2. Direct Forecasting</span>
             <h3 className="font-bold text-[#111111] text-sm">H Independent Models</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Trains a dedicated model for each horizon: Model 1 predicts <em>t+1</em>, Model 7 predicts <em>t+7</em>. Eliminates compounding error cascades at the expense of training <em>H</em> models.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">3. Multi-Output</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">3. Multi-Output</span>
             <h3 className="font-bold text-[#111111] text-sm">Simultaneous Vector</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               A single multi-target model predicts the entire horizon vector <em>[y&#770;<sub>t+1</sub>, &hellip;, y&#770;<sub>t+H</sub>]</em> concurrently, capturing cross-horizon correlations.
@@ -615,9 +615,9 @@ forecast = fitted.forecast(steps=12)`}
       </section>
 
       {/* SECTION 19: FORECAST EVALUATION METRICS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 19
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -627,7 +627,7 @@ forecast = fitted.forecast(steps=12)`}
         <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
           19. Forecast Evaluation Metrics: MAE, RMSE, MAPE, WAPE &amp; MASE
         </h2>
-        <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+        <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
           <table className="w-full text-xs text-left">
             <thead className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider">
               <tr>
@@ -653,7 +653,7 @@ forecast = fitted.forecast(steps=12)`}
                 <td className="p-3">Intuitive business percentage. <strong>Fatal flaw:</strong> Undefined when actual demand is 0.</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-orange-700">WAPE</td>
+                <td className="p-3 font-semibold text-[#C2410C]">WAPE</td>
                 <td className="p-3 font-mono">[ &Sigma; |y<sub>t</sub> &minus; y&#770;<sub>t</sub>| / &Sigma; y<sub>t</sub> ] &times; 100</td>
                 <td className="p-3 font-semibold text-[#111111]">Retail standard: Divides total error by total sales; handles zero sales days cleanly.</td>
               </tr>
@@ -668,9 +668,9 @@ forecast = fitted.forecast(steps=12)`}
       </section>
 
       {/* SECTION 20: CAPSTONE SALES FORECASTING PROJECT & BEST PRACTICES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 20
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -685,7 +685,7 @@ forecast = fitted.forecast(steps=12)`}
         </p>
 
         <div className="space-y-3">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
             <span className="font-bold text-[#111111] text-sm block">12-Step Production Forecasting Pipeline:</span>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 font-mono">
               <div className="p-2 bg-white rounded border border-[#E5E5E5]">1. Ingest Raw Transactions</div>
@@ -704,7 +704,7 @@ forecast = fitted.forecast(steps=12)`}
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
           <h3 className="font-bold text-[#111111] text-base">Key Engineering Takeaways &amp; Pitfalls to Avoid</h3>
           <ul className="text-xs sm:text-sm text-[#555555] space-y-2 list-disc list-inside leading-relaxed">
             <li><strong>Preserve Temporal Order:</strong> Never randomly partition data into train/test splits. Always validate using forward chronological splits or TimeSeriesSplit.</li>

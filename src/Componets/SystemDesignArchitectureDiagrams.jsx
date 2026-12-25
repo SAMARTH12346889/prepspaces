@@ -24,8 +24,8 @@ export function DeploymentVsCodeBoundariesDiagram() {
       internalStructure: "Strict internal domain boundaries with explicit public APIs / facades",
       communication: "In-process method calls via declared interfaces (no network latency)",
       dataStore: "Logical schema separation (each module strictly owns its tables/aggregates)",
-      color: "border-orange-500 bg-orange-50/50",
-      accent: "text-orange-700",
+      color: "border-[#111111] bg-[#F4F4F5]",
+      accent: "text-[#C2410C]",
       pros: ["Zero network/RPC serialization overhead", "Clean code organization & high maintainability", "Option to extract services later without rewriting domain logic"],
       cons: ["Still shares deployment unit (releases deploy together)", "Requires architectural discipline to prevent boundary leaking"],
     },
@@ -45,10 +45,10 @@ export function DeploymentVsCodeBoundariesDiagram() {
   const current = architectures[activeStyle];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             Architecture Blueprint
           </span>
           <h4 className="font-bold text-[#111111] text-sm">Deployment Unit vs Code Boundaries</h4>
@@ -60,7 +60,7 @@ export function DeploymentVsCodeBoundariesDiagram() {
               onClick={() => setActiveStyle(style)}
               className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
                 activeStyle === style
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -74,7 +74,7 @@ export function DeploymentVsCodeBoundariesDiagram() {
       <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 mb-4">
         {activeStyle === "monolith" && (
           <div className="flex flex-col items-center">
-            <div className="w-full max-w-lg rounded-xl border-2 border-[#6B6B6B] bg-white p-4 shadow-sm text-center">
+            <div className="w-full max-w-lg rounded-xl border-2 border-[#6B6B6B] bg-white p-4 text-center">
               <span className="text-xs font-mono font-bold text-[#555555] uppercase tracking-wider block mb-2">
                 Single Deployment Boundary (All in 1 Process)
               </span>
@@ -96,20 +96,20 @@ export function DeploymentVsCodeBoundariesDiagram() {
 
         {activeStyle === "modular-monolith" && (
           <div className="flex flex-col items-center">
-            <div className="w-full max-w-xl rounded-xl border-2 border-orange-500 bg-white p-4 shadow-sm">
-              <div className="flex justify-between items-center mb-3 border-b border-orange-100 pb-2">
-                <span className="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+            <div className="w-full max-w-xl rounded-xl border-2 border-[#111111] bg-white p-4">
+              <div className="flex justify-between items-center mb-3 border-b border-[#E5E5E5] pb-2">
+                <span className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider">
                   Single Deployable Application Unit (0 Network Overhead)
                 </span>
-                <span className="text-[10px] bg-orange-100 text-orange-800 font-bold px-2 py-0.5 rounded">
+                <span className="text-[10px] bg-[#F4F4F5] text-[#555555] font-bold px-2 py-0.5 rounded">
                   In-Memory Fast
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-3 text-xs font-semibold">
-                <div className="p-3 rounded-xl bg-orange-50/70 border border-orange-200 text-[#111111] flex flex-col">
-                  <span className="font-bold text-orange-900">Module: Courses</span>
+                <div className="p-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] flex flex-col">
+                  <span className="font-bold text-[#111111]">Module: Courses</span>
                   <span className="text-[10px] font-mono text-[#6B6B6B] mt-1">Export: CourseCatalogApi</span>
-                  <span className="text-[9px] text-orange-700 mt-auto pt-2">Encapsulated Logic</span>
+                  <span className="text-[9px] text-[#C2410C] mt-auto pt-2">Encapsulated Logic</span>
                 </div>
                 <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-[#111111] flex flex-col">
                   <span className="font-bold text-amber-900">Module: Assessment</span>
@@ -126,7 +126,7 @@ export function DeploymentVsCodeBoundariesDiagram() {
                 Inter-module calls traverse strictly defined In-Memory Interfaces / Domain Events
               </div>
             </div>
-            <div className="my-2 text-orange-600 font-mono text-xs">↓ Scoped Schema Access</div>
+            <div className="my-2 text-[#C2410C] font-mono text-xs">↓ Scoped Schema Access</div>
             <div className="w-full max-w-md rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-center text-xs font-semibold text-[#555555]">
               PostgreSQL Database with Module-Owned Schemas (courses.*, assessment.*, interview.*)
             </div>
@@ -136,15 +136,15 @@ export function DeploymentVsCodeBoundariesDiagram() {
         {activeStyle === "microservices" && (
           <div className="flex flex-col items-center">
             <div className="w-full max-w-xl grid grid-cols-3 gap-3">
-              <div className="rounded-xl border-2 border-[#111111] bg-white p-3 text-center shadow-xs">
-                <span className="text-[10px] font-mono uppercase font-bold text-orange-600 block">Service A</span>
+              <div className="rounded-xl border-2 border-[#111111] bg-white p-3 text-center">
+                <span className="text-[10px] font-mono uppercase font-bold text-[#C2410C] block">Service A</span>
                 <span className="text-xs font-bold text-[#111111] block mt-0.5">Course Service</span>
                 <span className="text-[10px] text-[#6B6B6B] block">HTTP/gRPC API</span>
                 <div className="mt-2 pt-2 border-t border-[#E5E5E5] text-[10px] font-mono text-[#555555]">
                   DB: courses_db
                 </div>
               </div>
-              <div className="rounded-xl border-2 border-amber-600 bg-white p-3 text-center shadow-xs">
+              <div className="rounded-xl border-2 border-amber-600 bg-white p-3 text-center">
                 <span className="text-[10px] font-mono uppercase font-bold text-amber-600 block">Service B</span>
                 <span className="text-xs font-bold text-[#111111] block mt-0.5">Assessment Service</span>
                 <span className="text-[10px] text-[#6B6B6B] block">HTTP/gRPC API</span>
@@ -152,7 +152,7 @@ export function DeploymentVsCodeBoundariesDiagram() {
                   DB: assessment_db
                 </div>
               </div>
-              <div className="rounded-xl border-2 border-[#3F3F46] bg-white p-3 text-center shadow-xs">
+              <div className="rounded-xl border-2 border-[#3F3F46] bg-white p-3 text-center">
                 <span className="text-[10px] font-mono uppercase font-bold text-[#555555] block">Service C</span>
                 <span className="text-xs font-bold text-[#111111] block mt-0.5">Interview Service</span>
                 <span className="text-[10px] text-[#6B6B6B] block">GPU Autoscale</span>
@@ -244,10 +244,10 @@ export function ModularMonolithHexagonalDiagram() {
   const active = layers[selectedLayer];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             Inside the Module Boundary
           </span>
           <h4 className="font-bold text-[#111111] text-sm">Hexagonal / Ports & Adapters Architecture</h4>
@@ -286,13 +286,13 @@ export function ModularMonolithHexagonalDiagram() {
       {/* Layer Detail Card */}
       <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 text-xs">
         <div className="flex items-center gap-2 mb-1.5">
-          <span className="font-mono text-orange-600 font-bold uppercase text-[10px]">Active Focus:</span>
+          <span className="font-mono text-[#C2410C] font-bold uppercase text-[10px]">Active Focus:</span>
           <span className="font-bold text-[#111111]">{active.name}</span>
         </div>
         <p className="text-[#555555] leading-relaxed mb-2">{active.role}</p>
         <div className="rounded-lg bg-white border border-[#E5E5E5] p-2 font-mono text-[11px] text-[#111111]">
           <span className="text-neutral-400">// Practical implementation</span>
-          <div className="text-orange-700 font-bold mt-0.5">{active.example}</div>
+          <div className="text-[#C2410C] font-bold mt-0.5">{active.example}</div>
         </div>
       </div>
     </div>
@@ -306,7 +306,7 @@ export function DistributedMonolithAntiPatternDiagram() {
   const [showFailureMode, setShowFailureMode] = useState(false);
 
   return (
-    <div className="rounded-2xl border border-rose-200 bg-rose-50/30 p-5 shadow-xs">
+    <div className="rounded-xl border border-rose-200 bg-rose-50/30 p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rose-200/60 pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono uppercase tracking-wider text-rose-600 font-bold block">
@@ -388,7 +388,7 @@ export function DistributedMonolithAntiPatternDiagram() {
         </div>
       </div>
 
-      <div className="text-xs text-[#555555] bg-white/80 rounded-xl p-3 border border-rose-200 flex items-start gap-2">
+      <div className="text-xs text-[#555555] bg-white rounded-xl p-3 border border-rose-200 flex items-start gap-2">
         <span className="text-rose-600 font-bold">Key Takeaway:</span>
         <span>
           If deploying Service A requires deploying Service B simultaneously, or changing a database column breaks unrelated services,
@@ -416,7 +416,7 @@ export function DddBoundedContextsDiagram() {
       ownsData: "Courses, Modules, Lessons, SystemDesignMaterials",
       doesNotOwn: "Student progress or billing state",
       interface: "CourseCatalogQueryService (Read-only catalog for other contexts)",
-      color: "border-orange-300 bg-orange-50/70",
+      color: "border-[#E5E5E5] bg-[#F4F4F5]",
     },
     enrollment: {
       name: "Enrollment & Progress Bounded Context",
@@ -447,10 +447,10 @@ export function DddBoundedContextsDiagram() {
   const active = contexts[selectedContext];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             Domain Modeling
           </span>
           <h4 className="font-bold text-[#111111] text-sm">Bounded Contexts & Ubiquitous Language</h4>
@@ -462,7 +462,7 @@ export function DddBoundedContextsDiagram() {
               onClick={() => setSelectedContext(key)}
               className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
                 selectedContext === key
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -484,8 +484,8 @@ export function DddBoundedContextsDiagram() {
             <span className="font-bold text-[#111111] block mb-1">Ubiquitous Language Meanings:</span>
             <div className="space-y-1.5 font-mono text-[11px]">
               {Object.entries(active.ubiquitousLanguage).map(([term, def]) => (
-                <div key={term} className="bg-white/80 p-2 rounded-lg border border-[#E5E5E5]">
-                  <strong className="text-orange-700">{term}:</strong> {def}
+                <div key={term} className="bg-white p-2 rounded-lg border border-[#E5E5E5]">
+                  <strong className="text-[#C2410C]">{term}:</strong> {def}
                 </div>
               ))}
             </div>
@@ -501,7 +501,7 @@ export function DddBoundedContextsDiagram() {
             </div>
             <div>
               <span className="font-bold text-[#111111] block">Exposed Interface:</span>
-              <span className="font-mono text-[11px] text-[#555555] bg-white/80 p-1.5 rounded border border-[#E5E5E5] block">
+              <span className="font-mono text-[11px] text-[#555555] bg-white p-1.5 rounded border border-[#E5E5E5] block">
                 {active.interface}
               </span>
             </div>
@@ -550,10 +550,10 @@ export function DataOwnershipOutboxDiagram() {
   ];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             Distributed Reliability
           </span>
           <h4 className="font-bold text-[#111111] text-sm">Transactional Outbox Pattern (Dual-Write Prevention)</h4>
@@ -565,7 +565,7 @@ export function DataOwnershipOutboxDiagram() {
               onClick={() => setActiveStep(s.step)}
               className={`h-7 w-7 rounded-lg text-xs font-bold transition-all ${
                 activeStep === s.step
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
               }`}
             >
@@ -637,10 +637,10 @@ export function StranglerFigMigrationDiagram() {
   const current = stages[stage - 1];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             Safe Evolution
           </span>
           <h4 className="font-bold text-[#111111] text-sm">Strangler Fig Migration Workflow</h4>
@@ -651,7 +651,7 @@ export function StranglerFigMigrationDiagram() {
               key={s}
               onClick={() => setStage(s)}
               className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all ${
-                stage === s ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+                stage === s ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               Stage {s}
@@ -668,7 +668,7 @@ export function StranglerFigMigrationDiagram() {
         <div className="space-y-2">
           <div className="flex justify-between text-xs font-mono font-bold">
             <span className="text-[#555555]">Existing Monolith: {current.trafficMonolith}%</span>
-            <span className="text-orange-600">Extracted Service: {current.trafficNewService}%</span>
+            <span className="text-[#C2410C]">Extracted Service: {current.trafficNewService}%</span>
           </div>
           <div className="h-4 w-full bg-[#E5E5E5] rounded-full overflow-hidden flex">
             <div
@@ -678,7 +678,7 @@ export function StranglerFigMigrationDiagram() {
               {current.trafficMonolith > 15 ? "Monolith" : ""}
             </div>
             <div
-              className="bg-orange-500 transition-all duration-500 h-full flex items-center justify-center text-[9px] text-white font-bold"
+              className="bg-[#111111] transition-all duration-500 h-full flex items-center justify-center text-[9px] text-white font-bold"
               style={{ width: `${current.trafficNewService}%` }}
             >
               {current.trafficNewService > 15 ? "Extracted Service" : ""}
@@ -687,8 +687,8 @@ export function StranglerFigMigrationDiagram() {
         </div>
       </div>
 
-      <div className="rounded-lg bg-orange-50 border border-orange-200 p-3 text-xs text-orange-950 flex items-start gap-2">
-        <span className="font-bold text-orange-700">Martin Fowler&apos;s Rule:</span>
+      <div className="rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] p-3 text-xs text-[#111111] flex items-start gap-2">
+        <span className="font-bold text-[#C2410C]">Martin Fowler&apos;s Rule:</span>
         <span>
           Never attempt a single &quot;big-bang&quot; rewrite. The Strangler Fig pattern allows the new system to grow around the edges of the old system while both continuously run in production.
         </span>

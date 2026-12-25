@@ -561,7 +561,7 @@ Execution Time: 0.068 ms`,
   }, [interviewFilter]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#111111] selection:text-[#111111]">
       {/* Top Universal Module Navigation Bar */}
       <ModuleNav
         currentModuleId="sql"
@@ -571,7 +571,7 @@ Execution Time: 0.068 ms`,
       />
 
       {/* Main Content Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
         {/* Header Breadcrumb & Mode Switcher */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-2 text-xs sm:text-sm text-[#6B6B6B] font-medium">
@@ -589,16 +589,16 @@ Execution Time: 0.068 ms`,
               Data Engineering
             </span>
             <span>/</span>
-            <span className="text-orange-600 font-semibold">Module 3 · Advanced SQL</span>
+            <span className="text-[#C2410C] font-semibold">Module 3 · Advanced SQL</span>
           </div>
 
           {/* Mode Pill Switcher */}
-          <div className="flex items-center bg-[#E5E5E5]/70 p-1 rounded-2xl self-start md:self-auto border border-[#D4D4D8]/60 shadow-inner">
+          <div className="flex items-center bg-[#E5E5E5]/70 p-1 rounded-xl self-start md:self-auto border border-[#D4D4D8]/60">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                 activeTab === "curriculum"
-                  ? "bg-white text-[#111111] shadow-sm"
+                  ? "bg-white text-[#111111]"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -608,7 +608,7 @@ Execution Time: 0.068 ms`,
               onClick={() => setActiveTab("workbench")}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
                 activeTab === "workbench"
-                  ? "bg-white text-orange-600 shadow-sm"
+                  ? "bg-white text-[#C2410C]"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -619,11 +619,10 @@ Execution Time: 0.068 ms`,
         </div>
 
         {/* HERO BANNER */}
-        <div className="bg-white rounded-xl p-6 sm:p-10 border border-[#E5E5E5]/90 shadow-sm mb-8 relative overflow-hidden">
-          <div className="absolute -right-12 -top-12 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-white rounded-xl p-6 sm:p-10 border border-[#E5E5E5]/90 mb-8 relative overflow-hidden">
           
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-orange-100 text-orange-800 border border-orange-200">
+            <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
               DATA ENGINEERING MASTER COURSE · MODULE 3
             </span>
             <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
@@ -680,7 +679,7 @@ Execution Time: 0.068 ms`,
                 onClick={() => setActiveWorkbench("sql_studio")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "sql_studio"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
@@ -691,7 +690,7 @@ Execution Time: 0.068 ms`,
                 onClick={() => setActiveWorkbench("explain_plan")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "explain_plan"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
@@ -702,7 +701,7 @@ Execution Time: 0.068 ms`,
                 onClick={() => setActiveWorkbench("recursive_tree")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "recursive_tree"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
@@ -713,7 +712,7 @@ Execution Time: 0.068 ms`,
                 onClick={() => setActiveWorkbench("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "quiz"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
@@ -724,7 +723,7 @@ Execution Time: 0.068 ms`,
                 onClick={() => setActiveWorkbench("labs")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "labs"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
@@ -735,7 +734,7 @@ Execution Time: 0.068 ms`,
                 onClick={() => setActiveWorkbench("interview")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   activeWorkbench === "interview"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
@@ -745,11 +744,11 @@ Execution Time: 0.068 ms`,
 
             {/* WORKBENCH 1: INTERACTIVE SQL QUERY STUDIO */}
             {activeWorkbench === "sql_studio" && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div>
                     <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                      <Table className="w-5 h-5 text-orange-600" />
+                      <Table className="w-5 h-5 text-[#C2410C]" />
                       PostgreSQL Interactive Query Studio
                     </h3>
                     <p className="text-xs text-[#555555] mt-1">
@@ -769,7 +768,7 @@ Execution Time: 0.068 ms`,
                       onClick={() => setSelectedQueryId(q.id)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                         selectedQueryId === q.id
-                          ? "bg-orange-600 text-white shadow-sm"
+                          ? "bg-[#111111] text-white"
                           : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                       }`}
                     >
@@ -796,7 +795,7 @@ Execution Time: 0.068 ms`,
                 </div>
 
                 {/* Execution Stats Bar */}
-                <div className="flex flex-wrap items-center gap-6 p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] text-xs">
+                <div className="flex flex-wrap items-center gap-6 p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs">
                   <div>
                     <span className="text-[#555555] block">Rows Returned</span>
                     <span className="font-bold text-[#111111]">{currentQuery.stats.rows}</span>
@@ -807,7 +806,7 @@ Execution Time: 0.068 ms`,
                   </div>
                   <div>
                     <span className="text-[#555555] block">Shared Buffers</span>
-                    <span className="font-bold text-orange-600">{currentQuery.stats.bufferHits} hits (100% cache hit)</span>
+                    <span className="font-bold text-[#C2410C]">{currentQuery.stats.bufferHits} hits (100% cache hit)</span>
                   </div>
                 </div>
 
@@ -815,7 +814,7 @@ Execution Time: 0.068 ms`,
                 <div>
                   <h4 className="text-xs font-bold uppercase text-[#555555] tracking-wider mb-2">Query Output</h4>
                   {currentQuery.results.length > 0 ? (
-                    <div className="overflow-x-auto [scrollbar-width:thin] border border-[#E5E5E5] rounded-2xl">
+                    <div className="overflow-x-auto [scrollbar-width:thin] border border-[#E5E5E5] rounded-xl">
                       <table className="w-full text-xs text-left border-collapse">
                         <thead className="bg-[#F4F4F5] text-[#111111] font-bold border-b border-[#E5E5E5]">
                           <tr>
@@ -836,7 +835,7 @@ Execution Time: 0.068 ms`,
                       </table>
                     </div>
                   ) : (
-                    <div className="p-8 text-center text-xs text-[#555555] bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] italic">
+                    <div className="p-8 text-center text-xs text-[#555555] bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] italic">
                       Zero matching rows returned (All registered customers have placed orders).
                     </div>
                   )}
@@ -846,10 +845,10 @@ Execution Time: 0.068 ms`,
 
             {/* WORKBENCH 2: EXPLAIN PLAN ANALYZER */}
             {activeWorkbench === "explain_plan" && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div className="pb-4 border-b border-[#E5E5E5]">
                   <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                    <Activity className="w-5 h-5 text-orange-600" />
+                    <Activity className="w-5 h-5 text-[#C2410C]" />
                     Interactive EXPLAIN (ANALYZE, BUFFERS) Plan Inspector
                   </h3>
                   <p className="text-xs text-[#555555] mt-1">
@@ -861,7 +860,7 @@ Execution Time: 0.068 ms`,
                   <button
                     onClick={() => setSelectedPlanType("index_scan")}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                      selectedPlanType === "index_scan" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
+                      selectedPlanType === "index_scan" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Index Scan (B-Tree Seek)
@@ -869,7 +868,7 @@ Execution Time: 0.068 ms`,
                   <button
                     onClick={() => setSelectedPlanType("seq_scan")}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                      selectedPlanType === "seq_scan" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
+                      selectedPlanType === "seq_scan" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Sequential Scan (Table Scan)
@@ -877,7 +876,7 @@ Execution Time: 0.068 ms`,
                   <button
                     onClick={() => setSelectedPlanType("hash_join")}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                      selectedPlanType === "hash_join" ? "bg-orange-600 text-white" : "bg-[#F4F4F5] text-[#555555]"
+                      selectedPlanType === "hash_join" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     Hash Join (work_mem)
@@ -893,12 +892,12 @@ Execution Time: 0.068 ms`,
 
                 <div>
                   <span className="text-xs font-bold text-[#555555] block mb-1">PostgreSQL Execution Plan Output:</span>
-                  <pre className="p-4 bg-[#111111] text-emerald-400 rounded-2xl font-mono text-xs overflow-x-auto [scrollbar-width:thin] leading-relaxed">
+                  <pre className="p-4 bg-[#111111] text-emerald-400 rounded-xl font-mono text-xs overflow-x-auto [scrollbar-width:thin] leading-relaxed">
                     {explainPlans[selectedPlanType].rawPlan}
                   </pre>
                 </div>
 
-                <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                   <h4 className="text-xs font-bold text-[#111111] mb-2">Optimizer Decision Analysis:</h4>
                   <ul className="text-xs text-[#555555] space-y-1.5 list-disc pl-4">
                     {explainPlans[selectedPlanType].analysis.map((pt, i) => (
@@ -911,10 +910,10 @@ Execution Time: 0.068 ms`,
 
             {/* WORKBENCH 3: RECURSIVE CTE EXPLORER */}
             {activeWorkbench === "recursive_tree" && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div className="pb-4 border-b border-[#E5E5E5]">
                   <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                    <Network className="w-5 h-5 text-orange-600" />
+                    <Network className="w-5 h-5 text-[#C2410C]" />
                     Interactive Recursive CTE Hierarchy Tree
                   </h3>
                   <p className="text-xs text-[#555555] mt-1">
@@ -929,9 +928,9 @@ Execution Time: 0.068 ms`,
                       <div
                         key={emp.id}
                         onClick={() => setExpandedEmployeeId(emp.id)}
-                        className={`p-3 rounded-2xl border cursor-pointer transition-all flex items-center justify-between ${
+                        className={`p-3 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${
                           expandedEmployeeId === emp.id
-                            ? "bg-orange-50 border-orange-300 ring-2 ring-orange-500/20"
+                            ? "bg-[#F4F4F5] border-[#E5E5E5] ring-2 ring-[#111111]/15"
                             : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                         }`}
                         style={{ marginLeft: `${(emp.level - 1) * 16}px` }}
@@ -947,7 +946,7 @@ Execution Time: 0.068 ms`,
                     ))}
                   </div>
 
-                  <div className="p-5 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] text-xs">
+                  <div className="p-5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] text-xs">
                     <h4 className="font-bold text-[#111111] mb-3">Selected Node Trace</h4>
                     {(() => {
                       const sel = employeeHierarchy.find(e => e.id === expandedEmployeeId) || employeeHierarchy[0];
@@ -955,7 +954,7 @@ Execution Time: 0.068 ms`,
                         <div className="space-y-3 font-mono">
                           <div>
                             <span className="text-[#555555] block">Full Hierarchy Path:</span>
-                            <span className="font-bold text-orange-600 text-sm">{sel.path}</span>
+                            <span className="font-bold text-[#C2410C] text-sm">{sel.path}</span>
                           </div>
                           <div>
                             <span className="text-[#555555] block">Hierarchy Depth:</span>
@@ -980,11 +979,11 @@ Execution Time: 0.068 ms`,
 
             {/* WORKBENCH 4: ASSESSMENT QUIZ (15 Qs) */}
             {activeWorkbench === "quiz" && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div>
                     <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                      <HelpCircle className="w-5 h-5 text-orange-600" />
+                      <HelpCircle className="w-5 h-5 text-[#C2410C]" />
                       Module 3 Knowledge Assessment (15 Questions)
                     </h3>
                     <p className="text-xs text-[#555555] mt-1">
@@ -996,7 +995,7 @@ Execution Time: 0.068 ms`,
                       {Object.keys(userAnswers).length} / {quizQuestions.length} Answered
                     </span>
                     {showResults && (
-                      <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 font-extrabold text-xs">
+                      <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] font-extrabold text-xs">
                         Score: {calculateScore()} / {quizQuestions.length} ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                       </span>
                     )}
@@ -1010,7 +1009,7 @@ Execution Time: 0.068 ms`,
                     return (
                       <div
                         key={q.id}
-                        className={`p-5 rounded-2xl border transition-all ${
+                        className={`p-5 rounded-xl border transition-all ${
                           showResults
                             ? isCorrect
                               ? "bg-emerald-50/50 border-emerald-200"
@@ -1070,7 +1069,7 @@ Execution Time: 0.068 ms`,
                   </button>
                   <button
                     onClick={() => setShowResults(true)}
-                    className="px-6 py-2.5 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 shadow-sm"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#27272A]"
                   >
                     Submit Assessment
                   </button>
@@ -1080,10 +1079,10 @@ Execution Time: 0.068 ms`,
 
             {/* WORKBENCH 5: LABS & CAPSTONE TRACKER */}
             {activeWorkbench === "labs" && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div className="pb-4 border-b border-[#E5E5E5]">
                   <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                    <CheckSquare className="w-5 h-5 text-orange-600" />
+                    <CheckSquare className="w-5 h-5 text-[#C2410C]" />
                     Practical Labs & Major Capstone Tracker
                   </h3>
                   <p className="text-xs text-[#555555] mt-1">
@@ -1108,7 +1107,7 @@ Execution Time: 0.068 ms`,
                     <div
                       key={lab.id}
                       onClick={() => toggleLab(lab.id)}
-                      className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3 ${
+                      className={`p-4 rounded-xl border cursor-pointer transition-all flex items-start gap-3 ${
                         completedLabs[lab.id]
                           ? "bg-emerald-50/50 border-emerald-200"
                           : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
@@ -1133,11 +1132,11 @@ Execution Time: 0.068 ms`,
 
             {/* WORKBENCH 6: INTERVIEW QUESTIONS VAULT */}
             {activeWorkbench === "interview" && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div>
                     <h3 className="text-xl font-bold text-[#111111] flex items-center gap-2">
-                      <ShieldCheck className="w-5 h-5 text-orange-600" />
+                      <ShieldCheck className="w-5 h-5 text-[#C2410C]" />
                       SQL & Database Engineering Interview Vault
                     </h3>
                     <p className="text-xs text-[#555555] mt-1">
@@ -1151,7 +1150,7 @@ Execution Time: 0.068 ms`,
                         onClick={() => setInterviewFilter(cat)}
                         className={`px-2.5 py-1 rounded-lg font-bold capitalize transition-all ${
                           interviewFilter === cat
-                            ? "bg-orange-600 text-white"
+                            ? "bg-[#111111] text-white"
                             : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                         }`}
                       >
@@ -1167,7 +1166,7 @@ Execution Time: 0.068 ms`,
                     return (
                       <div
                         key={q.id}
-                        className="rounded-2xl border border-[#E5E5E5] overflow-hidden bg-[#FAFAFA]"
+                        className="rounded-xl border border-[#E5E5E5] overflow-hidden bg-[#FAFAFA]"
                       >
                         <button
                           onClick={() => setExpandedInterviewQuestion(isExpanded ? null : q.id)}

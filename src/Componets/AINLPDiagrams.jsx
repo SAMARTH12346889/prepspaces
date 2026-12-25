@@ -77,9 +77,9 @@ export function TextPreprocessingPlayground() {
   }, [inputText, stripHtml, stripUrls, lowercase, stripPunct, negationFolding]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex items-center gap-2 mb-3">
-        <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
+        <span className="p-2 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
           <Sliders size={18} />
         </span>
         <div>
@@ -100,7 +100,7 @@ export function TextPreprocessingPlayground() {
           rows={3}
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          className="w-full text-xs sm:text-sm p-3 rounded-xl border border-[#D4D4D8] focus:outline-none focus:ring-2 focus:ring-orange-500 font-mono bg-[#FAFAFA]"
+          className="w-full text-xs sm:text-sm p-3 rounded-xl border border-[#D4D4D8] focus:outline-none focus:ring-2 focus:ring-[#111111]/15 font-mono bg-[#FAFAFA]"
         />
       </div>
 
@@ -111,7 +111,7 @@ export function TextPreprocessingPlayground() {
             type="checkbox"
             checked={stripHtml}
             onChange={(e) => setStripHtml(e.target.checked)}
-            className="rounded text-orange-600 focus:ring-orange-500"
+            className="rounded text-[#C2410C] focus:ring-[#111111]/15"
           />
           Strip HTML Tags
         </label>
@@ -120,7 +120,7 @@ export function TextPreprocessingPlayground() {
             type="checkbox"
             checked={stripUrls}
             onChange={(e) => setStripUrls(e.target.checked)}
-            className="rounded text-orange-600 focus:ring-orange-500"
+            className="rounded text-[#C2410C] focus:ring-[#111111]/15"
           />
           Strip URLs & Links
         </label>
@@ -129,7 +129,7 @@ export function TextPreprocessingPlayground() {
             type="checkbox"
             checked={lowercase}
             onChange={(e) => setLowercase(e.target.checked)}
-            className="rounded text-orange-600 focus:ring-orange-500"
+            className="rounded text-[#C2410C] focus:ring-[#111111]/15"
           />
           Lowercase String
         </label>
@@ -138,16 +138,16 @@ export function TextPreprocessingPlayground() {
             type="checkbox"
             checked={stripPunct}
             onChange={(e) => setStripPunct(e.target.checked)}
-            className="rounded text-orange-600 focus:ring-orange-500"
+            className="rounded text-[#C2410C] focus:ring-[#111111]/15"
           />
           Strip Punctuation
         </label>
-        <label className="flex items-center gap-2 text-xs font-semibold text-orange-800 bg-orange-50 p-2.5 rounded-xl border border-orange-200 cursor-pointer sm:col-span-2">
+        <label className="flex items-center gap-2 text-xs font-semibold text-[#555555] bg-[#F4F4F5] p-2.5 rounded-xl border border-[#E5E5E5] cursor-pointer sm:col-span-2">
           <input
             type="checkbox"
             checked={negationFolding}
             onChange={(e) => setNegationFolding(e.target.checked)}
-            className="rounded text-orange-600 focus:ring-orange-500"
+            className="rounded text-[#C2410C] focus:ring-[#111111]/15"
           />
           Enable Negation Windowing (Prefix "NOT_")
         </label>
@@ -158,7 +158,7 @@ export function TextPreprocessingPlayground() {
         <div className="flex items-center justify-between border-b border-[#111111] pb-2 mb-2 text-neutral-400">
           <span>Engineered Token Stream ({processed.count} tokens)</span>
           {processed.negatedCount > 0 && (
-            <span className="text-orange-400 font-bold">{processed.negatedCount} Negated Tokens</span>
+            <span className="text-[#C2410C] font-bold">{processed.negatedCount} Negated Tokens</span>
           )}
         </div>
         <p className="leading-relaxed text-neutral-200">{processed.cleanedText || "(Empty String)"}</p>
@@ -232,10 +232,10 @@ export function BPEVisualizerTool() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
+          <span className="p-2 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
             <Layers size={18} />
           </span>
           <div>
@@ -251,7 +251,7 @@ export function BPEVisualizerTool() {
           <button
             onClick={handleMergeStep}
             disabled={pairStats.length === 0}
-            className="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs disabled:opacity-40 transition-all"
+            className="px-3 py-1.5 rounded-xl bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs disabled:opacity-40 transition-all"
           >
             <Play size={14} /> Merge Top Pair
           </button>
@@ -275,7 +275,7 @@ export function BPEVisualizerTool() {
             {corpus.map((item, idx) => (
               <div key={idx} className="flex items-center justify-between bg-white p-2 rounded-lg border border-[#E5E5E5]">
                 <span className="text-[#111111]">{item.word}</span>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-orange-50 text-orange-700">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">
                   freq: {item.freq}
                 </span>
               </div>
@@ -294,7 +294,7 @@ export function BPEVisualizerTool() {
                 key={pair}
                 className={`flex items-center justify-between p-2 rounded-lg border ${
                   idx === 0
-                    ? "bg-orange-100/70 border-orange-300 text-orange-950 font-bold"
+                    ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold"
                     : "bg-white border-[#E5E5E5] text-[#555555]"
                 }`}
               >
@@ -314,7 +314,7 @@ export function BPEVisualizerTool() {
           </div>
           <div className="flex flex-wrap gap-2">
             {merges.map((m, i) => (
-              <span key={i} className="px-2 py-1 rounded bg-[#262626] border border-[#3F3F46] text-orange-300">
+              <span key={i} className="px-2 py-1 rounded bg-[#262626] border border-[#3F3F46] text-[#6B6B6B]">
                 Step {i + 1}: '{m.pair}' &rarr; <strong>'{m.replacement}'</strong>
               </span>
             ))}
@@ -376,9 +376,9 @@ export function TFIDFExplorer() {
     .sort((a, b) => b[1] - a[1]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex items-center gap-2 mb-3">
-        <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
+        <span className="p-2 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
           <Database size={18} />
         </span>
         <div>
@@ -402,7 +402,7 @@ export function TFIDFExplorer() {
             onClick={() => setSelectedDocIdx(idx)}
             className={`w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-mono transition-all ${
               selectedDocIdx === idx
-                ? "bg-orange-50 border-orange-300 text-orange-950 font-bold shadow-2xs"
+                ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold shadow-2xs"
                 : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
             }`}
           >
@@ -420,10 +420,10 @@ export function TFIDFExplorer() {
         </div>
         <div className="divide-y divide-[#E5E5E5] text-xs font-mono">
           {activeDocScores.map(([word, score]) => (
-            <div key={word} className="px-4 py-2 flex items-center justify-between hover:bg-orange-50/50">
+            <div key={word} className="px-4 py-2 flex items-center justify-between hover:bg-[#F4F4F5]">
               <span className="font-semibold text-[#111111]">{word}</span>
               <span className="text-[#6B6B6B]">{dfMap[word]} of 3 docs</span>
-              <span className="font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded">
+              <span className="font-bold text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded">
                 {score.toFixed(3)}
               </span>
             </div>
@@ -470,9 +470,9 @@ export function Word2VecSemanticExplorer() {
   }, [wordA, wordB, words]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex items-center gap-2 mb-3">
-        <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
+        <span className="p-2 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
           <Compass size={18} />
         </span>
         <div>
@@ -512,7 +512,7 @@ export function Word2VecSemanticExplorer() {
               >
                 <div
                   className={`w-3.5 h-3.5 rounded-full border-2 ${
-                    isSelected ? "bg-orange-500 border-white ring-4 ring-orange-500/30" : "bg-[#6B6B6B] border-[#6B6B6B]"
+                    isSelected ? "bg-[#F4F4F5] border-white ring-4 ring-[#111111]/15" : "bg-[#6B6B6B] border-[#6B6B6B]"
                   }`}
                 />
                 <span className="text-[10px] font-mono font-bold text-neutral-200 mt-0.5 block whitespace-nowrap bg-[#111111]/80 px-1 rounded">
@@ -561,7 +561,7 @@ export function Word2VecSemanticExplorer() {
               <div className="text-2xl font-black text-[#111111] font-mono mt-1">
                 {cosineSim.toFixed(4)}
               </div>
-              <div className="text-[11px] font-semibold text-orange-600 mt-1">
+              <div className="text-[11px] font-semibold text-[#C2410C] mt-1">
                 {cosineSim > 0.85
                   ? "Highly Related Semantic Context"
                   : cosineSim > 0.4
@@ -588,9 +588,9 @@ export function BiLSTMFlowSimulator() {
   const [activeTokenIdx, setActiveTokenIdx] = useState(2);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-6">
       <div className="flex items-center gap-2 mb-3">
-        <span className="p-2 rounded-xl bg-orange-100 text-orange-600">
+        <span className="p-2 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
           <Code2 size={18} />
         </span>
         <div>
@@ -611,7 +611,7 @@ export function BiLSTMFlowSimulator() {
             onClick={() => setActiveTokenIdx(idx)}
             className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold transition-all ${
               activeTokenIdx === idx
-                ? "bg-orange-600 text-white shadow-sm ring-4 ring-orange-200"
+                ? "bg-[#111111] text-white ring-4 ring-[#111111]/15"
                 : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
             }`}
           >
@@ -624,7 +624,7 @@ export function BiLSTMFlowSimulator() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-5">
         {/* Forward Hidden State */}
         <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
-          <div className="text-xs font-mono font-bold text-orange-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+          <div className="text-xs font-mono font-bold text-[#C2410C] uppercase tracking-wider mb-2 flex items-center gap-1.5">
             <ArrowRight size={14} /> Forward Pass [h_t^(f)]
           </div>
           <p className="text-xs text-[#555555]">
@@ -649,14 +649,14 @@ export function BiLSTMFlowSimulator() {
         </div>
 
         {/* Concatenated Representation */}
-        <div className="rounded-xl border border-orange-300 bg-orange-50/70 p-3.5">
-          <div className="text-xs font-mono font-bold text-orange-950 uppercase tracking-wider mb-2">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3.5">
+          <div className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider mb-2">
             Fused Output [h_t^(f); h_t^(b)]
           </div>
-          <p className="text-xs text-orange-900">
+          <p className="text-xs text-[#111111]">
             Full bidirectional context vector representation at token <strong>"{tokens[activeTokenIdx]}"</strong>:
           </p>
-          <div className="mt-2 font-mono text-xs bg-white p-2 rounded border border-orange-200 text-orange-950 font-bold">
+          <div className="mt-2 font-mono text-xs bg-white p-2 rounded border border-[#E5E5E5] text-[#111111] font-bold">
             Dims: 2 x Hidden_Dim ({2 * 64} dimensions)
           </div>
         </div>

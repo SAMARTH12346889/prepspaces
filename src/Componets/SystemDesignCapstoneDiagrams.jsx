@@ -71,7 +71,7 @@ export function VerticalSliceLifecycleDiagram() {
   ];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-1">
@@ -87,7 +87,7 @@ export function VerticalSliceLifecycleDiagram() {
             onClick={() => setAiFailureSimulated(!aiFailureSimulated)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               aiFailureSimulated
-                ? "bg-rose-600 text-white shadow-sm"
+                ? "bg-rose-600 text-white"
                 : "bg-white border border-[#D4D4D8] text-[#555555] hover:bg-[#FAFAFA]"
             }`}
           >
@@ -103,7 +103,7 @@ export function VerticalSliceLifecycleDiagram() {
             onClick={() => setActiveStep(s.step)}
             className={`p-3 rounded-xl border text-left transition-all ${
               activeStep === s.step
-                ? "bg-white border-orange-500 shadow-xs"
+                ? "bg-white border-[#111111]"
                 : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-white"
             }`}
           >
@@ -116,7 +116,7 @@ export function VerticalSliceLifecycleDiagram() {
 
       <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div className="text-xs font-bold text-orange-600 uppercase tracking-wider">
+          <div className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">
             Step {activeStep}: {steps[activeStep - 1].title}
           </div>
           <div className="text-xs font-mono bg-[#F4F4F5] px-2 py-0.5 rounded text-[#555555]">
@@ -198,7 +198,7 @@ export function LoadBenchmarkSimulatorDiagram() {
   const errorPassesSLO = errorRatePct < 0.5;
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-1">
@@ -224,7 +224,7 @@ export function LoadBenchmarkSimulatorDiagram() {
               }}
               className={`px-2.5 py-1 rounded-lg font-semibold uppercase text-[10px] transition-all ${
                 testStage === s
-                  ? "bg-[#262626] text-white shadow-sm"
+                  ? "bg-[#262626] text-white"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -382,7 +382,7 @@ export function ChaosExperimentSimulatorDiagram() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
+    <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 mb-1">
@@ -397,7 +397,7 @@ export function ChaosExperimentSimulatorDiagram() {
           <button
             onClick={handleRunDrill}
             disabled={drillState === "INJECTED"}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] shadow-sm disabled:opacity-50"
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#262626] disabled:opacity-50"
           >
             {drillState === "INJECTED" ? "Injecting Fault..." : "Execute Chaos Drill"}
           </button>
@@ -421,7 +421,7 @@ export function ChaosExperimentSimulatorDiagram() {
             }}
             className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
               selectedExperiment === key
-                ? "bg-white border-rose-500 shadow-xs font-bold text-[#111111]"
+                ? "bg-white border-rose-500 font-bold text-[#111111]"
                 : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-white"
             }`}
           >

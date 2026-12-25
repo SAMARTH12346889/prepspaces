@@ -825,7 +825,7 @@ export default function BlockchainLayer2Scaling() {
       <ModuleNav track="blockchain" currentModuleId="layer-2-scaling" />
       {/* Module Mode & Tabs Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 mt-1 sm:mt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-2xs ">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 border border-[#E5E5E5] rounded-xl p-2.5 sm:p-3 shadow-2xs">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 pl-1 hidden sm:inline">View Mode:</span>
             <div className="flex items-center gap-1 bg-[#FAFAFA] p-1 rounded-xl border border-[#E5E5E5] text-xs font-bold">
@@ -834,7 +834,7 @@ export default function BlockchainLayer2Scaling() {
                 onClick={() => setActiveTab("theory")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "theory"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -845,7 +845,7 @@ export default function BlockchainLayer2Scaling() {
                 onClick={() => setActiveTab("simulators")}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                   activeTab === "simulators"
-                    ? "bg-white text-neutral-900 shadow-xs border border-neutral-200/70"
+                    ? "bg-white text-neutral-900 border border-neutral-200/70"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -855,7 +855,7 @@ export default function BlockchainLayer2Scaling() {
           </div>
 
           <div className="hidden md:flex items-center gap-2 text-xs font-mono text-neutral-500 pr-1">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#FF6B2C] animate-pulse" />
             <span>Module 19 · Layer 2 & Scaling</span>
           </div>
         </div>
@@ -896,7 +896,7 @@ export default function BlockchainLayer2Scaling() {
           </div>
 
           {/* Simulator 1: Rollup Fee & Throughput Economics Calculator */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 1</span>
@@ -909,7 +909,7 @@ export default function BlockchainLayer2Scaling() {
                   onClick={() => setPostingMode(postingMode === "blobs" ? "calldata" : "blobs")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                     postingMode === "blobs"
-                      ? "bg-emerald-600 text-white shadow-sm"
+                      ? "bg-emerald-600 text-white"
                       : "bg-neutral-800 text-neutral-100"
                   }`}
                 >
@@ -1052,7 +1052,7 @@ export default function BlockchainLayer2Scaling() {
           </div>
 
           {/* Simulator 2: Optimistic Fault Dispute Game (Interactive Bisection) */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 2</span>
@@ -1130,7 +1130,7 @@ export default function BlockchainLayer2Scaling() {
                       <button
                         type="button"
                         onClick={stepBisection}
-                        className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-mono font-bold transition-all shadow-sm"
+                        className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-mono font-bold transition-all"
                       >
                         Perform Bisection Round ({bisectionRange[1] - bisectionRange[0]} steps &rarr; {Math.ceil((bisectionRange[1] - bisectionRange[0]) / 2)} steps)
                       </button>
@@ -1138,7 +1138,7 @@ export default function BlockchainLayer2Scaling() {
                       <button
                         type="button"
                         onClick={executeOneStepProof}
-                        className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-mono font-bold transition-all shadow-sm animate-pulse"
+                        className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-mono font-bold transition-all animate-pulse"
                       >
                         Execute One-Step Proof on L1 EVM (Single Opcode at Step 42)
                       </button>
@@ -1162,7 +1162,7 @@ export default function BlockchainLayer2Scaling() {
           </div>
 
           {/* Simulator 3: ZK Validity Proof vs Optimistic Rollup Finality Timeline */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="pb-4 border-b border-neutral-200">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 3</span>
               <h3 className="text-xl font-bold text-neutral-900">ZK Validity Proof vs Optimistic Rollup Finality Lifecycle</h3>
@@ -1215,22 +1215,22 @@ export default function BlockchainLayer2Scaling() {
                 </div>
 
                 <div className="space-y-3 text-xs font-mono">
-                  <div className="p-2.5 rounded-lg bg-white border border-[#FFD4C0]">
+                  <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
                     <div className="text-neutral-500 text-[10px]">1. Soft Finality (Sequencer)</div>
                     <div className="text-neutral-900 font-bold">~250 milliseconds</div>
                     <div className="text-[10px] text-neutral-500">Instant sub-second user responsiveness</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-white border border-[#FFD4C0]">
+                  <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
                     <div className="text-neutral-500 text-[10px]">2. Proof Generation (GPU/FPGA Cluster)</div>
                     <div className="text-neutral-900 font-bold">~10 to 45 minutes</div>
                     <div className="text-[10px] text-neutral-500">Prover compiles polynomial arithmetic circuit</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-[#FFF4EE]/60 border border-[#FFD4C0]">
+                  <div className="p-2.5 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5]">
                     <div className="text-[#9A3412] font-bold text-[10px]">3. Canonical L1 Hard Finality</div>
                     <div className="text-[#9A3412] font-black text-sm">Instant Upon L1 Verification (~1 Hour)</div>
                     <div className="text-[10px] text-[#C2410C]">Zero waiting period; verified mathematically</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-white border border-[#FFD4C0]">
+                  <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
                     <div className="text-neutral-500 text-[10px]">4. L1 Verification Cost</div>
                     <div className="text-neutral-900 font-bold">~250,000 - 450,000 gas</div>
                     <div className="text-[10px] text-neutral-500">Fixed pairing check gas cost per batch proof</div>
@@ -1241,7 +1241,7 @@ export default function BlockchainLayer2Scaling() {
           </div>
 
           {/* Simulator 4: Cross-Chain Bridge Lock-and-Mint Invariant Engine */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 4</span>
@@ -1361,7 +1361,7 @@ export default function BlockchainLayer2Scaling() {
             </p>
 
             {/* 1.1 Mathematical Derivation */}
-            <div className="p-6 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs sm:text-sm space-y-4">
+            <div className="p-6 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs sm:text-sm space-y-4">
               <div className="text-amber-400 font-bold uppercase tracking-wider text-xs">
                 1.1 Mathematical Proof: The 115.74 TPS Adoption Threshold
               </div>
@@ -1428,7 +1428,7 @@ export default function BlockchainLayer2Scaling() {
             </div>
 
             {/* 1.3 Scalability Trilemma */}
-            <div className="p-6 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-3">
+            <div className="p-6 rounded-xl bg-amber-50/50 border border-amber-200 space-y-3">
               <h3 className="text-lg font-bold text-neutral-900">1.3 The Scalability Trilemma (Vitalik Buterin)</h3>
               <p className="text-sm text-neutral-700 leading-relaxed">
                 The Scalability Trilemma states that a decentralized ledger can achieve at most two of three vital properties: <strong>Decentralization</strong>, <strong>Security</strong>, and <strong>Scalability</strong>.
@@ -1547,7 +1547,7 @@ export default function BlockchainLayer2Scaling() {
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-neutral-900 font-mono">3.1 On-Chain Scaling Techniques</h3>
                 <ul className="text-xs space-y-2 text-neutral-600 list-disc list-inside">
                   <li><strong>Execution Sharding:</strong> Partitioning the base chain into independent shards that execute smart contracts in parallel (largely abandoned by Ethereum due to cross-shard composability fragmentation).</li>
@@ -1557,7 +1557,7 @@ export default function BlockchainLayer2Scaling() {
                 </ul>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-neutral-900 font-mono">3.2 Off-Chain Scaling Techniques</h3>
                 <ul className="text-xs space-y-2 text-neutral-600 list-disc list-inside">
                   <li><strong>State Channels:</strong> Peer-to-peer off-chain balance exchanges with on-chain opening and closing settlement.</li>
@@ -1617,7 +1617,7 @@ export default function BlockchainLayer2Scaling() {
 
           {/* Part 4: State Channels */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 4</span>
               <span>•</span>
               <span>PEER-TO-PEER CHANNELS</span>
@@ -1659,7 +1659,7 @@ export default function BlockchainLayer2Scaling() {
             </div>
 
             {/* Worked Example */}
-            <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
+            <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
               <div className="text-amber-400 font-bold text-xs uppercase">
                 4.2 Worked Example: Alice & Bob Settlement
               </div>
@@ -1732,7 +1732,7 @@ export default function BlockchainLayer2Scaling() {
               A sidechain is an independent blockchain running parallel to Ethereum, running its own consensus mechanism (typically Proof of Stake) and connected to Ethereum via a two-way custody bridge. The most famous example is <strong>Polygon PoS</strong>.
             </p>
 
-            <div className="p-6 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-4">
+            <div className="p-6 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-4">
               <div className="text-amber-400 font-bold uppercase tracking-wider text-xs">
                 5.2 Sidechain Architecture & Checkpoint Flow
               </div>
@@ -1750,7 +1750,7 @@ export default function BlockchainLayer2Scaling() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-neutral-900 font-mono">5.3 Advantages of Sidechains</h3>
                 <ul className="text-xs space-y-2 text-neutral-600 list-disc list-inside">
                   <li><strong>Instant Throughput:</strong> Produces blocks every 2 seconds with high gas limits (~7,000 TPS theoretical).</li>
@@ -1760,7 +1760,7 @@ export default function BlockchainLayer2Scaling() {
                 </ul>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-red-900 font-mono">5.4 Critical Security Risks</h3>
                 <ul className="text-xs space-y-2 text-neutral-600 list-disc list-inside">
                   <li><strong>Sovereign Security Budget:</strong> Security is bounded by the market cap of the sidechain token, NOT Ethereum's $400B economic security.</li>
@@ -1852,7 +1852,7 @@ export default function BlockchainLayer2Scaling() {
             </div>
 
             {/* State Transition Formula */}
-            <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
+            <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
               <div className="text-amber-400 font-bold text-xs uppercase">
                 6.3 The Rollup State Transition Function
               </div>
@@ -1910,7 +1910,7 @@ export default function BlockchainLayer2Scaling() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Components */}
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-neutral-900 font-mono">7.2 Core Components of an Optimistic Rollup</h3>
                 <ul className="text-xs space-y-2 text-neutral-600 list-disc list-inside">
                   <li><strong>Sequencer:</strong> Accepts, executes, and batches user transactions with instant soft receipts.</li>
@@ -1922,7 +1922,7 @@ export default function BlockchainLayer2Scaling() {
               </div>
 
               {/* Dispute Mechanics */}
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-neutral-900 font-mono">7.3 Interactive Bisection Algorithm</h3>
                 <p className="text-xs text-neutral-600 leading-relaxed">
                   Rather than re-executing an entire transaction on L1 (which could exceed the 30M gas block limit), Arbitrum Nitro uses an interactive bisection binary search:
@@ -1938,7 +1938,7 @@ export default function BlockchainLayer2Scaling() {
             </div>
 
             {/* 7-Day Challenge Window */}
-            <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-3">
+            <div className="p-5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-3">
               <h3 className="text-base font-bold text-neutral-900 font-mono">7.4 Why the 7-Day Challenge Period is Mandatory</h3>
               <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
                 The 7-day challenge period is an intentional cryptoeconomic security barrier against <strong>Censorship and L1 Congestion Attacks</strong>. If a malicious proposer submits an invalid state root stealing user funds, the attacker could attempt to censor honest challengers by spamming Ethereum L1 with maximum-gas transactions, stuffing blocks, or bribing miners/validators to ignore challenger fraud proofs. A 7-day window ensures that honest validators have ample time to break through congestion and publish their dispute transaction before the withdrawal is finalized.
@@ -1951,7 +1951,7 @@ export default function BlockchainLayer2Scaling() {
 
           {/* Part 8: Zero-Knowledge Rollups */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 8</span>
               <span>•</span>
               <span>ZK ROLLUPS</span>
@@ -1964,7 +1964,7 @@ export default function BlockchainLayer2Scaling() {
             </p>
 
             {/* Validity Proof Math */}
-            <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
+            <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
               <div className="text-amber-400 font-bold text-xs uppercase">
                 8.2 Cryptographic Validity Verification Math
               </div>
@@ -2105,14 +2105,14 @@ export default function BlockchainLayer2Scaling() {
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-neutral-900 font-mono">10.1 The Data Withholding Attack</h3>
                 <p className="text-xs text-neutral-600 leading-relaxed">
                   If an operator posts a new state root to L1 but refuses to publish the transaction data (withholding it), honest nodes cannot verify the state transitions, calculate new user balances, or create withdrawal proofs. Even in ZK rollups, data withholding prevents users from determining their account balances to withdraw.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-neutral-900 font-mono">10.3 Calldata Bottleneck (Pre-Dencun)</h3>
                 <p className="text-xs text-neutral-600 leading-relaxed">
                   Before Ethereum's Dencun hard fork, rollups posted data to L1 as <code>calldata</code>. Every non-zero byte cost <strong>16 gas</strong>, competing directly with L1 DeFi transactions. Calldata costs accounted for over <strong>85% to 95%</strong> of the total fees paid by rollup users.
@@ -2163,7 +2163,7 @@ export default function BlockchainLayer2Scaling() {
             </div>
 
             {/* DAS */}
-            <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
+            <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
               <div className="text-amber-400 font-bold text-xs uppercase">
                 10.5 Data Availability Sampling (DAS) & 2D Erasure Coding
               </div>
@@ -2217,7 +2217,7 @@ export default function BlockchainLayer2Scaling() {
 
             {/* Centralization Risks & Forced Inclusion */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-red-900 font-mono">11.3 Centralization Risks of Single Sequencers</h3>
                 <ul className="text-xs space-y-2 text-neutral-600 list-disc list-inside">
                   <li><strong>Single Point of Failure:</strong> If the sequencer server crashes or experiences DDoS, L2 transaction execution halts temporarily.</li>
@@ -2226,7 +2226,7 @@ export default function BlockchainLayer2Scaling() {
                 </ul>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-emerald-900 font-mono">11.5 Censorship Defense: L1 Forced Inclusion</h3>
                 <p className="text-xs text-neutral-600 leading-relaxed">
                   To preserve censorship resistance, production rollups implement an L1 <strong>Delayed Inbox</strong> or <code>forceInclusion</code> mechanism.
@@ -2295,7 +2295,7 @@ export default function BlockchainLayer2Scaling() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Arbitrum */}
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-neutral-900 font-mono">13.1 Arbitrum (Offchain Labs)</h3>
                 <p className="text-xs text-neutral-600 leading-relaxed">
                   Built on the <strong>Nitro</strong> tech stack (compiling Geth inside WebAssembly). Nitro executes EVM natively and compiles to WASM for interactive bisection fraud proofs.
@@ -2308,7 +2308,7 @@ export default function BlockchainLayer2Scaling() {
               </div>
 
               {/* Optimism */}
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-neutral-900 font-mono">13.2 Optimism & The Superchain</h3>
                 <p className="text-xs text-neutral-600 leading-relaxed">
                   Built on the modular <strong>OP Stack</strong> (Bedrock architecture) separating Consensus (op-node) from Execution (op-geth).
@@ -2320,7 +2320,7 @@ export default function BlockchainLayer2Scaling() {
               </div>
 
               {/* Polygon */}
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-neutral-900 font-mono">13.3 Polygon 2.0 & Polygon CDK</h3>
                 <p className="text-xs text-neutral-600 leading-relaxed">
                   Transitioning from sovereign sidechain architecture into an interconnected ZK-powered rollup ecosystem.
@@ -2333,7 +2333,7 @@ export default function BlockchainLayer2Scaling() {
               </div>
 
               {/* zkSync */}
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-3">
                 <h3 className="text-base font-bold text-neutral-900 font-mono">13.4 zkSync Era & The ZK Stack</h3>
                 <p className="text-xs text-neutral-600 leading-relaxed">
                   A Type-4 zkEVM built natively with Account Abstraction and hyper-scalable recursive ZK proofs.
@@ -2348,7 +2348,7 @@ export default function BlockchainLayer2Scaling() {
 
           {/* Part 14: Cross-Chain Interoperability */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 14</span>
               <span>•</span>
               <span>INTEROPERABILITY</span>
@@ -2361,14 +2361,14 @@ export default function BlockchainLayer2Scaling() {
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-mono">
-              <div className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
+              <div className="p-5 rounded-xl bg-neutral-50 border border-neutral-200 space-y-2">
                 <div className="font-bold text-neutral-900">L1-to-L2 Message Passing (Deposits)</div>
                 <p className="text-neutral-600 leading-relaxed">
                   User invokes L1 contract &rarr; L1 Bridge records deposit and emits event &rarr; Sequencer reads L1 event &rarr; Sequencer creates a corresponding transaction on L2 (e.g. Arbitrum Retryable Ticket) &rarr; Assets minted on L2.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
+              <div className="p-5 rounded-xl bg-neutral-50 border border-neutral-200 space-y-2">
                 <div className="font-bold text-neutral-900">L2-to-L1 Message Passing (Withdrawals)</div>
                 <p className="text-neutral-600 leading-relaxed">
                   User calls L2 Bridge `burn()` &rarr; L2 appends message to Merkle tree &rarr; Batch committed to L1 &rarr; Dispute period passes (Optimistic) or proof verified (ZK) &rarr; User submits Merkle proof to L1 Outbox to unlock assets.
@@ -2392,7 +2392,7 @@ export default function BlockchainLayer2Scaling() {
             </p>
 
             {/* Invariant Equation */}
-            <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
+            <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
               <div className="text-amber-400 font-bold text-xs uppercase">
                 15.4 The Fundamental Bridge Security Invariant
               </div>
@@ -2468,7 +2468,7 @@ export default function BlockchainLayer2Scaling() {
             </div>
 
             {/* Replay Protection Struct */}
-            <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
+            <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-3">
               <div className="text-amber-400 font-bold text-xs uppercase">
                 Secure Cross-Chain Message Header Struct
               </div>
@@ -2502,28 +2502,28 @@ export default function BlockchainLayer2Scaling() {
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-mono">
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-2">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-2">
                 <div className="font-bold text-neutral-900">block.number vs ArbSys.arbBlockNumber()</div>
                 <p className="text-neutral-600 leading-relaxed">
                   On Arbitrum, <code>block.number</code> returns the underlying Ethereum L1 block number (updating every ~12s). However, Arbitrum generates L2 blocks every 250ms! A contract measuring duration by block counts will run 48x slower than expected. To read actual L2 blocks, query <code>ArbSys(100).arbBlockNumber()</code>.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-2">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-2">
                 <div className="font-bold text-neutral-900">Dual-Tier Gas Metering Model</div>
                 <p className="text-neutral-600 leading-relaxed">
                   L2 transactions charge two separate gas fees: 1) L2 Execution Gas (CPU and memory consumption on the sequencer), and 2) L1 Calldata/Blob Gas (the cost to publish the transaction data to Ethereum). Contracts must never assume gas prices are static.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-2">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-2">
                 <div className="font-bold text-neutral-900">block.coinbase & Mining Opcodes</div>
                 <p className="text-neutral-600 leading-relaxed">
                   <code>block.coinbase</code> returns the fee collector address configured by the sequencer, NOT an Ethereum proof-of-work/stake validator. <code>DIFFICULTY</code> (or <code>PREVRANDAO</code>) returns a constant or L1-derived value, not an unbiasable source of randomness.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-2">
+              <div className="p-5 rounded-xl bg-white border border-neutral-200 space-y-2">
                 <div className="font-bold text-neutral-900">PUSH0 Opcode Support</div>
                 <p className="text-neutral-600 leading-relaxed">
                   Solidity 0.8.20 introduced the <code>PUSH0</code> opcode (Shanghai hard fork). While Arbitrum and Optimism support <code>PUSH0</code>, older L2 chains and certain sidechains reverted on this opcode until upgraded. Always verify target chain compiler compatibility in <code>foundry.toml</code>.
@@ -2550,7 +2550,7 @@ export default function BlockchainLayer2Scaling() {
           </div>
 
           {/* Simulator 1: Rollup Fee & Throughput Economics Calculator */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 1</span>
@@ -2563,7 +2563,7 @@ export default function BlockchainLayer2Scaling() {
                   onClick={() => setPostingMode(postingMode === "blobs" ? "calldata" : "blobs")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                     postingMode === "blobs"
-                      ? "bg-emerald-600 text-white shadow-sm"
+                      ? "bg-emerald-600 text-white"
                       : "bg-neutral-800 text-neutral-100"
                   }`}
                 >
@@ -2706,7 +2706,7 @@ export default function BlockchainLayer2Scaling() {
           </div>
 
           {/* Simulator 2: Optimistic Fault Dispute Game (Interactive Bisection) */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 2</span>
@@ -2784,7 +2784,7 @@ export default function BlockchainLayer2Scaling() {
                       <button
                         type="button"
                         onClick={stepBisection}
-                        className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-mono font-bold transition-all shadow-sm"
+                        className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-mono font-bold transition-all"
                       >
                         Perform Bisection Round ({bisectionRange[1] - bisectionRange[0]} steps &rarr; {Math.ceil((bisectionRange[1] - bisectionRange[0]) / 2)} steps)
                       </button>
@@ -2792,7 +2792,7 @@ export default function BlockchainLayer2Scaling() {
                       <button
                         type="button"
                         onClick={executeOneStepProof}
-                        className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-mono font-bold transition-all shadow-sm animate-pulse"
+                        className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-mono font-bold transition-all animate-pulse"
                       >
                         Execute One-Step Proof on L1 EVM (Single Opcode at Step 42)
                       </button>
@@ -2816,7 +2816,7 @@ export default function BlockchainLayer2Scaling() {
           </div>
 
           {/* Simulator 3: ZK Validity Proof vs Optimistic Rollup Finality Timeline */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="pb-4 border-b border-neutral-200">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 3</span>
               <h3 className="text-xl font-bold text-neutral-900">ZK Validity Proof vs Optimistic Rollup Finality Lifecycle</h3>
@@ -2869,22 +2869,22 @@ export default function BlockchainLayer2Scaling() {
                 </div>
 
                 <div className="space-y-3 text-xs font-mono">
-                  <div className="p-2.5 rounded-lg bg-white border border-[#FFD4C0]">
+                  <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
                     <div className="text-neutral-500 text-[10px]">1. Soft Finality (Sequencer)</div>
                     <div className="text-neutral-900 font-bold">~250 milliseconds</div>
                     <div className="text-[10px] text-neutral-500">Instant sub-second user responsiveness</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-white border border-[#FFD4C0]">
+                  <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
                     <div className="text-neutral-500 text-[10px]">2. Proof Generation (GPU/FPGA Cluster)</div>
                     <div className="text-neutral-900 font-bold">~10 to 45 minutes</div>
                     <div className="text-[10px] text-neutral-500">Prover compiles polynomial arithmetic circuit</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-[#FFF4EE]/60 border border-[#FFD4C0]">
+                  <div className="p-2.5 rounded-lg bg-[#F4F4F5] border border-[#E5E5E5]">
                     <div className="text-[#9A3412] font-bold text-[10px]">3. Canonical L1 Hard Finality</div>
                     <div className="text-[#9A3412] font-black text-sm">Instant Upon L1 Verification (~1 Hour)</div>
                     <div className="text-[10px] text-[#C2410C]">Zero waiting period; verified mathematically</div>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-white border border-[#FFD4C0]">
+                  <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
                     <div className="text-neutral-500 text-[10px]">4. L1 Verification Cost</div>
                     <div className="text-neutral-900 font-bold">~250,000 - 450,000 gas</div>
                     <div className="text-[10px] text-neutral-500">Fixed pairing check gas cost per batch proof</div>
@@ -2895,7 +2895,7 @@ export default function BlockchainLayer2Scaling() {
           </div>
 
           {/* Simulator 4: Cross-Chain Bridge Lock-and-Mint Invariant Engine */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200/80 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Simulator 4</span>
@@ -3060,7 +3060,7 @@ export default function BlockchainLayer2Scaling() {
                 <h3 className="text-lg font-bold text-neutral-900 font-mono">17.4 Contract Implementation: src/L2Message.sol</h3>
                 <span className="text-xs font-mono text-neutral-500">Solidity ^0.8.20</span>
               </div>
-              <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs overflow-x-auto">
+              <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs overflow-x-auto">
                 <pre className="leading-relaxed overflow-x-auto [scrollbar-width:thin]">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -3171,7 +3171,7 @@ ARBISCAN_API_KEY="YOUR_ARBISCAN_API_KEY"`}
             {/* Deployment Script */}
             <div className="space-y-3">
               <h3 className="text-lg font-bold text-neutral-900 font-mono">17.7 Deployment Script: script/DeployL2Message.s.sol</h3>
-              <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs overflow-x-auto">
+              <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs overflow-x-auto">
                 <pre className="leading-relaxed overflow-x-auto [scrollbar-width:thin]">
 {`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -3198,7 +3198,7 @@ contract DeployL2Message is Script {
             {/* CLI Commands */}
             <div className="space-y-3">
               <h3 className="text-lg font-bold text-neutral-900 font-mono">17.8 Foundry Deployment & Interaction Commands</h3>
-              <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-4">
+              <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs space-y-4">
                 <div>
                   <div className="text-neutral-400 mb-1"># 1. Compile Smart Contracts</div>
                   <code className="text-amber-400">forge build</code>
@@ -3225,7 +3225,7 @@ contract DeployL2Message is Script {
             </div>
 
             {/* Arbiscan Observations */}
-            <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-3">
+            <div className="p-5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-3">
               <h3 className="text-base font-bold text-neutral-900 font-mono">17.9 Six Critical Observations on Arbiscan</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs font-mono">
                 <div className="p-3 rounded-xl bg-white border border-amber-200">
@@ -3267,7 +3267,7 @@ contract DeployL2Message is Script {
             {/* Architecture Directory Structure */}
             <div className="space-y-3">
               <h3 className="text-lg font-bold text-neutral-900 font-mono">18.1 Capstone Architecture & Directory Layout</h3>
-              <div className="p-5 rounded-2xl bg-neutral-900 text-neutral-100 font-mono text-xs overflow-x-auto">
+              <div className="p-5 rounded-xl bg-neutral-900 text-neutral-100 font-mono text-xs overflow-x-auto">
                 <pre className="leading-relaxed overflow-x-auto [scrollbar-width:thin]">
 {`mini-rollup-simulation/
 ├── contracts/
@@ -3340,7 +3340,7 @@ contract DeployL2Message is Script {
               {NUMERICAL_PROBLEMS.map((problem, idx) => {
                 const isOpen = openProblemIndex === idx;
                 return (
-                  <div key={problem.id} className="rounded-2xl border border-neutral-200 bg-white overflow-hidden shadow-sm">
+                  <div key={problem.id} className="rounded-xl border border-neutral-200 bg-white overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setOpenProblemIndex(isOpen ? null : idx)}
@@ -3440,7 +3440,7 @@ contract DeployL2Message is Script {
         <section id="assessment" className="space-y-16">
           {/* Part 19.A: Senior L2 Architect Interview Questions */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF4EE] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#9A3412] text-xs font-mono font-bold tracking-wide">
               <span>PART 19.A</span>
               <span>•</span>
               <span>SENIOR ARCHITECT INTERVIEWS</span>
@@ -3459,7 +3459,7 @@ contract DeployL2Message is Script {
                 onClick={() => setInterviewFilter("all")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                   interviewFilter === "all"
-                    ? "bg-neutral-900 text-white shadow-sm"
+                    ? "bg-neutral-900 text-white"
                     : "bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-50"
                 }`}
               >
@@ -3472,7 +3472,7 @@ contract DeployL2Message is Script {
                   onClick={() => setInterviewFilter(ctx)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                     interviewFilter === ctx
-                      ? "bg-amber-600 text-white shadow-sm"
+                      ? "bg-amber-600 text-white"
                       : "bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-50"
                   }`}
                 >
@@ -3486,7 +3486,7 @@ contract DeployL2Message is Script {
               {filteredInterviews.map((item) => {
                 const isExpanded = expandedInterviewId === item.id;
                 return (
-                  <div key={item.id} className="rounded-2xl border border-neutral-200 bg-white overflow-hidden shadow-sm">
+                  <div key={item.id} className="rounded-xl border border-neutral-200 bg-white overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setExpandedInterviewId(isExpanded ? null : item.id)}
@@ -3564,7 +3564,7 @@ contract DeployL2Message is Script {
                 const isCorrect = selectedOption === q.correctAnswer;
 
                 return (
-                  <div key={q.id} className="p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm space-y-4">
+                  <div key={q.id} className="p-6 rounded-xl bg-white border border-neutral-200 space-y-4">
                     <div className="flex items-start justify-between gap-4">
                       <div className="space-y-1">
                         <span className="text-xs font-mono font-bold text-amber-600 uppercase tracking-wider">
@@ -3679,7 +3679,7 @@ contract DeployL2Message is Script {
                   href={res.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-5 rounded-2xl bg-white border border-neutral-200 hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between group space-y-3"
+                  className="p-5 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 transition-all flex flex-col justify-between group space-y-3"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-neutral-400 group-hover:text-amber-600 transition-colors">
@@ -3712,7 +3712,7 @@ contract DeployL2Message is Script {
             <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
               Layer 2 scaling is not an incremental optimization—it is a fundamental architectural paradigm shift that solves the Blockchain Scalability Trilemma. By decoupling high-speed transaction execution from consensus and data availability, rollups scale Ethereum horizontally while inheriting 100% of its cryptographic security and censorship resistance.
             </p>
-            <div className="p-4 rounded-2xl bg-neutral-800/80 border border-neutral-700/80 text-xs font-mono text-neutral-200 space-y-2">
+            <div className="p-4 rounded-xl bg-neutral-800/80 border border-neutral-700/80 text-xs font-mono text-neutral-200 space-y-2">
               <div className="text-amber-400 font-bold uppercase text-[11px]">Key Architectural Maxims:</div>
               <div>&bull; <strong>Rollups &ne; Sidechains:</strong> Rollups inherit L1 security; sidechains depend strictly on their own independent validator set.</div>
               <div>&bull; <strong>Blobs Decouple Costs:</strong> EIP-4844 frees rollups from competing against L1 DeFi for calldata block space.</div>
@@ -3722,7 +3722,7 @@ contract DeployL2Message is Script {
           </div>
 
           {/* Interactive Checklist Persistent Progress Tracker */}
-          <div className="p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-neutral-200 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200">
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Progress Tracker</span>
@@ -3793,7 +3793,7 @@ contract DeployL2Message is Script {
             </Link>
             <Link
               to="/learning/blockchain/oracles-chainlink"
-              className="w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-600 text-white hover:bg-amber-700 font-mono text-xs font-bold transition-all text-center shadow-sm"
+              className="w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-600 text-white hover:bg-amber-700 font-mono text-xs font-bold transition-all text-center"
             >
               Next: Module 20 (Oracles & Chainlink) &rarr;
             </Link>

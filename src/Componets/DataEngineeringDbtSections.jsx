@@ -37,9 +37,9 @@ export default function DataEngineeringDbtSections() {
   return (
     <div className="space-y-10">
       {/* SECTION 0: Module 13: Analytics Engineering and dbt Overview & Roadmap */}
-      <section id="overview" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="overview" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Roadmap
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Course Roadmap</span>
@@ -56,21 +56,21 @@ export default function DataEngineeringDbtSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Module objective: Understand how raw data is transformed into clean, reliable, tested, documented and business-ready datasets using dbt (Data Build Tool).</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This module builds on the previous two modules:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Module 11 — Apache Spark: You learned how to process large datasets using distributed computing.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Module 12 — Apache Airflow: You learned how to schedule, automate and orchestrate data pipelines.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Module 13 — dbt: You will learn how to transform warehouse data into reliable analytical datasets using modular SQL, testing, documentation and software engineering practices.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">By the end, you should be able to develop a complete dbt project, manage model dependencies, build incremental transformations, implement data quality tests, generate lineage documentation and deploy transformations through CI/CD.</p>
-          <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-950 text-xs sm:text-sm my-3">
-            <strong className="text-orange-900 font-bold block mb-1">Architecture Insight:</strong>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs sm:text-sm my-3">
+            <strong className="text-[#111111] font-bold block mb-1">Architecture Insight:</strong>
             Understanding dbt versions
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The dbt ecosystem has evolved, so there are two generations worth understanding:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -97,9 +97,9 @@ export default function DataEngineeringDbtSections() {
       </section>
 
       {/* SECTION 1: 1. Introduction to Analytics Engineering */}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 1
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Analytics Engineering Foundations</span>
@@ -115,53 +115,53 @@ export default function DataEngineeringDbtSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Analytics Engineering is the discipline of transforming raw data into reliable, structured and well-documented datasets that can be used for analytics, reporting, business intelligence and decision-making.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It combines concepts from three different areas:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data Engineering.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data Analytics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Software Engineering.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Traditionally, Data Engineers build infrastructure and move data between systems, while Data Analysts query the data and generate reports.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>However, raw data is not always ready for business analysis.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It may contain:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Duplicate transactions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Missing customer information.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inconsistent date formats.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Incorrect product categories.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Different currency representations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Unstandardized business terminology.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Records that violate business rules.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Analytics Engineering creates a structured transformation layer between raw data and business consumption.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -171,38 +171,38 @@ export default function DataEngineeringDbtSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Imagine an e-commerce company operating in India, the United States and Europe.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It collects data from:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Website orders.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer registration systems.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Payment gateways.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Product databases.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Delivery platforms.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Marketing applications.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The raw datasets may look like this.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>Raw orders table</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -230,38 +230,38 @@ export default function DataEngineeringDbtSections() {
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">There are several problems:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Order status capitalization is inconsistent.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Duplicate transactions may exist.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer details are stored elsewhere.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue calculations are not standardized.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The business has no consistent definition of completed revenue.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A business analyst cannot simply query this table and assume that the results are correct.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>An Analytics Engineer builds transformation models that standardize these datasets.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>Cleaned orders</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -288,14 +288,14 @@ export default function DataEngineeringDbtSections() {
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Next, the Analytics Engineer builds business-ready tables.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>Customer revenue</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -316,7 +316,7 @@ export default function DataEngineeringDbtSections() {
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Now analysts can use the prepared dataset without repeatedly writing complex transformation logic.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -325,39 +325,39 @@ export default function DataEngineeringDbtSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An Analytics Engineer typically performs the following responsibilities:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data transformation: Convert raw datasets into clean analytical models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data modeling: Design fact tables, dimension tables and business-level datasets.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data quality: Create tests to verify data assumptions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Documentation: Explain what datasets and columns represent.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data lineage: Track where data originated and how transformations depend on one another.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Business logic: Implement consistent definitions for revenue, customer retention, product performance and other metrics.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Version control: Manage transformation code through Git.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Deployment: Test and release transformation changes safely.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>1.4 Data Engineer vs Analytics Engineer vs Data Analyst</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -400,18 +400,18 @@ export default function DataEngineeringDbtSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A typical analytics engineering architecture looks like this:</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">airbyte.com</span>
-            <a href="https://airbyte.com/blog/dbt-data-model?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://airbyte.com/blog/dbt-data-model?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The workflow:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data arrives from source systems.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Ingestion tools load raw data into a data warehouse.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -420,27 +420,27 @@ export default function DataEngineeringDbtSections() {
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Staging models clean and standardize the data.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Intermediate models implement reusable business transformations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Mart models create business-ready datasets.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data tests validate model correctness.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Documentation explains models and relationships.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BI tools consume the prepared datasets.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -453,11 +453,11 @@ export default function DataEngineeringDbtSections() {
             <span>Without Analytics Engineering</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Every analyst independently calculates revenue, customer lifetime value and order counts.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This can produce inconsistent results because different analysts may use different definitions.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -466,49 +466,49 @@ export default function DataEngineeringDbtSections() {
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A centralized model defines revenue and customer metrics once.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>All downstream analysts use the same validated transformation.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This provides:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Consistent business metrics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reusable SQL.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Improved query reliability.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reduced duplicated logic.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Easier maintenance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Better collaboration between engineering and analytics teams.</span>
           </div>
-          <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-950 text-xs sm:text-sm my-3">
-            <strong className="text-orange-900 font-bold block mb-1">Architecture Insight:</strong>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs sm:text-sm my-3">
+            <strong className="text-[#111111] font-bold block mb-1">Architecture Insight:</strong>
             Analytics Engineering transforms data into trusted business information rather than simply moving data between systems.
           </div>
         </div>
       </section>
 
       {/* SECTION 2: 2. What is dbt? */}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 2
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · dbt Ecosystem & Paradigms</span>
@@ -530,35 +530,35 @@ export default function DataEngineeringDbtSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Instead of writing one large SQL query, dbt allows developers to divide transformation logic into smaller, reusable models.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It also provides:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dependency management.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data testing.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Documentation.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data lineage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Incremental transformations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snapshot management.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reusable macros.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>CI/CD integration.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -567,7 +567,7 @@ export default function DataEngineeringDbtSections() {
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Imagine an organization has 200 analytical SQL queries.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Many queries repeat the same logic.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
@@ -577,16 +577,16 @@ export default function DataEngineeringDbtSections() {
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The same logic may be copied into multiple reporting queries.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This creates maintenance problems.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose the business changes the definition of completed revenue.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Every query must be updated manually.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -596,7 +596,7 @@ export default function DataEngineeringDbtSections() {
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Other models can reference it rather than duplicating the SQL.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -609,32 +609,32 @@ export default function DataEngineeringDbtSections() {
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>It executes transformations against the connected data platform.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, it can work with platforms such as:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>PostgreSQL.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snowflake.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Google BigQuery.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Amazon Redshift.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Databricks.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Microsoft Fabric and other supported platforms.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Its core workflow is:</p>
@@ -644,7 +644,7 @@ export default function DataEngineeringDbtSections() {
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The target data platform performs the SQL operations.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -656,7 +656,7 @@ export default function DataEngineeringDbtSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>2.4 Important dbt concepts</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -704,7 +704,7 @@ export default function DataEngineeringDbtSections() {
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>2.5 What dbt does and does not do</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -741,12 +741,12 @@ export default function DataEngineeringDbtSections() {
           </div>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40ShreyasKarle/building-a-modern-elt-pipeline-with-dbt-snowflake-airflow-db518f109248?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40ShreyasKarle/building-a-modern-elt-pipeline-with-dbt-snowflake-airflow-db518f109248?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -780,15 +780,15 @@ export default function DataEngineeringDbtSections() {
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Real-world combination:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Spark processes large raw datasets.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Processed results are stored in a data lake or warehouse.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Airflow coordinates the next transformation workflow.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -798,11 +798,11 @@ dbt tests validate the models.`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BI platforms consume the final datasets.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is a common modern data platform architecture.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -814,9 +814,9 @@ dbt tests validate the models.`}</code>
       </section>
 
       {/* SECTION 3: 3. dbt Architecture and Workflow */}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 3
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Core Architecture & Compilation Graph</span>
@@ -836,13 +836,13 @@ dbt tests validate the models.`}</code>
           </div>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">linkedin.com</span>
-            <a href="https://www.linkedin.com/pulse/dbt-models-explained-materializations-ref-sources-practical-saif-ali-7rpzc?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.linkedin.com/pulse/dbt-models-explained-materializations-ref-sources-practical-saif-ali-7rpzc?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Let's understand its major components.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -851,31 +851,31 @@ dbt tests validate the models.`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Contains:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>SQL models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>YAML configuration.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Macros.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Seeds.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snapshots.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Project configuration.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -888,7 +888,7 @@ dbt tests validate the models.`}</code>
             <span>3. Database Adapter</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Provides platform-specific behavior for the target data platform.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, a PostgreSQL adapter communicates with PostgreSQL, while a Snowflake adapter communicates with Snowflake.</p>
@@ -897,7 +897,7 @@ dbt tests validate the models.`}</code>
             <span>4. Data Warehouse</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Executes the generated SQL statements and stores the resulting relations.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -923,7 +923,7 @@ Important artifacts include:`}</code>
             <span>catalog.json, where generated/configured</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compiled SQL files.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -984,7 +984,7 @@ The workflow is:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The ref() function tells dbt that this model depends on another model.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -995,7 +995,7 @@ SELECT order_id, customer_id, amount FROM analytics.staging.stg_orders`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The actual database, schema and relation names depend on project configuration and the selected target.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1004,27 +1004,27 @@ SELECT order_id, customer_id, amount FROM analytics.staging.stg_orders`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Compilation helps dbt:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Resolve model references.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Replace Jinja expressions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Apply configurations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Generate warehouse-specific SQL.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build dependency information.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Validate the project structure.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">You can examine compiled SQL through:</p>
@@ -1034,7 +1034,7 @@ SELECT order_id, customer_id, amount FROM analytics.staging.stg_orders`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The target/ directory contains generated project artifacts, including compiled SQL for applicable resources.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1053,9 +1053,9 @@ dbt can use this graph to determine the correct execution order and which depend
       </section>
 
       {/* SECTION 4: 4. dbt Core Installation and Configuration */}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 4
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Setup & Profiles Configuration</span>
@@ -1074,7 +1074,7 @@ dbt can use this graph to determine the correct execution order and which depend
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>It enables developers to build and execute dbt projects locally or within their own infrastructure.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -1083,47 +1083,47 @@ dbt can use this graph to determine the correct execution order and which depend
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Develop SQL models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compile transformations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Execute models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Run tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Manage snapshots.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Load seeds.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Generate documentation.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Integrate dbt with Git and Airflow.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Historically, dbt Core was installed with a database-specific adapter.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The newer dbt v2 generation uses a Rust-based runtime and provides a different installation experience.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>For this course, you should understand both, because existing company projects may still run dbt Core v1.x.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1136,7 +1136,7 @@ dbt can use this graph to determine the correct execution order and which depend
 Examples:`}</code>
             </pre>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1163,7 +1163,7 @@ Examples:`}</code>
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The adapter translates dbt operations into the operations supported by the target platform.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1171,11 +1171,11 @@ Examples:`}</code>
             <span>4.3 Installing dbt locally</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>For learning, we will use PostgreSQL as our target database.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>First, create a Python virtual environment.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Windows PowerShell:</p>
@@ -1189,7 +1189,7 @@ python -m pip install dbt-postgres`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This installs the PostgreSQL adapter and its compatible dbt Core dependencies.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For the newer dbt v2 installation:</p>
@@ -1212,7 +1212,7 @@ dbt --help`}</code>
             <span>4.4 Creating your first dbt project</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The dbt init command creates a new project.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -1222,19 +1222,19 @@ The setup process asks for information such as:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Project name.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Database adapter.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Warehouse connection details.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>It creates a new project directory and can configure a local connection profile.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1242,7 +1242,7 @@ The setup process asks for information such as:`}</code>
             <span>4.5 Connecting dbt to PostgreSQL</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>For a local PostgreSQL installation, your profile will contain connection information.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The traditional local profile file is:</p>
@@ -1253,7 +1253,7 @@ The setup process asks for information such as:`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">ecommerce_analytics: target: dev outputs: dev: type: postgres host: localhost user: dbt_user password: "&#123;&#123; env_var('DBT_PASSWORD') &#125;&#125;" port: 5432 dbname: ecommerce schema: dbt_dev threads: 4</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Explanation:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1295,7 +1295,7 @@ The setup process asks for information such as:`}</code>
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use an environment variable rather than placing a real password directly in the configuration.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The corresponding environment variable can be set in PowerShell:</p>
@@ -1331,7 +1331,7 @@ The setup process asks for information such as:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This checks the project configuration and whether dbt can connect to the configured target.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">You can also run:</p>
@@ -1341,11 +1341,11 @@ The setup process asks for information such as:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This checks and parses your project without executing the transformations against the warehouse.</span>
           </div>
-          <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-950 text-xs sm:text-sm my-3">
-            <strong className="text-orange-900 font-bold block mb-1">Architecture Insight:</strong>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs sm:text-sm my-3">
+            <strong className="text-[#111111] font-bold block mb-1">Architecture Insight:</strong>
             dbt v2 and dbt Core v1 have different installation and runtime requirements. Use the version-specific official setup instructions for your chosen adapter.
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -1357,9 +1357,9 @@ The setup process asks for information such as:`}</code>
       </section>
 
       {/* SECTION 5: 5. Building dbt Projects */}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 5
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Project Structure & Layering (Staging, Int, Marts)</span>
@@ -1390,7 +1390,7 @@ The setup process asks for information such as:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Contains SQL models that transform input data into analytical datasets.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1398,7 +1398,7 @@ The setup process asks for information such as:`}</code>
             <span>staging/</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Contains initial cleaning and standardization of source tables.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1406,7 +1406,7 @@ The setup process asks for information such as:`}</code>
             <span>intermediate/</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Contains reusable transformation logic between staging and marts.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1414,7 +1414,7 @@ The setup process asks for information such as:`}</code>
             <span>marts/</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Contains business-facing datasets for reporting and analytics.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -1423,7 +1423,7 @@ The setup process asks for information such as:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Contains small, version-controlled CSV reference datasets.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -1432,7 +1432,7 @@ The setup process asks for information such as:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Contains historical tracking definitions.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -1441,7 +1441,7 @@ The setup process asks for information such as:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Contains custom data quality test queries.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -1450,7 +1450,7 @@ The setup process asks for information such as:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Contains reusable Jinja and SQL logic.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1458,7 +1458,7 @@ The setup process asks for information such as:`}</code>
             <span>analyses/</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Contains analytical SQL files that dbt can compile but does not materialize as standard models.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1467,7 +1467,7 @@ The setup process asks for information such as:`}</code>
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/tech-with-abhishek/10-game-changing-dbt-tips-i-wish-i-knew-before-my-first-production-model-363f46b215f0?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/tech-with-abhishek/10-game-changing-dbt-tips-i-wish-i-knew-before-my-first-production-model-363f46b215f0?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -1478,19 +1478,19 @@ The setup process asks for information such as:`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Purpose:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Rename columns.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Standardize data types.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Normalize statuses.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Handle basic source-specific cleaning.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -1504,19 +1504,19 @@ The setup process asks for information such as:`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Purpose:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Join staging models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Implement reusable transformations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Prepare complex calculations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Standardize business logic across downstream models.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1530,23 +1530,23 @@ The setup process asks for information such as:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build customer metrics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Calculate revenue.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Prepare reporting datasets.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Support BI dashboards.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This architecture creates a clean separation between source-specific logic and business-facing analytics.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1554,10 +1554,10 @@ The setup process asks for information such as:`}</code>
             <span>5.4 Understanding model naming conventions</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Professional dbt projects often use naming prefixes.</span>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1584,7 +1584,7 @@ The setup process asks for information such as:`}</code>
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Naming conventions improve readability and help developers understand the role of each model.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1592,7 +1592,7 @@ The setup process asks for information such as:`}</code>
             <span>5.5 Model configuration</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>You can configure models using SQL files, YAML properties or dbt_project.yml.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example inside SQL:</p>
@@ -1606,9 +1606,9 @@ The setup process asks for information such as:`}</code>
       </section>
 
       {/* SECTION 6: 6. Models and Model Dependencies */}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 6
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Model SQL & Selection Syntax</span>
@@ -1622,7 +1622,7 @@ The setup process asks for information such as:`}</code>
             <span>6.1 What is a dbt model?</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A model is a SQL file containing a SELECT query that defines how a dataset should be created.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -1633,28 +1633,28 @@ SELECT order_id, customer_id, product_id, amount, order_status, order_date FROM 
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>When dbt executes this model, it creates the target relation according to its configured materialization.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A model can be:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A view.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A table.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>An incremental table.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>An ephemeral model.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A materialized view, when supported by the adapter.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1662,15 +1662,15 @@ SELECT order_id, customer_id, product_id, amount, order_status, order_date FROM 
             <span>6.2 Models are not necessarily physical tables</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is an important distinction.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A model defines transformation logic.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The materialization determines how dbt represents the model in the target database.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
@@ -1680,7 +1680,7 @@ SELECT order_id, customer_id, product_id, amount, order_status, order_date FROM 
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This creates a database view rather than a physical table.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1724,23 +1724,23 @@ dbt automatically recognizes the model dependencies from the ref() statements.`}
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">They allow dbt to:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Determine execution order.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Execute independent models in parallel.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build downstream models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Identify affected models after a change.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Generate lineage graphs.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -1765,16 +1765,16 @@ dbt run --select +int_orders+`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is particularly useful in large projects where rebuilding everything is unnecessary.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 7: 7. Sources and References */}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 7
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Sources, ref() & Freshness Checks</span>
@@ -1784,7 +1784,7 @@ dbt run --select +int_orders+`}</code>
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sources and references are among the most fundamental dbt concepts.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1792,13 +1792,13 @@ dbt run --select +int_orders+`}</code>
             <span>7.1 What is a Source?</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A source represents an existing table or data object that exists outside dbt's model graph.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, a company may have already loaded raw data into PostgreSQL or Snowflake.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Database: ecommerce Schema: raw Tables: orders customers products payments</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>These tables were produced by ingestion systems, not by dbt models.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -1818,7 +1818,7 @@ sources: - name: ecommerce database: ecommerce schema: raw tables: - name: order
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This tells dbt that these input tables exist in the specified database and schema.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1834,11 +1834,11 @@ SELECT * FROM {{ source('ecommerce', 'orders') }}`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The source() function tells dbt that the model depends on a declared external source.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>It also makes the source relationship available in the dependency graph.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1846,7 +1846,7 @@ SELECT * FROM {{ source('ecommerce', 'orders') }}`}</code>
             <span>7.4 What is ref()?</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The ref() function references another dbt model.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -1857,7 +1857,7 @@ dbt resolves the model reference to the appropriate database relation and regist
 7.5 Difference between source() and ref()`}</code>
             </pre>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1887,7 +1887,7 @@ dbt resolves the model reference to the appropriate database relation and regist
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data can be present but outdated.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, an orders table was last updated three days ago, but the business expects it to update daily.</p>
@@ -1900,15 +1900,15 @@ Here:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A source older than 12 hours raises a warning.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A source older than 24 hours raises an error.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The timestamp column must accurately represent when the relevant data was loaded.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For freshness checks, use the appropriate command for your dbt generation. In dbt v2, the top-level dbt freshness command replaces the older source-only command for checking configured sources and models.</p>
@@ -1923,36 +1923,36 @@ Here:`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Use sources when:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Connecting to ingested raw tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Tracking data freshness.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Documenting external data dependencies.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Testing raw input assumptions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Building a clear lineage graph from source systems to analytical models.</span>
           </div>
-          <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-950 text-xs sm:text-sm my-3">
-            <strong className="text-orange-900 font-bold block mb-1">Architecture Insight:</strong>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs sm:text-sm my-3">
+            <strong className="text-[#111111] font-bold block mb-1">Architecture Insight:</strong>
             source() identifies where data comes from; ref() identifies another model built inside your dbt project.
           </div>
         </div>
       </section>
 
       {/* SECTION 8: 8. Jinja Templating */}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 8
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Jinja Variables, Loops & Conditionals</span>
@@ -1962,7 +1962,7 @@ Here:`}</code>
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Jinja is a templating language that allows developers to dynamically generate SQL.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -1971,27 +1971,27 @@ Here:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Variables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Loops.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Conditional statements.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reusable macros.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dynamic model configurations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Environment-dependent SQL.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2007,11 +2007,11 @@ Here:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>If the list of payment methods changes, you must update the SQL manually.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Jinja allows you to generate repetitive SQL dynamically.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2024,14 +2024,14 @@ Here:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Jinja generates the repeated SQL expressions.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>8.3 Understanding Jinja syntax</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2056,7 +2056,7 @@ Here:`}</code>
             <span>8.4 Conditional logic</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>You can use conditional statements to change SQL generation.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -2065,7 +2065,7 @@ Here:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This example uses different SQL filters depending on the active target.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Be careful: environment-specific transformations should have an intentional business and testing rationale. Do not let dev and production silently produce incompatible definitions of a business metric.</p>
@@ -2074,7 +2074,7 @@ Here:`}</code>
             <span>8.5 Using dbt variables</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>You can pass parameters through vars.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -2090,7 +2090,7 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             <span>8.6 Using environment variables</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Environment variables are useful for external configuration.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -2100,7 +2100,7 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>These are especially useful for distinguishing development, staging and production environments.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2108,15 +2108,15 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             <span>8.7 Why Jinja is useful</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Jinja makes SQL transformations more reusable.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>However, too much template logic can make a model difficult to understand.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use normal SQL whenever it is sufficient, and introduce Jinja for meaningful dynamic behavior.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -2128,9 +2128,9 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
       </section>
 
       {/* SECTION 9: 9. Model Materializations */}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 9
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · View, Table, Incremental, Ephemeral & MatView</span>
@@ -2140,11 +2140,11 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Materialization defines how dbt persists the result of a model in the target data platform.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>It is one of the most important configuration concepts in dbt.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2158,7 +2158,7 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>There are several ways to make its output available to downstream users.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -2167,7 +2167,7 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Store a physical table.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -2176,7 +2176,7 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Embed the SQL inside another model.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -2185,7 +2185,7 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>These choices affect execution time, storage consumption and query performance.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2194,30 +2194,30 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">dataengineeringinprogress.medium.com</span>
-            <a href="https://dataengineeringinprogress.medium.com/dbt-materializations-what-actually-happens-when-you-change-config-d32428388055?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://dataengineeringinprogress.medium.com/dbt-materializations-what-actually-happens-when-you-change-config-d32428388055?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The five built-in materializations are:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>View.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Table.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Incremental.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Ephemeral.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Materialized View.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2232,7 +2232,7 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>When dbt runs this model, it creates or replaces the view according to the adapter's implementation.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2240,19 +2240,19 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             <span>Advantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Little additional storage for the view itself.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Automatically reflects changes in underlying data when queried.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Useful for simple transformations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fast model creation.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2260,36 +2260,36 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             <span>Disadvantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Complex views may execute slowly.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Multiple layers of nested views can create expensive queries.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Query costs can increase when many users access the view.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Best use cases:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Simple staging models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Column selection.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Renaming.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Basic type casting.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Lightweight transformations.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2297,7 +2297,7 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             <span>9.4 Table Materialization</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A Table stores the results of a query physically in the target database.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -2307,7 +2307,7 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Each normal full table rebuild recreates the table from the model query.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2315,19 +2315,19 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             <span>Advantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fast downstream queries.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Good for repeated analytical workloads.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Stores precomputed results.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Useful for expensive transformations.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2335,32 +2335,32 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             <span>Disadvantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Requires storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Full rebuilds may take considerable time.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>New source data does not automatically appear until the model is rebuilt.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Best use cases:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fact tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dimension tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BI reporting models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Frequently queried aggregations.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2369,11 +2369,11 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An Incremental model updates an existing table by processing new or changed records instead of rebuilding the entire dataset every time.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is useful when a source table contains billions of historical records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>We will study this in detail in Section 10.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2381,11 +2381,11 @@ dbt run --vars '{"start_date": "2026-01-01"}'`}</code>
             <span>9.6 Ephemeral Materialization</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>An Ephemeral model is not created as a physical table or view in the database.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Instead, dbt injects its SQL into downstream models using a Common Table Expression (CTE).</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -2399,15 +2399,15 @@ Advantages:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Does not create extra warehouse relations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Provides reusable SQL logic.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Keeps the database namespace cleaner.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2415,32 +2415,32 @@ Advantages:`}</code>
             <span>Disadvantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Cannot be queried directly.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Repeated use may expand SQL significantly.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Can make debugging complicated.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Not suitable for every large or complex transformation.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Best use cases:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Small reusable transformation steps.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Lightweight intermediate SQL.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Logic that does not need an independently queryable relation.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2455,7 +2455,7 @@ Advantages:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Materialized view support and refresh capabilities differ between database adapters.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2463,15 +2463,15 @@ Advantages:`}</code>
             <span>Advantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Can improve analytical query performance.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Can precompute expensive operations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>May support platform-managed refresh mechanisms.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2479,22 +2479,22 @@ Advantages:`}</code>
             <span>Disadvantages:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Requires storage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Refresh behavior varies by platform.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>May have database-specific limitations.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>9.8 Comparing materializations</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2537,9 +2537,9 @@ Advantages:`}</code>
       </section>
 
       {/* SECTION 10: 10. Incremental Models */}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Incremental Strategies, Lookbacks & Full Refresh</span>
@@ -2549,11 +2549,11 @@ Advantages:`}</code>
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Incremental models are extremely important for production analytics engineering.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>They allow dbt to transform only the new or changed data rather than rebuilding an entire dataset.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2562,19 +2562,19 @@ Advantages:`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Imagine an e-commerce company stores 500 million historical transactions.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Every day, it receives 2 million new transactions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Using a full table materialization, the company may have to process the entire historical dataset repeatedly.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This can be expensive and slow.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Instead, an incremental model processes the relevant new or changed records.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2583,7 +2583,7 @@ Advantages:`}</code>
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">conduktor.io</span>
-            <a href="https://conduktor.io/glossary/dbt-incremental-models-efficient-transformations?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://conduktor.io/glossary/dbt-incremental-models-efficient-transformations?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -2627,7 +2627,7 @@ Existing Table | + | New / Changed Records | v Incremental Processing | v Update
             <span>materialized='incremental'</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Tells dbt to use incremental materialization.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2646,7 +2646,7 @@ Existing Table | + | New / Changed Records | v Incremental Processing | v Update
             <span>this</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Refers to the current model's target relation.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2654,7 +2654,7 @@ Existing Table | + | New / Changed Records | v Incremental Processing | v Update
             <span>updated_at</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A common column used to identify records that have changed.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2662,7 +2662,7 @@ Existing Table | + | New / Changed Records | v Incremental Processing | v Update
             <span>10.5 Incremental strategies</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Incremental write strategies differ by adapter.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2674,11 +2674,11 @@ Existing Table | + | New / Changed Records | v Incremental Processing | v Update
             <span>Append</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Adds new records to the existing relation.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Useful when incoming records are genuinely new and historical rows never need modification.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -2687,11 +2687,11 @@ Existing Table | + | New / Changed Records | v Incremental Processing | v Update
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Matches source records against existing records using a key and inserts or updates the appropriate rows.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Useful for data that receives updates.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -2700,15 +2700,15 @@ Existing Table | + | New / Changed Records | v Incremental Processing | v Update
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Deletes existing target rows for matching keys or partitions and inserts the replacement records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Useful for certain warehouse-specific replacement patterns.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The exact strategies supported and their configuration syntax must be checked for the chosen adapter.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2716,20 +2716,20 @@ Existing Table | + | New / Changed Records | v Incremental Processing | v Update
             <span>10.6 Handling late-arriving data</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A major problem in incremental processing is late-arriving data.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose the model runs every day.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A transaction arrives on November 9 but has an updated_at value of November 7.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A strict filter based only on the maximum timestamp could miss it.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>One solution is a lookback window.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -2738,15 +2738,15 @@ Existing Table | + | New / Changed Records | v Incremental Processing | v Update
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The interval syntax is warehouse-specific, so adjust it for the target database.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The purpose is to reprocess a small recent period to capture delayed records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>If using an update-based strategy, a proper unique key and deduplication logic are also essential.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2754,7 +2754,7 @@ Existing Table | + | New / Changed Records | v Incremental Processing | v Update
             <span>10.7 Full refresh</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sometimes a model must be rebuilt entirely.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">You can request:</p>
@@ -2767,26 +2767,26 @@ This can be useful when:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Transformation logic changes substantially.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Historical records need corrections.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>An incremental model has incorrect accumulated state.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Source data has been reconstructed.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>10.8 Incremental vs full table</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2819,43 +2819,43 @@ This can be useful when:`}</code>
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Updated records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Late-arriving events.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Deleted records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Timezone consistency.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Null timestamps.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Duplicate source records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Concurrent runs.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Full-refresh procedures.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Schema changes.</span>
           </div>
-          <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-950 text-xs sm:text-sm my-3">
-            <strong className="text-orange-900 font-bold block mb-1">Architecture Insight:</strong>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs sm:text-sm my-3">
+            <strong className="text-[#111111] font-bold block mb-1">Architecture Insight:</strong>
             Design incremental models to be idempotent and test them against both initial-load and repeat-execution scenarios.
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">dbt's official documentation explains incremental model filtering, the is_incremental() macro, unique keys and adapter-specific behavior.</p>
@@ -2868,9 +2868,9 @@ This can be useful when:`}</code>
       </section>
 
       {/* SECTION 11: 11. Seeds and Snapshots */}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Static Seeds & SCD Type 2 Snapshots</span>
@@ -2880,19 +2880,19 @@ This can be useful when:`}</code>
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Seeds and snapshots solve two different problems in dbt.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Seeds load small, static reference datasets into your warehouse.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snapshots preserve historical versions of records that change over time.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Understanding both is important for data engineering.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -2901,7 +2901,7 @@ This can be useful when:`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A Seed is a CSV file stored within your dbt project that dbt can load into the target data warehouse as a table.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Seeds are best suited to small, relatively static datasets.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider a company that needs country codes and country names.</p>
@@ -2929,7 +2929,7 @@ dbt creates a database table containing the CSV records.`}</code>
             <span>11.3 Using seeds in models</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A seed can be referenced using ref() just like another dbt model.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -2943,52 +2943,52 @@ dbt creates a database table containing the CSV records.`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Good examples:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Country codes.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Currency mappings.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Business-category mappings.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Small reference datasets.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fixed lists of business identifiers.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Test configuration data.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Avoid using seeds for:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Millions of production transactions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Frequently changing source tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Large CSV exports.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sensitive personal information.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Passwords or credentials.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Seeds are version-controlled project resources, not a replacement for a proper ingestion pipeline.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -3001,11 +3001,11 @@ dbt creates a database table containing the CSV records.`}</code>
             <span>11.5 What are dbt Snapshots?</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snapshots allow you to preserve the historical state of records when source data changes.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is important because many operational database tables only contain the latest version of a record.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Imagine a customer changes their address.</p>
@@ -3013,7 +3013,7 @@ dbt creates a database table containing the CSV records.`}</code>
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>Customers table before update</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3032,7 +3032,7 @@ dbt creates a database table containing the CSV records.`}</code>
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>Customers table after update</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3047,15 +3047,15 @@ dbt creates a database table containing the CSV records.`}</code>
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The original Mumbai record has been overwritten.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>If the company needs to know the customer's previous address, it needs historical tracking.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is where dbt snapshots are useful.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3063,15 +3063,15 @@ dbt creates a database table containing the CSV records.`}</code>
             <span>11.6 Understanding Slowly Changing Dimensions</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snapshots are commonly used to implement Slowly Changing Dimension Type 2 (SCD Type 2) behavior.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>SCD Type 2 preserves previous versions of dimension records instead of simply overwriting them.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A snapshot might maintain:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3089,20 +3089,20 @@ dbt creates a database table containing the CSV records.`}</code>
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The first record represents the customer's previous city.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The second record represents their current city.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The validity timestamps describe when each version was considered current.</span>
           </div>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40likkilaxminarayana/25-slowly-changing-dimensions-scd-in-dbt-feb820eb79e2?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40likkilaxminarayana/25-slowly-changing-dimensions-scd-in-dbt-feb820eb79e2?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3121,11 +3121,11 @@ dbt creates a database table containing the CSV records.`}</code>
             <span>A. Timestamp Strategy</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Uses an updated_at column to detect whether a record has changed.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example source table:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3143,11 +3143,11 @@ dbt creates a database table containing the CSV records.`}</code>
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>When the source timestamp advances, dbt identifies the changed record and records its new version.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is generally the preferred strategy when a reliable update timestamp exists.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3155,24 +3155,24 @@ dbt creates a database table containing the CSV records.`}</code>
             <span>B. Check Strategy</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compares selected column values to identify changes.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, the snapshot can compare:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>City.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Email.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer status.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is useful when a reliable updated_at column is unavailable.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3180,7 +3180,7 @@ dbt creates a database table containing the CSV records.`}</code>
             <span>11.8 Creating a snapshot</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>In modern dbt project conventions, a snapshot can be defined in a YAML properties file.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">File: snapshots/customers_snapshot.yml</p>
@@ -3193,7 +3193,7 @@ dbt maintains the historical state of the source records in the configured snaps
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The snapshot uses a unique business key to identify the same customer across different versions.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3201,7 +3201,7 @@ dbt maintains the historical state of the source records in the configured snaps
             <span>11.9 Understanding snapshot columns</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Typical snapshot metadata includes:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3225,7 +3225,7 @@ dbt maintains the historical state of the source records in the configured snaps
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>For the current record, dbt_valid_to is generally NULL unless a custom current-record value is configured.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3240,14 +3240,14 @@ dbt maintains the historical state of the source records in the configured snaps
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The date-range condition identifies customer versions whose validity overlaps the requested period.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>11.11 Seeds vs Snapshots</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3281,40 +3281,40 @@ dbt maintains the historical state of the source records in the configured snaps
             <span>11.12 Important production considerations</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snapshots do not automatically capture every intermediate state of a source record.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>If a row changes multiple times between snapshot executions, intermediate versions may never be observed.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Also consider:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reliability of update timestamps.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Source record deletions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Snapshot execution frequency.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Hard-delete handling.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Historical backfills.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Correct unique keys.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Source freshness.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">When a source system already provides a reliable change-data-capture log, incremental models may be more appropriate for certain current-state transformations, while snapshots are valuable when historical states need to be retained.</p>
@@ -3327,9 +3327,9 @@ dbt maintains the historical state of the source records in the configured snaps
       </section>
 
       {/* SECTION 12: 12. Data Transformations Using SQL */}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Advanced SQL Transformations & Dimensional Modeling</span>
@@ -3339,7 +3339,7 @@ dbt maintains the historical state of the source records in the configured snaps
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>SQL is the primary language used to define dbt models.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An Analytics Engineer should be comfortable writing advanced SQL transformations and organizing them into reusable models.</p>
@@ -3348,7 +3348,7 @@ dbt maintains the historical state of the source records in the configured snaps
             <span>12.1 Why SQL transformations are important</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Raw operational datasets are rarely designed for analytical queries.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider a company with the following raw tables:</p>
@@ -3358,35 +3358,35 @@ dbt maintains the historical state of the source records in the configured snaps
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The business wants to calculate:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue by customer.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue by product.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Monthly sales.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer lifetime value.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Repeat purchases.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Average delivery time.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Payment success rate.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>These calculations may require multiple transformations and joins.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -3399,7 +3399,7 @@ dbt maintains the historical state of the source records in the configured snaps
             <span>12.2 Basic SQL transformation</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Original source:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3426,7 +3426,7 @@ dbt maintains the historical state of the source records in the configured snaps
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This standardizes the amount and order status.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3455,7 +3455,7 @@ SELECT orders.order_id, orders.customer_id, customers.customer_name, customers.c
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This creates a reusable joined dataset.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3463,7 +3463,7 @@ SELECT orders.order_id, orders.customer_id, customers.customer_name, customers.c
             <span>12.4 Advanced aggregations</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Example: Calculate monthly revenue.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -3472,7 +3472,7 @@ SELECT orders.order_id, orders.customer_id, customers.customer_name, customers.c
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>DATE_TRUNC syntax and supported date units vary by database.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3480,11 +3480,11 @@ SELECT orders.order_id, orders.customer_id, customers.customer_name, customers.c
             <span>12.5 Window functions</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Window functions are useful for analytical calculations that require comparing records across related rows.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Example: Rank customers by revenue.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -3518,55 +3518,55 @@ AVG() OVER()`}</code>
             <span>12.7 Building fact and dimension models</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A major Analytics Engineering responsibility is dimensional modeling.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fact table: Stores measurable business events.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Examples:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sales amount.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Number of orders.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Quantity purchased.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Payment amount.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dimension table: Stores descriptive information used to analyze facts.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Examples:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Product.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Location.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Date.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example structure:</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">keboola.com</span>
-            <a href="https://www.keboola.com/blog/star-schema-vs-snowflake-schema?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.keboola.com/blog/star-schema-vs-snowflake-schema?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -3608,48 +3608,48 @@ AVG() OVER()`}</code>
             <span>12.10 Analytics Engineering modeling best practices</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use clear model names.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Keep models focused on a specific responsibility.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Avoid excessively complex single SQL files.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Centralize reusable business definitions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Explicitly document important metrics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Test primary keys.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Validate relationships between fact and dimension tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Avoid exposing unnecessary sensitive source fields.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Follow consistent currency and timezone definitions.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 13: 13. Generic and Singular Data Tests */}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 6 · Data Quality, Generic & Singular Tests</span>
@@ -3659,36 +3659,36 @@ AVG() OVER()`}</code>
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data testing is one of dbt's most important capabilities.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A model can execute successfully and still produce incorrect information.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer IDs may be duplicated.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Transaction IDs may be NULL.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Invalid order statuses may appear.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Foreign keys may not match.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue might be negative unexpectedly.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data tests help detect these problems.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3696,7 +3696,7 @@ AVG() OVER()`}</code>
             <span>13.1 What are dbt Data Tests?</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A dbt data test is an SQL-based assertion that checks whether a data condition is satisfied.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -3705,7 +3705,7 @@ AVG() OVER()`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A test passes when the query returns zero failing records.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This is the central testing philosophy:</p>
@@ -3716,11 +3716,11 @@ AVG() OVER()`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">There are two main traditional data-test patterns:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Generic data tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Singular data tests.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -3733,7 +3733,7 @@ AVG() OVER()`}</code>
             <span>13.3 Generic Data Tests</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Generic tests are reusable tests defined once and applied to different models or columns.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -3746,7 +3746,7 @@ AVG() OVER()`}</code>
             <span>A. not_null</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Checks whether a column contains NULL values.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -3757,7 +3757,7 @@ Business rule:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Every order must have an order ID.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3765,7 +3765,7 @@ Business rule:`}</code>
             <span>B. unique</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Checks whether values in a column are duplicated.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -3775,7 +3775,7 @@ Business rule:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Every order ID must uniquely identify an order.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3783,7 +3783,7 @@ Business rule:`}</code>
             <span>C. accepted_values</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Checks whether a column contains only permitted values.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -3793,7 +3793,7 @@ Business rule:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Order status must belong to the defined list.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3801,7 +3801,7 @@ Business rule:`}</code>
             <span>D. relationships</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Checks referential integrity between two datasets.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -3811,7 +3811,7 @@ Business rule:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Every non-NULL customer ID in the tested order records should match a customer in the referenced model.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The relationships test does not replace a not_null test. These are separate checks.</p>
@@ -3820,7 +3820,7 @@ Business rule:`}</code>
             <span>13.4 Singular Data Tests</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A singular data test is a SQL query that identifies records violating a specific business rule.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -3831,39 +3831,39 @@ SELECT * FROM {{ ref('fct_sales') }} WHERE sales_amount < 0`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This query returns any record with negative sales revenue.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>If the query returns no records, the test passes.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>If it returns records, the test fails.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Other examples:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Completed orders must have payment records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Shipping dates cannot occur before order dates.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer signup dates cannot be in the future.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Refund amounts cannot exceed permitted transaction amounts.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>13.5 Generic vs Singular Tests</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3894,12 +3894,12 @@ SELECT * FROM {{ ref('fct_sales') }} WHERE sales_amount < 0`}</code>
             <span>13.6 Custom Generic Tests</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Sometimes the built-in tests are insufficient.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, a company wants to ensure that transaction amounts are always greater than or equal to zero.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Instead of writing a separate singular test for every model, you can create a reusable custom generic test.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">File:</p>
@@ -3912,7 +3912,7 @@ models: - name: fct_sales columns: - name: sales_amount data_tests: - non_negati
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This custom test can also be applied to payment amounts, refund amounts or other numeric columns.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3920,13 +3920,13 @@ models: - name: fct_sales columns: - name: sales_amount data_tests: - non_negati
             <span>13.7 Test severity</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>You can configure how dbt responds to failures.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">data_tests: - unique: config: severity: error - accepted_values: arguments: values: ['completed', 'pending'] config: severity: warn</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>An error-level test failure generally results in a failed test.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A warning-level failure reports a warning rather than treating it as an ordinary error-level test failure, subject to the configured behavior.</p>
@@ -3956,27 +3956,27 @@ dbt build`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A unit test can provide several input rows and verify the expected calculated output without relying entirely on production data.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Unit tests are especially useful when you introduce:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Complex business rules.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Conditional SQL logic.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Date calculations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Currency conversions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue allocation.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer classification.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -3984,7 +3984,7 @@ dbt build`}</code>
             <span>13.10 Recommended testing strategy</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For every production model, consider testing:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -4029,9 +4029,9 @@ dbt build`}</code>
       </section>
 
       {/* SECTION 14: 14. Custom Tests and Advanced Data Quality */}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 6 · Custom Generic Tests & Data Observability</span>
@@ -4041,7 +4041,7 @@ dbt build`}</code>
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Beyond basic tests, production Analytics Engineering teams need to validate complex business requirements.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4051,36 +4051,36 @@ dbt build`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider an e-commerce platform.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Its basic data tests verify:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Order ID is unique.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer ID is not NULL.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Order status is valid.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">But the business has additional rules:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Refund amount cannot exceed the original payment amount.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Delivery date cannot be earlier than the order date.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A completed order must have a successful payment.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A customer cannot receive duplicate loyalty points for the same transaction.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>These requirements need custom assertions.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4095,7 +4095,7 @@ SELECT * FROM {{ ref('fct_sales') }} WHERE delivery_date < order_date`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Any returned records indicate an invalid delivery timeline.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4112,12 +4112,12 @@ SELECT * FROM {{ ref('fct_sales') }} WHERE delivery_date < order_date`}</code>
             <span>14.4 Testing source data</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Testing only final marts is not enough.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose raw order data starts containing duplicate IDs.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The error may propagate through multiple downstream models.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A better approach is to validate assumptions at multiple layers:</p>
@@ -4127,30 +4127,30 @@ SELECT * FROM {{ ref('fct_sales') }} WHERE delivery_date < order_date`}</code>
             <span>14.5 Source freshness vs data tests</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>These are different types of validation.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Freshness test:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Checks whether source data has been updated within an expected time period.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Data test:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Checks whether the contents of a dataset satisfy an expected condition.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Freshness: Orders table must update within 24 hours.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data test: Every order must have a unique ID.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Both are important for reliable production datasets.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4160,35 +4160,35 @@ SELECT * FROM {{ ref('fct_sales') }} WHERE delivery_date < order_date`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Suppose the unique test on order_id fails.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A data engineer should:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inspect the failing test.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Identify the duplicated order IDs.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Trace the source records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Determine whether ingestion duplicated the records or the transformation introduced them.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fix the source or transformation logic.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Rebuild the affected models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Rerun the tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Confirm that downstream datasets are correct.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Do not simply remove a test because it causes a pipeline failure. Understand the business rule it is protecting.</p>
@@ -4196,9 +4196,9 @@ SELECT * FROM {{ ref('fct_sales') }} WHERE delivery_date < order_date`}</code>
       </section>
 
       {/* SECTION 15: 15. dbt Documentation */}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 6 · Project Documentation & dbt Catalog</span>
@@ -4208,12 +4208,12 @@ SELECT * FROM {{ ref('fct_sales') }} WHERE delivery_date < order_date`}</code>
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Documentation is essential when a data warehouse contains hundreds of models and thousands of columns.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Without documentation, analysts may not understand:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>What a table represents.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4221,7 +4221,7 @@ SELECT * FROM {{ ref('fct_sales') }} WHERE delivery_date < order_date`}</code>
             <span>How a column is calculated.</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Where data originated.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4229,11 +4229,11 @@ SELECT * FROM {{ ref('fct_sales') }} WHERE delivery_date < order_date`}</code>
             <span>Which models depend on a table.</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>What business rules are applied.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Whether the dataset is appropriate for reporting.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -4274,7 +4274,7 @@ SELECT * FROM {{ ref('fct_sales') }} WHERE delivery_date < order_date`}</code>
             <span>Is this a daily or historical table?</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Clear documentation avoids misunderstandings.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4302,14 +4302,14 @@ models: - name: fct_sales description: > Contains completed customer orders used
             <span>15.4 Documenting columns</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Good column descriptions should explain business meaning, not simply repeat the column name.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Weak description:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">description: Customer ID</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Better description:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>description: &gt; A unique identifier assigned to each registered customer in the e-commerce application.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4336,42 +4336,42 @@ dbt docs serve`}</code>
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">docs.getdbt.com</span>
-            <a href="https://docs.getdbt.com/guides/snowflake?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.getdbt.com/guides/snowflake?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The documentation experience can expose:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Model descriptions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Column descriptions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Source definitions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data lineage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Model dependencies.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Database and schema details.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Execution and project metadata.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4385,7 +4385,7 @@ dbt docs serve`}</code>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It offers a way for users to discover and understand models, their properties and relationships in a data project.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This differs from the local/self-hosted documentation experience.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">As of the current dbt v2 documentation:</p>
@@ -4400,11 +4400,11 @@ dbt Catalog provides the hosted documentation experience in dbt platform.`}</cod
             <span>15.8 Documentation best practices</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Document all important production models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Describe business definitions clearly.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -4413,7 +4413,7 @@ dbt Catalog provides the hosted documentation experience in dbt platform.`}</cod
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Document source ownership.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -4422,19 +4422,19 @@ dbt Catalog provides the hosted documentation experience in dbt platform.`}</cod
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Document timezone and currency assumptions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Keep descriptions updated when SQL logic changes.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Include important tests and data quality expectations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Documentation should be maintained as part of the project, not added only after development is completed.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -4446,9 +4446,9 @@ dbt Catalog provides the hosted documentation experience in dbt platform.`}</cod
       </section>
 
       {/* SECTION 16: 16. Data Lineage and Dependency Graphs */}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 7 · Directed Lineage & Impact Analysis</span>
@@ -4483,7 +4483,7 @@ dbt Catalog provides the hosted documentation experience in dbt platform.`}</cod
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is the data lineage.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">If the raw orders table changes its schema, an Analytics Engineer can inspect which downstream models might be affected.</p>
@@ -4497,19 +4497,19 @@ dbt Catalog provides the hosted documentation experience in dbt platform.`}</cod
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>ref().</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>source().</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Resource definitions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Model metadata.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -4519,7 +4519,7 @@ dbt Catalog provides the hosted documentation experience in dbt platform.`}</cod
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This creates a dependency from the current model to stg_orders.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Similarly:</p>
@@ -4529,7 +4529,7 @@ dbt Catalog provides the hosted documentation experience in dbt platform.`}</cod
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This establishes a relationship with an external source.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4538,30 +4538,30 @@ dbt Catalog provides the hosted documentation experience in dbt platform.`}</cod
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/%40suraj11nag/introduction-to-dbt-2f2ac93a3961?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/%40suraj11nag/introduction-to-dbt-2f2ac93a3961?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The DAG displays:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>External source nodes.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Staging models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Intermediate models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Fact and dimension models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Downstream dependencies.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4573,7 +4573,7 @@ dbt Catalog provides the hosted documentation experience in dbt platform.`}</cod
             <span>Upstream lineage</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Shows the data and models that a particular model depends on.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -4582,7 +4582,7 @@ dbt Catalog provides the hosted documentation experience in dbt platform.`}</cod
             <span>raw_orders | v stg_orders | v fct_sales</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>For fct_sales, the upstream models are stg_orders and its source.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4590,13 +4590,13 @@ dbt Catalog provides the hosted documentation experience in dbt platform.`}</cod
             <span>Downstream lineage</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Shows which models depend on a particular model.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">stg_orders | +----&gt; fct_sales | +----&gt; customer_metrics | +----&gt; daily_revenue</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>For stg_orders, the downstream models are its dependent models.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4605,31 +4605,31 @@ dbt Catalog provides the hosted documentation experience in dbt platform.`}</cod
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Lineage helps with:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Impact analysis.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Debugging incorrect metrics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Understanding transformation dependencies.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Identifying unused models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Planning schema changes.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Auditing data transformations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Understanding data ownership.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4647,7 +4647,7 @@ dbt build --select +int_orders+`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This becomes extremely valuable when working with large dbt projects.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4658,20 +4658,20 @@ dbt build --select +int_orders+`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The Engineer can inspect:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">orders | v stg_orders | v int_order_details | +----&gt; fct_sales | +----&gt; customer_revenue | +----&gt; monthly_revenue</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This identifies the affected transformation chain before a production deployment.</span>
           </div>
-          <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-950 text-xs sm:text-sm my-3">
-            <strong className="text-orange-900 font-bold block mb-1">Architecture Insight:</strong>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs sm:text-sm my-3">
+            <strong className="text-[#111111] font-bold block mb-1">Architecture Insight:</strong>
             dbt's DAG represents dependencies that it can discover from project definitions. Arbitrary database queries and dynamically constructed external dependencies may not be represented completely.
           </div>
         </div>
       </section>
 
       {/* SECTION 17: 17. Macros and Reusable SQL */}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 7 · Custom Macros & dbt-utils Package</span>
@@ -4681,11 +4681,11 @@ dbt build --select +int_orders+`}</code>
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A Macro is a reusable block of Jinja logic that can generate SQL.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Macros help developers avoid repeating complex expressions across multiple models.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4694,7 +4694,7 @@ dbt build --select +int_orders+`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Imagine an e-commerce company stores transaction values in paise.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Multiple models need to convert these values into rupees.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Without macros, developers repeatedly write:</p>
@@ -4703,11 +4703,11 @@ dbt build --select +int_orders+`}</code>
             <span>amount / 100</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>If the business calculation changes, developers must update every model.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A macro centralizes the logic.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4731,11 +4731,11 @@ dbt build --select +int_orders+`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This improves consistency and reusability.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The compiled SQL will contain the actual generated expression.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4743,7 +4743,7 @@ dbt build --select +int_orders+`}</code>
             <span>17.4 Macros with parameters</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A macro can accept multiple inputs.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
@@ -4770,7 +4770,7 @@ SELECT customer_id, {{ count_orders_by_status([ 'completed', 'pending', 'cancell
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>17.6 Built-in dbt Jinja functions</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -4813,11 +4813,11 @@ SELECT customer_id, {{ count_orders_by_status([ 'completed', 'pending', 'cancell
             <span>17.7 What is dbt-utils?</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>dbt-utils is a popular open-source dbt package containing reusable macros and data tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>It provides utilities that developers can use instead of writing every common transformation from scratch.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4825,27 +4825,27 @@ SELECT customer_id, {{ count_orders_by_status([ 'completed', 'pending', 'cancell
             <span>Examples include:</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Surrogate key generation.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Date spine generation.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Safe casting.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Unioning relations.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Advanced tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data comparison helpers.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4869,11 +4869,11 @@ dbt deps`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This downloads the configured packages into the project.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use versions compatible with your dbt engine and package configuration.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4881,35 +4881,35 @@ dbt deps`}</code>
             <span>17.9 Macro best practices</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use macros for genuinely reusable logic.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Keep macros readable.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Provide meaningful parameter names.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Document custom macros.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Avoid excessive template complexity.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inspect compiled SQL when debugging.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Check whether an existing package already provides the required utility.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A good rule is to optimize for readability, not simply the minimum number of repeated SQL lines.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -4921,9 +4921,9 @@ dbt deps`}</code>
       </section>
 
       {/* SECTION 18: 18. Deployment and CI Integration */}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 8 · Git Version Control & Slim CI/CD</span>
@@ -4933,36 +4933,36 @@ dbt deps`}</code>
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Production dbt development should follow software engineering practices.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The most important practices are:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Version control.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Code review.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Automated testing.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Environment separation.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Continuous integration.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Continuous deployment.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Controlled releases.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4972,21 +4972,21 @@ dbt deps`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">CI/CD stands for:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Continuous Integration (CI): Automatically validates changes when developers submit code to a shared repository.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Continuous Deployment/Delivery (CD): Releases approved changes to the appropriate environment.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consider a team with three Analytics Engineers.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Each developer works on a different branch.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Developer A → Customer Metrics Developer B → Revenue Model Developer C → Product Analytics</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>They submit Pull Requests to the main Git branch.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The CI pipeline checks whether the changes are valid before they are merged.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -4995,58 +4995,58 @@ dbt deps`}</code>
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">daisuke.masuda.tokyo</span>
-            <a href="https://daisuke.masuda.tokyo/article-2026-05-27-1350?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://daisuke.masuda.tokyo/article-2026-05-27-1350?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The process:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Developer creates a feature branch.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Developer modifies SQL models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Developer commits code.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Developer opens a Pull Request.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>CI installs the required dbt version and dependencies.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>CI parses and compiles the project.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>CI builds the affected models in an isolated schema.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>CI runs relevant data tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Results are reported in the Pull Request.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>An approved Pull Request is merged.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Production deployment runs the approved models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Documentation and execution artifacts are updated.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5060,7 +5060,7 @@ dbt deps`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Then create a Pull Request on GitHub or another Git provider.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5074,7 +5074,7 @@ dbt deps`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Install project dependencies.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -5083,7 +5083,7 @@ dbt deps`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Validate and parse the project structure.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -5092,7 +5092,7 @@ dbt deps`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compile models without executing their transformations.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -5101,7 +5101,7 @@ dbt deps`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build and test selected resources in dependency order.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5109,7 +5109,7 @@ dbt deps`}</code>
             <span>18.5 Building only changed models</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>In larger dbt projects, running every model for every Pull Request can be expensive.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -5121,23 +5121,23 @@ Conceptually:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>state:modified+ selects modified resources and their downstream dependents.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>--defer allows eligible upstream references to resolve to relations in another environment.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>--state identifies the state artifacts used for comparison and deferral.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This pattern requires suitable production artifacts and environment configuration.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The exact CI setup depends on the dbt version, engine and deployment platform.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5155,7 +5155,7 @@ Conceptually:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is an illustrative self-managed CI example.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For a real production CI pipeline, also configure the CI database connection, isolated schema, adapter and database permissions. Pin tool and provider versions rather than installing an unpinned latest package.</p>
@@ -5165,7 +5165,7 @@ Conceptually:`}</code>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Slim CI is the practice of building and testing only the resources affected by a code change and their relevant downstream dependencies, instead of rebuilding the complete project.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>It can reduce the time and cost of CI execution.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
@@ -5175,14 +5175,14 @@ Conceptually:`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Unrelated sales models may not need to be rebuilt.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>18.8 Development vs Production environments</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -5206,11 +5206,11 @@ Conceptually:`}</code>
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Do not let developers accidentally overwrite production analytical tables during development.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use separate schemas, appropriate credentials and clear deployment permissions.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5224,19 +5224,19 @@ dbt Core CLI and self-managed infrastructure.`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>GitHub Actions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>GitLab CI.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Other CI/CD systems.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Apache Airflow.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -5254,9 +5254,9 @@ dbt Core CLI and self-managed infrastructure.`}</code>
       </section>
 
       {/* SECTION 19: 19. Integrating dbt with Apache Airflow */}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 8 · Orchestrating dbt via Airflow Operators</span>
@@ -5267,7 +5267,7 @@ dbt Core CLI and self-managed infrastructure.`}</code>
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">You learned Airflow in Module 12. Now you can combine both tools.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is an important real-world integration.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5275,7 +5275,7 @@ dbt Core CLI and self-managed infrastructure.`}</code>
             <span>19.1 Why integrate Airflow and dbt?</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Airflow is designed to coordinate complete workflows.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -5286,7 +5286,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Airflow can coordinate this entire sequence.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5295,23 +5295,23 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Airflow can execute dbt CLI commands through:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>BashOperator.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>KubernetesPodOperator.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Container-based execution.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Dedicated integrations and provider operators where supported.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Custom Python task execution.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, an Airflow DAG can run:</p>
@@ -5331,10 +5331,10 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span>19.4 Should you use dbt scheduling or Airflow?</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Choose based on the scope of your workflow.</span>
           </div>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -5364,20 +5364,20 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>You do not necessarily need Airflow for every small dbt-only project.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>However, in a large data platform, having one orchestrator to manage different technologies is often useful.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 20: 20. Production dbt Project Development */}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 20
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 9 · Model Contracts, Governance & Production Best Practices</span>
@@ -5387,7 +5387,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A professional dbt project needs more than a collection of SQL files.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It requires a consistent architecture, controlled transformations, reliable testing, appropriate security and maintainable deployment practices.</p>
@@ -5397,7 +5397,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">medium.com</span>
-            <a href="https://medium.com/tech-with-abhishek/running-dbt-in-the-real-world-cost-control-governance-and-team-practices-at-scale-3699f3693fed?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://medium.com/tech-with-abhishek/running-dbt-in-the-real-world-cost-control-governance-and-team-practices-at-scale-3699f3693fed?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -5408,7 +5408,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span>Source Layer</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>External tables and raw ingestion datasets.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5416,7 +5416,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span>Staging Layer</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Source-specific cleaning and standardization.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5424,7 +5424,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span>Intermediate Layer</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reusable transformations and complex business logic.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5432,7 +5432,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span>Mart Layer</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Business-facing fact and dimension tables.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5440,7 +5440,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span>Quality Layer</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Tests, contracts and data quality rules.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5448,7 +5448,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span>Documentation Layer</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Model descriptions, column descriptions and dependency lineage.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5456,7 +5456,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span>Deployment Layer</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Git, CI/CD, environment configuration and production jobs.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5467,15 +5467,15 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, an analytics team may want to guarantee that the sales model always contains:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">order_id INTEGER customer_id INTEGER sales_amount DECIMAL order_date DATE</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This makes unexpected structural changes easier to detect.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Contracts are particularly useful when downstream systems depend on stable schemas.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>They complement, rather than replace, data tests.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5483,7 +5483,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span>20.3 Schema evolution</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Schema evolution refers to managing changes to dataset structures over time.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, the source system adds:</p>
@@ -5517,7 +5517,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span>Is a migration or backfill necessary?</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Schema changes should be reviewed and tested before production deployment.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5525,7 +5525,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span>20.4 Source freshness and SLAs</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>An SLA (Service Level Agreement) defines an expected service standard.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example:</p>
@@ -5536,11 +5536,11 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Airflow monitoring can help identify whether the complete workflow meets its execution deadline.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Both are needed for reliable analytical services.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5548,56 +5548,56 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span>20.5 Data observability</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data observability means understanding the health, quality and reliability of data throughout its lifecycle.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Important dimensions include:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Freshness.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Volume.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Distribution.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Schema.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Accuracy.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Completeness.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Lineage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Execution reliability.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">For example, suppose daily sales suddenly fall from 100,000 orders to 500 orders.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>A SQL model may still execute successfully.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>However, a data observability system should help identify that the record volume is unexpectedly low.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>20.6 Production best practices</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -5654,43 +5654,43 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             </table>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Version-controlled transformation code.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reusable data models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Well-defined source relationships.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Documented business metrics.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data quality tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Incremental processing where justified.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Historical snapshots where required.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Model lineage.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Automated deployment.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Reliable production datasets.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The final result is not merely a transformed SQL table. It is a trusted, maintainable data product.</p>
@@ -5698,9 +5698,9 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
       </section>
 
       {/* SECTION 21: 21. Practical Project — Build a Complete E-Commerce Analytics Platform Using dbt */}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 10 · Hands-on Capstone Analytics Platform</span>
@@ -5714,7 +5714,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span>Hands-on capstone project</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Now let's combine the complete module into one practical project.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5728,13 +5728,13 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">cloudrps.com</span>
-            <a href="https://cloudrps.com/blog/dbt-data-transformation-modern-analytics/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://cloudrps.com/blog/dbt-data-transformation-modern-analytics/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">We will use:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -5778,7 +5778,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>orders</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -5805,7 +5805,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>customers</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -5829,7 +5829,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>products</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -5859,7 +5859,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Configure the database profile and verify the connection.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5905,7 +5905,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This model combines the three staging datasets.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5919,7 +5919,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This creates a table containing completed sales transactions.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5953,7 +5953,7 @@ Source Databases | v Data Ingestion | v Apache Spark | v Data Lake | v Data Ware
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Add the necessary checks for product relationships, acceptable statuses and business rules as well.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -5980,7 +5980,7 @@ dbt docs generate`}</code>
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">zuar.com</span>
-            <a href="https://www.zuar.com/blog/what-are-dbt-sources/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.zuar.com/blog/what-are-dbt-sources/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -5992,7 +5992,7 @@ dbt docs generate`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>The model names and dependencies are automatically represented in dbt's graph.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6000,7 +6000,7 @@ dbt docs generate`}</code>
             <span>21.13 Expected final outputs</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The project should generate these business datasets:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -6035,55 +6035,55 @@ dbt docs generate`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Final business dashboard:</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">khamsat.com</span>
-            <a href="https://khamsat.com/data/data-dashboards/3996998-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%AF%D8%A7%D8%B4%D8%A8%D9%88%D8%B1%D8%AF-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D8%A8%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-power-bi?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://khamsat.com/data/data-dashboards/3996998-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%AF%D8%A7%D8%B4%D8%A8%D9%88%D8%B1%D8%AF-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D8%A8%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-power-bi?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The dashboard should show:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Total revenue.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Total completed orders.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Average order value.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue by country.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Revenue by product category.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Top customers.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Customer purchasing behavior.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Monthly sales trends.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>This is the kind of output that Analytics Engineers build and maintain in real organizations.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 22: 22. Practical Labs and Assignments */}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Labs · Hands-on Engineering Labs (1-7)</span>
@@ -6093,7 +6093,7 @@ dbt docs generate`}</code>
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Complete the following labs to develop practical dbt skills.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6101,12 +6101,12 @@ dbt docs generate`}</code>
             <span>Lab 1 — dbt Installation and Project Setup</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Objective: Understand dbt environment configuration.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Tasks:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Install dbt and a compatible warehouse adapter.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6115,15 +6115,15 @@ dbt docs generate`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Initialize a dbt project.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Configure profiles.yml.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Connect to PostgreSQL.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6132,11 +6132,11 @@ dbt docs generate`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Execute dbt debug, dbt parse and dbt run.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inspect the generated artifacts.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6144,12 +6144,12 @@ dbt docs generate`}</code>
             <span>Lab 2 — Model Development</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Objective: Learn model dependencies and SQL transformations.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Tasks:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Declare three source tables.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6159,19 +6159,19 @@ Create intermediate models.`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Join customers and orders.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build fact and dimension tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use ref() to establish dependencies.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Explore model selection syntax.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6179,7 +6179,7 @@ Create intermediate models.`}</code>
             <span>Lab 3 — Jinja and Macros</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Objective: Develop reusable SQL.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Tasks:</p>
@@ -6189,15 +6189,15 @@ Create intermediate models.`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use loops to generate SQL.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Implement conditional SQL.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Write a custom macro.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6206,11 +6206,11 @@ Create intermediate models.`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Install dbt-utils.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inspect compiled SQL.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6218,7 +6218,7 @@ Create intermediate models.`}</code>
             <span>Lab 4 — Materializations and Incremental Models</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Objective: Understand model persistence and processing strategies.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Tasks:</p>
@@ -6229,27 +6229,27 @@ Create table materializations.`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Implement an ephemeral model.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build an incremental model.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Implement a unique key.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Handle late-arriving records.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Perform a full refresh.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compare execution times and query costs.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6257,32 +6257,32 @@ Create table materializations.`}</code>
             <span>Lab 5 — Data Testing and Snapshots</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Objective: Implement reliable analytical datasets.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Tasks:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Add unique tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Add not_null tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Add accepted_values tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Add relationships tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Write singular tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Write custom generic tests.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6291,7 +6291,7 @@ Create table materializations.`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Compare historical records.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6299,40 +6299,40 @@ Create table materializations.`}</code>
             <span>Lab 6 — Documentation and Lineage</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Objective: Understand model discoverability and impact analysis.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Tasks:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Document all staging models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Document fact and dimension tables.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Describe important columns.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Document external sources.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Generate dbt documentation.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inspect upstream dependencies.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Inspect downstream dependencies.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Perform a model impact analysis.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6340,12 +6340,12 @@ Create table materializations.`}</code>
             <span>Lab 7 — CI/CD and Production Development</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Objective: Understand professional dbt deployment.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Tasks:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Upload the dbt project to GitHub.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6354,23 +6354,23 @@ Create table materializations.`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Add a new SQL model.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Open a Pull Request.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Configure GitHub Actions.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Execute automated tests.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Configure an isolated CI schema.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6379,16 +6379,16 @@ Create table materializations.`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Deploy to production.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 23: 23. Advanced Assignments */}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Projects · 10 Production Scenarios & Retail Warehouse</span>
@@ -6397,7 +6397,7 @@ Create table materializations.`}</code>
           23. Advanced Assignments
         </h2>
         <div className="space-y-3">
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -6443,20 +6443,20 @@ Create table materializations.`}</code>
             <span>Recommended final project</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build a Production-Ready Retail Analytics Warehouse.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Your project should ingest orders, customers, products, payments and delivery data.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It should:</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Declare and document raw sources.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build staging models.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6465,15 +6465,15 @@ Create table materializations.`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build fact and dimension models.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Implement incremental processing.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Preserve customer history using snapshots.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6482,11 +6482,11 @@ Create table materializations.`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Implement data quality checks.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Generate model documentation.</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -6495,15 +6495,15 @@ Create table materializations.`}</code>
             </pre>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Integrate GitHub CI.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Orchestrate production execution with Airflow.</span>
           </div>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Publish analytical datasets to a BI platform.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Your project should be designed so that a new developer can understand the business logic, dependencies, tests and deployment process without manually inspecting every SQL query.</p>
@@ -6511,9 +6511,9 @@ Create table materializations.`}</code>
       </section>
 
       {/* SECTION 24: 24. Interview Preparation — Analytics Engineering and dbt */}
-      <section id="section-24" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 24
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Interview · Core Questions & 6 Real-World Scenarios</span>
@@ -6760,7 +6760,7 @@ Create table materializations.`}</code>
             <span>Scenario 2: Your company's revenue differs between two dashboards.</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Expected concepts: Centralized business logic, consistent fact models, data tests and metric definitions.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6768,7 +6768,7 @@ Create table materializations.`}</code>
             <span>Scenario 3: A customer changes their address, but the organization needs both the previous and current addresses.</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Expected concepts: Snapshots, timestamp strategy and SCD Type 2.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6776,7 +6776,7 @@ Create table materializations.`}</code>
             <span>Scenario 4: You modify a staging model that has 50 downstream models. How would you understand the impact?</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Expected concepts: Lineage, ref(), DAG selection and CI.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6784,7 +6784,7 @@ Create table materializations.`}</code>
             <span>Scenario 5: A Pull Request changes an SQL model, but rebuilding your entire warehouse takes several hours.</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Expected concepts: Slim CI, state-based selection, isolated schemas and deferred upstream relations.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6792,16 +6792,16 @@ Create table materializations.`}</code>
             <span>Scenario 6: A source table receives new records every few minutes, but a full rebuild is too expensive.</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Expected concepts: Incremental models, unique keys, change detection, lookback windows and safe reprocessing.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 25: 25. Recommended Learning Resources */}
-      <section id="section-25" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-25" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 25
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Reference · Documentation & Official Standards</span>
@@ -6811,7 +6811,7 @@ Create table materializations.`}</code>
         </h2>
         <div className="space-y-3">
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Use these official resources for deeper implementation knowledge.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -6821,7 +6821,7 @@ Create table materializations.`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Official concepts, models, SQL transformation and project development</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">Explore dbt documentation</span>
-            <a href="https://docs.getdbt.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.getdbt.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -6833,7 +6833,7 @@ Create table materializations.`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Open-source dbt Core source code and development history</p>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">Explore dbt Core</span>
-            <a href="https://github.com/dbt-labs/dbt-core?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://github.com/dbt-labs/dbt-core?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -6848,7 +6848,7 @@ Create table materializations.`}</code>
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">Explore PostgreSQL</span>
-            <a href="https://www.postgresql.org/docs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://www.postgresql.org/docs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -6863,7 +6863,7 @@ Create table materializations.`}</code>
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">Explore GitHub Actions</span>
-            <a href="https://docs.github.com/en/actions?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://docs.github.com/en/actions?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -6878,7 +6878,7 @@ Create table materializations.`}</code>
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">Explore dbt-utils</span>
-            <a href="https://github.com/dbt-labs/dbt-utils?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://github.com/dbt-labs/dbt-utils?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -6893,7 +6893,7 @@ Create table materializations.`}</code>
           </h3>
           <div className="my-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#111111] truncate">Explore Jinja</span>
-            <a href="https://jinja.palletsprojects.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium">
+            <a href="https://jinja.palletsprojects.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#C2410C] font-medium">
               <span>Reference Link</span>
               <ExternalLink size={12} />
             </a>
@@ -6902,9 +6902,9 @@ Create table materializations.`}</code>
       </section>
 
       {/* SECTION 26: 26. Final Module Summary */}
-      <section id="section-26" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-26" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 26
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Roadmap · Synthesis & Learning Outcomes</span>
@@ -6914,7 +6914,7 @@ Create table materializations.`}</code>
         </h2>
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">After completing this module, you should understand how to transform raw warehouse data into reliable analytical datasets using dbt.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -7010,8 +7010,8 @@ Create table materializations.`}</code>
             <span>Module 13 — Learning Outcome</span>
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">By the end of this module, you should be capable of developing complete dbt projects, creating reusable SQL transformations, managing dependencies, implementing incremental models, maintaining historical data, testing analytical datasets, documenting data products and deploying production transformations through CI/CD.</p>
-          <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-950 text-xs sm:text-sm my-3">
-            <strong className="text-orange-900 font-bold block mb-1">Architecture Insight:</strong>
+          <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs sm:text-sm my-3">
+            <strong className="text-[#111111] font-bold block mb-1">Architecture Insight:</strong>
             Learn to turn raw warehouse tables into trusted, tested, reusable business datasets while maintaining clear documentation, dependencies and controlled releases.
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7032,7 +7032,7 @@ Create table materializations.`}</code>
             <span>Completed</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Data extraction, transformation, loading and incremental batch processing.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Module 11 — Distributed Data Processing with Apache Spark</p>
@@ -7041,7 +7041,7 @@ Create table materializations.`}</code>
             <span>Completed</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Spark architecture, DataFrames, SQL, distributed execution and optimization.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7053,7 +7053,7 @@ Create table materializations.`}</code>
             <span>Completed</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>DAGs, scheduling, dependencies, automation and production orchestration.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7065,7 +7065,7 @@ Create table materializations.`}</code>
             <span>Current module</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>SQL transformation, testing, documentation, lineage and deployment.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7073,12 +7073,12 @@ Create table materializations.`}</code>
             <span>Module 14 — Real-Time Data Streaming with Apache Kafka</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Learn producers, consumers, brokers, partitions, replication, consumer groups and event-driven architectures.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Module 15 — Stream Processing with Spark Structured Streaming</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Learn event-time processing, windows, watermarks, checkpointing and fault-tolerant streaming.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7091,7 +7091,7 @@ Create table materializations.`}</code>
             <span>Module 17 — Cloud Data Engineering</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Learn AWS, Azure, GCP, object storage, cloud warehouses, IAM and managed data platforms.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7099,7 +7099,7 @@ Create table materializations.`}</code>
             <span>Module 18 — Data Pipeline Deployment and DevOps</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Learn Docker, Kubernetes, GitOps, CI/CD, infrastructure as code and production deployment.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7107,7 +7107,7 @@ Create table materializations.`}</code>
             <span>Module 19 — Advanced Data Lakehouse Architecture</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Learn Delta Lake, Apache Iceberg, Apache Hudi, ACID transactions, table optimization and governance.</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -7115,7 +7115,7 @@ Create table materializations.`}</code>
             <span>Module 20 — Advanced Data Engineering Capstone</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B2C] mt-2 shrink-0" />
             <span>Build and deploy an end-to-end production-style data engineering platform.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Recommended learning order: Master SQL and dbt modeling first, then incremental processing and data testing, and finally integrate dbt with Airflow and GitHub CI/CD. This will give you practical experience with the modern analytics engineering workflow used in large data platforms.</p>

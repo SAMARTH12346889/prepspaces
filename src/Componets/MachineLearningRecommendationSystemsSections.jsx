@@ -34,9 +34,9 @@ export default function MachineLearningRecommendationSystemsSections() {
   return (
     <div className="space-y-8">
       {/* SECTION 1: RECOMMENDATION SYSTEM FUNDAMENTALS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 01
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -54,29 +54,29 @@ export default function MachineLearningRecommendationSystemsSections() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Streaming &amp; Media</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Streaming &amp; Media</span>
             <h3 className="font-bold text-[#111111] text-sm">Netflix, YouTube, Spotify</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Predicting video watch completion, personalized homepage carousels, and next-track audio sequencing based on consumption velocity.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">E-Commerce</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">E-Commerce</span>
             <h3 className="font-bold text-[#111111] text-sm">Amazon, Shopify</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               "Frequently bought together" cross-selling, cart complement recommendations, and personalized discount retargeting.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Social &amp; Feeds</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Social &amp; Feeds</span>
             <h3 className="font-bold text-[#111111] text-sm">TikTok, Instagram, LinkedIn</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Algorithmic short-form video feeds maximizing dwell time, engagement graphs, and professional connection discovery.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">EdTech &amp; Learning</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">EdTech &amp; Learning</span>
             <h3 className="font-bold text-[#111111] text-sm">PrepSpaces, Coursera</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Adaptive mastery roadmaps suggesting next modules, practice coding labs, and prerequisites based on skill assessment gaps.
@@ -84,8 +84,8 @@ export default function MachineLearningRecommendationSystemsSections() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 text-orange-950 text-xs sm:text-sm space-y-2">
-          <span className="font-bold flex items-center gap-1.5 text-orange-800">
+        <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] text-xs sm:text-sm space-y-2">
+          <span className="font-bold flex items-center gap-1.5 text-[#111111]">
             <Sparkles size={16} /> The Core Value Proposition: Personalization vs Static Search
           </span>
           <p className="leading-relaxed">
@@ -95,9 +95,9 @@ export default function MachineLearningRecommendationSystemsSections() {
       </section>
 
       {/* SECTION 2: RECOMMENDATION PROBLEM FORMULATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 02
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -112,7 +112,7 @@ export default function MachineLearningRecommendationSystemsSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-6 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <div className="flex items-center gap-2">
               <Star className="text-amber-500" size={18} />
               <h3 className="font-bold text-[#111111] text-base">A. Rating Prediction (Regression Task)</h3>
@@ -128,9 +128,9 @@ export default function MachineLearningRecommendationSystemsSections() {
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-6 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <div className="flex items-center gap-2">
-              <TrendingUp className="text-orange-600" size={18} />
+              <TrendingUp className="text-[#C2410C]" size={18} />
               <h3 className="font-bold text-[#111111] text-base">B. Top-N Recommendation (Ranking Task)</h3>
             </div>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -145,7 +145,7 @@ export default function MachineLearningRecommendationSystemsSections() {
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+        <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
           <table className="w-full text-xs text-left">
             <thead className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider">
               <tr>
@@ -158,12 +158,12 @@ export default function MachineLearningRecommendationSystemsSections() {
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">Primary Objective</td>
                 <td className="p-3">Minimize numerical error across all predictions</td>
-                <td className="p-3 font-semibold text-orange-700">Maximize relevance of top slots presented to user</td>
+                <td className="p-3 font-semibold text-[#C2410C]">Maximize relevance of top slots presented to user</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">User Experience Reality</td>
                 <td className="p-3">Users rarely care whether a bad movie is rated 1.8 or 2.3</td>
-                <td className="p-3 font-semibold text-orange-700">Directly drives clicks, conversions, and satisfaction</td>
+                <td className="p-3 font-semibold text-[#C2410C]">Directly drives clicks, conversions, and satisfaction</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#111111]">Loss Function</td>
@@ -176,9 +176,9 @@ export default function MachineLearningRecommendationSystemsSections() {
       </section>
 
       {/* SECTION 3: USER-ITEM INTERACTION MATRICES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 03
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -193,8 +193,8 @@ export default function MachineLearningRecommendationSystemsSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Explicit Feedback</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Explicit Feedback</span>
             <h3 className="font-bold text-[#111111] text-sm">Direct, Deliberate Assessments</h3>
             <ul className="text-xs text-[#555555] space-y-1.5 list-disc list-inside">
               <li>1&ndash;5 star numerical ratings (Amazon, Goodreads, Uber).</li>
@@ -205,8 +205,8 @@ export default function MachineLearningRecommendationSystemsSections() {
             </ul>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Implicit Feedback</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Implicit Feedback</span>
             <h3 className="font-bold text-[#111111] text-sm">Observed Behavioral Interactions</h3>
             <ul className="text-xs text-[#555555] space-y-1.5 list-disc list-inside">
               <li>Item clicks, page views, and dwell time.</li>
@@ -219,10 +219,10 @@ export default function MachineLearningRecommendationSystemsSections() {
         </div>
 
         {/* Matrix Sparsity Visualization */}
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
           <div className="text-neutral-400 font-sans font-bold text-sm text-white flex items-center justify-between">
             <span>Matrix Sparsity Calculation Formula</span>
-            <span className="text-orange-400 font-mono text-xs">Sparsity &gt; 99% in production</span>
+            <span className="text-[#C2410C] font-mono text-xs">Sparsity &gt; 99% in production</span>
           </div>
           <div className="p-3 bg-[#262626]/80 rounded-xl">
             Sparsity = 1 &minus; ( Total Observed Ratings / ( Total Users &times; Total Items ) )
@@ -234,9 +234,9 @@ export default function MachineLearningRecommendationSystemsSections() {
       </section>
 
       {/* SECTION 4: CONTENT-BASED FILTERING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 04
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -251,19 +251,19 @@ export default function MachineLearningRecommendationSystemsSections() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">Step 1: Item Vectorization</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Convert raw metadata (plots, keywords, tags) into numerical feature vectors using <strong>TF-IDF</strong> (Term Frequency &minus; Inverse Document Frequency) or deep embedding models.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">Step 2: User Profile Synthesis</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Construct a user profile vector <em>u&#8407;</em> as the weighted average of item vectors they rated highly: <em>u&#8407; = &Sigma; r<sub>u,i</sub> &times; v&#8407;<sub>i</sub></em>.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">Step 3: Similarity Matching</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Calculate the Cosine Similarity between the user profile vector and candidate unviewed item vectors to surface the Top-N highest-scoring items.
@@ -275,7 +275,7 @@ export default function MachineLearningRecommendationSystemsSections() {
           <span className="text-xs font-mono uppercase font-bold text-[#6B6B6B]">
             TF-IDF Mathematics &amp; Implementation in Scikit-Learn
           </span>
-          <pre className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
+          <pre className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
 {`from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import linear_kernel
 import pandas as pd
@@ -299,7 +299,7 @@ def recommend_similar_content(movie_title, top_n=5):
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-1">
+          <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1">
             <span className="text-xs font-bold text-emerald-800 uppercase flex items-center gap-1">
               <CheckCircle2 size={14} /> Advantages of Content-Based Filtering
             </span>
@@ -307,7 +307,7 @@ def recommend_similar_content(movie_title, top_n=5):
               No crowd cold-start problem (new items can be recommended immediately upon publication); transparent, easily explainable ("Recommended because you watched Sci-Fi movies starring Matthew McConaughey"); highly personalized to niche tastes.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-1">
+          <div className="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1">
             <span className="text-xs font-bold text-amber-800 uppercase flex items-center gap-1">
               <AlertTriangle size={14} /> Limitations: The "Filter Bubble" &amp; Overspecialization
             </span>
@@ -319,9 +319,9 @@ def recommend_similar_content(movie_title, top_n=5):
       </section>
 
       {/* SECTION 5: COLLABORATIVE FILTERING - USER-BASED */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 05
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -335,7 +335,7 @@ def recommend_similar_content(movie_title, top_n=5):
           <strong>User-Based Collaborative Filtering (UBCF)</strong> operates on the intuitive sociological premise: <em>"Users who agreed on item evaluations in the past are likely to agree again in the future."</em>
         </p>
 
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
           <h3 className="font-bold text-[#111111] text-sm">Rating Prediction Formula with Mean-Centering Bias Correction</h3>
           <p className="text-xs text-[#555555] leading-relaxed">
             Because individual users exhibit different rating habits (a harsh user's 3.5-star rating might reflect genuine praise, whereas a generous user gives 5.0 to everything), we subtract user means before weighting and re-add the active user's baseline:
@@ -350,7 +350,7 @@ def recommend_similar_content(movie_title, top_n=5):
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-amber-950 text-xs sm:text-sm space-y-1">
+        <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-amber-950 text-xs sm:text-sm space-y-1">
           <span className="font-bold text-amber-800 flex items-center gap-1.5">
             <AlertTriangle size={15} /> UBCF Computational Bottleneck
           </span>
@@ -361,9 +361,9 @@ def recommend_similar_content(movie_title, top_n=5):
       </section>
 
       {/* SECTION 6: ITEM-BASED COLLABORATIVE FILTERING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 06
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -377,7 +377,7 @@ def recommend_similar_content(movie_title, top_n=5):
           Pioneered by Amazon engineers in 2001, <strong>Item-Based Collaborative Filtering (IBCF)</strong> inverts the perspective: instead of searching for similar users, it identifies pairs of items that tend to be rated or purchased together by the same users.
         </p>
 
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
           <h3 className="font-bold text-[#111111] text-sm">IBCF Rating Prediction Formula</h3>
           <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] font-mono text-xs sm:text-sm text-[#111111] overflow-x-auto">
             r&#770;<sub>u,i</sub> = [ &Sigma;<sub>j &isin; S<sub>k</sub>(i) &cap; I<sub>u</sub></sub> sim(i, j) &times; r<sub>u,j</sub> ] / [ &Sigma;<sub>j &isin; S<sub>k</sub>(i) &cap; I<sub>u</sub></sub> |sim(i, j)| ]
@@ -388,8 +388,8 @@ def recommend_similar_content(movie_title, top_n=5):
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Why IBCF Dominates E-Commerce</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Why IBCF Dominates E-Commerce</span>
             <ul className="text-xs text-[#555555] space-y-2 list-disc list-inside">
               <li><strong>Item Count &lt;&lt; User Count:</strong> Amazon has ~10M products but hundreds of millions of users. <em>N &times; N</em> is orders of magnitude smaller than <em>M &times; M</em>.</li>
               <li><strong>Item Similarity Stability:</strong> A movie's relationship to another movie (e.g., <em>The Godfather</em> &amp; <em>Goodfellas</em>) remains static over decades, whereas a user's taste shifts dynamically.</li>
@@ -397,8 +397,8 @@ def recommend_similar_content(movie_title, top_n=5):
             </ul>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Immediate Explainability</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Immediate Explainability</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               IBCF provides immediate, intuitive customer-facing explanations:
             </p>
@@ -413,9 +413,9 @@ def recommend_similar_content(movie_title, top_n=5):
       </section>
 
       {/* SECTION 7: SIMILARITY MEASURES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 07
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -430,10 +430,10 @@ def recommend_similar_content(movie_title, top_n=5):
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-[#111111] text-sm">1. Cosine Similarity</h3>
-              <span className="text-xs font-mono text-orange-600 font-bold">&isin; [-1.0, 1.0]</span>
+              <span className="text-xs font-mono text-[#C2410C] font-bold">&isin; [-1.0, 1.0]</span>
             </div>
             <p className="text-xs text-[#555555] leading-relaxed">
               Measures the angle between two multi-dimensional rating vectors, invariant to vector magnitude:
@@ -444,10 +444,10 @@ def recommend_similar_content(movie_title, top_n=5):
             <p className="text-xs text-[#6B6B6B]">Ideal for TF-IDF document vectors and latent embedding spaces.</p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-[#111111] text-sm">2. Pearson Correlation Coefficient</h3>
-              <span className="text-xs font-mono text-orange-600 font-bold">&isin; [-1.0, 1.0]</span>
+              <span className="text-xs font-mono text-[#C2410C] font-bold">&isin; [-1.0, 1.0]</span>
             </div>
             <p className="text-xs text-[#555555] leading-relaxed">
               Measures linear correlation after subtracting each user's mean rating across co-rated items:
@@ -458,10 +458,10 @@ def recommend_similar_content(movie_title, top_n=5):
             <p className="text-xs text-[#6B6B6B]">The gold standard for explicit user-based collaborative filtering.</p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-[#111111] text-sm">3. Jaccard Similarity</h3>
-              <span className="text-xs font-mono text-orange-600 font-bold">&isin; [0.0, 1.0]</span>
+              <span className="text-xs font-mono text-[#C2410C] font-bold">&isin; [0.0, 1.0]</span>
             </div>
             <p className="text-xs text-[#555555] leading-relaxed">
               Calculates set intersection over set union for binary implicit interactions (clicks, views):
@@ -472,10 +472,10 @@ def recommend_similar_content(movie_title, top_n=5):
             <p className="text-xs text-[#6B6B6B]">Fast, memory-efficient metric for implicit e-commerce co-occurrence.</p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-[#111111] text-sm">4. Adjusted Cosine Similarity</h3>
-              <span className="text-xs font-mono text-orange-600 font-bold">&isin; [-1.0, 1.0]</span>
+              <span className="text-xs font-mono text-[#C2410C] font-bold">&isin; [-1.0, 1.0]</span>
             </div>
             <p className="text-xs text-[#555555] leading-relaxed">
               Applies user mean-centering directly to item-item vectors to eliminate user leniency bias in IBCF:
@@ -489,9 +489,9 @@ def recommend_similar_content(movie_title, top_n=5):
       </section>
 
       {/* SECTION 8: MATRIX FACTORIZATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 08
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -505,8 +505,8 @@ def recommend_similar_content(movie_title, top_n=5):
           <strong>Matrix Factorization (MF)</strong> overcomes the sparsity and scalability limitations of neighborhood models by decomposing the sparse user-item interaction matrix <em>R &isin; &real;<sup>M &times; N</sup></em> into the product of two dense, low-rank matrices:
         </p>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs sm:text-sm space-y-3">
-          <div className="text-orange-400 font-sans font-bold text-sm">Low-Rank Latent Factor Decomposition</div>
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs sm:text-sm space-y-3">
+          <div className="text-[#C2410C] font-sans font-bold text-sm">Low-Rank Latent Factor Decomposition</div>
           <div className="p-3 bg-[#262626] rounded-xl text-center text-white">
             R &approx; P &times; Q<sup>T</sup> &emsp;&emsp; where P &isin; &real;<sup>M &times; K</sup> and Q &isin; &real;<sup>N &times; K</sup> (K &lt;&lt; min(M, N))
           </div>
@@ -515,7 +515,7 @@ def recommend_similar_content(movie_title, top_n=5):
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
           <h3 className="font-bold text-[#111111] text-sm">The 4-Component Rating Prediction Equation</h3>
           <p className="text-xs text-[#555555] leading-relaxed">
             In the classic Netflix Prize formulation (Koren et al., 2009), observed ratings are modeled by global, user, and item bias baselines plus the latent interaction dot product:
@@ -552,9 +552,9 @@ def recommend_similar_content(movie_title, top_n=5):
       </section>
 
       {/* SECTION 9: SINGULAR VALUE DECOMPOSITION (SVD) */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 09
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -569,7 +569,7 @@ def recommend_similar_content(movie_title, top_n=5):
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <span className="text-xs font-mono font-bold text-[#6B6B6B] uppercase">Classical Linear Algebra SVD</span>
             <h3 className="font-bold text-[#111111] text-sm">Requires Complete, Dense Matrices</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -580,13 +580,13 @@ def recommend_similar_content(movie_title, top_n=5):
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-3">
-            <span className="text-xs font-mono font-bold text-orange-700 uppercase">Funk SVD (Simon Funk, 2006)</span>
+          <div className="p-5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-3">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Funk SVD (Simon Funk, 2006)</span>
             <h3 className="font-bold text-[#111111] text-sm">Optimizes Only Over Observed Ratings</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Funk recognized that one does not need classical SVD decomposition. Instead, one can train low-rank matrices <em>P</em> and <em>Q</em> directly on <strong>only the known ratings</strong> using regularized gradient descent, completely ignoring unrated cells during gradient backpropagation.
             </p>
-            <div className="p-3 bg-white border border-orange-200 rounded-xl text-xs text-orange-950">
+            <div className="p-3 bg-white border border-[#E5E5E5] rounded-xl text-xs text-[#111111]">
               <strong>The Breakthrough:</strong> Made matrix factorization feasible for commercial scale and served as the cornerstone of the winning Netflix Prize algorithm.
             </div>
           </div>
@@ -594,9 +594,9 @@ def recommend_similar_content(movie_title, top_n=5):
       </section>
 
       {/* SECTION 10: IMPLICIT FEEDBACK MODELING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 10
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -611,13 +611,13 @@ def recommend_similar_content(movie_title, top_n=5):
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">1. Binary Preference Variable (p<sub>u,i</sub>)</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               If interaction count <em>r<sub>u,i</sub> &gt; 0</em> (e.g., song played 1 or more times), then <em>p<sub>u,i</sub> = 1</em>. If no interaction occurred, <em>p<sub>u,i</sub> = 0</em>.
             </p>
           </div>
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="font-bold text-[#111111] text-sm">2. Confidence Variable (c<sub>u,i</sub>)</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               A user who watched a movie 10 times is far more confident in their positive preference than someone who clicked once and exited:
@@ -634,9 +634,9 @@ def recommend_similar_content(movie_title, top_n=5):
       </section>
 
       {/* SECTION 11: COLD-START PROBLEM */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 11
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -651,8 +651,8 @@ def recommend_similar_content(movie_title, top_n=5):
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">1. New-User Cold Start</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">1. New-User Cold Start</span>
             <h3 className="font-bold text-[#111111] text-sm">Zero History for User</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               A newly registered user has rated zero items and has zero click logs.
@@ -662,8 +662,8 @@ def recommend_similar_content(movie_title, top_n=5):
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">2. New-Item Cold Start</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">2. New-Item Cold Start</span>
             <h3 className="font-bold text-[#111111] text-sm">Zero Ratings for Item</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               A newly published article, newly listed product, or newly released movie has received 0 ratings.
@@ -673,8 +673,8 @@ def recommend_similar_content(movie_title, top_n=5):
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">3. New-System Cold Start</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">3. New-System Cold Start</span>
             <h3 className="font-bold text-[#111111] text-sm">Day 0 Platform Launch</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               A brand new startup platform with few users and few items across the board.
@@ -687,9 +687,9 @@ def recommend_similar_content(movie_title, top_n=5):
       </section>
 
       {/* SECTION 12: HYBRID RECOMMENDATION SYSTEMS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 12
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -703,7 +703,7 @@ def recommend_similar_content(movie_title, top_n=5):
           Because collaborative filtering provides serendipity but suffers from cold-start, while content-based filtering handles new items but creates filter bubbles, enterprise systems combine both paradigms into <strong>Hybrid Recommendation Architectures</strong>:
         </p>
 
-        <div className="overflow-x-auto rounded-2xl border border-[#E5E5E5]">
+        <div className="overflow-x-auto rounded-xl border border-[#E5E5E5]">
           <table className="w-full text-xs text-left">
             <thead className="bg-[#F4F4F5] text-[#111111] font-bold uppercase tracking-wider">
               <tr>
@@ -739,9 +739,9 @@ def recommend_similar_content(movie_title, top_n=5):
       </section>
 
       {/* SECTION 13: RECOMMENDATION EVALUATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 13
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -756,8 +756,8 @@ def recommend_similar_content(movie_title, top_n=5):
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Top-N Ranking Metrics</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Top-N Ranking Metrics</span>
             <div className="space-y-2 text-xs text-[#555555]">
               <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
                 <strong>Precision@K:</strong> Proportion of recommended items in the top <em>K</em> that are truly relevant: <code>Hits / K</code>.
@@ -772,8 +772,8 @@ def recommend_similar_content(movie_title, top_n=5):
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Beyond-Accuracy Business Metrics</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Beyond-Accuracy Business Metrics</span>
             <div className="space-y-2 text-xs text-[#555555]">
               <div className="p-2.5 rounded-lg bg-white border border-[#E5E5E5]">
                 <strong>Catalog Coverage:</strong> Percentage of items in the entire catalog that get recommended to at least one user (preventing dead inventory).
@@ -788,7 +788,7 @@ def recommend_similar_content(movie_title, top_n=5):
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
+        <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
           <span className="font-bold text-[#111111] flex items-center gap-1.5">
             <Activity size={15} /> Online A/B Testing: The Ultimate Arbiter
           </span>
@@ -799,9 +799,9 @@ def recommend_similar_content(movie_title, top_n=5):
       </section>
 
       {/* SECTION 14: PYTHON MOVIE RECOMMENDATION SYSTEM IMPLEMENTATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 14
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -815,7 +815,7 @@ def recommend_similar_content(movie_title, top_n=5):
           Below is a complete, production-grade Python script implementing data preprocessing, train-test splitting, regularized Funk SVD matrix factorization trained via SGD, content-based TF-IDF cosine matching, and top-N ranking generation:
         </p>
 
-        <pre className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
+        <pre className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
 {`import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -916,9 +916,9 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
       </section>
 
       {/* SECTION 15: REAL-WORLD INDUSTRIAL ARCHITECTURE */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 15
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -933,24 +933,24 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Stage 1: Candidate Generation</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Stage 1: Candidate Generation</span>
             <h3 className="font-bold text-[#111111] text-sm">Millions &rarr; Hundreds</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Lightweight two-tower neural networks or Approximate Nearest Neighbor (ANN) index searches (FAISS, Milvus) retrieve the top ~500 most relevant candidates within 5&ndash;10ms.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Stage 2: Heavy Scoring &amp; Ranking</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Stage 2: Heavy Scoring &amp; Ranking</span>
             <h3 className="font-bold text-[#111111] text-sm">Hundreds &rarr; Dozens</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               A high-capacity deep ranker (e.g., Deep &amp; Cross Network, Transformer ranker) computes cross-feature interactions, user context (time, device), and predicts precise click/watch probability.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Stage 3: Re-Ranking &amp; Business Logic</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Stage 3: Re-Ranking &amp; Business Logic</span>
             <h3 className="font-bold text-[#111111] text-sm">Dozens &rarr; Final Display</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Applies safety filtering, deduplication, promotional sponsorship injection, category diversity constraints, and freshness exploration before delivering the UI payload.
@@ -960,9 +960,9 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
       </section>
 
       {/* SECTION 16: ADVANCED CHALLENGES */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 16
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -977,7 +977,7 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="text-xs font-mono font-bold text-red-600 uppercase">1. Popularity Bias</span>
             <h3 className="font-bold text-[#111111] text-sm">The Rich-Get-Richer Loop</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -985,7 +985,7 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="text-xs font-mono font-bold text-amber-600 uppercase">2. Filter Bubbles &amp; Echo Chambers</span>
             <h3 className="font-bold text-[#111111] text-sm">Narrowing Horizons</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -993,7 +993,7 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <span className="text-xs font-mono font-bold text-[#111111] uppercase">3. Temporal Concept Drift</span>
             <h3 className="font-bold text-[#111111] text-sm">Dynamic Taste Shifts</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -1004,9 +1004,9 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
       </section>
 
       {/* SECTION 17: PRACTICAL LABS & ASSIGNMENTS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 17
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -1017,40 +1017,40 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
           17. Practical Hands-On Labs &amp; Capstone Exercises
         </h2>
         <div className="space-y-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-bold text-[#111111] text-sm">Lab 1: Exploratory Interaction Matrix Analysis</span>
-              <span className="text-xs font-mono text-orange-600 font-bold">Pandas &amp; SciPy</span>
+              <span className="text-xs font-mono text-[#C2410C] font-bold">Pandas &amp; SciPy</span>
             </div>
             <p className="text-xs text-[#555555] leading-relaxed">
               Load the MovieLens 100K dataset, convert user-item records into a SciPy CSR sparse matrix, calculate overall sparsity percentage, plot the long-tail power law item interaction curve, and filter out low-activity users.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-bold text-[#111111] text-sm">Lab 2: Content-Based Recommender with TF-IDF &amp; Cosine Metric</span>
-              <span className="text-xs font-mono text-orange-600 font-bold">Scikit-Learn</span>
+              <span className="text-xs font-mono text-[#C2410C] font-bold">Scikit-Learn</span>
             </div>
             <p className="text-xs text-[#555555] leading-relaxed">
               Extract multi-attribute metadata soups (genres, plot synopsis, cast), compute TF-IDF vector embeddings, and construct an interactive query engine returning top-10 similar titles with cosine affinity explanations.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-bold text-[#111111] text-sm">Lab 3: Funk SVD Matrix Factorization Engine</span>
-              <span className="text-xs font-mono text-orange-600 font-bold">NumPy &amp; SGD</span>
+              <span className="text-xs font-mono text-[#C2410C] font-bold">NumPy &amp; SGD</span>
             </div>
             <p className="text-xs text-[#555555] leading-relaxed">
               Write a vectorized SGD optimizer in NumPy learning 20 latent factors with user/item bias terms. Plot the epoch-by-epoch training and validation RMSE curves to tune learning rate &gamma; and L2 penalty &lambda;.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-bold text-[#111111] text-sm">Lab 4: Top-N Evaluation Harness (NDCG &amp; Precision@K)</span>
-              <span className="text-xs font-mono text-orange-600 font-bold">Model Validation</span>
+              <span className="text-xs font-mono text-[#C2410C] font-bold">Model Validation</span>
             </div>
             <p className="text-xs text-[#555555] leading-relaxed">
               Implement a leave-one-out time-aware evaluation harness. For every user, hold out their most recent 5-star rating, rank it among 100 random unrated items, and compute HitRate@10 and NDCG@10.
@@ -1060,9 +1060,9 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
       </section>
 
       {/* SECTION 18: KNOWLEDGE CHECK & INTERVIEW PREPARATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 18
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -1074,7 +1074,7 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
         </h2>
 
         <div className="space-y-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">
               Q1: "Why would you choose Item-Based Collaborative Filtering over User-Based CF in production?"
             </h3>
@@ -1083,7 +1083,7 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">
               Q2: "Why can't you simply run classical mathematical SVD on a user-item rating matrix?"
             </h3>
@@ -1092,7 +1092,7 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h3 className="font-bold text-[#111111] text-sm">
               Q3: "Why is an outstanding RMSE score insufficient to guarantee high user satisfaction in practice?"
             </h3>
@@ -1104,9 +1104,9 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
       </section>
 
       {/* SECTION 19: IMPORTANT IMPLEMENTATION IMPROVEMENTS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 19
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -1117,24 +1117,24 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
           19. Production Optimizations: Vector Databases &amp; Two-Tower Embeddings
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Vector Indexing (ANN)</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Vector Indexing (ANN)</span>
             <h3 className="font-bold text-[#111111] text-sm">FAISS &amp; HNSW</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Rather than linear brute-force dot products across 100M items, modern systems index item latent vectors into Hierarchical Navigable Small World (HNSW) graphs in FAISS or Milvus for sub-millisecond retrieval.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Two-Tower Deep Networks</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Two-Tower Deep Networks</span>
             <h3 className="font-bold text-[#111111] text-sm">Dual Neural Encoders</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               A User Tower encodes dynamic user context into embedding <em>u&#8407;</em>, while an Item Tower encodes item features into <em>v&#8407;</em>. Dot products can be computed at serving time via vector database search.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Real-Time Event Streaming</span>
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Real-Time Event Streaming</span>
             <h3 className="font-bold text-[#111111] text-sm">Kafka &amp; Flink</h3>
             <p className="text-xs text-[#555555] leading-relaxed">
               Streaming pipelines update a user's short-term session vector dynamically after every single video click, immediately reshaping downstream recommendations within 100ms.
@@ -1144,9 +1144,9 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
       </section>
 
       {/* SECTION 20: MODULE SUMMARY */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 20
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -1156,7 +1156,7 @@ print(f"Predicted User 1 rating for 'Titanic' (Unseen): {svd_model.predict(1, 7)
         <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
           20. Module Summary &amp; Key Engineering Takeaways
         </h2>
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
           <h3 className="font-bold text-[#111111] text-base">Core Concepts Mastered</h3>
           <ul className="text-xs sm:text-sm text-[#555555] space-y-2 list-disc list-inside leading-relaxed">
             <li><strong>Recommendation Taxonomy:</strong> Distinction between Content-Based, User-Based Collaborative Filtering, Item-Based Collaborative Filtering, and Hybrid Ensembles.</li>

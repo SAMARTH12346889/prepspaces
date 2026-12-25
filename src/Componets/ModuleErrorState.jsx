@@ -16,8 +16,8 @@ export default function ModuleErrorState({
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <ModuleNav track={track} currentModuleId={currentModuleId} />
 
-        <div className="my-12 rounded-xl border border-red-200 bg-red-50/60 p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-xs">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-100 text-red-600 mb-4">
+        <div className="my-12 rounded-xl border border-red-200 bg-red-50/60 p-8 sm:p-12 text-center max-w-2xl mx-auto">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-red-100 text-red-600 mb-4">
             <AlertTriangle size={28} />
           </div>
 
@@ -33,7 +33,7 @@ export default function ModuleErrorState({
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-red-700 transition cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-red-700 transition cursor-pointer active:scale-95"
             >
               <RotateCcw size={15} />
               <span>Retry Loading Lesson</span>

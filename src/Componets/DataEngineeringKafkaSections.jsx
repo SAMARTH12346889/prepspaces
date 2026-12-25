@@ -41,9 +41,9 @@ export default function DataEngineeringKafkaSections() {
   return (
     <div className="space-y-10">
       {/* SECTION 0: Module 16: Event-Driven Architecture and Apache Kafka Overview & Roadmap */}
-      <section id="overview" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="overview" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Roadmap
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Course Roadmap</span>
@@ -97,16 +97,16 @@ export default function DataEngineeringKafkaSections() {
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Implement dead-letter queues and message replay.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Secure Kafka clusters and applications.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Build an end-to-end real-time event ingestion platform.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 1 — Event-Driven Architecture Fundamentals
           </div>
         </div>
       </section>
 
       {/* SECTION 1: 1. Introduction to Event-Driven Architecture */}
-      <section id="section-1" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-1" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 1
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Event-Driven Fundamentals</span>
@@ -236,9 +236,9 @@ export default function DataEngineeringKafkaSections() {
       </section>
 
       {/* SECTION 2: 2. Event-Based Communication */}
-      <section id="section-2" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-2" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 2
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Event-Driven Fundamentals</span>
@@ -366,9 +366,9 @@ export default function DataEngineeringKafkaSections() {
       </section>
 
       {/* SECTION 3: 3. Messaging Systems */}
-      <section id="section-3" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-3" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 3
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Event-Driven Fundamentals</span>
@@ -443,9 +443,9 @@ export default function DataEngineeringKafkaSections() {
       </section>
 
       {/* SECTION 4: 4. Message Brokers and Queues */}
-      <section id="section-4" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-4" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 4
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 1 · Event-Driven Fundamentals</span>
@@ -518,7 +518,7 @@ Order Service | v Message Broker | +----------------+ | | v v Payment Service No
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>4.4 Message queue versus Kafka</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -565,16 +565,16 @@ Order Service | v Message Broker | +----------------+ | | v v Payment Service No
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">You need distributed partitions and consumer groups.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">You are building real-time data integration pipelines.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Some systems use both. For example, Kafka can capture business events, while a task queue manages individual background jobs.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 2 — Apache Kafka Architecture
           </div>
         </div>
       </section>
 
       {/* SECTION 5: 5. Introduction to Apache Kafka */}
-      <section id="section-5" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-5" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 5
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Apache Kafka Architecture</span>
@@ -663,9 +663,9 @@ Order Service | v Message Broker | +----------------+ | | v v Payment Service No
       </section>
 
       {/* SECTION 6: 6. Kafka Brokers and Clusters */}
-      <section id="section-6" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-6" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 6
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Apache Kafka Architecture</span>
@@ -776,7 +776,7 @@ Order Service | v Message Broker | +----------------+ | | v v Payment Service No
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>6.7 KRaft versus ZooKeeper</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -806,9 +806,9 @@ Order Service | v Message Broker | +----------------+ | | v v Payment Service No
       </section>
 
       {/* SECTION 7: 7. Topics and Partitions */}
-      <section id="section-7" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-7" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 7
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 2 · Apache Kafka Architecture</span>
@@ -919,8 +919,8 @@ Order Service | v Message Broker | +----------------+ | | v v Payment Service No
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This creates a topic with six partitions and three replicas per partition, assuming the cluster has enough brokers.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The total number of partition replicas is:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">6 \times 3 = 18</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">6 \times 3 = 18</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These 18 replicas are distributed across brokers according to Kafka's replica assignment.</p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -953,9 +953,9 @@ Order Service | v Message Broker | +----------------+ | | v v Payment Service No
       </section>
 
       {/* SECTION 8: 8. Producers and Consumers */}
-      <section id="section-8" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-8" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 8
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Core Messaging Primitives</span>
@@ -1070,7 +1070,7 @@ import json import logging from confluent_kafka import Consumer, KafkaException 
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>8.7 Producer versus consumer</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1103,9 +1103,9 @@ import json import logging from confluent_kafka import Consumer, KafkaException 
       </section>
 
       {/* SECTION 9: 9. Consumer Groups */}
-      <section id="section-9" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-9" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 9
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Core Messaging Primitives</span>
@@ -1173,8 +1173,8 @@ import json import logging from confluent_kafka import Consumer, KafkaException 
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">If the group has eight consumers but the topic has six partitions, two consumers will normally remain idle for that topic.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This is because conventional consumer-group assignment provides at most one active consumer per partition.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Therefore:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Maximum\ Active\ Consumers \leq Number\ of\ Partitions</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Maximum\ Active\ Consumers \leq Number\ of\ Partitions</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">This is why partition planning matters.</p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1247,9 +1247,9 @@ import json import logging from confluent_kafka import Consumer, KafkaException 
       </section>
 
       {/* SECTION 10: 10. Offset Management */}
-      <section id="section-10" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-10" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 10
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 3 · Core Messaging Primitives</span>
@@ -1389,9 +1389,9 @@ import json import logging from confluent_kafka import Consumer, KafkaException 
       </section>
 
       {/* SECTION 11: 11. Message Ordering and Partition Keys */}
-      <section id="section-11" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-11" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 11
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Guarantees &amp; Fault Tolerance</span>
@@ -1495,9 +1495,9 @@ import json import logging from confluent_kafka import Consumer, KafkaException 
       </section>
 
       {/* SECTION 12: 12. Replication and Fault Tolerance in Kafka */}
-      <section id="section-12" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-12" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 12
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Guarantees &amp; Fault Tolerance</span>
@@ -1587,8 +1587,8 @@ import json import logging from confluent_kafka import Consumer, KafkaException 
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Topic: orders Partitions = 6 Replication factor = 3</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Total partition replicas:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">6 \times 3 = 18</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">6 \times 3 = 18</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Those replicas should be distributed across suitable brokers and failure domains.</p>
           <h3 className="text-base sm:text-lg font-bold text-[#111111] mt-5 mb-2 flex items-center gap-2">
@@ -1612,9 +1612,9 @@ import json import logging from confluent_kafka import Consumer, KafkaException 
       </section>
 
       {/* SECTION 13: 13. Kafka Retention Policies */}
-      <section id="section-13" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-13" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 13
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Guarantees &amp; Fault Tolerance</span>
@@ -1738,9 +1738,9 @@ import json import logging from confluent_kafka import Consumer, KafkaException 
       </section>
 
       {/* SECTION 14: 14. Producer Acknowledgements */}
-      <section id="section-14" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-14" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 14
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Guarantees &amp; Fault Tolerance</span>
@@ -1861,9 +1861,9 @@ acks=all`}</code>
       </section>
 
       {/* SECTION 15: 15. Delivery Semantics */}
-      <section id="section-15" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-15" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 15
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 4 · Guarantees &amp; Fault Tolerance</span>
@@ -1927,7 +1927,7 @@ With suitable producer and consumer configurations, aborted output transactions 
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>15.4 Delivery semantics comparison</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -1979,16 +1979,16 @@ With suitable producer and consumer configurations, aborted output transactions 
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Transactional outbox/inbox designs.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Coordinated transaction mechanisms where supported.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Never assume that enabling Kafka transactions makes all external systems exactly-once automatically.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 3 — Schema Management and Data Integration
           </div>
         </div>
       </section>
 
       {/* SECTION 16: 16. Schema Registry */}
-      <section id="section-16" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-16" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 16
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Schema Governance &amp; Integration</span>
@@ -2129,7 +2129,7 @@ With suitable producer and consumer configurations, aborted output transactions 
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>16.7 Schema compatibility comparison</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2173,9 +2173,9 @@ With suitable producer and consumer configurations, aborted output transactions 
       </section>
 
       {/* SECTION 17: 17. Avro and JSON Serialization */}
-      <section id="section-17" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-17" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 17
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Schema Governance &amp; Integration</span>
@@ -2247,7 +2247,7 @@ With suitable producer and consumer configurations, aborted output transactions 
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>17.4 JSON versus Avro</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2309,9 +2309,9 @@ With suitable producer and consumer configurations, aborted output transactions 
       </section>
 
       {/* SECTION 18: 18. Kafka Connect */}
-      <section id="section-18" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-18" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 18
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Schema Governance &amp; Integration</span>
@@ -2453,7 +2453,7 @@ With suitable producer and consumer configurations, aborted output transactions 
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>18.8 Kafka Connect versus custom Kafka producer</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2495,9 +2495,9 @@ With suitable producer and consumer configurations, aborted output transactions 
       </section>
 
       {/* SECTION 19: 19. Kafka Connect CDC — Change Data Capture */}
-      <section id="section-19" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-19" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 19
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 5 · Schema Governance &amp; Integration</span>
@@ -2526,7 +2526,7 @@ DELETE.`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Instead, CDC captures only the modifications.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Initial database state:</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2704,7 +2704,7 @@ DELETE.`}</code>
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>19.7 CDC versus traditional batch ETL</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -2745,9 +2745,9 @@ DELETE.`}</code>
       </section>
 
       {/* SECTION 20: 20. Dead-Letter Queues */}
-      <section id="section-20" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-20" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 20
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 6 · Resiliency &amp; Operations</span>
@@ -2866,9 +2866,9 @@ DELETE.`}</code>
       </section>
 
       {/* SECTION 21: 21. Message Replay */}
-      <section id="section-21" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-21" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 21
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 6 · Resiliency &amp; Operations</span>
@@ -2949,9 +2949,9 @@ DELETE.`}</code>
       </section>
 
       {/* SECTION 22: 22. Kafka Security */}
-      <section id="section-22" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-22" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 22
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 6 · Resiliency &amp; Operations</span>
@@ -3080,16 +3080,16 @@ DELETE.`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Protect Kafka Connect REST endpoints.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Audit access to sensitive event streams.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Apply data classification and retention policies.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 4 — Building Real-Time Event Ingestion Systems
           </div>
         </div>
       </section>
 
       {/* SECTION 23: 23. Real-Time Event Ingestion Architecture */}
-      <section id="section-23" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-23" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 23
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 7 · Production Ingestion Pipeline</span>
@@ -3115,7 +3115,7 @@ DELETE.`}</code>
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>23.2 Batch versus real-time ingestion</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3147,7 +3147,7 @@ DELETE.`}</code>
             <span>23.3 Components of real-time ingestion</span>
           </h3>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
             <span className="font-medium">Event producers</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Generate information.</p>
@@ -3158,22 +3158,22 @@ DELETE.`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">IoT sensors.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Payment services.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
             <span className="font-medium">Ingestion layer</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Receives events and transports them into the messaging infrastructure.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
             <span className="font-medium">Kafka cluster</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Stores incoming records in topics and distributes them through partitions.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
             <span className="font-medium">Stream processing layer</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Validates, transforms, enriches, filters, and aggregates events.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
             <span className="font-medium">Storage layer</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Stores processed results in:</p>
@@ -3182,7 +3182,7 @@ DELETE.`}</code>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Operational databases.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Search systems.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
             <span className="font-medium">Analytics layer</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Makes the data available to:</p>
@@ -3312,9 +3312,9 @@ DELETE.`}</code>
       </section>
 
       {/* SECTION 24: 24. Practical Kafka Laboratory — Set Up Kafka Locally */}
-      <section id="section-24" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-24" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 24
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 8 · Hands-on Labs &amp; Internals</span>
@@ -3525,16 +3525,16 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Use it for records whose keys represent customer IDs and whose values represent the latest customer state.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Publish multiple values with the same key and observe how compaction operates over time.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Compaction is asynchronous, so do not expect old records to disappear immediately.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 5 — Advanced Kafka Engineering Concepts
           </div>
         </div>
       </section>
 
       {/* SECTION 25: 25. Kafka Message Processing Internals */}
-      <section id="section-25" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-25" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 25
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 8 · Hands-on Labs &amp; Internals</span>
@@ -3652,9 +3652,9 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
       </section>
 
       {/* SECTION 26: 26. Kafka Transactions and Exactly-Once Processing */}
-      <section id="section-26" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-26" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 26
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 8 · Hands-on Labs &amp; Internals</span>
@@ -3719,7 +3719,7 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
             <span className="w-2 h-2 rounded-full bg-[#FF6B2C]" />
             <span>26.5 Transactions versus idempotent producers</span>
           </h3>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -3746,9 +3746,9 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
       </section>
 
       {/* SECTION 27: 27. Kafka Monitoring and Observability */}
-      <section id="section-27" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-27" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 27
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 9 · Production Operations &amp; Patterns</span>
@@ -3811,8 +3811,8 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
           </h3>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consumer lag measures how far a consumer is behind the latest available records.</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A simplified calculation is:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Lag = LogEndOffset - CommittedOffset</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Lag = LogEndOffset - CommittedOffset</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Example:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Metric</p>
@@ -3858,16 +3858,16 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
             </pre>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A production system should also collect logs and distributed traces to connect failures across producers, brokers, consumers, connectors, and downstream storage.</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono my-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono my-2">
             Part 6 — Advanced Real-World Architecture
           </div>
         </div>
       </section>
 
       {/* SECTION 28: 28. Designing a Production Event-Driven Data Platform */}
-      <section id="section-28" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-28" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 28
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 9 · Production Operations &amp; Patterns</span>
@@ -3982,9 +3982,9 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
       </section>
 
       {/* SECTION 29: 29. Important Kafka Design Decisions */}
-      <section id="section-29" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-29" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 29
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 9 · Production Operations &amp; Patterns</span>
@@ -3994,7 +3994,7 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
         </h2>
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">When building a real Kafka platform, an engineer must make several architectural decisions.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -4049,9 +4049,9 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
       </section>
 
       {/* SECTION 30: 30. Important Architectural Patterns Around Kafka */}
-      <section id="section-30" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-30" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 30
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 9 · Production Operations &amp; Patterns</span>
@@ -4073,11 +4073,11 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An event-sourced system might store:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">AccountOpened +₹10,000 MoneyDeposited +₹5,000 MoneyWithdrawn -₹2,000 MoneyTransferred -₹5,000</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The current balance can be calculated by replaying the events:</p>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Balance = 10,000+5,000-2,000-5,000</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Balance = 10,000+5,000-2,000-5,000</span>
           </div>
-          <div className="p-4 my-3 rounded-xl bg-orange-50/60 border border-orange-200/80 text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto shadow-sm">
-            <span className="font-semibold text-orange-900 tracking-wide">Balance = ₹8,000</span>
+          <div className="p-4 my-3 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111] font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            <span className="font-semibold text-[#111111] tracking-wide">Balance = ₹8,000</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Advantages:</p>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Historical state reconstruction.</p>
@@ -4145,9 +4145,9 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
       </section>
 
       {/* SECTION 31: 31. End-to-End Capstone Project */}
-      <section id="section-31" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-31" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 31
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 10 · Capstone &amp; Best Practices</span>
@@ -4333,9 +4333,9 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
       </section>
 
       {/* SECTION 32: 32. Common Mistakes in Kafka and Event-Driven Systems */}
-      <section id="section-32" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-32" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 32
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 10 · Capstone &amp; Best Practices</span>
@@ -4346,102 +4346,102 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Understanding mistakes will help you avoid problems in production.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
             <span className="font-medium">Treating Kafka like a traditional queue.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Kafka stores retained event logs. Consuming a record does not automatically delete it.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
             <span className="font-medium">Assuming Kafka provides global ordering.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Ordering is guaranteed within individual partitions, not automatically across the entire topic.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
             <span className="font-medium">Choosing a poor partition key.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A poor key can create hot partitions and data skew.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
             <span className="font-medium">Creating too many partitions without planning.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Too many partitions add cluster-management and operational overhead.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
             <span className="font-medium">Using acks=0 for critical events.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The producer receives no confirmation that the broker stored the record.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
             <span className="font-medium">Ignoring consumer offset commits.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Committing before output processing completes can cause missing business effects.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
             <span className="font-medium">Assuming idempotent producer means exactly-once business processing.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Producer idempotence prevents certain duplicate log writes. It does not automatically make external database or API operations exactly once.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">8</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">8</span>
             <span className="font-medium">Ignoring consumer lag.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A consumer may be technically running while becoming increasingly unable to keep up.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">9</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">9</span>
             <span className="font-medium">Publishing events without a schema contract.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Uncontrolled schema changes break consumers and analytical pipelines.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">10</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">10</span>
             <span className="font-medium">Using only automatic offset commits for critical workloads.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Offset commit timing should align with successful business processing.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">11</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">11</span>
             <span className="font-medium">Ignoring poison messages.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A malformed record can repeatedly disrupt processing if it is not isolated.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">12</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">12</span>
             <span className="font-medium">Treating DLQ as the final destination for every error.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Some errors should be retried; some require data correction; some need immediate investigation.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">13</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">13</span>
             <span className="font-medium">Assuming replication factor 3 means every write waits for all three copies.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">The actual guarantee depends on the ISR, acknowledgement configuration, and minimum in-sync replica requirement.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">14</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">14</span>
             <span className="font-medium">Ignoring Kafka retention.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Events required for replay may disappear if retention is shorter than the recovery window.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">15</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">15</span>
             <span className="font-medium">Assuming Schema Registry is part of the Kafka broker.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Schema Registry is a separate ecosystem service.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">16</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">16</span>
             <span className="font-medium">Running ZooKeeper startup instructions with modern Kafka 4.x.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Kafka 4.x requires KRaft. The older ZooKeeper workflow in many tutorials is no longer suitable for Kafka 4.x.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">17</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">17</span>
             <span className="font-medium">Using CDC without understanding snapshots and log positions.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Incorrect CDC configuration can create gaps, duplicate data, or inconsistent initial snapshots.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">18</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">18</span>
             <span className="font-medium">Forgetting external side effects.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Replaying payment events or notification events must not accidentally execute irreversible actions again.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">19</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">19</span>
             <span className="font-medium">Treating event delivery and business completion as identical.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A broker accepting an event does not prove that every downstream service has successfully processed it.</p>
           <div className="flex items-start gap-2.5 my-1.5 text-[#555555] text-sm sm:text-base">
-            <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">20</span>
+            <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">20</span>
             <span className="font-medium">Neglecting security.</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Topics containing customer and financial events need authentication, authorization, and appropriate protection.</p>
@@ -4449,9 +4449,9 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
       </section>
 
       {/* SECTION 33: 33. Important Interview Questions and Answers */}
-      <section id="section-33" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-33" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 33
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 10 · Capstone &amp; Best Practices</span>
@@ -4462,102 +4462,102 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">These questions cover Kafka, event-driven architecture, real-time ingestion, and production data engineering.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q1. What is event-driven architecture?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Event-driven architecture is a software design pattern in which independent components communicate through events representing things that have happened. Producers publish events, and interested consumers process them asynchronously.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q2. What is the difference between an event and a command?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An event describes something that already happened, such as OrderCreated. A command requests an action, such as CreateOrder.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q3. What is Apache Kafka?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Apache Kafka is a distributed event streaming platform used to publish, store, process, and consume high-volume event streams.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q4. What is a Kafka broker?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A broker is a Kafka server that stores topic partitions, receives producer requests, serves consumers, and participates in replication and cluster operations.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q5. What is a Kafka cluster?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A Kafka cluster is a group of brokers that work together to store and distribute event streams.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q6. What is a Kafka topic?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A topic is a named logical stream of events. Producers publish records to topics, and consumers subscribe to them.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q7. What is a partition?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A partition is an ordered, append-only log within a topic. It allows Kafka to distribute storage and processing across brokers and consumers.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q8. What is an offset?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">An offset is a position identifier assigned to a record inside a particular partition. Consumers use offsets to track progress.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q9. What is the difference between a topic and a partition?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A topic is the logical event stream. A partition is an individual ordered log into which the topic's records are divided.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q10. What is a Kafka producer?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A producer is an application that serializes and publishes records to Kafka topics.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q11. What is a Kafka consumer?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A consumer is an application that subscribes to topics, reads records, and processes them.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q12. What is a consumer group?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A consumer group is a set of consumers that coordinate to process topic partitions. Multiple groups can independently consume the same topic.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q13. What happens when consumers exceed partitions?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">In traditional consumer-group assignment, consumers without an assigned partition remain idle for that topic.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q14. What is consumer lag?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Consumer lag is the difference between the latest available position and the consumer group's committed position. It indicates how far the consumer is behind.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q15. What is consumer rebalancing?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Rebalancing redistributes partition assignments when consumers join, leave, fail, or group subscriptions change.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q16. How does Kafka maintain message ordering?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Kafka maintains record order within each partition. Using a suitable partition key can ensure that events for the same business entity are sent to the same partition.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q17. Why is a partition key important?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A partition key determines which partition receives a record. It supports data distribution and per-entity ordering.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q18. What is Kafka replication?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Replication maintains multiple copies of a partition across brokers to provide fault tolerance and availability.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q19. What is ISR?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">ISR stands for In-Sync Replicas. It identifies the partition replicas that are sufficiently caught up with the leader according to Kafka's replication rules.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q20. What is the difference between acks=1 and acks=all?</span>
           </div>
           <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto leading-relaxed border border-neutral-800 my-3">
@@ -4566,102 +4566,102 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
             </pre>
           </div>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q21. What is min.insync.replicas?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It specifies the minimum number of in-sync replicas required for writes using acks=all.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q22. What is the difference between retention and compaction?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Retention deletes old log segments according to configured limits. Compaction preserves the latest value for each key while removing superseded values over time.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q23. What is Schema Registry?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Schema Registry centrally manages event schemas, versions, serialization metadata, and compatibility requirements for producers and consumers.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q24. What is Apache Avro?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Avro is a schema-based data serialization system that provides compact binary encoding and schema evolution capabilities.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q25. What is Kafka Connect?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Kafka Connect is a framework for integrating Kafka with external systems through reusable source and sink connectors.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q26. What is the difference between a source and a sink connector?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A source connector imports data from an external system into Kafka. A sink connector consumes data from Kafka and writes it to an external destination.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q27. What is Change Data Capture?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">CDC captures database changes such as insert, update, and delete operations and makes them available to downstream systems.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q28. What is Debezium?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Debezium is an open-source CDC platform that integrates with Kafka Connect to capture changes from supported databases and publish them as Kafka events.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q29. What is a dead-letter topic?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A dead-letter topic stores messages that cannot be successfully processed after the applicable retry and error-handling policy.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q30. What is message replay?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Message replay is the process of consuming retained Kafka records again, usually by using a new consumer group or resetting offsets.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q31. What is the difference between at-most-once and at-least-once delivery?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">At-most-once allows zero or one delivery. At-least-once delivery allows repeated delivery to reduce message loss, so consumers must handle duplicates.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q32. How does Kafka support exactly-once processing?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Kafka supports idempotent producers and transactions that can coordinate Kafka output records with consumed offsets inside a defined Kafka processing boundary.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q33. What is the difference between Kafka and RabbitMQ?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Kafka is primarily a distributed event streaming platform built around retained partition logs. RabbitMQ is a messaging broker with sophisticated queueing and routing capabilities. Their retention, replay, acknowledgement, and routing models differ.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q34. What is KRaft?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">KRaft is Kafka's built-in metadata coordination and consensus architecture. Kafka 4.x requires KRaft and no longer supports ZooKeeper mode.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q35. What is the difference between event-driven architecture and event sourcing?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Event-driven architecture uses events for communication between components. Event sourcing stores application state as a sequence of events from which state can be reconstructed.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q36. What is the transactional outbox pattern?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It stores a business database change and the corresponding event in the same database transaction. A separate relay or CDC process publishes the outbox event to Kafka.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q37. What is Kafka consumer offset reset?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">It changes the position from which a consumer group reads records. It is useful for replaying historical data or rebuilding analytical outputs.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q38. What is a poison message?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">A poison message is a record that repeatedly fails processing, often because of invalid data, incompatible schemas, or persistent application errors.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q39. How do you scale Kafka consumers?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Increase the number of partitions where appropriate, run multiple consumers in the same group, optimize processing, and ensure that downstream systems can support the increased throughput.</p>
           <div className="mt-4 p-3.5 rounded-xl bg-[#F4F4F5]/90 border border-[#D4D4D8] font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-xs font-black">Q</span>
+            <span className="px-2 py-0.5 rounded bg-[#111111] text-white text-xs font-black">Q</span>
             <span>Q40. How would you design a real-time Kafka ingestion system?</span>
           </div>
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">I would use application producers and CDC connectors to publish structured events into partitioned and replicated Kafka topics. I would implement schema management, consumer groups, offset handling, idempotent processing, retry and DLQ mechanisms, and stream processing. Finally, I would store outputs in a data lake or warehouse and monitor consumer lag, replication, throughput, and failures.</p>
@@ -4669,9 +4669,9 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
       </section>
 
       {/* SECTION 34: 34. Recommended Learning Resources */}
-      <section id="section-34" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-34" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 34
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 11 · Reference &amp; Next Steps</span>
@@ -4681,7 +4681,7 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
         </h2>
         <div className="space-y-3">
           <p className="text-[#555555] leading-relaxed text-sm sm:text-base">Study the following resources alongside the module.</p>
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -4690,31 +4690,31 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
               </thead>
               <tbody className="divide-y divide-[#E5E5E5]">
                 <tr className="bg-white">
-                  <td className="px-4 py-2.5 text-[#555555]">Apache Kafka — <a href="https://kafka.apache.org/44/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Official Kafka 4.4 documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Core Kafka concepts and architecture</td>
+                  <td className="px-4 py-2.5 text-[#555555]">Apache Kafka — <a href="https://kafka.apache.org/44/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Official Kafka 4.4 documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Core Kafka concepts and architecture</td>
                 </tr>
                 <tr className="bg-[#fcfbf9]">
-                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://kafka.apache.org/quickstart/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Kafka Quickstart</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Local Kafka installation and first events</td>
+                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://kafka.apache.org/quickstart/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Kafka Quickstart</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Local Kafka installation and first events</td>
                 </tr>
                 <tr className="bg-white">
-                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://kafka.apache.org/44/kafka-connect/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Kafka Connect documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Source and sink connectors</td>
+                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://kafka.apache.org/44/kafka-connect/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Kafka Connect documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Source and sink connectors</td>
                 </tr>
                 <tr className="bg-[#fcfbf9]">
-                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://kafka.apache.org/44/configuration/producer-configs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Producer configuration</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Acknowledgements, batching and idempotency</td>
+                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://kafka.apache.org/44/configuration/producer-configs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Producer configuration</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Acknowledgements, batching and idempotency</td>
                 </tr>
                 <tr className="bg-white">
-                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://kafka.apache.org/44/configuration/consumer-configs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Consumer configuration</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Offset management and consumption</td>
+                  <td className="px-4 py-2.5 text-[#555555]"><a href="https://kafka.apache.org/44/configuration/consumer-configs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Consumer configuration</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Offset management and consumption</td>
                 </tr>
                 <tr className="bg-[#fcfbf9]">
-                  <td className="px-4 py-2.5 text-[#555555]">Confluent Schema Registry — <a href="https://docs.confluent.io/platform/current/schema-registry/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Avro, schema management and compatibility</td>
+                  <td className="px-4 py-2.5 text-[#555555]">Confluent Schema Registry — <a href="https://docs.confluent.io/platform/current/schema-registry/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Avro, schema management and compatibility</td>
                 </tr>
                 <tr className="bg-white">
-                  <td className="px-4 py-2.5 text-[#555555]">Debezium — <a href="https://debezium.io/documentation/reference/stable/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Database CDC</td>
+                  <td className="px-4 py-2.5 text-[#555555]">Debezium — <a href="https://debezium.io/documentation/reference/stable/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Documentation</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Database CDC</td>
                 </tr>
                 <tr className="bg-[#fcfbf9]">
-                  <td className="px-4 py-2.5 text-[#555555]">Apache Kafka GitHub — <a href="https://github.com/apache/kafka?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Source code</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Kafka implementation and development</td>
+                  <td className="px-4 py-2.5 text-[#555555]">Apache Kafka GitHub — <a href="https://github.com/apache/kafka?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Source code</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Kafka implementation and development</td>
                 </tr>
                 <tr className="bg-white">
-                  <td className="px-4 py-2.5 text-[#555555]">Confluent Developer — <a href="https://developer.confluent.io/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:text-orange-700 underline font-medium inline-flex items-center gap-1">Learning resources</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Kafka tutorials and practical exercises</td>
+                  <td className="px-4 py-2.5 text-[#555555]">Confluent Developer — <a href="https://developer.confluent.io/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-[#C2410C] hover:text-[#C2410C] underline font-medium inline-flex items-center gap-1">Learning resources</a></td>                  <td className="px-4 py-2.5 text-[#555555]">Kafka tutorials and practical exercises</td>
                 </tr>
               </tbody>
             </table>
@@ -4725,9 +4725,9 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
       </section>
 
       {/* SECTION 35: 35. Final Revision — Module 16 */}
-      <section id="section-35" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-35" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 35
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 11 · Reference &amp; Next Steps</span>
@@ -4736,7 +4736,7 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
           35. Final Revision — Module 16
         </h2>
         <div className="space-y-3">
-          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
+          <div className="my-4 overflow-x-auto rounded-xl border border-[#E5E5E5] bg-white">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#faf8f5] text-[#111111] border-b border-[#E5E5E5] font-semibold">
                 <tr>
@@ -4841,9 +4841,9 @@ docker exec kafka \\ /opt/kafka/bin/kafka-topics.sh \\ --bootstrap-server localh
       </section>
 
       {/* SECTION 36: 36. How Module 16 Connects to Your Data Engineering Roadmap */}
-      <section id="section-36" className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+      <section id="section-36" className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider">
             Section 36
           </span>
           <span className="text-xs font-mono text-[#6B6B6B]">Part 11 · Reference &amp; Next Steps</span>

@@ -291,7 +291,7 @@ return (
             MODULE HERO / HEADER
             ===================================================================== */}
         <div className="mb-8 border-b border-[#E5E5E5] pb-6">
-          <div className="flex flex-wrap items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wider text-orange-600">
+          <div className="flex flex-wrap items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
             <span>System Design Masterclass</span>
             <span>•</span>
             <span>Advanced Architecture</span>
@@ -309,28 +309,28 @@ return (
 
           {/* Quick Metrics Bar */}
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
               <div className="flex items-center gap-2 text-xs text-[#555555]">
                 <Video className="w-3.5 h-3.5 text-red-600" />
                 <span>Video Platform</span>
               </div>
               <div className="text-base font-bold text-[#111111] mt-1">450 TB/day · ABR HLS</div>
             </div>
-            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
               <div className="flex items-center gap-2 text-xs text-[#555555]">
                 <Navigation className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Ride-Hailing</span>
               </div>
               <div className="text-base font-bold text-[#111111] mt-1">75k GPS/s · H3 Hexagon</div>
             </div>
-            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
               <div className="flex items-center gap-2 text-xs text-[#555555]">
                 <CreditCard className="w-3.5 h-3.5 text-[#111111]" />
                 <span>Payment Platform</span>
               </div>
               <div className="text-base font-bold text-[#111111] mt-1">Idempotency · Ledger</div>
             </div>
-            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] shadow-xs">
+            <div className="p-3 rounded-xl bg-white border border-[#E5E5E5]">
               <div className="flex items-center gap-2 text-xs text-[#555555]">
                 <Cpu className="w-3.5 h-3.5 text-[#C2410C]" />
                 <span>AI Service</span>
@@ -345,7 +345,7 @@ return (
               onClick={() => setActiveTab("curriculum")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "curriculum"
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -356,7 +356,7 @@ return (
               onClick={() => setActiveTab("simulators")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "simulators"
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -367,7 +367,7 @@ return (
               onClick={() => setActiveTab("qa")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "qa"
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -378,7 +378,7 @@ return (
               onClick={() => setActiveTab("assignments")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "assignments"
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -389,7 +389,7 @@ return (
               onClick={() => setActiveTab("assessment")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "assessment"
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -400,7 +400,7 @@ return (
               onClick={() => setActiveTab("reading")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "reading"
-                  ? "bg-[#111111] text-white shadow-sm"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
               }`}
             >
@@ -421,7 +421,7 @@ return (
                 onClick={() => setActiveLesson("23.1")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "23.1"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -432,7 +432,7 @@ return (
                 onClick={() => setActiveLesson("23.2")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "23.2"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -443,7 +443,7 @@ return (
                 onClick={() => setActiveLesson("23.3")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "23.3"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -454,7 +454,7 @@ return (
                 onClick={() => setActiveLesson("23.4")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "23.4"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -465,7 +465,7 @@ return (
                 onClick={() => setActiveLesson("23.5")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeLesson === "23.5"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                 }`}
               >
@@ -477,7 +477,7 @@ return (
             {/* LESSON 23.1: VIDEO PLATFORM */}
             {activeLesson === "23.1" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 mb-2">
                     <Video className="w-3.5 h-3.5 text-red-600" />
                     Case Study 1
@@ -511,7 +511,7 @@ return (
                 </div>
 
                 {/* Architecture Stages */}
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <h3 className="text-lg font-bold text-[#111111]">5-Stage Video Ingestion &amp; Transcoding Pipeline</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
@@ -556,7 +556,7 @@ return (
             {/* LESSON 23.2: RIDE-HAILING */}
             {activeLesson === "23.2" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                     <Navigation className="w-3.5 h-3.5 text-emerald-600" />
                     Case Study 2
@@ -590,7 +590,7 @@ return (
                 </div>
 
                 {/* Spatial Indexing & Concurrency */}
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <h3 className="text-lg font-bold text-[#111111]">H3 Geospatial Indexing &amp; Concurrency Control</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
@@ -621,7 +621,7 @@ return (
             {/* LESSON 23.3: PAYMENT PLATFORM */}
             {activeLesson === "23.3" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-2">
                     <CreditCard className="w-3.5 h-3.5 text-[#111111]" />
                     Case Study 3
@@ -655,7 +655,7 @@ return (
                 </div>
 
                 {/* Idempotency & Double-Entry Ledger Principles */}
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <h3 className="text-lg font-bold text-[#111111]">Idempotency &amp; Financial Ledger Architecture</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
@@ -686,8 +686,8 @@ return (
             {/* LESSON 23.4: LARGE-SCALE AI SERVICE */}
             {activeLesson === "23.4" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF4EE] text-[#C2410C] mb-2">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#C2410C] mb-2">
                     <Cpu className="w-3.5 h-3.5 text-[#C2410C]" />
                     Case Study 4
                   </div>
@@ -721,7 +721,7 @@ return (
                 </div>
 
                 {/* Continuous Batching & Model Routing */}
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <h3 className="text-lg font-bold text-[#111111]">Continuous Batching &amp; Model Routing Strategy</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
@@ -752,7 +752,7 @@ return (
             {/* LESSON 23.5: SYNTHESIS & FAILURE SCENARIOS */}
             {activeLesson === "23.5" && (
               <div className="space-y-6">
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#262626] text-neutral-100 mb-2">
                     <Layers className="w-3.5 h-3.5 text-neutral-300" />
                     Comparative Synthesis
@@ -811,7 +811,7 @@ return (
                 </div>
 
                 {/* 4 Critical Failure Scenarios */}
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <h3 className="text-lg font-bold text-[#111111]">4 Failure Scenarios Every System Designer Must Master</h3>
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                     <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
@@ -869,9 +869,9 @@ return (
             ===================================================================== */}
         {activeTab === "qa" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-2">
-                <HelpCircle className="w-3.5 h-3.5 text-orange-600" />
+            <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] mb-2">
+                <HelpCircle className="w-3.5 h-3.5 text-[#C2410C]" />
                 Senior System Design Interview Bank
               </div>
               <h3 className="text-xl font-bold text-[#111111]">
@@ -886,7 +886,7 @@ return (
               {interviewQuestions.map((item, idx) => {
                 const isExpanded = expandedQA[item.id];
                 return (
-                  <div key={item.id} className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs transition-all">
+                  <div key={item.id} className="p-5 rounded-xl bg-white border border-[#E5E5E5] transition-all">
                     <button
                       onClick={() => toggleQA(item.id)}
                       className="w-full text-left flex items-start justify-between gap-4"
@@ -931,7 +931,7 @@ return (
             ===================================================================== */}
         {activeTab === "assignments" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+            <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                 <FileText className="w-3.5 h-3.5 text-emerald-600" />
                 Practice Portfolio
@@ -946,7 +946,7 @@ return (
 
             <div className="space-y-4">
               {assignments.map((asg) => (
-                <div key={asg.id} className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                <div key={asg.id} className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <h4 className="text-base font-bold text-[#111111]">{asg.title}</h4>
                     <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F4F4F5] text-[#555555]">
@@ -964,8 +964,8 @@ return (
                     </ul>
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs font-semibold text-orange-600">
-                    <CheckCircle2 className="w-4 h-4 text-orange-600" />
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#C2410C]">
+                    <CheckCircle2 className="w-4 h-4 text-[#C2410C]" />
                     <span>Expected Deliverable: {asg.deliverable}</span>
                   </div>
                 </div>
@@ -979,9 +979,9 @@ return (
             ===================================================================== */}
         {activeTab === "assessment" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-orange-600" />
+            <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] mb-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#C2410C]" />
                 Interactive Assessment
               </div>
               <h3 className="text-xl font-bold text-[#111111]">
@@ -1036,7 +1036,7 @@ return (
                 return (
                   <div
                     key={q.id}
-                    className={`p-6 rounded-2xl bg-white border shadow-xs transition-all ${
+                    className={`p-6 rounded-xl bg-white border transition-all ${
                       quizSubmitted
                         ? isCorrect
                           ? "border-emerald-300 bg-emerald-50/20"
@@ -1079,7 +1079,7 @@ return (
                             optionStyle = "border-[#E5E5E5] text-[#555555] opacity-60";
                           }
                         } else if (isThisSelected) {
-                          optionStyle = "border-orange-600 bg-orange-50 text-orange-900 font-semibold";
+                          optionStyle = "border-[#111111] bg-[#F4F4F5] text-[#111111] font-semibold";
                         }
 
                         return (
@@ -1093,7 +1093,7 @@ return (
                             <div
                               className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ml-3 ${
                                 isThisSelected
-                                  ? "border-orange-600 bg-orange-600 text-white"
+                                  ? "border-[#111111] bg-[#111111] text-white"
                                   : "border-[#D4D4D8]"
                               }`}
                             >
@@ -1119,7 +1119,7 @@ return (
               <div className="flex justify-end">
                 <button
                   onClick={handleScoreQuiz}
-                  className="px-6 py-2.5 rounded-xl text-xs font-bold bg-orange-600 text-white hover:bg-orange-700 transition-colors shadow-sm"
+                  className="px-6 py-2.5 rounded-xl text-xs font-bold bg-[#111111] text-white hover:bg-[#27272A] transition-colors"
                 >
                   Submit Assessment
                 </button>
@@ -1133,7 +1133,7 @@ return (
             ===================================================================== */}
         {activeTab === "reading" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+            <div className="p-6 rounded-xl bg-white border border-[#E5E5E5]">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#111111] mb-2">
                 <ExternalLink className="w-3.5 h-3.5 text-[#111111]" />
                 Industry Case References
@@ -1147,7 +1147,7 @@ return (
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-100 text-red-800 mb-2">
                     <Video className="w-3 h-3 text-red-600" />
@@ -1172,7 +1172,7 @@ return (
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-2">
                     <Navigation className="w-3 h-3 text-emerald-600" />
@@ -1205,7 +1205,7 @@ return (
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#F4F4F5] text-[#111111] mb-2">
                     <CreditCard className="w-3 h-3 text-[#111111]" />
@@ -1238,9 +1238,9 @@ return (
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs flex flex-col justify-between">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5] flex flex-col justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#FFF4EE] text-[#C2410C] mb-2">
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#F4F4F5] text-[#C2410C] mb-2">
                     <Cpu className="w-3 h-3 text-[#C2410C]" />
                     vLLM Project
                   </div>
@@ -1269,7 +1269,7 @@ return (
         {/* =====================================================================
             MODULE COMPLETION BANNER
             ===================================================================== */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#faf8f4] border border-[#E5E5E5]">
+        <div className="mt-12 p-6 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
@@ -1294,7 +1294,7 @@ return (
               </button>
               <button
                 onClick={() => navigate("/learning/system-design/capstone")}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-orange-600 text-white hover:bg-orange-700 transition-colors shadow-sm"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#111111] text-white hover:bg-[#27272A] transition-colors"
               >
                 Next: Module 24 (Final Capstone)
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -389,9 +389,9 @@ export default function NetworkIPv4() {
     return <ModuleErrorState track="networks" currentModuleId="ipv4" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#111111] selection:text-white">
       {/* Top Sticky Header */}
-      <header className="sticky top-0 z-40 bg-[#FAFAFA]/95  border-b border-[#E5E5E5] px-3.5 py-2.5 sm:px-8 sm:py-3 pt-[max(0.6rem,env(safe-area-inset-top))]">
+      <header className="sticky top-0 z-40 bg-[#FAFAFA]/95 border-b border-[#E5E5E5] px-3.5 py-2.5 sm:px-8 sm:py-3 pt-[max(0.6rem,env(safe-area-inset-top))]">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
           {/* Mobile Top Bar: Back button + Module Badge + Quiz Button */}
           <div className="flex sm:hidden items-center justify-between gap-2">
@@ -411,7 +411,7 @@ return (
 
             <button
               onClick={() => setActiveTab("quiz")}
-              className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#C2410C] text-white hover:bg-[#c2410c] shadow-xs transition cursor-pointer shrink-0 whitespace-nowrap active:scale-95"
+              className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#111111] text-white hover:bg-[#c2410c] transition cursor-pointer shrink-0 whitespace-nowrap active:scale-95"
             >
               Take Quiz
             </button>
@@ -445,7 +445,7 @@ return (
             </span>
             <button
               onClick={() => setActiveTab("quiz")}
-              className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#C2410C] text-white hover:bg-[#c2410c] shadow-xs transition cursor-pointer whitespace-nowrap active:scale-95"
+              className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#111111] text-white hover:bg-[#c2410c] transition cursor-pointer whitespace-nowrap active:scale-95"
             >
               Take Subnetting Quiz
             </button>
@@ -461,13 +461,13 @@ return (
       </div>
 
       {/* Sub-navigation Tabs */}
-      <div className="bg-white/80 border-b border-[#E5E5E5] relative z-20 ">
+      <div className="bg-white border-b border-[#E5E5E5] relative z-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 flex overflow-x-auto no-scrollbar gap-2 py-2.5">
           <button
             onClick={() => setActiveTab("theory")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeTab === "theory"
-                ? "bg-[#111111] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80"
             }`}
           >
@@ -479,7 +479,7 @@ return (
             onClick={() => setActiveTab("calc-sim")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeTab === "calc-sim"
-                ? "bg-[#C2410C] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80"
             }`}
           >
@@ -491,7 +491,7 @@ return (
             onClick={() => setActiveTab("vlsm-sim")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeTab === "vlsm-sim"
-                ? "bg-[#C2410C] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80"
             }`}
           >
@@ -503,7 +503,7 @@ return (
             onClick={() => setActiveTab("nat-sim")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeTab === "nat-sim"
-                ? "bg-[#C2410C] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80"
             }`}
           >
@@ -515,7 +515,7 @@ return (
             onClick={() => setActiveTab("binary-game")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeTab === "binary-game"
-                ? "bg-[#C2410C] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80"
             }`}
           >
@@ -527,7 +527,7 @@ return (
             onClick={() => setActiveTab("cli")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeTab === "cli"
-                ? "bg-[#C2410C] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80"
             }`}
           >
@@ -539,7 +539,7 @@ return (
             onClick={() => setActiveTab("quiz")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeTab === "quiz"
-                ? "bg-[#C2410C] text-white shadow-xs"
+                ? "bg-[#111111] text-white"
                 : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80"
             }`}
           >
@@ -551,7 +551,7 @@ return (
             onClick={() => setActiveTab("lab-report")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               activeTab === "lab-report"
-                ? "bg-[#262626] text-white shadow-xs"
+                ? "bg-[#262626] text-white"
                 : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]/80"
             }`}
           >
@@ -570,7 +570,7 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Left Sticky Topic Outline */}
             <aside className="hidden lg:block col-span-1">
-              <div className="relative lg:sticky lg:top-28 bg-white/80 p-5 rounded-xl border border-[#E5E5E5] shadow-xs space-y-3">
+              <div className="relative lg:sticky lg:top-28 bg-white p-5 rounded-xl border border-[#E5E5E5] space-y-3">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6B6B] font-bold block">
                   Module 5 Sections
                 </span>
@@ -581,7 +581,7 @@ return (
                       onClick={() => scrollToSection(t.id)}
                       className={`w-full text-left px-3 py-2 rounded-xl transition cursor-pointer truncate block ${
                         activeTopic === t.id
-                          ? "bg-orange-100/70 text-[#C2410C] font-bold"
+                          ? "bg-[#F4F4F5] text-[#C2410C] font-bold"
                           : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                       }`}
                     >
@@ -596,7 +596,7 @@ return (
                   </span>
                   <button
                     onClick={() => setActiveTab("calc-sim")}
-                    className="w-full text-left px-3 py-1.5 rounded-lg text-xs bg-orange-50 text-[#C2410C] font-semibold hover:bg-orange-100 transition flex items-center justify-between"
+                    className="w-full text-left px-3 py-1.5 rounded-lg text-xs bg-[#F4F4F5] text-[#C2410C] font-semibold hover:bg-[#F4F4F5] transition flex items-center justify-between"
                   >
                     <span>Subnet Calculator</span>
                     <ArrowRight size={12} />
@@ -622,8 +622,8 @@ return (
             {/* Right Educational Content Stream */}
             <main className="col-span-1 lg:col-span-3 space-y-12">
               {/* Module Hero Banner */}
-              <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-[#C2410C] mb-4">
+              <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#C2410C] mb-4">
                   <Sparkles size={14} />
                   <span>Mathematical Foundations to Enterprise IPAM</span>
                 </div>
@@ -638,19 +638,19 @@ return (
                 </p>
 
                 <div className="mt-6 pt-6 border-t border-[#E5E5E5] grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-                  <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/60">
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/60">
                     <span className="block text-[10px] font-mono text-[#6B6B6B] uppercase font-bold">Address Space</span>
                     <span className="text-sm font-extrabold text-[#111111]">32 Bits (4.29B IPs)</span>
                   </div>
-                  <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/60">
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/60">
                     <span className="block text-[10px] font-mono text-[#6B6B6B] uppercase font-bold">Notation</span>
                     <span className="text-sm font-extrabold text-[#111111]">Dotted Decimal / CIDR</span>
                   </div>
-                  <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/60">
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/60">
                     <span className="block text-[10px] font-mono text-[#6B6B6B] uppercase font-bold">Private RFC</span>
                     <span className="text-sm font-extrabold text-[#111111]">RFC 1918 / CGNAT</span>
                   </div>
-                  <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/60">
+                  <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/60">
                     <span className="block text-[10px] font-mono text-[#6B6B6B] uppercase font-bold">Translation</span>
                     <span className="text-sm font-extrabold text-[#111111]">PAT / NAT Overload</span>
                   </div>
@@ -670,7 +670,7 @@ return (
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 space-y-6">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                   <p className="text-sm text-[#555555] leading-relaxed">
                     An IPv4 address is an exact <strong>32-bit binary integer</strong>. For human
                     readability, these 32 bits are divided into four 8-bit octets separated by dots
@@ -680,7 +680,7 @@ return (
                   </p>
 
                   {/* Bit Weight Reference Table */}
-                  <div className="p-5 rounded-2xl bg-[#111111] text-white font-mono text-xs space-y-3">
+                  <div className="p-5 rounded-xl bg-[#111111] text-white font-mono text-xs space-y-3">
                     <span className="text-[10px] text-neutral-400 uppercase tracking-widest block font-bold">
                       Binary Positional Bit Weights in Each 8-Bit Octet (2^7 down to 2^0)
                     </span>
@@ -695,7 +695,7 @@ return (
                   </div>
 
                   {/* Binary Conversion Walkthrough */}
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
                     <span className="font-bold text-[#111111] block font-mono">
                       Step-by-Step Octet Conversion Example: 192.168.10.25
                     </span>
@@ -725,7 +725,7 @@ return (
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 space-y-6">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                   <p className="text-sm text-[#555555] leading-relaxed">
                     Prior to 1993, the Internet used <strong>classful addressing</strong> (RFC 791).
                     A router inferred the network boundary purely from the value of the first octet.
@@ -734,7 +734,7 @@ return (
                   </p>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-2xl overflow-hidden">
+                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden">
                       <thead className="bg-[#F4F4F5] text-[#555555] font-mono uppercase text-[10px]">
                         <tr>
                           <th className="p-3">Class</th>
@@ -784,7 +784,7 @@ return (
                     </table>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA]/60 border border-[#E5E5E5] text-xs text-[#111111] space-y-1">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA]/60 border border-[#E5E5E5] text-xs text-[#111111] space-y-1">
                     <span className="font-bold block">Why Modern Networks Use CIDR (RFC 1519):</span>
                     <p className="leading-relaxed">
                       Classless Inter-Domain Routing (CIDR) decoupled network prefixes from octet
@@ -809,7 +809,7 @@ return (
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 space-y-6">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                   <p className="text-sm text-[#555555] leading-relaxed">
                     A subnet mask is a 32-bit sequence of contiguous binary <code className="font-mono">1</code>s
                     followed by contiguous binary <code className="font-mono">0</code>s. The number of 1s
@@ -818,17 +818,17 @@ return (
 
                   {/* Mathematical Formulas */}
                   <div className="grid gap-4 sm:grid-cols-3 text-center font-mono text-xs">
-                    <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-1">
+                    <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-1">
                       <span className="text-[10px] text-[#6B6B6B] uppercase font-bold">Host Bits</span>
                       <div className="text-lg font-black text-[#111111]">h = 32 - p</div>
                       <span className="text-[10px] text-[#6B6B6B]">Remaining 0s in mask</span>
                     </div>
-                    <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-1">
+                    <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-1">
                       <span className="text-[10px] text-[#6B6B6B] uppercase font-bold">Total Addresses</span>
                       <div className="text-lg font-black text-[#111111]">2^(32 - p)</div>
                       <span className="text-[10px] text-[#6B6B6B]">Full block capacity</span>
                     </div>
-                    <div className="p-4 rounded-2xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-1">
+                    <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-1">
                       <span className="text-[10px] text-[#6B6B6B] uppercase font-bold">Conventional Usable Hosts</span>
                       <div className="text-lg font-black text-emerald-700">2^h - 2</div>
                       <span className="text-[10px] text-[#6B6B6B]">Subtracts net & bcast</span>
@@ -837,7 +837,7 @@ return (
 
                   {/* CIDR Master Table */}
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-2xl overflow-hidden">
+                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden">
                       <thead className="bg-[#F4F4F5] text-[#555555] font-mono uppercase text-[10px]">
                         <tr>
                           <th className="p-2.5">CIDR Prefix</th>
@@ -944,7 +944,7 @@ return (
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 space-y-6">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                   <p className="text-sm text-[#555555] leading-relaxed">
                     How does a computer know if a target IP address is on the local LAN or across the
                     globe? It applies a <strong>bitwise logical AND operation</strong> between the
@@ -952,7 +952,7 @@ return (
                   </p>
 
                   {/* Bitwise AND Walkthrough Card */}
-                  <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
+                  <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
                     <span className="text-[10px] text-neutral-400 uppercase tracking-widest block font-bold">
                       Bitwise AND Truth Table: (1 AND 1 = 1, anything else = 0)
                     </span>
@@ -967,19 +967,19 @@ return (
 
                   {/* 4 Crucial Address Types */}
                   <div className="grid gap-3 sm:grid-cols-2 text-xs">
-                    <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <strong className="text-[#111111] block font-mono">1. Network Address</strong>
                       <span className="text-[#555555]">All host bits set to 0. Identifies the entire subnet. Never assigned to a host!</span>
                     </div>
-                    <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <strong className="text-[#111111] block font-mono">2. Directed Broadcast Address</strong>
                       <span className="text-[#555555]">All host bits set to 1. Targets every host on this specific subnet.</span>
                     </div>
-                    <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <strong className="text-[#111111] block font-mono">3. Usable Host Range</strong>
                       <span className="text-[#555555]">From (Network + 1) up to (Broadcast - 1). Assigned to PCs, servers, and phones.</span>
                     </div>
-                    <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+                    <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
                       <strong className="text-[#111111] block font-mono">4. Default Gateway</strong>
                       <span className="text-[#555555]">Usually first usable (e.g. .1) or last usable (e.g. .254) router SVI interface.</span>
                     </div>
@@ -1000,7 +1000,7 @@ return (
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 space-y-6">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                   <p className="text-sm text-[#555555] leading-relaxed">
                     In technical interviews and field engineering, converting entire 32-bit addresses
                     to binary is too slow. The <strong>Block Size Method</strong> calculates subnets
@@ -1008,21 +1008,21 @@ return (
                   </p>
 
                   {/* Magic Number Formula */}
-                  <div className="p-5 rounded-2xl bg-orange-50 border border-orange-200 space-y-2">
-                    <span className="text-xs font-mono uppercase text-orange-900 font-bold block">
+                  <div className="p-5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-2">
+                    <span className="text-xs font-mono uppercase text-[#111111] font-bold block">
                       The Magic Number Formula
                     </span>
                     <div className="text-xl font-mono font-black text-[#C2410C]">
                       Block Size = 256 - Interesting Mask Octet
                     </div>
-                    <p className="text-xs text-orange-950 leading-relaxed">
+                    <p className="text-xs text-[#111111] leading-relaxed">
                       Find the octet that is neither 255 nor 0. Subtract its value from 256. The result
                       is the block size: subnets are exact multiples of this number!
                     </p>
                   </div>
 
                   {/* Example Walkthrough */}
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
                     <span className="font-bold text-[#111111] block font-mono">
                       Mental Calculation Example: 10.50.180.30/21
                     </span>
@@ -1050,13 +1050,13 @@ return (
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 space-y-4 text-xs text-[#555555]">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-4 text-xs text-[#555555]">
                   <p className="text-sm">
                     FLSM divides an assigned address block into subnets of <strong>equal size</strong>.
                     When borrowing <code className="font-mono font-bold">s</code> host bits, the number of
                     subnets produced is <code className="font-mono font-bold">2^s</code>.
                   </p>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <span className="font-bold text-[#111111] font-mono block">Example: Dividing 192.168.1.0/24 into 4 equal subnets</span>
                     <p className="text-[#555555]">
                       Borrow 2 bits: 24 + 2 = /26. Produces 4 subnets of 64 addresses each:
@@ -1066,7 +1066,7 @@ return (
                       <br />• 192.168.1.192/26 (Hosts .193 to .254)
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900">
+                  <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
                     <strong>FLSM Limitation:</strong> Inflexible! If one department has 100 people and another
                     has 4, FLSM forces both to use identical large subnets, wasting precious address space.
                   </div>
@@ -1086,7 +1086,7 @@ return (
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 space-y-6">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                   <p className="text-sm text-[#555555] leading-relaxed">
                     <strong>VLSM</strong> applies different subnet masks across the same parent address
                     block. This enables optimal address conservation by sizing each subnet to match its
@@ -1094,7 +1094,7 @@ return (
                   </p>
 
                   {/* 5-Step VLSM Algorithm */}
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <span className="text-xs font-mono uppercase text-[#555555] font-bold block">
                       The 5-Step Production VLSM Allocation Algorithm
                     </span>
@@ -1122,14 +1122,14 @@ return (
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 space-y-6">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                   <p className="text-sm text-[#555555] leading-relaxed">
                     Not all IPv4 addresses are routable on the global Internet. Special-purpose RFC
                     reservations serve specific architectural functions in modern operating systems.
                   </p>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-2xl overflow-hidden">
+                    <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden">
                       <thead className="bg-[#F4F4F5] text-[#555555] font-mono uppercase text-[10px]">
                         <tr>
                           <th className="p-3">Address Block</th>
@@ -1200,7 +1200,7 @@ return (
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 space-y-6">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
                   <p className="text-sm text-[#555555] leading-relaxed">
                     Because RFC 1918 private addresses cannot be routed across the Internet, edge routers
                     use <strong>NAT</strong> to rewrite IP header addresses on the fly.
@@ -1208,7 +1208,7 @@ return (
 
                   {/* 3 NAT Modes */}
                   <div className="grid gap-4 sm:grid-cols-3 text-xs">
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <span className="font-mono font-bold text-[#C2410C] block">Static NAT (1:1)</span>
                       <p className="text-[#555555] leading-relaxed">
                         Permanently binds a single private IP to a single public IP. Used for inbound
@@ -1216,7 +1216,7 @@ return (
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <span className="font-mono font-bold text-[#C2410C] block">Dynamic NAT (Pool)</span>
                       <p className="text-[#555555] leading-relaxed">
                         Maps private clients to temporary public IPs leased from a pool. If pool is
@@ -1224,7 +1224,7 @@ return (
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                       <span className="font-mono font-bold text-[#C2410C] block">PAT / NAT Overload</span>
                       <p className="text-[#555555] leading-relaxed">
                         Enterprise standard! Thousands of internal clients share one public IP by
@@ -1233,7 +1233,7 @@ return (
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 space-y-1">
+                  <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 space-y-1">
                     <span className="font-bold block">Important Architectural Principle:</span>
                     <p className="leading-relaxed">
                       NAT was designed as an address conservation mechanism, NOT as a security firewall!
@@ -1258,13 +1258,13 @@ return (
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 space-y-4 text-xs text-[#555555]">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-4 text-xs text-[#555555]">
                   <p className="text-sm">
                     Production network architecture requires structured addressing hierarchies that
                     enable clean <strong>route summarization</strong> (supernetting) and simplify firewall
                     rulesets.
                   </p>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <span className="font-bold text-[#111111] font-mono block">Enterprise Best-Practice Conventions</span>
                     <ul className="list-disc list-inside space-y-1 font-mono text-[11px] text-[#555555]">
                       <li><strong>Octet 2 = Site ID:</strong> 10.1.0.0/16 (HQ), 10.2.0.0/16 (Branch Chicago), 10.3.0.0/16 (Branch Tokyo).</li>
@@ -1288,21 +1288,21 @@ return (
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 space-y-4 text-xs text-[#555555]">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-4 text-xs text-[#555555]">
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="p-3.5 rounded-2xl border border-red-200 bg-red-50/40 space-y-1">
+                    <div className="p-3.5 rounded-xl border border-red-200 bg-red-50/40 space-y-1">
                       <strong className="text-red-900 block font-mono">1. Assigning Network or Broadcast Address</strong>
                       <span className="text-[#555555]">Assigning .0 or .255 to a host. In a /26, .64 is a network address! Host will fail to boot on network.</span>
                     </div>
-                    <div className="p-3.5 rounded-2xl border border-red-200 bg-red-50/40 space-y-1">
+                    <div className="p-3.5 rounded-xl border border-red-200 bg-red-50/40 space-y-1">
                       <strong className="text-red-900 block font-mono">2. Subnet Mask Mismatch</strong>
                       <span className="text-[#555555]">Host configured with /24 while router has /25. Host tries to ARP directly for remote IPs instead of routing to gateway.</span>
                     </div>
-                    <div className="p-3.5 rounded-2xl border border-red-200 bg-red-50/40 space-y-1">
+                    <div className="p-3.5 rounded-xl border border-red-200 bg-red-50/40 space-y-1">
                       <strong className="text-red-900 block font-mono">3. Overlapping Subnets</strong>
                       <span className="text-[#555555]">Assigning 10.0.1.0/24 and 10.0.0.0/23 simultaneously. Routers drop packets due to ambiguous routing entries.</span>
                     </div>
-                    <div className="p-3.5 rounded-2xl border border-red-200 bg-red-50/40 space-y-1">
+                    <div className="p-3.5 rounded-xl border border-red-200 bg-red-50/40 space-y-1">
                       <strong className="text-red-900 block font-mono">4. APIPA 169.254.x.x Lockout</strong>
                       <span className="text-[#555555]">DHCP helper address missing on switch SVI; client falls back to link-local with zero internet connectivity.</span>
                     </div>
@@ -1323,24 +1323,24 @@ return (
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 space-y-3 text-xs text-[#555555]">
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-3 text-xs text-[#555555]">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <strong className="text-[#111111] block font-mono">Lab 1 — Binary & Subnet Calculations</strong>
                     <span>Solve 20 decimal-to-binary subnet problems without calculators, validating via ipcalc.</span>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <strong className="text-[#111111] block font-mono">Lab 2 — VLSM Enterprise Partitioning</strong>
                     <span>Divide 172.16.0.0/20 across 5 enterprise departments with optimal host efficiency.</span>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <strong className="text-[#111111] block font-mono">Lab 3 — Router-on-a-Stick Subnetting</strong>
                     <span>Configure 802.1Q sub-interfaces and DHCP scopes for multiple subnets in Cisco Packet Tracer.</span>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <strong className="text-[#111111] block font-mono">Lab 4 — NAT Overload / PAT Gateway</strong>
                     <span>Configure Linux iptables / Cisco IOS NAT overload and inspect live translation tables under active traffic.</span>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <strong className="text-[#111111] block font-mono">Lab 5 — Subnet Fault Diagnosis</strong>
                     <span>Isolate and resolve a network with overlapping subnets, missing DHCP helpers, and wrong default gateways.</span>
                   </div>
@@ -1360,7 +1360,7 @@ return (
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 space-y-4 text-xs text-[#555555]">
+                <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-4 text-xs text-[#555555]">
                   <p className="text-sm">
                     Design a production IPv4 addressing hierarchy for a multi-branch corporate campus
                     with headquarters, regional branches, server DMZ, and cloud VPC peering.
@@ -1368,7 +1368,7 @@ return (
                   <div className="flex flex-wrap gap-3 pt-2">
                     <button
                       onClick={() => setActiveTab("quiz")}
-                      className="px-4 py-2 rounded-xl bg-[#C2410C] text-white font-bold text-xs hover:bg-[#C2410C] transition cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[#111111] text-white font-bold text-xs hover:bg-[#C2410C] transition cursor-pointer"
                     >
                       Start 10-Question Knowledge Exam
                     </button>
@@ -1389,7 +1389,7 @@ return (
         {/* TAB 2: INTERACTIVE SUBNET CALCULATOR & BITWISE ENGINE               */}
         {/* ================================================================== */}
         {activeTab === "calc-sim" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <span className="text-[10px] font-mono uppercase text-[#C2410C] font-bold">
                 Interactive Simulator 1
@@ -1404,7 +1404,7 @@ return (
             </div>
 
             {/* Inputs */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] grid gap-4 sm:grid-cols-2">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="text-xs font-bold text-[#555555] block mb-1">
                   IPv4 Address:
@@ -1447,7 +1447,7 @@ return (
 
             {/* Subnet Calculation Metrics Cards */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                 <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold">Network Address</span>
                 <div className="text-lg font-black text-[#111111] font-mono mt-1">
                   {subnetMetrics.network}/{calcCidrInput}
@@ -1455,7 +1455,7 @@ return (
                 <span className="text-[10px] text-[#6B6B6B] mt-1 block">All host bits = 0</span>
               </div>
 
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                 <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold">Broadcast Address</span>
                 <div className="text-lg font-black text-[#111111] font-mono mt-1">
                   {subnetMetrics.broadcast}
@@ -1463,7 +1463,7 @@ return (
                 <span className="text-[10px] text-[#6B6B6B] mt-1 block">All host bits = 1</span>
               </div>
 
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-white">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-white">
                 <span className="text-[10px] font-mono uppercase text-[#6B6B6B] font-bold">Usable Host Range</span>
                 <div className="text-xs font-black text-[#111111] font-mono mt-1">
                   {subnetMetrics.firstHost} &ndash; {subnetMetrics.lastHost}
@@ -1471,7 +1471,7 @@ return (
                 <span className="text-[10px] text-[#6B6B6B] mt-1 block">Valid interface assignments</span>
               </div>
 
-              <div className="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/50">
+              <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50">
                 <span className="text-[10px] font-mono uppercase text-emerald-900 font-bold">Usable Host Capacity</span>
                 <div className="text-2xl font-black text-emerald-700 font-mono mt-1">
                   {subnetMetrics.usableHosts.toLocaleString()}
@@ -1481,7 +1481,7 @@ return (
             </div>
 
             {/* 32-Bit Binary Bitwise Breakdown */}
-            <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
+            <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
               <span className="text-[10px] text-neutral-400 uppercase tracking-widest block font-bold">
                 Live 32-Bit Binary Bitwise AND Execution
               </span>
@@ -1510,7 +1510,7 @@ return (
         {/* TAB 3: VLSM HIERARCHY ALLOCATOR                                     */}
         {/* ================================================================== */}
         {activeTab === "vlsm-sim" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-4">
               <div>
                 <span className="text-[10px] font-mono uppercase text-[#C2410C] font-bold">
@@ -1538,7 +1538,7 @@ return (
 
             {/* Department Allocations Table */}
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-2xl overflow-hidden">
+              <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden">
                 <thead className="bg-[#F4F4F5] text-[#555555] font-mono uppercase text-[10px]">
                   <tr>
                     <th className="p-3">Department / Segment</th>
@@ -1553,7 +1553,7 @@ return (
                 </thead>
                 <tbody className="divide-y divide-[#E5E5E5] font-mono">
                   {vlsmPlan.allocations.map((alloc, idx) => (
-                    <tr key={idx} className="hover:bg-orange-50/40">
+                    <tr key={idx} className="hover:bg-[#F4F4F5]">
                       <td className="p-3 font-sans font-bold text-[#111111]">{alloc.deptName}</td>
                       <td className="p-3 text-[#555555]">{alloc.hostsNeeded} hosts</td>
                       <td className="p-3 font-bold text-[#C2410C]">{alloc.cidr}</td>
@@ -1569,7 +1569,7 @@ return (
             </div>
 
             {/* Allocation Summary */}
-            <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4 text-xs">
               <div>
                 <span className="font-bold text-[#111111] block">Total Allocated Block Space:</span>
                 <span className="text-[#555555]">
@@ -1587,7 +1587,7 @@ return (
         {/* TAB 4: NAT / PAT CONNECTION TRACKING SIMULATOR                      */}
         {/* ================================================================== */}
         {activeTab === "nat-sim" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <span className="text-[10px] font-mono uppercase text-[#C2410C] font-bold">
                 Interactive Simulator 3
@@ -1602,7 +1602,7 @@ return (
             </div>
 
             {/* Packet Generation Controls */}
-            <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] grid gap-4 sm:grid-cols-3">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] grid gap-4 sm:grid-cols-3">
               <div>
                 <label className="text-xs font-bold text-[#555555] block mb-1">
                   Source Internal Host:
@@ -1636,7 +1636,7 @@ return (
               <div className="flex items-end">
                 <button
                   onClick={handleTransmitNatPacket}
-                  className="w-full py-2 px-4 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-[#c2410c] shadow-xs cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-2 px-4 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#c2410c] cursor-pointer flex items-center justify-center gap-2"
                 >
                   <Play size={14} />
                   <span>Transmit Outbound Flow</span>
@@ -1651,7 +1651,7 @@ return (
               </span>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-2xl overflow-hidden">
+                <table className="w-full text-left text-xs border border-[#E5E5E5] rounded-xl overflow-hidden">
                   <thead className="bg-[#F4F4F5] text-[#555555] font-mono uppercase text-[10px]">
                     <tr>
                       <th className="p-3">Protocol</th>
@@ -1663,7 +1663,7 @@ return (
                   </thead>
                   <tbody className="divide-y divide-[#E5E5E5] font-mono">
                     {natTable.map((entry) => (
-                      <tr key={entry.id} className="hover:bg-orange-50/40">
+                      <tr key={entry.id} className="hover:bg-[#F4F4F5]">
                         <td className="p-3 font-bold text-[#111111]">{entry.protocol}</td>
                         <td className="p-3 text-[#111111] font-bold">{entry.insideLocal}</td>
                         <td className="p-3 text-[#C2410C] font-black">{entry.insideGlobal}</td>
@@ -1680,7 +1680,7 @@ return (
 
             {/* Translation Log */}
             {natLog.length > 0 && (
-              <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-1">
+              <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-1">
                 <span className="text-[10px] text-neutral-400 uppercase tracking-widest block font-bold">
                   Router NAT Kernel Event Stream
                 </span>
@@ -1696,7 +1696,7 @@ return (
         {/* TAB 5: 8-BIT BINARY BIT FLIPPER PRACTICE GAME                      */}
         {/* ================================================================== */}
         {activeTab === "binary-game" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-4">
               <div>
                 <span className="text-[10px] font-mono uppercase text-[#C2410C] font-bold">
@@ -1721,15 +1721,15 @@ return (
             </div>
 
             {/* Challenge Prompt */}
-            <div className="p-5 rounded-2xl bg-orange-50 border border-orange-200 flex flex-wrap items-center justify-between gap-4">
+            <div className="p-5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-bold text-orange-900 block">Target Challenge Number:</span>
+                <span className="text-xs font-bold text-[#111111] block">Target Challenge Number:</span>
                 <span className="text-3xl font-black font-mono text-[#C2410C]">{targetNumber}</span>
               </div>
               <div className="flex items-center gap-3">
                 <button
                   onClick={checkGameAnswer}
-                  className="px-5 py-2.5 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-[#c2410c] shadow-xs cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#c2410c] cursor-pointer"
                 >
                   Verify Bit Pattern
                 </button>
@@ -1738,7 +1738,7 @@ return (
 
             {gameMessage && (
               <div
-                className={`p-4 rounded-2xl text-xs font-bold ${
+                className={`p-4 rounded-xl text-xs font-bold ${
                   gameMessage.includes("Correct")
                     ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
                     : "bg-red-100 text-red-900 border border-red-300"
@@ -1756,10 +1756,10 @@ return (
                   <button
                     key={idx}
                     onClick={() => toggleBit(idx)}
-                    className={`p-4 rounded-2xl border-2 transition text-center cursor-pointer ${
+                    className={`p-4 rounded-xl border-2 transition text-center cursor-pointer ${
                       isSet
-                        ? "bg-[#C2410C] border-[#C2410C] text-white shadow-md scale-102"
-                        : "bg-white border-[#E5E5E5] text-[#555555] hover:border-orange-300"
+                        ? "bg-[#111111] border-[#C2410C] text-white scale-102"
+                        : "bg-white border-[#E5E5E5] text-[#555555] hover:border-[#D4D4D8]"
                     }`}
                   >
                     <span className="text-[10px] font-mono block opacity-75">2^{7 - idx}</span>
@@ -1771,7 +1771,7 @@ return (
             </div>
 
             {/* Live Result Readout */}
-            <div className="p-5 rounded-2xl bg-[#111111] text-white font-mono text-xs flex flex-wrap items-center justify-between gap-4">
+            <div className="p-5 rounded-xl bg-[#111111] text-white font-mono text-xs flex flex-wrap items-center justify-between gap-4">
               <div>
                 <span className="text-[10px] text-neutral-400 uppercase block font-bold">Current Binary Pattern:</span>
                 <span className="text-xl font-bold text-emerald-400">{bitArray.join("")}</span>
@@ -1794,7 +1794,7 @@ return (
         {/* TAB 6: PRACTICAL DIAGNOSTIC CLI REFERENCE                          */}
         {/* ================================================================== */}
         {activeTab === "cli" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div>
               <span className="text-[10px] font-mono uppercase text-[#C2410C] font-bold">
                 Practical Diagnostics Reference
@@ -1809,7 +1809,7 @@ return (
 
             <div className="space-y-4">
               {/* Linux Commands */}
-              <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
+              <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-emerald-400 font-bold">Linux Kernel Subnet Commands (iproute2 & ipcalc)</span>
                   <button
@@ -1851,9 +1851,9 @@ Hosts/Net: 62                   (Class C)`}
               </div>
 
               {/* Cisco IOS Router CLI */}
-              <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
+              <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-orange-400 font-bold">Cisco IOS NAT & Subnet Configuration</span>
+                  <span className="text-[#C2410C] font-bold">Cisco IOS NAT & Subnet Configuration</span>
                   <button
                     onClick={() =>
                       copyCode(
@@ -1900,7 +1900,7 @@ udp 203.0.113.10:40002    192.168.10.14:53210   1.1.1.1:53            1.1.1.1:53
         {/* TAB 7: KNOWLEDGE ASSESSMENT QUIZ                                   */}
         {/* ================================================================== */}
         {activeTab === "quiz" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-4">
               <div>
                 <span className="text-[10px] font-mono uppercase text-[#C2410C] font-bold">
@@ -1916,7 +1916,7 @@ udp 203.0.113.10:40002    192.168.10.14:53210   1.1.1.1:53            1.1.1.1:53
 
               {submittedQuiz && (
                 <div className="flex items-center gap-3">
-                  <div className="px-4 py-2 rounded-2xl bg-[#FFF4EE] text-[#9A3412] font-mono font-bold text-sm">
+                  <div className="px-4 py-2 rounded-xl bg-[#F4F4F5] text-[#9A3412] font-mono font-bold text-sm">
                     Score: {calculateScore()} / {quizQuestions.length} ({((calculateScore() / quizQuestions.length) * 100).toFixed(0)}%)
                   </div>
                   <button
@@ -1938,7 +1938,7 @@ udp 203.0.113.10:40002    192.168.10.14:53210   1.1.1.1:53            1.1.1.1:53
                 return (
                   <div
                     key={qIdx}
-                    className={`p-5 rounded-2xl border transition ${
+                    className={`p-5 rounded-xl border transition ${
                       submittedQuiz
                         ? isCorrect
                           ? "border-emerald-300 bg-emerald-50/40"
@@ -1970,7 +1970,7 @@ udp 203.0.113.10:40002    192.168.10.14:53210   1.1.1.1:53            1.1.1.1:53
                                 btnStyle = "border-[#E5E5E5] bg-white/50 text-neutral-400";
                               }
                             } else if (isSelected) {
-                              btnStyle = "border-orange-500 bg-orange-50 text-orange-950 font-bold";
+                              btnStyle = "border-[#111111] bg-[#F4F4F5] text-[#111111] font-bold";
                             }
 
                             return (
@@ -2006,7 +2006,7 @@ udp 203.0.113.10:40002    192.168.10.14:53210   1.1.1.1:53            1.1.1.1:53
                 <button
                   onClick={() => setSubmittedQuiz(true)}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className="px-6 py-2.5 rounded-xl bg-[#C2410C] text-white font-bold text-xs hover:bg-[#c2410c] disabled:opacity-50 transition cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-[#111111] text-white font-bold text-xs hover:bg-[#c2410c] disabled:opacity-50 transition cursor-pointer"
                 >
                   Submit Assessment ({Object.keys(quizAnswers).length}/{quizQuestions.length} Answered)
                 </button>
@@ -2019,7 +2019,7 @@ udp 203.0.113.10:40002    192.168.10.14:53210   1.1.1.1:53            1.1.1.1:53
         {/* TAB 8: ENGINEERING REPORT DELIVERABLE TEMPLATE                     */}
         {/* ================================================================== */}
         {activeTab === "lab-report" && (
-          <div className="rounded-xl border border-[#E5E5E5] bg-white/90 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-4">
               <div>
                 <span className="text-[10px] font-mono uppercase text-[#C2410C] font-bold">
@@ -2075,14 +2075,14 @@ Hosts/Net: 62
                     "ipv4-report-copy"
                   )
                 }
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-[#c2410c] shadow-xs cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#c2410c] cursor-pointer"
               >
                 {copiedCodeId === "ipv4-report-copy" ? <Check size={14} /> : <Copy size={14} />}
                 <span>{copiedCodeId === "ipv4-report-copy" ? "Copied" : "Copy Report Template"}</span>
               </button>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
+            <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto leading-relaxed">
               <pre>
 {`# Enterprise IPv4 Addressing & Subnetting Design Report
 
@@ -2109,7 +2109,7 @@ Hosts/Net: 62
         <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/networks/datalink")}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 4 — Data Link & Ethernet</span>
@@ -2117,7 +2117,7 @@ Hosts/Net: 62
 
           <button
             onClick={() => navigate("/learning/networks/ipv6")}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-[#c2410c] shadow-xs transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-bold hover:bg-[#c2410c] transition cursor-pointer"
           >
             <span>Next: Module 6 — IPv6 & Modern Addressing</span>
             <ArrowRight size={16} />

@@ -259,7 +259,7 @@ export default function DataEngineeringModeling() {
   }, [selectedAnswers]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500/20 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#111111] selection:text-[#111111]">
       {/* Top Universal Module Navigation Bar */}
       <ModuleNav
         currentModuleId="data-modeling"
@@ -269,7 +269,7 @@ export default function DataEngineeringModeling() {
       />
 
       {/* Main Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
         {/* Header Breadcrumb & Mode Switcher */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-2 text-xs sm:text-sm text-[#6B6B6B] font-medium">
@@ -287,16 +287,16 @@ export default function DataEngineeringModeling() {
               Data Engineering
             </span>
             <span>/</span>
-            <span className="text-orange-600 font-semibold">Module 4 — Data Modeling</span>
+            <span className="text-[#C2410C] font-semibold">Module 4 — Data Modeling</span>
           </div>
 
           {/* Mode Pill Switcher */}
-          <div className="flex items-center bg-[#E5E5E5]/70 p-1 rounded-2xl self-start md:self-auto border border-[#D4D4D8]/60 shadow-inner">
+          <div className="flex items-center bg-[#E5E5E5]/70 p-1 rounded-xl self-start md:self-auto border border-[#D4D4D8]/60">
             <button
               onClick={() => setActiveTab("curriculum")}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 activeTab === "curriculum"
-                  ? "bg-white text-[#111111] shadow-sm"
+                  ? "bg-white text-[#111111]"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -306,7 +306,7 @@ export default function DataEngineeringModeling() {
               onClick={() => setActiveTab("workbench")}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                 activeTab === "workbench"
-                  ? "bg-white text-orange-600 shadow-sm"
+                  ? "bg-white text-[#C2410C]"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -317,11 +317,10 @@ export default function DataEngineeringModeling() {
         </div>
 
         {/* HERO BANNER */}
-        <div className="bg-white rounded-xl p-6 sm:p-10 border border-[#E5E5E5]/90 shadow-sm mb-8 relative overflow-hidden">
-          <div className="absolute -right-12 -top-12 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-white rounded-xl p-6 sm:p-10 border border-[#E5E5E5]/90 mb-8 relative overflow-hidden">
 
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-orange-100 text-orange-800 border border-orange-200">
+            <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
               DATA ENGINEERING MASTER COURSE &middot; MODULE 4
             </span>
             <span className="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
@@ -380,7 +379,7 @@ export default function DataEngineeringModeling() {
                 onClick={() => setActiveWorkbench("erd")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "erd"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
@@ -391,7 +390,7 @@ export default function DataEngineeringModeling() {
                 onClick={() => setActiveWorkbench("normalization")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "normalization"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
@@ -402,7 +401,7 @@ export default function DataEngineeringModeling() {
                 onClick={() => setActiveWorkbench("star_snowflake")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "star_snowflake"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
@@ -413,7 +412,7 @@ export default function DataEngineeringModeling() {
                 onClick={() => setActiveWorkbench("scd")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "scd"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
@@ -424,7 +423,7 @@ export default function DataEngineeringModeling() {
                 onClick={() => setActiveWorkbench("event_stream")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "event_stream"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
@@ -435,7 +434,7 @@ export default function DataEngineeringModeling() {
                 onClick={() => setActiveWorkbench("quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeWorkbench === "quiz"
-                    ? "bg-orange-600 text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] border border-[#E5E5E5] hover:text-[#111111]"
                 }`}
               >
@@ -445,9 +444,9 @@ export default function DataEngineeringModeling() {
 
             {/* Workbench 1: ERD & Schema Visualizer */}
             {activeWorkbench === "erd" && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                     Interactive Schema Visualizer
                   </span>
                   <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -466,7 +465,7 @@ export default function DataEngineeringModeling() {
                       onClick={() => setSelectedEntity(key)}
                       className={`px-4 py-2 rounded-xl text-xs font-bold capitalize transition-all cursor-pointer ${
                         selectedEntity === key
-                          ? "bg-orange-100 text-orange-900 border border-orange-300 ring-2 ring-orange-400/20"
+                          ? "bg-[#F4F4F5] text-[#111111] border border-[#E5E5E5] ring-2 ring-[#111111]/15"
                           : "bg-[#FAFAFA] border border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
@@ -476,7 +475,7 @@ export default function DataEngineeringModeling() {
                 </div>
 
                 {/* Table Structure */}
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                     <h3 className="font-bold text-[#111111] text-base">{entityData[selectedEntity].title}</h3>
                     <span className="text-xs font-mono font-bold text-[#555555] bg-white px-2.5 py-1 rounded-lg border border-[#E5E5E5]">
@@ -496,9 +495,9 @@ export default function DataEngineeringModeling() {
                       </thead>
                       <tbody className="divide-y divide-[#E5E5E5] font-mono">
                         {entityData[selectedEntity].columns.map((col, idx) => (
-                          <tr key={idx} className="hover:bg-orange-50/20">
+                          <tr key={idx} className="hover:bg-[#F4F4F5]">
                             <td className="p-3 font-bold text-[#111111]">{col.name}</td>
-                            <td className="p-3 text-orange-700">{col.type}</td>
+                            <td className="p-3 text-[#C2410C]">{col.type}</td>
                             <td className="p-3">
                               <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${col.constraint.includes("PRIMARY") ? "bg-amber-100 text-amber-900" : col.constraint.includes("FOREIGN") ? "bg-[#F4F4F5] text-[#111111]" : "bg-[#F4F4F5] text-[#555555]"}`}>
                                 {col.constraint}
@@ -516,9 +515,9 @@ export default function DataEngineeringModeling() {
 
             {/* Workbench 2: Normalization Lab */}
             {activeWorkbench === "normalization" && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                     Normal Form Step-Through
                   </span>
                   <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -538,9 +537,9 @@ export default function DataEngineeringModeling() {
                     <button
                       key={s.stage}
                       onClick={() => setNormStage(s.stage)}
-                      className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         normStage === s.stage
-                          ? "bg-orange-50 border-orange-300 ring-2 ring-orange-400/20"
+                          ? "bg-[#F4F4F5] border-[#E5E5E5] ring-2 ring-[#111111]/15"
                           : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                       }`}
                     >
@@ -550,7 +549,7 @@ export default function DataEngineeringModeling() {
                   ))}
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                   <h3 className="font-bold text-[#111111] text-sm">
                     {normStage === 1 && "Stage 1: First Normal Form (1NF) Violation & Resolution"}
                     {normStage === 2 && "Stage 2: Second Normal Form (2NF) Partial Key Resolution"}
@@ -584,10 +583,10 @@ export default function DataEngineeringModeling() {
 
             {/* Workbench 3: Star vs Snowflake */}
             {activeWorkbench === "star_snowflake" && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                       Warehouse Architecture Comparison
                     </span>
                     <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -602,7 +601,7 @@ export default function DataEngineeringModeling() {
                     <button
                       onClick={() => setSchemaModel("star")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
-                        schemaModel === "star" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555]"
+                        schemaModel === "star" ? "bg-white text-[#111111]" : "text-[#555555]"
                       }`}
                     >
                       Star Schema
@@ -610,7 +609,7 @@ export default function DataEngineeringModeling() {
                     <button
                       onClick={() => setSchemaModel("snowflake")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
-                        schemaModel === "snowflake" ? "bg-white text-[#111111] shadow-xs" : "text-[#555555]"
+                        schemaModel === "snowflake" ? "bg-white text-[#111111]" : "text-[#555555]"
                       }`}
                     >
                       Snowflake Schema
@@ -619,7 +618,7 @@ export default function DataEngineeringModeling() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <h3 className="font-bold text-[#111111] text-sm">
                       {schemaModel === "star" ? "Star Schema Architecture" : "Snowflake Schema Architecture"}
                     </h3>
@@ -635,7 +634,7 @@ export default function DataEngineeringModeling() {
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2 text-xs">
                     <h3 className="font-bold text-[#111111] text-sm">Design Trade-offs</h3>
                     <div className="space-y-1.5 text-[#555555]">
                       <div className="flex justify-between py-1 border-b border-[#E5E5E5]">
@@ -658,10 +657,10 @@ export default function DataEngineeringModeling() {
 
             {/* Workbench 4: SCD Type 2 Simulator */}
             {activeWorkbench === "scd" && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                       Historical Dimension Simulator
                     </span>
                     <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -674,14 +673,14 @@ export default function DataEngineeringModeling() {
 
                   <button
                     onClick={() => setScdVersion((prev) => (prev === 1 ? 2 : 1))}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-600 text-white font-bold text-xs hover:bg-orange-700 cursor-pointer shadow-xs"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111111] text-white font-bold text-xs hover:bg-[#27272A] cursor-pointer"
                   >
                     <RefreshCw size={12} />
                     <span>{scdVersion === 1 ? "Trigger Move to Mumbai" : "Reset to Initial State"}</span>
                   </button>
                 </div>
 
-                <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl bg-white">
+                <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl bg-white">
                   <table className="w-full text-left text-xs text-[#555555]">
                     <thead className="bg-[#F4F4F5]/70 border-b border-[#E5E5E5] font-mono text-[11px] uppercase text-[#555555]">
                       <tr>
@@ -700,7 +699,7 @@ export default function DataEngineeringModeling() {
                           <td className="p-3 font-bold text-[#111111]">#{r.customer_key}</td>
                           <td className="p-3">#{r.customer_id}</td>
                           <td className="p-3 font-sans text-[#111111]">{r.name}</td>
-                          <td className="p-3 font-bold text-orange-700">{r.city}</td>
+                          <td className="p-3 font-bold text-[#C2410C]">{r.city}</td>
                           <td className="p-3">{r.effective_from}</td>
                           <td className="p-3">{r.effective_to}</td>
                           <td className="p-3">
@@ -718,10 +717,10 @@ export default function DataEngineeringModeling() {
 
             {/* Workbench 5: Event-Driven Lifecycle Stream */}
             {activeWorkbench === "event_stream" && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                       Streaming Event Emitter &middot; Kafka Pipeline
                     </span>
                     <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -735,8 +734,8 @@ export default function DataEngineeringModeling() {
                   <button
                     disabled={orderStage >= 3}
                     onClick={handleNextEvent}
-                    className={`flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs cursor-pointer shadow-xs ${
-                      orderStage >= 3 ? "bg-[#E5E5E5] text-neutral-400 cursor-not-allowed" : "bg-orange-600 text-white hover:bg-orange-700"
+                    className={`flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs cursor-pointer ${
+                      orderStage >= 3 ? "bg-[#E5E5E5] text-neutral-400 cursor-not-allowed" : "bg-[#111111] text-white hover:bg-[#27272A]"
                     }`}
                   >
                     <span>{orderStage === 0 ? "Emit PaymentCompleted" : orderStage === 1 ? "Emit OrderShipped" : orderStage === 2 ? "Emit OrderDelivered" : "Lifecycle Complete"}</span>
@@ -746,9 +745,9 @@ export default function DataEngineeringModeling() {
 
                 <div className="space-y-3">
                   {eventLog.map((ev, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs border border-[#111111] space-y-2">
+                    <div key={idx} className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs border border-[#111111] space-y-2">
                       <div className="flex items-center justify-between border-b border-[#111111] pb-2">
-                        <span className="text-orange-400 font-bold">{ev.event_type}</span>
+                        <span className="text-[#C2410C] font-bold">{ev.event_type}</span>
                         <span className="text-neutral-400 text-[10px]">{ev.timestamp}</span>
                       </div>
                       <pre className="text-neutral-300 overflow-x-auto text-[11px]">
@@ -762,10 +761,10 @@ export default function DataEngineeringModeling() {
 
             {/* Workbench 6: Knowledge Assessment */}
             {activeWorkbench === "quiz" && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-sm space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                       Module Assessment &middot; Self-Check
                     </span>
                     <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -788,7 +787,7 @@ export default function DataEngineeringModeling() {
                     const isCorrect = selectedIdx === q.correct;
 
                     return (
-                      <div key={q.id} className="p-4 sm:p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-3">
+                      <div key={q.id} className="p-4 sm:p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-3">
                         <h3 className="font-bold text-sm sm:text-base text-[#111111]">{q.question}</h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {q.options.map((opt, oIdx) => {
@@ -797,7 +796,7 @@ export default function DataEngineeringModeling() {
                               if (oIdx === q.correct) btnStyle = "bg-emerald-100 border-emerald-300 text-emerald-900 font-bold";
                               else if (selectedIdx === oIdx) btnStyle = "bg-red-100 border-red-300 text-red-900";
                             } else if (selectedIdx === oIdx) {
-                              btnStyle = "bg-orange-100 border-orange-400 text-orange-900 font-bold";
+                              btnStyle = "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold";
                             }
 
                             return (
@@ -825,14 +824,14 @@ export default function DataEngineeringModeling() {
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => setShowResults(!showResults)}
-                    className="px-5 py-2.5 rounded-xl font-bold text-xs bg-orange-600 hover:bg-orange-700 text-white shadow-xs cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl font-bold text-xs bg-[#111111] hover:bg-[#27272A] text-white cursor-pointer"
                   >
                     {showResults ? "Hide Explanations" : "Submit Assessment"}
                   </button>
 
                   {showResults && (
                     <div className="text-sm font-bold text-[#111111]">
-                      Your Score: <span className="text-orange-600">{score}</span> / {quizQuestions.length} ({Math.round((score / quizQuestions.length) * 100)}%)
+                      Your Score: <span className="text-[#C2410C]">{score}</span> / {quizQuestions.length} ({Math.round((score / quizQuestions.length) * 100)}%)
                     </div>
                   )}
                 </div>

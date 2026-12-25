@@ -471,19 +471,18 @@ data/
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-orange-100 selection:text-orange-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-[#F4F4F5] selection:text-[#111111]">
       {/* Sticky Course Navigation */}
       <ModuleNav track="data-engineering" currentModuleId="lakehouse" />
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Module Header Card */}
-        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-sm relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-orange-100/50 via-amber-50/30 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 relative overflow-hidden">
 
           <div className="relative z-10 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
                 <Database size={13} className="text-[#FF6B2C]" />
                 <span>Data Engineering Master Course · Module 8</span>
               </div>
@@ -506,7 +505,7 @@ data/
                 onClick={() => setActiveTab("curriculum")}
                 className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === "curriculum"
-                    ? "bg-[#FF6B2C] text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                 }`}
               >
@@ -518,7 +517,7 @@ data/
                 onClick={() => setActiveTab("workbench")}
                 className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === "workbench"
-                    ? "bg-[#FF6B2C] text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                 }`}
               >
@@ -544,12 +543,12 @@ data/
         {activeTab === "workbench" && (
           <div className="space-y-8">
             {/* Workbench Navigation Sub-Pills */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-2xl border border-[#E5E5E5]">
+            <div className="flex flex-wrap gap-2 p-1.5 bg-[#E5E5E5]/60 rounded-xl border border-[#E5E5E5]">
               <button
                 onClick={() => setActiveWorkbench("medallion_pipeline")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "medallion_pipeline"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -561,7 +560,7 @@ data/
                 onClick={() => setActiveWorkbench("table_formats")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "table_formats"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -573,7 +572,7 @@ data/
                 onClick={() => setActiveWorkbench("occ_transactions")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "occ_transactions"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -585,7 +584,7 @@ data/
                 onClick={() => setActiveWorkbench("time_travel")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "time_travel"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -597,7 +596,7 @@ data/
                 onClick={() => setActiveWorkbench("compaction")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "compaction"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -609,7 +608,7 @@ data/
                 onClick={() => setActiveWorkbench("governance_quiz")}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
                   activeWorkbench === "governance_quiz"
-                    ? "bg-white text-[#111111] shadow-xs"
+                    ? "bg-white text-[#111111]"
                     : "text-[#555555] hover:text-[#111111]"
                 }`}
               >
@@ -620,10 +619,10 @@ data/
 
             {/* WORKBENCH 1: MEDALLION PIPELINE SIMULATOR */}
             {activeWorkbench === "medallion_pipeline" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 1 · Progressive Data Refinement
                     </span>
                     <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -676,12 +675,12 @@ data/
                     <span className="text-[10px] text-[#6B6B6B] block mt-0.5">Deduplicated & validated</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-orange-50 border border-orange-200">
-                    <span className="text-[11px] font-mono text-orange-700 font-bold uppercase block">Gold Total Revenue</span>
-                    <span className="text-xl sm:text-2xl font-black text-orange-950 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#C2410C] font-bold uppercase block">Gold Total Revenue</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       ₹{goldMetrics.totalRevenue.toLocaleString()}
                     </span>
-                    <span className="text-[10px] text-orange-700 block mt-0.5">Across {goldMetrics.uniqueCustomers} active customers</span>
+                    <span className="text-[10px] text-[#C2410C] block mt-0.5">Across {goldMetrics.uniqueCustomers} active customers</span>
                   </div>
                 </div>
 
@@ -771,7 +770,7 @@ data/
                         </thead>
                         <tbody className="divide-y divide-[#E5E5E5]">
                           {silverValid.map((r, i) => (
-                            <tr key={i} className="hover:bg-orange-50/40 transition">
+                            <tr key={i} className="hover:bg-[#F4F4F5] transition">
                               <td className="p-2.5 font-bold text-[#111111]">{r.event_id}</td>
                               <td className="p-2.5 text-[#555555]">{r.customer_id}</td>
                               <td className="p-2.5">{r.name}</td>
@@ -792,29 +791,29 @@ data/
                 )}
 
                 {(pipelineStage === "all" || pipelineStage === "gold") && (
-                  <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 space-y-3">
+                  <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-orange-950 font-mono">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#111111] font-mono">
                         Gold Aggregate KPI View: daily_sales_summary
                       </span>
-                      <span className="text-[10px] font-mono bg-orange-200 text-orange-900 px-2 py-0.5 rounded font-bold">
+                      <span className="text-[10px] font-mono bg-[#F4F4F5] text-[#111111] px-2 py-0.5 rounded font-bold">
                         Business Intelligence Ready
                       </span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                      <div className="p-3 rounded-lg bg-white border border-orange-200">
+                      <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
                         <span className="text-[10px] font-mono text-[#6B6B6B] block">Total Revenue</span>
-                        <span className="text-lg font-black text-orange-950 font-mono">₹{goldMetrics.totalRevenue.toLocaleString()}</span>
+                        <span className="text-lg font-black text-[#111111] font-mono">₹{goldMetrics.totalRevenue.toLocaleString()}</span>
                       </div>
-                      <div className="p-3 rounded-lg bg-white border border-orange-200">
+                      <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
                         <span className="text-[10px] font-mono text-[#6B6B6B] block">Total Orders</span>
                         <span className="text-lg font-black text-[#111111] font-mono">{goldMetrics.totalTransactions}</span>
                       </div>
-                      <div className="p-3 rounded-lg bg-white border border-orange-200">
+                      <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
                         <span className="text-[10px] font-mono text-[#6B6B6B] block">Active Customers</span>
                         <span className="text-lg font-black text-[#111111] font-mono">{goldMetrics.uniqueCustomers}</span>
                       </div>
-                      <div className="p-3 rounded-lg bg-white border border-orange-200">
+                      <div className="p-3 rounded-lg bg-white border border-[#E5E5E5]">
                         <span className="text-[10px] font-mono text-[#6B6B6B] block">Avg Order Value</span>
                         <span className="text-lg font-black text-[#111111] font-mono">₹{goldMetrics.avgOrderValue}</span>
                       </div>
@@ -826,9 +825,9 @@ data/
 
             {/* WORKBENCH 2: OPEN TABLE FORMATS TRIAD COMPARISON */}
             {activeWorkbench === "table_formats" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="border-b border-[#E5E5E5] pb-4">
-                  <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+                  <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
                     Workbench 2 · Table Format Mechanics
                   </span>
                   <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -847,8 +846,8 @@ data/
                       onClick={() => setSelectedFormat(k)}
                       className={`p-4 rounded-xl border text-left transition cursor-pointer ${
                         selectedFormat === k
-                          ? "bg-orange-50 border-orange-500 shadow-xs"
-                          : "bg-[#FAFAFA] border-[#E5E5E5] hover:border-orange-300"
+                          ? "bg-[#F4F4F5] border-[#111111]"
+                          : "bg-[#FAFAFA] border-[#E5E5E5] hover:border-[#D4D4D8]"
                       }`}
                     >
                       <h4 className="font-extrabold text-[#111111] text-base">{fmt.name}</h4>
@@ -861,32 +860,32 @@ data/
                 {(() => {
                   const fmt = FORMAT_SPECIFICATIONS[selectedFormat];
                   return (
-                    <div className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                    <div className="p-6 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                         <h3 className="text-xl font-bold text-[#111111]">{fmt.name} Internal Anatomy</h3>
-                        <span className="text-xs font-mono text-orange-700 font-bold bg-orange-100 px-2.5 py-1 rounded-full">
+                        <span className="text-xs font-mono text-[#555555] font-bold bg-[#F4F4F5] px-2.5 py-1 rounded-full">
                           {fmt.bestFor}
                         </span>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
                         <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
-                          <strong className="text-[#111111] font-bold block font-mono uppercase text-[11px] text-orange-600">Metadata Model</strong>
+                          <strong className="text-[#111111] font-bold block font-mono uppercase text-[11px] text-[#C2410C]">Metadata Model</strong>
                           <p className="text-[#555555] leading-relaxed">{fmt.metadataArchitecture}</p>
                         </div>
 
                         <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
-                          <strong className="text-[#111111] font-bold block font-mono uppercase text-[11px] text-orange-600">Commit & Concurrency</strong>
+                          <strong className="text-[#111111] font-bold block font-mono uppercase text-[11px] text-[#C2410C]">Commit & Concurrency</strong>
                           <p className="text-[#555555] leading-relaxed">{fmt.commitModel}</p>
                         </div>
 
                         <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
-                          <strong className="text-[#111111] font-bold block font-mono uppercase text-[11px] text-orange-600">Read Path</strong>
+                          <strong className="text-[#111111] font-bold block font-mono uppercase text-[11px] text-[#C2410C]">Read Path</strong>
                           <p className="text-[#555555] leading-relaxed">{fmt.readMechanics}</p>
                         </div>
 
                         <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
-                          <strong className="text-[#111111] font-bold block font-mono uppercase text-[11px] text-orange-600">Write Path</strong>
+                          <strong className="text-[#111111] font-bold block font-mono uppercase text-[11px] text-[#C2410C]">Write Path</strong>
                           <p className="text-[#555555] leading-relaxed">{fmt.writeMechanics}</p>
                         </div>
                       </div>
@@ -895,7 +894,7 @@ data/
                       <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto space-y-2">
                         <div className="flex justify-between items-center text-neutral-400 border-b border-neutral-800 pb-1.5">
                           <span>Physical Storage Directory Layout</span>
-                          <span className="text-[10px] text-orange-400">Object Storage Tree</span>
+                          <span className="text-[10px] text-[#C2410C]">Object Storage Tree</span>
                         </div>
                         <pre className="text-emerald-300">{fmt.sampleStructure}</pre>
                       </div>
@@ -907,10 +906,10 @@ data/
 
             {/* WORKBENCH 3: ACID & CONCURRENCY CONTROL */}
             {activeWorkbench === "occ_transactions" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 3 · Transaction Management
                     </span>
                     <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -934,7 +933,7 @@ data/
                     </button>
                     <button
                       onClick={handleRunOccSimulation}
-                      className="px-4 py-1.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-lg transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-1.5 bg-[#111111] hover:bg-[#27272A] text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <Play size={14} />
                       <span>Run OCC Commit Simulation</span>
@@ -945,7 +944,7 @@ data/
                 {/* OCC 3-Phase Stepper */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
-                    <span className="text-[10px] font-mono text-orange-600 font-bold uppercase">Phase 1</span>
+                    <span className="text-[10px] font-mono text-[#C2410C] font-bold uppercase">Phase 1</span>
                     <h4 className="font-bold text-[#111111] text-sm">Read Snapshot</h4>
                     <p className="text-[#555555] text-xs">
                       Writer identifies current table version (e.g. Version 10) and notes target files/partitions.
@@ -953,7 +952,7 @@ data/
                   </div>
 
                   <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
-                    <span className="text-[10px] font-mono text-orange-600 font-bold uppercase">Phase 2</span>
+                    <span className="text-[10px] font-mono text-[#C2410C] font-bold uppercase">Phase 2</span>
                     <h4 className="font-bold text-[#111111] text-sm">Speculative Write</h4>
                     <p className="text-[#555555] text-xs">
                       Writes new Parquet files to object storage with unique UUIDs. Files remain invisible to readers.
@@ -961,7 +960,7 @@ data/
                   </div>
 
                   <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
-                    <span className="text-[10px] font-mono text-orange-600 font-bold uppercase">Phase 3</span>
+                    <span className="text-[10px] font-mono text-[#C2410C] font-bold uppercase">Phase 3</span>
                     <h4 className="font-bold text-[#111111] text-sm">Validate & Commit</h4>
                     <p className="text-[#555555] text-xs">
                       Checks if another commit occurred. If no conflicting partitions exist, atomically commits Version 11.
@@ -974,7 +973,7 @@ data/
                   <div className="p-4 rounded-xl bg-neutral-900 text-neutral-200 font-mono text-xs space-y-2">
                     <div className="flex justify-between items-center text-neutral-400 border-b border-neutral-800 pb-2">
                       <span className="font-bold flex items-center gap-1.5">
-                        <Terminal size={14} className="text-orange-400" />
+                        <Terminal size={14} className="text-[#C2410C]" />
                         OCC Execution Trace
                       </span>
                       <span className="text-[10px] text-neutral-400">Atomic Lock-Free Pipeline</span>
@@ -996,10 +995,10 @@ data/
 
             {/* WORKBENCH 4: TIME TRAVEL & ROLLBACK STUDIO */}
             {activeWorkbench === "time_travel" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 4 · Historical Versioning
                     </span>
                     <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -1019,8 +1018,8 @@ data/
                           onClick={() => setSelectedVersion(v.version)}
                           className={`px-3 py-1 text-xs font-bold rounded-lg border transition cursor-pointer font-mono ${
                             selectedVersion === v.version
-                              ? "bg-orange-600 text-white border-orange-600"
-                              : "bg-white text-[#555555] border-[#D4D4D8] hover:border-orange-400"
+                              ? "bg-[#111111] text-white border-[#111111]"
+                              : "bg-white text-[#555555] border-[#D4D4D8] hover:border-[#D4D4D8]"
                           }`}
                         >
                           v{v.version}
@@ -1064,7 +1063,7 @@ data/
                           </thead>
                           <tbody className="divide-y divide-[#E5E5E5]">
                             {curr.rows.map((row) => (
-                              <tr key={row.id} className="hover:bg-orange-50/50 transition">
+                              <tr key={row.id} className="hover:bg-[#F4F4F5] transition">
                                 <td className="p-3 font-bold text-[#111111]">{row.id}</td>
                                 <td className="p-3">{row.name}</td>
                                 <td className="p-3">
@@ -1099,10 +1098,10 @@ data/
 
             {/* WORKBENCH 5: SMALL FILE PROBLEM & COMPACTION */}
             {activeWorkbench === "compaction" && (
-              <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                   <div>
-                    <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider font-mono">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider font-mono">
                       Workbench 5 · Storage Optimization
                     </span>
                     <h2 className="text-2xl font-bold text-[#111111] mt-1">
@@ -1119,7 +1118,7 @@ data/
                       className={`px-4 py-2 text-xs font-bold rounded-xl border transition cursor-pointer flex items-center gap-1.5 ${
                         isCompacted
                           ? "bg-emerald-600 text-white border-emerald-600"
-                          : "bg-[#F4F4F5] text-[#555555] border-[#D4D4D8] hover:border-orange-400"
+                          : "bg-[#F4F4F5] text-[#555555] border-[#D4D4D8] hover:border-[#D4D4D8]"
                       }`}
                     >
                       <Boxes size={14} />
@@ -1130,12 +1129,12 @@ data/
 
                 {/* Metrics Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="p-3.5 rounded-xl bg-orange-50 border border-orange-200">
-                    <span className="text-[11px] font-mono text-orange-700 font-bold uppercase block">File Count</span>
-                    <span className="text-xl sm:text-2xl font-black text-orange-950 font-mono">
+                  <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
+                    <span className="text-[11px] font-mono text-[#C2410C] font-bold uppercase block">File Count</span>
+                    <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono">
                       {fileMetrics.fileCount} files
                     </span>
-                    <span className="text-[10px] text-orange-700 block mt-0.5">Avg: {fileMetrics.avgFileSize}</span>
+                    <span className="text-[10px] text-[#C2410C] block mt-0.5">Avg: {fileMetrics.avgFileSize}</span>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5]">
@@ -1189,7 +1188,7 @@ data/
                       {Array.from({ length: 4 }).map((_, i) => (
                         <div
                           key={i}
-                          className="p-3 rounded-lg bg-emerald-600 text-white font-mono text-xs font-bold flex flex-col items-center justify-center shadow-xs"
+                          className="p-3 rounded-lg bg-emerald-600 text-white font-mono text-xs font-bold flex flex-col items-center justify-center"
                         >
                           <span>part-0000{i+1}.parquet</span>
                           <span className="text-[10px] text-emerald-200 font-normal">50 MB · 2,500,000 rows</span>
@@ -1216,10 +1215,10 @@ data/
             {activeWorkbench === "governance_quiz" && (
               <div className="space-y-8">
                 {/* Part A: Data Lake Governance & PII Masking */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                         Part A · Enterprise Governance
                       </div>
                       <h2 className="text-2xl font-bold text-[#111111]">Data Lake Governance & PII Masking</h2>
@@ -1268,7 +1267,7 @@ data/
                       </thead>
                       <tbody className="divide-y divide-[#E5E5E5]">
                         {maskedCustomerData.map((c) => (
-                          <tr key={c.id} className="hover:bg-orange-50/40 transition">
+                          <tr key={c.id} className="hover:bg-[#F4F4F5] transition">
                             <td className="p-3 font-bold text-[#111111]">{c.id}</td>
                             <td className="p-3">{c.name}</td>
                             <td className="p-3 text-[#555555]">{c.email}</td>
@@ -1283,10 +1282,10 @@ data/
                 </div>
 
                 {/* Part B: 10-Question Knowledge Assessment */}
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
                     <div>
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
                         Part B · Module Assessment
                       </div>
                       <h2 className="text-2xl font-bold text-[#111111]">Module 8 Knowledge Test (10 Questions)</h2>
@@ -1323,7 +1322,7 @@ data/
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                             {q.options.map((opt, optIdx) => {
                               const isSelected = userChoice === optIdx;
-                              let btnClass = "border-[#E5E5E5] bg-white text-[#111111] hover:border-orange-300";
+                              let btnClass = "border-[#E5E5E5] bg-white text-[#111111] hover:border-[#D4D4D8]";
 
                               if (isAnswered) {
                                 if (optIdx === q.correct) {

@@ -359,7 +359,7 @@ return (
         </div>
 
         {/* Module Header Hero */}
-        <div className="bg-white rounded-xl p-6 sm:p-8 lg:p-10 border border-[#E5E5E5] shadow-xs mb-8">
+        <div className="bg-white rounded-xl p-6 sm:p-8 lg:p-10 border border-[#E5E5E5] mb-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#C2410C]/10 text-[#C2410C] font-semibold text-xs tracking-wide uppercase mb-3">
@@ -376,15 +376,15 @@ return (
 
             {/* Quick Metrics Badge Card */}
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[240px]">
-              <div className="bg-[#FAFAFA] p-3.5 rounded-2xl border border-[#E5E5E5] flex items-center justify-between">
+              <div className="bg-[#FAFAFA] p-3.5 rounded-xl border border-[#E5E5E5] flex items-center justify-between">
                 <span className="text-xs text-[#6B6B6B] font-medium">Persistence Sync:</span>
                 <span className="text-xs font-bold text-[#111111]">fsync() & fdatasync()</span>
               </div>
-              <div className="bg-[#FAFAFA] p-3.5 rounded-2xl border border-[#E5E5E5] flex items-center justify-between">
+              <div className="bg-[#FAFAFA] p-3.5 rounded-xl border border-[#E5E5E5] flex items-center justify-between">
                 <span className="text-xs text-[#6B6B6B] font-medium">Atomic Primitive:</span>
                 <span className="text-xs font-bold text-[#C2410C]">rename(temp, target)</span>
               </div>
-              <div className="bg-[#FAFAFA] p-3.5 rounded-2xl border border-[#E5E5E5] flex items-center justify-between">
+              <div className="bg-[#FAFAFA] p-3.5 rounded-xl border border-[#E5E5E5] flex items-center justify-between">
                 <span className="text-xs text-[#6B6B6B] font-medium">Lab Tool:</span>
                 <span className="text-xs font-bold text-[#111111]">crash_lab.py Simulator</span>
               </div>
@@ -411,7 +411,7 @@ return (
                   onClick={() => setActiveLesson(tab.id)}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
                     isActive
-                      ? "bg-[#C2410C] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] hover:bg-[#E5E5E5]/70 text-[#555555]"
                   }`}
                 >
@@ -428,9 +428,9 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "volatile" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <HardDrive size={22} />
                 </div>
                 <div>
@@ -449,22 +449,22 @@ return (
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-3 my-6 not-prose">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
                     <span className="text-xs font-bold text-[#6B6B6B] uppercase">Layer 1</span>
                     <h4 className="font-bold text-[#111111] text-sm mt-1">Application Buffer</h4>
                     <p className="text-xs text-[#555555] mt-2">C runtime <code>FILE*</code> or language buffer (e.g. 4KB). Lost on process crash.</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
                     <span className="text-xs font-bold text-amber-600 uppercase">Layer 2 (Volatile)</span>
                     <h4 className="font-bold text-[#111111] text-sm mt-1">Kernel Page Cache</h4>
                     <p className="text-xs text-[#555555] mt-2">OS dirty memory pages awaiting flusher threads. Lost on power failure or kernel panic.</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center">
                     <span className="text-xs font-bold text-amber-600 uppercase">Layer 3 (Volatile)</span>
                     <h4 className="font-bold text-[#111111] text-sm mt-1">Device DRAM Cache</h4>
                     <p className="text-xs text-[#555555] mt-2">On-drive volatile buffer inside SSD controller. Lost unless battery/capacitor backed (PLP).</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-center">
+                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-center">
                     <span className="text-xs font-bold text-emerald-700 uppercase">Layer 4 (Persistent)</span>
                     <h4 className="font-bold text-emerald-900 text-sm mt-1">NAND Flash Cells</h4>
                     <p className="text-xs text-emerald-800 mt-2">Non-volatile floating-gate/charge-trap cells. Survives power disconnection.</p>
@@ -473,21 +473,21 @@ return (
 
                 <h3 className="text-lg font-bold text-[#111111] mt-6">Three Properties That Must Never Be Confused</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose">
-                  <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">Atomicity</span>
                     <h4 className="font-bold text-[#111111] mt-1">All-or-Nothing Execution</h4>
                     <p className="text-xs text-[#555555] mt-2">
                       An update appears to take effect as a single indivisible step. Readers never observe an intermediate half-written state. (e.g. <code>rename()</code>).
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">Consistency</span>
                     <h4 className="font-bold text-[#111111] mt-1">Invariants Preserved</h4>
                     <p className="text-xs text-[#555555] mt-2">
                       System rules and business logic remain valid before and after recovery (e.g. Account Balance matches Ledger history, directory dentries match inodes).
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] shadow-xs">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">Durability</span>
                     <h4 className="font-bold text-[#111111] mt-1">Survives Power Loss</h4>
                     <p className="text-xs text-[#555555] mt-2">
@@ -505,9 +505,9 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "ordering" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <Clock size={22} />
                 </div>
                 <div>
@@ -569,7 +569,7 @@ return (
                   </table>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 not-prose my-4">
+                <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 not-prose my-4">
                   <h4 className="font-bold text-amber-900 flex items-center gap-2 mb-1">
                     <AlertTriangle size={16} />
                     The Golden Rule of Ordering
@@ -582,7 +582,7 @@ return (
             </div>
 
             {/* SIMULATOR 1: Staged Atomic File Replacement & Durability Timeline */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
                 <Timer size={20} className="text-[#C2410C]" />
                 Interactive Durability Timeline & State Simulator
@@ -597,9 +597,9 @@ return (
                   <button
                     key={step.time}
                     onClick={() => setDurabilityStep(idx)}
-                    className={`p-3 rounded-2xl text-left border transition-all ${
+                    className={`p-3 rounded-xl text-left border transition-all ${
                       durabilityStep === idx
-                        ? "bg-[#C2410C] text-white border-[#C2410C] shadow-xs"
+                        ? "bg-[#111111] text-white border-[#C2410C]"
                         : "bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#555555] border-[#E5E5E5]"
                     }`}
                   >
@@ -615,7 +615,7 @@ return (
               {(() => {
                 const cur = durabilityTimelineSteps[durabilityStep];
                 return (
-                  <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                       <div>
                         <div className="flex items-center gap-2">
@@ -667,9 +667,9 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "journaling" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <GitBranch size={22} />
                 </div>
                 <div>
@@ -688,7 +688,7 @@ return (
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 not-prose">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C] uppercase">Paradigm A</span>
                     <h3 className="font-bold text-[#111111] mt-1">Journaling (ext4, XFS)</h3>
                     <p className="text-xs sm:text-sm text-[#555555] mt-2 leading-relaxed">
@@ -698,7 +698,7 @@ return (
                       Sequence: Tx Open &rarr; Commit Barrier &rarr; Checkpoint Home
                     </div>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C] uppercase">Paradigm B</span>
                     <h3 className="font-bold text-[#111111] mt-1">Copy-on-Write (Btrfs, ZFS)</h3>
                     <p className="text-xs sm:text-sm text-[#555555] mt-2 leading-relaxed">
@@ -713,7 +713,7 @@ return (
             </div>
 
             {/* SIMULATOR 3: Journaling vs Copy-on-Write Mechanism Visualizer */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
                 <Workflow size={20} className="text-[#C2410C]" />
                 Journaling vs Copy-on-Write Architectural Visualizer
@@ -730,7 +730,7 @@ return (
                     setJournalStep(0);
                   }}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                    fsType === "journaling" ? "bg-[#C2410C] text-white shadow-xs" : "bg-[#F4F4F5] text-[#555555]"
+                    fsType === "journaling" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                   }`}
                 >
                   ext4 Journaling Pipeline
@@ -741,7 +741,7 @@ return (
                     setJournalStep(0);
                   }}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                    fsType === "cow" ? "bg-[#C2410C] text-white shadow-xs" : "bg-[#F4F4F5] text-[#555555]"
+                    fsType === "cow" ? "bg-[#111111] text-white" : "bg-[#F4F4F5] text-[#555555]"
                   }`}
                 >
                   Btrfs / ZFS Copy-on-Write (CoW)
@@ -754,9 +754,9 @@ return (
                   <div
                     key={idx}
                     onClick={() => setJournalStep(idx)}
-                    className={`p-4 rounded-2xl border cursor-pointer transition-all ${
+                    className={`p-4 rounded-xl border cursor-pointer transition-all ${
                       journalStep === idx
-                        ? "bg-[#111111] text-white border-[#111111] shadow-sm"
+                        ? "bg-[#111111] text-white border-[#111111]"
                         : "bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#111111] border-[#E5E5E5]"
                     }`}
                   >
@@ -770,7 +770,7 @@ return (
               </div>
 
               {/* Active Step State Inspector */}
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm space-y-2">
                 <div className="font-bold text-[#111111]">
                   {fsType === "journaling" ? "Disk State under Journaling:" : "B-Tree State under Copy-on-Write:"}
                 </div>
@@ -806,9 +806,9 @@ return (
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "atomic" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <Save size={22} />
                 </div>
                 <div>
@@ -839,7 +839,7 @@ return (
                 </p>
 
                 <h3 className="text-lg font-bold text-[#111111] mt-6">Production Implementation: <code>durable_replace()</code></h3>
-                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto relative not-prose">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto relative not-prose">
                   <button
                     onClick={() =>
                       copyToClipboard(
@@ -933,9 +933,9 @@ def durable_replace(path: str, data: bytes) -> None:
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "recovery" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <ShieldCheck size={22} />
                 </div>
                 <div>
@@ -955,21 +955,21 @@ def durable_replace(path: str, data: bytes) -> None:
 
                 <h3 className="text-lg font-bold text-[#111111] mt-6">Core Recovery Principles</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C]">1. Idempotency</span>
                     <h4 className="font-semibold text-[#111111] text-sm mt-1">Safe to Rerun</h4>
                     <p className="text-xs text-[#555555] mt-1">
                       If the recovery procedure itself crashes midway, executing it again on the next reboot must not corrupt data.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C]">2. Commit Records</span>
                     <h4 className="font-semibold text-[#111111] text-sm mt-1">Explicit Boundaries</h4>
                     <p className="text-xs text-[#555555] mt-1">
                       A transaction is either committed or discarded. Never infer completion from partial data presence alone.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <span className="text-xs font-bold text-[#C2410C]">3. Cryptographic Hashes</span>
                     <h4 className="font-semibold text-[#111111] text-sm mt-1">SHA-256 Checksums</h4>
                     <p className="text-xs text-[#555555] mt-1">
@@ -981,7 +981,7 @@ def durable_replace(path: str, data: bytes) -> None:
             </div>
 
             {/* SIMULATOR 2: Crash Window & Failure Injection Simulator */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
                 <ZapOff size={20} className="text-[#C2410C]" />
                 Crash Window & Failure Injection Simulator
@@ -1005,9 +1005,9 @@ def durable_replace(path: str, data: bytes) -> None:
                       setSelectedCrashWindow(item.id);
                       setCrashSimulated(false);
                     }}
-                    className={`p-3 rounded-2xl text-left border transition-all ${
+                    className={`p-3 rounded-xl text-left border transition-all ${
                       selectedCrashWindow === item.id
-                        ? "bg-[#C2410C] text-white border-[#C2410C] shadow-xs"
+                        ? "bg-[#111111] text-white border-[#C2410C]"
                         : "bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#111111] border-[#E5E5E5]"
                     }`}
                   >
@@ -1017,7 +1017,7 @@ def durable_replace(path: str, data: bytes) -> None:
               </div>
 
               {/* Action Button */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-6 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-6 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                 <div>
                   <span className="text-xs text-[#6B6B6B] font-medium block">Selected Checkpoint:</span>
                   <strong className="text-sm text-[#111111]">{crashScenarios[selectedCrashWindow].name}</strong>
@@ -1025,7 +1025,7 @@ def durable_replace(path: str, data: bytes) -> None:
 
                 <button
                   onClick={() => setCrashSimulated(true)}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-medium text-xs sm:text-sm transition-colors shadow-xs"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-medium text-xs sm:text-sm transition-colors"
                 >
                   <Power size={15} />
                   <span>Cut Power & Reboot System</span>
@@ -1034,7 +1034,7 @@ def durable_replace(path: str, data: bytes) -> None:
 
               {/* Post-Reboot Result Card */}
               {crashSimulated && (
-                <div className="p-5 rounded-2xl bg-white border border-[#D4D4D8] shadow-sm space-y-4">
+                <div className="p-5 rounded-xl bg-white border border-[#D4D4D8] space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
                     <div>
                       <span className="text-xs text-neutral-400 font-mono">POST-REBOOT DISK ANALYSIS</span>
@@ -1069,9 +1069,9 @@ def durable_replace(path: str, data: bytes) -> None:
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "backups" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <Archive size={22} />
                 </div>
                 <div>
@@ -1090,13 +1090,13 @@ def durable_replace(path: str, data: bytes) -> None:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 not-prose">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <h3 className="font-bold text-[#111111] text-base mb-1">Recovery Point Objective (RPO)</h3>
                     <p className="text-xs sm:text-sm text-[#555555]">
                       The maximum acceptable data loss measured backwards in time. An RPO of 15 minutes means transactions older than 15 minutes must never be lost.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <h3 className="font-bold text-[#111111] text-base mb-1">Recovery Time Objective (RTO)</h3>
                     <p className="text-xs sm:text-sm text-[#555555]">
                       The maximum acceptable duration of service downtime from initial disaster declaration until the restored service passes production health checks.
@@ -1107,7 +1107,7 @@ def durable_replace(path: str, data: bytes) -> None:
             </div>
 
             {/* SIMULATOR 4: RPO / RTO & Disaster Recovery Exposure Calculator */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <h3 className="text-lg font-bold text-[#111111] mb-2 flex items-center gap-2">
                 <History size={20} className="text-[#C2410C]" />
                 RPO / RTO & Disaster Recovery Exposure Calculator
@@ -1117,7 +1117,7 @@ def durable_replace(path: str, data: bytes) -> None:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                <div className="space-y-4 p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="space-y-4 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div>
                     <div className="flex justify-between text-xs text-[#555555] mb-1">
                       <span className="font-medium">Backup Snapshot Interval (RPO Window):</span>
@@ -1180,7 +1180,7 @@ def durable_replace(path: str, data: bytes) -> None:
                 </div>
 
                 {/* Calculation Output Card */}
-                <div className="p-5 rounded-2xl bg-[#111111] text-white flex flex-col justify-between">
+                <div className="p-5 rounded-xl bg-[#111111] text-white flex flex-col justify-between">
                   <div>
                     <span className="text-xs text-neutral-400 font-mono uppercase tracking-wider">
                       Business Risk Exposure
@@ -1225,9 +1225,9 @@ def durable_replace(path: str, data: bytes) -> None:
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "lab" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                   <Terminal size={22} />
                 </div>
                 <div>
@@ -1246,7 +1246,7 @@ def durable_replace(path: str, data: bytes) -> None:
                 </p>
 
                 <h3 className="text-lg font-bold text-[#111111] mt-6">Executable Lab Script: <code>crash_lab.py</code></h3>
-                <div className="p-4 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto relative not-prose">
+                <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto relative not-prose">
                   <button
                     onClick={() =>
                       copyToClipboard(
@@ -1389,10 +1389,10 @@ def recover(target_path):
         {/* ------------------------------------------------------------------ */}
         {activeLesson === "quiz" && (
           <section className="space-y-8">
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-2xl bg-orange-50 text-[#C2410C]">
+                  <div className="p-2.5 rounded-xl bg-[#F4F4F5] text-[#C2410C]">
                     <Award size={22} />
                   </div>
                   <div>
@@ -1407,7 +1407,7 @@ def recover(target_path):
 
                 <div className="flex items-center gap-3">
                   {isSubmitted && (
-                    <div className="px-4 py-2 rounded-2xl bg-orange-50 border border-orange-200 text-[#C2410C] font-bold text-sm">
+                    <div className="px-4 py-2 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#C2410C] font-bold text-sm">
                       Score: {calculateScore()} / {quizQuestions.length} ({Math.round((calculateScore() / quizQuestions.length) * 100)}%)
                     </div>
                   )}
@@ -1420,7 +1420,7 @@ def recover(target_path):
                         setIsSubmitted(true);
                       }
                     }}
-                    className="px-5 py-2.5 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-xs sm:text-sm transition-colors shadow-xs"
+                    className="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-xs sm:text-sm transition-colors"
                   >
                     {isSubmitted ? "Retake Quiz" : "Submit Answers"}
                   </button>
@@ -1434,7 +1434,7 @@ def recover(target_path):
                   return (
                     <div
                       key={q.id}
-                      className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]"
+                      className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]"
                     >
                       <h3 className="font-semibold text-[#111111] text-sm sm:text-base mb-3">
                         {idx + 1}. {q.question}
@@ -1484,7 +1484,7 @@ def recover(target_path):
             </div>
 
             {/* Mastery Checklist */}
-            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                 <div>
                   <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
@@ -1520,13 +1520,13 @@ def recover(target_path):
                   <div
                     key={item.key}
                     onClick={() => toggleChecklistItem(item.key)}
-                    className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-center gap-3 cursor-pointer hover:bg-[#F4F4F5] transition-colors"
+                    className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-center gap-3 cursor-pointer hover:bg-[#F4F4F5] transition-colors"
                   >
                     <input
                       type="checkbox"
                       checked={checklist[item.key]}
                       onChange={() => {}}
-                      className="w-4 h-4 text-[#C2410C] rounded-md focus:ring-orange-500 cursor-pointer"
+                      className="w-4 h-4 text-[#C2410C] rounded-md focus:ring-[#111111]/15 cursor-pointer"
                     />
                     <span className={`text-xs sm:text-sm ${checklist[item.key] ? "text-[#111111] font-medium" : "text-[#6B6B6B] line-through"}`}>
                       {item.label}
@@ -1542,7 +1542,7 @@ def recover(target_path):
         <div className="module-footer-nav mt-12 pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/ipc")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 15 (IPC, Pipes & Shared Memory)</span>
@@ -1550,7 +1550,7 @@ def recover(target_path):
 
           <button
             onClick={() => navigate("/learning/os/kernel-architecture")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors"
           >
             <span>Next: Module 17 (Kernel Architecture & xv6)</span>
             <ArrowRight size={16} />

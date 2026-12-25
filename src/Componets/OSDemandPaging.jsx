@@ -628,7 +628,7 @@ Explanation of Linux PSI (Pressure Stall Information):
     return <ModuleErrorState track="os" currentModuleId="demand-paging" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#111111] selection:text-white">
 
       {/* Main Container */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -639,13 +639,12 @@ return (
       />
 
         {/* Module Header / Hero Banner */}
-        <div className="mb-8 p-6 sm:p-8 rounded-xl bg-white border border-[#E5E5E5] shadow-xs relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-orange-100/60 via-amber-50/40 to-transparent rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
+        <div className="mb-8 p-6 sm:p-8 rounded-xl bg-white border border-[#E5E5E5] relative overflow-hidden">
 
           <div className="relative z-10">
             <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-orange-100 text-orange-800 border border-orange-200">
-                <BookOpen size={12} className="text-orange-600" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
+                <BookOpen size={12} className="text-[#C2410C]" />
                 Module 11 · Core OS Internals
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
@@ -677,7 +676,7 @@ return (
               </div>
               <div>
                 <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Algorithms Analyzed</div>
-                <div className="text-base font-bold text-orange-600 mt-0.5">FIFO, Opt, LRU, Clock</div>
+                <div className="text-base font-bold text-[#C2410C] mt-0.5">FIFO, Opt, LRU, Clock</div>
               </div>
               <div>
                 <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider">Interactive Engines</div>
@@ -707,7 +706,7 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 py-3 px-4 font-medium text-sm border-b-2 transition-all whitespace-nowrap ${
                   isActive
-                    ? "border-orange-600 text-orange-600 font-bold"
+                    ? "border-[#111111] text-[#C2410C] font-bold"
                     : "border-transparent text-[#555555] hover:text-[#111111] hover:border-[#D4D4D8]"
                 }`}
               >
@@ -716,7 +715,7 @@ return (
                 {tab.badge && (
                   <span
                     className={`ml-1.5 px-2 py-0.5 text-xs rounded-full font-mono ${
-                      isActive ? "bg-orange-100 text-orange-700" : "bg-[#F4F4F5] text-[#555555]"
+                      isActive ? "bg-[#F4F4F5] text-[#555555]" : "bg-[#F4F4F5] text-[#555555]"
                     }`}
                   >
                     {tab.badge}
@@ -733,9 +732,9 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-10">
             {/* Topic 1: Demand Paging and Page Faults */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
+                <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] flex items-center justify-center text-[#C2410C] font-bold font-mono">
                   01
                 </div>
                 <div>
@@ -757,9 +756,9 @@ return (
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
-                      <FileCode size={16} className="text-orange-600" />
+                      <FileCode size={16} className="text-[#C2410C]" />
                       Memory Backing Types
                     </h3>
                     <ul className="text-xs sm:text-sm space-y-1.5 text-[#555555] list-disc list-inside">
@@ -770,7 +769,7 @@ return (
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]">
                     <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
                       <Zap size={16} className="text-[#111111]" />
                       Demand Paging vs Complete Loading
@@ -787,29 +786,29 @@ return (
                 <h3 className="text-lg font-bold text-[#111111] mt-6">
                   The Complete 4-Step Page Fault Lifecycle
                 </h3>
-                <div className="p-5 rounded-2xl bg-[#1e1e24] text-neutral-200 font-mono text-xs sm:text-sm space-y-3 border border-[#111111]">
+                <div className="p-5 rounded-xl bg-[#1e1e24] text-neutral-200 font-mono text-xs sm:text-sm space-y-3 border border-[#111111]">
                   <div className="flex items-start gap-3">
-                    <span className="text-orange-400 font-bold shrink-0">1. CPU Access:</span>
+                    <span className="text-[#C2410C] font-bold shrink-0">1. CPU Access:</span>
                     <span>Instruction accesses virtual address <code className="text-amber-300">0x7ffec000</code>. Hardware MMU checks PTE. Present bit = 0.</span>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-orange-400 font-bold shrink-0">2. Trap to Kernel:</span>
+                    <span className="text-[#C2410C] font-bold shrink-0">2. Trap to Kernel:</span>
                     <span>CPU freezes user execution, pushes PC and flags to kernel stack, and triggers Page Fault Exception (<code className="text-amber-300">#PF, vector 14</code>). Faulting VA saved in CR2 register.</span>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-orange-400 font-bold shrink-0">3. Kernel Resolution:</span>
+                    <span className="text-[#C2410C] font-bold shrink-0">3. Kernel Resolution:</span>
                     <span>Linux <code className="text-amber-300">do_page_fault()</code> checks VMAs:
                       <br />• If VA is outside any VMA or permissions violated → send <code className="text-rose-400">SIGSEGV</code>.
                       <br />• If valid: allocate physical frame from buddy allocator; zero-fill (anon) or issue disk I/O (file/swap); write PFN into PTE; set Present=1.
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-orange-400 font-bold shrink-0">4. Instruction Retry:</span>
+                    <span className="text-[#C2410C] font-bold shrink-0">4. Instruction Retry:</span>
                     <span>Kernel executes <code className="text-amber-300">iret</code>. Hardware retries the identical instruction that faulted. Address translation completes successfully in 1-2 clock cycles via TLB!</span>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 mt-4">
+                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 mt-4">
                   <h4 className="text-sm font-bold text-amber-900 flex items-center gap-2 mb-1">
                     <AlertTriangle size={15} className="text-amber-600" />
                     Minor vs Major Page Faults (Performance Distinction)
@@ -824,9 +823,9 @@ return (
             </section>
 
             {/* Topic 2: Locality, Working Sets and Thrashing */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
+                <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] flex items-center justify-center text-[#C2410C] font-bold font-mono">
                   02
                 </div>
                 <div>
@@ -866,7 +865,7 @@ return (
                   Introduced by Peter Denning, the <strong>Working Set</strong> <code className="font-mono text-xs">W(t, Δ)</code> is the collection
                   of distinct virtual pages referenced by a process over a sliding time window of length <code className="font-mono text-xs">Δ</code>.
                 </p>
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm font-mono text-[#111111]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs sm:text-sm font-mono text-[#111111]">
                   Total Memory Demand = Σ |W_i(t, Δ)| for all active processes i
                 </div>
 
@@ -877,7 +876,7 @@ return (
                   <strong>Thrashing</strong> occurs when total working set demand exceeds available physical memory frames:
                   <code className="font-mono text-xs">Σ |W_i| &gt; Total RAM</code>.
                 </p>
-                <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200">
                   <h4 className="text-sm font-bold text-rose-900 flex items-center gap-2 mb-2">
                     <AlertOctagon size={16} className="text-rose-600" />
                     Thrashing Symptoms & Death Spiral:
@@ -893,9 +892,9 @@ return (
             </section>
 
             {/* Topic 3: Page-Replacement Algorithms */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
+                <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] flex items-center justify-center text-[#C2410C] font-bold font-mono">
                   03
                 </div>
                 <div>
@@ -954,7 +953,7 @@ return (
                   </table>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200">
                   <h4 className="text-sm font-bold text-amber-900 flex items-center gap-2 mb-1">
                     <Sparkles size={16} className="text-amber-600" />
                     Belady's Anomaly Explained
@@ -971,9 +970,9 @@ return (
             </section>
 
             {/* Topic 4: Copy-On-Write and Memory Backing */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
+                <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] flex items-center justify-center text-[#C2410C] font-bold font-mono">
                   04
                 </div>
                 <div>
@@ -992,9 +991,9 @@ return (
                   a child process by duplicating the parent's page tables while pointing both tables to the <strong>identical physical frames</strong>.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] my-4">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] my-4">
                   <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2 mb-2">
-                    <Split size={16} className="text-orange-600" />
+                    <Split size={16} className="text-[#C2410C]" />
                     How Copy-On-Write (COW) Works
                   </h3>
                   <div className="space-y-2 text-xs sm:text-sm text-[#555555]">
@@ -1012,7 +1011,7 @@ return (
                   Linux maintains dual LRU lists for memory reclamation:
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA]/60 border border-[#E5E5E5]">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA]/60 border border-[#E5E5E5]">
                     <div className="font-bold text-sm text-[#111111]">File-Backed Memory Reclamation</div>
                     <p className="text-xs text-[#111111] mt-1">
                       <strong>Clean Pages:</strong> Simply dropped from RAM (unmapped). If needed later, they are read back from the filesystem.
@@ -1020,7 +1019,7 @@ return (
                       <strong>Dirty Pages:</strong> Must be written to disk storage by background flusher threads (<code className="font-mono text-xs">pdflush</code>) before frames can be reused.
                     </p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+                  <div className="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
                     <div className="font-bold text-sm text-amber-900">Anonymous Memory & Swap</div>
                     <p className="text-xs text-amber-800 mt-1">
                       Anonymous pages (heap/stack) have no file on disk. To reclaim an anonymous frame, the kernel must write its 4KB contents into a <strong>swap partition or swap file</strong>. If swap is disabled, anonymous memory cannot be reclaimed until the process terminates!
@@ -1031,9 +1030,9 @@ return (
             </section>
 
             {/* Topic 5: Linux Memory Pressure & Measurement */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
+                <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] flex items-center justify-center text-[#C2410C] font-bold font-mono">
                   05
                 </div>
                 <div>
@@ -1053,8 +1052,8 @@ return (
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 font-mono text-xs">
-                  <div className="p-4 rounded-2xl bg-[#1e1e24] text-neutral-200 border border-[#111111]">
-                    <div className="text-orange-400 font-bold mb-2">Essential Linux Inspection Commands</div>
+                  <div className="p-4 rounded-xl bg-[#1e1e24] text-neutral-200 border border-[#111111]">
+                    <div className="text-[#C2410C] font-bold mb-2">Essential Linux Inspection Commands</div>
                     <div className="space-y-1.5">
                       <div><span className="text-emerald-400">$</span> vmstat 1 5 <span className="text-neutral-400"># si/so swap rates, bi/bo, wa</span></div>
                       <div><span className="text-emerald-400">$</span> /usr/bin/time -v ./app <span className="text-neutral-400"># Minor/major faults</span></div>
@@ -1063,7 +1062,7 @@ return (
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-sans">
+                  <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-sans">
                     <div className="font-bold text-sm text-[#111111] mb-2">Linux Overcommit Policies</div>
                     <ul className="text-xs space-y-1 text-[#555555]">
                       <li><code className="font-mono font-bold">vm.overcommit_memory = 0</code>: Heuristic overcommit (default). Rejects obvious over-allocations.</li>
@@ -1073,7 +1072,7 @@ return (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200">
                   <h4 className="text-sm font-bold text-rose-900 flex items-center gap-2 mb-1">
                     <ShieldCheck size={16} className="text-rose-600" />
                     How the Linux OOM Killer Selects Victims
@@ -1087,10 +1086,10 @@ return (
             </section>
 
             {/* Topic 6: Practical Simulator Lab Code */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex items-center justify-between gap-4 mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold font-mono">
+                  <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] flex items-center justify-center text-[#C2410C] font-bold font-mono">
                     06
                   </div>
                   <div>
@@ -1235,7 +1234,7 @@ if __name__ == "__main__":
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#1e1e24] text-neutral-200 font-mono text-xs overflow-x-auto border border-[#111111]">
+              <div className="p-4 rounded-xl bg-[#1e1e24] text-neutral-200 font-mono text-xs overflow-x-auto border border-[#111111]">
                 <pre>{`from collections import deque
 
 def simulate_fifo(refs, capacity):
@@ -1326,11 +1325,11 @@ def simulate_clock(refs, capacity):
         {activeTab === "interactive-lab" && (
           <div className="space-y-10">
             {/* Interactive Engine 1: Live Step-by-Step Replacement Engine */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-bold text-[#111111] flex items-center gap-2">
-                    <Sliders className="text-orange-600" size={24} />
+                    <Sliders className="text-[#C2410C]" size={24} />
                     Live Page-Replacement Stepper & Comparator
                   </h2>
                   <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1">
@@ -1349,7 +1348,7 @@ def simulate_clock(refs, capacity):
                   </button>
                   <button
                     onClick={() => setIsPlaying(!isPlaying)}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-orange-600 text-white font-mono text-xs font-bold hover:bg-orange-700 transition-colors shadow-xs"
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111111] text-white font-mono text-xs font-bold hover:bg-[#27272A] transition-colors"
                   >
                     {isPlaying ? <Pause size={14} /> : <Play size={14} />}
                     <span>{isPlaying ? "Pause" : "Play Trace"}</span>
@@ -1388,7 +1387,7 @@ def simulate_clock(refs, capacity):
                       setStepIndex(0);
                       setIsPlaying(false);
                     }}
-                    className="w-full px-3 py-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs sm:text-sm font-medium text-[#111111] focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs sm:text-sm font-medium text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/15"
                   >
                     {Object.entries(PRESET_WORKLOADS).map(([key, val]) => (
                       <option key={key} value={key}>
@@ -1421,7 +1420,7 @@ def simulate_clock(refs, capacity):
                         }}
                         className={`py-1.5 text-xs font-mono font-bold rounded-lg transition-all ${
                           currentAlgo === algo.id
-                            ? "bg-white text-orange-600 shadow-2xs"
+                            ? "bg-white text-[#C2410C] shadow-2xs"
                             : "text-[#555555] hover:text-[#111111]"
                         }`}
                       >
@@ -1450,7 +1449,7 @@ def simulate_clock(refs, capacity):
                         setStepIndex(0);
                         setIsPlaying(false);
                       }}
-                      className="w-full accent-orange-600 cursor-pointer"
+                      className="w-full accent-[#111111] cursor-pointer"
                     />
                     <span className="font-mono font-bold text-sm text-[#111111] shrink-0 w-6 text-center">
                       {frameCapacity}
@@ -1467,7 +1466,7 @@ def simulate_clock(refs, capacity):
                 <div className="text-xs font-mono text-[#6B6B6B] uppercase tracking-wider mb-2 flex items-center justify-between">
                   <span>Reference Stream Timeline (Step {stepIndex + 1} of {activeRefs.length})</span>
                   <span className="font-semibold text-[#111111]">
-                    Target Page: <strong className="text-orange-600 font-mono text-sm">P{activeRefs[stepIndex]}</strong>
+                    Target Page: <strong className="text-[#C2410C] font-mono text-sm">P{activeRefs[stepIndex]}</strong>
                   </span>
                 </div>
                 <div className="flex gap-1.5 overflow-x-auto pb-2">
@@ -1483,7 +1482,7 @@ def simulate_clock(refs, capacity):
                         }}
                         className={`flex flex-col items-center justify-center min-w-[38px] h-14 rounded-xl border transition-all font-mono ${
                           isCurrent
-                            ? "bg-orange-600 text-white border-orange-600 ring-2 ring-orange-300 scale-105 shadow-sm"
+                            ? "bg-[#111111] text-white border-[#111111] ring-2 ring-[#111111]/15 scale-105"
                             : isPast
                             ? "bg-[#F4F4F5] text-[#555555] border-[#E5E5E5]"
                             : "bg-white text-neutral-400 border-dashed border-[#D4D4D8] hover:border-[#6B6B6B]"
@@ -1498,7 +1497,7 @@ def simulate_clock(refs, capacity):
               </div>
 
               {/* Frame State Visualization Grid */}
-              <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
+              <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] mb-6">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono font-bold text-[#555555] uppercase">
@@ -1537,14 +1536,14 @@ def simulate_clock(refs, capacity):
                         key={fIdx}
                         className={`relative p-4 rounded-xl border flex flex-col justify-between items-center transition-all ${
                           isTargetResident
-                            ? "bg-orange-50 border-orange-400 ring-2 ring-orange-200 shadow-xs"
+                            ? "bg-[#F4F4F5] border-[#E5E5E5] ring-2 ring-[#111111]/15"
                             : resident !== null && resident !== undefined
                             ? "bg-white border-[#E5E5E5]"
                             : "bg-[#F4F4F5]/60 border-dashed border-[#D4D4D8]"
                         }`}
                       >
                         {isClockHand && (
-                          <div className="absolute -top-2.5 px-2 py-0.5 rounded-full bg-[#262626] text-white text-[10px] font-mono font-bold shadow-xs">
+                          <div className="absolute -top-2.5 px-2 py-0.5 rounded-full bg-[#262626] text-white text-[10px] font-mono font-bold">
                             Hand ⏱
                           </div>
                         )}
@@ -1586,7 +1585,7 @@ def simulate_clock(refs, capacity):
               {/* Side-by-Side Algorithm Comparison Summary Table */}
               <div>
                 <h3 className="text-sm font-bold text-[#111111] mb-3 flex items-center gap-2">
-                  <BarChart2 size={16} className="text-orange-600" />
+                  <BarChart2 size={16} className="text-[#C2410C]" />
                   Comparative Benchmark Across Entire Reference Stream (Capacity: {frameCapacity})
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -1607,14 +1606,14 @@ def simulate_clock(refs, capacity):
                           setStepIndex(0);
                           setIsPlaying(false);
                         }}
-                        className={`p-4 rounded-2xl border transition-all cursor-pointer ${
+                        className={`p-4 rounded-xl border transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-white border-orange-400 ring-2 ring-orange-200 shadow-xs"
+                            ? "bg-white border-[#E5E5E5] ring-2 ring-[#111111]/15"
                             : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]/70"
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs font-mono font-bold mb-1">
-                          <span className={isSelected ? "text-orange-600" : "text-[#111111]"}>
+                          <span className={isSelected ? "text-[#C2410C]" : "text-[#111111]"}>
                             {item.name}
                           </span>
                           <span className="text-[10px] text-[#6B6B6B] bg-[#E5E5E5]/60 px-1.5 py-0.5 rounded">
@@ -1636,9 +1635,9 @@ def simulate_clock(refs, capacity):
             </section>
 
             {/* Interactive Engine 2: Working Set & Thrashing Cliff Visualizer */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#E5E5E5]">
-                <Activity className="text-orange-600" size={24} />
+                <Activity className="text-[#C2410C]" size={24} />
                 <div>
                   <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Working Set & The Thrashing Cliff Visualizer
@@ -1655,7 +1654,7 @@ def simulate_clock(refs, capacity):
                   <div>
                     <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                       <span>Process Working Set Size (W):</span>
-                      <span className="text-orange-600">{workingSetPages} Unique Pages</span>
+                      <span className="text-[#C2410C]">{workingSetPages} Unique Pages</span>
                     </div>
                     <input
                       type="range"
@@ -1663,7 +1662,7 @@ def simulate_clock(refs, capacity):
                       max={8}
                       value={workingSetPages}
                       onChange={(e) => setWorkingSetPages(parseInt(e.target.value, 10))}
-                      className="w-full accent-orange-600 cursor-pointer"
+                      className="w-full accent-[#111111] cursor-pointer"
                     />
                     <div className="text-[11px] text-[#6B6B6B] mt-1">
                       Pages iterated sequentially in a tight loop: P1 → P2 → ... → P{workingSetPages}.
@@ -1709,7 +1708,7 @@ def simulate_clock(refs, capacity):
 
                 {/* Real-time Status Card */}
                 <div
-                  className={`p-6 rounded-2xl border flex flex-col justify-between transition-all ${
+                  className={`p-6 rounded-xl border flex flex-col justify-between transition-all ${
                     thrashingMetrics.isThrashing
                       ? "bg-rose-50/70 border-rose-300 ring-2 ring-rose-200"
                       : "bg-emerald-50/70 border-emerald-300"
@@ -1765,9 +1764,9 @@ def simulate_clock(refs, capacity):
             </section>
 
             {/* Interactive Engine 3: Linux Memory Pressure Pipeline */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#E5E5E5]">
-                <Gauge className="text-orange-600" size={24} />
+                <Gauge className="text-[#C2410C]" size={24} />
                 <div>
                   <h2 className="text-xl sm:text-2xl font-bold text-[#111111]">
                     Linux Memory Pressure & Reclamation Pipeline
@@ -1782,7 +1781,7 @@ def simulate_clock(refs, capacity):
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold text-[#555555] mb-2">
                     <span>Memory Pressure Level:</span>
-                    <span className="text-orange-600">{pressureLevel}% Pressure</span>
+                    <span className="text-[#C2410C]">{pressureLevel}% Pressure</span>
                   </div>
                   <input
                     type="range"
@@ -1790,7 +1789,7 @@ def simulate_clock(refs, capacity):
                     max={98}
                     value={pressureLevel}
                     onChange={(e) => setPressureLevel(parseInt(e.target.value, 10))}
-                    className="w-full accent-orange-600 cursor-pointer"
+                    className="w-full accent-[#111111] cursor-pointer"
                   />
                   <div className="flex justify-between text-[11px] font-mono text-neutral-400 mt-1">
                     <span>0% (Abundant Free Memory)</span>
@@ -1800,15 +1799,15 @@ def simulate_clock(refs, capacity):
                   </div>
                 </div>
 
-                <div className={`p-6 rounded-2xl border ${memoryPressureState.badgeColor}`}>
+                <div className={`p-6 rounded-xl border ${memoryPressureState.badgeColor}`}>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span className="text-sm font-bold font-mono">
                       {memoryPressureState.zone}
                     </span>
-                    <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white/80 border">
+                    <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white border">
                       Watermark: {memoryPressureState.watermark}
                     </span>
-                    <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white/80 border">
+                    <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white border">
                       PSI: {memoryPressureState.psiStatus}
                     </span>
                   </div>
@@ -1836,10 +1835,10 @@ def simulate_clock(refs, capacity):
             </section>
 
             {/* Interactive Engine 4: Terminal Simulation Sandbox */}
-            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+            <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
               <div className="flex items-center justify-between gap-4 mb-4 pb-4 border-b border-[#E5E5E5]">
                 <div className="flex items-center gap-2">
-                  <Terminal className="text-orange-600" size={22} />
+                  <Terminal className="text-[#C2410C]" size={22} />
                   <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                     Linux Demand Paging Terminal Sandbox
                   </h2>
@@ -1860,7 +1859,7 @@ def simulate_clock(refs, capacity):
                     onClick={() => setTerminalCommand(cmd)}
                     className={`px-3 py-1.5 rounded-xl font-mono text-xs transition-colors ${
                       terminalCommand === cmd
-                        ? "bg-[#111111] text-orange-400 font-bold"
+                        ? "bg-[#111111] text-[#C2410C] font-bold"
                         : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                     }`}
                   >
@@ -1869,7 +1868,7 @@ def simulate_clock(refs, capacity):
                 ))}
               </div>
 
-              <div className="rounded-2xl bg-[#1e1e24] text-neutral-200 p-5 font-mono text-xs sm:text-sm overflow-x-auto border border-[#111111] shadow-inner">
+              <div className="rounded-xl bg-[#1e1e24] text-neutral-200 p-5 font-mono text-xs sm:text-sm overflow-x-auto border border-[#111111]">
                 <div className="flex items-center gap-2 text-neutral-400 pb-3 mb-3 border-b border-[#111111]">
                   <div className="w-2.5 h-2.5 rounded-full bg-rose-500" />
                   <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
@@ -1887,7 +1886,7 @@ def simulate_clock(refs, capacity):
         {/* TAB 3: MASTERY CHECKLIST                                              */}
         {/* ===================================================================== */}
         {activeTab === "checklist" && (
-          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
               <div>
                 <h2 className="text-2xl font-bold text-[#111111] flex items-center gap-2">
@@ -1964,7 +1963,7 @@ def simulate_clock(refs, capacity):
                   <div
                     key={item.id}
                     onClick={() => toggleChecklistItem(item.id)}
-                    className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
+                    className={`p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3.5 ${
                       isChecked
                         ? "bg-emerald-50/60 border-emerald-300 ring-1 ring-emerald-200"
                         : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
@@ -1992,11 +1991,11 @@ def simulate_clock(refs, capacity):
         {/* TAB 4: ASSESSMENT QUIZ                                                */}
         {/* ===================================================================== */}
         {activeTab === "quiz" && (
-          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs">
+          <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
               <div>
                 <h2 className="text-2xl font-bold text-[#111111] flex items-center gap-2">
-                  <HelpCircle className="text-orange-600" size={24} />
+                  <HelpCircle className="text-[#C2410C]" size={24} />
                   Module 11 Assessment: Demand Paging & Algorithms
                 </h2>
                 <p className="text-sm text-[#6B6B6B] mt-1">
@@ -2034,7 +2033,7 @@ def simulate_clock(refs, capacity):
                 <button
                   onClick={() => setShowQuizResults(true)}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className="px-4 py-2 rounded-xl bg-orange-600 text-white font-mono text-xs font-bold hover:bg-orange-700 disabled:opacity-40 transition-colors shadow-xs"
+                  className="px-4 py-2 rounded-xl bg-[#111111] text-white font-mono text-xs font-bold hover:bg-[#27272A] disabled:opacity-40 transition-colors"
                 >
                   Submit & Check Answers ({Object.keys(quizAnswers).length}/{quizQuestions.length})
                 </button>
@@ -2050,7 +2049,7 @@ def simulate_clock(refs, capacity):
                 return (
                   <div
                     key={q.id}
-                    className={`p-5 rounded-2xl border transition-all ${
+                    className={`p-5 rounded-xl border transition-all ${
                       isSubmitted
                         ? isCorrect
                           ? "bg-emerald-50/50 border-emerald-200"
@@ -2088,7 +2087,7 @@ def simulate_clock(refs, capacity):
                             optionStyle = "bg-white/60 border-[#E5E5E5] text-[#6B6B6B] opacity-60";
                           }
                         } else if (isChosen) {
-                          optionStyle = "bg-orange-50 border-orange-500 ring-2 ring-orange-200 text-orange-900 font-medium";
+                          optionStyle = "bg-[#F4F4F5] border-[#111111] ring-2 ring-[#111111]/15 text-[#111111] font-medium";
                         }
 
                         return (
@@ -2123,7 +2122,7 @@ def simulate_clock(refs, capacity):
         <div className="module-footer-nav mt-12 pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/virtual-memory")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 10 (Virtual Memory & Paging)</span>
@@ -2131,7 +2130,7 @@ def simulate_clock(refs, capacity):
 
           <button
             onClick={() => navigate("/learning/os/filesystems")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors"
           >
             <span>Next: Module 12 (File Systems & I/O)</span>
             <ArrowRight size={16} />

@@ -46,9 +46,9 @@ export default function MachineLearningClusteringSections() {
   return (
     <div className="space-y-10">
       {/* SECTION 1: INTRODUCTION TO UNSUPERVISED LEARNING */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 01
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -99,19 +99,19 @@ export default function MachineLearningClusteringSections() {
 
         {/* Four Branches of Unsupervised Learning */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 text-xs">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
-            <span className="font-bold font-mono text-orange-600 block">1. Clustering</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
+            <span className="font-bold font-mono text-[#C2410C] block">1. Clustering</span>
             <p className="text-[#555555]">Partitions observations into cohesive, separated cohorts (K-Means, DBSCAN, GMM).</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
             <span className="font-bold font-mono text-[#111111] block">2. Dimensionality Reduction</span>
             <p className="text-[#555555]">Compresses feature dimensions while preserving variance (PCA, t-SNE, UMAP).</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
             <span className="font-bold font-mono text-amber-600 block">3. Anomaly Detection</span>
             <p className="text-[#555555]">Flags low-density outliers and extreme irregularities (Isolation Forest, LOF).</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
             <span className="font-bold font-mono text-emerald-600 block">4. Association Rules</span>
             <p className="text-[#555555]">Discovers frequent itemset co-occurrences in transactions (Apriori, FP-Growth).</p>
           </div>
@@ -119,9 +119,9 @@ export default function MachineLearningClusteringSections() {
       </section>
 
       {/* SECTION 2 & 3: OBJECTIVES & DISTANCE METRICS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 02 &ndash; 03
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -136,9 +136,9 @@ export default function MachineLearningClusteringSections() {
         </p>
 
         {/* Inertia Mathematical Card */}
-        <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs sm:text-sm text-[#111111] space-y-1">
+        <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-xs sm:text-sm text-[#111111] space-y-1">
           <span className="text-[#6B6B6B] block">// Within-Cluster Sum of Squares (Inertia Objective):</span>
-          <div className="text-base sm:text-lg font-black text-orange-700">
+          <div className="text-base sm:text-lg font-black text-[#C2410C]">
             J = &Sigma;<sub>j=1</sub><sup>K</sup> &Sigma;<sub>x<sub>i</sub> &isin; C<sub>j</sub></sub> || x<sub>i</sub> &minus; &mu;<sub>j</sub> ||<sup>2</sup>
           </div>
           <p className="font-sans text-xs text-[#555555] pt-1">
@@ -148,38 +148,38 @@ export default function MachineLearningClusteringSections() {
 
         {/* Distance Metrics Comparison */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-[#111111] text-sm font-mono">Euclidean Distance</h4>
-            <div className="text-xs font-mono text-orange-600">d(x, z) = &radic;(&Sigma; (x<sub>i</sub> &minus; z<sub>i</sub>)<sup>2</sup>)</div>
+            <div className="text-xs font-mono text-[#C2410C]">d(x, z) = &radic;(&Sigma; (x<sub>i</sub> &minus; z<sub>i</sub>)<sup>2</sup>)</div>
             <p className="text-xs text-[#555555] leading-relaxed">
               Straight-line geometric distance. Standard for K-Means and Ward linkage. Assumes isotropic (spherical) feature spaces.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-[#111111] text-sm font-mono">Manhattan Distance</h4>
-            <div className="text-xs font-mono text-orange-600">d(x, z) = &Sigma; |x<sub>i</sub> &minus; z<sub>i</sub>|</div>
+            <div className="text-xs font-mono text-[#C2410C]">d(x, z) = &Sigma; |x<sub>i</sub> &minus; z<sub>i</sub>|</div>
             <p className="text-xs text-[#555555] leading-relaxed">
               L1 city-block distance. Highly robust to extreme outliers along individual coordinate axes.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
             <h4 className="font-bold text-[#111111] text-sm font-mono">Cosine Distance</h4>
-            <div className="text-xs font-mono text-orange-600">1 &minus; (x &bull; z) / (||x|| ||z||)</div>
+            <div className="text-xs font-mono text-[#C2410C]">1 &minus; (x &bull; z) / (||x|| ||z||)</div>
             <p className="text-xs text-[#555555] leading-relaxed">
               Measures angular alignment independent of magnitude. Essential for high-dimensional TF-IDF and word embeddings.
             </p>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
           <strong>Mandatory Feature Scaling Alert:</strong> If Annual Income ranges from $20,000 to $500,000 while Age ranges from 18 to 75, Euclidean distance will be 99.99% driven by income differences. You must apply <code className="font-mono bg-amber-100 px-1 rounded">StandardScaler()</code> before clustering!
         </div>
       </section>
 
       {/* SECTION 4 & 5: K-MEANS & K-MEANS++ */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 04 &ndash; 05
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -194,10 +194,10 @@ export default function MachineLearningClusteringSections() {
         </p>
 
         {/* K-Means++ Algorithm Card */}
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
           <div className="flex justify-between items-center">
             <h4 className="font-bold text-[#111111] text-sm sm:text-base flex items-center gap-2">
-              <Zap size={16} className="text-orange-600" />
+              <Zap size={16} className="text-[#C2410C]" />
               Why K-Means++ Initialization is the Production Standard
             </h4>
             <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">
@@ -210,12 +210,12 @@ export default function MachineLearningClusteringSections() {
           <div className="p-3 bg-white rounded-xl border border-[#E5E5E5] font-mono text-xs text-[#111111] space-y-1">
             <div>1. Pick the 1st centroid &mu;<sub>1</sub> uniformly at random from dataset X.</div>
             <div>2. For each point x<sub>i</sub>, compute D(x<sub>i</sub>) = distance to nearest already chosen centroid.</div>
-            <div>3. Sample next centroid with probability: <span className="font-bold text-orange-600">P(x<sub>i</sub>) = D(x<sub>i</sub>)<sup>2</sup> / &Sigma; D(x<sub>j</sub>)<sup>2</sup></span></div>
+            <div>3. Sample next centroid with probability: <span className="font-bold text-[#C2410C]">P(x<sub>i</sub>) = D(x<sub>i</sub>)<sup>2</sup> / &Sigma; D(x<sub>j</sub>)<sup>2</sup></span></div>
             <div>4. Repeat until K centroids are initialized; then commence standard Lloyd iterations.</div>
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
           <div>from sklearn.cluster import KMeans</div>
           <div>from sklearn.preprocessing import StandardScaler</div>
           <br />
@@ -228,9 +228,9 @@ export default function MachineLearningClusteringSections() {
       </section>
 
       {/* SECTION 6, 7, 8: ELBOW METHOD & SILHOUETTE SCORE */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 06 &ndash; 08
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -246,9 +246,9 @@ export default function MachineLearningClusteringSections() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
           {/* Elbow Method */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <h4 className="font-bold text-[#111111] text-sm flex items-center gap-2">
-              <TrendingUp size={16} className="text-orange-600" />
+              <TrendingUp size={16} className="text-[#C2410C]" />
               The Elbow Method (Point of Diminishing Returns)
             </h4>
             <p className="text-xs text-[#555555] leading-relaxed">
@@ -263,7 +263,7 @@ export default function MachineLearningClusteringSections() {
           </div>
 
           {/* Silhouette Score */}
-          <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+          <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
             <h4 className="font-bold text-[#111111] text-sm flex items-center gap-2">
               <PieChart size={16} className="text-[#111111]" />
               Silhouette Analysis: s(i) &isin; [-1, +1]
@@ -285,9 +285,9 @@ export default function MachineLearningClusteringSections() {
       </section>
 
       {/* SECTION 9, 10, 11: AGGLOMERATIVE HIERARCHICAL & DENDROGRAMS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 09 &ndash; 11
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -337,7 +337,7 @@ export default function MachineLearningClusteringSections() {
         </div>
 
         {/* SciPy Dendrogram Snippet */}
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
           <div className="text-neutral-400">// Visualizing Cluster Merges via SciPy Dendrogram:</div>
           <div>from scipy.cluster.hierarchy import linkage, dendrogram</div>
           <div>import matplotlib.pyplot as plt</div>
@@ -351,9 +351,9 @@ export default function MachineLearningClusteringSections() {
       </section>
 
       {/* SECTION 12 & 13: DBSCAN & OPTICS */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 12 &ndash; 13
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -369,7 +369,7 @@ export default function MachineLearningClusteringSections() {
 
         {/* 3 Point Classifications */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-          <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+          <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
             <span className="text-xs font-mono font-bold text-emerald-700 uppercase block">1. Core Point</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Contains at least <code className="font-mono bg-white px-1 rounded">min_samples</code> within its &epsilon;-radius:
@@ -377,13 +377,13 @@ export default function MachineLearningClusteringSections() {
               <code className="font-mono font-bold text-[#111111]">|N<sub>&epsilon;</sub>(x)| &ge; min_samples</code>
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA]/70 border border-[#E5E5E5] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAFAFA]/70 border border-[#E5E5E5] space-y-2">
             <span className="text-xs font-mono font-bold text-[#111111] uppercase block">2. Border Point</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Contains fewer than <code className="font-mono bg-white px-1 rounded">min_samples</code>, but falls within the &epsilon;-neighborhood of an existing Core point.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2">
+          <div className="p-4 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2">
             <span className="text-xs font-mono font-bold text-rose-700 uppercase block">3. Noise Outlier (-1)</span>
             <p className="text-xs text-[#555555] leading-relaxed">
               Neither a core point nor density-reachable from any core point. Marked with cluster label <code className="font-mono font-bold text-rose-800">-1</code>.
@@ -391,7 +391,7 @@ export default function MachineLearningClusteringSections() {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
           <div>from sklearn.cluster import DBSCAN, OPTICS</div>
           <br />
           <div># DBSCAN: Requires fixed eps radius</div>
@@ -406,9 +406,9 @@ export default function MachineLearningClusteringSections() {
       </section>
 
       {/* SECTION 15 & 16: GAUSSIAN MIXTURE MODELS & EM */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 15 &ndash; 16
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -423,11 +423,11 @@ export default function MachineLearningClusteringSections() {
         </p>
 
         {/* EM Cycle Breakdown */}
-        <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+        <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
           <h4 className="font-bold text-[#111111] text-sm">The Expectation-Maximization (EM) Optimization Cycle:</h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans">
             <div className="p-3 rounded-xl bg-white border border-[#E5E5E5] space-y-1">
-              <span className="font-mono font-bold text-orange-600 block">E-Step (Expectation)</span>
+              <span className="font-mono font-bold text-[#C2410C] block">E-Step (Expectation)</span>
               <p className="text-[#555555]">
                 Calculates posterior responsibilities &gamma;<sub>ik</sub> = P(z<sub>i</sub> = k | x<sub>i</sub>) using current Gaussian parameters (soft cluster memberships).
               </p>
@@ -442,7 +442,7 @@ export default function MachineLearningClusteringSections() {
         </div>
 
         {/* AIC/BIC Model Selection */}
-        <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
+        <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
           <span className="font-bold font-mono text-[#111111] uppercase block">Model Selection: AIC &amp; BIC</span>
           <p className="leading-relaxed">
             Unlike K-Means (which lacks likelihood metrics), GMM computes exact log-likelihoods penalized by parameter complexity:
@@ -456,9 +456,9 @@ export default function MachineLearningClusteringSections() {
       </section>
 
       {/* SECTION 20 & 21: ENTERPRISE RFM CUSTOMER SEGMENTATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 20 &ndash; 21
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -473,17 +473,17 @@ export default function MachineLearningClusteringSections() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
-            <span className="text-xs font-mono font-bold text-orange-600 uppercase">Recency (R)</span>
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+            <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Recency (R)</span>
             <h4 className="text-sm font-bold text-[#111111]">Days Since Last Order</h4>
             <p className="text-xs text-[#555555]">Low values indicate active, engaged customers; high values flag churn risk.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
             <span className="text-xs font-mono font-bold text-[#111111] uppercase">Frequency (F)</span>
             <h4 className="text-sm font-bold text-[#111111]">Total Purchase Count</h4>
             <p className="text-xs text-[#555555]">High values represent loyal, habitual consumers; low values represent single-shot shoppers.</p>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
             <span className="text-xs font-mono font-bold text-emerald-600 uppercase">Monetary Value (M)</span>
             <h4 className="text-sm font-bold text-[#111111]">Total Lifetime Spend</h4>
             <p className="text-xs text-[#555555]">Identifies high-margin VIP enterprise accounts vs price-sensitive discount hunters.</p>
@@ -491,7 +491,7 @@ export default function MachineLearningClusteringSections() {
         </div>
 
         {/* Production Pipeline Code */}
-        <div className="p-5 rounded-2xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
+        <div className="p-5 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs space-y-2 overflow-x-auto">
           <div className="text-neutral-400">// End-to-End RFM Segmentation &amp; Profiling Pipeline:</div>
           <div>import pandas as pd, joblib</div>
           <div>from sklearn.pipeline import Pipeline</div>
@@ -511,9 +511,9 @@ export default function MachineLearningClusteringSections() {
       </section>
 
       {/* SECTION 26: INTERVIEW PREPARATION */}
-      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 shadow-xs space-y-6">
+      <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 font-mono">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] font-mono">
             SECTION 26
           </span>
           <span className="text-xs font-mono uppercase tracking-wider text-[#6B6B6B]">
@@ -550,9 +550,9 @@ export default function MachineLearningClusteringSections() {
               a: "No! Standard implementations in Scikit-learn (AgglomerativeClustering, DBSCAN, OPTICS, SpectralClustering) are transductive: they only cluster the dataset provided at fit time and do not implement predict(). To assign new incoming samples, one must train an auxiliary nearest-neighbor classifier or use inductive models like K-Means and GMM.",
             },
           ].map((item, idx) => (
-            <div key={idx} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+            <div key={idx} className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
               <h4 className="text-sm font-bold text-[#111111] flex items-start gap-2">
-                <span className="text-orange-600 font-mono font-bold shrink-0">Q{idx + 1}.</span>
+                <span className="text-[#C2410C] font-mono font-bold shrink-0">Q{idx + 1}.</span>
                 <span>{item.q}</span>
               </h4>
               <p className="text-xs sm:text-sm text-[#555555] pl-6 leading-relaxed">

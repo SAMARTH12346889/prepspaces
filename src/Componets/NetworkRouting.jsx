@@ -565,7 +565,7 @@ export default function NetworkRouting() {
     return <ModuleErrorState track="networks" currentModuleId="routing" error={error} onRetry={reload} />;
   }
 return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-orange-200">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#F4F4F5]">
 
       {/* Main Container */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
@@ -591,7 +591,7 @@ return (
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/80 border border-orange-200/60 text-[#C2410C] text-xs font-bold uppercase tracking-wider mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] border border-[#E5E5E5] text-[#C2410C] text-xs font-bold uppercase tracking-wider mb-2">
                 <Compass size={14} />
                 <span>Layer 3 Core Engineering</span>
               </div>
@@ -633,11 +633,11 @@ return (
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-[#111111] text-white shadow-sm"
+                    ? "bg-[#111111] text-white"
                     : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5] hover:border-[#6B6B6B]"
                 }`}
               >
-                <Icon size={16} className={isActive ? "text-orange-400" : "text-[#6B6B6B]"} />
+                <Icon size={16} className={isActive ? "text-[#C2410C]" : "text-[#6B6B6B]"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -651,7 +651,7 @@ return (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Sidebar Sticky Navigation */}
             <div className="lg:col-span-1">
-              <div className="relative lg:sticky lg:top-6 p-4 bg-white rounded-2xl border border-[#E5E5E5] shadow-sm">
+              <div className="relative lg:sticky lg:top-6 p-4 bg-white rounded-xl border border-[#E5E5E5]">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3 px-2">
                   Module 7 Sections
                 </h3>
@@ -673,7 +673,7 @@ return (
                       onClick={() => setActiveSection(item.id)}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-medium transition cursor-pointer flex items-center justify-between ${
                         activeSection === item.id
-                          ? "bg-orange-50 text-[#C2410C] font-bold border border-orange-200"
+                          ? "bg-[#F4F4F5] text-[#C2410C] font-bold border border-[#E5E5E5]"
                           : "text-[#555555] hover:bg-[#FAFAFA]"
                       }`}
                     >
@@ -696,7 +696,7 @@ return (
             <div className="lg:col-span-3 space-y-8">
               {/* SECTION 7.1 */}
               {activeSection === "7.1" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 7.1</span>
                     <span>&bull;</span>
@@ -747,7 +747,7 @@ return (
                     </table>
                   </div>
 
-                  <div className="p-4 bg-orange-50/60 rounded-2xl border border-orange-200 text-xs text-[#555555] space-y-2">
+                  <div className="p-4 bg-[#F4F4F5] rounded-xl border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
                     <h4 className="font-bold text-[#111111] flex items-center gap-1.5">
                       <Zap size={16} className="text-[#C2410C]" />
                       The 5-Step Routing Forwarding Engine
@@ -765,7 +765,7 @@ return (
 
               {/* SECTION 7.2 */}
               {activeSection === "7.2" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 7.2</span>
                     <span>&bull;</span>
@@ -778,7 +778,7 @@ return (
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                       <div className="text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-1">Control Plane</div>
                       <h4 className="text-sm font-bold text-[#111111] mb-2">Routing Information Base (RIB)</h4>
                       <p className="text-xs text-[#555555] leading-relaxed">
@@ -786,7 +786,7 @@ return (
                       </p>
                     </div>
 
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                       <div className="text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-1">Data / Forwarding Plane</div>
                       <h4 className="text-sm font-bold text-[#111111] mb-2">Forwarding Information Base (FIB)</h4>
                       <p className="text-xs text-[#555555] leading-relaxed">
@@ -794,7 +794,7 @@ return (
                       </p>
                     </div>
 
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                       <div className="text-xs font-bold text-[#C2410C] uppercase tracking-wider mb-1">Layer 2 Glue</div>
                       <h4 className="text-sm font-bold text-[#111111] mb-2">Adjacency Table (ARP / NDP)</h4>
                       <p className="text-xs text-[#555555] leading-relaxed">
@@ -803,10 +803,10 @@ return (
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs">
+                  <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs">
                     <div className="text-neutral-400 mb-2 flex items-center justify-between border-b border-[#111111] pb-2">
                       <span>Cisco IOS XE: show ip route (Annotated RIB Output)</span>
-                      <span className="text-[10px] text-orange-400">Codes: C - connected, S - static, O - OSPF, B - BGP</span>
+                      <span className="text-[10px] text-[#C2410C]">Codes: C - connected, S - static, O - OSPF, B - BGP</span>
                     </div>
                     <pre className="overflow-x-auto text-[11px] leading-relaxed text-neutral-200">
 {`Gateway of last resort is 10.0.12.2 to network 0.0.0.0
@@ -827,7 +827,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
 
               {/* SECTION 7.3 */}
               {activeSection === "7.3" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 7.3</span>
                     <span>&bull;</span>
@@ -839,7 +839,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                     Longest-Prefix Matching is the single most vital rule in IP forwarding. When a router receives a packet, it compares the packet's destination IP address against all entries in its FIB. If multiple routing entries match the destination address, the router <strong>strictly selects the matching route with the longest prefix length</strong> (the most specific network mask).
                   </p>
 
-                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-3">
+                  <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-3">
                     <h4 className="text-sm font-bold text-[#111111]">Example: Forwarding to Destination 10.20.30.200</h4>
                     <p className="text-xs text-[#555555]">
                       Suppose a router's forwarding table contains the following four matching entries:
@@ -858,9 +858,9 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                         <span>3. 10.20.30.0/24 &nbsp;&nbsp;(255.255.255.0) &nbsp;&rarr; Length 24</span>
                         <span className="text-[#6B6B6B]">Matches first 24 bits</span>
                       </div>
-                      <div className="p-2.5 rounded-xl bg-orange-50 border border-orange-300 font-bold text-[#C2410C] flex items-center justify-between">
+                      <div className="p-2.5 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] font-bold text-[#C2410C] flex items-center justify-between">
                         <span>4. 10.20.30.128/25 (255.255.255.128) &rarr; Length 25</span>
-                        <span className="text-xs bg-orange-200/80 px-2 py-0.5 rounded-full text-orange-900">WINNER: Most Specific (/25)</span>
+                        <span className="text-xs bg-[#F4F4F5] px-2 py-0.5 rounded-full text-[#111111]">WINNER: Most Specific (/25)</span>
                       </div>
                     </div>
 
@@ -869,7 +869,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                     </p>
                   </div>
 
-                  <div className="p-4 bg-orange-50 rounded-2xl border border-orange-200 text-xs text-[#555555]">
+                  <div className="p-4 bg-[#F4F4F5] rounded-xl border border-[#E5E5E5] text-xs text-[#555555]">
                     <span className="font-bold text-[#111111]">TCAM &amp; Radix Tree Optimization:</span> In software, LPM is evaluated using Radix Tries or Patricia Tries ($O(k)$ where $k=32$ for IPv4). In modern carrier-grade hardware, line cards use <strong>Ternary Content-Addressable Memory (TCAM)</strong>, which evaluates every prefix in the table simultaneously in a single clock cycle ($O(1)$ lookup latency).
                   </div>
                 </div>
@@ -877,7 +877,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
 
               {/* SECTION 7.4 */}
               {activeSection === "7.4" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 7.4</span>
                     <span>&bull;</span>
@@ -890,7 +890,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-bold text-emerald-600 uppercase">Type 1</div>
                       <h4 className="text-sm font-bold text-[#111111]">Connected Routes</h4>
                       <p className="text-xs text-[#555555] leading-relaxed">
@@ -901,7 +901,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                       </div>
                     </div>
 
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-bold text-[#111111] uppercase">Type 2</div>
                       <h4 className="text-sm font-bold text-[#111111]">Static Routes</h4>
                       <p className="text-xs text-[#555555] leading-relaxed">
@@ -912,7 +912,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                       </div>
                     </div>
 
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <div className="text-xs font-bold text-[#C2410C] uppercase">Type 3</div>
                       <h4 className="text-sm font-bold text-[#111111]">Dynamic Routing (IGP / EGP)</h4>
                       <p className="text-xs text-[#555555] leading-relaxed">
@@ -924,7 +924,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2 text-xs text-[#555555]">
+                  <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2 text-xs text-[#555555]">
                     <h4 className="font-bold text-[#111111]">Floating Static Routes:</h4>
                     <p>
                       A static route configured with an Administrative Distance higher than the primary dynamic routing protocol (e.g. AD 120 vs OSPF AD 110). While OSPF is operational, the floating static route remains dormant in the configuration. If OSPF fails or loses its adjacency, the floating static route immediately installs into the FIB, providing automatic backup failover.
@@ -938,7 +938,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
 
               {/* SECTION 7.5 */}
               {activeSection === "7.5" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 7.5</span>
                     <span>&bull;</span>
@@ -951,14 +951,14 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                       <h4 className="text-sm font-bold text-[#111111] mb-1">IPv4 Default Prefix: 0.0.0.0/0</h4>
                       <p className="text-xs text-[#555555] leading-relaxed">
                         Because the prefix length is 0 bits, binary masking <code className="font-mono">IP &amp; 0.0.0.0 = 0.0.0.0</code> always matches every possible 32-bit IPv4 address. Any more specific route (<code className="font-mono">/8</code> through <code className="font-mono">/32</code>) wins under Longest-Prefix Matching.
                       </p>
                     </div>
 
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                       <h4 className="text-sm font-bold text-[#111111] mb-1">IPv6 Default Prefix: ::/0</h4>
                       <p className="text-xs text-[#555555] leading-relaxed">
                         The 128-bit counterpart. Hosts configure <code className="font-mono">::/0</code> automatically through ICMPv6 Router Advertisement (RA) default router lifetime flags, pointing to the link-local address of their upstream gateway (<code className="font-mono">fe80::...</code>).
@@ -966,7 +966,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                     </div>
                   </div>
 
-                  <div className="p-4 bg-amber-50 rounded-2xl border border-amber-200 text-xs text-[#555555] space-y-2">
+                  <div className="p-4 bg-amber-50 rounded-xl border border-amber-200 text-xs text-[#555555] space-y-2">
                     <h4 className="font-bold text-amber-900 flex items-center gap-1.5">
                       <AlertTriangle size={16} className="text-amber-600" />
                       Critical Distinction: Host Default Gateway vs. Router Default Route
@@ -981,7 +981,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
 
               {/* SECTION 7.6 */}
               {activeSection === "7.6" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 7.6</span>
                     <span>&bull;</span>
@@ -993,7 +993,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                     IP packet forwarding operates strictly hop-by-hop. The source and destination IP addresses remain fixed as a packet crosses routers (unless modified by Network Address Translation). However, <strong>at every routed hop, the Layer 2 Ethernet frame is stripped and rebuilt</strong> with new Source and Destination MAC addresses!
                   </p>
 
-                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-3">
+                  <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-3">
                     <h4 className="text-sm font-bold text-[#111111]">The Lifecycle of IPv4 TTL &amp; IPv6 Hop Limit</h4>
                     <p className="text-xs text-[#555555] leading-relaxed">
                       Every router that forwards an IPv4 packet decrements the 8-bit Time to Live (TTL) field by 1 (or Hop Limit in IPv6). If a packet reaches a router with <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#E5E5E5]">TTL = 1</code>, the router cannot decrement it further and <strong>discards the packet</strong>. It generates an <strong>ICMP Time Exceeded (Type 11, Code 0)</strong> message back to the source IP address.
@@ -1019,8 +1019,8 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl text-xs font-mono space-y-2">
-                    <div className="text-orange-400 font-bold flex items-center gap-1.5">
+                  <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl text-xs font-mono space-y-2">
+                    <div className="text-[#C2410C] font-bold flex items-center gap-1.5">
                       <Terminal size={14} />
                       How Traceroute Exploits TTL Expiration
                     </div>
@@ -1037,7 +1037,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
 
               {/* SECTION 7.7 */}
               {activeSection === "7.7" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 7.7</span>
                     <span>&bull;</span>
@@ -1092,7 +1092,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
 
               {/* SECTION 7.8 */}
               {activeSection === "7.8" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 7.8</span>
                     <span>&bull;</span>
@@ -1105,7 +1105,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <h4 className="text-sm font-bold text-[#111111]">OSPF Neighbor Adjacency States</h4>
                       <ol className="list-decimal list-inside text-xs text-[#555555] space-y-1">
                         <li><strong>Down:</strong> No Hello packets received yet.</li>
@@ -1118,7 +1118,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                       </ol>
                     </div>
 
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2">
                       <h4 className="text-sm font-bold text-[#111111]">Metric Calculation &amp; Multi-Area Hierarchy</h4>
                       <p className="text-xs text-[#555555] leading-relaxed">
                         OSPF calculates interface cost inversely proportional to bandwidth:
@@ -1139,7 +1139,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
 
               {/* SECTION 7.9 */}
               {activeSection === "7.9" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 7.9</span>
                     <span>&bull;</span>
@@ -1152,7 +1152,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                       <h4 className="text-sm font-bold text-[#111111] mb-1">eBGP vs. iBGP</h4>
                       <ul className="text-xs text-[#555555] space-y-1">
                         <li>&bull; <strong>eBGP (External):</strong> Connects routers in <em>different</em> Autonomous Systems (e.g. Enterprise AS64500 to Cloudflare AS13335). Default TTL = 1.</li>
@@ -1160,7 +1160,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                       </ul>
                     </div>
 
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                       <h4 className="text-sm font-bold text-[#111111] mb-1">Crucial BGP Path Attributes</h4>
                       <ul className="text-xs text-[#555555] space-y-1">
                         <li>&bull; <strong>AS_PATH:</strong> List of ASNs the route has traversed. Shorter is preferred; detects and prevents routing loops if local ASN is seen in path.</li>
@@ -1170,8 +1170,8 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl text-xs font-mono space-y-2">
-                    <div className="text-orange-400 font-bold">BGP Best-Path Decision Algorithm (Simplified Step-by-Step):</div>
+                  <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl text-xs font-mono space-y-2">
+                    <div className="text-[#C2410C] font-bold">BGP Best-Path Decision Algorithm (Simplified Step-by-Step):</div>
                     <ol className="list-decimal list-inside space-y-1 text-neutral-300 text-[11px]">
                       <li>Prefer highest <strong>Weight</strong> (Cisco proprietary, local to single router).</li>
                       <li>Prefer highest <strong>LOCAL_PREF</strong> (Global across the entire Autonomous System).</li>
@@ -1189,7 +1189,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
 
               {/* SECTION 7.10 */}
               {activeSection === "7.10" && (
-                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+                <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
                     <span>SECTION 7.10</span>
                     <span>&bull;</span>
@@ -1202,21 +1202,21 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 bg-red-50/70 rounded-2xl border border-red-200">
+                    <div className="p-4 bg-red-50/70 rounded-xl border border-red-200">
                       <h4 className="text-sm font-bold text-red-900 mb-1">1. Routing Loops</h4>
                       <p className="text-xs text-red-800 leading-relaxed">
                         Two routers each believe the other is the best next hop for a prefix (e.g. R1 &rarr; R2 &rarr; R1). Packets circulate endlessly until TTL decrements to 0, saturating link bandwidth and causing high CPU usage.
                       </p>
                     </div>
 
-                    <div className="p-4 bg-amber-50/70 rounded-2xl border border-amber-200">
+                    <div className="p-4 bg-amber-50/70 rounded-xl border border-amber-200">
                       <h4 className="text-sm font-bold text-amber-900 mb-1">2. Asymmetric Paths</h4>
                       <p className="text-xs text-amber-800 leading-relaxed">
                         Traffic flows from Source &rarr; Destination via Link A, but returns via Link B. While standard IP routing permits this, stateful firewalls drop return traffic because the return packets hit a firewall that never saw the initial TCP SYN!
                       </p>
                     </div>
 
-                    <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5]">
+                    <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5]">
                       <h4 className="text-sm font-bold text-[#111111] mb-1">3. Missing Return Black Hole</h4>
                       <p className="text-xs text-[#555555] leading-relaxed">
                         Outbound packets reach the destination server intact, but the destination router lacks a route back to the source subnet. The server generates replies, which are immediately discarded into a black hole.
@@ -1224,7 +1224,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-2 text-xs">
+                  <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-2 text-xs">
                     <h4 className="font-bold text-[#111111]">The 6-Step Systematic Diagnostic Workflow:</h4>
                     <ol className="list-decimal list-inside space-y-1 text-[#555555]">
                       <li><strong>Verify Host IP/Mask/Gateway:</strong> Run <code className="font-mono bg-white px-1">ip route</code> or <code className="font-mono bg-white px-1">ipconfig</code>.</li>
@@ -1245,7 +1245,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
         {/* TAB 2: LONGEST-PREFIX MATCHING (LPM) SIMULATOR                         */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "lpm-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -1263,7 +1263,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                   <button
                     key={sample}
                     onClick={() => setTestIpInput(sample)}
-                    className="px-2.5 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-orange-50 hover:border-orange-300 text-xs font-mono text-[#555555] transition cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-[#F4F4F5] hover:border-[#E5E5E5] text-xs font-mono text-[#555555] transition cursor-pointer"
                   >
                     {sample}
                   </button>
@@ -1272,7 +1272,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
             </div>
 
             {/* IP Input Bar */}
-            <div className="p-4 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] flex flex-col sm:flex-row items-center gap-4">
+            <div className="p-4 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] flex flex-col sm:flex-row items-center gap-4">
               <div className="flex-1 w-full">
                 <label className="block text-xs font-bold text-[#555555] mb-1 uppercase tracking-wider">
                   Test Destination IPv4 Address:
@@ -1303,7 +1303,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
               <div className="space-y-4">
                 {/* Result Pill */}
                 {lpmEvaluation.bestMatch && (
-                  <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-300 flex items-start justify-between gap-4">
+                  <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-300 flex items-start justify-between gap-4">
                     <div>
                       <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
                         <CheckCircle2 size={16} className="text-emerald-600" />
@@ -1341,7 +1341,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                             key={idx}
                             className={`${
                               isWinning
-                                ? "bg-orange-50 font-semibold"
+                                ? "bg-[#F4F4F5] font-semibold"
                                 : route.isMatch
                                 ? "bg-[#FAFAFA]/50"
                                 : "opacity-40"
@@ -1368,7 +1368,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                             </td>
                             <td className="p-3">
                               {isWinning ? (
-                                <span className="px-2 py-0.5 rounded-full bg-[#C2410C] text-white text-[10px] font-bold uppercase">
+                                <span className="px-2 py-0.5 rounded-full bg-[#111111] text-white text-[10px] font-bold uppercase">
                                   Selected Winner
                                 </span>
                               ) : route.isMatch ? (
@@ -1394,7 +1394,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
         {/* TAB 3: PACKET FORWARDER & TTL HOP-BY-HOP SIMULATOR                    */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "forwarder-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -1417,7 +1417,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                 </button>
                 <button
                   onClick={() => resetPacketTrace(2)}
-                  className="px-3 py-1.5 rounded-xl border border-orange-200 bg-orange-50 hover:bg-orange-100 text-xs font-semibold text-[#C2410C] flex items-center gap-1.5 transition cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] hover:bg-[#F4F4F5] text-xs font-semibold text-[#C2410C] flex items-center gap-1.5 transition cursor-pointer"
                 >
                   <AlertTriangle size={14} />
                   <span>Test Low TTL (TTL=2)</span>
@@ -1439,9 +1439,9 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                   return (
                     <div
                       key={node.id}
-                      className={`p-3 rounded-2xl border transition-all ${
+                      className={`p-3 rounded-xl border transition-all ${
                         isCurrent
-                          ? "bg-orange-600/30 border-orange-500 text-white shadow-lg ring-2 ring-orange-500"
+                          ? "bg-[#111111] border-[#111111] text-white ring-2 ring-[#111111]/15"
                           : isVisited
                           ? "bg-[#262626] border-[#3F3F46] text-neutral-300"
                           : "bg-[#111111]/60 border-[#111111] text-[#555555]"
@@ -1449,9 +1449,9 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                     >
                       <div className="flex justify-center mb-1">
                         {node.role === "host" ? (
-                          <Monitor size={20} className={isCurrent ? "text-orange-400" : "text-neutral-400"} />
+                          <Monitor size={20} className={isCurrent ? "text-[#C2410C]" : "text-neutral-400"} />
                         ) : (
-                          <RouterIcon size={20} className={isCurrent ? "text-orange-400" : "text-neutral-400"} />
+                          <RouterIcon size={20} className={isCurrent ? "text-[#C2410C]" : "text-neutral-400"} />
                         )}
                       </div>
                       <div className="font-bold text-[11px] truncate">{node.name}</div>
@@ -1465,7 +1465,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
               <div className="pt-2 flex items-center justify-between">
                 <span className="text-xs text-neutral-400 font-mono">
                   Current TTL in Transit:{" "}
-                  <strong className="text-orange-400 text-sm">
+                  <strong className="text-[#C2410C] text-sm">
                     {forwardLog[forwardLog.length - 1]?.ttl ?? initialTtl}
                   </strong>
                 </span>
@@ -1476,7 +1476,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                   className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition ${
                     currentHopIndex >= 4 || forwardLog[forwardLog.length - 1]?.status === "expired"
                       ? "bg-[#262626] text-[#555555] cursor-not-allowed"
-                      : "bg-[#C2410C] text-white hover:bg-orange-600 cursor-pointer shadow"
+                      : "bg-[#111111] text-white hover:bg-[#111111] cursor-pointer shadow"
                   }`}
                 >
                   <span>Step Next Forwarding Hop</span>
@@ -1495,7 +1495,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                 {forwardLog.map((entry, idx) => (
                   <div
                     key={idx}
-                    className={`p-4 rounded-2xl border text-xs font-mono transition ${
+                    className={`p-4 rounded-xl border text-xs font-mono transition ${
                       entry.status === "expired"
                         ? "bg-red-50 border-red-300 text-red-900"
                         : entry.status === "success"
@@ -1510,7 +1510,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                         </span>
                         <span>{entry.node} &rarr; {entry.action}</span>
                       </span>
-                      <span className="font-bold text-orange-700">Remaining TTL: {entry.ttl}</span>
+                      <span className="font-bold text-[#C2410C]">Remaining TTL: {entry.ttl}</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] mb-2">
@@ -1534,7 +1534,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
         {/* TAB 4: OSPF & DIJKSTRA SPF GRAPH SIMULATOR                            */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "ospf-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -1551,7 +1551,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                 <div className="text-[10px] uppercase text-neutral-400 font-bold">OSPF Calculated Path (R1 &rarr; R4)</div>
                 <div className="text-[#111111] font-bold flex items-center gap-1.5 mt-0.5">
                   <span>{dijkstraResult.path.join(" \u2192 ") || "NO ROUTE (PARTITIONED)"}</span>
-                  <span className="text-orange-600 font-bold">(Total Metric: {dijkstraResult.totalCost})</span>
+                  <span className="text-[#C2410C] font-bold">(Total Metric: {dijkstraResult.totalCost})</span>
                 </div>
               </div>
             </div>
@@ -1574,11 +1574,11 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                 return (
                   <div
                     key={linkKey}
-                    className={`p-4 rounded-2xl border transition ${
+                    className={`p-4 rounded-xl border transition ${
                       isDown
                         ? "bg-red-50/60 border-red-200"
                         : isPartOfBestPath
-                        ? "bg-orange-50 border-orange-300 ring-1 ring-orange-300"
+                        ? "bg-[#F4F4F5] border-[#E5E5E5] ring-1 ring-[#111111]/15"
                         : "bg-[#FAFAFA] border-[#E5E5E5]"
                     }`}
                   >
@@ -1614,8 +1614,8 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
             </div>
 
             {/* Dijkstra Execution Walkthrough */}
-            <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl text-xs font-mono space-y-2">
-              <div className="text-orange-400 font-bold flex items-center gap-1.5">
+            <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl text-xs font-mono space-y-2">
+              <div className="text-[#C2410C] font-bold flex items-center gap-1.5">
                 <Workflow size={14} />
                 Dijkstra Shortest Path Tree from Root R1:
               </div>
@@ -1636,7 +1636,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
         {/* TAB 5: BGP POLICY & AS_PATH SIMULATOR                                */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "bgp-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -1658,7 +1658,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
             {/* BGP Policy Sliders */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* ISP A Controls */}
-              <div className={`p-5 rounded-2xl border transition ${bgpRouteSelection.winner === "A" ? "bg-emerald-50/50 border-emerald-300 ring-1 ring-emerald-300" : "bg-[#FAFAFA] border-[#E5E5E5]"}`}>
+              <div className={`p-5 rounded-xl border transition ${bgpRouteSelection.winner === "A" ? "bg-emerald-50/50 border-emerald-300 ring-1 ring-emerald-300" : "bg-[#FAFAFA] border-[#E5E5E5]"}`}>
                 <div className="flex items-center justify-between mb-3">
                   <h4 className="text-sm font-bold text-[#111111]">Path A: Via ISP-A (AS 100)</h4>
                   {bgpRouteSelection.winner === "A" && (
@@ -1680,7 +1680,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                       step="50"
                       value={bgpPolicy.ispAPref}
                       onChange={(e) => setBgpPolicy((prev) => ({ ...prev, ispAPref: parseInt(e.target.value, 10) }))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
@@ -1694,7 +1694,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                       max="3"
                       value={bgpPolicy.ispAAsPrepend}
                       onChange={(e) => setBgpPolicy((prev) => ({ ...prev, ispAAsPrepend: parseInt(e.target.value, 10) }))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
@@ -1705,7 +1705,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
               </div>
 
               {/* ISP B Controls */}
-              <div className={`p-5 rounded-2xl border transition ${bgpRouteSelection.winner === "B" ? "bg-emerald-50/50 border-emerald-300 ring-1 ring-emerald-300" : "bg-[#FAFAFA] border-[#E5E5E5]"}`}>
+              <div className={`p-5 rounded-xl border transition ${bgpRouteSelection.winner === "B" ? "bg-emerald-50/50 border-emerald-300 ring-1 ring-emerald-300" : "bg-[#FAFAFA] border-[#E5E5E5]"}`}>
                 <div className="flex items-center justify-between mb-3">
                   <h4 className="text-sm font-bold text-[#111111]">Path B: Via ISP-B (AS 200)</h4>
                   {bgpRouteSelection.winner === "B" && (
@@ -1727,7 +1727,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                       step="50"
                       value={bgpPolicy.ispBPref}
                       onChange={(e) => setBgpPolicy((prev) => ({ ...prev, ispBPref: parseInt(e.target.value, 10) }))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
@@ -1741,7 +1741,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                       max="3"
                       value={bgpPolicy.ispBAsPrepend}
                       onChange={(e) => setBgpPolicy((prev) => ({ ...prev, ispBAsPrepend: parseInt(e.target.value, 10) }))}
-                      className="w-full accent-orange-600"
+                      className="w-full accent-[#111111]"
                     />
                   </div>
 
@@ -1753,8 +1753,8 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
             </div>
 
             {/* BGP Decision Explanation Card */}
-            <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl text-xs space-y-1">
-              <div className="text-orange-400 font-bold uppercase tracking-wider text-[10px]">
+            <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl text-xs space-y-1">
+              <div className="text-[#C2410C] font-bold uppercase tracking-wider text-[10px]">
                 BGP Decision Algorithm Rationale:
               </div>
               <p className="text-neutral-200 font-mono text-[11px] leading-relaxed">
@@ -1768,7 +1768,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
         {/* TAB 6: FAULTS SANDBOX & BREAK-THE-NETWORK                            */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "faults-sim" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -1783,7 +1783,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
 
               <button
                 onClick={runFaultDiagnostic}
-                className="px-4 py-2 bg-[#C2410C] hover:bg-orange-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow"
+                className="px-4 py-2 bg-[#111111] hover:bg-[#111111] text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow"
               >
                 <Activity size={14} />
                 <span>Run Ping &amp; Traceroute</span>
@@ -1804,9 +1804,9 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                     setActiveFault(fault.id);
                     setFaultPingResult(null);
                   }}
-                  className={`p-4 rounded-2xl border text-left transition cursor-pointer ${
+                  className={`p-4 rounded-xl border text-left transition cursor-pointer ${
                     activeFault === fault.id
-                      ? "bg-orange-50 border-orange-300 ring-2 ring-[#C2410C]"
+                      ? "bg-[#F4F4F5] border-[#E5E5E5] ring-2 ring-[#C2410C]"
                       : "bg-[#FAFAFA] border-[#E5E5E5] hover:bg-[#F4F4F5]"
                   }`}
                 >
@@ -1820,7 +1820,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
             {faultPingResult && (
               <div className="p-5 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs space-y-4">
                 <div className="flex items-center justify-between border-b border-[#111111] pb-2">
-                  <span className="text-orange-400 font-bold flex items-center gap-1.5">
+                  <span className="text-[#C2410C] font-bold flex items-center gap-1.5">
                     <Terminal size={14} />
                     <span>ping -c 4 192.168.30.10 &amp;&amp; traceroute 192.168.30.10</span>
                   </span>
@@ -1845,7 +1845,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
                 </div>
 
                 <div className="p-3 bg-[#262626]/90 rounded-xl border border-[#3F3F46] text-xs text-neutral-200">
-                  <div className="text-orange-400 font-bold text-[10px] uppercase mb-1">
+                  <div className="text-[#C2410C] font-bold text-[10px] uppercase mb-1">
                     Senior Network Engineer Diagnostic Breakdown:
                   </div>
                   <p className="font-sans leading-relaxed text-[11px] text-neutral-300">
@@ -1861,7 +1861,7 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
         {/* TAB 7: CLI COMMAND REFERENCE & TERMINAL                              */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "cli" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
               <Terminal size={14} />
               <span>PRODUCTION CLI REFERENCE</span>
@@ -1870,8 +1870,8 @@ S*   0.0.0.0/0 [1/0] via 10.0.12.2`}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Cisco IOS Block */}
-              <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-3">
-                <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-orange-400 font-bold">
+              <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs space-y-3">
+                <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-[#C2410C] font-bold">
                   <span>Cisco IOS XE / NX-OS</span>
                   <button
                     onClick={() =>
@@ -1908,7 +1908,7 @@ traceroute 192.168.30.10`}
               </div>
 
               {/* Linux / FRR Block */}
-              <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-3">
+              <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs space-y-3">
                 <div className="flex items-center justify-between border-b border-[#111111] pb-2 text-emerald-400 font-bold">
                   <span>Linux (iproute2) &amp; FRRouting</span>
                   <button
@@ -1952,7 +1952,7 @@ traceroute -n 192.168.30.10`}
         {/* TAB 8: KNOWLEDGE CHECK ASSESSMENT                                    */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "quiz" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-8">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -1980,7 +1980,7 @@ traceroute -n 192.168.30.10`}
                 const userChoice = selectedAnswers[q.id];
                 const isCorrect = userChoice === q.correct;
                 return (
-                  <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
+                  <div key={q.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
                     <div className="font-bold text-sm text-[#111111]">
                       {idx + 1}. {q.question}
                     </div>
@@ -1998,7 +1998,7 @@ traceroute -n 192.168.30.10`}
                             optionStyle = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                           }
                         } else if (isSelected) {
-                          optionStyle = "bg-orange-50 border-[#C2410C] text-[#C2410C] font-bold";
+                          optionStyle = "bg-[#F4F4F5] border-[#C2410C] text-[#C2410C] font-bold";
                         }
 
                         return (
@@ -2038,7 +2038,7 @@ traceroute -n 192.168.30.10`}
               <button
                 onClick={() => setShowResults(true)}
                 disabled={Object.keys(selectedAnswers).length === 0}
-                className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-orange-600 text-white text-xs font-bold transition cursor-pointer shadow disabled:opacity-40"
+                className="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#111111] text-white text-xs font-bold transition cursor-pointer shadow disabled:opacity-40"
               >
                 Submit Assessment
               </button>
@@ -2050,7 +2050,7 @@ traceroute -n 192.168.30.10`}
         {/* TAB 9: LAB REPORT & CAPSTONE                                         */}
         {/* -------------------------------------------------------------------- */}
         {activeTab === "lab-report" && (
-          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] shadow-sm space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C2410C] font-bold">
@@ -2073,7 +2073,7 @@ traceroute -n 192.168.30.10`}
             </div>
 
             {/* Checklist */}
-            <div className="p-5 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] space-y-3">
+            <div className="p-5 bg-[#FAFAFA] rounded-xl border border-[#E5E5E5] space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B]">
                 Lab Milestone Verification Checklist:
               </h4>
@@ -2092,7 +2092,7 @@ traceroute -n 192.168.30.10`}
                   <button
                     key={item.key}
                     onClick={() => toggleChecklistItem(item.key)}
-                    className="flex items-center gap-2 p-2.5 rounded-xl border border-[#E5E5E5] bg-white text-left text-[#111111] transition cursor-pointer hover:border-orange-300"
+                    className="flex items-center gap-2 p-2.5 rounded-xl border border-[#E5E5E5] bg-white text-left text-[#111111] transition cursor-pointer hover:border-[#E5E5E5]"
                   >
                     <div
                       className={`w-4 h-4 rounded-md border flex items-center justify-center ${
@@ -2110,7 +2110,7 @@ traceroute -n 192.168.30.10`}
             </div>
 
             {/* Report Markdown Preview */}
-            <div className="p-4 bg-[#111111] text-neutral-100 rounded-2xl font-mono text-xs space-y-2">
+            <div className="p-4 bg-[#111111] text-neutral-100 rounded-xl font-mono text-xs space-y-2">
               <div className="text-neutral-400 text-[10px] uppercase font-bold flex items-center justify-between border-b border-[#111111] pb-2">
                 <span>Markdown Lab Report Preview</span>
                 <span>Ready for Submission</span>
@@ -2126,7 +2126,7 @@ traceroute -n 192.168.30.10`}
         <div className="module-footer-nav mt-10 pt-6 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/networks/ipv6")}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#C2410C] transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#C2410C] transition cursor-pointer"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 6 — IPv6 Architecture &amp; Modern Addressing</span>
@@ -2138,7 +2138,7 @@ traceroute -n 192.168.30.10`}
             </span>
             <button
               onClick={() => navigate("/learning/networks/config")}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-orange-600 text-xs font-bold text-white transition cursor-pointer shadow"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#111111] text-xs font-bold text-white transition cursor-pointer shadow"
             >
               <span>Module 8</span>
               <ArrowRight size={16} />

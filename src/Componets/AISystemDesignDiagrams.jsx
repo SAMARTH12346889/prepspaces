@@ -103,10 +103,10 @@ export const AiSystemArchitectureExplorer = () => {
   const activeLayer = layers.find((l) => l.id === selectedLayerId) || layers[1];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
-          <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-700 font-bold">
+          <span className="rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#555555] font-bold">
             System Topology
           </span>
           <h3 className="mt-2 text-xl font-bold text-[#111111]">
@@ -130,7 +130,7 @@ export const AiSystemArchitectureExplorer = () => {
               className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all ${
                 isSelected
                   ? `${l.color} shadow-lg shadow-xs scale-[1.02]`
-                  : "border-[#E5E5E5] bg-white text-[#555555] hover:border-orange-300 hover:text-[#111111]"
+                  : "border-[#E5E5E5] bg-white text-[#555555] hover:border-[#D4D4D8] hover:text-[#111111]"
               }`}
             >
               <Icon className="h-5 w-5 shrink-0 mt-0.5" />
@@ -210,10 +210,10 @@ export const RagVsFineTuningDecisionMatrixTool = () => {
   }, [knowledgeVolatility, sourceCitationsNeeded, behavioralFormatRigidity, trainingDataVolume, budgetTolerance]);
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
-          <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-700 font-bold">
+          <span className="rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#555555] font-bold">
             Decision Framework
           </span>
           <h3 className="mt-2 text-xl font-bold text-[#111111]">
@@ -230,7 +230,7 @@ export const RagVsFineTuningDecisionMatrixTool = () => {
         <div>
           <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Knowledge Change Frequency:</span>
-            <span className="font-mono text-orange-700 font-bold">{knowledgeVolatility}/10</span>
+            <span className="font-mono text-[#C2410C] font-bold">{knowledgeVolatility}/10</span>
           </div>
           <input
             type="range"
@@ -246,7 +246,7 @@ export const RagVsFineTuningDecisionMatrixTool = () => {
         <div>
           <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Source Grounding & Citations:</span>
-            <span className="font-mono text-orange-700 font-bold">{sourceCitationsNeeded}/10</span>
+            <span className="font-mono text-[#C2410C] font-bold">{sourceCitationsNeeded}/10</span>
           </div>
           <input
             type="range"
@@ -262,7 +262,7 @@ export const RagVsFineTuningDecisionMatrixTool = () => {
         <div>
           <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Behavioral Persona & Format Rigidity:</span>
-            <span className="font-mono text-orange-700 font-bold">{behavioralFormatRigidity}/10</span>
+            <span className="font-mono text-[#C2410C] font-bold">{behavioralFormatRigidity}/10</span>
           </div>
           <input
             type="range"
@@ -278,7 +278,7 @@ export const RagVsFineTuningDecisionMatrixTool = () => {
         <div>
           <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Curated Training Data Available:</span>
-            <span className="font-mono text-orange-700 font-bold">{trainingDataVolume}/10</span>
+            <span className="font-mono text-[#C2410C] font-bold">{trainingDataVolume}/10</span>
           </div>
           <input
             type="range"
@@ -294,7 +294,7 @@ export const RagVsFineTuningDecisionMatrixTool = () => {
         <div>
           <div className="flex justify-between text-xs font-medium text-[#555555]">
             <span>Hardware & GPU Budget:</span>
-            <span className="font-mono text-orange-700 font-bold">{budgetTolerance}/10</span>
+            <span className="font-mono text-[#C2410C] font-bold">{budgetTolerance}/10</span>
           </div>
           <input
             type="range"
@@ -309,17 +309,17 @@ export const RagVsFineTuningDecisionMatrixTool = () => {
       </div>
 
       {/* Analytical Recommendation Banner */}
-      <div className="mt-6 rounded-xl border border-orange-200 bg-orange-50/60 p-5">
+      <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-orange-700">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
               Architectural Recommendation
             </div>
             <div className="mt-1 text-xl font-black text-[#111111]">
               {recommendation}
             </div>
           </div>
-          <div className="rounded-lg bg-orange-100 border border-orange-200 px-3 py-1.5 text-xs font-mono font-bold text-orange-800">
+          <div className="rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1.5 text-xs font-mono font-bold text-[#555555]">
             Fit Score: {hybridScore}%
           </div>
         </div>
@@ -418,10 +418,10 @@ export const CircuitBreakerReliabilitySimulator = () => {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
-          <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-700 font-bold">
+          <span className="rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#555555] font-bold">
             Fault Tolerance
           </span>
           <h3 className="mt-2 text-xl font-bold text-[#111111]">
@@ -457,7 +457,7 @@ export const CircuitBreakerReliabilitySimulator = () => {
         <div
           className={`rounded-xl border p-4 text-center transition-all ${
             circuitState === "CLOSED"
-              ? "border-emerald-500 bg-emerald-50 text-emerald-900 shadow-xs"
+              ? "border-emerald-500 bg-emerald-50 text-emerald-900"
               : "border-[#E5E5E5] bg-[#faf8f4] opacity-50"
           }`}
         >
@@ -469,7 +469,7 @@ export const CircuitBreakerReliabilitySimulator = () => {
         <div
           className={`rounded-xl border p-4 text-center transition-all ${
             circuitState === "OPEN"
-              ? "border-rose-500 bg-rose-50 text-rose-900 shadow-xs"
+              ? "border-rose-500 bg-rose-50 text-rose-900"
               : "border-[#E5E5E5] bg-[#faf8f4] opacity-50"
           }`}
         >
@@ -481,7 +481,7 @@ export const CircuitBreakerReliabilitySimulator = () => {
         <div
           className={`rounded-xl border p-4 text-center transition-all ${
             circuitState === "HALF_OPEN"
-              ? "border-amber-500 bg-amber-50 text-amber-900 shadow-xs"
+              ? "border-amber-500 bg-amber-50 text-amber-900"
               : "border-[#E5E5E5] bg-[#faf8f4] opacity-50"
           }`}
         >
@@ -496,7 +496,7 @@ export const CircuitBreakerReliabilitySimulator = () => {
         <div className="flex items-center gap-4">
           <button
             onClick={handleSendRequest}
-            className="flex items-center gap-2 rounded-xl bg-[#FF6B2C] hover:bg-orange-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs shadow-lg shadow-xs hover:bg-[#3F3F46]"
+            className="flex items-center gap-2 rounded-xl bg-[#111111] hover:bg-[#111111] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#3F3F46]"
           >
             <Play className="h-4 w-4" /> Send Request to AI Gateway
           </button>
@@ -598,10 +598,10 @@ export const TokenCostAndCapacityCalculator = () => {
   const requiredGpuNodes = Math.ceil(inFlightConcurrentRequests / 16) + 1; // +1 HA redundancy
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
-          <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-700 font-bold">
+          <span className="rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#555555] font-bold">
             Capacity & Cost Modeling
           </span>
           <h3 className="mt-2 text-xl font-bold text-[#111111]">
@@ -620,7 +620,7 @@ export const TokenCostAndCapacityCalculator = () => {
               className={`rounded-lg px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition-all ${
                 modelTier === key
                   ? "bg-amber-600 text-[#111111] font-bold"
-                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:border-orange-300"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:border-[#D4D4D8]"
               }`}
             >
               {key.toUpperCase()}
@@ -738,7 +738,7 @@ export const TokenCostAndCapacityCalculator = () => {
           <div className="text-xs font-semibold uppercase tracking-wider text-[#555555]">
             Required GPU Nodes
           </div>
-          <div className="mt-1 text-2xl font-bold text-orange-700">
+          <div className="mt-1 text-2xl font-bold text-[#C2410C]">
             {requiredGpuNodes} × A10G (24GB)
           </div>
           <div className="mt-1 text-[11px] text-[#6B6B6B] font-mono">
@@ -809,7 +809,7 @@ export const RealtimeVoiceTurnTakingVisualizer = () => {
   ];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
       <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E5] pb-4 md:flex-row md:items-center">
         <div>
           <span className="rounded-full border border-[#3F3F46]/30 bg-[#3F3F46]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-neutral-300">
@@ -826,7 +826,7 @@ export const RealtimeVoiceTurnTakingVisualizer = () => {
         <div className="flex gap-2">
           <button
             onClick={() => setPipelineStep((prev) => (prev + 1) % steps.length)}
-            className="flex items-center gap-2 rounded-xl bg-[#262626] px-4 py-2 text-xs font-bold text-[#111111] shadow-lg shadow-sky-950/50 hover:bg-[#3F3F46]"
+            className="flex items-center gap-2 rounded-xl bg-[#262626] px-4 py-2 text-xs font-bold text-[#111111] shadow-sky-950/50 hover:bg-[#3F3F46]"
           >
             <Play className="h-4 w-4" /> Next Turn Phase
           </button>
@@ -847,8 +847,8 @@ export const RealtimeVoiceTurnTakingVisualizer = () => {
             onClick={() => setPipelineStep(idx)}
             className={`rounded-xl border p-2.5 text-left text-xs transition-all ${
               pipelineStep === idx
-                ? "border-[#3F3F46] bg-[#111111]/30 font-bold text-[#111111] shadow-md shadow-sky-950/40"
-                : "border-[#E5E5E5] bg-white text-[#555555] hover:border-orange-300 hover:text-[#111111]"
+                ? "border-[#3F3F46] bg-[#111111]/30 font-bold text-[#111111] shadow-sky-950/40"
+                : "border-[#E5E5E5] bg-white text-[#555555] hover:border-[#D4D4D8] hover:text-[#111111]"
             }`}
           >
             <div className="text-[10px] font-mono text-[#6B6B6B]">PHASE 0{idx + 1}</div>

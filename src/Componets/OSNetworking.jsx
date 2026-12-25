@@ -434,8 +434,7 @@ return (
       />
 
         {/* Hero Header Banner */}
-        <div className="relative rounded-xl bg-white border border-[#E5E5E5] p-6 sm:p-10 shadow-xs overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#C2410C]/10 via-orange-50/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="relative rounded-xl bg-white border border-[#E5E5E5] p-6 sm:p-10 overflow-hidden">
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
@@ -457,7 +456,7 @@ return (
                   const el = document.getElementById("capstone-lab");
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#555555] font-medium text-sm transition-colors shadow-xs"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#D4D4D8] bg-white hover:bg-[#FAFAFA] text-[#555555] font-medium text-sm transition-colors"
               >
                 <Terminal size={16} />
                 <span>Jump to Capstone Lab</span>
@@ -519,7 +518,7 @@ return (
                 onClick={() => setActiveLesson(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium whitespace-nowrap transition-all ${
                   active
-                    ? "bg-[#C2410C] text-white shadow-xs"
+                    ? "bg-[#111111] text-white"
                     : "bg-white hover:bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]"
                 }`}
               >
@@ -547,7 +546,7 @@ return (
               </div>
 
               {/* SIMULATOR 1: Kernel Packet Journey */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
                     <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
@@ -567,7 +566,7 @@ return (
                       }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
                         packetDirection === "egress"
-                          ? "bg-[#C2410C] text-white"
+                          ? "bg-[#111111] text-white"
                           : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#F4F4F5]"
                       }`}
                     >
@@ -581,7 +580,7 @@ return (
                       }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
                         packetDirection === "ingress"
-                          ? "bg-[#C2410C] text-white"
+                          ? "bg-[#111111] text-white"
                           : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#F4F4F5]"
                       }`}
                     >
@@ -601,7 +600,7 @@ return (
                         onClick={() => setPacketStep(idx)}
                         className={`text-left p-2.5 rounded-xl border text-xs transition-all ${
                           isSelected
-                            ? "bg-white border-[#C2410C] shadow-xs ring-1 ring-[#C2410C]/30"
+                            ? "bg-white border-[#C2410C] ring-1 ring-[#C2410C]/30"
                             : "bg-white/60 border-[#E5E5E5] hover:bg-white text-[#555555]"
                         }`}
                       >
@@ -653,7 +652,7 @@ return (
                           <button
                             disabled={packetStep === currentPacketStages.length - 1}
                             onClick={() => setPacketStep((prev) => Math.min(currentPacketStages.length - 1, prev + 1))}
-                            className="px-3 py-1 rounded-lg bg-[#C2410C] text-white hover:bg-[#C2410C]/90 disabled:opacity-40 text-xs font-medium"
+                            className="px-3 py-1 rounded-lg bg-[#111111] text-white hover:bg-[#C2410C]/90 disabled:opacity-40 text-xs font-medium"
                           >
                             Next Step
                           </button>
@@ -698,7 +697,7 @@ return (
                       desc: "Always created in linked pairs (e.g., veth0 <-> veth1). Packets transmitted into one endpoint instantly appear as received packets on the other.",
                     },
                   ].map((iface) => (
-                    <div key={iface.name} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-2">
+                    <div key={iface.name} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-sm font-bold text-[#C2410C]">{iface.name}</span>
                         <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-[#E5E5E5] text-[#555555]">
@@ -730,7 +729,7 @@ return (
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-3">
+                <div className="rounded-xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-3">
                   <div className="text-neutral-400"># 1. Inspect interface addresses, flags, and MTU</div>
                   <div className="text-emerald-400">$ ip addr show lo</div>
                   <div className="text-neutral-300">
@@ -829,7 +828,7 @@ return (
               {/* 2.2 TCP Lifecycle Sequence */}
               <div className="space-y-4 pt-4">
                 <h3 className="text-xl font-bold text-[#111111]">2.2 TCP State Machine & Syscall Flow</h3>
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Server Sequence */}
                     <div className="space-y-3">
@@ -904,7 +903,7 @@ return (
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
+                <div className="rounded-xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
                   <pre className="text-neutral-300">
 {`# tcp_client.py - Minimal framing-aware client
 import socket
@@ -946,7 +945,7 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
 
               {/* 3.1 & 3.2 Detailed Comparison */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                   <div className="flex items-center gap-2 text-[#111111] font-bold text-base">
                     <Clock size={18} className="text-[#C2410C]" />
                     <span>1. Blocking I/O</span>
@@ -961,7 +960,7 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                   <div className="flex items-center gap-2 text-[#111111] font-bold text-base">
                     <ZapOff size={18} className="text-amber-600" />
                     <span>2. Non-Blocking I/O</span>
@@ -976,7 +975,7 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                   <div className="flex items-center gap-2 text-[#111111] font-bold text-base">
                     <Workflow size={18} className="text-[#111111]" />
                     <span>3. I/O Multiplexing</span>
@@ -1061,7 +1060,7 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
               </div>
 
               {/* SIMULATOR 2: Multiplexing Engine Simulator */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
                     <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
@@ -1223,7 +1222,7 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
+                <div className="rounded-xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
                   <pre className="text-neutral-300">
 {`# selector_server.py - Single-threaded epoll reactor
 import selectors
@@ -1290,7 +1289,7 @@ while True:
               </div>
 
               {/* SIMULATOR 3: Buffer & Flow Control Simulator */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
                     <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
@@ -1434,7 +1433,7 @@ while True:
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-3">
+                <div className="rounded-xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-3">
                   <div className="text-neutral-400"># Listening sockets: Send-Q = backlog limit, Recv-Q = unaccepted completed handshakes</div>
                   <div className="text-emerald-400">$ ss -lnt</div>
                   <div className="text-neutral-300">
@@ -1497,7 +1496,7 @@ while True:
                     desc: "Isolated Netfilter tables, connection tracking (conntrack), NAT tables, and traffic shaping qdiscs per namespace.",
                   },
                 ].map((item, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+                  <div key={idx} className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                     <div className="text-xs font-semibold text-[#C2410C] uppercase tracking-wide">Domain {idx + 1}</div>
                     <div className="text-sm font-bold text-[#111111]">{item.title}</div>
                     <p className="text-xs text-[#555555] leading-relaxed">{item.desc}</p>
@@ -1528,7 +1527,7 @@ while True:
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-2">
+                <div className="rounded-xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto space-y-2">
                   <div className="text-neutral-400"># 1. Inspect namespace of current process</div>
                   <div className="text-emerald-400">$ readlink /proc/self/ns/net</div>
                   <div className="text-neutral-300">net:[4026531992]</div>
@@ -1575,7 +1574,7 @@ while True:
               </div>
 
               {/* SIMULATOR 4: Concurrent Server Architecture Capacity Benchmark */}
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 sm:p-6 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                   <div className="space-y-1">
                     <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
@@ -1611,7 +1610,7 @@ while True:
                       onClick={() => setArchModel(m.id)}
                       className={`text-left p-3 rounded-xl border text-xs transition-all ${
                         archModel === m.id
-                          ? "bg-white border-[#C2410C] shadow-xs ring-1 ring-[#C2410C]/30"
+                          ? "bg-white border-[#C2410C] ring-1 ring-[#C2410C]/30"
                           : "bg-white/60 border-[#E5E5E5] hover:bg-white text-[#555555]"
                       }`}
                     >
@@ -1705,7 +1704,7 @@ while True:
                       color: "text-red-800 bg-red-50",
                     },
                   ].map((s) => (
-                    <div key={s.stage} className={`p-4 rounded-2xl border border-[#E5E5E5] ${s.color} space-y-1`}>
+                    <div key={s.stage} className={`p-4 rounded-xl border border-[#E5E5E5] ${s.color} space-y-1`}>
                       <div className="font-bold text-xs">{s.stage}</div>
                       <p className="text-[11px] leading-relaxed">{s.desc}</p>
                     </div>
@@ -1755,7 +1754,7 @@ while True:
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
+                <div className="rounded-xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
                   <pre className="text-neutral-300">
 {`# threaded_server.py
 import socket
@@ -1839,7 +1838,7 @@ if __name__ == "__main__":
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
+                <div className="rounded-xl bg-[#1e1e2e] text-neutral-200 p-5 font-mono text-xs overflow-x-auto">
                   <pre className="text-neutral-300">
 {`# bench_client.py
 import argparse, socket, statistics, time
@@ -1941,7 +1940,7 @@ def worker(host, port, requests):
                   </button>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#555555] space-y-2">
                   <p className="font-semibold text-[#111111]">
                     Grading Rubric Criteria (100% Total):
                   </p>
@@ -1977,7 +1976,7 @@ def worker(host, port, requests):
                 </div>
 
                 {showQuizResults && (
-                  <div className="px-4 py-2 rounded-2xl bg-[#111111] text-white font-mono text-sm flex items-center gap-2">
+                  <div className="px-4 py-2 rounded-xl bg-[#111111] text-white font-mono text-sm flex items-center gap-2">
                     <Award size={16} className="text-[#C2410C]" />
                     <span>Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)</span>
                   </div>
@@ -1991,7 +1990,7 @@ def worker(host, port, requests):
                   const isCorrect = userAnswer === q.correctAnswer;
 
                   return (
-                    <div key={q.id} className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
+                    <div key={q.id} className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50 space-y-3">
                       <div className="font-bold text-sm text-[#111111]">
                         {idx + 1}. {q.question}
                       </div>
@@ -2051,7 +2050,7 @@ def worker(host, port, requests):
                 <button
                   onClick={() => setShowQuizResults(true)}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
+                  className="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs"
                 >
                   Check Answers
                 </button>
@@ -2088,7 +2087,7 @@ def worker(host, port, requests):
               <div
                 key={item.key}
                 onClick={() => toggleChecklist(item.key)}
-                className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer select-none transition-all ${
+                className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer select-none transition-all ${
                   checklist[item.key]
                     ? "bg-emerald-50/50 border-emerald-300 text-[#111111]"
                     : "bg-[#FAFAFA]/50 border-[#E5E5E5] text-[#555555] hover:bg-white"
@@ -2107,7 +2106,7 @@ def worker(host, port, requests):
         <div className="module-footer-nav pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/diagnostics")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 18 (Linux Internals & Diagnostics)</span>
@@ -2115,7 +2114,7 @@ def worker(host, port, requests):
 
           <button
             onClick={() => navigate("/learning/os/security")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors"
           >
             <span>Next: Module 20 (OS Security, Isolation & Reliability)</span>
             <ArrowRight size={16} />

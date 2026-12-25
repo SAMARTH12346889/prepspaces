@@ -238,8 +238,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 right-12 w-[600px] h-[600px] bg-amber-500/[0.04] rounded-full blur-[160px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:px-8">
@@ -247,9 +245,9 @@ return (
         <ModuleNav track="cybersecurity" currentModuleId="recon" />
 
         {/* HERO BANNER CARD */}
-        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8  shadow-xs">
+        <header className="mb-8 rounded-xl border border-[#E5E5E5] bg-white/85 p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
               <Shield size={12} className="text-[#FF6B2C]" />
               Prepspaces Cybersecurity Masterclass
             </span>
@@ -272,19 +270,19 @@ return (
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-[#E5E5E5]/80">
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Duration</span>
               <span className="text-sm font-bold text-[#111111]">14–18 Hours</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Practical Labs</span>
               <span className="text-sm font-bold text-[#111111]">6 Guided Labs</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Tools</span>
               <span className="text-sm font-bold text-[#111111]">Nmap · ss · curl</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
+            <div className="p-3 rounded-xl bg-[#FAFAFA]/80 border border-[#E5E5E5]/70">
               <span className="font-mono text-[11px] text-[#6B6B6B] uppercase block font-semibold">Capstone</span>
               <span className="text-sm font-bold text-[#111111]">Subnet Audit Report</span>
             </div>
@@ -306,7 +304,7 @@ return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
+                className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition cursor-pointer ${
                   isActive
                     ? "bg-[#111111] text-white shadow-stone-900/10"
                     : "bg-white text-[#555555] hover:bg-[#F4F4F5]/80 border border-[#E5E5E5]/70"
@@ -325,7 +323,7 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-8">
             {/* Quick Pill Selector for Theory Sections */}
-            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-2xl border border-[#E5E5E5]">
+            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-xl border border-[#E5E5E5]">
               {[
                 { id: "part-a", label: "Part A: Foundations of Discovery" },
                 { id: "part-b", label: "Part B: Hosts & Reachability" },
@@ -342,7 +340,7 @@ return (
                   onClick={() => setActiveTheorySection(pill.id)}
                   className={`text-xs px-3 py-1.5 rounded-lg font-bold transition cursor-pointer ${
                     activeTheorySection === pill.id
-                      ? "bg-[#C2410C] text-white"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
@@ -353,7 +351,7 @@ return (
 
             {/* PART A: FOUNDATIONS */}
             {(activeTheorySection === "part-a" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part A</span>
@@ -371,7 +369,7 @@ return (
                 </div>
 
                 {/* Workflow Table */}
-                <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+                <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
                   <div className="bg-[#111111] text-white p-3 font-bold text-xs uppercase font-mono">
                     Lesson 1.3: Technical Reconnaissance Hierarchy · From Discovery to Exploitation
                   </div>
@@ -423,7 +421,7 @@ return (
 
             {/* PART B: HOSTS & REACHABILITY */}
             {(activeTheorySection === "part-b" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part B</span>
@@ -441,7 +439,7 @@ return (
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
                     <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Probe 1</span>
                     <h3 className="text-xs font-extrabold text-[#111111] mt-1">ICMP Echo Checks (ping)</h3>
                     <p className="text-[11px] text-[#555555] mt-1.5 leading-relaxed">
@@ -450,7 +448,7 @@ return (
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
                     <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Probe 2</span>
                     <h3 className="text-xs font-extrabold text-[#111111] mt-1">Local ARP Discovery</h3>
                     <p className="text-[11px] text-[#555555] mt-1.5 leading-relaxed">
@@ -459,7 +457,7 @@ return (
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
                     <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Probe 3</span>
                     <h3 className="text-xs font-extrabold text-[#111111] mt-1">TCP SYN / ACK Probes</h3>
                     <p className="text-[11px] text-[#555555] mt-1.5 leading-relaxed">
@@ -473,7 +471,7 @@ return (
 
             {/* PART C: NMAP 6 PORT STATES */}
             {(activeTheorySection === "part-c" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part C</span>
@@ -489,7 +487,7 @@ return (
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+                <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
                   <div className="bg-[#111111] text-white p-3 font-bold text-xs uppercase font-mono">
                     Official Nmap Port State Classification (RFC & Tool Specification)
                   </div>
@@ -549,7 +547,7 @@ return (
 
             {/* PART D: RESPONSIBLE SCANNING */}
             {(activeTheorySection === "part-d" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part D</span>
@@ -566,7 +564,7 @@ return (
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
                     <h3 className="font-bold text-[#111111] uppercase">Operational Guardrails</h3>
                     <ul className="mt-2 space-y-1.5 text-[#555555] list-disc list-inside">
                       <li>Never run unthrottled all-port (-p 1-65535) scans against production.</li>
@@ -576,7 +574,7 @@ return (
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
+                  <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/50">
                     <h3 className="font-bold text-[#111111] uppercase">Defensive Monitoring Visibility</h3>
                     <ul className="mt-2 space-y-1.5 text-[#555555] list-disc list-inside">
                       <li>SYN scans generate high volume of SYN-ACK / RST telemetry in firewall logs.</li>
@@ -590,7 +588,7 @@ return (
 
             {/* PART E: SERVICE ENUMERATION */}
             {(activeTheorySection === "part-e" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part E</span>
@@ -607,7 +605,7 @@ return (
                 </div>
 
                 {/* Common Services Table */}
-                <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+                <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
                   <div className="bg-[#111111] text-white p-3 font-bold text-xs uppercase font-mono">
                     Common Ports & Initial Architectural Questions
                   </div>
@@ -633,7 +631,7 @@ return (
 
             {/* PART F: AVOIDING FALSE FINDINGS */}
             {(activeTheorySection === "part-f" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part F</span>
@@ -649,7 +647,7 @@ return (
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+                <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
                   <div className="bg-[#111111] text-white p-3 font-bold text-xs uppercase font-mono">
                     Intended Architecture vs. Observed Scanner State
                   </div>
@@ -688,7 +686,7 @@ return (
 
             {/* PART G: CLI WORKFLOWS */}
             {(activeTheorySection === "part-g" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part G</span>
@@ -736,7 +734,7 @@ return (
 
             {/* PART H: INVENTORY & REPORTING */}
             {(activeTheorySection === "part-h" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part H</span>
@@ -752,7 +750,7 @@ return (
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs text-[#555555] leading-relaxed">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs text-[#555555] leading-relaxed">
                   <strong>Standard 12-Field Inventory Schema:</strong> Asset ID, Hostname, Target IP, Port & Protocol,
                   Reported Nmap State, Identified Service, Extracted Version, Scan Method, Timestamp, Expected Architecture,
                   Discrepancy Status, and Recommended Remediation.
@@ -762,7 +760,7 @@ return (
 
             {/* PART L: ACADEMIC REFERENCES */}
             {(activeTheorySection === "part-l" || activeTheorySection === "all") && (
-              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <section className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
                     <span>Part L</span>
@@ -795,7 +793,7 @@ return (
                       url: "https://wstg.owasp.org/stable/4-Web_Application_Security_Testing/01-Information_Gathering/06-Identify_Application_Entry_Points/",
                     },
                   ].map((res, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 flex flex-col justify-between">
+                    <div key={idx} className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 flex flex-col justify-between">
                       <div>
                         <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">{res.inst}</span>
                         <h3 className="text-xs font-extrabold text-[#111111] mt-1">{res.course}</h3>
@@ -826,7 +824,7 @@ return (
         {activeTab === "labs" && (
           <div className="space-y-6">
             {/* Lab Switcher Bar */}
-            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-2xl border border-[#E5E5E5]">
+            <div className="flex flex-wrap gap-2 p-3 bg-white rounded-xl border border-[#E5E5E5]">
               {[
                 { id: 1, name: "Lab 1: Local Listening Sockets" },
                 { id: 2, name: "Lab 2: Host Discovery & ICMP" },
@@ -840,7 +838,7 @@ return (
                   onClick={() => setActiveLab(lab.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                     activeLab === lab.id
-                      ? "bg-[#111111] text-white shadow-xs"
+                      ? "bg-[#111111] text-white"
                       : "bg-[#F4F4F5] text-[#555555] hover:bg-[#E5E5E5]"
                   }`}
                 >
@@ -851,7 +849,7 @@ return (
 
             {/* LAB 1: LOCAL SOCKETS */}
             {activeLab === 1 && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 1</span>
                   <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
@@ -870,7 +868,7 @@ return (
                         onClick={() => setSelectedSocket(sock)}
                         className={`p-3.5 rounded-xl border text-left cursor-pointer transition ${
                           selectedSocket.id === sock.id
-                            ? "border-orange-500 bg-orange-50/40 shadow-xs"
+                            ? "border-[#111111] bg-[#F4F4F5]"
                             : "border-[#E5E5E5] bg-[#FAFAFA]/60 hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -885,7 +883,7 @@ return (
                     ))}
                   </div>
 
-                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 space-y-3">
+                  <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 space-y-3">
                     <span className="text-[11px] font-mono text-[#C2410C] font-bold uppercase">Socket Exposure Analysis</span>
                     <h4 className="text-sm font-extrabold text-[#111111] font-mono">{selectedSocket.localAddress}</h4>
                     <div className="text-xs text-[#555555] space-y-1">
@@ -903,7 +901,7 @@ return (
 
             {/* LAB 2: HOST DISCOVERY & ICMP */}
             {activeLab === 2 && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 2</span>
                   <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
@@ -922,7 +920,7 @@ return (
                         onClick={() => setInspectedHost(h)}
                         className={`p-3.5 rounded-xl border text-left cursor-pointer transition ${
                           inspectedHost.ip === h.ip
-                            ? "border-orange-500 bg-orange-50/40 shadow-xs"
+                            ? "border-[#111111] bg-[#F4F4F5]"
                             : "border-[#E5E5E5] bg-[#FAFAFA]/60 hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -935,7 +933,7 @@ return (
                     ))}
                   </div>
 
-                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 space-y-3">
+                  <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 space-y-3">
                     <span className="text-[11px] font-mono text-[#C2410C] font-bold uppercase">Probe Response Analysis</span>
                     <h4 className="text-sm font-extrabold text-[#111111] font-mono">{inspectedHost.ip} ({inspectedHost.role})</h4>
                     <div className="text-xs text-[#555555] space-y-1">
@@ -952,7 +950,7 @@ return (
 
             {/* LAB 3: NMAP 6 PORT STATES */}
             {activeLab === 3 && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 3</span>
                   <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
@@ -971,7 +969,7 @@ return (
                         onClick={() => setInspectedPortState(p)}
                         className={`p-3.5 rounded-xl border text-left cursor-pointer transition ${
                           inspectedPortState.port === p.port
-                            ? "border-orange-500 bg-orange-50/40 shadow-xs"
+                            ? "border-[#111111] bg-[#F4F4F5]"
                             : "border-[#E5E5E5] bg-[#FAFAFA]/60 hover:bg-[#F4F4F5]"
                         }`}
                       >
@@ -986,7 +984,7 @@ return (
                     ))}
                   </div>
 
-                  <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/70 space-y-3">
+                  <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 space-y-3">
                     <span className="text-[11px] font-mono text-[#C2410C] font-bold uppercase">State Interpretation</span>
                     <h4 className="text-sm font-extrabold text-[#111111] font-mono">
                       {inspectedPortState.port} · State: {inspectedPortState.nmapState.toUpperCase()}
@@ -1002,7 +1000,7 @@ return (
 
             {/* LAB 4: SERVICE & VERSION DETECTION (-sV) */}
             {activeLab === 4 && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 4</span>
                   <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
@@ -1018,7 +1016,7 @@ return (
                     onClick={() => setUseVersionScan(!useVersionScan)}
                     className={`px-4 py-2 rounded-xl text-xs font-bold font-mono transition cursor-pointer ${
                       useVersionScan
-                        ? "bg-orange-600 text-white"
+                        ? "bg-[#111111] text-white"
                         : "bg-[#111111] text-white"
                     }`}
                   >
@@ -1029,7 +1027,7 @@ return (
                   </span>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#111111] text-neutral-200 font-mono text-xs leading-relaxed space-y-2">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#111111] text-neutral-200 font-mono text-xs leading-relaxed space-y-2">
                   <div className="text-[#6B6B6B]">Starting Nmap 7.94 at 2026-10-16 12:30:00 UTC</div>
                   <div className="text-white">Nmap scan report for 10.0.40.15</div>
                   <div className="text-neutral-400">PORT     STATE SERVICE  VERSION</div>
@@ -1044,7 +1042,7 @@ return (
                   )}
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs text-[#555555] leading-relaxed">
+                <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-xs text-[#555555] leading-relaxed">
                   <strong>Analytical Lesson:</strong> Without <code>-sV</code>, the scanner merely guesses &lsquo;https-alt&rsquo;
                   from the IANA port list. With <code>-sV</code>, active HTTP probes identify that it is actually a Node.js Express API.
                 </div>
@@ -1053,7 +1051,7 @@ return (
 
             {/* LAB 5: HTTP BANNER INSPECTION */}
             {activeLab === 5 && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 5</span>
                   <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
@@ -1064,12 +1062,12 @@ return (
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#111111] text-neutral-200 font-mono text-xs leading-relaxed space-y-1">
+                <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#111111] text-neutral-200 font-mono text-xs leading-relaxed space-y-1">
                   <div className="text-emerald-400 font-bold mb-2">$ curl -I http://10.0.40.10/</div>
                   <div className="text-white font-bold">{httpHeadersSample.status}</div>
                   {httpHeadersSample.headers.map((h, idx) => (
                     <div key={idx}>
-                      <span className="text-orange-400">{h.key}:</span>{" "}
+                      <span className="text-[#C2410C]">{h.key}:</span>{" "}
                       <span className="text-neutral-300">{h.val}</span>
                     </div>
                   ))}
@@ -1090,7 +1088,7 @@ return (
 
             {/* LAB 6: END-TO-END DISCOVERY */}
             {activeLab === 6 && (
-              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+              <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
                 <div>
                   <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Practical Exercise 6</span>
                   <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
@@ -1101,7 +1099,7 @@ return (
                   </p>
                 </div>
 
-                <div className="divide-y divide-[#E5E5E5] rounded-2xl border border-[#E5E5E5] overflow-hidden bg-white text-xs">
+                <div className="divide-y divide-[#E5E5E5] rounded-xl border border-[#E5E5E5] overflow-hidden bg-white text-xs">
                   <div className="bg-[#111111] text-white p-3 font-bold font-mono">
                     Target Subnet: 10.0.40.0/24 · Discovered Services
                   </div>
@@ -1142,7 +1140,7 @@ return (
         {/* TAB 3: APPLIED CASE STUDY */}
         {/* ========================================================= */}
         {activeTab === "casestudy" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
               <span>Applied Case Study</span>
               <span>·</span>
@@ -1158,7 +1156,7 @@ return (
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 text-xs">
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-2">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-2">
                 <h3 className="font-bold text-[#111111] uppercase">Intended Architectural Design</h3>
                 <ul className="space-y-1.5 text-[#555555] list-disc list-inside leading-relaxed">
                   <li>Only ports 80 and 443 permitted on public interfaces.</li>
@@ -1167,7 +1165,7 @@ return (
                 </ul>
               </div>
 
-              <div className="p-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-2">
+              <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 space-y-2">
                 <h3 className="font-bold text-[#111111] uppercase">Observed Scanner Findings</h3>
                 <ul className="space-y-1.5 text-[#555555] list-disc list-inside leading-relaxed">
                   <li>Redis was discovered listening on <code>0.0.0.0:6379</code> without password protection.</li>
@@ -1183,7 +1181,7 @@ return (
         {/* TAB 4: KNOWLEDGE CHECK QUIZ */}
         {/* ========================================================= */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
               <div>
                 <span className="text-[11px] font-mono font-bold text-[#C2410C] uppercase">Knowledge Check</span>
@@ -1199,7 +1197,7 @@ return (
                 <button
                   onClick={() => setShowQuizResults(true)}
                   disabled={Object.keys(quizAnswers).length === 0}
-                  className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white font-bold text-xs transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#27272A] disabled:opacity-50 text-white font-bold text-xs transition cursor-pointer"
                 >
                   Submit & Score Quiz
                 </button>
@@ -1214,9 +1212,9 @@ return (
             </div>
 
             {showQuizResults && (
-              <div className="p-5 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="p-5 rounded-xl bg-[#111111] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs font-mono font-bold text-orange-400 uppercase">Assessment Score</span>
+                  <span className="text-xs font-mono font-bold text-[#C2410C] uppercase">Assessment Score</span>
                   <h3 className="text-xl font-extrabold mt-0.5">
                     {calculateScore()} / {quizQuestions.length} Questions Correct
                   </h3>
@@ -1226,7 +1224,7 @@ return (
                       : "Good effort. Review the detailed pedagogical feedback below to solidify core Nmap concepts."}
                   </p>
                 </div>
-                <div className="text-2xl sm:text-3xl font-black font-mono text-orange-400 bg-white/10 px-4 py-2 rounded-xl text-center">
+                <div className="text-2xl sm:text-3xl font-black font-mono text-[#C2410C] bg-white/10 px-4 py-2 rounded-xl text-center">
                   {Math.round((calculateScore() / quizQuestions.length) * 100)}%
                 </div>
               </div>
@@ -1240,7 +1238,7 @@ return (
                 return (
                   <div
                     key={q.id}
-                    className={`p-5 rounded-2xl border transition ${
+                    className={`p-5 rounded-xl border transition ${
                       showQuizResults
                         ? isCorrect
                           ? "border-emerald-300 bg-emerald-50/20"
@@ -1299,7 +1297,7 @@ return (
         {/* TAB 5: CAPSTONE PROJECT & RUBRIC */}
         {/* ========================================================= */}
         {activeTab === "capstone" && (
-          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] shadow-xs space-y-6">
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#E5E5E5] space-y-6">
             <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#C2410C]">
               <span>Capstone Project</span>
               <span>·</span>
@@ -1315,7 +1313,7 @@ return (
             </p>
 
             {/* Deliverables List */}
-            <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
+            <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60">
               <h3 className="text-xs font-extrabold text-[#111111] uppercase tracking-wide">
                 8 Required Capstone Deliverables
               </h3>
@@ -1348,12 +1346,12 @@ return (
             </div>
 
             {/* Grading Rubric */}
-            <div className="rounded-2xl border border-[#E5E5E5] overflow-hidden">
+            <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
               <div className="bg-[#111111] text-white p-4 flex items-center justify-between">
                 <span className="font-bold text-xs sm:text-sm">
                   Capstone Grading Rubric · 100% Comprehensive Scale
                 </span>
-                <span className="text-xs font-mono text-orange-400 font-bold">Academic Standard</span>
+                <span className="text-xs font-mono text-[#C2410C] font-bold">Academic Standard</span>
               </div>
               <div className="divide-y divide-[#E5E5E5] text-xs bg-white">
                 {[
@@ -1367,7 +1365,7 @@ return (
                 ].map((rub, idx) => (
                   <div key={idx} className="p-3 flex items-center justify-between hover:bg-[#FAFAFA]">
                     <span className="font-bold text-[#111111]">{rub.criterion}</span>
-                    <span className="text-xs font-mono font-bold text-[#C2410C] bg-orange-50 px-2 py-0.5 rounded">
+                    <span className="text-xs font-mono font-bold text-[#C2410C] bg-[#F4F4F5] px-2 py-0.5 rounded">
                       {rub.weight}
                     </span>
                   </div>
@@ -1381,7 +1379,7 @@ return (
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button
             onClick={() => navigate("/learning/cybersecurity/osint")}
-            className="flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-3 text-xs font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Previous: Module 6 (OSINT & Passive Recon)</span>
@@ -1389,7 +1387,7 @@ return (
 
           <button
             onClick={() => navigate("/learning/cybersecurity/vulnerability-assessment")}
-            className="flex items-center gap-2 rounded-2xl bg-[#C2410C] px-5 py-3 text-xs font-bold text-white hover:bg-orange-600 transition shadow-xs cursor-pointer"
+            className="flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-xs font-bold text-white hover:bg-[#111111] transition cursor-pointer"
           >
             <span>Next: Module 8 (Vulnerability Assessment & CVSS)</span>
             <ArrowRight size={14} />

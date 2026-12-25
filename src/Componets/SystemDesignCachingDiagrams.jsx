@@ -54,8 +54,8 @@ export function MultiTierCachingDiagram() {
       tech: "Redis 7.2+ Cluster / Dragonfly, Sentinel, Memcached",
       bestFor: "Course summaries, active sessions, rate-limit token buckets, interview queues",
       risk: "Cache stampede on expiry; network latency; memory limits require eviction tuning",
-      color: "border-orange-500 bg-orange-50/60",
-      accent: "text-orange-800",
+      color: "border-[#111111] bg-[#F4F4F5]",
+      accent: "text-[#111111]",
     },
     dbBuffer: {
       title: "6. Database Buffer Pool",
@@ -72,10 +72,10 @@ export function MultiTierCachingDiagram() {
   const current = tiers[activeTier];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             End-to-End Latency Topology
           </span>
           <h4 className="font-bold text-[#111111] text-sm">The 6 Caching Layers in Modern Systems</h4>
@@ -87,7 +87,7 @@ export function MultiTierCachingDiagram() {
               onClick={() => setActiveTier(key)}
               className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                 activeTier === key
-                  ? "bg-[#FF6B2C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -100,7 +100,7 @@ export function MultiTierCachingDiagram() {
       {/* Visual Pipeline Flow */}
       <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4 mb-4">
         <div className="flex flex-col items-center">
-          <div className="w-full max-w-sm rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-center shadow-xs">
+          <div className="w-full max-w-sm rounded-xl border border-[#D4D4D8] bg-white p-2.5 text-center">
             <span className="text-[10px] font-mono font-bold text-neutral-400 uppercase block">Client Request</span>
             <span className="text-xs font-bold text-[#111111]">Student Browser or Mobile App</span>
           </div>
@@ -116,7 +116,7 @@ export function MultiTierCachingDiagram() {
                   onClick={() => setActiveTier(k)}
                   className={`p-2.5 rounded-xl border transition cursor-pointer text-center ${
                     isSelected
-                      ? "border-orange-500 bg-white ring-2 ring-orange-400/40 shadow-xs"
+                      ? "border-[#111111] bg-white ring-2 ring-[#111111]/15"
                       : "border-[#E5E5E5] bg-white/70 hover:bg-white"
                   }`}
                 >
@@ -129,8 +129,8 @@ export function MultiTierCachingDiagram() {
 
           <div className="my-1.5 text-neutral-400 font-mono text-[11px]">↓ Authoritative Persistence</div>
 
-          <div className="w-full max-w-sm rounded-xl border-2 border-[#3F3F46] bg-white p-2.5 text-center shadow-xs">
-            <span className="text-[10px] font-mono font-bold text-orange-600 uppercase block">System of Record</span>
+          <div className="w-full max-w-sm rounded-xl border-2 border-[#3F3F46] bg-white p-2.5 text-center">
+            <span className="text-[10px] font-mono font-bold text-[#C2410C] uppercase block">System of Record</span>
             <span className="text-xs font-bold text-[#111111]">PostgreSQL Primary Database (Disk + WAL)</span>
           </div>
         </div>
@@ -148,7 +148,7 @@ export function MultiTierCachingDiagram() {
           <div>
             <span className="font-bold text-[#111111] block text-[11px]">Scope &amp; Technology:</span>
             <span className="text-[#555555] block">{current.scope}</span>
-            <span className="font-mono text-[10px] text-[#6B6B6B] bg-white/80 p-1 rounded border border-[#E5E5E5] block mt-1">
+            <span className="font-mono text-[10px] text-[#6B6B6B] bg-white p-1 rounded border border-[#E5E5E5] block mt-1">
               {current.tech}
             </span>
           </div>
@@ -171,10 +171,10 @@ export function CacheAsideLifecycleDiagram() {
   const [flowMode, setFlowMode] = useState("read-miss");
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             Core Design Pattern
           </span>
           <h4 className="font-bold text-[#111111] text-sm">Cache-Aside (Lazy Loading) Execution Flow</h4>
@@ -183,7 +183,7 @@ export function CacheAsideLifecycleDiagram() {
           <button
             onClick={() => setFlowMode("read-hit")}
             className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-              flowMode === "read-hit" ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              flowMode === "read-hit" ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Read Hit (Fast Path)
@@ -191,7 +191,7 @@ export function CacheAsideLifecycleDiagram() {
           <button
             onClick={() => setFlowMode("read-miss")}
             className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-              flowMode === "read-miss" ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              flowMode === "read-miss" ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Read Miss (Fallback)
@@ -199,7 +199,7 @@ export function CacheAsideLifecycleDiagram() {
           <button
             onClick={() => setFlowMode("write")}
             className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-              flowMode === "write" ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              flowMode === "write" ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Write / Invalidate
@@ -256,7 +256,7 @@ export function CacheAsideLifecycleDiagram() {
             <div className="p-2.5 bg-white rounded-lg border border-amber-200 text-center">
               <span className="text-neutral-400 block text-[10px]">Step 3</span>
               <span className="font-bold text-amber-800">SET Redis + TTL</span>
-              <span className="text-orange-600 text-[10px] block mt-0.5">EX 300 + jitter</span>
+              <span className="text-[#C2410C] text-[10px] block mt-0.5">EX 300 + jitter</span>
             </div>
             <div className="p-2.5 bg-white rounded-lg border border-amber-200 text-center">
               <span className="text-neutral-400 block text-[10px]">Step 4</span>
@@ -282,10 +282,10 @@ export function CacheAsideLifecycleDiagram() {
               <span className="font-bold text-[#111111]">Commit to PostgreSQL</span>
               <span className="text-[#6B6B6B] text-[10px] block mt-0.5">UPDATE courses SET ...</span>
             </div>
-            <div className="p-3 bg-white rounded-lg border border-orange-300 bg-orange-50 text-center">
+            <div className="p-3 bg-white rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] text-center">
               <span className="text-neutral-400 block text-[10px]">Step 2</span>
-              <span className="font-bold text-orange-800">DEL in Redis</span>
-              <span className="text-orange-700 text-[10px] block mt-0.5">DEL course:v1:101</span>
+              <span className="font-bold text-[#111111]">DEL in Redis</span>
+              <span className="text-[#C2410C] text-[10px] block mt-0.5">DEL course:v1:101</span>
             </div>
             <div className="p-3 bg-white rounded-lg border border-[#D4D4D8] text-center">
               <span className="text-neutral-400 block text-[10px]">Step 3</span>
@@ -309,7 +309,7 @@ export function CacheInvalidationRaceDiagram() {
   const [showFix, setShowFix] = useState(false);
 
   return (
-    <div className="rounded-2xl border border-rose-200 bg-rose-50/30 p-5 shadow-xs">
+    <div className="rounded-xl border border-rose-200 bg-rose-50/30 p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rose-200/60 pb-3 mb-4">
         <div>
           <span className="text-[10px] font-mono uppercase tracking-wider text-rose-600 font-bold block">
@@ -339,10 +339,10 @@ export function CacheInvalidationRaceDiagram() {
               <span className="text-rose-700 font-bold">1. Time T0 (Reader A):</span> Misses cache. Begins querying PostgreSQL for old title: <span className="text-[#111111] font-bold">&quot;System Design&quot;</span>.
             </div>
             <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
-              <span className="text-orange-700 font-bold">2. Time T1 (Writer B):</span> Commits update to PostgreSQL: <span className="text-[#111111] font-bold">&quot;Advanced System Design&quot;</span>.
+              <span className="text-[#C2410C] font-bold">2. Time T1 (Writer B):</span> Commits update to PostgreSQL: <span className="text-[#111111] font-bold">&quot;Advanced System Design&quot;</span>.
             </div>
             <div className="p-2 rounded bg-[#FAFAFA] border border-[#E5E5E5]">
-              <span className="text-orange-700 font-bold">3. Time T2 (Writer B):</span> Executes <span className="text-[#111111] font-bold">DEL course:101</span> in Redis. Cache is now empty.
+              <span className="text-[#C2410C] font-bold">3. Time T2 (Writer B):</span> Executes <span className="text-[#111111] font-bold">DEL course:101</span> in Redis. Cache is now empty.
             </div>
             <div className="p-2 rounded bg-rose-100 border border-rose-300 text-rose-950 font-bold">
               <span>🚨 4. Time T3 (Reader A finishes late):</span> Writes the OLD value <span className="underline">&quot;System Design&quot;</span> into Redis with 24-hour TTL!
@@ -385,10 +385,10 @@ export function CacheStampedeSingleFlightDiagram() {
   const [mitigation, setMitigation] = useState("singleflight");
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             High-Concurrency Protection
           </span>
           <h4 className="font-bold text-[#111111] text-sm">Cache Stampede (Thundering Herd) Prevention</h4>
@@ -397,7 +397,7 @@ export function CacheStampedeSingleFlightDiagram() {
           <button
             onClick={() => setMitigation("unprotected")}
             className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-              mitigation === "unprotected" ? "bg-rose-600 text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              mitigation === "unprotected" ? "bg-rose-600 text-white" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Unprotected Stampede
@@ -405,7 +405,7 @@ export function CacheStampedeSingleFlightDiagram() {
           <button
             onClick={() => setMitigation("singleflight")}
             className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-              mitigation === "singleflight" ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              mitigation === "singleflight" ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Single-Flight Coalescing
@@ -413,7 +413,7 @@ export function CacheStampedeSingleFlightDiagram() {
           <button
             onClick={() => setMitigation("stale")}
             className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-              mitigation === "stale" ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+              mitigation === "stale" ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
             }`}
           >
             Stale-While-Revalidate
@@ -455,8 +455,8 @@ export function CacheStampedeSingleFlightDiagram() {
       )}
 
       {mitigation === "stale" && (
-        <div className="rounded-xl border border-orange-200 bg-orange-50/40 p-4 space-y-3">
-          <span className="font-bold text-orange-950 text-sm block">Solution 2: Stale-While-Revalidate (Soft TTL)</span>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4 space-y-3">
+          <span className="font-bold text-[#111111] text-sm block">Solution 2: Stale-While-Revalidate (Soft TTL)</span>
           <p className="text-xs text-[#555555]">
             Instead of evicting the key at Soft TTL (e.g. 300s), Redis continues serving the slightly stale cached value instantly (&lt;2ms).
             An asynchronous background worker triggers a non-blocking refresh of PostgreSQL.
@@ -482,7 +482,7 @@ export function RedisEvictionPoliciesDiagram() {
       desc: "Evicts the least recently used keys among all keys using an approximate sampling algorithm.",
       whenToUse: "When every key stored in Redis can be safely reconstructed from PostgreSQL on a miss.",
       risk: "A sudden burst of random keys can evict hot keys if working set spikes.",
-      color: "border-orange-500 bg-orange-50/60",
+      color: "border-[#111111] bg-[#F4F4F5]",
     },
     "allkeys-lfu": {
       name: "allkeys-lfu (Frequency-Based)",
@@ -510,10 +510,10 @@ export function RedisEvictionPoliciesDiagram() {
   const current = policies[selectedPolicy];
 
   return (
-    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-[#E5E5E5] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3 mb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-orange-600 font-bold block">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#C2410C] font-bold block">
             Memory Capacity Management
           </span>
           <h4 className="font-bold text-[#111111] text-sm">Redis maxmemory-policy Comparison</h4>
@@ -524,7 +524,7 @@ export function RedisEvictionPoliciesDiagram() {
               key={k}
               onClick={() => setSelectedPolicy(k)}
               className={`px-2.5 py-1 text-xs font-mono font-bold rounded-lg transition-all cursor-pointer ${
-                selectedPolicy === k ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+                selectedPolicy === k ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               {k}

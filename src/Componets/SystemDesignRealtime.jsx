@@ -272,7 +272,7 @@ return (
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-700">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
                 <span>System Design Masterclass</span>
                 <span className="text-neutral-400">/</span>
                 <span>Advanced Distributed Systems</span>
@@ -289,8 +289,8 @@ return (
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800 border border-orange-200">
-                <Radio className="w-3.5 h-3.5 mr-1 text-orange-600" />
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
+                <Radio className="w-3.5 h-3.5 mr-1 text-[#C2410C]" />
                 Real-Time Systems
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#F4F4F5] text-[#555555] border border-[#E5E5E5]">
@@ -317,11 +317,11 @@ return (
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg transition-all border-b-2 ${
                     activeTab === tab.id
-                      ? "border-orange-600 bg-white text-[#111111] shadow-sm"
+                      ? "border-[#111111] bg-white text-[#111111]"
                       : "border-transparent text-[#555555] hover:text-[#111111] hover:bg-[#F4F4F5]/60"
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${activeTab === tab.id ? "text-orange-600" : "text-[#6B6B6B]"}`} />
+                  <Icon className={`w-4 h-4 ${activeTab === tab.id ? "text-[#C2410C]" : "text-[#6B6B6B]"}`} />
                   {tab.label}
                 </button>
               );
@@ -347,7 +347,7 @@ return (
               <div className="p-4 rounded-xl bg-white border border-[#E5E5E5]">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#555555] mb-3 flex items-center justify-between">
                   <span>Syllabus Breakdown</span>
-                  <span className="text-orange-600 font-mono">11 Lessons</span>
+                  <span className="text-[#C2410C] font-mono">11 Lessons</span>
                 </div>
                 <div className="space-y-1">
                   {[
@@ -397,8 +397,8 @@ return (
             <div className="lg:col-span-3 space-y-6">
               {/* LESSON 19.1 */}
               {activeLesson === "19.1" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 19.1</span>
                     <span>•</span>
                     <span>Introduction</span>
@@ -438,8 +438,8 @@ return (
 
               {/* LESSON 19.2 */}
               {activeLesson === "19.2" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 19.2</span>
                     <span>•</span>
                     <span>Fundamentals</span>
@@ -487,8 +487,8 @@ return (
 
               {/* LESSON 19.3 */}
               {activeLesson === "19.3" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 19.3</span>
                     <span>•</span>
                     <span>Protocols</span>
@@ -507,8 +507,8 @@ return (
 
               {/* LESSON 19.4 */}
               {activeLesson === "19.4" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 19.4</span>
                     <span>•</span>
                     <span>Protocol Design</span>
@@ -522,7 +522,7 @@ return (
                     and payload.
                   </p>
                   <div className="p-4 rounded-xl bg-[#111111] text-neutral-100 font-mono text-xs overflow-x-auto">
-                    <pre className="text-orange-300 mb-1">// Standardized Event Envelope Schema</pre>
+                    <pre className="text-[#6B6B6B] mb-1">// Standardized Event Envelope Schema</pre>
                     <pre className="text-neutral-200">{`{
   "eventId": "evt_93821",
   "type": "interview.question.updated",
@@ -541,7 +541,7 @@ return (
                       <div className="font-bold text-[#111111]">Commands vs. Events</div>
                       <p className="text-[#555555] mt-1">
                         <strong>Command:</strong> A client request that something happen (e.g.{" "}
-                        <code className="text-orange-700">interview.answer.submit</code>). The server
+                        <code className="text-[#C2410C]">interview.answer.submit</code>). The server
                         validates auth, applies DB state changes, and only then emits an event.
                       </p>
                       <p className="text-[#555555] mt-1">
@@ -564,8 +564,8 @@ return (
 
               {/* LESSON 19.5 */}
               {activeLesson === "19.5" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 19.5</span>
                     <span>•</span>
                     <span>Capacity Planning</span>
@@ -625,8 +625,8 @@ return (
 
               {/* LESSON 19.6 */}
               {activeLesson === "19.6" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 19.6</span>
                     <span>•</span>
                     <span>Scale-Out Architecture</span>
@@ -647,8 +647,8 @@ return (
 
               {/* LESSON 19.7 */}
               {activeLesson === "19.7" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 19.7</span>
                     <span>•</span>
                     <span>Presence Engineering</span>
@@ -669,8 +669,8 @@ return (
 
               {/* LESSON 19.8 */}
               {activeLesson === "19.8" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 19.8</span>
                     <span>•</span>
                     <span>Notifications</span>
@@ -712,8 +712,8 @@ WHERE read_at IS NULL;`}</pre>
 
               {/* LESSON 19.9 */}
               {activeLesson === "19.9" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 19.9</span>
                     <span>•</span>
                     <span>Fault Tolerance</span>
@@ -737,7 +737,7 @@ WHERE read_at IS NULL;`}</pre>
                     <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                       <div className="font-bold text-[#111111]">Cursor Replay vs Snapshot</div>
                       <p className="text-[#555555] mt-1">
-                        If offline &lt; 30s, replay delta from <code className="text-orange-700">lastEventId</code>.
+                        If offline &lt; 30s, replay delta from <code className="text-[#C2410C]">lastEventId</code>.
                         If offline &gt; 5 mins, instruct client to fetch fresh snapshot from REST/GraphQL.
                       </p>
                     </div>
@@ -754,8 +754,8 @@ WHERE read_at IS NULL;`}</pre>
 
               {/* LESSON 19.10 */}
               {activeLesson === "19.10" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 19.10</span>
                     <span>•</span>
                     <span>Security</span>
@@ -790,7 +790,7 @@ WHERE read_at IS NULL;`}</pre>
                     </div>
                     <div className="p-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                       <div className="font-bold text-[#111111] flex items-center gap-1.5">
-                        <Shield className="w-4 h-4 text-orange-600" />
+                        <Shield className="w-4 h-4 text-[#C2410C]" />
                         Periodic Session Revalidation
                       </div>
                       <p className="text-[#555555] mt-1">
@@ -814,8 +814,8 @@ WHERE read_at IS NULL;`}</pre>
 
               {/* LESSON 19.11 */}
               {activeLesson === "19.11" && (
-                <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider">
+                <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     <span>Lesson 19.11</span>
                     <span>•</span>
                     <span>Case Study</span>
@@ -832,7 +832,7 @@ WHERE read_at IS NULL;`}</pre>
                     <ol className="space-y-2 list-decimal list-inside text-[#555555]">
                       <li>
                         <strong>Candidate types code:</strong> Dispatched over authenticated WSS with
-                        room ID <code className="text-orange-700">interview:5001</code>.
+                        room ID <code className="text-[#C2410C]">interview:5001</code>.
                       </li>
                       <li>
                         <strong>WebSocket Gateway:</strong> Node 1 validates session JWT and publishes
@@ -864,11 +864,11 @@ WHERE read_at IS NULL;`}</pre>
         {activeTab === "simulators" && (
           <div className="space-y-8">
             {/* CAPACITY CALCULATOR */}
-            <div className="rounded-2xl border border-[#E5E5E5] bg-[#faf8f4] p-6">
+            <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4 mb-6">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-1">
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-orange-600" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] mb-1">
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#C2410C]" />
                     Interactive Capacity Planner
                   </span>
                   <h3 className="text-lg font-bold text-[#111111]">
@@ -886,7 +886,7 @@ WHERE read_at IS NULL;`}</pre>
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-semibold text-[#111111]">
                     <span>Concurrent Connections (N):</span>
-                    <span className="font-mono text-orange-600 font-bold">
+                    <span className="font-mono text-[#C2410C] font-bold">
                       {concurrentUsers.toLocaleString()} users
                     </span>
                   </div>
@@ -897,7 +897,7 @@ WHERE read_at IS NULL;`}</pre>
                     step="1000"
                     value={concurrentUsers}
                     onChange={(e) => setConcurrentUsers(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <div className="flex justify-between text-[10px] text-[#555555]">
                     <span>1k</span>
@@ -909,7 +909,7 @@ WHERE read_at IS NULL;`}</pre>
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-semibold text-[#111111]">
                     <span>Client Msgs / sec:</span>
-                    <span className="font-mono text-orange-600 font-bold">{clientMsgsPerSec} msg/s</span>
+                    <span className="font-mono text-[#C2410C] font-bold">{clientMsgsPerSec} msg/s</span>
                   </div>
                   <input
                     type="range"
@@ -918,7 +918,7 @@ WHERE read_at IS NULL;`}</pre>
                     step="0.05"
                     value={clientMsgsPerSec}
                     onChange={(e) => setClientMsgsPerSec(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <div className="flex justify-between text-[10px] text-[#555555]">
                     <span>0.05 (sparse)</span>
@@ -930,7 +930,7 @@ WHERE read_at IS NULL;`}</pre>
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-semibold text-[#111111]">
                     <span>Server Msgs / sec / client:</span>
-                    <span className="font-mono text-orange-600 font-bold">{serverMsgsPerSec} msg/s</span>
+                    <span className="font-mono text-[#C2410C] font-bold">{serverMsgsPerSec} msg/s</span>
                   </div>
                   <input
                     type="range"
@@ -939,7 +939,7 @@ WHERE read_at IS NULL;`}</pre>
                     step="0.1"
                     value={serverMsgsPerSec}
                     onChange={(e) => setServerMsgsPerSec(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <div className="flex justify-between text-[10px] text-[#555555]">
                     <span>0.1 (low)</span>
@@ -951,7 +951,7 @@ WHERE read_at IS NULL;`}</pre>
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-semibold text-[#111111]">
                     <span>Average Payload Size:</span>
-                    <span className="font-mono text-orange-600 font-bold">{payloadSizeKb} KB</span>
+                    <span className="font-mono text-[#C2410C] font-bold">{payloadSizeKb} KB</span>
                   </div>
                   <input
                     type="range"
@@ -960,7 +960,7 @@ WHERE read_at IS NULL;`}</pre>
                     step="0.1"
                     value={payloadSizeKb}
                     onChange={(e) => setPayloadSizeKb(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <div className="flex justify-between text-[10px] text-[#555555]">
                     <span>0.2 KB</span>
@@ -972,7 +972,7 @@ WHERE read_at IS NULL;`}</pre>
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-semibold text-[#111111]">
                     <span>Capacity Headroom Buffer:</span>
-                    <span className="font-mono text-orange-600 font-bold">{headroomPct}%</span>
+                    <span className="font-mono text-[#C2410C] font-bold">{headroomPct}%</span>
                   </div>
                   <input
                     type="range"
@@ -981,7 +981,7 @@ WHERE read_at IS NULL;`}</pre>
                     step="5"
                     value={headroomPct}
                     onChange={(e) => setHeadroomPct(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <div className="flex justify-between text-[10px] text-[#555555]">
                     <span>10% (lean)</span>
@@ -993,7 +993,7 @@ WHERE read_at IS NULL;`}</pre>
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-semibold text-[#111111]">
                     <span>Max Conns / Node:</span>
-                    <span className="font-mono text-orange-600 font-bold">{maxConnsPerNode} conns</span>
+                    <span className="font-mono text-[#C2410C] font-bold">{maxConnsPerNode} conns</span>
                   </div>
                   <input
                     type="range"
@@ -1002,7 +1002,7 @@ WHERE read_at IS NULL;`}</pre>
                     step="500"
                     value={maxConnsPerNode}
                     onChange={(e) => setMaxConnsPerNode(Number(e.target.value))}
-                    className="w-full accent-orange-600"
+                    className="w-full accent-[#111111]"
                   />
                   <div className="flex justify-between text-[10px] text-[#555555]">
                     <span>1k</span>
@@ -1028,7 +1028,7 @@ WHERE read_at IS NULL;`}</pre>
                 </div>
                 <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
                   <div className="text-[11px] font-medium text-[#555555]">Provisioned Bandwidth</div>
-                  <div className="text-xl font-bold font-mono text-orange-600 mt-0.5">
+                  <div className="text-xl font-bold font-mono text-[#C2410C] mt-0.5">
                     {provisionedBandwidthMbps} <span className="text-xs font-normal">Mbps</span>
                   </div>
                   <div className="text-[10px] text-[#555555]">Raw: {rawBandwidthMbps.toFixed(1)} Mbps</div>
@@ -1080,7 +1080,7 @@ WHERE read_at IS NULL;`}</pre>
                       <h4 className="text-sm font-bold text-[#111111]">{qa.question}</h4>
                       <p className="text-xs text-[#555555] mt-0.5">{qa.summary}</p>
                     </div>
-                    <span className="text-xs font-bold text-orange-600 px-2 py-1 rounded bg-orange-50 border border-orange-200">
+                    <span className="text-xs font-bold text-[#C2410C] px-2 py-1 rounded bg-[#F4F4F5] border border-[#E5E5E5]">
                       {expandedQA[qa.id] ? "Collapse" : "Expand"}
                     </span>
                   </button>
@@ -1120,9 +1120,9 @@ WHERE read_at IS NULL;`}</pre>
 
             <div className="grid grid-cols-1 gap-4">
               {/* LAB 1 */}
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Lab 1 · Protocol Selection
                   </span>
                   <span className="text-xs font-mono text-[#555555]">Architecture Decision</span>
@@ -1142,9 +1142,9 @@ WHERE read_at IS NULL;`}</pre>
               </div>
 
               {/* LAB 2 */}
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Lab 2 · WebSocket Server
                   </span>
                   <span className="text-xs font-mono text-[#555555]">Implementation & Auth</span>
@@ -1164,9 +1164,9 @@ WHERE read_at IS NULL;`}</pre>
               </div>
 
               {/* LAB 3 */}
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Lab 3 · Presence Engineering
                   </span>
                   <span className="text-xs font-mono text-[#555555]">Leases & Heartbeats</span>
@@ -1186,9 +1186,9 @@ WHERE read_at IS NULL;`}</pre>
               </div>
 
               {/* LAB 4 */}
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Lab 4 · Notifications
                   </span>
                   <span className="text-xs font-mono text-[#555555]">Durable Delivery Pipeline</span>
@@ -1209,9 +1209,9 @@ WHERE read_at IS NULL;`}</pre>
               </div>
 
               {/* LAB 5 */}
-              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5]">
+              <div className="p-5 rounded-xl bg-white border border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider">
                     Lab 5 · Horizontal Scaling
                   </span>
                   <span className="text-xs font-mono text-[#555555]">Redis Pub/Sub Cluster</span>
@@ -1238,7 +1238,7 @@ WHERE read_at IS NULL;`}</pre>
             TAB 5: KNOWLEDGE CHECK QUIZ (7 QUESTIONS)
             ===================================================================== */}
         {activeTab === "assessment" && (
-          <div className="p-6 rounded-2xl bg-white border border-[#E5E5E5] space-y-6">
+          <div className="p-6 rounded-xl bg-white border border-[#E5E5E5] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
                 <h3 className="text-xl font-bold text-[#111111]">Module 19 Knowledge Check</h3>
@@ -1251,7 +1251,7 @@ WHERE read_at IS NULL;`}</pre>
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-bold text-[#111111]">
                     Your Score:{" "}
-                    <span className="text-orange-600 font-mono">
+                    <span className="text-[#C2410C] font-mono">
                       {calculateScore()} / {quizQuestions.length}
                     </span>
                   </span>
@@ -1324,9 +1324,9 @@ WHERE read_at IS NULL;`}</pre>
                 <button
                   onClick={() => setQuizSubmitted(true)}
                   disabled={Object.keys(selectedAnswers).length < quizQuestions.length}
-                  className={`px-6 py-2.5 rounded-xl text-xs font-bold text-white transition-all shadow-sm ${
+                  className={`px-6 py-2.5 rounded-xl text-xs font-bold text-white transition-all ${
                     Object.keys(selectedAnswers).length === quizQuestions.length
-                      ? "bg-orange-600 hover:bg-orange-700 cursor-pointer"
+                      ? "bg-[#111111] hover:bg-[#27272A] cursor-pointer"
                       : "bg-[#D4D4D8] cursor-not-allowed"
                   }`}
                 >
@@ -1470,7 +1470,7 @@ WHERE read_at IS NULL;`}</pre>
         {/* =====================================================================
             MODULE COMPLETION & "WHAT COMES NEXT" BANNER
             ===================================================================== */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#faf8f4] border border-[#E5E5E5]">
+        <div className="mt-12 p-6 rounded-xl bg-[#faf8f4] border border-[#E5E5E5]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
@@ -1496,7 +1496,7 @@ WHERE read_at IS NULL;`}</pre>
               </button>
               <button
                 onClick={() => navigate("/learning/system-design/search")}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF6B2C] text-white shadow-xs hover:bg-[#C2410C] transition cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#111111] text-white hover:bg-[#C2410C] transition cursor-pointer"
               >
                 <span>Next: Module 20 (Search & Discovery)</span>
                 <ArrowRight className="w-3.5 h-3.5" />

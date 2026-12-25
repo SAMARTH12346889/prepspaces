@@ -133,8 +133,6 @@ return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#FF6B2C] selection:text-white">
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-10 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.04] rounded-full blur-[140px]" />
-        <div className="absolute bottom-10 right-10 w-[550px] h-[550px] bg-amber-500/[0.04] rounded-full blur-[150px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:px-8">
@@ -145,12 +143,11 @@ return (
         />
 
         {/* HERO BANNER */}
-        <div className="mb-8 overflow-hidden rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white shadow-2xl md:p-9 relative">
-          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
+        <div className="mb-8 overflow-hidden rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white md:p-9 relative">
 
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between relative z-10">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/30 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF6B2C] mb-3">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-[#111111] border border-[#111111] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF6B2C] mb-3">
                 <Cpu size={13} />
                 <span>How Compute Resources Actually Run Applications</span>
               </div>
@@ -165,17 +162,17 @@ return (
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-4  text-center min-w-[120px]">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-center min-w-[120px]">
                 <div className="font-mono text-2xl font-black text-[#FF6B2C]">12</div>
                 <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">Core Sections</div>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-4  text-center min-w-[120px]">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-center min-w-[120px]">
                 <div className="font-mono text-2xl font-black text-emerald-400">L = λW</div>
                 <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">Little's Law</div>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-4  text-center min-w-[120px]">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-center min-w-[120px]">
                 <div className="font-mono text-2xl font-black text-amber-400">8</div>
                 <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">Labs & Scenarios</div>
               </div>
@@ -184,7 +181,7 @@ return (
         </div>
 
         {/* MAIN INTERACTIVE COURSE CONTAINER */}
-        <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white/80 shadow-sm ">
+        <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white">
           {/* TOP CONTROLS & MODULE TITLE */}
           <div className="border-b border-[#E5E5E5] bg-[#faf8f4]/70 px-6 py-5 md:px-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -198,11 +195,11 @@ return (
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs font-bold text-[#555555] shadow-sm">
+                <span className="rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-xs font-bold text-[#555555]">
                   Topic {topicNumber} / {computeTopics.length}
                 </span>
 
-                <span className="rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-1.5 font-mono text-xs font-bold text-[#C2410C] shadow-sm">
+                <span className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] px-3.5 py-1.5 font-mono text-xs font-bold text-[#C2410C]">
                   {currentTopic.category}
                 </span>
               </div>
@@ -228,9 +225,9 @@ return (
                       key={topic.id}
                       type="button"
                       onClick={() => setSelectedTopic(index)}
-                      className={`group flex w-full items-start gap-3 rounded-2xl px-3.5 py-3 text-left transition-all ${
+                      className={`group flex w-full items-start gap-3 rounded-xl px-3.5 py-3 text-left transition-all ${
                         active
-                          ? "bg-[#FF6B2C] text-white font-bold shadow-[0_4px_16px_rgba(249,115,22,0.25)]"
+                          ? "bg-[#111111] text-white font-bold shadow-[0_4px_16px_rgba(249,115,22,0.25)]"
                           : "text-[#555555] hover:bg-[#F4F4F5] hover:text-[#111111]"
                       }`}
                     >
@@ -238,7 +235,7 @@ return (
                         className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl transition ${
                           active
                             ? "bg-white/20 text-white"
-                            : "bg-white text-[#555555] border border-[#E5E5E5] group-hover:border-orange-300 group-hover:text-[#C2410C]"
+                            : "bg-white text-[#555555] border border-[#E5E5E5] group-hover:border-[#D4D4D8] group-hover:text-[#C2410C]"
                         }`}
                       >
                         <Icon size={15} />
@@ -259,7 +256,7 @@ return (
                         </div>
                         <span
                           className={`mt-0.5 block text-[10px] truncate ${
-                            active ? "text-orange-100" : "text-neutral-400"
+                            active ? "text-[#6B6B6B]" : "text-neutral-400"
                           }`}
                         >
                           {topic.category}
@@ -274,7 +271,7 @@ return (
               <div className="mt-6 border-t border-[#E5E5E5] pt-4 px-2 space-y-2">
                 <button
                   onClick={() => setSelectedTopic(11)} // Compute Failure Game
-                  className="flex w-full items-center justify-between rounded-xl border border-red-200 bg-red-50/70 p-2.5 text-xs font-bold text-red-800 hover:bg-red-100 transition shadow-sm"
+                  className="flex w-full items-center justify-between rounded-xl border border-red-200 bg-red-50/70 p-2.5 text-xs font-bold text-red-800 hover:bg-red-100 transition"
                 >
                   <span className="flex items-center gap-2">
                     <ShieldAlert size={14} className="text-red-600" />
@@ -285,7 +282,7 @@ return (
 
                 <button
                   onClick={() => setSelectedTopic(9)} // Capacity Planning & Little's Law
-                  className="flex w-full items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition shadow-sm"
+                  className="flex w-full items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition"
                 >
                   <span className="flex items-center gap-2">
                     <Gauge size={14} className="text-emerald-600" />
@@ -299,13 +296,13 @@ return (
             {/* MAIN CONTENT AREA */}
             <main className="min-w-0 p-5 md:p-8">
               {/* SUMMARY CARD */}
-              <div className="rounded-2xl border border-orange-200/80 bg-orange-50/50 p-5 ">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-5">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FF6B2C] text-white">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#111111] text-white">
                     <Lightbulb size={18} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-orange-800">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#111111]">
                       Core Compute Architecture Invariant
                     </h4>
                     <p className="mt-1 text-sm md:text-base leading-relaxed text-[#111111] font-medium">
@@ -340,7 +337,7 @@ return (
               </div>
 
               {/* IN-DEPTH THEORY SECTION */}
-              <section className="mt-8 rounded-2xl border border-[#E5E5E5] bg-white shadow-sm">
+              <section className="mt-8 rounded-xl border border-[#E5E5E5] bg-white">
                 <div className="border-b border-[#E5E5E5] px-6 py-4 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <BookOpen size={18} className="text-[#FF6B2C]" />
@@ -363,7 +360,7 @@ return (
               </section>
 
               {/* KEY PRINCIPLES */}
-              <section className="mt-6 rounded-2xl border border-[#E5E5E5] bg-white shadow-sm overflow-hidden">
+              <section className="mt-6 rounded-xl border border-[#E5E5E5] bg-white overflow-hidden">
                 <div
                   onClick={() => setShowDetails((prev) => !prev)}
                   className="flex items-center justify-between border-b border-[#E5E5E5] px-6 py-4 cursor-pointer hover:bg-[#FAFAFA] transition"
@@ -391,7 +388,7 @@ return (
 
               {/* SENIOR ARCHITECT DECISION */}
               {currentTopic.architectDecision && (
-                <section className="mt-6 rounded-2xl border border-[#27272a] bg-[#111111] p-6 text-white shadow-xl">
+                <section className="mt-6 rounded-xl border border-[#27272a] bg-[#111111] p-6 text-white">
                   <div className="flex items-center gap-2 text-[#FF6B2C] mb-2 font-mono text-xs font-bold uppercase tracking-wider">
                     <Shield size={16} />
                     <span>Senior Architect Decision Rationale</span>
@@ -404,7 +401,7 @@ return (
 
               {/* TECHNICAL INTERVIEW QUESTIONS */}
               {currentTopic.interviewQuestions && currentTopic.interviewQuestions.length > 0 && (
-                <section className="mt-6 rounded-2xl border border-[#E5E5E5] bg-white shadow-sm p-6">
+                <section className="mt-6 rounded-xl border border-[#E5E5E5] bg-white p-6">
                   <div className="flex items-center gap-2 mb-4">
                     <MessageSquare size={18} className="text-[#FF6B2C]" />
                     <h3 className="font-bold text-[#111111]">
@@ -422,7 +419,7 @@ return (
                           <span className="text-[#C2410C] font-mono">Q:</span>
                           <span>{qa.q}</span>
                         </div>
-                        <div className="mt-2.5 flex items-start gap-2 text-xs md:text-sm leading-relaxed text-[#555555] pl-4 border-l-2 border-orange-300">
+                        <div className="mt-2.5 flex items-start gap-2 text-xs md:text-sm leading-relaxed text-[#555555] pl-4 border-l-2 border-[#E5E5E5]">
                           <span className="text-neutral-400 font-mono">A:</span>
                           <span>{qa.a}</span>
                         </div>
@@ -445,7 +442,7 @@ return (
                 <button
                   type="button"
                   onClick={previousTopic}
-                  className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-2.5 text-xs md:text-sm font-bold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition shadow-sm"
+                  className="flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white px-5 py-2.5 text-xs md:text-sm font-bold text-[#555555] hover:border-[#E5E5E5] hover:text-[#FF6B2C] transition"
                 >
                   <ArrowLeft size={16} />
                   <span>Previous: {selectedTopic === 0 ? "Last Topic" : computeTopics[selectedTopic - 1].shortTitle}</span>
@@ -454,7 +451,7 @@ return (
                 <button
                   type="button"
                   onClick={nextTopic}
-                  className="flex items-center gap-2 rounded-xl bg-[#FF6B2C] hover:bg-[#C2410C] px-6 py-2.5 text-xs md:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:scale-105 active:scale-95"
+                  className="flex items-center gap-2 rounded-xl bg-[#111111] hover:bg-[#C2410C] px-6 py-2.5 text-xs md:text-sm font-bold text-white transition hover:scale-105 active:scale-95"
                 >
                   <span>Next: {selectedTopic === computeTopics.length - 1 ? "Overview" : computeTopics[selectedTopic + 1].shortTitle}</span>
                   <ArrowRight size={16} />
@@ -558,7 +555,7 @@ function VisualComputeDiagram({
 
 function ComputeHierarchyDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -571,7 +568,7 @@ function ComputeHierarchyDiagram() {
       </div>
 
       <div className="space-y-3 font-mono text-xs">
-        <div className="rounded-xl border border-orange-300 bg-orange-50/70 p-3 flex items-center justify-between">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3 flex items-center justify-between">
           <span className="font-bold text-[#C2410C]">1. Application Code (JavaScript / Go / Python)</span>
           <span className="text-[10px] text-[#6B6B6B]">Node.js V8 / Go Runtime</span>
         </div>
@@ -581,7 +578,7 @@ function ComputeHierarchyDiagram() {
           <span className="text-[10px] text-[#6B6B6B]">Linux CFS / systemd</span>
         </div>
 
-        <div className="rounded-xl border border-[#FFD4C0] bg-[#FFF4EE]/70 p-3 flex items-center justify-between">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3 flex items-center justify-between">
           <span className="font-bold text-[#C2410C]">3. Hypervisor Scheduling (vCPU Time-Slicing)</span>
           <span className="text-[10px] text-[#6B6B6B]">KVM / AWS Nitro / Hyper-V</span>
         </div>
@@ -597,7 +594,7 @@ function ComputeHierarchyDiagram() {
 
 function CpuCoreThreadDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -609,26 +606,26 @@ function CpuCoreThreadDiagram() {
         </div>
       </div>
 
-      <div className="rounded-2xl border-2 border-[#D4D4D8] bg-[#FAFAFA] p-4">
+      <div className="rounded-xl border-2 border-[#D4D4D8] bg-[#FAFAFA] p-4">
         <span className="font-mono text-xs font-bold text-[#555555] block mb-2">
           Physical CPU Socket (e.g. 64 Physical Cores)
         </span>
 
         <div className="grid md:grid-cols-2 gap-4">
           {/* Core 1 */}
-          <div className="rounded-xl border-2 border-orange-300 bg-white p-4">
+          <div className="rounded-xl border-2 border-[#E5E5E5] bg-white p-4">
             <span className="font-mono text-xs font-bold text-[#C2410C] block mb-2">
               Physical Core 01 (Hardware ALU + L1/L2 Cache)
             </span>
 
             <div className="grid grid-cols-2 gap-2 text-center text-xs font-mono">
-              <div className="rounded-lg bg-orange-100 border border-orange-300 p-2">
-                <span className="font-bold text-orange-950 block">vCPU 0</span>
-                <span className="text-[10px] text-orange-700">Thread 1</span>
+              <div className="rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] p-2">
+                <span className="font-bold text-[#111111] block">vCPU 0</span>
+                <span className="text-[10px] text-[#C2410C]">Thread 1</span>
               </div>
-              <div className="rounded-lg bg-orange-100 border border-orange-300 p-2">
-                <span className="font-bold text-orange-950 block">vCPU 1</span>
-                <span className="text-[10px] text-orange-700">Thread 2</span>
+              <div className="rounded-lg bg-[#F4F4F5] border border-[#E5E5E5] p-2">
+                <span className="font-bold text-[#111111] block">vCPU 1</span>
+                <span className="text-[10px] text-[#C2410C]">Thread 2</span>
               </div>
             </div>
             <p className="mt-2 text-[11px] text-[#6B6B6B]">
@@ -689,7 +686,7 @@ function BottleneckDiagnosticTree() {
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -706,7 +703,7 @@ function BottleneckDiagnosticTree() {
               key={key}
               onClick={() => setActiveCheck(key)}
               className={`rounded-lg px-3 py-1 font-mono text-xs font-bold uppercase transition ${
-                activeCheck === key ? "bg-[#FF6B2C] text-white shadow-xs" : "text-[#555555] hover:text-[#111111]"
+                activeCheck === key ? "bg-[#111111] text-white" : "text-[#555555] hover:text-[#111111]"
               }`}
             >
               {key}
@@ -715,12 +712,12 @@ function BottleneckDiagnosticTree() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-orange-200 bg-orange-50/60 p-4">
+      <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-4">
         <div className="flex items-center justify-between mb-2">
           <span className="font-mono text-xs font-bold text-[#C2410C]">
             Diagnostic Signal: {bottlenecks[activeCheck].metric}
           </span>
-          <span className="rounded-full bg-orange-200 px-2.5 py-0.5 font-mono text-[10px] font-bold text-orange-900">
+          <span className="rounded-full bg-[#F4F4F5] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#111111]">
             {bottlenecks[activeCheck].type}
           </span>
         </div>
@@ -742,7 +739,7 @@ function MachineFamiliesGrid() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -786,7 +783,7 @@ function MachineFamiliesGrid() {
 
 function ContainerBinPackingDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -806,7 +803,7 @@ function ContainerBinPackingDiagram() {
             <span className="text-emerald-700">75% Utilized</span>
           </div>
           <div className="space-y-1.5 font-mono text-xs">
-            <div className="p-2 rounded bg-orange-100 border border-orange-300 text-orange-900">
+            <div className="p-2 rounded bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111]">
               Pod A (Checkout) • Req: 2 CPU / 4 GB
             </div>
             <div className="p-2 rounded bg-[#F4F4F5] border border-[#D4D4D8] text-[#111111]">
@@ -825,10 +822,10 @@ function ContainerBinPackingDiagram() {
             <span className="text-emerald-700">65% Utilized</span>
           </div>
           <div className="space-y-1.5 font-mono text-xs">
-            <div className="p-2 rounded bg-orange-100 border border-orange-300 text-orange-900">
+            <div className="p-2 rounded bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111]">
               Pod A Replica (Checkout Anti-Affinity) • Req: 2 CPU / 4 GB
             </div>
-            <div className="p-2 rounded bg-[#FFF4EE] border border-[#FFD4C0] text-[#9A3412]">
+            <div className="p-2 rounded bg-[#F4F4F5] border border-[#E5E5E5] text-[#9A3412]">
               Pod C (Auth Service) • Req: 3 CPU / 8 GB
             </div>
             <div className="p-2 rounded bg-[#E5E5E5] text-[#555555] text-[10px]">
@@ -843,7 +840,7 @@ function ContainerBinPackingDiagram() {
 
 function CpuVsGpuArchitectureDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -897,7 +894,7 @@ function CpuVsGpuArchitectureDiagram() {
 
 function AutoscalingEngineDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -922,8 +919,8 @@ function AutoscalingEngineDiagram() {
           <span className="text-[10px] text-[#6B6B6B]">Target: 60% CPU (Current: 85%)</span>
         </div>
 
-        <div className="rounded-xl border-2 border-orange-400 bg-orange-50 p-3">
-          <span className="text-[10px] text-orange-600 block mb-1">Step 3</span>
+        <div className="rounded-xl border-2 border-[#E5E5E5] bg-[#F4F4F5] p-3">
+          <span className="text-[10px] text-[#C2410C] block mb-1">Step 3</span>
           <span className="font-bold text-[#C2410C] block">Scaling Decision</span>
           <span className="text-[10px] text-[#555555]">Scale Out: Desired Capacity + 3</span>
         </div>
@@ -940,7 +937,7 @@ function AutoscalingEngineDiagram() {
 
 function ComputeGranularityDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -959,9 +956,9 @@ function ComputeGranularityDiagram() {
           <p className="text-[#555555]">You manage full OS kernel, patches, background daemons, security agents, and static capacity.</p>
         </div>
 
-        <div className="rounded-xl border-2 border-orange-300 bg-orange-50/60 p-4">
+        <div className="rounded-xl border-2 border-[#E5E5E5] bg-[#F4F4F5] p-4">
           <span className="font-mono text-xs font-bold text-[#C2410C] block mb-1">Container (Kubernetes / ECS)</span>
-          <span className="font-mono text-[10px] text-orange-700 block mb-2">Unit: Application Environment</span>
+          <span className="font-mono text-[10px] text-[#C2410C] block mb-2">Unit: Application Environment</span>
           <p className="text-[#555555]">You package code and dependencies. Shared host kernel gives 10x density and fast startup.</p>
         </div>
 
@@ -977,7 +974,7 @@ function ComputeGranularityDiagram() {
 
 function BatchSpotArchitectureDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -996,7 +993,7 @@ function BatchSpotArchitectureDiagram() {
 
         <div className="text-neutral-400">↓ Enqueue Messages</div>
 
-        <div className="rounded-xl border-2 border-orange-400 bg-orange-50 px-6 py-2.5 text-center">
+        <div className="rounded-xl border-2 border-[#E5E5E5] bg-[#F4F4F5] px-6 py-2.5 text-center">
           <span className="font-bold text-[#C2410C] block">Amazon SQS / Google Cloud Pub/Sub</span>
           <span className="text-[10px] text-[#6B6B6B]">Decouples web tier from heavy processing</span>
         </div>
@@ -1034,7 +1031,7 @@ function LittlesLawCalculatorDiagram({
   concurrency,
 }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1059,7 +1056,7 @@ function LittlesLawCalculatorDiagram({
             type="number"
             value={arrivalRate}
             onChange={(e) => setArrivalRate(e.target.value)}
-            className="w-full rounded-lg border border-orange-300 bg-orange-50 px-3 py-1.5 font-mono text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FF6B2C]"
+            className="w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1.5 font-mono text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FF6B2C]"
           />
         </div>
 
@@ -1071,7 +1068,7 @@ function LittlesLawCalculatorDiagram({
             type="number"
             value={latencyMs}
             onChange={(e) => setLatencyMs(e.target.value)}
-            className="w-full rounded-lg border border-orange-300 bg-orange-50 px-3 py-1.5 font-mono text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FF6B2C]"
+            className="w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1.5 font-mono text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FF6B2C]"
           />
         </div>
 
@@ -1083,7 +1080,7 @@ function LittlesLawCalculatorDiagram({
             type="number"
             value={headroomPct}
             onChange={(e) => setHeadroomPct(e.target.value)}
-            className="w-full rounded-lg border border-orange-300 bg-orange-50 px-3 py-1.5 font-mono text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FF6B2C]"
+            className="w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-3 py-1.5 font-mono text-xs font-bold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FF6B2C]"
           />
         </div>
       </div>
@@ -1098,12 +1095,12 @@ function LittlesLawCalculatorDiagram({
           <span className="text-[10px] text-neutral-400">In-flight requests</span>
         </div>
 
-        <div className="rounded-xl border border-orange-300 bg-orange-50/70 p-3 text-center">
-          <span className="font-mono text-[10px] text-orange-700 uppercase block font-bold">With Headroom</span>
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#F4F4F5] p-3 text-center">
+          <span className="font-mono text-[10px] text-[#C2410C] uppercase block font-bold">With Headroom</span>
           <div className="text-xl font-black text-[#C2410C] font-mono mt-1">
             {concurrency.withHeadroom.toLocaleString()}
           </div>
-          <span className="text-[10px] text-orange-600">Peak buffer target</span>
+          <span className="text-[10px] text-[#C2410C]">Peak buffer target</span>
         </div>
 
         <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3 text-center">
@@ -1139,7 +1136,7 @@ function CrossCloudComputeTable() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
@@ -1190,7 +1187,7 @@ function ComputeGameSimulator({
   const historyForCurrent = gameHistory[currentScenario.id];
 
   return (
-    <div className="overflow-hidden rounded-2xl border-2 border-orange-300 bg-white p-5 md:p-6 shadow-md">
+    <div className="overflow-hidden rounded-xl border-2 border-[#E5E5E5] bg-white p-5 md:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C2410C] flex items-center gap-1.5">
@@ -1203,7 +1200,7 @@ function ComputeGameSimulator({
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-mono font-bold text-[#C2410C]">
+          <div className="rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] px-3 py-1 text-xs font-mono font-bold text-[#C2410C]">
             Score: {gameScore} / 90
           </div>
 
@@ -1214,7 +1211,7 @@ function ComputeGameSimulator({
                 onClick={() => setGameScenarioIndex(idx)}
                 className={`h-7 w-7 rounded-lg font-mono text-xs font-bold transition ${
                   gameScenarioIndex === idx
-                    ? "bg-[#FF6B2C] text-white"
+                    ? "bg-[#111111] text-white"
                     : gameHistory[s.id]
                     ? gameHistory[s.id].isCorrect
                       ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
@@ -1241,7 +1238,7 @@ function ComputeGameSimulator({
       <div className="space-y-2.5">
         {currentScenario.options.map((opt) => {
           const isSelected = historyForCurrent?.optionId === opt.id;
-          let btnStyle = "border-[#E5E5E5] hover:border-orange-300 bg-white";
+          let btnStyle = "border-[#E5E5E5] hover:border-[#D4D4D8] bg-white";
 
           if (isSelected) {
             btnStyle = opt.isCorrect
@@ -1293,7 +1290,7 @@ function ComputeGameSimulator({
         <button
           disabled={gameScenarioIndex === computeGameScenarios.length - 1}
           onClick={() => setGameScenarioIndex((prev) => prev + 1)}
-          className="rounded-lg bg-[#FF6B2C] px-4 py-1.5 text-xs font-bold text-white shadow-xs disabled:opacity-40"
+          className="rounded-lg bg-[#111111] px-4 py-1.5 text-xs font-bold text-white disabled:opacity-40"
         >
           Next Scenario
         </button>

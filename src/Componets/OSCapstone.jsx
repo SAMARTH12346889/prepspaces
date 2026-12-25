@@ -246,7 +246,7 @@ export default function OSCapstone() {
 return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex flex-col font-sans selection:bg-[#C2410C]/15">
       {/* Top Header & Navigation */}
-      <header className="sticky top-0 z-40 bg-[#FAFAFA]/90  border-b border-[#E5E5E5] px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-[#FAFAFA]/90 border-b border-[#E5E5E5] px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate("/learning")}
@@ -256,7 +256,7 @@ return (
             <ArrowLeft size={18} />
           </button>
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#C2410C] flex items-center justify-center text-white shadow-xs">
+            <div className="w-8 h-8 rounded-xl bg-[#111111] flex items-center justify-center text-white">
               <Compass size={18} />
             </div>
             <div>
@@ -264,7 +264,7 @@ return (
                 <span className="text-xs font-bold tracking-wider uppercase text-[#C2410C]">
                   Operating Systems Master Course · Module 23 (Capstone)
                 </span>
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-orange-100 text-[#C2410C] border border-orange-200/60">
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#C2410C] border border-[#E5E5E5]">
                   xv6 / RISC-V Kernel Lab
                 </span>
               </div>
@@ -290,10 +290,9 @@ return (
       />
 
         {/* Module Hero Banner */}
-        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 shadow-xs relative overflow-hidden">
-          <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-orange-500/5 blur-3xl pointer-events-none" />
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 relative overflow-hidden">
           <div className="space-y-4 max-w-4xl relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/70 text-[#C2410C] text-xs font-bold border border-orange-200/80">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F5] text-[#C2410C] text-xs font-bold border border-[#E5E5E5]">
               <Award size={13} />
               <span>Capstone Project · MIT xv6/RISC-V · Hands-On Systems Engineering</span>
             </div>
@@ -308,19 +307,19 @@ return (
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Stage 1</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">xv6 &amp; QEMU Setup</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Stage 2</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">Execution &amp; Trap Trace</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Stage 3</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">getppid() Extension</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
+              <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]/80">
                 <div className="text-xs text-[#6B6B6B] font-medium">Stage 4</div>
                 <div className="text-sm font-bold text-[#111111] mt-0.5">Testing &amp; Technical Report</div>
               </div>
@@ -345,7 +344,7 @@ return (
               onClick={() => setActiveLesson(tab.id)}
               className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                 activeLesson === tab.id
-                  ? "bg-[#C2410C] text-white shadow-xs"
+                  ? "bg-[#111111] text-white"
                   : "bg-white text-[#555555] hover:text-[#111111] border border-[#E5E5E5] hover:border-[#D4D4D8]"
               }`}
             >
@@ -371,7 +370,7 @@ return (
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">Prerequisites &amp; Packages (Ubuntu/Debian)</span>
                 <p className="text-[#555555] leading-relaxed">
                   Install the RISC-V cross-compiler and QEMU system emulator:
@@ -384,7 +383,7 @@ return (
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">Cloning &amp; Baseline Verification</span>
                 <p className="text-[#555555] leading-relaxed">
                   Clone MIT xv6-riscv and record your exact commit hash:
@@ -400,7 +399,7 @@ return (
             </div>
 
             {/* Baseline Acceptance Criteria */}
-            <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 text-xs text-[#555555] space-y-2">
+            <div className="p-4 rounded-xl bg-amber-50/60 border border-amber-200 text-xs text-[#555555] space-y-2">
               <span className="font-bold text-amber-950">Baseline Acceptance Gate:</span>
               <ul className="list-disc pl-4 space-y-1 text-[#555555]">
                 <li>Repository compiles cleanly without compiler warnings (`make`)</li>
@@ -429,7 +428,7 @@ return (
             </div>
 
             {/* Interactive Simulator: Boot Sequence Explorer */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
@@ -447,7 +446,7 @@ return (
                       onClick={() => setBootStage(idx)}
                       className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
                         bootStage === idx
-                          ? "bg-[#C2410C] text-white shadow-2xs"
+                          ? "bg-[#111111] text-white shadow-2xs"
                           : "bg-white text-[#555555] border border-[#D4D4D8] hover:bg-[#FAFAFA]"
                       }`}
                     >
@@ -460,7 +459,7 @@ return (
               <div className="p-4 rounded-xl bg-white border border-[#E5E5E5] space-y-3 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-sm text-[#111111]">{bootStages[bootStage].name}</span>
-                  <span className="px-2 py-0.5 rounded bg-orange-100 text-[#C2410C] font-mono font-bold">
+                  <span className="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#C2410C] font-mono font-bold">
                     {bootStages[bootStage].mode}
                   </span>
                 </div>
@@ -524,7 +523,7 @@ return (
             </div>
 
             {/* Interactive Simulator: 6-Step Execution Trace */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
@@ -549,7 +548,7 @@ return (
                   <button
                     disabled={trapStep === trapExecutionSteps.length - 1}
                     onClick={() => setTrapStep((prev) => Math.min(trapExecutionSteps.length - 1, prev + 1))}
-                    className="px-2.5 py-1 rounded-lg bg-[#C2410C] hover:bg-[#C2410C]/90 text-white disabled:opacity-40 text-xs font-medium"
+                    className="px-2.5 py-1 rounded-lg bg-[#111111] hover:bg-[#C2410C]/90 text-white disabled:opacity-40 text-xs font-medium"
                   >
                     Next Step
                   </button>
@@ -599,7 +598,7 @@ return (
             </div>
 
             {/* Interactive Simulator: Patch Diff & Invariant Checker */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
@@ -703,7 +702,7 @@ return (
             </div>
 
             {/* Interactive Simulator: make grade Terminal */}
-            <div className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
+            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h4 className="text-sm font-bold text-[#111111] flex items-center gap-2">
@@ -717,14 +716,14 @@ return (
                 <button
                   disabled={testRunning}
                   onClick={runGradeTest}
-                  className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-bold text-xs shadow-2xs inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-bold text-xs shadow-2xs inline-flex items-center gap-1.5"
                 >
                   <Play size={14} />
                   <span>{testRunning ? "Running tests..." : "Execute 'make grade'"}</span>
                 </button>
               </div>
 
-              <div className="bg-[#111111] text-neutral-200 p-4 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner leading-relaxed min-h-48">
+              <div className="bg-[#111111] text-neutral-200 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed min-h-48">
                 <div className="text-neutral-400">$ make grade</div>
                 {testRunning ? (
                   <div className="text-amber-400 animate-pulse pt-2">
@@ -812,7 +811,7 @@ return (
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">Option A: Process Scheduling</span>
                 <p className="text-[#555555] leading-relaxed">
                   Instrument `scheduler()` in <code className="font-mono text-[#C2410C]">kernel/proc.c</code>:
@@ -820,7 +819,7 @@ return (
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">Option B: Virtual Memory</span>
                 <p className="text-[#555555] leading-relaxed">
                   Instrument physical page allocation in <code className="font-mono text-[#C2410C]">kernel/kalloc.c</code>:
@@ -828,7 +827,7 @@ return (
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
                 <span className="font-bold text-[#111111] text-sm">Option C: Syscall Tracing</span>
                 <p className="text-[#555555] leading-relaxed">
                   Instrument <code className="font-mono text-[#C2410C]">kernel/syscall.c</code>:
@@ -837,7 +836,7 @@ return (
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 text-xs text-[#555555] space-y-1">
+            <div className="p-4 rounded-xl bg-amber-50/60 border border-amber-200 text-xs text-[#555555] space-y-1">
               <span className="font-bold text-amber-950">Heisenbug Warning:</span>
               <p className="leading-relaxed">
                 Do not insert unconditional printf statements in high-frequency loops (such as the scheduler)!
@@ -960,7 +959,7 @@ Discussion of PID recycling and unprivileged process boundaries.`,
                   <span>{copiedSnippet === "capstone_report_template" ? "Copied" : "Copy Template"}</span>
                 </button>
               </div>
-              <div className="bg-[#111111] text-neutral-300 p-4 rounded-2xl font-mono text-xs leading-relaxed max-h-48 overflow-y-auto">
+              <div className="bg-[#111111] text-neutral-300 p-4 rounded-xl font-mono text-xs leading-relaxed max-h-48 overflow-y-auto">
                 <div className="text-[#FF8A57] font-bold"># xv6/RISC-V Capstone Engineering Report</div>
                 <div>1. Project Overview</div>
                 <div>2. Problem Statement &amp; Requirements</div>
@@ -996,7 +995,7 @@ Discussion of PID recycling and unprivileged process boundaries.`,
                 const isCorrect = userAns === q.correct;
 
                 return (
-                  <div key={q.id} className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                  <div key={q.id} className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-start gap-3">
                       <span className="w-6 h-6 rounded-full bg-white border border-[#E5E5E5] text-[#555555] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                         {idx + 1}
@@ -1016,7 +1015,7 @@ Discussion of PID recycling and unprivileged process boundaries.`,
                             btnStyle =
                               showQuizResults && !isCorrect
                                 ? "bg-red-50 border-red-400 text-red-900 font-bold"
-                                : "bg-orange-50 border-[#C2410C] text-orange-950 font-bold";
+                                : "bg-[#F4F4F5] border-[#C2410C] text-[#111111] font-bold";
                           }
                         }
 
@@ -1061,7 +1060,7 @@ Discussion of PID recycling and unprivileged process boundaries.`,
               <button
                 onClick={() => setShowQuizResults(true)}
                 disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs shadow-xs"
+                className="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 disabled:opacity-50 text-white font-medium text-xs"
               >
                 Check Answers
               </button>
@@ -1099,7 +1098,7 @@ Discussion of PID recycling and unprivileged process boundaries.`,
               <div
                 key={item.key}
                 onClick={() => toggleChecklist(item.key)}
-                className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer select-none transition-all ${
+                className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer select-none transition-all ${
                   checklist[item.key]
                     ? "bg-emerald-50/50 border-emerald-300 text-[#111111]"
                     : "bg-[#FAFAFA]/50 border-[#E5E5E5] text-[#555555] hover:bg-white"
@@ -1122,7 +1121,7 @@ Discussion of PID recycling and unprivileged process boundaries.`,
         <div className="module-footer-nav pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/testing")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#D4D4D8] bg-white text-[#555555] hover:bg-[#FAFAFA] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Previous: Module 22 (OS Design, Testing &amp; Failure Analysis)</span>
@@ -1130,7 +1129,7 @@ Discussion of PID recycling and unprivileged process boundaries.`,
 
           <button
             onClick={() => navigate("/learning/os/final-capstone")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors shadow-xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors"
           >
             <span>Next: Module 24 (Final Capstone — OS Engineering Lab)</span>
             <ArrowRight size={16} />

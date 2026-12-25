@@ -350,11 +350,11 @@ return (
       />
 
         {/* Module Header Card */}
-        <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 shadow-sm">
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 tracking-wide uppercase">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555] tracking-wide uppercase">
                   Module 3 · Advanced Foundations
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
@@ -394,7 +394,7 @@ return (
               onClick={() => setActiveTab("theory")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "theory"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -405,7 +405,7 @@ return (
               onClick={() => setActiveTab("interactive-lab")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "interactive-lab"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -416,7 +416,7 @@ return (
               onClick={() => setActiveTab("checklist")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "checklist"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -427,7 +427,7 @@ return (
               onClick={() => setActiveTab("quiz")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                 activeTab === "quiz"
-                  ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/50"
+                  ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5]"
                   : "text-[#555555] hover:text-[#111111] hover:bg-[#FAFAFA]"
               }`}
             >
@@ -441,49 +441,49 @@ return (
         {activeTab === "theory" && (
           <div className="space-y-10">
             {/* Roadmap Overview */}
-            <div className="bg-[#111111] text-neutral-100 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div className="bg-[#111111] text-neutral-100 rounded-xl p-6 sm:p-8">
               <h2 className="text-xl font-bold font-serif tracking-tight text-white mb-4 flex items-center gap-2">
-                <Compass className="w-5 h-5 text-orange-400" />
+                <Compass className="w-5 h-5 text-[#C2410C]" />
                 Module Roadmap & Systems Architecture
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 1</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 1</span>
                   <h4 className="font-semibold text-white mt-1">C Memory Fundamentals</h4>
                   <p className="text-xs text-neutral-400 mt-1">Pointers, addresses, arrays, alignment, padding & offsetof.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 2</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 2</span>
                   <h4 className="font-semibold text-white mt-1">Process Memory Layout</h4>
                   <p className="text-xs text-neutral-400 mt-1">Stack frames, heap arenas, BSS, data segment, text & ASLR.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 3</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 3</span>
                   <h4 className="font-semibold text-white mt-1">Source to Executable</h4>
                   <p className="text-xs text-neutral-400 mt-1">Preprocessing (.i), assembly (.s), object files (.o), linking & ELF.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 4</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 4</span>
                   <h4 className="font-semibold text-white mt-1">Libraries & Runtime</h4>
                   <p className="text-xs text-neutral-400 mt-1">Static archives (.a) vs dynamic shared objects (.so), ldd & PIC.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 5</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 5</span>
                   <h4 className="font-semibold text-white mt-1">Safety & Debugging</h4>
                   <p className="text-xs text-neutral-400 mt-1">Undefined behavior, buffer overflows, AddressSanitizer & GDB.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 6</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 6</span>
                   <h4 className="font-semibold text-white mt-1">File Descriptors & Syscalls</h4>
                   <p className="text-xs text-neutral-400 mt-1">POSIX open, read, write, errno EINTR loops & resource cleanup.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Lesson 7</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Lesson 7</span>
                   <h4 className="font-semibold text-white mt-1">Systems Workflow</h4>
                   <p className="text-xs text-neutral-400 mt-1">GCC warning flags (-Wall -Wextra), Makefiles with tabs & builds.</p>
                 </div>
                 <div className="p-3.5 bg-[#262626]/80 rounded-xl border border-[#3F3F46]/60">
-                  <span className="text-orange-400 font-bold font-mono">Capstone</span>
+                  <span className="text-[#C2410C] font-bold font-mono">Capstone</span>
                   <h4 className="font-semibold text-white mt-1">Capstone Lab</h4>
                   <p className="text-xs text-neutral-400 mt-1">Multi-file C build, readelf inspection, objdump, strace & ASan fix.</p>
                 </div>
@@ -491,9 +491,9 @@ return (
             </div>
 
             {/* LESSON 1: C MEMORY FUNDAMENTALS */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 1
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -504,7 +504,7 @@ return (
               {/* 1.1 Why C Matters */}
               <div className="space-y-4">
                 <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-mono font-bold">1.1</span>
+                  <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono font-bold">1.1</span>
                   Why C Matters to Operating Systems
                 </h3>
                 <p className="text-[#555555] leading-relaxed">
@@ -534,7 +534,7 @@ return (
               {/* 1.2 Pointers & Addresses */}
               <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
                 <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-mono font-bold">1.2</span>
+                  <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono font-bold">1.2</span>
                   Pointers and Addresses
                 </h3>
                 <p className="text-[#555555] leading-relaxed">
@@ -606,7 +606,7 @@ int main(void) {
               {/* 1.3 Arrays and Pointer Arithmetic */}
               <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
                 <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-mono font-bold">1.3</span>
+                  <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono font-bold">1.3</span>
                   Arrays and Pointer Arithmetic
                 </h3>
                 <p className="text-[#555555] leading-relaxed">
@@ -627,7 +627,7 @@ int main(void) {
               {/* 1.4 Structs, Padding, and Alignment */}
               <div className="space-y-4 pt-4 border-t border-[#E5E5E5]">
                 <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-mono font-bold">1.4</span>
+                  <span className="w-6 h-6 rounded-full bg-[#F4F4F5] text-[#555555] flex items-center justify-center text-xs font-mono font-bold">1.4</span>
                   Structs, Padding, and Alignment
                 </h3>
                 <p className="text-[#555555] leading-relaxed">
@@ -646,7 +646,7 @@ int main(void) {
                           type="checkbox"
                           checked={structConfig.reorderFields}
                           onChange={(e) => setStructConfig((prev) => ({ ...prev, reorderFields: e.target.checked }))}
-                          className="rounded text-orange-600 focus:ring-orange-500"
+                          className="rounded text-[#C2410C] focus:ring-[#111111]/15"
                         />
                         <span>Optimize field order (save padding)</span>
                       </label>
@@ -685,11 +685,11 @@ int main(void) {
                             <div className="col-span-4 bg-[#F4F4F5] text-[#111111] p-1 rounded-sm border border-[#D4D4D8] font-bold" title="int pid (4 bytes)">pid [0-3]</div>
                             <div className="col-span-1 bg-emerald-100 text-emerald-800 p-1 rounded-sm border border-emerald-300 font-bold" title="char state (1 byte)">st [4]</div>
                             <div className="col-span-3 bg-amber-100 text-amber-800 p-1 rounded-sm border border-dashed border-amber-300 italic" title="Padding (3 bytes)">pad [5-7]</div>
-                            <div className="col-span-8 bg-[#FFF4EE] text-[#C2410C] p-1 rounded-sm border border-[#FFD4C0] font-bold" title="double cpu_time (8 bytes)">cpu_time [8-15]</div>
+                            <div className="col-span-8 bg-[#F4F4F5] text-[#C2410C] p-1 rounded-sm border border-[#E5E5E5] font-bold" title="double cpu_time (8 bytes)">cpu_time [8-15]</div>
                           </>
                         ) : (
                           <>
-                            <div className="col-span-8 bg-[#FFF4EE] text-[#C2410C] p-1 rounded-sm border border-[#FFD4C0] font-bold" title="double cpu_time (8 bytes)">cpu_time [0-7]</div>
+                            <div className="col-span-8 bg-[#F4F4F5] text-[#C2410C] p-1 rounded-sm border border-[#E5E5E5] font-bold" title="double cpu_time (8 bytes)">cpu_time [0-7]</div>
                             <div className="col-span-4 bg-[#F4F4F5] text-[#111111] p-1 rounded-sm border border-[#D4D4D8] font-bold" title="int pid (4 bytes)">pid [8-11]</div>
                             <div className="col-span-1 bg-emerald-100 text-emerald-800 p-1 rounded-sm border border-emerald-300 font-bold" title="char state (1 byte)">st [12]</div>
                             <div className="col-span-3 bg-amber-100 text-amber-800 p-1 rounded-sm border border-dashed border-amber-300 italic" title="Tail Padding (3 bytes)">pad [13-15]</div>
@@ -708,9 +708,9 @@ int main(void) {
             </article>
 
             {/* LESSON 2: PROCESS MEMORY LAYOUT */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 2
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -742,7 +742,7 @@ int main(void) {
                       onClick={() => setSelectedMemoryRegion(seg.id)}
                       className={`w-full text-left p-3 rounded-xl border text-xs transition-all ${
                         selectedMemoryRegion === seg.id
-                          ? "bg-orange-50 border-orange-300 text-orange-950 font-bold shadow-sm"
+                          ? "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold"
                           : "bg-[#FAFAFA] border-[#E5E5E5] text-[#555555] hover:bg-[#F4F4F5]"
                       }`}
                     >
@@ -754,8 +754,8 @@ int main(void) {
 
                 <div className="lg:col-span-2 bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-5 space-y-4">
                   <h4 className="font-bold text-[#111111] text-sm uppercase tracking-wide flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-orange-600" />
-                    Segment Deep-Dive: <span className="font-mono text-orange-700">{selectedMemoryRegion.toUpperCase()}</span>
+                    <Activity className="w-4 h-4 text-[#C2410C]" />
+                    Segment Deep-Dive: <span className="font-mono text-[#C2410C]">{selectedMemoryRegion.toUpperCase()}</span>
                   </h4>
 
                   {selectedMemoryRegion === "kernel" && (
@@ -846,9 +846,9 @@ int main(void) {
             </article>
 
             {/* LESSON 3: FROM C SOURCE TO EXECUTABLE */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 3
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -874,7 +874,7 @@ int main(void) {
                     onClick={() => setActivePipelineStage(st.id)}
                     className={`px-3 py-2 text-xs font-semibold rounded-t-lg transition-colors whitespace-nowrap ${
                       activePipelineStage === st.id
-                        ? "border-b-2 border-orange-600 text-orange-600 bg-orange-50/60 font-bold"
+                        ? "border-b-2 border-[#111111] text-[#C2410C] bg-[#F4F4F5] font-bold"
                         : "text-[#555555] hover:text-[#111111]"
                     }`}
                   >
@@ -954,9 +954,9 @@ int main(void) {
             </article>
 
             {/* LESSON 4: STATIC AND DYNAMIC LIBRARIES */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 4
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -967,7 +967,7 @@ int main(void) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
                 <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] space-y-3">
                   <h4 className="font-bold text-[#111111] flex items-center gap-2">
-                    <HardDrive className="w-4 h-4 text-orange-600" />
+                    <HardDrive className="w-4 h-4 text-[#C2410C]" />
                     Static Libraries (<code className="font-mono text-xs">.a</code> archives)
                   </h4>
                   <p className="text-[#555555] text-xs leading-relaxed">
@@ -1042,9 +1042,9 @@ int main(void) {
             </article>
 
             {/* LESSON 5: MEMORY SAFETY & DEBUGGING */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 5
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -1073,7 +1073,7 @@ int main(void) {
                   <p>Accessing an allocation after <code className="font-mono">free()</code>. The memory may already be reallocated to another structure.</p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#FFF4EE] border border-[#FFD4C0] text-[#9A3412] space-y-1">
+                <div className="p-4 rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#9A3412] space-y-1">
                   <div className="font-bold flex items-center gap-1.5 text-[#C2410C]">
                     <ShieldCheck className="w-4 h-4 text-[#C2410C]" />
                     AddressSanitizer (ASan)
@@ -1098,7 +1098,7 @@ int main(void) {
 
               {/* GDB Interactive Reference */}
               <div className="bg-[#111111] text-neutral-100 rounded-xl p-4 space-y-2 text-xs font-mono">
-                <div className="text-orange-400 font-bold">Essential GNU Debugger (GDB) Commands:</div>
+                <div className="text-[#C2410C] font-bold">Essential GNU Debugger (GDB) Commands:</div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-neutral-300">
                   <div><span className="text-emerald-400 font-bold">break</span> &lt;loc&gt; (Set bp)</div>
                   <div><span className="text-emerald-400 font-bold">run</span> [args] (Launch)</div>
@@ -1113,9 +1113,9 @@ int main(void) {
             </article>
 
             {/* LESSON 6: FILES, FILE DESCRIPTORS & SYSTEM INTERFACES */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 6
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -1181,9 +1181,9 @@ int main(void) {
             </article>
 
             {/* LESSON 7: REPEATABLE BUILDS & MAKEFILES */}
-            <article className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+            <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#C2410C] uppercase tracking-widest font-mono">
                   Lesson 7
                 </span>
                 <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
@@ -1225,9 +1225,9 @@ clean:
             </article>
 
             {/* UNIVERSITY REFERENCES SECTION */}
-            <section className="bg-[#F4F4F5] border border-[#E5E5E5] rounded-2xl p-6 sm:p-8 space-y-4">
+            <section className="bg-[#F4F4F5] border border-[#E5E5E5] rounded-xl p-6 sm:p-8 space-y-4">
               <h3 className="font-serif font-bold text-[#111111] text-lg flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-orange-600" />
+                <Sparkles className="w-5 h-5 text-[#C2410C]" />
                 University-Level References &amp; Foundations
               </h3>
               <p className="text-[#555555] text-xs sm:text-sm">
@@ -1258,11 +1258,11 @@ clean:
         {/* TAB 2: INTERACTIVE TERMINAL & SYSTEMS LAB */}
         {activeTab === "interactive-lab" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
+            <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div>
                   <h3 className="text-xl font-bold font-serif text-[#111111] flex items-center gap-2">
-                    <Terminal className="w-5 h-5 text-orange-600" />
+                    <Terminal className="w-5 h-5 text-[#C2410C]" />
                     Capstone Systems Terminal &amp; Toolchain Workbench
                   </h3>
                   <p className="text-xs sm:text-sm text-[#555555] mt-1">
@@ -1300,7 +1300,7 @@ clean:
                     <button
                       key={cmd}
                       onClick={() => executeTerminalCommand(cmd)}
-                      className="px-2.5 py-1 bg-[#F4F4F5] hover:bg-orange-100 hover:text-orange-900 border border-[#D4D4D8] rounded-md font-mono text-[11px] transition text-[#111111]"
+                      className="px-2.5 py-1 bg-[#F4F4F5] hover:bg-[#F4F4F5] hover:text-[#111111] border border-[#D4D4D8] rounded-md font-mono text-[11px] transition text-[#111111]"
                     >
                       {cmd}
                     </button>
@@ -1309,7 +1309,7 @@ clean:
               </div>
 
               {/* Terminal Screen */}
-              <div className="bg-[#111111] text-neutral-100 rounded-xl p-4 sm:p-6 font-mono text-xs shadow-inner min-h-[420px] max-h-[600px] overflow-y-auto space-y-4">
+              <div className="bg-[#111111] text-neutral-100 rounded-xl p-4 sm:p-6 font-mono text-xs min-h-[420px] max-h-[600px] overflow-y-auto space-y-4">
                 <div className="text-neutral-400 text-[11px] pb-2 border-b border-[#111111] flex justify-between">
                   <span>engineer@prepspaces:~/module3-systems$</span>
                   <span>Linux x86-64 · GCC 13.2 · GDB 14.1</span>
@@ -1317,7 +1317,7 @@ clean:
 
                 {terminalHistory.map((item, idx) => (
                   <div key={idx} className="space-y-1">
-                    <div className="flex items-center gap-2 text-orange-400 font-bold">
+                    <div className="flex items-center gap-2 text-[#C2410C] font-bold">
                       <span className="text-emerald-400">user@prepspaces:~$</span>
                       <span>{item.cmd}</span>
                     </div>
@@ -1355,7 +1355,7 @@ clean:
                   />
                   <button
                     type="submit"
-                    className="px-3 py-1 bg-orange-600 hover:bg-orange-500 text-white rounded text-[11px] font-sans font-semibold transition"
+                    className="px-3 py-1 bg-[#111111] hover:bg-[#27272A] text-white rounded text-[11px] font-sans font-semibold transition"
                   >
                     Run
                   </button>
@@ -1367,7 +1367,7 @@ clean:
 
         {/* TAB 3: CAPSTONE CHECKLIST */}
         {activeTab === "checklist" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
                 <h3 className="text-xl font-bold font-serif text-[#111111]">
@@ -1378,7 +1378,7 @@ clean:
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-xs font-bold font-mono px-3 py-1 rounded-full bg-orange-100 text-orange-800">
+                <span className="text-xs font-bold font-mono px-3 py-1 rounded-full bg-[#F4F4F5] text-[#555555]">
                   {completedChecklistCount} of 7 Completed ({Math.round((completedChecklistCount / 7) * 100)}%)
                 </span>
                 <button
@@ -1459,7 +1459,7 @@ Verified on: ${new Date().toISOString()}`;
                       type="checkbox"
                       checked={checklist[item.key]}
                       onChange={() => {}}
-                      className="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 cursor-pointer"
+                      className="rounded text-[#C2410C] focus:ring-[#111111]/15 w-4 h-4 cursor-pointer"
                     />
                   </div>
                   <div>
@@ -1478,7 +1478,7 @@ Verified on: ${new Date().toISOString()}`;
 
         {/* TAB 4: KNOWLEDGE ASSESSMENT */}
         {activeTab === "quiz" && (
-          <div className="bg-white rounded-2xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+          <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#E5E5E5] pb-4">
               <div>
                 <h3 className="text-xl font-bold font-serif text-[#111111]">
@@ -1490,7 +1490,7 @@ Verified on: ${new Date().toISOString()}`;
               </div>
               {quizSubmitted && (
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold font-mono px-3 py-1.5 rounded-full bg-orange-100 text-orange-800">
+                  <span className="text-sm font-bold font-mono px-3 py-1.5 rounded-full bg-[#F4F4F5] text-[#555555]">
                     Score: {quizScore} / {quizQuestions.length} ({Math.round((quizScore / quizQuestions.length) * 100)}%)
                   </span>
                   <button
@@ -1537,7 +1537,7 @@ Verified on: ${new Date().toISOString()}`;
                             btnStyle = "bg-white border-[#E5E5E5] text-neutral-400 opacity-60";
                           }
                         } else if (selectedOpt === optIdx) {
-                          btnStyle = "bg-orange-100 border-orange-400 text-orange-950 font-bold";
+                          btnStyle = "bg-[#F4F4F5] border-[#E5E5E5] text-[#111111] font-bold";
                         }
 
                         return (
@@ -1572,9 +1572,9 @@ Verified on: ${new Date().toISOString()}`;
                 <button
                   onClick={handleQuizSubmit}
                   disabled={Object.keys(quizAnswers).length < quizQuestions.length}
-                  className={`px-6 py-2.5 rounded-xl font-semibold text-xs tracking-wide transition shadow-sm ${
+                  className={`px-6 py-2.5 rounded-xl font-semibold text-xs tracking-wide transition ${
                     Object.keys(quizAnswers).length === quizQuestions.length
-                      ? "bg-orange-600 hover:bg-orange-500 text-white cursor-pointer"
+                      ? "bg-[#111111] hover:bg-[#27272A] text-white cursor-pointer"
                       : "bg-[#D4D4D8] text-[#6B6B6B] cursor-not-allowed"
                   }`}
                 >
@@ -1588,7 +1588,7 @@ Verified on: ${new Date().toISOString()}`;
         )}
 
         {/* Footer Navigation Bar */}
-        <section className="bg-white rounded-2xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => navigate("/learning/os/architecture")}
             className="flex items-center gap-2 text-xs font-semibold text-[#555555] hover:text-[#111111] transition"
@@ -1603,7 +1603,7 @@ Verified on: ${new Date().toISOString()}`;
 
           <button
             onClick={() => navigate("/learning/os/processes")}
-            className="flex items-center gap-2 text-xs font-semibold text-orange-600 hover:text-orange-700 transition"
+            className="flex items-center gap-2 text-xs font-semibold text-[#C2410C] hover:text-[#C2410C] transition"
           >
             Next: Module 4 (Processes &amp; Threads)
             <ArrowRight className="w-4 h-4" />
