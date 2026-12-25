@@ -4,11 +4,24 @@ const LEGACY_TOKEN_KEY = "prepspaces_auth_token";
 const LEGACY_TOKEN_ALT_KEY = "prepspaces_token";
 const AUTH_COOKIE_FLAG_KEY = "prepspaces_auth_active";
 const USER_STORAGE_KEY = "prepspaces_auth_user";
+const AUTH_REQUEST_TIMEOUT_MS = 10000;
+const SESSION_VERIFY_TIMEOUT_MS = 8000;
 
 export const COOKIE_SESSION_MARKER = "cookie_session";
 
+// Single-flight deduplication for concurrent /api/auth/me verification checks
+let inFlightVerifyPromise = null;
+
+function fetchWithTimeout(url, options = {}, timeoutMs = AUTH_REQUEST_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timerId = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(url, { ...options, signal: controller.signal }).finally(() => {
+    clearTimeout(timerId);
+  });
+}
+
 /**
- * Retrieve active authentication indicator (or legacy non-browser override if present in memory).
+ * Retrieve active authentication indicator.
  * Raw session tokens are stored in HttpOnly cookies rather than localStorage (F-18).
  */
 export function getStoredToken() {
@@ -27,7 +40,7 @@ export function getStoredToken() {
 }
 
 /**
- * Builds Authorization headers only when a real explicit bearer token exists (not for HttpOnly cookie markers).
+ * Builds Authorization headers only when a real explicit bearer token exists.
  */
 export function buildAuthHeaders(token = getStoredToken(), extra = {}) {
   const headers = { ...extra };
@@ -38,7 +51,7 @@ export function buildAuthHeaders(token = getStoredToken(), extra = {}) {
 }
 
 /**
- * Retrieve stored cached user
+ * Retrieve stored cached user metadata (NOT treated as verified auth until /api/auth/me confirms).
  */
 export function getStoredUser() {
   try {
@@ -67,7 +80,7 @@ export function setStoredSession(token, user) {
 }
 
 /**
- * Clear stored auth session
+ * Clear stored auth session metadata.
  */
 export function clearStoredSession() {
   try {
@@ -101,16 +114,24 @@ function collectLocalGuestContext() {
  * Authenticate with Google ID token
  */
 export async function loginWithGoogle(credential, options = {}) {
-  const res = await fetch(`${API_BASE_URL}/api/auth/google`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      credential,
-      emailConsent: Boolean(options?.emailConsent),
-      ...collectLocalGuestContext(),
-    }),
-  });
+  let res;
+  try {
+    res = await fetchWithTimeout(`${API_BASE_URL}/api/auth/google`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        credential,
+        emailConsent: Boolean(options?.emailConsent),
+        ...collectLocalGuestContext(),
+      }),
+    });
+  } catch (err) {
+    if (err?.name === "AbortError") {
+      throw new Error("Sign-in request timed out. Please check your connection and try again.");
+    }
+    throw new Error("Unable to reach the sign-in service. Please try again.");
+  }
 
   const data = await res.json().catch(() => ({}));
 
@@ -126,12 +147,20 @@ export async function loginWithGoogle(credential, options = {}) {
  * Authenticate with Email & Password
  */
 export async function loginWithEmail(email, password) {
-  const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password, ...collectLocalGuestContext() }),
-  });
+  let res;
+  try {
+    res = await fetchWithTimeout(`${API_BASE_URL}/api/auth/login`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, ...collectLocalGuestContext() }),
+    });
+  } catch (err) {
+    if (err?.name === "AbortError") {
+      throw new Error("Sign-in request timed out. Please check your connection and try again.");
+    }
+    throw new Error("Unable to reach the sign-in service. Please try again.");
+  }
 
   const data = await res.json().catch(() => ({}));
 
@@ -147,18 +176,26 @@ export async function loginWithEmail(email, password) {
  * Register a new student with Email & Password
  */
 export async function registerWithEmail(name, email, password, options = {}) {
-  const res = await fetch(`${API_BASE_URL}/api/auth/register`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      name,
-      email,
-      password,
-      emailConsent: Boolean(options?.emailConsent),
-      ...collectLocalGuestContext(),
-    }),
-  });
+  let res;
+  try {
+    res = await fetchWithTimeout(`${API_BASE_URL}/api/auth/register`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        email,
+        password,
+        emailConsent: Boolean(options?.emailConsent),
+        ...collectLocalGuestContext(),
+      }),
+    });
+  } catch (err) {
+    if (err?.name === "AbortError") {
+      throw new Error("Registration timed out. Please check your connection and try again.");
+    }
+    throw new Error("Unable to reach the registration service. Please try again.");
+  }
 
   const data = await res.json().catch(() => ({}));
 
@@ -171,36 +208,74 @@ export async function registerWithEmail(name, email, password, options = {}) {
 }
 
 /**
- * Validate session token/cookie with backend and fetch current profile
+ * Single-flight session verification against /api/auth/me with timeout protection.
+ * Returns explicit discriminated status so AuthContext never mistakes a network error
+ * or unverified localStorage entry for a confirmed authenticated session.
+ */
+export async function verifyCurrentSession(token) {
+  if (!token) return { status: "unauthorized", user: null };
+
+  if (inFlightVerifyPromise) {
+    return inFlightVerifyPromise;
+  }
+
+  inFlightVerifyPromise = (async () => {
+    try {
+      const res = await fetchWithTimeout(
+        `${API_BASE_URL}/api/auth/me`,
+        {
+          method: "GET",
+          credentials: "include",
+          headers: buildAuthHeaders(token),
+        },
+        SESSION_VERIFY_TIMEOUT_MS
+      );
+
+      if (res.status === 401 || res.status === 403 || res.status === 404) {
+        clearStoredSession();
+        return { status: "unauthorized", user: null };
+      }
+
+      if (!res.ok) {
+        return {
+          status: "error",
+          user: null,
+          error: "The authentication service is temporarily unavailable. Please retry in a moment.",
+        };
+      }
+
+      const data = await res.json().catch(() => ({}));
+      if (data.user) {
+        setStoredSession(COOKIE_SESSION_MARKER, data.user);
+        return { status: "authenticated", user: data.user };
+      }
+
+      clearStoredSession();
+      return { status: "unauthorized", user: null };
+    } catch (err) {
+      const timedOut = err?.name === "AbortError";
+      console.error("[authService] Session verification failed:", timedOut ? "timeout" : err);
+      return {
+        status: "error",
+        user: null,
+        error: timedOut
+          ? "Session verification timed out. Please check your connection and retry."
+          : "Unable to reach the authentication service. Please try again.",
+      };
+    } finally {
+      inFlightVerifyPromise = null;
+    }
+  })();
+
+  return inFlightVerifyPromise;
+}
+
+/**
+ * Backwards-compatible wrapper returning confirmed user or null.
  */
 export async function getCurrentUser(token) {
-  if (!token) return null;
-
-  try {
-    const res = await fetch(`${API_BASE_URL}/api/auth/me`, {
-      method: "GET",
-      credentials: "include",
-      headers: buildAuthHeaders(token),
-    });
-
-    if (!res.ok) {
-      if (res.status === 401 || res.status === 404) {
-        clearStoredSession();
-      }
-      return null;
-    }
-
-    const data = await res.json();
-    if (data.user) {
-      setStoredSession(COOKIE_SESSION_MARKER, data.user);
-      return data.user;
-    }
-    return null;
-  } catch (err) {
-    console.error("[authService] Error fetching current user:", err);
-    // Return cached user if network is temporarily unavailable
-    return getStoredUser();
-  }
+  const result = await verifyCurrentSession(token);
+  return result.status === "authenticated" ? result.user : null;
 }
 
 /**
@@ -208,11 +283,15 @@ export async function getCurrentUser(token) {
  */
 export async function logoutUser(token) {
   try {
-    await fetch(`${API_BASE_URL}/api/auth/logout`, {
-      method: "POST",
-      credentials: "include",
-      headers: buildAuthHeaders(token),
-    });
+    await fetchWithTimeout(
+      `${API_BASE_URL}/api/auth/logout`,
+      {
+        method: "POST",
+        credentials: "include",
+        headers: buildAuthHeaders(token),
+      },
+      5000
+    );
   } catch (err) {
     console.warn("[authService] Logout network error:", err);
   }

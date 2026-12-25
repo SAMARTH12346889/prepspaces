@@ -1,24 +1,33 @@
 import React from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { AuthErrorState, DashboardSkeleton } from "./ui/LoadingStates";
 
 /**
  * ProtectedRoute:
- * Requires the student to be authenticated.
- * If user is not logged in, redirects to /login and saves current route in location.state.
+ * Never renders protected dashboard content before /api/auth/me confirms the session.
+ * Shows a layout-matched System A skeleton while verifying, a retryable error screen
+ * on timeout/network failure, and redirects cleanly to /login when unauthorized.
  */
 export default function ProtectedRoute({ children }) {
-  const { isAuthenticated, loading } = useAuth();
+  const { isAuthenticated, loading, sessionError, retrySessionVerification } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
 
   if (loading) {
+    return <DashboardSkeleton />;
+  }
+
+  if (sessionError && !isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#FAFAFA] flex flex-col items-center justify-center p-6 text-[#555555] antialiased font-sans">
-        <div className="flex items-center gap-3 bg-white px-5 py-3 rounded-2xl border border-[#E5E5E5] shadow-xs">
-          <div className="w-4 h-4 rounded-full border-2 border-[#D4D4D8] border-t-[#FF6B2C] animate-spin" />
-          <span className="text-xs font-bold text-[#555555]">Verifying secure session...</span>
-        </div>
-      </div>
+      <AuthErrorState
+        message={sessionError}
+        onRetry={retrySessionVerification}
+        onSignIn={() => {
+          const returnTo = `${location.pathname || "/"}${location.search || ""}`;
+          navigate("/login", { state: { from: returnTo }, replace: true });
+        }}
+      />
     );
   }
 

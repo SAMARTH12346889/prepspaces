@@ -4,17 +4,26 @@ import { useAuth } from "../context/AuthContext";
 import SiteHeader from "../Componets/SiteHeader";
 import SiteFooter from "../Componets/SiteFooter";
 import { resolvePostAuthDestination, saveAuthReturnTarget } from "../utils/authRedirect";
+import { InlineSpinner } from "../Componets/ui/LoadingStates";
 import { Lock, Mail, AlertCircle } from "lucide-react";
 
 export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { loginWithEmail, renderGoogleButton, isAuthenticated, gsiLoaded } = useAuth();
+  const {
+    loginWithEmail,
+    renderGoogleButton,
+    ensureGsiLoaded,
+    isAuthenticated,
+    gsiLoaded,
+    gsiError,
+  } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [gsiTimedOut, setGsiTimedOut] = useState(false);
   const googleBtnContainerRef = useRef(null);
 
   useEffect(() => {
@@ -28,6 +37,14 @@ export default function Login() {
       navigate(resolvePostAuthDestination(location), { replace: true });
     }
   }, [isAuthenticated, navigate, location]);
+
+  // Lazy-load Google Identity Services only on auth pages, with 5s timeout fallback
+  useEffect(() => {
+    ensureGsiLoaded?.();
+    if (gsiLoaded || gsiError) return;
+    const t = setTimeout(() => setGsiTimedOut(true), 5000);
+    return () => clearTimeout(t);
+  }, [ensureGsiLoaded, gsiLoaded, gsiError]);
 
   useEffect(() => {
     if (gsiLoaded && googleBtnContainerRef.current) {
@@ -49,6 +66,7 @@ export default function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
     setError("");
 
     if (!email || !password) {
@@ -99,19 +117,20 @@ export default function Login() {
                 <div id="google-login-button" ref={googleBtnContainerRef} className="w-full flex justify-center" />
               </div>
 
-              {!gsiLoaded && (
+              {!gsiLoaded && (gsiError || gsiTimedOut ? (
+                <div className="w-full rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] py-2.5 px-4 text-center text-[13px] text-[#555555]">
+                  Google Sign-In is unavailable right now. Continue with email below.
+                </div>
+              ) : (
                 <button
                   type="button"
                   disabled
-                  className="w-full flex items-center justify-center gap-2.5 rounded-lg border border-[#D4D4D8] bg-[#FAFAFA] py-2.5 px-4 text-[14px] font-medium text-[#6B6B6B]"
+                  className="w-full flex items-center justify-center gap-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] py-2.5 px-4 text-[14px] font-medium text-[#555555]"
                 >
-                  <svg className="w-4 h-4 animate-spin text-[#555555]" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-                  </svg>
+                  <InlineSpinner className="w-4 h-4" />
                   <span>Loading Google Sign-In...</span>
                 </button>
-              )}
+              ))}
 
               <p className="text-[12px] text-center text-[#6B6B6B] leading-relaxed">
                 By signing in, you agree to our{" "}
@@ -179,9 +198,10 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="ps-btn ps-btn-primary w-full mt-2 disabled:opacity-50"
+                className="ps-btn ps-btn-primary w-full mt-2 disabled:opacity-60 inline-flex items-center justify-center gap-2"
               >
-                {submitting ? "Signing in..." : "Sign in with email"}
+                {submitting && <InlineSpinner tone="light" className="h-4 w-4" />}
+                <span>{submitting ? "Signing in..." : "Sign in with email"}</span>
               </button>
             </form>
 

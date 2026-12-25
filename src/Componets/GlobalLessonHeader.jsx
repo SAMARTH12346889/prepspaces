@@ -4,22 +4,27 @@ import SiteHeader from "./SiteHeader";
 import { inferPageType } from "../services/analyticsService";
 
 /**
+ * Shared route check so GlobalLessonHeader and ModuleLoadingSkeleton agree
+ * and never mount two stacked SiteHeader bars during lazy route transitions.
+ */
+export function isGlobalLessonHeaderRoute(pathname) {
+  const cleanPath = String(pathname || "/").replace(/\/+$/, "") || "/";
+  const pageType = inferPageType(cleanPath);
+  return (
+    (pageType === "course_overview" || pageType === "course_module") &&
+    cleanPath !== "/learning/devops"
+  );
+}
+
+/**
  * Renders the single unified opaque SiteHeader at full viewport width for all
- * 274 lesson pages (/learning/*, /courses/*), while leaving index/overview pages
+ * lesson pages (/learning/*, /courses/*), while leaving index/overview pages
  * that mount SiteHeader directly untouched (no double headers).
  */
 export default function GlobalLessonHeader() {
   const { pathname } = useLocation();
-  const cleanPath = String(pathname || "/").replace(/\/+$/, "") || "/";
-  const pageType = inferPageType(cleanPath);
-
-  const isLessonRoute =
-    (pageType === "course_overview" || pageType === "course_module") &&
-    cleanPath !== "/learning/devops";
-
-  if (!isLessonRoute) {
+  if (!isGlobalLessonHeaderRoute(pathname)) {
     return null;
   }
-
   return <SiteHeader ctaId="lesson_header_try_q1" />;
 }

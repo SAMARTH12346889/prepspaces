@@ -3,85 +3,130 @@ import { getModuleContent, getSynchronousCachedModule } from "../services/course
 import { recordModuleProgress } from "../services/progressService";
 
 /**
- * Custom React hook for loading module content dynamically from Cloudflare backend.
- * Provides instant synchronous cache hydration to eliminate skeleton flashing,
- * in-flight request deduplication, and non-blocking background synchronization.
+ * Race-safe React hook for loading course module content from the Cloudflare backend.
+ * Guarantees:
+ * - Atomic state keyed by `${courseId}:${moduleId}` so previous module content NEVER flashes
+ * - Request cancellation (AbortController) + monotonic requestId guard so slow responses cannot overwrite newer ones
+ * - Separate loading / success / error states (errors never silently fall back to another module's data)
+ * - Genuine forceRefresh reload support bypassing stale cache
  */
 export function useModuleContent(courseId, moduleId) {
-  // Synchronous cache hydration: If the module is already cached in memory or sessionStorage,
-  // load it immediately on the initial render frame with loading: false
-  const [data, setData] = useState(() => getSynchronousCachedModule(courseId, moduleId));
-  const [loading, setLoading] = useState(() => !getSynchronousCachedModule(courseId, moduleId));
-  const [error, setError] = useState(null);
+  const resourceKey = courseId && moduleId ? `${courseId}:${moduleId}` : "";
+
+  const [state, setState] = useState(() => {
+    const cached = resourceKey ? getSynchronousCachedModule(courseId, moduleId) : null;
+    return {
+      key: resourceKey,
+      data: cached,
+      loading: Boolean(resourceKey) && !cached,
+      error: null,
+    };
+  });
+
+  const requestIdRef = useRef(0);
+  const abortRef = useRef(null);
   const recordedRef = useRef(null);
 
-  const loadContent = useCallback(async (forceRefresh = false) => {
-    if (!courseId || !moduleId) return;
+  const recordVisit = useCallback((cId, mId, payload) => {
+    const visitKey = `${cId}:${mId}`;
+    if (recordedRef.current === visitKey) return;
+    recordedRef.current = visitKey;
+    recordModuleProgress(cId, {
+      moduleId: mId,
+      moduleName: payload?.name || mId,
+      moduleRoute: payload?.route || (typeof window !== "undefined" ? window.location.pathname : ""),
+      completed: undefined,
+    });
+  }, []);
 
-    // Check synchronous cache first
-    const cached = getSynchronousCachedModule(courseId, moduleId);
-    if (cached && !forceRefresh) {
-      setData(cached);
-      setLoading(false);
-      setError(null);
+  const loadContent = useCallback(
+    async (forceRefresh = false) => {
+      // Cancel any superseded request immediately
+      if (abortRef.current) {
+        abortRef.current.abort();
+        abortRef.current = null;
+      }
 
-      // Record progress once per module without blocking
-      const visitKey = `${courseId}:${moduleId}`;
-      if (recordedRef.current !== visitKey) {
-        recordedRef.current = visitKey;
-        recordModuleProgress(courseId, {
-          moduleId,
-          moduleName: cached.name || moduleId,
-          moduleRoute: cached.route || (typeof window !== "undefined" ? window.location.pathname : ""),
-          completed: undefined,
+      if (!courseId || !moduleId) {
+        setState({ key: "", data: null, loading: false, error: null });
+        return;
+      }
+
+      const key = `${courseId}:${moduleId}`;
+      const myRequestId = ++requestIdRef.current;
+
+      // Exact-key synchronous cache hit (never another module's data)
+      if (!forceRefresh) {
+        const cached = getSynchronousCachedModule(courseId, moduleId);
+        if (cached) {
+          setState({ key, data: cached, loading: false, error: null });
+          recordVisit(courseId, moduleId, cached);
+          return;
+        }
+      }
+
+      // Immediately clear unrelated content and show loading skeleton
+      setState({ key, data: null, loading: true, error: null });
+
+      const controller = new AbortController();
+      abortRef.current = controller;
+
+      try {
+        const payload = await getModuleContent(courseId, moduleId, {
+          forceRefresh,
+          signal: controller.signal,
         });
-      }
-      return;
-    }
 
-    if (!data) {
-      setLoading(true);
-    }
-    setError(null);
+        // Ignore stale or superseded responses
+        if (myRequestId !== requestIdRef.current || controller.signal.aborted) {
+          return;
+        }
 
-    try {
-      const payload = await getModuleContent(courseId, moduleId);
-      if (!payload) {
-        throw new Error(`Failed to load module content for ${courseId}/${moduleId}`);
-      }
-      setData(payload);
+        if (!payload) {
+          throw new Error("We couldn't load this lesson right now. Please check your connection and retry.");
+        }
 
-      // Record student module visit
-      const visitKey = `${courseId}:${moduleId}`;
-      if (recordedRef.current !== visitKey) {
-        recordedRef.current = visitKey;
-        recordModuleProgress(courseId, {
-          moduleId,
-          moduleName: payload.name || moduleId,
-          moduleRoute: payload.route || (typeof window !== "undefined" ? window.location.pathname : ""),
-          completed: undefined,
+        setState({ key, data: payload, loading: false, error: null });
+        recordVisit(courseId, moduleId, payload);
+      } catch (err) {
+        if (err?.name === "AbortError" || myRequestId !== requestIdRef.current) {
+          return;
+        }
+        console.error(`[useModuleContent] Error loading ${key}:`, err);
+        setState({
+          key,
+          data: null,
+          loading: false,
+          error: err?.message || "Failed to load lesson content. Please check your network connection.",
         });
+      } finally {
+        if (abortRef.current === controller) {
+          abortRef.current = null;
+        }
       }
-    } catch (err) {
-      console.error(`[useModuleContent] Error loading ${courseId}/${moduleId}:`, err);
-      // Fallback to cached data if network failed
-      if (!data) {
-        setError(err.message || "Failed to load module content. Please check your network connection.");
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, [courseId, moduleId, data]);
+    },
+    [courseId, moduleId, recordVisit]
+  );
 
   useEffect(() => {
-    loadContent();
-  }, [courseId, moduleId]);
+    loadContent(false);
+    return () => {
+      if (abortRef.current) {
+        abortRef.current.abort();
+        abortRef.current = null;
+      }
+    };
+  }, [loadContent]);
+
+  // Synchronous render-time key guard: NEVER leak previous module's data for even 1 frame
+  const isCurrentKey = state.key === resourceKey;
+  const syncFallback = !isCurrentKey && resourceKey ? getSynchronousCachedModule(courseId, moduleId) : null;
 
   return {
-    data,
-    loading,
-    error,
-    reload: () => loadContent(true),
+    data: isCurrentKey ? state.data : syncFallback,
+    loading: isCurrentKey ? state.loading : Boolean(resourceKey) && !syncFallback,
+    error: isCurrentKey ? state.error : null,
+    reload: useCallback(() => loadContent(true), [loadContent]),
   };
 }
 

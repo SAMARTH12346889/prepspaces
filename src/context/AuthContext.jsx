@@ -1,70 +1,121 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import {
   getStoredToken,
-  getStoredUser,
-  getCurrentUser,
+  verifyCurrentSession,
   loginWithGoogle as apiLoginWithGoogle,
   loginWithEmail as apiLoginWithEmail,
   registerWithEmail as apiRegisterWithEmail,
-  logoutUser,
   clearStoredSession,
   buildAuthHeaders,
   COOKIE_SESSION_MARKER,
 } from "../services/authService";
 import { syncLocalProgressToServer } from "../services/progressService";
 import { migrateGuestProgress } from "../services/unlockingService";
-import { mergePendingGuestInterview } from "../services/interviewGuestService";
+import { getPendingGuestInterview, mergePendingGuestInterview } from "../services/interviewGuestService";
+import { clearCourseContentCache } from "../services/courseContentService";
 import { GOOGLE_CLIENT_ID, API_BASE_URL } from "../config/auth";
 import { trackEvent } from "../services/analyticsService";
 
 const AuthContext = createContext(null);
 
+/**
+ * Runs non-blocking post-auth background sync so login/register redirects are never stuck
+ * behind slow progress or guest migration calls. If a pending guest interview exists,
+ * wait up to 1200ms so /interview?resumeGuest=1 sees the merged session promptly.
+ */
+async function syncPostAuthState(sessionToken) {
+  Promise.allSettled([
+    syncLocalProgressToServer(sessionToken),
+    migrateGuestProgress(sessionToken),
+  ]).catch(() => {});
+
+  const pending = getPendingGuestInterview();
+  if (pending?.sessionId) {
+    const mergePromise = mergePendingGuestInterview(sessionToken).catch(() => null);
+    await Promise.race([
+      mergePromise,
+      new Promise((resolve) => setTimeout(resolve, 1200)),
+    ]);
+  }
+}
+
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => getStoredToken());
-  const [user, setUser] = useState(() => getStoredUser());
-  const [loading, setLoading] = useState(() => !getStoredUser() && !!getStoredToken());
-  const [gsiLoaded, setGsiLoaded] = useState(false);
+  // NEVER mark an unverified localStorage user as confirmed authenticated before /api/auth/me resolves
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(() => Boolean(getStoredToken()));
+  const [sessionError, setSessionError] = useState(null);
+  const [gsiLoaded, setGsiLoaded] = useState(() =>
+    typeof window !== "undefined" && Boolean(window.google?.accounts?.id)
+  );
+  const [gsiError, setGsiError] = useState(false);
 
-  // Validate active session on initial load
+  const authInFlightRef = useRef(false);
+  const mountedRef = useRef(true);
+
   useEffect(() => {
-    let isMounted = true;
-    const initialToken = getStoredToken();
-
-    if (initialToken) {
-      getCurrentUser(initialToken)
-        .then((fetchedUser) => {
-          if (isMounted) {
-            if (fetchedUser) {
-              setUser(fetchedUser);
-              setToken(initialToken);
-              // Background sync local progress and migrate any un-merged guest interview/course data
-              syncLocalProgressToServer(initialToken);
-              migrateGuestProgress(initialToken);
-            } else {
-              setUser(null);
-              setToken(null);
-            }
-            setLoading(false);
-          }
-        })
-        .catch(() => {
-          if (isMounted) setLoading(false);
-        });
-    } else {
-      setLoading(false);
-    }
-
+    mountedRef.current = true;
     return () => {
-      isMounted = false;
+      mountedRef.current = false;
     };
   }, []);
 
-  // Dynamically load Google Identity Services script
-  useEffect(() => {
-    if (typeof window === "undefined") return;
+  const verifySession = useCallback(async () => {
+    const initialToken = getStoredToken();
+    if (!initialToken) {
+      if (mountedRef.current) {
+        setToken(null);
+        setUser(null);
+        setSessionError(null);
+        setLoading(false);
+      }
+      return { status: "unauthorized", user: null };
+    }
 
+    if (mountedRef.current) {
+      setLoading(true);
+      setSessionError(null);
+    }
+
+    const result = await verifyCurrentSession(initialToken);
+
+    if (!mountedRef.current) return result;
+
+    if (result.status === "authenticated" && result.user) {
+      setUser(result.user);
+      setToken(initialToken);
+      setSessionError(null);
+      setLoading(false);
+      // Non-blocking background progress sync after confirmed session
+      Promise.allSettled([
+        syncLocalProgressToServer(initialToken),
+        migrateGuestProgress(initialToken),
+      ]).catch(() => {});
+    } else if (result.status === "unauthorized") {
+      setUser(null);
+      setToken(null);
+      setSessionError(null);
+      setLoading(false);
+    } else {
+      // Transient network error or timeout: keep user null (never show unverified dashboard!)
+      setUser(null);
+      setSessionError(result.error || "Unable to verify your session right now.");
+      setLoading(false);
+    }
+    return result;
+  }, []);
+
+  // Validate active session on initial load
+  useEffect(() => {
+    verifySession();
+  }, [verifySession]);
+
+  // Lazy-load Google Identity Services script ONLY on auth surfaces (never on course/doc pages)
+  const ensureGsiLoaded = useCallback(() => {
+    if (typeof window === "undefined") return;
     if (window.google?.accounts?.id) {
       setGsiLoaded(true);
+      setGsiError(false);
       return;
     }
 
@@ -77,113 +128,132 @@ export function AuthProvider({ children }) {
       script.src = "https://accounts.google.com/gsi/client";
       script.async = true;
       script.defer = true;
-      script.onload = () => setGsiLoaded(true);
-      script.onerror = () => console.warn("[Auth] Failed to load Google Identity Services.");
+      script.onload = () => {
+        if (mountedRef.current) {
+          setGsiLoaded(true);
+          setGsiError(false);
+        }
+      };
+      script.onerror = () => {
+        console.warn("[Auth] Failed to load Google Identity Services.");
+        if (mountedRef.current) setGsiError(true);
+      };
       document.head.appendChild(script);
     } else {
-      script.addEventListener("load", () => setGsiLoaded(true));
+      const onLoad = () => {
+        if (mountedRef.current) {
+          setGsiLoaded(true);
+          setGsiError(false);
+        }
+      };
+      const onErr = () => {
+        if (mountedRef.current) setGsiError(true);
+      };
+      script.addEventListener("load", onLoad, { once: true });
+      script.addEventListener("error", onErr, { once: true });
     }
   }, []);
 
-  // Handle Google Login Callback
-  const handleGoogleCredentialResponse = useCallback(
-    async (response, options = {}) => {
-      if (!response?.credential) {
-        throw new Error("No credential received from Google.");
-      }
+  // Complete auth cleanly with single-flight protection against duplicate requests
+  const handleGoogleCredentialResponse = useCallback(async (response, options = {}) => {
+    if (!response?.credential) {
+      throw new Error("No credential received from Google.");
+    }
+    if (authInFlightRef.current) {
+      throw new Error("Authentication already in progress. Please wait.");
+    }
+    authInFlightRef.current = true;
+    try {
       const data = await apiLoginWithGoogle(response.credential, options);
       setToken(COOKIE_SESSION_MARKER);
       setUser(data.user);
+      setSessionError(null);
+      setLoading(false);
       trackEvent(data.isNewUser ? "sign_up" : "login", {
         method: "google",
         is_guest: false,
       });
-      await Promise.all([
-        syncLocalProgressToServer(COOKIE_SESSION_MARKER),
-        migrateGuestProgress(COOKIE_SESSION_MARKER),
-        mergePendingGuestInterview(COOKIE_SESSION_MARKER),
-      ]);
+      await syncPostAuthState(COOKIE_SESSION_MARKER);
       return data;
-    },
-    []
-  );
+    } finally {
+      authInFlightRef.current = false;
+    }
+  }, []);
 
-  // Login with Google credential
-  const loginWithGoogle = useCallback(
-    async (credential, options = {}) => {
-      const data = await apiLoginWithGoogle(credential, options);
+  const loginWithGoogle = useCallback(async (credential, options = {}) => {
+    return handleGoogleCredentialResponse({ credential }, options);
+  }, [handleGoogleCredentialResponse]);
+
+  const loginWithEmail = useCallback(async (email, password) => {
+    if (authInFlightRef.current) {
+      throw new Error("Sign-in already in progress. Please wait.");
+    }
+    authInFlightRef.current = true;
+    try {
+      const data = await apiLoginWithEmail(email, password);
       setToken(COOKIE_SESSION_MARKER);
       setUser(data.user);
-      trackEvent(data.isNewUser ? "sign_up" : "login", {
-        method: "google",
+      setSessionError(null);
+      setLoading(false);
+      trackEvent("login", {
+        method: "email",
         is_guest: false,
       });
-      await Promise.all([
-        syncLocalProgressToServer(COOKIE_SESSION_MARKER),
-        migrateGuestProgress(COOKIE_SESSION_MARKER),
-        mergePendingGuestInterview(COOKIE_SESSION_MARKER),
-      ]);
+      await syncPostAuthState(COOKIE_SESSION_MARKER);
       return data;
-    },
-    []
-  );
-
-  // Login with Email
-  const loginWithEmail = useCallback(async (email, password) => {
-    const data = await apiLoginWithEmail(email, password);
-    setToken(COOKIE_SESSION_MARKER);
-    setUser(data.user);
-    trackEvent("login", {
-      method: "email",
-      is_guest: false,
-    });
-    await Promise.all([
-      syncLocalProgressToServer(COOKIE_SESSION_MARKER),
-      migrateGuestProgress(COOKIE_SESSION_MARKER),
-      mergePendingGuestInterview(COOKIE_SESSION_MARKER),
-    ]);
-    return data;
+    } finally {
+      authInFlightRef.current = false;
+    }
   }, []);
 
-  // Register with Email
   const registerWithEmail = useCallback(async (name, email, password, options = {}) => {
-    const data = await apiRegisterWithEmail(name, email, password, options);
-    setToken(COOKIE_SESSION_MARKER);
-    setUser(data.user);
-    trackEvent("sign_up", {
-      method: "email",
-      is_guest: false,
-    });
-    await Promise.all([
-      syncLocalProgressToServer(COOKIE_SESSION_MARKER),
-      migrateGuestProgress(COOKIE_SESSION_MARKER),
-      mergePendingGuestInterview(COOKIE_SESSION_MARKER),
-    ]);
-    return data;
+    if (authInFlightRef.current) {
+      throw new Error("Registration already in progress. Please wait.");
+    }
+    authInFlightRef.current = true;
+    try {
+      const data = await apiRegisterWithEmail(name, email, password, options);
+      setToken(COOKIE_SESSION_MARKER);
+      setUser(data.user);
+      setSessionError(null);
+      setLoading(false);
+      trackEvent("sign_up", {
+        method: "email",
+        is_guest: false,
+      });
+      await syncPostAuthState(COOKIE_SESSION_MARKER);
+      return data;
+    } finally {
+      authInFlightRef.current = false;
+    }
   }, []);
 
-  // Logout - completely resets auth session, storage, and redirects cleanly
+  // Logout - wipes auth/user-scoped keys (without nuking unrelated origin sessionStorage)
   const logout = useCallback(() => {
     const activeToken = token || getStoredToken();
 
-    // 1. Immediately wipe all localStorage and sessionStorage keys
     clearStoredSession();
+    clearCourseContentCache();
     try {
       localStorage.removeItem("prepspaces_auth_token");
       localStorage.removeItem("prepspaces_auth_user");
-      // Clean up any other auth keys
+      localStorage.removeItem("prepspaces_user_reports");
       for (let i = localStorage.length - 1; i >= 0; i--) {
         const key = localStorage.key(i);
         if (key && (key.startsWith("prepspaces_auth") || key.startsWith("pps_"))) {
           localStorage.removeItem(key);
         }
       }
-      sessionStorage.clear();
+      for (let i = sessionStorage.length - 1; i >= 0; i--) {
+        const key = sessionStorage.key(i);
+        if (key && (key.startsWith("prepspaces_auth") || key.startsWith("pps_"))) {
+          sessionStorage.removeItem(key);
+        }
+      }
     } catch (e) {
       console.warn("[Auth] Storage clear error:", e);
     }
 
-    // 2. Prevent Google Identity Services auto-login
     try {
       if (typeof window !== "undefined" && window.google?.accounts?.id) {
         window.google.accounts.id.disableAutoSelect?.();
@@ -193,11 +263,11 @@ export function AuthProvider({ children }) {
       console.warn("[Auth] Failed to disable Google auto-select:", e);
     }
 
-    // 3. Clear in-memory React auth state
     setToken(null);
     setUser(null);
+    setSessionError(null);
+    setLoading(false);
 
-    // 4. Invalidate backend session asynchronously with keepalive
     if (activeToken) {
       try {
         fetch(`${API_BASE_URL}/api/auth/logout`, {
@@ -213,21 +283,22 @@ export function AuthProvider({ children }) {
       }
     }
 
-    // 5. Notify cross-component and cross-tab listeners
     try {
       window.dispatchEvent(new Event("storage"));
       window.dispatchEvent(new CustomEvent("prepspaces_auth_changed"));
-    } catch {}
+    } catch {
+      // Ignore event errors
+    }
 
-    // 6. Hard replace location to root landing page (guarantees clean slate and avoids back-button loop)
     if (typeof window !== "undefined") {
       window.location.replace("/");
     }
   }, [token]);
 
-  // Render Google Identity Services button inside a container
+  // Render Google Identity Services button inside a container (lazy-loads script on demand)
   const renderGoogleButton = useCallback(
     (containerElement, options = {}) => {
+      ensureGsiLoaded();
       if (!gsiLoaded || !window.google?.accounts?.id || !containerElement) {
         return;
       }
@@ -263,15 +334,19 @@ export function AuthProvider({ children }) {
         console.warn("[Auth] Error rendering Google button:", err);
       }
     },
-    [gsiLoaded, handleGoogleCredentialResponse]
+    [gsiLoaded, ensureGsiLoaded, handleGoogleCredentialResponse]
   );
 
   const value = {
     user,
     token,
-    isAuthenticated: !!user && !!token,
+    isAuthenticated: Boolean(user && token),
     loading,
+    sessionError,
+    retrySessionVerification: verifySession,
     gsiLoaded,
+    gsiError,
+    ensureGsiLoaded,
     loginWithGoogle,
     loginWithEmail,
     registerWithEmail,

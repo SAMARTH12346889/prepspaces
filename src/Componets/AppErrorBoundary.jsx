@@ -23,82 +23,68 @@ export default class AppErrorBoundary extends React.Component {
 
   render() {
     if (this.state.hasError) {
+      const rawError = this.state.error;
+      const errorMessage =
+        rawError &&
+        (typeof rawError === "string"
+          ? rawError
+          : rawError.message || rawError.name || String(rawError));
+
+      const isChunkError =
+        Boolean(errorMessage) &&
+        (errorMessage.includes("Failed to fetch dynamically imported module") ||
+          errorMessage.includes("Loading chunk") ||
+          errorMessage.includes("dynamically imported module") ||
+          errorMessage.includes("reading 'default'"));
+
       return (
-        <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex items-center justify-center p-6 antialiased">
-          <div className="relative z-10 max-w-md w-full rounded-xl border border-[#E5E5E5] bg-white p-8 text-center shadow-lg ">
+        <div className="min-h-screen bg-[#FAFAFA] text-[#111111] flex items-center justify-center p-6 antialiased font-sans">
+          <div className="max-w-md w-full rounded-xl border border-[#E5E5E5] bg-white p-8 text-center">
             <div className="mb-6 flex justify-center">
               <Logo size="md" />
             </div>
 
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-[#C2410C]">
-              <AlertCircle size={28} />
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E5E5E5] text-[#C2410C]">
+              <AlertCircle size={22} aria-hidden="true" />
             </div>
 
-            <h2 className="text-xl font-bold text-[#111111]">Something unexpected occurred</h2>
-            <p className="mt-2 text-xs leading-relaxed text-[#6B6B6B]">
-              The page encountered a temporary display issue. You can safely return to the dashboard or refresh.
+            <h2 className="text-xl font-bold tracking-tight text-[#111111]">
+              {isChunkError ? "New version available" : "Something unexpected occurred"}
+            </h2>
+            <p className="mt-2 text-[14px] leading-relaxed text-[#555555]">
+              {isChunkError
+                ? "PrepSpaces was updated while this tab was open. Refresh to load the latest version safely."
+                : "The page encountered a temporary display issue. You can refresh or return home."}
             </p>
 
-            {(() => {
-              const rawError = this.state.error;
-              const errorMessage =
-                rawError &&
-                (typeof rawError === "string"
-                  ? rawError
-                  : rawError.message || rawError.name || String(rawError));
-
-              const isChunkError =
-                errorMessage &&
-                (errorMessage.includes("Failed to fetch dynamically imported module") ||
-                  errorMessage.includes("Loading chunk") ||
-                  errorMessage.includes("dynamically imported module") ||
-                  errorMessage.includes("reading 'default'"));
-
-              if (isChunkError) {
-                return (
-                  <div className="mt-3.5 rounded-xl border border-amber-200/90 bg-amber-50/80 p-3.5 text-left">
-                    <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-amber-800 mb-1">
-                      New Platform Update Available:
-                    </span>
-                    <p className="text-[11px] leading-relaxed text-amber-900">
-                      A new version of PrepSpaces was just deployed. Please refresh your browser to load the latest curriculum content.
-                    </p>
-                  </div>
-                );
-              }
-
-              if (errorMessage) {
-                return (
-                  <div className="mt-3.5 rounded-xl border border-orange-200/80 bg-orange-50/70 p-3 text-left">
-                    <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-orange-700 mb-1">
-                      Diagnostics:
-                    </span>
-                    <p className="text-[11px] font-mono text-[#555555] break-words leading-relaxed">
-                      {errorMessage}
-                    </p>
-                  </div>
-                );
-              }
-              return null;
-            })()}
+            {!isChunkError && errorMessage && (
+              <div className="mt-4 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-3 text-left">
+                <span className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-[#6B6B6B] mb-1">
+                  Details
+                </span>
+                <p className="text-[12px] font-mono text-[#555555] break-words leading-relaxed">
+                  {errorMessage}
+                </p>
+              </div>
+            )}
 
             <div className="mt-6 flex flex-col gap-2.5">
               <button
                 type="button"
-                onClick={this.handleReset}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B2C] py-3 text-xs font-bold text-white shadow-md transition hover:bg-[#C2410C] cursor-pointer"
+                onClick={() => window.location.reload()}
+                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-[#111111] py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#27272A] cursor-pointer"
               >
-                <Home size={15} />
-                <span>Return to Dashboard</span>
+                <RefreshCw size={14} aria-hidden="true" />
+                <span>Refresh page</span>
               </button>
 
               <button
                 type="button"
-                onClick={() => window.location.reload()}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E5E5E5] bg-white py-3 text-xs font-semibold text-[#555555] hover:border-orange-300 hover:text-[#FF6B2C] transition cursor-pointer"
+                onClick={this.handleReset}
+                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-[#E5E5E5] bg-white py-2.5 text-[13px] font-semibold text-[#111111] transition-colors hover:bg-[#F4F4F5] cursor-pointer"
               >
-                <RefreshCw size={14} />
-                <span>Refresh Page</span>
+                <Home size={14} aria-hidden="true" />
+                <span>Return home</span>
               </button>
             </div>
           </div>

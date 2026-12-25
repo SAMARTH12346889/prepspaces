@@ -66,7 +66,7 @@ function vdomToHtml(node, depth = 0) {
       (cleaned.length >= 24 && (cleaned.includes("?") || /^(?:Q\d+|\d+\.)\s+/i.test(cleaned)));
     if (!looksLikeAccordionQuestion || !cleaned) return "";
     if (/<h[2-6]\b/i.test(cleaned)) return cleaned + "\n";
-    return `<h3 style="font-size:1.05rem; font-weight:700; color:#18181b; margin:0.9rem 0 0.35rem;">${cleaned}</h3>\n`;
+    return `<h3 style="font-size:1.05rem; font-weight:700; color:#111111; margin:0.9rem 0 0.35rem;">${cleaned}</h3>\n`;
   }
 
   if (
@@ -98,17 +98,17 @@ function vdomToHtml(node, depth = 0) {
     return `<div style="overflow-x:auto; margin: 1rem 0;" tabindex="0"><table style="width:100%; border-collapse:collapse; font-size:0.9rem;">${inner}</table></div>\n`;
   }
   if (type === "pre") {
-    return `<pre style="background:#18181b; color:#f5f5f4; padding:0.9rem 1rem; border-radius:0.75rem; overflow-x:auto; font-size:0.85rem;">${inner}</pre>\n`;
+    return `<pre style="background:#111111; color:#FAFAFA; padding:0.9rem 1rem; border-radius:0.75rem; overflow-x:auto; font-size:0.85rem;">${inner}</pre>\n`;
   }
   if (type === "section" || type === "article") {
     return `<${type} style="margin-bottom:1.25rem;">${inner}</${type}>\n`;
   }
   if (type === "h1") return `<h2>${inner}</h2>\n`;
-  if (type === "h2") return `<h2 style="font-size:1.3rem; font-weight:800; color:#18181b; margin:1.25rem 0 0.5rem;">${inner}</h2>\n`;
-  if (type === "h3") return `<h3 style="font-size:1.05rem; font-weight:700; color:#18181b; margin:0.9rem 0 0.35rem;">${inner}</h3>\n`;
-  if (type === "p") return `<p style="font-size:0.95rem; line-height:1.65; color:#44403c; margin:0 0 0.65rem;">${inner}</p>\n`;
+  if (type === "h2") return `<h2 style="font-size:1.3rem; font-weight:800; color:#111111; margin:1.25rem 0 0.5rem;">${inner}</h2>\n`;
+  if (type === "h3") return `<h3 style="font-size:1.05rem; font-weight:700; color:#111111; margin:0.9rem 0 0.35rem;">${inner}</h3>\n`;
+  if (type === "p") return `<p style="font-size:0.95rem; line-height:1.65; color:#555555; margin:0 0 0.65rem;">${inner}</p>\n`;
   if (type === "ul" || type === "ol") {
-    return `<${type} style="line-height:1.7; color:#44403c; padding-left:1.35rem; margin:0 0 0.85rem;">${inner}</${type}>\n`;
+    return `<${type} style="line-height:1.7; color:#555555; padding-left:1.35rem; margin:0 0 0.85rem;">${inner}</${type}>\n`;
   }
   return `<${type}>${inner}</${type}>`;
 }
@@ -117,11 +117,11 @@ export function renderCurriculumJson(json) {
   const parts = [];
   if (json.overview) {
     if (typeof json.overview === "string") {
-      parts.push(`<p style="font-size:1rem; line-height:1.65; color:#44403c; margin-bottom:1rem;">${escapeHtml(json.overview)}</p>`);
+      parts.push(`<p style="font-size:1rem; line-height:1.65; color:#555555; margin-bottom:1rem;">${escapeHtml(json.overview)}</p>`);
     } else if (Array.isArray(json.overview.paragraphs)) {
       parts.push(
         json.overview.paragraphs
-          .map((p) => `<p style="font-size:0.98rem; line-height:1.65; color:#44403c; margin-bottom:0.75rem;">${escapeHtml(p)}</p>`)
+          .map((p) => `<p style="font-size:0.98rem; line-height:1.65; color:#555555; margin-bottom:0.75rem;">${escapeHtml(p)}</p>`)
           .join("")
       );
     }
@@ -129,26 +129,26 @@ export function renderCurriculumJson(json) {
   for (const sec of json.sections || []) {
     const inner = [];
     if (sec.title) {
-      inner.push(`<h2 style="font-size:1.3rem; font-weight:800; color:#18181b; margin:1.25rem 0 0.5rem;">${escapeHtml(sec.title)}</h2>`);
+      inner.push(`<h2 style="font-size:1.3rem; font-weight:800; color:#111111; margin:1.25rem 0 0.5rem;">${escapeHtml(sec.title)}</h2>`);
     }
     for (const b of sec.blocks || []) {
       if (b.type === "h3" && b.text) {
-        inner.push(`<h3 style="font-size:1.05rem; font-weight:700; color:#18181b; margin:0.9rem 0 0.35rem;">${escapeHtml(b.text)}</h3>`);
+        inner.push(`<h3 style="font-size:1.05rem; font-weight:700; color:#111111; margin:0.9rem 0 0.35rem;">${escapeHtml(b.text)}</h3>`);
       } else if (b.type === "h4" && b.text) {
-        inner.push(`<h4 style="font-size:0.95rem; font-weight:700; color:#292524; margin:0.75rem 0 0.25rem;">${escapeHtml(b.text)}</h4>`);
+        inner.push(`<h4 style="font-size:0.95rem; font-weight:700; color:#111111; margin:0.75rem 0 0.25rem;">${escapeHtml(b.text)}</h4>`);
       } else if (b.type === "p" && b.text) {
-        inner.push(`<p style="font-size:0.95rem; line-height:1.65; color:#44403c; margin:0 0 0.65rem;">${escapeHtml(b.text)}</p>`);
+        inner.push(`<p style="font-size:0.95rem; line-height:1.65; color:#555555; margin:0 0 0.65rem;">${escapeHtml(b.text)}</p>`);
       } else if ((b.type === "ul" || b.type === "ol") && Array.isArray(b.items)) {
         const lis = b.items
           .map((it) => `<li>${escapeHtml(typeof it === "string" ? it : it?.text || JSON.stringify(it))}</li>`)
           .join("");
-        inner.push(`<${b.type} style="line-height:1.7; color:#44403c; padding-left:1.35rem; margin:0 0 0.85rem;">${lis}</${b.type}>`);
+        inner.push(`<${b.type} style="line-height:1.7; color:#555555; padding-left:1.35rem; margin:0 0 0.85rem;">${lis}</${b.type}>`);
       } else if (b.type === "code" && (b.code || b.text)) {
-        inner.push(`<pre style="background:#18181b; color:#f5f5f4; padding:0.9rem 1rem; border-radius:0.75rem; overflow-x:auto; font-size:0.85rem;"><code>${escapeHtml(b.code || b.text)}</code></pre>`);
+        inner.push(`<pre style="background:#111111; color:#FAFAFA; padding:0.9rem 1rem; border-radius:0.75rem; overflow-x:auto; font-size:0.85rem;"><code>${escapeHtml(b.code || b.text)}</code></pre>`);
       } else if (b.type === "table" && Array.isArray(b.headers)) {
-        const ths = b.headers.map((h) => `<th scope="col" style="padding:0.5rem; border:1px solid #e7e3da; background:#faf8f4; text-align:left;">${escapeHtml(h)}</th>`).join("");
+        const ths = b.headers.map((h) => `<th scope="col" style="padding:0.5rem; border:1px solid #E5E5E5; background:#F4F4F5; text-align:left;">${escapeHtml(h)}</th>`).join("");
         const trs = (b.rows || [])
-          .map((r) => `<tr>${r.map((c) => `<td style="padding:0.5rem; border:1px solid #e7e3da;">${escapeHtml(c)}</td>`).join("")}</tr>`)
+          .map((r) => `<tr>${r.map((c) => `<td style="padding:0.5rem; border:1px solid #E5E5E5;">${escapeHtml(c)}</td>`).join("")}</tr>`)
           .join("");
         inner.push(`<div style="overflow-x:auto; margin:1rem 0;" tabindex="0"><table style="width:100%; border-collapse:collapse; font-size:0.9rem;"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`);
       }
@@ -161,7 +161,7 @@ export function renderCurriculumJson(json) {
 function renderAiDataModuleHtml(aiMod) {
   const parts = [];
   if (aiMod.overview?.summary || aiMod.overview?.description) {
-    parts.push(`<p style="font-size:1rem; line-height:1.65; color:#44403c;">${escapeHtml(aiMod.overview.summary || aiMod.overview.description)}</p>`);
+    parts.push(`<p style="font-size:1rem; line-height:1.65; color:#555555;">${escapeHtml(aiMod.overview.summary || aiMod.overview.description)}</p>`);
   }
   // Format 1: *_CURRICULUM_SECTIONS arrays
   const secArr = Object.values(aiMod).find(
@@ -169,17 +169,17 @@ function renderAiDataModuleHtml(aiMod) {
   );
   if (secArr) {
     for (const sec of secArr) {
-      const inner = [`<h2 style="font-size:1.25rem; font-weight:800; color:#18181b;">${escapeHtml(sec.title)}</h2>`];
+      const inner = [`<h2 style="font-size:1.25rem; font-weight:800; color:#111111;">${escapeHtml(sec.title)}</h2>`];
       for (const sub of sec.subsections || []) {
-        if (sub.title) inner.push(`<h3 style="font-size:1.05rem; font-weight:700; color:#18181b;">${escapeHtml(sub.title)}</h3>`);
+        if (sub.title) inner.push(`<h3 style="font-size:1.05rem; font-weight:700; color:#111111;">${escapeHtml(sub.title)}</h3>`);
         for (const p of sub.paragraphs || []) {
-          inner.push(`<p style="font-size:0.95rem; line-height:1.65; color:#44403c;">${escapeHtml(p)}</p>`);
+          inner.push(`<p style="font-size:0.95rem; line-height:1.65; color:#555555;">${escapeHtml(p)}</p>`);
         }
         if (Array.isArray(sub.bullets) && sub.bullets.length) {
-          inner.push(`<ul style="line-height:1.7; color:#44403c; padding-left:1.35rem;">${sub.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`);
+          inner.push(`<ul style="line-height:1.7; color:#555555; padding-left:1.35rem;">${sub.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`);
         }
         for (const cb of sub.codeBlocks || []) {
-          if (cb?.code) inner.push(`<pre style="background:#18181b; color:#f5f5f4; padding:0.85rem; border-radius:0.75rem; overflow-x:auto;"><code>${escapeHtml(cb.code)}</code></pre>`);
+          if (cb?.code) inner.push(`<pre style="background:#111111; color:#FAFAFA; padding:0.85rem; border-radius:0.75rem; overflow-x:auto;"><code>${escapeHtml(cb.code)}</code></pre>`);
         }
       }
       parts.push(`<section style="margin-bottom:1.25rem;">${inner.join("\n")}</section>`);
@@ -215,17 +215,17 @@ function renderAiDataModuleHtml(aiMod) {
               .map((blk) => {
                 const t = blk.trim();
                 if (!t) return "";
-                if (t.startsWith("### ")) return `<h3 style="font-size:1.05rem; font-weight:700; color:#18181b;">${escapeHtml(t.slice(4))}</h3>`;
+                if (t.startsWith("### ")) return `<h3 style="font-size:1.05rem; font-weight:700; color:#111111;">${escapeHtml(t.slice(4))}</h3>`;
                 if (t.startsWith("#### ")) return `<h4 style="font-size:0.95rem; font-weight:700;">${escapeHtml(t.slice(5))}</h4>`;
-                if (t.startsWith("```")) return `<pre style="background:#18181b; color:#f5f5f4; padding:0.85rem; border-radius:0.75rem; overflow-x:auto;"><code>${escapeHtml(t.replace(/^```\w*\n?|\n?```$/g, ""))}</code></pre>`;
-                return `<p style="font-size:0.95rem; line-height:1.65; color:#44403c;">${escapeHtml(t)}</p>`;
+                if (t.startsWith("```")) return `<pre style="background:#111111; color:#FAFAFA; padding:0.85rem; border-radius:0.75rem; overflow-x:auto;"><code>${escapeHtml(t.replace(/^```\w*\n?|\n?```$/g, ""))}</code></pre>`;
+                return `<p style="font-size:0.95rem; line-height:1.65; color:#555555;">${escapeHtml(t)}</p>`;
               })
               .join("\n")
           : "";
-        return `<section style="margin-bottom:1.15rem;"><h2 style="font-size:1.2rem; font-weight:800; color:#18181b;">${escapeHtml(u.title)}</h2>${
-          u.summary ? `<p style="font-size:0.95rem; color:#44403c;">${escapeHtml(u.summary)}</p>` : ""
-        }${u.theory ? `<p style="font-size:0.95rem; color:#44403c;">${escapeHtml(u.theory)}</p>` : ""}${
-          topicsList ? `<ul style="line-height:1.65; color:#44403c; padding-left:1.35rem;">${topicsList}</ul>` : ""
+        return `<section style="margin-bottom:1.15rem;"><h2 style="font-size:1.2rem; font-weight:800; color:#111111;">${escapeHtml(u.title)}</h2>${
+          u.summary ? `<p style="font-size:0.95rem; color:#555555;">${escapeHtml(u.summary)}</p>` : ""
+        }${u.theory ? `<p style="font-size:0.95rem; color:#555555;">${escapeHtml(u.theory)}</p>` : ""}${
+          topicsList ? `<ul style="line-height:1.65; color:#555555; padding-left:1.35rem;">${topicsList}</ul>` : ""
         }${deepHtml}</section>`;
       })
       .join("\n");
@@ -244,10 +244,10 @@ function renderAiDataModuleHtml(aiMod) {
       .slice(0, 15)
       .map(
         (q) =>
-          `<div style="margin-bottom:0.85rem;"><h3 style="font-size:1rem; font-weight:700; color:#18181b;">${escapeHtml(q.question)}</h3><p style="font-size:0.92rem; color:#44403c;">${escapeHtml(q.answer || q.modelAnswer || "")}</p></div>`
+          `<div style="margin-bottom:0.85rem;"><h3 style="font-size:1rem; font-weight:700; color:#111111;">${escapeHtml(q.question)}</h3><p style="font-size:0.92rem; color:#555555;">${escapeHtml(q.answer || q.modelAnswer || "")}</p></div>`
       )
       .join("");
-    parts.push(`<section style="margin-top:1.25rem;"><h2 style="font-size:1.25rem; font-weight:800; color:#18181b;">Key Engineering Interview Q&amp;A</h2>${qaHtml}</section>`);
+    parts.push(`<section style="margin-top:1.25rem;"><h2 style="font-size:1.25rem; font-weight:800; color:#111111;">Key Engineering Interview Q&amp;A</h2>${qaHtml}</section>`);
   }
   return parts.join("\n");
 }
@@ -257,18 +257,18 @@ function renderBackendTopicsJson(json) {
   const parts = [];
   if (Array.isArray(json.topics) && json.topics.length) {
     for (const t of json.topics) {
-      const inner = [`<h2 style="font-size:1.2rem; font-weight:800; color:#18181b;">${escapeHtml(t.title)}</h2>`];
+      const inner = [`<h2 style="font-size:1.2rem; font-weight:800; color:#111111;">${escapeHtml(t.title)}</h2>`];
       if (t.focus) inner.push(`<p style="font-size:0.9rem; font-weight:600; color:#c2410c;">${escapeHtml(t.focus)}</p>`);
       if (Array.isArray(t.theory)) {
-        inner.push(t.theory.map((p) => `<p style="font-size:0.95rem; line-height:1.65; color:#44403c;">${escapeHtml(p)}</p>`).join(""));
+        inner.push(t.theory.map((p) => `<p style="font-size:0.95rem; line-height:1.65; color:#555555;">${escapeHtml(p)}</p>`).join(""));
       } else if (typeof t.theory === "string") {
-        inner.push(`<p style="font-size:0.95rem; line-height:1.65; color:#44403c;">${escapeHtml(t.theory)}</p>`);
+        inner.push(`<p style="font-size:0.95rem; line-height:1.65; color:#555555;">${escapeHtml(t.theory)}</p>`);
       }
       if (Array.isArray(t.keyTakeaways) && t.keyTakeaways.length) {
-        inner.push(`<ul style="line-height:1.65; color:#44403c; padding-left:1.35rem;">${t.keyTakeaways.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}</ul>`);
+        inner.push(`<ul style="line-height:1.65; color:#555555; padding-left:1.35rem;">${t.keyTakeaways.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}</ul>`);
       }
       if (t.codeExample?.code) {
-        inner.push(`<pre style="background:#18181b; color:#f5f5f4; padding:0.85rem; border-radius:0.75rem; overflow-x:auto;"><code>${escapeHtml(t.codeExample.code)}</code></pre>`);
+        inner.push(`<pre style="background:#111111; color:#FAFAFA; padding:0.85rem; border-radius:0.75rem; overflow-x:auto;"><code>${escapeHtml(t.codeExample.code)}</code></pre>`);
       }
       parts.push(`<section style="margin-bottom:1.25rem;">${inner.join("\n")}</section>`);
     }
@@ -276,7 +276,7 @@ function renderBackendTopicsJson(json) {
   if (Array.isArray(json.theorySections) && json.theorySections.length) {
     for (const ts of json.theorySections) {
       if (ts.title || ts.heading) {
-        parts.push(`<section style="margin-bottom:1rem;"><h2 style="font-size:1.2rem; font-weight:800; color:#18181b;">${escapeHtml(ts.title || ts.heading)}</h2>${ts.body || ts.summary ? `<p style="font-size:0.95rem; color:#44403c;">${escapeHtml(ts.body || ts.summary)}</p>` : ""}</section>`);
+        parts.push(`<section style="margin-bottom:1rem;"><h2 style="font-size:1.2rem; font-weight:800; color:#111111;">${escapeHtml(ts.title || ts.heading)}</h2>${ts.body || ts.summary ? `<p style="font-size:0.95rem; color:#555555;">${escapeHtml(ts.body || ts.summary)}</p>` : ""}</section>`);
       }
     }
   }
