@@ -46,7 +46,7 @@ export default function Logo({
         decoding="async"
       />
       {suffix && (
-        <span className="hidden min-[480px]:inline-flex items-center justify-center rounded-md bg-[#FFF4EE] border border-[#FFD4C0] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#C2410C] leading-none whitespace-nowrap self-center">
+        <span className="hidden min-[480px]:inline-flex items-center justify-center rounded-md bg-[#F4F4F5] border border-[#E5E5E5] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#555555] leading-none whitespace-nowrap self-center">
           {suffix}
         </span>
       )}
@@ -65,10 +65,10 @@ export function PrepspacesTextBrand({
   return (
     <div className={`inline-flex items-center gap-2 select-none ${className}`}>
       <span className={`font-extrabold tracking-tight text-[#111111] ${size}`}>
-        Prep<span className="text-[#C2410C] bg-clip-text bg-gradient-to-r from-[#C2410C] to-[#FF6B2C]">spaces</span>
+        Prep<span className="text-[#52525B]">spaces</span>
       </span>
       {suffix && (
-        <span className="rounded-full bg-orange-100 border border-orange-200/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
+        <span className="rounded-md bg-[#F4F4F5] border border-[#E5E5E5] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#555555]">
           {suffix}
         </span>
       )}
