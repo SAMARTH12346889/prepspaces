@@ -3,6 +3,7 @@ import { useNavigate, useLocation, useParams, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import InterviewReportShell from "../Componets/report/InterviewReportShell";
 import Q1FeedbackPreviewCard from "../Componets/report/Q1FeedbackPreviewCard";
+import AIInterviewerAvatar from "../Componets/ai/AIInterviewerAvatar";
 import {
   Mic,
   MicOff,
@@ -731,6 +732,7 @@ function InterviewRoomInner() {
   const ttsPlaybackIdRef = useRef(0);
   const ttsUnlockAudioCtxRef = useRef(null);
   const ttsAudioElRef = useRef(null);
+  const interviewerMotionRef = useRef(null);
   const ttsAudioUnlockedRef = useRef(false);
   const ttsAudioCacheRef = useRef(new Map());
   const ttsPendingFetchesRef = useRef(new Map());
@@ -2081,6 +2083,13 @@ function InterviewRoomInner() {
       }
       const rms = Math.sqrt(sumSquares / bufferLength);
       const now = Date.now();
+
+      // Drive the live AI interviewer motion from the actual microphone RMS (no duplicate AudioContext)
+      if (interviewerMotionRef.current) {
+        const micLevel = Math.min(1, rms * 5.2);
+        interviewerMotionRef.current.setLevel(micLevel);
+        interviewerMotionRef.current.setSpeaking(rms >= VAD_SPEECH_THRESHOLD);
+      }
 
       const currentSession = activeVadSessionRef.current;
       if (currentSession) {
@@ -5462,6 +5471,66 @@ function InterviewRoomInner() {
     }
   }, [submitValidationNotice, transcript, interimTranscript, micError, activeTab]);
 
+  // Derived 3-state AI interviewer motion state (placed before all conditional returns for Rules of Hooks)
+  const interviewerState = isSubmittingAnswer
+    ? "thinking"
+    : isPlayingQuestion || turnState === "AI_SPEAKING"
+    ? "speaking"
+    : micEnabled && turnState === "USER_LISTENING"
+    ? "listening"
+    : "idle";
+  const interviewerStatusLabel =
+    interviewerState === "thinking"
+      ? "Taking notes"
+      : interviewerState === "speaking"
+      ? "Speaking"
+      : interviewerState === "listening"
+      ? "Listening"
+      : "Mic muted";
+  const isVoiceStudioActive =
+    activeTab === "interview" && !textOnlyMode && !(includeCameraPreview || cameraEnabled);
+
+  // Connect real AI question audio (HTMLAudioElement) to the motion analyser when speaking;
+  // use the explicit speechSynthesis fallback only when browser TTS runs without an <audio> stream.
+  useEffect(() => {
+    const ctrl = interviewerMotionRef.current;
+    if (!ctrl || !isVoiceStudioActive) return undefined;
+
+    if (interviewerState !== "speaking") {
+      ctrl.setSpeechFallback(false);
+      if (interviewerState === "thinking" || interviewerState === "idle") {
+        ctrl.setLevel(0);
+        ctrl.setSpeaking(false);
+      }
+      return undefined;
+    }
+
+    const audioEl = ttsAudioElRef.current;
+    let cleanup = null;
+
+    if (audioEl) {
+      cleanup = ctrl.connectAudio(audioEl);
+    }
+
+    const checkFallback = () => {
+      const realPlaying = Boolean(
+        ttsAudioElRef.current && !ttsAudioElRef.current.paused && !ttsAudioElRef.current.ended
+      );
+      const synthSpeaking =
+        typeof window !== "undefined" && Boolean(window.speechSynthesis?.speaking);
+      ctrl.setSpeechFallback(!realPlaying && synthSpeaking);
+    };
+
+    checkFallback();
+    const fallbackTimer = setInterval(checkFallback, 150);
+
+    return () => {
+      clearInterval(fallbackTimer);
+      ctrl.setSpeechFallback(false);
+      if (typeof cleanup === "function") cleanup();
+    };
+  }, [interviewerState, isVoiceStudioActive]);
+
   /* =========================================================
      RENDER: PROGRESSIVE Q1 FEEDBACK PREVIEW
   ========================================================= */
@@ -6869,44 +6938,26 @@ function InterviewRoomInner() {
                       <span className="h-2 w-2 rounded-full bg-[#FF6B2C] ps-live-dot" aria-hidden="true" />
                       <span>AI Interviewer</span>
                     </span>
-                    <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-neutral-200">
-                      {isPlayingQuestion || turnState === "AI_SPEAKING"
-                        ? "Speaking"
-                        : micEnabled && turnState === "USER_LISTENING"
-                        ? "Listening"
-                        : "Mic muted"}
+                    <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-neutral-200 whitespace-nowrap">
+                      {interviewerStatusLabel}
                     </span>
                   </div>
 
-                  <div className="my-8 flex flex-col items-center gap-4 text-center">
-                    <div className="flex h-12 items-end justify-center gap-1.5" aria-hidden="true">
-                      {waveBarHeights.map((height, index) => (
-                        <span
-                          key={index}
-                          className={`w-1 rounded-full transition-colors ${
-                            isPlayingQuestion || turnState === "AI_SPEAKING" || micEnabled
-                              ? "ps-wave-bar " + (index % 3 === 0 ? "bg-[#FF6B2C]" : "bg-neutral-500")
-                              : "bg-neutral-700"
-                          }`}
-                          style={{
-                            height: `${height}px`,
-                            "--ps-wave-delay": `${(index % 5) * 180}ms`,
-                          }}
-                        />
-                      ))}
-                    </div>
-                    <div className="space-y-1">
-                      <p className="text-[14px] font-semibold text-white">
-                        {isPlayingQuestion || turnState === "AI_SPEAKING"
-                          ? "AI Interviewer is speaking"
-                          : micEnabled && turnState === "USER_LISTENING"
-                          ? "Listening to your answer"
-                          : "Microphone is muted"}
-                      </p>
-                      <p className="text-[12px] text-neutral-400 max-w-[28ch] leading-relaxed mx-auto">
-                        Voice-only studio. Speak naturally or edit the live transcript on the right.
-                      </p>
-                    </div>
+                  <div className="my-4 flex flex-col items-center justify-center gap-3 text-center">
+                    <AIInterviewerAvatar
+                      ref={interviewerMotionRef}
+                      state={interviewerState}
+                      showYouBadge
+                    />
+                    <p className="text-[12px] text-neutral-400 max-w-[28ch] leading-relaxed mx-auto">
+                      {interviewerState === "thinking"
+                        ? "Noting your response and preparing evaluation…"
+                        : interviewerState === "speaking"
+                        ? "AI Interviewer is speaking"
+                        : interviewerState === "listening"
+                        ? "Listening to your answer"
+                        : "Microphone is muted"}
+                    </p>
                   </div>
 
                   <div className="text-[11px] text-neutral-500 text-center">

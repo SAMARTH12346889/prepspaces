@@ -3,6 +3,8 @@ import { Mic, MessageSquare, Clock, Volume2, ArrowRight, Check } from "lucide-re
 import Logo from "../Logo";
 import TrackedLink from "../TrackedLink";
 import { SlidingIndicator } from "../ui/Motion";
+import AIInterviewerAvatar from "../ai/AIInterviewerAvatar";
+import { INTERVIEWER_STATE_LABELS } from "../../utils/interviewerMotion";
 
 const DEMO_SCENARIOS = [
   {
@@ -11,13 +13,38 @@ const DEMO_SCENARIOS = [
     trackHeader: "System Design · Intermediate",
     topicTag: "Caching & Reliability",
     difficulty: "Medium",
-    timer: "00:42",
+    timerSeconds: 42,
     question:
       "When would you pick cache-aside over write-through, and how do you avoid thundering herds on cache expiration?",
-    focusNote:
-      "Compare read vs. write trade-offs, TTL jitter, and protecting the database during traffic spikes.",
+    followUpQuestion: "How would request coalescing work across several servers?",
+    focusChips: ["Read vs. write", "TTL jitter", "Protect database"],
+    steps: [
+      {
+        kind: "speaking",
+        who: "AI Interviewer",
+        text: "Hi! Take a moment, then walk me through your answer.",
+      },
+      {
+        kind: "listening",
+        who: "Sample answer",
+        text: "I’d choose cache-aside for read-heavy services so only requested keys live in Redis. To avoid thundering herds, I’d combine jittered TTLs with per-key request coalescing.",
+      },
+      {
+        kind: "thinking",
+        who: "AI Interviewer",
+        text: "Okay, let me note that down…",
+      },
+      {
+        kind: "speaking",
+        who: "Follow-up",
+        isFollowUp: true,
+        text: "Good. How would request coalescing work across several servers?",
+      },
+    ],
     transcript:
       "I’d choose cache-aside for read-heavy services so only requested keys live in Redis and cache misses don’t slow down writes. To avoid thundering herds when a hot key expires, I’d combine jittered TTLs with per-key request coalescing so only one worker recomputes the value.",
+    focusNote:
+      "Compare read vs. write trade-offs, TTL jitter, and protecting the database during traffic spikes.",
     ctaTopic: "system-design",
     ctaRole: "Backend Engineer",
   },
@@ -27,13 +54,38 @@ const DEMO_SCENARIOS = [
     trackHeader: "DSA & Coding · Intermediate",
     topicTag: "Trees & Graphs",
     difficulty: "Medium",
-    timer: "00:36",
+    timerSeconds: 36,
     question:
       "How would you detect a cycle in a directed graph, and what are the time and space trade-offs of your approach?",
-    focusNote:
-      "Walk through state tracking (unvisited, visiting, visited) or Kahn’s topological sort, plus complexity.",
+    followUpQuestion: "How would your approach change if the graph were disconnected?",
+    focusChips: ["3-state DFS", "O(V + E) time", "Stack space"],
+    steps: [
+      {
+        kind: "speaking",
+        who: "AI Interviewer",
+        text: "Talk through your algorithm and complexity before optimizing.",
+      },
+      {
+        kind: "listening",
+        who: "Sample answer",
+        text: "I’d run DFS with three states — unvisited, visiting on the recursion stack, and visited. Reaching a visiting node detects a cycle in O(V + E) time and O(V) space.",
+      },
+      {
+        kind: "thinking",
+        who: "AI Interviewer",
+        text: "Okay, let me note that down…",
+      },
+      {
+        kind: "speaking",
+        who: "Follow-up",
+        isFollowUp: true,
+        text: "How would your approach change if the graph were disconnected?",
+      },
+    ],
     transcript:
       "I’d run DFS with three states — unvisited, currently on the recursion stack, and fully processed. If we reach a node already on the stack, there is a cycle. That runs in O(V + E) time and O(V) space for the state array and call stack.",
+    focusNote:
+      "Walk through state tracking (unvisited, visiting, visited) or Kahn’s topological sort, plus complexity.",
     ctaTopic: "data-structures-algorithms",
     ctaRole: "Software Engineer",
   },
@@ -43,19 +95,53 @@ const DEMO_SCENARIOS = [
     trackHeader: "Behavioral · STAR Format",
     topicTag: "Ownership & Conflict",
     difficulty: "Standard",
-    timer: "00:51",
+    timerSeconds: 51,
     question:
       "Tell me about a time you disagreed with a teammate’s technical approach. How did you reach a decision?",
-    focusNote:
-      "Structure your answer with Situation, Task, Action, and measurable Result — keep it calm and specific.",
+    followUpQuestion: "What would you handle differently if you revisited that decision today?",
+    focusChips: ["Situation & task", "Clear trade-offs", "Measurable result"],
+    steps: [
+      {
+        kind: "speaking",
+        who: "AI Interviewer",
+        text: "Frame it using Situation, Task, Action, and Result.",
+      },
+      {
+        kind: "listening",
+        who: "Sample answer",
+        text: "A teammate wanted to split billing into a microservice during a checkout refactor. I shared latency benchmarks and kept it modular for that release, cutting p95 latency by 18%.",
+      },
+      {
+        kind: "thinking",
+        who: "AI Interviewer",
+        text: "Okay, let me note that down…",
+      },
+      {
+        kind: "speaking",
+        who: "Follow-up",
+        isFollowUp: true,
+        text: "What would you handle differently if you revisited that decision today?",
+      },
+    ],
     transcript:
       "During a checkout refactor, a teammate wanted to split billing into a separate microservice immediately. I shared latency benchmarks and proposed keeping it modular inside our main service for that release with a clear interface boundary. We shipped two weeks early and cut p95 latency by 18%.",
+    focusNote:
+      "Structure your answer with Situation, Task, Action, and measurable Result — keep it calm and specific.",
     ctaTopic: "behavioral-interview",
     ctaRole: "Software Engineer",
   },
 ];
 
-const STATIC_WAVE_BARS = [14, 24, 38, 20, 46, 30, 42, 18, 34, 22, 44, 26, 16];
+function formatDemoTime(totalSeconds) {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}`;
+}
+
+function getInitialReducedMotion() {
+  if (typeof window === "undefined") return false;
+  if (document.documentElement?.hasAttribute?.("data-reduce-motion")) return true;
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches || false;
+}
 
 /**
  * Interactive preview of the actual PrepSpaces Interview Room.
@@ -64,10 +150,26 @@ const STATIC_WAVE_BARS = [14, 24, 38, 20, 46, 30, 42, 18, 34, 22, 44, 26, 16];
 export default function InterviewProductDemo() {
   const [mode, setMode] = useState("voice");
   const [scenarioId, setScenarioId] = useState("system-design");
+  const [isPaused, setIsPaused] = useState(() => getInitialReducedMotion());
+  const [reducedMotion, setReducedMotion] = useState(() => getInitialReducedMotion());
+  const [stepIdx, setStepIdx] = useState(() => (getInitialReducedMotion() ? 1 : 0));
+  const [stepElapsed, setStepElapsed] = useState(() => (getInitialReducedMotion() ? 99 : 0));
+  const [totalElapsed, setTotalElapsed] = useState(0);
+
   const tabBaseId = useId();
   const tabListRef = useRef(null);
   const tabRefs = useRef({});
   const panelRefs = useRef({});
+  const avatarRef = useRef(null);
+  const stepIdxRef = useRef(stepIdx);
+  const stepElapsedRef = useRef(stepElapsed);
+  const totalElapsedRef = useRef(totalElapsed);
+  const scenarioIdRef = useRef(scenarioId);
+
+  stepIdxRef.current = stepIdx;
+  stepElapsedRef.current = stepElapsed;
+  totalElapsedRef.current = totalElapsed;
+  scenarioIdRef.current = scenarioId;
 
   useEffect(() => {
     const cleanups = DEMO_SCENARIOS.map((item) => {
@@ -80,8 +182,104 @@ export default function InterviewProductDemo() {
     return () => cleanups.forEach((fn) => fn());
   }, []);
 
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => {
+      const next = getInitialReducedMotion();
+      setReducedMotion(next);
+      if (next) {
+        setIsPaused(true);
+        setStepIdx(1);
+        setStepElapsed(99);
+      }
+    };
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    }
+    return undefined;
+  }, []);
+
+  // Drive the demo playback timeline (Speaking -> Listening -> Thinking -> Follow-up)
+  useEffect(() => {
+    if (mode !== "voice" || isPaused || reducedMotion) {
+      avatarRef.current?.setLevel(0);
+      return undefined;
+    }
+
+    let rafId = null;
+    let lastNow = null;
+
+    const tick = (now) => {
+      if (lastNow !== null) {
+        const dt = Math.min((now - lastNow) / 1000, 0.05);
+        const activeScenario =
+          DEMO_SCENARIOS.find((s) => s.id === scenarioIdRef.current) || DEMO_SCENARIOS[0];
+        let nextStep = stepIdxRef.current;
+        let nextStepTime = stepElapsedRef.current + dt;
+        const nextTotalTime = totalElapsedRef.current + dt;
+
+        const currentStep = activeScenario.steps[nextStep];
+        const wordCount = currentStep.text.split(" ").length;
+        const typingDone = nextStepTime < wordCount / 3.5;
+
+        // Advance step after speech finishes + comfortable reading pause
+        if (nextStepTime > wordCount / 3.5 + 1.8) {
+          nextStep = (nextStep + 1) % activeScenario.steps.length;
+          nextStepTime = 0;
+          setStepIdx(nextStep);
+        }
+
+        stepIdxRef.current = nextStep;
+        stepElapsedRef.current = nextStepTime;
+        totalElapsedRef.current = nextTotalTime;
+
+        setStepElapsed(nextStepTime);
+        setTotalElapsed(nextTotalTime);
+
+        // Drive the avatar level strictly from the preview stage (silent preview — no real audio element)
+        const stage = activeScenario.steps[nextStep];
+        const activeVoice = (stage.kind === "speaking" || stage.kind === "listening") && typingDone;
+        if (activeVoice) {
+          const envelope = Math.abs(
+            Math.sin(nextTotalTime * 5) * 0.6 + Math.sin(nextTotalTime * 8.3) * 0.4
+          );
+          avatarRef.current?.setLevel(envelope);
+        } else {
+          avatarRef.current?.setLevel(0);
+        }
+      }
+      lastNow = now;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, [mode, isPaused, reducedMotion]);
+
+  const handleReplay = () => {
+    setStepIdx(0);
+    setStepElapsed(0);
+    setTotalElapsed(0);
+    stepIdxRef.current = 0;
+    stepElapsedRef.current = 0;
+    totalElapsedRef.current = 0;
+    setIsPaused(false);
+    avatarRef.current?.resetTime();
+  };
+
   const selectScenario = (id, { focusTab = false } = {}) => {
     setScenarioId(id);
+    setStepIdx(reducedMotion ? 1 : 0);
+    setStepElapsed(reducedMotion ? 99 : 0);
+    setTotalElapsed(0);
+    stepIdxRef.current = reducedMotion ? 1 : 0;
+    stepElapsedRef.current = reducedMotion ? 99 : 0;
+    totalElapsedRef.current = 0;
+    avatarRef.current?.resetTime();
     const btn = tabRefs.current[id];
     if (btn) {
       btn.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -179,6 +377,35 @@ export default function InterviewProductDemo() {
       <div>
         {DEMO_SCENARIOS.map((scenario) => {
           const isSelected = scenario.id === scenarioId;
+          const activeStep = isSelected ? scenario.steps[stepIdx] || scenario.steps[0] : scenario.steps[1];
+          const words = activeStep.text.split(" ");
+          const visibleWordCount =
+            isSelected && mode === "voice" && !reducedMotion
+              ? Math.floor(stepElapsed * 3.5)
+              : words.length;
+          const isTyping = isSelected && mode === "voice" && !reducedMotion && visibleWordCount < words.length;
+          const displayTranscript =
+            mode === "voice"
+              ? words.slice(0, Math.max(0, visibleWordCount)).join(" ")
+              : scenario.transcript;
+          const showCaret = isTyping && !isPaused && totalElapsed % 1 < 0.6;
+          // Per specification: in a mock preview, evaluation highlights only appear AFTER submission (stepIdx > 1)
+          const showEvaluatedChips = mode === "voice" && isSelected && stepIdx > 1;
+          const displayQuestion =
+            mode === "voice" && activeStep.isFollowUp
+              ? scenario.followUpQuestion
+              : scenario.question;
+          const displayDifficulty =
+            mode === "voice" && activeStep.isFollowUp ? "Follow-up" : scenario.difficulty;
+          const displayTimer =
+            mode === "voice" && isSelected
+              ? formatDemoTime(scenario.timerSeconds + Math.floor(totalElapsed))
+              : formatDemoTime(scenario.timerSeconds);
+          const interviewerState = mode === "voice" ? activeStep.kind : "idle";
+          const statusLabel = INTERVIEWER_STATE_LABELS[interviewerState] || "Listening";
+          const candidateSpeaking =
+            mode === "voice" && isSelected && activeStep.kind === "listening" && isTyping;
+
           return (
             <div
               key={scenario.id}
@@ -206,7 +433,7 @@ export default function InterviewProductDemo() {
                   <div className="flex items-center gap-3 shrink-0 text-[12px] font-medium tabular-nums">
                     <span className="hidden min-[420px]:inline-flex items-center gap-1.5 text-[#555555]">
                       <Clock size={13} className="text-[#FF6B2C]" aria-hidden="true" />
-                      <span>{scenario.timer}</span>
+                      <span>{displayTimer}</span>
                     </span>
                     <span className="rounded-md border border-[#E5E5E5] bg-white px-2 py-0.5 font-semibold text-[#111111]">
                       Q1 / 3
@@ -223,53 +450,67 @@ export default function InterviewProductDemo() {
                   }
                 >
                   {mode === "voice" && (
-                    <div className="lg:col-span-4 flex flex-col justify-between bg-[#111111] p-6 text-white min-h-[240px]">
+                    <div className="lg:col-span-5 flex flex-col justify-between bg-[#111111] p-5 sm:p-6 text-white min-h-[300px]">
                       <div className="flex items-center justify-between gap-2 text-[12px] text-neutral-200">
                         <span className="inline-flex items-center gap-2 font-medium">
                           <span className="h-2 w-2 rounded-full bg-[#FF6B2C] ps-live-dot" aria-hidden="true" />
                           <span>AI Interviewer</span>
                         </span>
-                        <span className="text-neutral-300">Listening</span>
+                        <span
+                          data-testid="demo-interviewer-state"
+                          className="rounded-full border border-[#333333] px-2.5 py-0.5 text-[11px] font-medium text-neutral-200 whitespace-nowrap"
+                        >
+                          {statusLabel}
+                        </span>
                       </div>
 
-                      <div className="my-8 flex flex-col items-center gap-4 text-center">
-                        <div className="flex h-12 items-end justify-center gap-1.5" aria-hidden="true">
-                          {STATIC_WAVE_BARS.map((height, index) => (
-                            <span
-                              key={index}
-                              className={`w-1 rounded-full ps-wave-bar ${
-                                index % 3 === 0 ? "bg-[#FF6B2C]" : "bg-neutral-600"
-                              }`}
-                              style={{
-                                height: `${height}px`,
-                                "--ps-wave-delay": `${(index % 5) * 180}ms`,
-                              }}
-                            />
-                          ))}
-                        </div>
-                        <p className="text-[13px] text-neutral-300 max-w-[24ch] leading-relaxed">
-                          Spoken prompt with real-time transcription.
-                        </p>
+                      <div className="my-2 flex items-center justify-center">
+                        {isSelected ? (
+                          <AIInterviewerAvatar
+                            ref={avatarRef}
+                            state={interviewerState}
+                            studentSpeaking={candidateSpeaking}
+                            paused={isPaused}
+                            showYouBadge
+                          />
+                        ) : (
+                          <div className="w-full max-w-[340px] aspect-[240/236]" aria-hidden="true" />
+                        )}
                       </div>
 
-                      <div className="flex items-center justify-between border-t border-neutral-800 pt-4 text-[12px] text-neutral-300">
-                        <span className="inline-flex items-center gap-1.5">
-                          <Volume2 size={13} className="text-[#FF6B2C]" aria-hidden="true" />
+                      <div className="flex items-center justify-between gap-2 border-t border-neutral-800 pt-3.5 text-[12px] text-neutral-300">
+                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                          <Volume2 size={13} className="text-[#FF6B2C] shrink-0" aria-hidden="true" />
                           <span>Audio active</span>
                         </span>
-                        <span>Preview</span>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={handleReplay}
+                            className="inline-flex min-h-[30px] items-center justify-center rounded-md border border-[#444444] bg-transparent px-2.5 text-[12px] font-medium text-neutral-100 hover:border-neutral-300 hover:bg-white/5 transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            Replay
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setIsPaused((prev) => !prev)}
+                            className="inline-flex min-h-[30px] items-center justify-center rounded-md border border-[#444444] bg-transparent px-2.5 text-[12px] font-medium text-neutral-100 hover:border-neutral-300 hover:bg-white/5 transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            {isPaused ? "Play" : "Pause"}
+                          </button>
+                        </div>
                       </div>
                     </div>
                   )}
 
-                  <div className={`${mode === "voice" ? "lg:col-span-8" : ""} divide-y divide-[#E5E5E5]`}>
+                  <div className={`${mode === "voice" ? "lg:col-span-7" : ""} divide-y divide-[#E5E5E5]`}>
                     {/* Question Block */}
                     <div className="p-6 sm:p-7 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
                         <span className="font-medium text-[#555555]">
                           <span className="text-[#C2410C] font-semibold">{scenario.topicTag}</span>
                           <span className="mx-1.5 text-[#D4D4D8]" aria-hidden="true">·</span>
-                          <span>{scenario.difficulty}</span>
+                          <span>{displayDifficulty}</span>
                         </span>
                         <span className="inline-flex items-center gap-1.5 text-[#555555]">
                           <Volume2 size={13} className="text-[#FF6B2C]" aria-hidden="true" />
@@ -277,13 +518,30 @@ export default function InterviewProductDemo() {
                         </span>
                       </div>
 
-                      <p className="text-[17px] sm:text-[19px] font-semibold text-[#111111] leading-[1.45] tracking-[-0.015em]">
-                        {scenario.question}
+                      <p className="text-[17px] sm:text-[19px] font-semibold text-[#111111] leading-[1.45] tracking-[-0.015em] min-h-[78px]">
+                        {displayQuestion}
                       </p>
 
-                      <p className="text-[13px] text-[#555555] leading-[1.55]">
-                        <span className="font-semibold text-[#111111]">Focus:</span> {scenario.focusNote}
-                      </p>
+                      {mode === "voice" ? (
+                        <div className="flex flex-wrap gap-1.5 pt-0.5" aria-label="Focus points">
+                          {scenario.focusChips.map((chip) => (
+                            <span
+                              key={chip}
+                              className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors duration-300 ${
+                                showEvaluatedChips
+                                  ? "border-[#FF6B2C] bg-[#FFF1EA] text-[#9A3412]"
+                                  : "border-[#E5E5E5] bg-white text-[#737373]"
+                              }`}
+                            >
+                              {chip}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-[13px] text-[#555555] leading-[1.55]">
+                          <span className="font-semibold text-[#111111]">Focus:</span> {scenario.focusNote}
+                        </p>
+                      )}
                     </div>
 
                     {/* Response Block */}
@@ -299,11 +557,28 @@ export default function InterviewProductDemo() {
                             {mode === "voice" ? "Live transcript" : "Written response"}
                           </span>
                         </span>
-                        <span className="text-[#6B6B6B]">Sample answer</span>
+                        <span className="text-[#6B6B6B]">
+                          {mode === "voice" ? activeStep.who : "Sample answer"}
+                        </span>
                       </div>
 
-                      <p className="text-[14px] sm:text-[15px] text-[#111111] leading-[1.6]">
-                        &ldquo;{scenario.transcript}&rdquo;
+                      <p className="text-[14px] sm:text-[15px] text-[#111111] leading-[1.6] min-h-[84px]">
+                        {mode === "voice" ? (
+                          <>
+                            <span>{displayTranscript}</span>
+                            {isTyping && (
+                              <span
+                                className="inline-block ml-0.5 text-[#C2410C] font-bold"
+                                style={{ opacity: showCaret ? 1 : 0 }}
+                                aria-hidden="true"
+                              >
+                                ▍
+                              </span>
+                            )}
+                          </>
+                        ) : (
+                          <>&ldquo;{displayTranscript}&rdquo;</>
+                        )}
                       </p>
 
                       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
