@@ -5506,31 +5506,33 @@ function InterviewRoomInner() {
       return (
         <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans">
           <header className="sticky top-0 z-30 bg-white border-b border-[#E5E5E5]">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
+            <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-3">
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                 <button
                   type="button"
                   onClick={() => goBack("/dashboard")}
-                  className="ps-btn ps-btn-ghost min-h-[36px] px-3 text-[13px]"
+                  aria-label="Back"
+                  className="ps-btn ps-btn-ghost min-h-[36px] px-2.5 sm:px-3 text-[13px] shrink-0 whitespace-nowrap"
                 >
-                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                  <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Back</span>
                 </button>
                 <span className="h-4 w-px bg-[#E5E5E5] shrink-0" aria-hidden="true" />
                 <div className="flex items-center gap-2 min-w-0">
                   <Logo size="xs" markOnly className="shrink-0" />
                   <span className="font-semibold text-[14px] text-[#111111] block truncate">
-                    Interview Report
+                    <span className="sm:hidden">Report</span>
+                    <span className="hidden sm:inline">Interview Report</span>
                   </span>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={handleRetake}
-                  className="ps-btn ps-btn-primary min-h-[36px] px-3.5 text-[13px]"
+                  className="ps-btn ps-btn-primary min-h-[36px] px-3 sm:px-3.5 text-[13px] shrink-0 whitespace-nowrap"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                  <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span className="hidden sm:inline">New Interview</span>
                   <span className="sm:hidden">New</span>
                 </button>
@@ -5538,10 +5540,11 @@ function InterviewRoomInner() {
                   <button
                     type="button"
                     onClick={() => logout()}
-                    className="ps-btn ps-btn-secondary min-h-[36px] px-3 text-[13px]"
+                    aria-label="Sign out"
+                    className="ps-btn ps-btn-secondary min-h-[36px] px-2.5 sm:px-3 text-[13px] shrink-0 whitespace-nowrap"
                     title="Sign out"
                   >
-                    <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                    <LogOut className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span className="hidden sm:inline">Logout</span>
                   </button>
                 )}

@@ -76,14 +76,15 @@ export default function InterviewReportShell({
     <div className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans ps-page-enter">
       {/* Top PrepSpaces Report Header */}
       <header className="sticky top-0 z-30 bg-white border-b border-[#E5E5E5] ps-header-surface">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-lg bg-white border border-[#E5E5E5] hover:border-[#111111] text-[13px] font-medium text-[#111111] cursor-pointer transition-colors"
+              aria-label="Back"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 min-h-[36px] rounded-lg bg-white border border-[#E5E5E5] hover:border-[#111111] text-[13px] font-medium text-[#111111] cursor-pointer transition-colors shrink-0 whitespace-nowrap"
             >
-              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Back</span>
             </button>
 
@@ -93,13 +94,14 @@ export default function InterviewReportShell({
               </div>
               <div className="min-w-0">
                 <span className="font-semibold text-sm sm:text-base text-[#111111] block truncate">
-                  PrepSpaces Interview Report
+                  <span className="sm:hidden">Report</span>
+                  <span className="hidden sm:inline">PrepSpaces Interview Report</span>
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {pastReports.length > 1 && report?.interview_id && (
               <label className="hidden md:flex items-center gap-2">
                 <span className="sr-only">Switch past interview report</span>
@@ -121,19 +123,19 @@ export default function InterviewReportShell({
             <button
               type="button"
               onClick={() => window.print?.()}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-lg bg-white border border-[#E5E5E5] hover:border-[#111111] text-[13px] font-medium text-[#111111] cursor-pointer transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-lg bg-white border border-[#E5E5E5] hover:border-[#111111] text-[13px] font-medium text-[#111111] cursor-pointer transition-colors shrink-0 whitespace-nowrap"
               title="Print or Save PDF"
             >
-              <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+              <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Print</span>
             </button>
 
             <button
               type="button"
               onClick={onStartNewInterview}
-              className="ps-btn ps-btn-primary ps-btn-sm"
+              className="ps-btn ps-btn-primary ps-btn-sm shrink-0 whitespace-nowrap px-3 sm:px-3.5"
             >
-              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">New Interview</span>
               <span className="sm:hidden">New</span>
             </button>
@@ -142,10 +144,11 @@ export default function InterviewReportShell({
               <button
                 type="button"
                 onClick={onLogout}
-                className="inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-lg bg-white border border-[#E5E5E5] hover:bg-red-50 hover:text-red-700 hover:border-red-200 text-[13px] font-medium text-[#555555] transition-colors cursor-pointer"
+                aria-label="Sign out"
+                className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 min-h-[36px] rounded-lg bg-white border border-[#E5E5E5] hover:bg-red-50 hover:text-red-700 hover:border-red-200 text-[13px] font-medium text-[#555555] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                 title="Sign out"
               >
-                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                <LogOut className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">Logout</span>
               </button>
             )}
