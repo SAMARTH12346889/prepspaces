@@ -205,7 +205,7 @@ function parseAppComponentMap(appSrc) {
   }
 
   for (const m of appSrc.matchAll(
-    /const\s+(\w+)\s*=\s*React\.lazy\(\(\)\s*=>\s*import\(["']([^"']+)["']\)\);/g
+    /const\s+(\w+)\s*=\s*(?:React\.lazy|lazyWithRetry|lazy)\(\s*\(\)\s*=>\s*import\(\s*["']([^"']+)["']\s*\)[^;]*\);/g
   )) {
     const compName = m[1];
     const relImport = m[2];
