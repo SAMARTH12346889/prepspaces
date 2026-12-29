@@ -1,17 +1,8 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { recordRouteNavigation } from "../services/analyticsService";
 import { scheduleAdSenseForRoute } from "../services/adSenseService";
 import { BRAND_INFO } from "../data/seoContent";
-import { BASE_URL, routeMeta } from "../data/routeMeta";
-import { getAllInterviewSeoRouteMeta } from "../../backend/src/seo/urlRegistry.js";
-
-const INTERVIEW_SEO_ROUTE_META = getAllInterviewSeoRouteMeta();
-import {
-  OG_IMAGE_URL,
-  buildBreadcrumbSchema,
-  buildPageJsonLdMap,
-} from "../utils/seoSchema";
 
 const MANAGED_JSONLD_IDS = [
   "jsonld-breadcrumbs",
@@ -22,6 +13,25 @@ const MANAGED_JSONLD_IDS = [
   "jsonld-article",
   "jsonld-techarticle",
 ];
+
+let seoDepsPromise = null;
+function loadSeoDeps() {
+  if (!seoDepsPromise) {
+    seoDepsPromise = Promise.all([
+      import("../data/routeMeta"),
+      import("../../backend/src/seo/urlRegistry.js"),
+      import("../utils/seoSchema"),
+    ]).then(([routeMetaMod, urlRegistryMod, seoSchemaMod]) => ({
+      BASE_URL: routeMetaMod.BASE_URL,
+      routeMeta: routeMetaMod.routeMeta,
+      interviewSeoRouteMeta: urlRegistryMod.getAllInterviewSeoRouteMeta(),
+      OG_IMAGE_URL: seoSchemaMod.OG_IMAGE_URL,
+      buildBreadcrumbSchema: seoSchemaMod.buildBreadcrumbSchema,
+      buildPageJsonLdMap: seoSchemaMod.buildPageJsonLdMap,
+    }));
+  }
+  return seoDepsPromise;
+}
 
 function updateMetaTag(attributeName, attributeValue, content) {
   let element = document.querySelector(`meta[${attributeName}="${attributeValue}"]`);
@@ -63,11 +73,9 @@ function setJsonLd(id, data) {
   script.text = JSON.stringify(data);
 }
 
-/**
- * Resolve runtime metadata dynamically for static routeMeta entries as well as
- * lazily loaded Concept Knowledge Library hubs and lesson routes.
- */
-function resolveRouteMeta(pathname, conceptsMod = null) {
+function resolveRouteMeta(pathname, deps, conceptsMod = null) {
+  const { BASE_URL, routeMeta, interviewSeoRouteMeta } = deps;
+
   if (routeMeta[pathname]) {
     return {
       meta: routeMeta[pathname],
@@ -75,9 +83,9 @@ function resolveRouteMeta(pathname, conceptsMod = null) {
     };
   }
 
-  if (INTERVIEW_SEO_ROUTE_META[pathname]) {
+  if (interviewSeoRouteMeta[pathname]) {
     return {
-      meta: INTERVIEW_SEO_ROUTE_META[pathname],
+      meta: interviewSeoRouteMeta[pathname],
       isArticle: true,
     };
   }
@@ -108,7 +116,7 @@ function resolveRouteMeta(pathname, conceptsMod = null) {
         };
       }
     } else if (parts.length === 2) {
-      const concept = conceptsMod.getConceptByPath(parts[0], parts[1]);
+      const concept = conceptsMod.getConceptMetaByPath(parts[0], parts[1]);
       if (concept) {
         return {
           isArticle: true,
@@ -134,7 +142,9 @@ function resolveRouteMeta(pathname, conceptsMod = null) {
   };
 }
 
-function applySeoToDocument(pathname, meta, isArticle, conceptsMod = null) {
+function applySeoToDocument(pathname, meta, isArticle, deps, conceptsMod = null, sendGtagConfig = true) {
+  const { OG_IMAGE_URL, buildBreadcrumbSchema, buildPageJsonLdMap } = deps;
+
   document.title = meta.title;
   updateMetaTag("name", "description", meta.description);
   removeMetaTag("name", "keywords");
@@ -176,9 +186,7 @@ function applySeoToDocument(pathname, meta, isArticle, conceptsMod = null) {
     setJsonLd(id, schemaMap[id] || null);
   }
 
-  recordRouteNavigation(pathname);
-  scheduleAdSenseForRoute(pathname);
-  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+  if (sendGtagConfig && typeof window !== "undefined" && typeof window.gtag === "function") {
     window.gtag("config", "G-N10P6557MZ", {
       page_path: pathname,
       page_title: meta.title,
@@ -188,30 +196,60 @@ function applySeoToDocument(pathname, meta, isArticle, conceptsMod = null) {
 }
 
 /**
+ * Checks whether the current prerendered HTML document already has valid SEO tags
+ * matching the current route pathname so initial load avoids loading routeMeta + urlRegistry.
+ */
+function hasMatchingPrerenderedMeta(pathname) {
+  if (typeof document === "undefined") return false;
+  const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute("href") || "";
+  const desc = document.querySelector('meta[name="description"]')?.getAttribute("content") || "";
+  if (!canonical || !desc) return false;
+  try {
+    const canPath = new URL(canonical).pathname.replace(/\/+$/, "") || "/";
+    return canPath === pathname;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * SeoManager Component
- * Observes React Router pathname changes and updates document.title, meta descriptions,
- * canonical link tags, Open Graph, Twitter metadata, and Schema.org JSON-LD in real time.
+ * Lazily loads routeMeta, urlRegistry, and seoSchema only on SPA route transitions
+ * (or when prerendered meta is missing), keeping ~300 KB out of the initial JS entry shell.
  */
 export default function SeoManager() {
   const location = useLocation();
+  const isFirstMountRef = useRef(true);
 
   useEffect(() => {
     let active = true;
     const pathname = location.pathname.replace(/\/+$/, "") || "/";
+    const isInitial = isFirstMountRef.current;
+    isFirstMountRef.current = false;
 
-    if (pathname === "/concepts" || pathname.startsWith("/concepts/")) {
-      import("../data/conceptsIndex").then((conceptsMod) => {
-        if (!active) return;
-        const { meta, isArticle } = resolveRouteMeta(pathname, conceptsMod);
-        applySeoToDocument(pathname, meta, isArticle, conceptsMod);
-      });
+    recordRouteNavigation(pathname);
+    scheduleAdSenseForRoute(pathname);
+
+    // On initial mount, prerendered HTML already holds exact title/meta/canonical/JSON-LD
+    // AND /gtag-init.js already sent the initial gtag("config") event (H5).
+    if (isInitial && hasMatchingPrerenderedMeta(pathname)) {
       return () => {
         active = false;
       };
     }
 
-    const { meta, isArticle } = resolveRouteMeta(pathname, null);
-    applySeoToDocument(pathname, meta, isArticle, null);
+    const needsConcepts = pathname.startsWith("/concepts/");
+    Promise.all([
+      loadSeoDeps(),
+      needsConcepts ? import("../data/conceptsMeta") : Promise.resolve(null),
+    ])
+      .then(([deps, conceptsMod]) => {
+        if (!active) return;
+        const { meta, isArticle } = resolveRouteMeta(pathname, deps, conceptsMod);
+        applySeoToDocument(pathname, meta, isArticle, deps, conceptsMod, !isInitial);
+      })
+      .catch(() => {});
+
     return () => {
       active = false;
     };

@@ -14,8 +14,8 @@ export const GENERATED_MANIFEST = {
     "conceptCategoryCount": 15,
     "conceptCount": 82,
     "guideCount": 8,
-    "indexablePageCount": 545,
-    "prerenderedPageCount": 549
+    "indexablePageCount": 547,
+    "prerenderedPageCount": 551
   },
   "tracks": [
     {
@@ -249,7 +249,6 @@ export const GENERATED_MANIFEST = {
     "/learning/cybersecurity/intro": "/learning/cybersecurity",
     "/learning/data-engineering": "/courses/data-engineering",
     "/learning/data-engineering/sql-databases": "/learning/data-engineering/sql",
-    "/learning/devops": "/learning/devops/linux",
     "/learning/frontend-engineering": "/courses/frontend-engineering",
     "/learning/machine-learning": "/courses/machine-learning",
     "/learning/networks/intro": "/learning/networks",
@@ -260,6 +259,7 @@ export const GENERATED_MANIFEST = {
   "indexablePaths": [
     "/",
     "/ai-interview",
+    "/interviews",
     "/about",
     "/guides",
     "/guides/ai-interview-preparation-guide",
@@ -528,6 +528,7 @@ export const GENERATED_MANIFEST = {
     "/learning/cloud/security",
     "/learning/cloud/economics",
     "/learning/cloud/advanced",
+    "/learning/devops",
     "/learning/devops/linux",
     "/learning/devops/git",
     "/learning/devops/docker",

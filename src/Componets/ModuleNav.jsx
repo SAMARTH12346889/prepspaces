@@ -16,9 +16,9 @@ import {
   BookOpen,
   Mic,
 } from "lucide-react";
-import { ALL_CONCEPTS } from "../data/conceptsIndex";
+import { ALL_CONCEPTS } from "../data/conceptsMeta";
 import TrackedLink from "./TrackedLink";
-import { buildInterviewUrl } from "../utils/interviewParams";
+import { buildInterviewUrl } from "../utils/interviewUrl";
 import { PROGRESS_UPDATED_EVENT, recordLastOpenedModule } from "../services/progressService";
 import {
   getCourseAccess,

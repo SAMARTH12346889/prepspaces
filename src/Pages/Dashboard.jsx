@@ -11,7 +11,7 @@ import {
   getCachedUserInterviewReports,
   getPendingGuestInterview,
 } from "../services/interviewGuestService";
-import { buildInterviewUrl } from "../utils/interviewParams";
+import { buildInterviewUrl } from "../utils/interviewUrl";
 import { getLucideIcon } from "../utils/iconMap";
 import Logo from "../Componets/Logo";
 import WorkspaceSidebar from "../Componets/WorkspaceSidebar";

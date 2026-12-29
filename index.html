@@ -115,13 +115,22 @@
     }
     </script>
 
-    <!-- Font Optimization & Preconnect -->
+    <!-- Font Optimization & Preconnect (CSP-safe non-blocking loader via /fonts-init.js) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script defer src="/fonts-init.js"></script>
     <link
+      id="ps-google-fonts"
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-      rel="stylesheet"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
   </head>
   <body class="font-sans antialiased bg-[#f6f4ee] text-[#1c1917]">
     <div id="root"></div>

@@ -33,7 +33,10 @@ import {
   getInterviewSessionRecord,
   saveInterviewSessionRecord,
   getInterviewReportRecord,
+  saveInterviewReportRecord,
   getUserReportsIndex,
+  upsertUserReportsIndex,
+  resolveReportRetentionTtlSeconds,
   getStudioRecord,
   saveStudioRecord,
   getCachedStudioOperation,
@@ -624,7 +627,9 @@ export async function finalizeAndGenerateReport({
     existingReport.report_version === REPORT_VERSION &&
     !hasNewClientAnswers
   ) {
-    return { report: existingReport, idempotentHit: true };
+    const safeExisting = { ...existingReport, persisted: true };
+    delete safeExisting.ownerGuestTokenHash;
+    return { report: safeExisting, idempotentHit: true, persisted: true, persistenceError: null };
   }
 
   // 2. Isolate-level concurrent deduplication
@@ -709,6 +714,9 @@ export async function finalizeAndGenerateReport({
         owner_type: session.ownerType || (String(session.candidateId || "").startsWith("usr_") ? "authenticated" : "anonymous"),
         owner_user_id: session.ownerAuthUserId || (String(session.candidateId || "").startsWith("usr_") ? session.candidateId : null),
         guest_session_id: session.guestSessionId || null,
+        // Critical security binding for guest report retrieval via verifyCandidateOwnership()
+        ownerGuestTokenHash: session.ownerGuestTokenHash || existingReport?.ownerGuestTokenHash || null,
+        guestTokenExpiresAt: session.guestTokenExpiresAt || existingReport?.guestTokenExpiresAt || null,
         report_version: REPORT_VERSION,
         rubric_version: RUBRIC_VERSION,
         prompt_version: PROMPT_VERSION,
@@ -748,7 +756,7 @@ export async function finalizeAndGenerateReport({
         // Section 05
         improvement_plan: improvementPlan,
 
-        // Initial Session Integrity Summary (Phase 1 — strongly consistent from DO with KV fallback)
+        // Session Integrity Summary & Phase 3 Aggregation (strongly consistent from DO with KV fallback)
         integrity_summary: await (async () => {
           const doInt = await coordinator.getIntegrityStateAtomic(interviewId).catch(() => null);
           const violations =
@@ -757,7 +765,8 @@ export async function finalizeAndGenerateReport({
               : (session.violations || []);
           const counters = doInt?.counters || session.integrityCounters || null;
           const consent = doInt?.consent || session.integrityConsent || null;
-          return buildIntegritySummary(violations, consent, counters);
+          const policy = doInt?.proctoringPolicy || session.proctoringPolicy || null;
+          return buildIntegritySummary(violations, consent, counters, policy);
         })(),
 
         // Persistence & Lifecycle Metadata
@@ -859,7 +868,66 @@ export async function finalizeAndGenerateReport({
         updated_at: new Date().toISOString(),
       };
 
-      return { report: finalReport, idempotentHit: false };
+      // Persist final evaluated report to KV exactly once with bounded TTL (14d default, 30d max).
+      // Never swallow KV errors silently — surface persisted=false and persistenceError cleanly.
+      const ttlSeconds = resolveReportRetentionTtlSeconds(env);
+      const expiresAt = new Date(Date.now() + ttlSeconds * 1000).toISOString();
+      const reportToPersist = {
+        ...finalReport,
+        expires_at: expiresAt,
+        retention_ttl_seconds: ttlSeconds,
+      };
+
+      let persistedReport = reportToPersist;
+      let persisted = false;
+      let persistenceError = null;
+      try {
+        persistedReport = await saveInterviewReportRecord(reportToPersist, env, { ttlSeconds });
+        persisted = true;
+
+        const ownerKey =
+          persistedReport.owner_type === "authenticated" && persistedReport.owner_user_id
+            ? `auth:${persistedReport.owner_user_id}`
+            : persistedReport.owner_type === "guest" && persistedReport.guest_session_id
+            ? `guest:${persistedReport.guest_session_id}`
+            : null;
+        if (ownerKey) {
+          await upsertUserReportsIndex(
+            ownerKey,
+            {
+              report_id: persistedReport.report_id,
+              interview_id: persistedReport.interview_id,
+              course_id: persistedReport.course_id,
+              course_title: persistedReport.course_title,
+              module_name: persistedReport.module_name,
+              overall_score: persistedReport.overall_score,
+              overall_rating_0_4: persistedReport.overall_rating_0_4,
+              grade: persistedReport.grade,
+              report_status: persistedReport.report_status,
+              evaluated_questions_count:
+                persistedReport.evaluated_questions_count ??
+                (Array.isArray(persistedReport.answer_evaluations) ? persistedReport.answer_evaluations.length : 0),
+              interview_date: persistedReport.interview_date,
+              expires_at: persistedReport.expires_at,
+            },
+            env,
+            { ttlSeconds }
+          );
+        }
+      } catch (persistErr) {
+        persistenceError = persistErr?.message || "Failed to persist interview report to KV.";
+        console.error(`[ReportService] KV persistence failed for '${interviewId}':`, persistErr);
+      }
+
+      const publicReport = {
+        ...persistedReport,
+        persisted,
+        ...(persistenceError ? { persistence_error: persistenceError } : {}),
+      };
+      // Never expose internal token hash in API responses
+      delete publicReport.ownerGuestTokenHash;
+
+      return { report: publicReport, idempotentHit: false, persisted, persistenceError };
     } finally {
       if (lockAcquired) {
         await coordinator.releaseReportGenerationLock({ interviewId }).catch(() => {});
@@ -914,6 +982,7 @@ function normalizeLegacyReportOnRead(report) {
   const cleanReport = { ...report };
   delete cleanReport.overall_rating;
   delete cleanReport.overallScore;
+  delete cleanReport.ownerGuestTokenHash;
 
   return {
     ...cleanReport,
@@ -959,7 +1028,8 @@ export async function getPersistedInterviewReport({ interviewId, requester = nul
       normalized.integrity_summary = buildIntegritySummary(
         session.violations || [],
         session.integrityConsent || null,
-        session.integrityCounters || null
+        session.integrityCounters || null,
+        session.proctoringPolicy || null
       );
     }
   }
@@ -1179,20 +1249,27 @@ export async function retryPartialReportSynthesis({
       updated_at: new Date().toISOString(),
     };
 
-    if (!resolved.isPersistedHistorical) {
-      const sessRec = await getInterviewSessionRecord(interviewId, env);
-      if (sessRec) {
-        sessRec.reportStatus = updatedReport.report_status;
-        sessRec.reportRetryMeta = {
-          retry_count: updatedReport.retry_count,
-          status_detail: updatedReport.status_detail,
-          overall_score: updatedReport.overall_score ?? null,
-        };
-        await saveInterviewSessionRecord(sessRec, env);
-      }
+    if (resolved.isPersistedHistorical) {
+      await saveInterviewReportRecord(updatedReport, env, {
+        ttlSeconds: updatedReport.retention_ttl_seconds || resolveReportRetentionTtlSeconds(env),
+      }).catch((err) => {
+        console.warn(`[ReportService] Failed to persist retried report '${interviewId}':`, err?.message);
+      });
+    }
+    const sessRec = await getInterviewSessionRecord(interviewId, env);
+    if (sessRec) {
+      sessRec.reportStatus = updatedReport.report_status;
+      sessRec.reportRetryMeta = {
+        retry_count: updatedReport.retry_count,
+        status_detail: updatedReport.status_detail,
+        overall_score: updatedReport.overall_score ?? null,
+      };
+      await saveInterviewSessionRecord(sessRec, env);
     }
 
-    return { status: 200, report: updatedReport };
+    const publicUpdated = { ...updatedReport };
+    delete publicUpdated.ownerGuestTokenHash;
+    return { status: 200, report: publicUpdated };
   } finally {
     await coordinator.releaseReportGenerationLock({ interviewId }).catch(() => {});
   }

@@ -6,6 +6,7 @@ import {
   saveCourseProgress,
   getAllUserProgress,
   getGuestCourseProgress,
+  saveGuestCourseProgress,
   getAllGuestProgress,
   migrateGuestToUser,
 } from "../services/storageService.js";

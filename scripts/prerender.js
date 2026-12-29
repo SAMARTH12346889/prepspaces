@@ -601,6 +601,35 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
         </article>
       </div>
     </div>`;
+  } else if (route === "/interviews") {
+    const dirBody = renderInterviewDirectoryHtml();
+    semanticContent = `<div id="root">
+      <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 70rem; margin: 0 auto; padding: 2rem 1.5rem; color: #111111; background-color: #FAFAFA;">
+        ${breadcrumbHtml}
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #111111; margin-bottom: 0.75rem;">Interview categories</h1>
+        <p style="font-size: 1rem; color: #555555; margin-bottom: 1.5rem;">${escDesc}</p>
+        ${dirBody}
+      </div>
+    </div>`;
+  } else if (route === "/learning/devops") {
+    const devopsTrack = (manifest.tracks || []).find((t) => t.id === "devops");
+    const modItems = (devopsTrack?.modules || [])
+      .map(
+        (m, idx) => `<li style="margin-bottom: 0.5rem;"><a href="/learning/devops/${escapeHtml(m.slug || m.id)}" style="color: #111111; font-weight: 600;">${String(idx + 1).padStart(2, "0")}. ${escapeHtml(m.title || m.id)}</a></li>`
+      )
+      .join("");
+    semanticContent = `<div id="root">
+      <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 70rem; margin: 0 auto; padding: 2rem 1.5rem; color: #111111; background-color: #FAFAFA;">
+        ${breadcrumbHtml}
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #111111; margin-bottom: 0.75rem;">DevOps &amp; SRE</h1>
+        <p style="font-size: 1rem; color: #555555; margin-bottom: 1.5rem;">${escDesc}</p>
+        <p style="margin-bottom: 1.5rem;"><a href="/learning/devops/linux" style="display: inline-flex; padding: 0.65rem 1.2rem; border-radius: 0.75rem; background: #111111; color: #ffffff; font-weight: 700; text-decoration: none;">Start Module 1 &rarr;</a></p>
+        <article style="background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; padding: 1.75rem;">
+          <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem;">Modules (${devopsTrack?.modules?.length || 12})</h2>
+          <ol style="line-height: 1.8; color: #555555; padding-left: 1.25rem;">${modItems}</ol>
+        </article>
+      </div>
+    </div>`;
   } else if (route === "/concepts") {
     const catCardsHtml = CONCEPT_CATEGORIES.map(
       (cat) =>
@@ -612,8 +641,9 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
     semanticContent = `<div id="root">
       <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 70rem; margin: 0 auto; padding: 2rem 1.5rem; color: #111111; background-color: #FAFAFA;">
         ${breadcrumbHtml}
-        <h1 style="font-size: 2.25rem; font-weight: 800; color: #111111; margin-bottom: 0.75rem;">PrepSpaces Concept Knowledge Library</h1>
-        <p style="font-size: 1.05rem; color: #555555; margin-bottom: 1.5rem;">${escDesc}</p>
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #111111; margin-bottom: 0.75rem; line-height: 1.15;">Concepts Library</h1>
+        <p style="font-size: 1rem; color: #555555; margin-bottom: 0.75rem; max-width: 42rem; line-height: 1.625;">${ALL_CONCEPTS.length} concise engineering reference guides across ${CONCEPT_CATEGORIES.length} topic hubs. Free to read — no sign-in needed.</p>
+        <p style="font-size: 0.8125rem; color: #555555; margin-bottom: 1.5rem;">Note: Java &amp; JVM is currently a concepts-only hub (14 full tracks + 1 concepts-only hub).</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem;">${catCardsHtml}</div>
         <article style="background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; padding: 1.75rem;">
           <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem;">All ${ALL_CONCEPTS.length} Technical Concepts</h2>

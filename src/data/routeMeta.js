@@ -11,6 +11,11 @@ export const routeMeta = {
     description: "Practice voice or text AI mock interviews across tracks & roles. Try Q1 free without login and get 0–100 (0–4) rubric feedback and model answers.",
     canonical: `${BASE_URL}/ai-interview`,
   },
+  "/interviews": {
+    title: "Interview Categories & Company Practice Tracks | PrepSpaces",
+    description: "Browse technical tracks, programming languages, role-based rounds, and independent company mock interview simulations on PrepSpaces.",
+    canonical: `${BASE_URL}/interviews`,
+  },
   "/about": {
     title: "About PrepSpaces: AI Interviews & Courses | PrepSpaces",
     description: "Learn how PrepSpaces combines free systems engineering courses, concise concept guides, and AI mock interviews with 0–100 (0–4) rubric scoring.",
@@ -1901,9 +1906,9 @@ export const routeMeta = {
     canonical: `${BASE_URL}/learning/cloud/advanced`,
   },
   "/learning/devops": {
-    title: "Linux Administration & System Internals | PrepSpaces",
-    description: "Master Linux shell scripting, file permissions, processes, systemd services, memory management, and network troubleshooting.",
-    canonical: `${BASE_URL}/learning/devops/linux`,
+    title: "DevOps & SRE Track (12 Modules) | PrepSpaces",
+    description: "Master Linux administration, Git workflows, Docker, Kubernetes, Terraform, CI/CD, and SRE reliability practices across 12 free modules.",
+    canonical: `${BASE_URL}/learning/devops`,
   },
   "/learning/devops/linux": {
     title: "Linux Administration & System Internals | PrepSpaces",

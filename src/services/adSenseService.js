@@ -14,6 +14,24 @@ const BLOCKED_PREFIXES = ["/login", "/register", "/dashboard", "/interview", "/4
 
 let scheduledTimer = null;
 let idleCallbackId = null;
+let removeInteractionListeners = null;
+
+const INTERACTION_EVENTS = ["pointerdown", "keydown", "scroll", "touchstart"];
+
+function cleanupDeferredTriggers() {
+  if (scheduledTimer) {
+    window.clearTimeout(scheduledTimer);
+    scheduledTimer = null;
+  }
+  if (idleCallbackId && typeof window.cancelIdleCallback === "function") {
+    window.cancelIdleCallback(idleCallbackId);
+    idleCallbackId = null;
+  }
+  if (removeInteractionListeners) {
+    removeInteractionListeners();
+    removeInteractionListeners = null;
+  }
+}
 
 export function isAdSenseAllowedRoute(pathname = "/") {
   const clean = String(pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
@@ -22,6 +40,7 @@ export function isAdSenseAllowedRoute(pathname = "/") {
 
 function injectAdSenseScript() {
   if (typeof window === "undefined" || typeof document === "undefined") return;
+  cleanupDeferredTriggers();
   if (!isAdSenseAllowedRoute(window.location.pathname)) return;
   if (document.getElementById(ADSENSE_SCRIPT_ID)) return;
 
@@ -37,14 +56,7 @@ function injectAdSenseScript() {
 export function scheduleAdSenseForRoute(pathname = "/") {
   if (typeof window === "undefined" || typeof document === "undefined") return;
 
-  if (scheduledTimer) {
-    window.clearTimeout(scheduledTimer);
-    scheduledTimer = null;
-  }
-  if (idleCallbackId && typeof window.cancelIdleCallback === "function") {
-    window.cancelIdleCallback(idleCallbackId);
-    idleCallbackId = null;
-  }
+  cleanupDeferredTriggers();
 
   if (!isAdSenseAllowedRoute(pathname)) {
     const existing = document.getElementById(ADSENSE_SCRIPT_ID);
@@ -56,7 +68,7 @@ export function scheduleAdSenseForRoute(pathname = "/") {
 
   if (document.getElementById(ADSENSE_SCRIPT_ID)) return;
 
-  const scheduleWhenIdle = () => {
+  const triggerOnIdle = () => {
     if (typeof window.requestIdleCallback === "function") {
       idleCallbackId = window.requestIdleCallback(
         () => {
@@ -69,5 +81,19 @@ export function scheduleAdSenseForRoute(pathname = "/") {
     }
   };
 
-  scheduledTimer = window.setTimeout(scheduleWhenIdle, 1800);
+  const onFirstInteraction = () => {
+    cleanupDeferredTriggers();
+    triggerOnIdle();
+  };
+
+  for (const evt of INTERACTION_EVENTS) {
+    window.addEventListener(evt, onFirstInteraction, { passive: true, once: true });
+  }
+  removeInteractionListeners = () => {
+    for (const evt of INTERACTION_EVENTS) {
+      window.removeEventListener(evt, onFirstInteraction);
+    }
+  };
+
+  scheduledTimer = window.setTimeout(triggerOnIdle, 5500);
 }

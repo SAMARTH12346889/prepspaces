@@ -63,7 +63,7 @@ export default function ContentExperienceShell() {
       return;
     }
 
-    import("../data/conceptsIndex").then((mod) => {
+    import("../data/conceptsMeta").then((mod) => {
       if (!active) return;
       const list = (mod.ALL_CONCEPTS || [])
         .filter((c) => c.category === catId)

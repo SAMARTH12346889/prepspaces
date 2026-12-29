@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRight, BookOpen, Mic, X } from "lucide-react";
 import TrackedLink from "./TrackedLink";
-import { buildInterviewUrl, getRoleLabelForTopic } from "../utils/interviewParams";
+import { buildInterviewUrl, getRoleLabelForTopic } from "../utils/interviewUrl";
 import { getHeroCtaVariant } from "../services/ctaVariantService";
 
 /**

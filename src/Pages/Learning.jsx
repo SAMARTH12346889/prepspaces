@@ -10,7 +10,7 @@ import {
   PROGRESS_UPDATED_EVENT,
 } from "../services/progressService";
 import { getPendingGuestInterview } from "../services/interviewGuestService";
-import { buildInterviewUrl } from "../utils/interviewParams";
+import { buildInterviewUrl } from "../utils/interviewUrl";
 import TrackedLink from "../Componets/TrackedLink";
 import {
   PLATFORM_INTERVIEW_NOTE,

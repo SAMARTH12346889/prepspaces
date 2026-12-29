@@ -27,6 +27,15 @@ export class InterviewCoordinatorDO {
     });
   }
 
+  _didReapMutate(reapResult) {
+    return Boolean(
+      reapResult &&
+        ((reapResult.reapedSlots?.length || 0) > 0 ||
+          (reapResult.autoAdmitted?.length || 0) > 0 ||
+          (reapResult.reapedQueueCount || 0) > 0)
+    );
+  }
+
   _hasAnyActiveOrQueued() {
     const hasGroqActive = Array.from(this.manager.activeSlots.values()).some(Boolean);
     const hasMpActive = Array.from(this.manager.multiProviderSlots.values()).some(Boolean);
@@ -118,9 +127,14 @@ export class InterviewCoordinatorDO {
         case "releaseInterviewSlot":
           result = await this.manager.releaseInterviewSlot(payload);
           break;
-        case "getQueueStatus":
+        case "getQueueStatus": {
+          this.manager._lastQueueStatusMutated = false;
           result = await this.manager.getQueueStatus(payload.sessionId);
+          // Only persist full coordinator state if reap/eviction/admission mutated state
+          // or if >= 15s elapsed since last persisted activity timestamp for this session.
+          shouldPersist = Boolean(this.manager._lastQueueStatusMutated);
           break;
+        }
         case "heartbeat":
           result = await this.manager.heartbeat(payload);
           break;
@@ -198,15 +212,26 @@ export class InterviewCoordinatorDO {
         case "recordIntegrityConsentAtomic":
           result = await this.manager.recordIntegrityConsentAtomic(payload);
           break;
+        case "setProctoringPolicyAtomic":
+          result = await this.manager.setProctoringPolicyAtomic(payload);
+          break;
+        case "updateIntegrityEventReviewAtomic":
+          result = await this.manager.updateIntegrityEventReviewAtomic(payload);
+          break;
+        case "purgeIntegrityEvidenceAtomic":
+          result = await this.manager.purgeIntegrityEvidenceAtomic(payload);
+          break;
         case "getIntegrityStateAtomic":
           result = this.manager.getIntegrityStateAtomic(payload.sessionId);
           shouldPersist = false;
           break;
         case "reapStaleSessions":
           result = this.manager.reapStaleSessions();
+          shouldPersist = this._didReapMutate(result);
           break;
         case "getSystemMetrics":
           result = this.manager.getSystemMetrics();
+          shouldPersist = Boolean(this.manager._lastMetricsMutated);
           break;
         default:
           return new Response(JSON.stringify({ error: `Unknown coordinator action: ${action}` }), {

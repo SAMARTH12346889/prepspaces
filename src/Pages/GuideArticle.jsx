@@ -4,7 +4,7 @@ import SiteHeader from "../Componets/SiteHeader";
 import SiteFooter from "../Componets/SiteFooter";
 import NotFound from "./NotFound";
 import { getGuideBySlug, INTERVIEW_GUIDES, BRAND_INFO } from "../data/seoContent";
-import { ALL_CONCEPTS } from "../data/conceptsIndex";
+import { ALL_CONCEPTS } from "../data/conceptsMeta";
 import { renderInlineText } from "../utils/renderInlineFormatting";
 import { ArrowRight, CheckCircle2, Clock, ExternalLink } from "lucide-react";
 

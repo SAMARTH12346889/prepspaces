@@ -2,7 +2,7 @@ import React from "react";
 import { ArrowRight, CheckCircle2, Mic, AlertTriangle, Clock, Layers } from "lucide-react";
 import TrackedLink from "./TrackedLink";
 import { getHeroCtaVariant } from "../services/ctaVariantService";
-import { buildInterviewUrl } from "../utils/interviewParams";
+import { buildInterviewUrl } from "../utils/interviewUrl";
 
 const SAMPLE_DIMENSIONS = [
   { label: "Technical Accuracy", weight: "30%", score: 88 },

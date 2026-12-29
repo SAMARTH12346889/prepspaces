@@ -1,8 +1,10 @@
 import ModuleLoadingSkeleton from "./Componets/ModuleLoadingSkeleton";
-import React from "react";
+import React, { useEffect } from "react";
 import { lazyWithRetry } from "./utils/lazyWithRetry";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { SmartBrowserRouter, ScrollToTop } from "./Componets/SmartBrowserRouter";
+import { inferPageType } from "./services/analyticsService";
+import { installLinkPrefetchListener } from "./utils/routePrefetch";
 
 const Landingpage = lazyWithRetry(() => import("./Pages/Landingpage"));
 const Dashboard = lazyWithRetry(() => import("./Pages/Dashboard"));
@@ -14,18 +16,7 @@ import { AuthProvider } from "./context/AuthContext";
 const Learning = lazyWithRetry(() => import("./Pages/Learning"));
 const AIInterviewLanding = lazyWithRetry(() => import("./Pages/AIInterviewLanding"));
 const InterviewsDirectory = lazyWithRetry(() => import("./Pages/InterviewsDirectory"));
-const CoreTracksSeoPage = lazyWithRetry(() => import("./Pages/seo/CoreTracksSeoPage"));
-const ProgrammingSeoPage = lazyWithRetry(() => import("./Pages/seo/ProgrammingSeoPage"));
-const FrontendBackendSeoPage = lazyWithRetry(() => import("./Pages/seo/FrontendBackendSeoPage"));
-const DbQaMobileSeoPage = lazyWithRetry(() => import("./Pages/seo/DbQaMobileSeoPage"));
-const SpecGeneralSeoPage = lazyWithRetry(() => import("./Pages/seo/SpecGeneralSeoPage"));
-const CompaniesGlobalSeoPage = lazyWithRetry(() => import("./Pages/seo/CompaniesGlobalSeoPage"));
-const CompaniesIndianSeoPage = lazyWithRetry(() => import("./Pages/seo/CompaniesIndianSeoPage"));
-const CuratedModulesSeoPage = lazyWithRetry(() => import("./Pages/seo/CuratedModulesSeoPage"));
-import {
-  INTERVIEW_CATEGORY_ROUTES,
-  INTERVIEW_CURATED_MODULE_ROUTES,
-} from "../backend/src/seo/urlRegistry.js";
+const InterviewSeoRouter = lazyWithRetry(() => import("./Componets/InterviewSeoRouter"));
 const About = lazyWithRetry(() => import("./Pages/About"));
 const GuidesHub = lazyWithRetry(() => import("./Pages/GuidesHub"));
 const GuideArticle = lazyWithRetry(() => import("./Pages/GuideArticle"));
@@ -325,53 +316,45 @@ import { NavigationProvider } from "./utils/navigation";
 import AppErrorBoundary from "./Componets/AppErrorBoundary";
 import SeoManager from "./Componets/SeoManager";
 import CookieConsentBanner from "./Componets/CookieConsentBanner";
-import ContentExperienceShell from "./Componets/ContentExperienceShell";
+const ContentExperienceShell = lazyWithRetry(() => import("./Componets/ContentExperienceShell"));
 import GlobalLessonHeader from "./Componets/GlobalLessonHeader";
 const TrackOverview = lazyWithRetry(() => import("./Pages/TrackOverview"));
 import ProtectedRoute from "./Componets/ProtectedRoute";
 import PublicOnlyRoute from "./Componets/PublicOnlyRoute";
-import { FeedbackProvider } from "./context/FeedbackContext";
+import { FeedbackProvider, useFeedback } from "./context/FeedbackContext";
 import FeedbackFloatingButton from "./Componets/FeedbackFloatingButton";
-import FeedbackModal from "./Componets/FeedbackModal";
+const FeedbackModal = lazyWithRetry(() => import("./Componets/FeedbackModal"));
 
-const GLOBAL_COMPANY_SLUGS = new Set([
-  "google",
-  "amazon",
-  "microsoft",
-  "meta",
-  "apple",
-  "netflix",
-  "nvidia",
-  "adobe",
-  "oracle",
-  "salesforce",
-  "ibm",
-  "uber",
-  "atlassian",
-  "cisco",
-  "intel",
+const CONTENT_SHELL_PAGE_TYPES = new Set([
+  "course_overview",
+  "course_module",
 ]);
 
-function resolveInterviewSeoElement(entry) {
-  if (entry.moduleId) return <CuratedModulesSeoPage />;
-  if (entry.group === "core") return <CoreTracksSeoPage />;
-  if (entry.group === "programming") return <ProgrammingSeoPage />;
-  if (entry.group === "frontend" || entry.group === "backend") return <FrontendBackendSeoPage />;
-  if (entry.group === "database" || entry.group === "testing" || entry.group === "mobile") {
-    return <DbQaMobileSeoPage />;
-  }
-  if (entry.group === "specializations" || entry.group === "general") return <SpecGeneralSeoPage />;
-  if (entry.group === "companies") {
-    return GLOBAL_COMPANY_SLUGS.has(entry.slug) ? (
-      <CompaniesGlobalSeoPage />
-    ) : (
-      <CompaniesIndianSeoPage />
-    );
-  }
-  return <CoreTracksSeoPage />;
+function ContentExperienceShellLoader() {
+  const { pathname } = useLocation();
+  const cleanPath = String(pathname || "/").replace(/\/+$/, "") || "/";
+  const pageType = inferPageType(cleanPath);
+  if (!CONTENT_SHELL_PAGE_TYPES.has(pageType) || cleanPath === "/learning/devops") return null;
+  return (
+    <React.Suspense fallback={null}>
+      <ContentExperienceShell />
+    </React.Suspense>
+  );
+}
+
+function FeedbackModalLoader() {
+  const { isOpen } = useFeedback();
+  if (!isOpen) return null;
+  return (
+    <React.Suspense fallback={null}>
+      <FeedbackModal />
+    </React.Suspense>
+  );
 }
 
 function App() {
+  useEffect(() => installLinkPrefetchListener(), []);
+
   return (
     <AppErrorBoundary>
       <SmartBrowserRouter>
@@ -2433,13 +2416,7 @@ function App() {
               path="/ai-interview/database/sql-dmbs"
               element={<Navigate to="/ai-interview/database/sql-dbms" replace />}
             />
-            {[...INTERVIEW_CATEGORY_ROUTES, ...INTERVIEW_CURATED_MODULE_ROUTES].map((entry) => (
-              <Route
-                key={entry.path}
-                path={entry.path}
-                element={resolveInterviewSeoElement(entry)}
-              />
-            ))}
+            <Route path="/ai-interview/*" element={<InterviewSeoRouter />} />
             <Route path="/about" element={<About />} />
             <Route path="/guides" element={<GuidesHub />} />
             <Route path="/guides/:slug" element={<GuideArticle />} />
@@ -2450,10 +2427,10 @@ function App() {
             {/* NOT FOUND ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
-          <ContentExperienceShell />
+          <ContentExperienceShellLoader />
           </React.Suspense>
           <FeedbackFloatingButton />
-          <FeedbackModal />
+          <FeedbackModalLoader />
               </FeedbackProvider>
         </NavigationProvider>
   </AuthProvider>

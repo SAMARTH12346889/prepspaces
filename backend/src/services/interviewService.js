@@ -66,11 +66,26 @@ import {
   CLIENT_INSTANCE_STALE_MS,
   categorizeIntegrityEvent,
   normalizeIntegrityEventType,
+  normalizeIncidentId,
+  normalizeConfidence,
+  normalizeDurationMs,
+  normalizeDetectionSource,
+  classifyEventSeverity,
+  resolveEventCooldownMs,
   sanitizeIntegrityMetadata,
   normalizeClientInstanceId,
   normalizeClientEventId,
   buildIntegritySummary,
+  formatEvidenceTimelineEvent,
+  aggregateProctoringEvents,
 } from "./integrityService.js";
+import {
+  ALLOWED_REVIEW_STATUSES,
+  cloneDefaultProctoringPolicy,
+  normalizeProctoringPolicy,
+  resolveRelevantPolicyLabel,
+  sanitizePolicyForClient,
+} from "./proctoringPolicyService.js";
 import { ANSWER_STATUS, isTechnicalFailureStatus, resolveInterviewCategory } from "./scoringRubrics.js";
 import {
   getKvOrMemoryStore as getStore,
@@ -101,6 +116,7 @@ export function sanitizeSessionForClient(session) {
   } = session;
   return {
     ...safeSession,
+    proctoringPolicy: sanitizePolicyForClient(session.proctoringPolicy),
     hasActiveClientInstance: Boolean(activeClientInstanceId),
   };
 }
@@ -1351,6 +1367,7 @@ export async function createSession({
   ipHash = null,
   focusQuestion = null,
   personalizationProfile = null,
+  proctoringPolicy = null,
   fetchFn = null,
   env,
 }) {
@@ -1740,12 +1757,17 @@ export async function createSession({
       version: INTEGRITY_CONSENT_VERSION,
       mode: null,
     },
+    proctoringPolicy: proctoringPolicy ? normalizeProctoringPolicy(proctoringPolicy) : cloneDefaultProctoringPolicy(),
     activeClientInstanceId: null,
     activeClientLastSeenAt: null,
     activeClientMode: null,
   };
 
   await saveInterviewSessionRecord(session, env);
+  if (proctoringPolicy) {
+    const coordinator = getCoordinatorClient(env);
+    await coordinator.setProctoringPolicyAtomic({ sessionId, policy: session.proctoringPolicy }).catch(() => {});
+  }
 
   const sessionSummary = {
     id: sessionId,
@@ -2400,8 +2422,23 @@ export async function submitAnswer({
       } else {
         session.status = "COMPLETED";
         session.completedAt = session.completedAt || Date.now();
-        const { report } = await finalizeAndGenerateReport({ session, env, fetchFn });
+        const { report, persisted, persistenceError } = await finalizeAndGenerateReport({ session, env, fetchFn });
         generatedReport = report;
+        if (report) {
+          session.reportId = report.report_id || `rpt_${session.id}`;
+          session.reportPersisted = Boolean(persisted);
+          session.reportStatus = report.report_status || "ready";
+          if (persistenceError) {
+            session.reportPersistenceError = persistenceError;
+          } else {
+            delete session.reportPersistenceError;
+          }
+          session.reportRetryMeta = {
+            retry_count: report.retry_count || 0,
+            status_detail: report.status_detail || null,
+            overall_score: report.overall_score ?? null,
+          };
+        }
       }
     } else {
       const existingSlot = session.questions[nextIdx];
@@ -2791,8 +2828,9 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
     }
   }
 
-  // Generate report without persisting report records to KV; keep authoritative retry lifecycle state on session
-  const { report, idempotentHit } = await finalizeAndGenerateReport({
+  // Persist final evaluated report to KV via finalizeAndGenerateReport (14d default, 30d max TTL);
+  // keep lightweight lifecycle metadata on session without duplicating full report JSON.
+  const { report, idempotentHit, persisted, persistenceError } = await finalizeAndGenerateReport({
     session,
     clientAnswers: [],
     forceUpdate: newlyMergedClientAnswers.length > 0,
@@ -2801,7 +2839,14 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
   });
 
   if (report) {
+    session.reportId = report.report_id || `rpt_${session.id}`;
+    session.reportPersisted = Boolean(persisted);
     session.reportStatus = report.report_status || "ready";
+    if (persistenceError) {
+      session.reportPersistenceError = persistenceError;
+    } else {
+      delete session.reportPersistenceError;
+    }
     session.reportRetryMeta = {
       retry_count: report.retry_count || 0,
       status_detail: report.status_detail || null,
@@ -2814,6 +2859,8 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
   return {
     session,
     report,
+    persisted: Boolean(persisted),
+    ...(persistenceError ? { persistenceError } : {}),
     ...(idempotentHit ? { idempotentHit: true } : {}),
   };
 }
@@ -3281,17 +3328,60 @@ export async function recordIntegrityEvent({
   questionIndex = null,
   metadata = null,
   clientEventId = null,
+  incidentId = null,
+  confidence = null,
+  durationMs = null,
+  detectionSource = null,
   source = "client",
-  dedupeWindowMs = DEFAULT_DEDUPE_WINDOW_MS,
+  dedupeWindowMs = null,
   env,
 }) {
   const session = await getInterviewSessionRecord(sessionId, env);
   if (!session) return { session: null, event: null, deduplicated: false };
 
-  const type = normalizeIntegrityEventType(violationType);
+  const coordinator = getCoordinatorClient(env);
+  const doState = await coordinator.getIntegrityStateAtomic(sessionId).catch(() => null);
+  const effectivePolicy = normalizeProctoringPolicy(doState?.proctoringPolicy || session.proctoringPolicy);
+
+  let type = normalizeIntegrityEventType(violationType);
   const now = Date.now();
-  const safeMeta = sanitizeIntegrityMetadata(metadata);
+  const safeMeta = sanitizeIntegrityMetadata(metadata) || null;
   const safeClientEventId = normalizeClientEventId(clientEventId);
+  const safeIncidentId = normalizeIncidentId(incidentId || safeMeta?.incidentId);
+  const safeConfidence = normalizeConfidence(confidence ?? safeMeta?.confidence);
+  const safeDurationMs = normalizeDurationMs(durationMs ?? safeMeta?.durationMs);
+  const safeSource = source === "server" ? "server" : "client";
+  const resolvedDetectionSource = normalizeDetectionSource(
+    detectionSource || safeMeta?.detectionSource,
+    type,
+    safeSource
+  );
+
+  // Server-side validation of screen sharing surface against configured policy
+  if (
+    type === "SCREEN_SHARE_STARTED" &&
+    safeMeta?.surface &&
+    Array.isArray(effectivePolicy.screenSharing.allowedSurfaces) &&
+    !effectivePolicy.screenSharing.allowedSurfaces.includes(safeMeta.surface)
+  ) {
+    type = "SCREEN_SHARE_INCOMPATIBLE_SURFACE";
+  }
+
+  // Never trust client-submitted riskScore, severity, or reviewStatus — always compute server-side
+  const severity = classifyEventSeverity({
+    eventType: type,
+    confidence: safeConfidence,
+    durationMs: safeDurationMs,
+    policy: effectivePolicy,
+  });
+  const relevantPolicy = resolveRelevantPolicyLabel(type, effectivePolicy);
+  const effectiveDedupeMs =
+    dedupeWindowMs !== null &&
+    dedupeWindowMs !== undefined &&
+    Number.isFinite(Number(dedupeWindowMs)) &&
+    Number(dedupeWindowMs) >= 0
+      ? Number(dedupeWindowMs)
+      : resolveEventCooldownMs(type, effectivePolicy, DEFAULT_DEDUPE_WINDOW_MS);
 
   const event = {
     id: `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`,
@@ -3299,20 +3389,27 @@ export async function recordIntegrityEvent({
     candidateId: session.candidateId || session.ownerAuthUserId || session.guestSessionId || null,
     type,
     category: categorizeIntegrityEvent(type),
-    source: source === "server" ? "server" : "client",
+    source: safeSource,
+    detectionSource: resolvedDetectionSource,
     timestamp: now,
     isoTimestamp: new Date(now).toISOString(),
+    durationMs: safeDurationMs,
+    confidence: safeConfidence,
+    severity,
+    relevantPolicy,
+    reviewStatus: "unreviewed",
     questionIndex: Number.isFinite(Number(questionIndex)) ? Number(questionIndex) : (session.currentQuestionIndex || 0),
+    ...(safeIncidentId ? { incidentId: safeIncidentId } : {}),
     ...(safeClientEventId ? { clientEventId: safeClientEventId } : {}),
     ...(safeMeta ? { metadata: safeMeta } : {}),
   };
 
-  const coordinator = getCoordinatorClient(env);
   const atomicRes = await coordinator.recordIntegrityEventAtomic({
     sessionId,
     event,
     clientEventId: safeClientEventId,
-    dedupeWindowMs,
+    incidentId: safeIncidentId,
+    dedupeWindowMs: effectiveDedupeMs,
     maxEvents: MAX_STORED_INTEGRITY_EVENTS,
   });
 
@@ -3321,6 +3418,7 @@ export async function recordIntegrityEvent({
     session.integrityCounters = atomicRes.counters || {};
     session.violationsCount = Number(atomicRes.violationsCount) || 0;
     if (atomicRes.consent) session.integrityConsent = atomicRes.consent;
+    if (atomicRes.proctoringPolicy) session.proctoringPolicy = atomicRes.proctoringPolicy;
     if (!atomicRes.deduplicated) {
       // Best-effort KV mirror (never throw on KV per-key 1/sec rate limit — DO holds canonical log!)
       await saveInterviewSessionRecord(session, env).catch(() => {});
@@ -3337,10 +3435,12 @@ export async function recordIntegrityEvent({
 
   const isDuplicate = session.violations.some((existing) => {
     if (safeClientEventId && existing?.clientEventId === safeClientEventId) return true;
+    if (safeIncidentId && existing?.incidentId === safeIncidentId && existing?.type === type) return true;
     if (
-      dedupeWindowMs > 0 &&
+      !safeIncidentId &&
+      effectiveDedupeMs > 0 &&
       existing?.type === type &&
-      now - (Number(existing?.timestamp) || 0) < dedupeWindowMs
+      now - (Number(existing?.timestamp) || 0) < effectiveDedupeMs
     ) {
       return true;
     }
@@ -3359,6 +3459,117 @@ export async function recordIntegrityEvent({
   session.violationsCount = (Number(session.violationsCount) || 0) + 1;
   await saveInterviewSessionRecord(session, env).catch(() => {});
   return { session, event, deduplicated: false };
+}
+
+/**
+ * 6f. Update employer proctoring policy on an existing session (DO-atomic + KV mirror)
+ */
+export async function setSessionProctoringPolicy({ sessionId, rawPolicy, env }) {
+  const session = await getInterviewSessionRecord(sessionId, env);
+  if (!session) return { status: 404, error: "Not Found", message: "Interview session not found." };
+
+  const validation = normalizeProctoringPolicy(rawPolicy, {
+    basePolicy: session.proctoringPolicy || cloneDefaultProctoringPolicy(),
+    strict: true,
+  });
+  if (!validation.valid) {
+    return {
+      status: 400,
+      error: "Bad Request",
+      message: "Invalid proctoring policy configuration.",
+      details: validation.errors,
+    };
+  }
+
+  session.proctoringPolicy = validation.policy;
+  const coordinator = getCoordinatorClient(env);
+  await coordinator.setProctoringPolicyAtomic({ sessionId, policy: validation.policy }).catch(() => {});
+  await saveInterviewSessionRecord(session, env).catch(() => {});
+  return { status: 200, policy: validation.policy, session };
+}
+
+/**
+ * 6g. Authorized reviewer update of an evidence timeline event's review status & note
+ */
+export async function updateSessionEventReview({
+  sessionId,
+  eventId,
+  reviewStatus,
+  reviewNote = null,
+  reviewedBy = "admin",
+  env,
+}) {
+  if (!ALLOWED_REVIEW_STATUSES.includes(reviewStatus)) {
+    return {
+      status: 400,
+      error: "Bad Request",
+      message: `reviewStatus must be one of: ${ALLOWED_REVIEW_STATUSES.join(", ")}.`,
+    };
+  }
+  const session = await getInterviewSessionRecord(sessionId, env);
+  if (!session) {
+    return { status: 404, error: "Not Found", message: "Interview session not found." };
+  }
+
+  const coordinator = getCoordinatorClient(env);
+  const doRes = await coordinator.updateIntegrityEventReviewAtomic({
+    sessionId,
+    eventId,
+    reviewStatus,
+    reviewNote,
+    reviewedBy,
+  }).catch(() => null);
+
+  let updatedEvent = doRes?.event || null;
+  let violations = doRes?.violations || session.violations || [];
+  let counters = doRes?.counters || session.integrityCounters || {};
+  let consent = doRes?.consent || session.integrityConsent || null;
+  let policy = doRes?.proctoringPolicy || session.proctoringPolicy || null;
+
+  if (!doRes?.ok) {
+    // Fallback to KV session record if DO does not hold this session's events
+    const target = violations.find((e) => e?.id === eventId);
+    if (!target) {
+      return { status: 404, error: "Not Found", message: "Evidence event not found." };
+    }
+    target.reviewStatus = reviewStatus;
+    target.reviewNote = typeof reviewNote === "string" ? reviewNote.trim().slice(0, 300) : null;
+    target.reviewedAt = new Date().toISOString();
+    target.reviewedBy = typeof reviewedBy === "string" ? reviewedBy.slice(0, 64) : "admin";
+    updatedEvent = target;
+  }
+
+  session.violations = violations;
+  await saveInterviewSessionRecord(session, env).catch(() => {});
+  const summary = buildIntegritySummary(violations, consent, counters, policy);
+  return {
+    status: 200,
+    event: formatEvidenceTimelineEvent(updatedEvent, 0, policy),
+    integrity_summary: summary,
+  };
+}
+
+/**
+ * 6h. Purge proctoring evidence for a session (retention compliance; never alters interview scores/report)
+ */
+export async function purgeSessionProctoringEvidence({ sessionId, env }) {
+  const session = await getInterviewSessionRecord(sessionId, env);
+  if (!session) {
+    return { status: 404, error: "Not Found", message: "Interview session not found." };
+  }
+  const coordinator = getCoordinatorClient(env);
+  await coordinator.purgeIntegrityEvidenceAtomic({ sessionId }).catch(() => {});
+  session.violations = [];
+  session.integrityCounters = {};
+  session.violationsCount = 0;
+  session.evidencePurgedAt = new Date().toISOString();
+  await saveInterviewSessionRecord(session, env).catch(() => {});
+  return {
+    status: 200,
+    purged: true,
+    purgedAt: session.evidencePurgedAt,
+    sessionId,
+  };
 }
 
 /**

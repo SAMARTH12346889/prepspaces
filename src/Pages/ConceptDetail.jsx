@@ -1,16 +1,17 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import SiteHeader from "../Componets/SiteHeader";
 import SiteFooter from "../Componets/SiteFooter";
 import AccordionPanel from "../Componets/AccordionPanel";
 import NotFound from "./NotFound";
 import {
-  getConceptByPath,
+  getConceptMetaByPath,
   getConceptCategory,
   resolveRelatedConcepts,
-} from "../data/conceptsIndex";
+} from "../data/conceptsMeta";
+import { loadFullConcept } from "../data/conceptsLoaders";
 import { BRAND_INFO, INTERVIEW_GUIDES } from "../data/seoContent";
-import { getRelatedGuidesForTopic } from "../utils/interviewParams";
+import { getRelatedGuidesForTopic } from "../utils/guideHelpers";
 import { renderInlineText } from "../utils/renderInlineFormatting";
 import {
   AlertTriangle,
@@ -26,12 +27,30 @@ import {
 export default function ConceptDetail() {
   const { category, slug } = useParams();
   const cat = getConceptCategory(category);
-  const concept = getConceptByPath(category, slug);
+  const metaConcept = getConceptMetaByPath(category, slug);
 
+  const [fullConcept, setFullConcept] = useState(null);
   const [copied, setCopied] = useState(false);
   const [openQaIndex, setOpenQaIndex] = useState(0);
 
-  if (!cat || !concept) {
+  useEffect(() => {
+    let active = true;
+    setFullConcept(null);
+    setOpenQaIndex(0);
+    if (!metaConcept) return () => { active = false; };
+    loadFullConcept(category, slug)
+      .then((loaded) => {
+        if (active && loaded) setFullConcept(loaded);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [category, slug, metaConcept]);
+
+  const concept = fullConcept?.route === metaConcept?.route ? fullConcept : metaConcept;
+
+  if (!cat || !metaConcept) {
     return <NotFound />;
   }
 
@@ -111,7 +130,7 @@ export default function ConceptDetail() {
 
             {/* Deep Educational Sections */}
             <div className="space-y-7">
-              {concept.sections.map((sec) => (
+              {(concept.sections || []).map((sec) => (
                 <section key={sec.heading} className="space-y-3">
                   <h2 className="text-2xl font-extrabold text-[#111111]">{sec.heading}</h2>
                   {sec.paragraphs.map((p, idx) => (

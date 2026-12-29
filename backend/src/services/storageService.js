@@ -7,9 +7,10 @@
 // In-memory fallback cache for local dev / tests when KV is not attached
 const memoryStore = new Map();
 
-// Fast L1 in-isolate memory cache with TTL for Cloudflare Workers
+// Fast L1 in-isolate memory cache with TTL and bounded LRU eviction for Cloudflare Workers
 const l1MemoryCache = new Map();
 const L1_TTL_MS = 60000; // 60 seconds
+const L1_MAX_ENTRIES = 500;
 
 function getL1(key) {
   const entry = l1MemoryCache.get(key);
@@ -18,18 +19,44 @@ function getL1(key) {
     l1MemoryCache.delete(key);
     return null;
   }
+  // Refresh LRU insertion order
+  l1MemoryCache.delete(key);
+  l1MemoryCache.set(key, entry);
   return entry.value;
 }
 
 function setL1(key, value, ttlMs = L1_TTL_MS) {
+  const now = Date.now();
+  if (l1MemoryCache.has(key)) {
+    l1MemoryCache.delete(key);
+  } else if (l1MemoryCache.size >= L1_MAX_ENTRIES) {
+    // First sweep expired entries
+    for (const [k, v] of l1MemoryCache) {
+      if (now > v.expiresAt) l1MemoryCache.delete(k);
+    }
+    // Then evict least-recently-used entries until under cap
+    while (l1MemoryCache.size >= L1_MAX_ENTRIES) {
+      const oldestKey = l1MemoryCache.keys().next().value;
+      if (oldestKey === undefined) break;
+      l1MemoryCache.delete(oldestKey);
+    }
+  }
   l1MemoryCache.set(key, {
     value,
-    expiresAt: Date.now() + ttlMs,
+    expiresAt: now + ttlMs,
   });
 }
 
 function deleteL1(key) {
   l1MemoryCache.delete(key);
+}
+
+export function getL1CacheStats() {
+  return { size: l1MemoryCache.size, maxEntries: L1_MAX_ENTRIES, ttlMs: L1_TTL_MS };
+}
+
+export function clearL1Cache() {
+  l1MemoryCache.clear();
 }
 
 export async function getStore(env, options = {}) {
@@ -561,19 +588,66 @@ export async function saveInterviewHistoryRecord(historyKey, historyData, env, t
   await store.put(historyKey, historyData, opts);
 }
 
+export const REPORT_RETENTION_DEFAULT_DAYS = 14;
+export const REPORT_RETENTION_MAX_DAYS = 30;
+export const REPORT_RETENTION_DEFAULT_TTL_SECONDS = REPORT_RETENTION_DEFAULT_DAYS * 86400; // 14 days
+export const REPORT_RETENTION_MAX_TTL_SECONDS = REPORT_RETENTION_MAX_DAYS * 86400; // 30 days
+
+export function resolveReportRetentionTtlSeconds(env = null) {
+  const rawDays = Number(env?.REPORT_RETENTION_DAYS);
+  if (!Number.isFinite(rawDays) || rawDays <= 0) return REPORT_RETENTION_DEFAULT_TTL_SECONDS;
+  const clampedDays = Math.min(REPORT_RETENTION_MAX_DAYS, Math.max(1, Math.floor(rawDays)));
+  return clampedDays * 86400;
+}
+
+function clampReportTtlSeconds(ttlSeconds, env = null) {
+  const fallback = resolveReportRetentionTtlSeconds(env);
+  const raw = Number(ttlSeconds);
+  if (!Number.isFinite(raw) || raw <= 0) return fallback;
+  return Math.min(REPORT_RETENTION_MAX_TTL_SECONDS, Math.max(60, Math.floor(raw)));
+}
+
+function isReportRecordExpired(rec, nowMs = Date.now()) {
+  if (!rec || !rec.expires_at) return false;
+  const expMs = Date.parse(rec.expires_at);
+  return Number.isFinite(expMs) && expMs <= nowMs;
+}
+
 export async function getInterviewReportRecord(interviewId, env) {
   if (!interviewId) return null;
   const store = await getStore(env, { bypassCache: true });
-  return await store.get(`interview:report:${interviewId}`, "json");
+  const rec = await store.get(`interview:report:${interviewId}`, "json");
+  if (!rec || isReportRecordExpired(rec)) return null;
+  return rec;
 }
 
-export async function saveInterviewReportRecord(report, env) {
+export async function saveInterviewReportRecord(report, env, { ttlSeconds = null } = {}) {
   if (!report?.interview_id) {
     throw new Error("Invalid report payload: interview_id is required");
   }
+  const ttl = clampReportTtlSeconds(ttlSeconds, env);
+  const expiresAt =
+    report.expires_at && Number.isFinite(Date.parse(report.expires_at))
+      ? new Date(Math.min(Date.parse(report.expires_at), Date.now() + REPORT_RETENTION_MAX_TTL_SECONDS * 1000)).toISOString()
+      : new Date(Date.now() + ttl * 1000).toISOString();
+
+  // Strip any accidental raw audio or transient binary/session-only fields before KV write
+  const payload = {
+    ...report,
+    expires_at: expiresAt,
+    retention_ttl_seconds: ttl,
+  };
+  delete payload.audio;
+  delete payload.audioBlob;
+  delete payload.voiceChunks;
+  delete payload.rawAudio;
+  delete payload.guestToken;
+  delete payload.guest_token;
+
   const store = await getStore(env, { bypassCache: true });
-  await store.put(`interview:report:${report.interview_id}`, report);
-  return report;
+  const opts = store.type === "kv" ? { expirationTtl: ttl } : {};
+  await store.put(`interview:report:${report.interview_id}`, payload, opts);
+  return payload;
 }
 
 export async function getUserSessionsIndex(ownerKey, env) {
@@ -599,18 +673,29 @@ export async function getUserReportsIndex(ownerKey, env) {
   if (!ownerKey) return [];
   const store = await getStore(env, { bypassCache: true });
   const list = await store.get(`interview:reports:user:${ownerKey}`, "json");
-  return Array.isArray(list) ? list : [];
+  if (!Array.isArray(list)) return [];
+  const nowMs = Date.now();
+  return list.filter((item) => item && !isReportRecordExpired(item, nowMs));
 }
 
-export async function upsertUserReportsIndex(ownerKey, summaryItem, env) {
+export async function upsertUserReportsIndex(ownerKey, summaryItem, env, { ttlSeconds = null } = {}) {
   if (!ownerKey || !summaryItem?.interview_id) return [];
   const store = await getStore(env, { bypassCache: true });
   const key = `interview:reports:user:${ownerKey}`;
+  const ttl = clampReportTtlSeconds(ttlSeconds, env);
+  const nowMs = Date.now();
+  const expiresAt =
+    summaryItem.expires_at && Number.isFinite(Date.parse(summaryItem.expires_at))
+      ? new Date(Math.min(Date.parse(summaryItem.expires_at), nowMs + REPORT_RETENTION_MAX_TTL_SECONDS * 1000)).toISOString()
+      : new Date(nowMs + ttl * 1000).toISOString();
   const existing = (await store.get(key, "json")) || [];
-  const list = Array.isArray(existing) ? existing.filter((r) => r.interview_id !== summaryItem.interview_id) : [];
-  list.unshift(summaryItem);
+  const list = Array.isArray(existing)
+    ? existing.filter((r) => r && r.interview_id !== summaryItem.interview_id && !isReportRecordExpired(r, nowMs))
+    : [];
+  list.unshift({ ...summaryItem, expires_at: expiresAt });
   const trimmed = list.slice(0, 50);
-  await store.put(key, trimmed);
+  const opts = store.type === "kv" ? { expirationTtl: ttl } : {};
+  await store.put(key, trimmed, opts);
   return trimmed;
 }
 

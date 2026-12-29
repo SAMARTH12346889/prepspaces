@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import SiteHeader from "../Componets/SiteHeader";
 import SiteFooter from "../Componets/SiteFooter";
-import { CONCEPT_CATEGORIES, ALL_CONCEPTS } from "../data/conceptsIndex";
+import { CONCEPT_CATEGORIES, ALL_CONCEPTS } from "../data/conceptsListMeta";
 import { ArrowRight, Search } from "lucide-react";
 import { renderInlineText } from "../utils/renderInlineFormatting";
 

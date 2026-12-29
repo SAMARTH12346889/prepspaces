@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, useLocation, useParams, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import InterviewReportShell from "../Componets/report/InterviewReportShell";
-import Q1FeedbackPreviewCard from "../Componets/report/Q1FeedbackPreviewCard";
+const InterviewReportShell = React.lazy(() => import("../Componets/report/InterviewReportShell"));
+const Q1FeedbackPreviewCard = React.lazy(() => import("../Componets/report/Q1FeedbackPreviewCard"));
 import AIInterviewerAvatar from "../Componets/ai/AIInterviewerAvatar";
 import {
   Mic,
@@ -83,7 +83,7 @@ import { saveAuthReturnTarget } from "../utils/authRedirect";
 import { trackEvent } from "../services/analyticsService";
 import { PENDING_INTERVIEW_FEEDBACK_KEY, useFeedback } from "../context/FeedbackContext";
 import FeedbackInvitationBanner from "../Componets/FeedbackInvitationBanner";
-import ResumeJdPanel from "../Componets/ResumeJdPanel";
+const ResumeJdPanel = React.lazy(() => import("../Componets/ResumeJdPanel"));
 import {
   INTEGRITY_CONSENT_VERSION,
   getOrCreateClientInstanceId,
@@ -5536,28 +5536,30 @@ function InterviewRoomInner() {
   ========================================================= */
   if (activeTab === "q1_preview" && q1PreviewData) {
     return (
-      <Q1FeedbackPreviewCard
-        previewData={q1PreviewData}
-        courseTitle={session?.courseTitle || currentCourse?.title || "Mock Interview"}
-        isAuthenticated={Boolean(auth?.isAuthenticated)}
-        totalQuestions={
-          session?.levelTotalQuestions ||
-          getExperienceBlueprint(session?.experienceLevel || selectedExperience).totalQuestions ||
-          session?.maxQuestions ||
-          DEFAULT_SESSION_QUESTIONS
-        }
-        onContinueToNext={handleContinueFromQ1Preview}
-        onSignIn={() =>
-          navigate("/login", {
-            state: { from: `${location.pathname}${location.search}` },
-          })
-        }
-        onRegister={() =>
-          navigate("/register", {
-            state: { from: `${location.pathname}${location.search}` },
-          })
-        }
-      />
+      <React.Suspense fallback={<div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-6 text-sm text-[#555555]">Loading feedback preview...</div>}>
+        <Q1FeedbackPreviewCard
+          previewData={q1PreviewData}
+          courseTitle={session?.courseTitle || currentCourse?.title || "Mock Interview"}
+          isAuthenticated={Boolean(auth?.isAuthenticated)}
+          totalQuestions={
+            session?.levelTotalQuestions ||
+            getExperienceBlueprint(session?.experienceLevel || selectedExperience).totalQuestions ||
+            session?.maxQuestions ||
+            DEFAULT_SESSION_QUESTIONS
+          }
+          onContinueToNext={handleContinueFromQ1Preview}
+          onSignIn={() =>
+            navigate("/login", {
+              state: { from: `${location.pathname}${location.search}` },
+            })
+          }
+          onRegister={() =>
+            navigate("/register", {
+              state: { from: `${location.pathname}${location.search}` },
+            })
+          }
+        />
+      </React.Suspense>
     );
   }
 
@@ -5663,23 +5665,25 @@ function InterviewRoomInner() {
 
     return (
       <>
-        <InterviewReportShell
-          report={finalReport}
-          studio={reportStudio}
-          pastReports={pastReports}
-          loading={reportLoading}
-          error={reportError}
-          isAuthenticated={Boolean(auth?.isAuthenticated)}
-          onSelectPastReport={handleSelectPastReport}
-          onRetrySynthesis={handleRetrySynthesis}
-          isRetryingSynthesis={retryingSynthesis}
-          retryError={retryError}
-          onRequestRewrite={handleRequestRewrite}
-          onSubmitPractice={handleSubmitPractice}
-          onStartNewInterview={handleRetake}
-          onBack={() => goBack("/dashboard")}
-          onLogout={() => logout()}
-        />
+        <React.Suspense fallback={<div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-6 text-sm text-[#555555]">Loading interview report...</div>}>
+          <InterviewReportShell
+            report={finalReport}
+            studio={reportStudio}
+            pastReports={pastReports}
+            loading={reportLoading}
+            error={reportError}
+            isAuthenticated={Boolean(auth?.isAuthenticated)}
+            onSelectPastReport={handleSelectPastReport}
+            onRetrySynthesis={handleRetrySynthesis}
+            isRetryingSynthesis={retryingSynthesis}
+            retryError={retryError}
+            onRequestRewrite={handleRequestRewrite}
+            onSubmitPractice={handleSubmitPractice}
+            onStartNewInterview={handleRetake}
+            onBack={() => goBack("/dashboard")}
+            onLogout={() => logout()}
+          />
+        </React.Suspense>
         <div className="bg-[#FAFAFA] px-4 sm:px-6 pb-10">
           <div className="max-w-6xl mx-auto">
             <FeedbackInvitationBanner
@@ -6405,21 +6409,23 @@ function InterviewRoomInner() {
                       </div>
                     )}
 
-                    <ResumeJdPanel
-                      apiUrl={API_URL}
-                      buildInterviewHeaders={buildInterviewHeaders}
-                      role={selectedRole}
-                      difficulty={selectedDifficulty}
-                      onProfileChange={(nextProfile) => {
-                        const active = Boolean(nextProfile);
-                        personalizationActiveRef.current = active;
-                        answersRef.current = [];
-                        setCurrentQuestion(null);
-                        initializeSession(selectedCourse, selectedModule, selectedLevel, {
-                          usePersonalization: active,
-                        });
-                      }}
-                    />
+                    <React.Suspense fallback={null}>
+                      <ResumeJdPanel
+                        apiUrl={API_URL}
+                        buildInterviewHeaders={buildInterviewHeaders}
+                        role={selectedRole}
+                        difficulty={selectedDifficulty}
+                        onProfileChange={(nextProfile) => {
+                          const active = Boolean(nextProfile);
+                          personalizationActiveRef.current = active;
+                          answersRef.current = [];
+                          setCurrentQuestion(null);
+                          initializeSession(selectedCourse, selectedModule, selectedLevel, {
+                            usePersonalization: active,
+                          });
+                        }}
+                      />
+                    </React.Suspense>
                   </div>
                 </details>
               </div>

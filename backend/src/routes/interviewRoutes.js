@@ -45,6 +45,9 @@ import {
   recordViolation,
   recordIntegrityEvent,
   recordIntegrityConsent,
+  setSessionProctoringPolicy,
+  updateSessionEventReview,
+  purgeSessionProctoringEvidence,
   validateAndClaimClientInstance,
   releaseClientInstance,
   buildIntegritySummary,
@@ -58,6 +61,16 @@ import {
   normalizeIntegrityEventType,
   normalizeClientInstanceId,
 } from "../services/integrityService.js";
+import {
+  ALLOWED_CAPTURE_SURFACES,
+  ALLOWED_REVIEW_STATUSES,
+  MONITOR_CHECK_ACTIONS,
+  SCREEN_SHARE_ENFORCE_ACTIONS,
+  SCREEN_SHARE_MODES,
+  cloneDefaultProctoringPolicy,
+  normalizeProctoringPolicy,
+  sanitizePolicyForClient,
+} from "../services/proctoringPolicyService.js";
 import { markFirstInterviewStartedForReengagement } from "../services/reengagementService.js";
 import {
   getPersistedInterviewReport,
@@ -470,51 +483,128 @@ interviewRouter.post("/merge-guest", async (c) => {
 });
 
 /**
+ * Public Catalog & Metadata Edge/Isolate Cache Helper (C3)
+ *
+ * Strictly for non-personalized, static public metadata endpoints:
+ *   - GET /api/interviews/catalog
+ *   - GET /api/interviews/companies
+ *   - GET /api/interviews/categories/:categoryId
+ *   - GET /api/interviews/seo/manifest
+ *   - GET /api/interviews/seo/page
+ *
+ * Uses Cloudflare-compliant Cache-Control (`public, max-age=300, s-maxage=3600, stale-while-revalidate=86400`)
+ * plus safe isolate memoization and optional Cloudflare Cache API (`caches.default`) so repeat requests
+ * avoid recomputation and serve directly from edge cache with `X-Cache: HIT`.
+ */
+const PUBLIC_METADATA_CACHE_CONTROL =
+  "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400";
+const PUBLIC_METADATA_MAX_CACHE_ENTRIES = 250;
+const publicMetadataJsonCache = new Map();
+
+function getPublicMetadataCachedJson(cacheKey, computeFn) {
+  if (publicMetadataJsonCache.has(cacheKey)) {
+    return { body: publicMetadataJsonCache.get(cacheKey), hit: true };
+  }
+  const body = JSON.stringify(computeFn());
+  if (publicMetadataJsonCache.size >= PUBLIC_METADATA_MAX_CACHE_ENTRIES) {
+    const oldestKey = publicMetadataJsonCache.keys().next().value;
+    if (oldestKey !== undefined) publicMetadataJsonCache.delete(oldestKey);
+  }
+  publicMetadataJsonCache.set(cacheKey, body);
+  return { body, hit: false };
+}
+
+async function respondWithPublicMetadataCache(c, cacheKey, computeFn) {
+  const edgeCache =
+    typeof caches !== "undefined" && caches?.default ? caches.default : null;
+  const reqUrl = c.req.url;
+  const cacheReq = edgeCache ? new Request(reqUrl, { method: "GET" }) : null;
+
+  if (edgeCache && cacheReq) {
+    try {
+      const matched = await edgeCache.match(cacheReq);
+      if (matched) {
+        const headers = new Headers(matched.headers);
+        headers.set("X-Cache", "HIT-EDGE");
+        return new Response(matched.body, { status: matched.status, headers });
+      }
+    } catch {
+      // Fall through safely when Cache API is unavailable in local/test runtimes
+    }
+  }
+
+  const { body, hit } = getPublicMetadataCachedJson(cacheKey, computeFn);
+  const res = new Response(body, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json; charset=UTF-8",
+      "Cache-Control": PUBLIC_METADATA_CACHE_CONTROL,
+      "CDN-Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+      "X-Cache": hit ? "HIT-ISOLATE" : "MISS",
+    },
+  });
+
+  if (edgeCache && cacheReq) {
+    const putPromise = edgeCache.put(cacheReq, res.clone()).catch(() => {});
+    if (typeof c.executionCtx?.waitUntil === "function") {
+      c.executionCtx.waitUntil(putPromise);
+    }
+  }
+
+  return res;
+}
+
+/**
  * Catalog & Expanded Discovery Endpoints (must sit BEFORE /:id)
  * GET /api/interviews/catalog
  * GET /api/interviews/categories/:categoryId
  * GET /api/interviews/companies
  * GET /api/interviews/questions
  */
-interviewRouter.get("/catalog", (c) => {
-  const catalog = getCatalogSummary();
-  const bankStats = getExpandedBankStats();
-  return c.json({
-    success: true,
-    ...catalog,
-    bankStats,
+interviewRouter.get("/catalog", async (c) => {
+  return await respondWithPublicMetadataCache(c, "catalog:v1", () => {
+    const catalog = getCatalogSummary();
+    const bankStats = getExpandedBankStats();
+    return {
+      success: true,
+      ...catalog,
+      bankStats,
+    };
   });
 });
 
-interviewRouter.get("/companies", (c) => {
+interviewRouter.get("/companies", async (c) => {
   const group = String(c.req.query("group") || "").trim().toLowerCase();
   const role = String(c.req.query("role") || "").trim();
-  const companies = COMPANY_PROFILES.filter((comp) => {
-    if (group && comp.group.toLowerCase() !== group) return false;
-    if (role && !(comp.supportedRoles || []).includes(role)) return false;
-    return true;
-  }).map((comp) => ({
-    id: comp.id,
-    name: comp.name,
-    title: comp.title,
-    group: comp.group,
-    hiringFocus: comp.hiringFocus,
-    simulationDisclaimer: comp.simulationDisclaimer,
-    supportedRoles: comp.supportedRoles,
-    roleRounds: comp.roleRounds,
-    modules: comp.modules,
-  }));
+  const cacheKey = `companies:v1:${group}:${role}`;
+  return await respondWithPublicMetadataCache(c, cacheKey, () => {
+    const companies = COMPANY_PROFILES.filter((comp) => {
+      if (group && comp.group.toLowerCase() !== group) return false;
+      if (role && !(comp.supportedRoles || []).includes(role)) return false;
+      return true;
+    }).map((comp) => ({
+      id: comp.id,
+      name: comp.name,
+      title: comp.title,
+      group: comp.group,
+      hiringFocus: comp.hiringFocus,
+      simulationDisclaimer: comp.simulationDisclaimer,
+      supportedRoles: comp.supportedRoles,
+      roleRounds: comp.roleRounds,
+      modules: comp.modules,
+    }));
 
-  return c.json({
-    success: true,
-    total: companies.length,
-    disclaimer:
-      "Independent company-specific interview practice simulations. PrepSpaces is not affiliated with any listed company.",
-    companies,
+    return {
+      success: true,
+      total: companies.length,
+      disclaimer:
+        "Independent company-specific interview practice simulations. PrepSpaces is not affiliated with any listed company.",
+      companies,
+    };
   });
 });
 
-interviewRouter.get("/categories/:categoryId", (c) => {
+interviewRouter.get("/categories/:categoryId", async (c) => {
   const categoryId = c.req.param("categoryId");
   const companyId = c.req.query("companyId") || null;
   const role = c.req.query("role") || null;
@@ -525,12 +615,15 @@ interviewRouter.get("/categories/:categoryId", (c) => {
       404
     );
   }
-  const category = getCourseById(categoryId, companyId);
-  return c.json({
-    success: true,
-    category,
-    roles: getRolesForConfig(category.id, companyId),
-    rounds: getRoundsForConfig(category.id, companyId, role),
+  const cacheKey = `category:v1:${categoryId}:${companyId || ""}:${role || ""}`;
+  return await respondWithPublicMetadataCache(c, cacheKey, () => {
+    const category = getCourseById(categoryId, companyId);
+    return {
+      success: true,
+      category,
+      roles: getRolesForConfig(category.id, companyId),
+      rounds: getRoundsForConfig(category.id, companyId, role),
+    };
   });
 });
 
@@ -584,19 +677,18 @@ interviewRouter.get("/questions", (c) => {
  * Public SEO / AEO / GEO Directory Manifest
  * GET /api/interviews/seo/manifest
  */
-interviewRouter.get("/seo/manifest", (c) => {
-  c.header("Cache-Control", "public, max-age=3600");
-  return c.json({
+interviewRouter.get("/seo/manifest", async (c) => {
+  return await respondWithPublicMetadataCache(c, "seo:manifest:v1", () => ({
     success: true,
     ...getInterviewSeoManifest(),
-  });
+  }));
 });
 
 /**
  * Public SEO / AEO / GEO Structured Page Content
  * GET /api/interviews/seo/page?path=/ai-interview/programming/java
  */
-interviewRouter.get("/seo/page", (c) => {
+interviewRouter.get("/seo/page", async (c) => {
   const targetPath = (c.req.query("path") || "").trim();
   if (!targetPath) {
     return c.json({ success: false, error: "Query parameter 'path' is required." }, 400);
@@ -606,7 +698,7 @@ interviewRouter.get("/seo/page", (c) => {
     return c.json({ success: false, error: "Interview SEO page not found.", path: targetPath }, 404);
   }
   if (resolved.isRedirectAlias) {
-    c.header("Cache-Control", "public, max-age=3600");
+    c.header("Cache-Control", PUBLIC_METADATA_CACHE_CONTROL);
     return c.json({
       success: true,
       isRedirectAlias: true,
@@ -617,13 +709,12 @@ interviewRouter.get("/seo/page", (c) => {
   if (!resolved.page) {
     return c.json({ success: false, error: "Interview SEO page not found.", path: targetPath }, 404);
   }
-  c.header("Cache-Control", "public, max-age=3600");
-  return c.json({
+  return await respondWithPublicMetadataCache(c, `seo:page:v1:${targetPath}`, () => ({
     success: true,
     isRedirectAlias: false,
     redirectTo: null,
     page: resolved.page,
-  });
+  }));
 });
 
 const PERS_COOKIE_NAME = "prepspaces_pers_tok";
@@ -1024,6 +1115,7 @@ interviewRouter.post("/", async (c) => {
       focusQuestion = null,
       usePersonalization = false,
       guestMode = null,
+      proctoringPolicy = null,
     } = body;
     const requestedCategory = categoryId || courseId || "ai-engineering";
     const requestedModule = moduleId || topicId || "all";
@@ -1119,6 +1211,23 @@ interviewRouter.post("/", async (c) => {
       }
     }
 
+    // Optional Phase 3 proctoring policy validation (defaults to all active sensors disabled)
+    let validatedProctoringPolicy = null;
+    if (proctoringPolicy !== null && proctoringPolicy !== undefined) {
+      const policyCheck = normalizeProctoringPolicy(proctoringPolicy, { strict: true });
+      if (!policyCheck.valid) {
+        return c.json(
+          {
+            error: "Bad Request",
+            message: "Invalid proctoringPolicy configuration.",
+            details: policyCheck.errors,
+          },
+          400
+        );
+      }
+      validatedProctoringPolicy = policyCheck.policy;
+    }
+
     const createdSessionWithToken = await createSession({
       userId: userContext.userId,
       user: userContext.user,
@@ -1149,6 +1258,7 @@ interviewRouter.post("/", async (c) => {
           ? focusQuestion.replace(/[\u0000-\u001F\u007F<>]/g, "").trim().slice(0, 300)
           : null,
       personalizationProfile,
+      proctoringPolicy: validatedProctoringPolicy,
       env: c.env,
     });
 
@@ -1892,6 +2002,8 @@ interviewRouter.post("/:id/end", async (c) => {
       success: true,
       session: sanitizeSessionForClient(result.session),
       report: result.report,
+      persisted: Boolean(result.persisted),
+      ...(result.persistenceError ? { persistenceError: result.persistenceError } : {}),
       idempotentHit: Boolean(result.idempotentHit),
       slotRelease: slotReleaseInfo,
     });
@@ -2123,8 +2235,17 @@ interviewRouter.post("/:id/violation", async (c) => {
 
     const body = await c.req.json().catch(() => ({}));
     const type = normalizeIntegrityEventType(body.type);
+    const rawMeta =
+      body.metadata && typeof body.metadata === "object" && !Array.isArray(body.metadata)
+        ? { ...body.metadata }
+        : {};
+    // Strip any client-supplied risk scores, severities, or review overrides (server-authoritative only)
+    delete rawMeta.riskScore;
+    delete rawMeta.riskAssessment;
+    delete rawMeta.severity;
+    delete rawMeta.reviewStatus;
     const mergedMetadata = {
-      ...(body.metadata && typeof body.metadata === "object" && !Array.isArray(body.metadata) ? body.metadata : {}),
+      ...rawMeta,
       ...(typeof body.details === "string" ? { details: body.details } : {}),
     };
 
@@ -2134,6 +2255,10 @@ interviewRouter.post("/:id/violation", async (c) => {
       questionIndex: Number.isFinite(Number(body.questionIndex)) ? Number(body.questionIndex) : null,
       metadata: Object.keys(mergedMetadata).length > 0 ? mergedMetadata : null,
       clientEventId: typeof body.clientEventId === "string" ? body.clientEventId : null,
+      incidentId: typeof body.incidentId === "string" ? body.incidentId : null,
+      confidence: body.confidence,
+      durationMs: body.durationMs,
+      detectionSource: typeof body.detectionSource === "string" ? body.detectionSource : null,
       source: "client",
       env: c.env,
     });
@@ -2185,7 +2310,7 @@ interviewRouter.post("/:id/integrity/consent", async (c) => {
 });
 
 /**
- * 6c. Get initial integrity summary for an owned interview session
+ * 6c. Get integrity summary (Phase 1 + Phase 3 aggregation) for an owned interview session
  * GET /api/interviews/:id/integrity
  */
 interviewRouter.get("/:id/integrity", async (c) => {
@@ -2201,13 +2326,190 @@ interviewRouter.get("/:id/integrity", async (c) => {
       : (session.violations || []);
     const counters = doIntegrity?.counters || session.integrityCounters || null;
     const consent = doIntegrity?.consent || session.integrityConsent || null;
+    const policy = doIntegrity?.proctoringPolicy || session.proctoringPolicy || null;
 
     return c.json({
       success: true,
-      integrity_summary: buildIntegritySummary(violations, consent, counters),
+      integrity_summary: buildIntegritySummary(violations, consent, counters, policy),
     });
   } catch (error) {
     console.error(`[InterviewRoutes] Get integrity summary '${sessionId}' error:`, error);
     return c.json({ error: "Internal Server Error", message: "Failed to load integrity summary." }, 500);
+  }
+});
+
+/**
+ * 6d. Phase 3 — Default proctoring policy schema & valid bounds (non-sensitive reference)
+ * GET /api/interviews/proctoring/policy/default
+ */
+interviewRouter.get("/proctoring/policy/default", (c) => {
+  return c.json({
+    success: true,
+    policy: sanitizePolicyForClient(cloneDefaultProctoringPolicy()),
+    options: {
+      screenShareModes: SCREEN_SHARE_MODES,
+      allowedCaptureSurfaces: ALLOWED_CAPTURE_SURFACES,
+      screenShareEnforceActions: SCREEN_SHARE_ENFORCE_ACTIONS,
+      monitorCheckActions: MONITOR_CHECK_ACTIONS,
+      reviewStatuses: ALLOWED_REVIEW_STATUSES,
+    },
+  });
+});
+
+/**
+ * 6e. Phase 3 — Get effective proctoring policy for an interview session (session owner OR admin)
+ * GET /api/interviews/:id/proctoring/policy
+ */
+interviewRouter.get("/:id/proctoring/policy", async (c) => {
+  const sessionId = c.req.param("id");
+  try {
+    const expectedSecret = c.env?.ADMIN_API_KEY;
+    const headerKey = (c.req.header("x-admin-key") || "").trim();
+    const isAdmin = Boolean(
+      expectedSecret &&
+        typeof expectedSecret === "string" &&
+        expectedSecret.length >= 12 &&
+        headerKey &&
+        timingSafeEqual(headerKey, expectedSecret)
+    );
+
+    let session = null;
+    if (isAdmin) {
+      session = await getSession(sessionId, c.env);
+      if (!session) {
+        return c.json({ error: "Not Found", message: "Interview session not found" }, 404);
+      }
+    } else {
+      const owned = await loadOwnedSession(c, sessionId);
+      if (owned.errorResponse) return owned.errorResponse;
+      session = owned.session;
+    }
+
+    const coordinator = getCoordinatorClient(c.env);
+    const doIntegrity = await coordinator.getIntegrityStateAtomic(sessionId).catch(() => null);
+    const effective = normalizeProctoringPolicy(doIntegrity?.proctoringPolicy || session.proctoringPolicy);
+
+    return c.json({
+      success: true,
+      policy: isAdmin ? effective : sanitizePolicyForClient(effective),
+    });
+  } catch (error) {
+    console.error(`[InterviewRoutes] Get proctoring policy '${sessionId}' error:`, error);
+    return c.json({ error: "Internal Server Error", message: "Failed to load proctoring policy." }, 500);
+  }
+});
+
+/**
+ * 6f. Phase 3 — Configure employer proctoring policy for a session (authorized admin/employer only)
+ * PUT /api/interviews/:id/proctoring/policy
+ */
+interviewRouter.put("/:id/proctoring/policy", requireAdminAuth, async (c) => {
+  const sessionId = c.req.param("id");
+  try {
+    const body = await c.req.json().catch(() => ({}));
+    const rawPolicy = body?.policy && typeof body.policy === "object" ? body.policy : body;
+    const res = await setSessionProctoringPolicy({ sessionId, rawPolicy, env: c.env });
+    if (res.status !== 200) {
+      return c.json(
+        { error: res.error, message: res.message, ...(res.details ? { details: res.details } : {}) },
+        res.status
+      );
+    }
+    return c.json({
+      success: true,
+      policy: res.policy,
+    });
+  } catch (error) {
+    console.error(`[InterviewRoutes] Update proctoring policy '${sessionId}' error:`, error);
+    return c.json({ error: "Internal Server Error", message: "Failed to update proctoring policy." }, 500);
+  }
+});
+
+/**
+ * 6g. Phase 3 — Authorized reviewer evidence timeline & server-side aggregation
+ * GET /api/interviews/:id/proctoring/timeline
+ */
+interviewRouter.get("/:id/proctoring/timeline", requireAdminAuth, async (c) => {
+  const sessionId = c.req.param("id");
+  try {
+    const session = await getSession(sessionId, c.env);
+    if (!session) {
+      return c.json({ error: "Not Found", message: "Interview session not found" }, 404);
+    }
+
+    const coordinator = getCoordinatorClient(c.env);
+    const doIntegrity = await coordinator.getIntegrityStateAtomic(sessionId).catch(() => null);
+    const violations =
+      Array.isArray(doIntegrity?.violations) && doIntegrity.violations.length >= (session.violations?.length || 0)
+        ? doIntegrity.violations
+        : (session.violations || []);
+    const counters = doIntegrity?.counters || session.integrityCounters || null;
+    const consent = doIntegrity?.consent || session.integrityConsent || null;
+    const policy = doIntegrity?.proctoringPolicy || session.proctoringPolicy || null;
+
+    const summary = buildIntegritySummary(violations, consent, counters, policy);
+    return c.json({
+      success: true,
+      sessionId,
+      sessionStatus: session.status,
+      integrity_summary: summary,
+      evidence_timeline: summary.evidence_timeline,
+      risk_assessment: summary.risk_assessment,
+      policy: normalizeProctoringPolicy(policy),
+      purgedAt: doIntegrity?.purgedAt || session.evidencePurgedAt || null,
+    });
+  } catch (error) {
+    console.error(`[InterviewRoutes] Get reviewer timeline '${sessionId}' error:`, error);
+    return c.json({ error: "Internal Server Error", message: "Failed to load evidence timeline." }, 500);
+  }
+});
+
+/**
+ * 6h. Phase 3 — Update review status & note for a timeline event (authorized reviewer only)
+ * PATCH /api/interviews/:id/proctoring/events/:eventId/review
+ */
+interviewRouter.patch("/:id/proctoring/events/:eventId/review", requireAdminAuth, async (c) => {
+  const sessionId = c.req.param("id");
+  const eventId = c.req.param("eventId");
+  try {
+    const body = await c.req.json().catch(() => ({}));
+    const res = await updateSessionEventReview({
+      sessionId,
+      eventId,
+      reviewStatus: body?.reviewStatus,
+      reviewNote: typeof body?.reviewNote === "string" ? body.reviewNote : null,
+      reviewedBy: typeof body?.reviewedBy === "string" ? body.reviewedBy.trim().slice(0, 64) : "admin",
+      env: c.env,
+    });
+    if (res.status !== 200) {
+      return c.json({ error: res.error, message: res.message }, res.status);
+    }
+    return c.json({
+      success: true,
+      event: res.event,
+      integrity_summary: res.integrity_summary,
+      risk_assessment: res.integrity_summary.risk_assessment,
+    });
+  } catch (error) {
+    console.error(`[InterviewRoutes] Review event '${eventId}' error:`, error);
+    return c.json({ error: "Internal Server Error", message: "Failed to update event review." }, 500);
+  }
+});
+
+/**
+ * 6i. Phase 3 — Purge proctoring evidence for a session (authorized admin / retention compliance)
+ * DELETE /api/interviews/:id/proctoring/evidence
+ */
+interviewRouter.delete("/:id/proctoring/evidence", requireAdminAuth, async (c) => {
+  const sessionId = c.req.param("id");
+  try {
+    const res = await purgeSessionProctoringEvidence({ sessionId, env: c.env });
+    if (res.status !== 200) {
+      return c.json({ error: res.error, message: res.message }, res.status);
+    }
+    return c.json({ success: true, ...res });
+  } catch (error) {
+    console.error(`[InterviewRoutes] Purge evidence '${sessionId}' error:`, error);
+    return c.json({ error: "Internal Server Error", message: "Failed to purge proctoring evidence." }, 500);
   }
 });

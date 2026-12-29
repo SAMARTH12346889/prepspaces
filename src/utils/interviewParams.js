@@ -301,19 +301,8 @@ export function resolveTrackIdFromPathname(pathname = "/") {
   return segMap[seg] || null;
 }
 
-export function getRelatedGuidesForTopic(trackId = "ai-engineering") {
-  const preferredSlug = TOPIC_TO_GUIDE_SLUG[trackId] || "ai-interview-preparation-guide";
-  const primary = INTERVIEW_GUIDES.find((g) => g.slug === preferredSlug);
-  const secondary = INTERVIEW_GUIDES.find((g) => g.slug === "how-ai-mock-interviews-work");
-  const fallback = INTERVIEW_GUIDES.find((g) => g.slug === "technical-interview-preparation-roadmap");
-  const picks = [primary, secondary, fallback, ...INTERVIEW_GUIDES].filter(Boolean);
-  const seen = new Set();
-  return picks.filter((g) => {
-    if (seen.has(g.slug)) return false;
-    seen.add(g.slug);
-    return true;
-  }).slice(0, 2);
-}
+// TOPIC_TO_GUIDE_SLUG & getRelatedGuidesForTopic moved to ./guideHelpers.js
+export { getRelatedGuidesForTopic, TOPIC_TO_GUIDE_SLUG } from "./guideHelpers.js";
 
 export function getTrackOverviewInfo(trackId) {
   return TRACK_ROUTE_META[trackId] || null;

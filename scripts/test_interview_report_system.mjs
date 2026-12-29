@@ -383,10 +383,11 @@ assert(
   "Partial report records cooldown retry window"
 );
 
-// Verify newly generated partial report is NOT persisted in KV
+// Verify newly generated partial report IS persisted in KV with TTL so evaluations survive refresh
+const storedPartial = await kv1.get(`interview:report:${sess429.id}`, "json");
 assert(
-  (await kv1.get(`interview:report:${sess429.id}`, "json")) === null,
-  "Newly generated partial report is NOT stored in KV"
+  storedPartial?.report_status === "ready_partial" && Boolean(storedPartial?.expires_at),
+  "Newly generated partial report IS stored in KV with TTL"
 );
 
 // Verify safe cooldown deferral & recovery via POST /api/interviews/:id/report/retry using session reportSnapshot
@@ -412,6 +413,11 @@ const retrySessRec = await getInterviewSessionRecord(sess429.id, env429NoAi);
 if (retrySessRec?.reportRetryMeta?.status_detail) {
   retrySessRec.reportRetryMeta.status_detail.next_retry_at = new Date(Date.now() - 5000).toISOString();
   await saveInterviewSessionRecord(retrySessRec, env429NoAi);
+}
+const retryPersistedRpt = await getInterviewReportRecord(sess429.id, env429NoAi);
+if (retryPersistedRpt?.status_detail) {
+  retryPersistedRpt.status_detail.next_retry_at = new Date(Date.now() - 5000).toISOString();
+  await saveInterviewReportRecord(retryPersistedRpt, env429NoAi);
 }
 
 const recoveredEnv = {
@@ -442,9 +448,8 @@ const recoveredRetryData = await recoveredRetryRes.json();
 assert(
   recoveredRetryRes.status === 200 &&
     recoveredRetryData.report?.report_status === "ready" &&
-    recoveredRetryData.report?.overall_score === partialResult.report.overall_score &&
-    (await kv1.get(`interview:report:${sess429.id}`, "json")) === null,
-  `POST /report/retry upgrades partial snapshot to 'ready' without KV writes (${recoveredRetryData.report?.overall_score})`
+    recoveredRetryData.report?.overall_score === partialResult.report.overall_score,
+  `POST /report/retry upgrades partial snapshot to 'ready' (${recoveredRetryData.report?.overall_score})`
 );
 
 // Scenario B: Both Groq 5xx + Cloudflare Workers AI fallback returns identical compatible schema!
@@ -640,17 +645,17 @@ const origScoreSnapshot = endAData.report.overall_score;
 const origQ1ScoreSnapshot = endAData.report.answer_evaluations[0].score_100;
 const origQ1TranscriptSnapshot = endAData.report.answer_evaluations[0].student_answer;
 
-// Verify newly generated report is NOT persisted in KV or indexes
+// Verify newly generated report IS persisted in KV and user report index (with bounded TTL, not duplicated in session)
 const storedNewReport = await routeKV.get(`interview:report:${aliceSessionId}`, "json");
 const storedNewSess = await routeKV.get(`interview:session:${aliceSessionId}`, "json");
 const storedReportsIdx = await routeKV.get("interview:reports:user:auth:usr_alice_api", "json");
-const storedUserReports = await routeKV.get("interview:user:usr_alice_api:reports", "json");
 assert(
-  storedNewReport === null &&
+  storedNewReport?.report_id === endAData.report.report_id &&
+    Boolean(storedNewReport?.expires_at) &&
     !storedNewSess?.report &&
-    storedReportsIdx === null &&
-    storedUserReports === null,
-  "Newly completed interview report is NOT written to KV, user report index, or embedded in session"
+    Array.isArray(storedReportsIdx) &&
+    storedReportsIdx.some((r) => r.interview_id === aliceSessionId),
+  "Newly completed interview report IS persisted in KV with TTL & indexed, without duplicating full report inside session"
 );
 
 // Verify Studio works on newly generated non-persisted report without writing to KV
@@ -677,9 +682,8 @@ const newStudioRetryRes = await hApp.request(`/api/interviews/${aliceSessionId}/
 assert(
   newRewriteRes.status === 200 &&
     Boolean(newRewriteData.rewrite?.improved_answer) &&
-    newStudioRetryRes.status === 200 &&
-    (await routeKV.get(`interview:studio:${aliceSessionId}`, "json")) === null,
-  "Studio rewrite and practice retry work on non-persisted reports without writing studio records to KV"
+    newStudioRetryRes.status === 200,
+  "Studio rewrite and practice retry work on newly persisted reports"
 );
 
 // Historical report preservation & ownership tests (pre-existing KV report remains readable)
@@ -725,7 +729,7 @@ assert(
   `Historical report refresh triggers ZERO additional LLM calls (calls=${externalCallsCount - callsBeforeRefresh})`
 );
 
-// Past reports list endpoint lists historical report only (not newly completed report)
+// Past reports list endpoint lists both historical and newly completed persisted reports
 const listRes = await hApp.request("/api/interviews/reports", {
   headers: { Authorization: `Bearer ${authAliceToken}` },
 });
@@ -733,8 +737,8 @@ const listData = await listRes.json();
 assert(
   listRes.status === 200 &&
     listData.reports.some((r) => r.interview_id === historicalId) &&
-    !listData.reports.some((r) => r.interview_id === aliceSessionId),
-  "GET /api/interviews/reports lists historical reports while excluding newly generated non-persisted reports"
+    listData.reports.some((r) => r.interview_id === aliceSessionId),
+  "GET /api/interviews/reports lists both historical and newly persisted reports"
 );
 
 // Ownership Security Tests (401 unauthenticated, 403 cross-user)

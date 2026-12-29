@@ -7,9 +7,9 @@ import {
   CONCEPT_CATEGORIES,
   getConceptCategory,
   getConceptsByCategory,
-} from "../data/conceptsIndex";
+} from "../data/conceptsMeta";
 import { BRAND_INFO } from "../data/seoContent";
-import { getRelatedGuidesForTopic } from "../utils/interviewParams";
+import { getRelatedGuidesForTopic } from "../utils/guideHelpers";
 import { ArrowRight, BookOpen, Clock } from "lucide-react";
 import { renderInlineText } from "../utils/renderInlineFormatting";
 

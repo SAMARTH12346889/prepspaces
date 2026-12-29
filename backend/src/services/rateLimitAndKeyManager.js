@@ -355,20 +355,29 @@ export class CentralizedRateLimitAndQueueManager {
    * Strongly consistent, burst-safe integrity event recording inside DO
    * (eliminates Cloudflare KV's 1-write/sec-per-key limit when media drops or tabs switch rapidly).
    */
-  async recordIntegrityEventAtomic({ sessionId, event, clientEventId = null, dedupeWindowMs = 3000, maxEvents = 100 }) {
+  async recordIntegrityEventAtomic({
+    sessionId,
+    event,
+    clientEventId = null,
+    incidentId = null,
+    dedupeWindowMs = 3000,
+    maxEvents = 100,
+  }) {
     if (!sessionId || !event) return { ok: false };
     await this.acquireLock();
     try {
       const now = Number(event.timestamp) || this.now();
       let rec = this.integrityRecords.get(sessionId);
       if (!rec) {
-        rec = { violations: [], counters: {}, violationsCount: 0, consent: null, updatedAt: now };
+        rec = { violations: [], counters: {}, violationsCount: 0, consent: null, proctoringPolicy: null, updatedAt: now };
         this.integrityRecords.set(sessionId, rec);
       }
 
       const isDuplicate = rec.violations.some((existing) => {
         if (clientEventId && existing?.clientEventId === clientEventId) return true;
+        if (incidentId && existing?.incidentId === incidentId && existing?.type === event.type) return true;
         if (
+          !incidentId &&
           dedupeWindowMs > 0 &&
           existing?.type === event.type &&
           now - (Number(existing?.timestamp) || 0) < dedupeWindowMs
@@ -387,6 +396,7 @@ export class CentralizedRateLimitAndQueueManager {
           violations: rec.violations,
           counters: rec.counters,
           consent: rec.consent,
+          proctoringPolicy: rec.proctoringPolicy || null,
         };
       }
 
@@ -406,6 +416,7 @@ export class CentralizedRateLimitAndQueueManager {
         violations: rec.violations,
         counters: rec.counters,
         consent: rec.consent,
+        proctoringPolicy: rec.proctoringPolicy || null,
       };
     } finally {
       this.releaseLock();
@@ -419,12 +430,83 @@ export class CentralizedRateLimitAndQueueManager {
       const now = this.now();
       let rec = this.integrityRecords.get(sessionId);
       if (!rec) {
-        rec = { violations: [], counters: {}, violationsCount: 0, consent: null, updatedAt: now };
+        rec = { violations: [], counters: {}, violationsCount: 0, consent: null, proctoringPolicy: null, updatedAt: now };
         this.integrityRecords.set(sessionId, rec);
       }
       rec.consent = consent;
       rec.updatedAt = now;
       return { ok: true, consent: rec.consent };
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  async setProctoringPolicyAtomic({ sessionId, policy }) {
+    if (!sessionId || !policy) return { ok: false };
+    await this.acquireLock();
+    try {
+      const now = this.now();
+      let rec = this.integrityRecords.get(sessionId);
+      if (!rec) {
+        rec = { violations: [], counters: {}, violationsCount: 0, consent: null, proctoringPolicy: null, updatedAt: now };
+        this.integrityRecords.set(sessionId, rec);
+      }
+      rec.proctoringPolicy = policy;
+      rec.updatedAt = now;
+      return { ok: true, proctoringPolicy: rec.proctoringPolicy };
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  async updateIntegrityEventReviewAtomic({ sessionId, eventId, reviewStatus, reviewNote = null, reviewedBy = "admin" }) {
+    if (!sessionId || !eventId || !reviewStatus) return { ok: false, notFound: true };
+    await this.acquireLock();
+    try {
+      const rec = this.integrityRecords.get(sessionId);
+      if (!rec || !Array.isArray(rec.violations)) {
+        return { ok: false, notFound: true };
+      }
+      const target = rec.violations.find((evt) => evt?.id === eventId);
+      if (!target) {
+        return { ok: false, notFound: true };
+      }
+      target.reviewStatus = reviewStatus;
+      target.reviewNote = typeof reviewNote === "string" ? reviewNote.trim().slice(0, 300) : null;
+      target.reviewedAt = new Date(this.now()).toISOString();
+      target.reviewedBy = typeof reviewedBy === "string" ? reviewedBy.slice(0, 64) : "admin";
+      rec.updatedAt = this.now();
+      return {
+        ok: true,
+        event: target,
+        violations: rec.violations,
+        counters: rec.counters,
+        consent: rec.consent,
+        proctoringPolicy: rec.proctoringPolicy || null,
+      };
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  async purgeIntegrityEvidenceAtomic({ sessionId }) {
+    if (!sessionId) return { ok: false };
+    await this.acquireLock();
+    try {
+      const existed = this.integrityRecords.has(sessionId);
+      if (existed) {
+        const prev = this.integrityRecords.get(sessionId);
+        this.integrityRecords.set(sessionId, {
+          violations: [],
+          counters: {},
+          violationsCount: 0,
+          consent: prev?.consent || null,
+          proctoringPolicy: prev?.proctoringPolicy || null,
+          purgedAt: new Date(this.now()).toISOString(),
+          updatedAt: this.now(),
+        });
+      }
+      return { ok: true, purged: existed };
     } finally {
       this.releaseLock();
     }
@@ -439,6 +521,8 @@ export class CentralizedRateLimitAndQueueManager {
       counters: rec.counters,
       violationsCount: rec.violationsCount,
       consent: rec.consent,
+      proctoringPolicy: rec.proctoringPolicy || null,
+      purgedAt: rec.purgedAt || null,
       updatedAt: rec.updatedAt,
     };
   }
@@ -2095,8 +2179,14 @@ export class CentralizedRateLimitAndQueueManager {
   async getQueueStatus(sessionId) {
     await this.acquireLock();
     try {
-      this.reapStaleSessions();
+      const reapRes = this.reapStaleSessions();
+      let mutated = Boolean(
+        (reapRes?.reapedSlots?.length || 0) > 0 ||
+          (reapRes?.autoAdmitted?.length || 0) > 0 ||
+          (reapRes?.reapedQueueCount || 0) > 0
+      );
       const now = this.now();
+      const ACTIVITY_PERSIST_INTERVAL_MS = 15000;
 
       if (this.admittedCandidates.has(sessionId)) {
         const adm = this.admittedCandidates.get(sessionId);
@@ -2104,7 +2194,10 @@ export class CentralizedRateLimitAndQueueManager {
         const slotMap = admEngine === ENGINE_TYPES.MULTI_PROVIDER ? this.multiProviderSlots : this.activeSlots;
         const slotData = slotMap.get(adm.slotId);
         if (slotData && slotData.sessionId === sessionId) {
+          const prevSeen = slotData.lastActivityAt || 0;
           slotData.lastActivityAt = now;
+          if (now - prevSeen >= ACTIVITY_PERSIST_INTERVAL_MS) mutated = true;
+          this._lastQueueStatusMutated = mutated;
           return {
             status: "ADMITTED",
             engine: admEngine,
@@ -2117,11 +2210,15 @@ export class CentralizedRateLimitAndQueueManager {
         }
         // Stale admission entry whose slot was already reaped/released
         this.admittedCandidates.delete(sessionId);
+        mutated = true;
       }
 
       for (const [slotId, sessionData] of this.activeSlots.entries()) {
         if (sessionData && sessionData.sessionId === sessionId) {
+          const prevSeen = sessionData.lastActivityAt || 0;
           sessionData.lastActivityAt = now;
+          if (now - prevSeen >= ACTIVITY_PERSIST_INTERVAL_MS) mutated = true;
+          this._lastQueueStatusMutated = mutated;
           return {
             status: "ADMITTED",
             engine: ENGINE_TYPES.GROQ_LEGACY,
@@ -2136,7 +2233,10 @@ export class CentralizedRateLimitAndQueueManager {
 
       for (const [mpSlotId, sessionData] of this.multiProviderSlots.entries()) {
         if (sessionData && sessionData.sessionId === sessionId) {
+          const prevSeen = sessionData.lastActivityAt || 0;
           sessionData.lastActivityAt = now;
+          if (now - prevSeen >= ACTIVITY_PERSIST_INTERVAL_MS) mutated = true;
+          this._lastQueueStatusMutated = mutated;
           return {
             status: "ADMITTED",
             engine: ENGINE_TYPES.MULTI_PROVIDER,
@@ -2151,7 +2251,10 @@ export class CentralizedRateLimitAndQueueManager {
 
       const qIdx = this.waitingQueue.findIndex((q) => q.sessionId === sessionId);
       if (qIdx !== -1) {
+        const prevSeen = this.waitingQueue[qIdx].lastActivityAt || 0;
         this.waitingQueue[qIdx].lastActivityAt = now;
+        if (now - prevSeen >= ACTIVITY_PERSIST_INTERVAL_MS) mutated = true;
+        this._lastQueueStatusMutated = mutated;
         const position = qIdx + 1;
         return {
           status: "QUEUED",
@@ -2165,6 +2268,7 @@ export class CentralizedRateLimitAndQueueManager {
         };
       }
 
+      this._lastQueueStatusMutated = mutated;
       return {
         status: "NOT_FOUND",
         message: "No active slot or queue entry for this session.",
@@ -2825,7 +2929,12 @@ export class CentralizedRateLimitAndQueueManager {
   }
 
   getSystemMetrics() {
-    this.reapStaleSessions();
+    const reapRes = this.reapStaleSessions();
+    this._lastMetricsMutated = Boolean(
+      (reapRes?.reapedSlots?.length || 0) > 0 ||
+        (reapRes?.autoAdmitted?.length || 0) > 0 ||
+        (reapRes?.reapedQueueCount || 0) > 0
+    );
     const now = this.now();
 
     const activeInterviews = [];
@@ -3043,6 +3152,9 @@ export function getCoordinatorClient(env = null) {
       releaseClientInstance: (payload) => callDO("releaseClientInstance", payload),
       recordIntegrityEventAtomic: (payload) => callDO("recordIntegrityEventAtomic", payload),
       recordIntegrityConsentAtomic: (payload) => callDO("recordIntegrityConsentAtomic", payload),
+      setProctoringPolicyAtomic: (payload) => callDO("setProctoringPolicyAtomic", payload),
+      updateIntegrityEventReviewAtomic: (payload) => callDO("updateIntegrityEventReviewAtomic", payload),
+      purgeIntegrityEvidenceAtomic: (payload) => callDO("purgeIntegrityEvidenceAtomic", payload),
       getIntegrityStateAtomic: (sessionId) => callDO("getIntegrityStateAtomic", { sessionId }),
       getSystemMetrics: () => callDO("getSystemMetrics", {}),
       reapStaleSessions: () => callDO("reapStaleSessions", {}),
@@ -3089,6 +3201,9 @@ export function getCoordinatorClient(env = null) {
     releaseClientInstance: (payload) => rateLimitManager.releaseClientInstance(payload),
     recordIntegrityEventAtomic: (payload) => rateLimitManager.recordIntegrityEventAtomic(payload),
     recordIntegrityConsentAtomic: (payload) => rateLimitManager.recordIntegrityConsentAtomic(payload),
+    setProctoringPolicyAtomic: (payload) => rateLimitManager.setProctoringPolicyAtomic(payload),
+    updateIntegrityEventReviewAtomic: (payload) => rateLimitManager.updateIntegrityEventReviewAtomic(payload),
+    purgeIntegrityEvidenceAtomic: (payload) => rateLimitManager.purgeIntegrityEvidenceAtomic(payload),
     getIntegrityStateAtomic: (sessionId) => Promise.resolve(rateLimitManager.getIntegrityStateAtomic(sessionId)),
     getSystemMetrics: () => Promise.resolve(rateLimitManager.getSystemMetrics()),
     reapStaleSessions: () => Promise.resolve(rateLimitManager.reapStaleSessions()),
