@@ -494,9 +494,9 @@ export default function Learning() {
                   key={card.id}
                   data-course-id={card.id}
                   onClickCapture={() => saveCoursePageScroll(window.scrollY)}
-                  className="flex h-full flex-col justify-between rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-2xs ps-card-interactive hover:border-[#D4D4D8]"
+                  className="flex h-full min-w-0 overflow-hidden flex-col justify-between rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-2xs ps-card-interactive hover:border-[#D4D4D8]"
                 >
-                  <div className="space-y-4">
+                  <div className="min-w-0 space-y-4">
                     {/* Top Row: Icon + Level + Module Count (consistent slot on ALL 14 cards) */}
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#c2410c]">
@@ -552,10 +552,11 @@ export default function Learning() {
                     {lastModName && lastModRoute && (
                       <Link
                         to={lastModRoute}
-                        className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#555555] hover:text-[#c2410c]"
+                        title={`Resume: ${lastModName}`}
+                        className="flex w-full max-w-full min-w-0 items-center gap-1.5 text-[13px] font-semibold text-[#555555] hover:text-[#c2410c]"
                       >
-                        <span className="truncate">Resume: {lastModName}</span>
-                        <ArrowRight size={13} aria-hidden="true" />
+                        <span className="min-w-0 truncate">Resume: {lastModName}</span>
+                        <ArrowRight size={13} className="shrink-0" aria-hidden="true" />
                       </Link>
                     )}
                   </div>
