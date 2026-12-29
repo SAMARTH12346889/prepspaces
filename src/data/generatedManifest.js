@@ -15,7 +15,7 @@ export const GENERATED_MANIFEST = {
     "conceptCount": 82,
     "guideCount": 8,
     "indexablePageCount": 547,
-    "prerenderedPageCount": 551
+    "prerenderedPageCount": 552
   },
   "tracks": [
     {
@@ -806,6 +806,7 @@ export const GENERATED_MANIFEST = {
     "/ai-interview/companies/google/system-design-scalability"
   ],
   "noindexPaths": [
+    "/pricing",
     "/interview",
     "/dashboard",
     "/login",

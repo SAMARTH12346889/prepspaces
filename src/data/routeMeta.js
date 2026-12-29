@@ -66,6 +66,12 @@ export const routeMeta = {
     description: "Prepare for software engineering loops across distributed systems, reliability, security, and AI design with practical mock interview drills.",
     canonical: `${BASE_URL}/guides/software-engineering-interview-guide`,
   },
+  "/pricing": {
+    title: "Pricing — Basic & Premium Plans | PrepSpaces",
+    description: "Compare PrepSpaces Basic (Free) and Premium plans for AI mock interviews, experience levels, detailed reports, and the Answer Improvement Studio.",
+    canonical: `${BASE_URL}/pricing`,
+    robots: "noindex, follow",
+  },
   "/interview": {
     title: "AI Technical Interview Studio | PrepSpaces",
     description: "Interactive voice-based AI mock interview studio and rubric evaluation workspace from PrepSpaces.",
