@@ -25,6 +25,19 @@ export default function Login() {
   const [submitting, setSubmitting] = useState(false);
   const [gsiTimedOut, setGsiTimedOut] = useState(false);
   const googleBtnContainerRef = useRef(null);
+  const hasNavigatedRef = useRef(false);
+
+  const redirectOnce = React.useCallback(
+    (authData = null) => {
+      if (hasNavigatedRef.current) return;
+      hasNavigatedRef.current = true;
+      navigate(
+        resolvePostAuthDestination(location, { isNewUser: Boolean(authData?.isNewUser) }),
+        { replace: true }
+      );
+    },
+    [navigate, location]
+  );
 
   useEffect(() => {
     if (location.state?.from) {
@@ -34,9 +47,9 @@ export default function Login() {
 
   useEffect(() => {
     if (isAuthenticated) {
-      navigate(resolvePostAuthDestination(location), { replace: true });
+      redirectOnce();
     }
-  }, [isAuthenticated, navigate, location]);
+  }, [isAuthenticated, redirectOnce]);
 
   // Lazy-load Google Identity Services only on auth pages, with 5s timeout fallback
   useEffect(() => {
@@ -51,18 +64,13 @@ export default function Login() {
       const containerWidth = googleBtnContainerRef.current.clientWidth || 340;
       renderGoogleButton(googleBtnContainerRef.current, {
         width: Math.min(340, Math.max(220, containerWidth)),
-        onSuccess: (authData) => {
-          navigate(
-            resolvePostAuthDestination(location, { isNewUser: Boolean(authData?.isNewUser) }),
-            { replace: true }
-          );
-        },
+        onSuccess: (authData) => redirectOnce(authData),
         onError: (err) => {
           setError(err.message || "Google sign in failed. Please try again.");
         },
       });
     }
-  }, [gsiLoaded, renderGoogleButton, navigate, location]);
+  }, [gsiLoaded, renderGoogleButton, redirectOnce]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -77,10 +85,7 @@ export default function Login() {
     setSubmitting(true);
     try {
       const authData = await loginWithEmail(email, password);
-      navigate(
-        resolvePostAuthDestination(location, { isNewUser: Boolean(authData?.isNewUser) }),
-        { replace: true }
-      );
+      redirectOnce(authData);
     } catch (err) {
       setError(err.message || "Failed to sign in. Please verify your credentials.");
     } finally {

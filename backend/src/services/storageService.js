@@ -166,9 +166,11 @@ export async function saveUser(user, env) {
   const store = await getStore(env);
   const normEmail = normalizeEmail(user.email);
 
-  // Store user record and email index
-  await store.put(`user:id:${user.id}`, user);
-  await store.put(`user:email:${normEmail}`, { id: user.id });
+  // Store user record and email index in parallel to avoid an extra serial KV write RTT
+  await Promise.all([
+    store.put(`user:id:${user.id}`, user),
+    store.put(`user:email:${normEmail}`, { id: user.id }),
+  ]);
 
   return user;
 }

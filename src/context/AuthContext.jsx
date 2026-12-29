@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef, useMemo } from "react";
 import {
   getStoredToken,
   verifyCurrentSession,
@@ -18,25 +18,48 @@ import { trackEvent } from "../services/analyticsService";
 
 const AuthContext = createContext(null);
 
-/**
- * Runs non-blocking post-auth background sync so login/register redirects are never stuck
- * behind slow progress or guest migration calls. If a pending guest interview exists,
- * wait up to 1200ms so /interview?resumeGuest=1 sees the merged session promptly.
- */
-async function syncPostAuthState(sessionToken) {
-  Promise.allSettled([
-    syncLocalProgressToServer(sessionToken),
-    migrateGuestProgress(sessionToken),
-  ]).catch(() => {});
+// Single-flight guard so overlapping post-auth background syncs never duplicate requests
+let postAuthSyncInFlight = null;
 
-  const pending = getPendingGuestInterview();
-  if (pending?.sessionId) {
-    const mergePromise = mergePendingGuestInterview(sessionToken).catch(() => null);
-    await Promise.race([
-      mergePromise,
-      new Promise((resolve) => setTimeout(resolve, 1200)),
-    ]);
+function hasLocalGuestIds() {
+  if (typeof window === "undefined") return false;
+  try {
+    const gId = localStorage.getItem("prepspaces_guest_session_id");
+    const cUid = localStorage.getItem("prepspaces_candidate_uid");
+    const activeSid = localStorage.getItem("prepwise_interview_session_id");
+    return Boolean(
+      (gId && !String(gId).startsWith("usr_")) ||
+      (cUid && !String(cUid).startsWith("usr_")) ||
+      (activeSid && !String(activeSid).startsWith("local_"))
+    );
+  } catch {
+    return false;
   }
+}
+
+/**
+ * Runs non-blocking post-auth background sync AFTER navigation is already triggered.
+ * Idempotent & retryable: clears in-flight lock on completion/failure so future syncs can retry.
+ * InterviewRoom also merges any unmerged pending guest interview on /interview?resumeGuest=1.
+ */
+function schedulePostAuthSync(sessionToken, { skipGuestMigration = false } = {}) {
+  if (postAuthSyncInFlight) return postAuthSyncInFlight;
+
+  const tasks = [syncLocalProgressToServer(sessionToken)];
+  if (!skipGuestMigration && hasLocalGuestIds()) {
+    tasks.push(migrateGuestProgress(sessionToken));
+  }
+  const pending = getPendingGuestInterview();
+  if (pending?.sessionId && !pending.merged) {
+    tasks.push(mergePendingGuestInterview(sessionToken));
+  }
+
+  postAuthSyncInFlight = Promise.allSettled(tasks)
+    .catch(() => {})
+    .finally(() => {
+      postAuthSyncInFlight = null;
+    });
+  return postAuthSyncInFlight;
 }
 
 export function AuthProvider({ children }) {
@@ -86,11 +109,8 @@ export function AuthProvider({ children }) {
       setToken(initialToken);
       setSessionError(null);
       setLoading(false);
-      // Non-blocking background progress sync after confirmed session
-      Promise.allSettled([
-        syncLocalProgressToServer(initialToken),
-        migrateGuestProgress(initialToken),
-      ]).catch(() => {});
+      // Non-blocking background progress sync after confirmed session (only migrate if guest data exists)
+      schedulePostAuthSync(initialToken, { skipGuestMigration: !hasLocalGuestIds() });
     } else if (result.status === "unauthorized") {
       setUser(null);
       setToken(null);
@@ -173,7 +193,10 @@ export function AuthProvider({ children }) {
         method: "google",
         is_guest: false,
       });
-      await syncPostAuthState(COOKIE_SESSION_MARKER);
+      // Navigate immediately after auth succeeds; run non-critical sync/migration in background
+      schedulePostAuthSync(COOKIE_SESSION_MARKER, {
+        skipGuestMigration: Boolean(data.migration || data.migrationScheduled),
+      });
       return data;
     } finally {
       authInFlightRef.current = false;
@@ -199,7 +222,9 @@ export function AuthProvider({ children }) {
         method: "email",
         is_guest: false,
       });
-      await syncPostAuthState(COOKIE_SESSION_MARKER);
+      schedulePostAuthSync(COOKIE_SESSION_MARKER, {
+        skipGuestMigration: Boolean(data.migration || data.migrationScheduled),
+      });
       return data;
     } finally {
       authInFlightRef.current = false;
@@ -221,7 +246,9 @@ export function AuthProvider({ children }) {
         method: "email",
         is_guest: false,
       });
-      await syncPostAuthState(COOKIE_SESSION_MARKER);
+      schedulePostAuthSync(COOKIE_SESSION_MARKER, {
+        skipGuestMigration: Boolean(data.migration || data.migrationScheduled),
+      });
       return data;
     } finally {
       authInFlightRef.current = false;
@@ -337,23 +364,41 @@ export function AuthProvider({ children }) {
     [gsiLoaded, ensureGsiLoaded, handleGoogleCredentialResponse]
   );
 
-  const value = {
-    user,
-    token,
-    isAuthenticated: Boolean(user && token),
-    loading,
-    sessionError,
-    retrySessionVerification: verifySession,
-    gsiLoaded,
-    gsiError,
-    ensureGsiLoaded,
-    loginWithGoogle,
-    loginWithEmail,
-    registerWithEmail,
-    logout,
-    renderGoogleButton,
-    handleGoogleCredentialResponse,
-  };
+  const value = useMemo(
+    () => ({
+      user,
+      token,
+      isAuthenticated: Boolean(user && token),
+      loading,
+      sessionError,
+      retrySessionVerification: verifySession,
+      gsiLoaded,
+      gsiError,
+      ensureGsiLoaded,
+      loginWithGoogle,
+      loginWithEmail,
+      registerWithEmail,
+      logout,
+      renderGoogleButton,
+      handleGoogleCredentialResponse,
+    }),
+    [
+      user,
+      token,
+      loading,
+      sessionError,
+      verifySession,
+      gsiLoaded,
+      gsiError,
+      ensureGsiLoaded,
+      loginWithGoogle,
+      loginWithEmail,
+      registerWithEmail,
+      logout,
+      renderGoogleButton,
+      handleGoogleCredentialResponse,
+    ]
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

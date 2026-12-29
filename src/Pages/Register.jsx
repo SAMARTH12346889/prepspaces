@@ -27,6 +27,21 @@ export default function Register() {
   const [submitting, setSubmitting] = useState(false);
   const [gsiTimedOut, setGsiTimedOut] = useState(false);
   const googleBtnContainerRef = useRef(null);
+  const hasNavigatedRef = useRef(false);
+
+  const redirectOnce = React.useCallback(
+    (authData = null, defaultIsNew = false) => {
+      if (hasNavigatedRef.current) return;
+      hasNavigatedRef.current = true;
+      navigate(
+        resolvePostAuthDestination(location, {
+          isNewUser: Boolean(authData?.isNewUser ?? defaultIsNew),
+        }),
+        { replace: true }
+      );
+    },
+    [navigate, location]
+  );
 
   useEffect(() => {
     if (location.state?.from) {
@@ -36,9 +51,9 @@ export default function Register() {
 
   useEffect(() => {
     if (isAuthenticated) {
-      navigate(resolvePostAuthDestination(location), { replace: true });
+      redirectOnce();
     }
-  }, [isAuthenticated, navigate, location]);
+  }, [isAuthenticated, redirectOnce]);
 
   // Lazy-load Google Identity Services only on auth pages, with 5s timeout fallback
   useEffect(() => {
@@ -53,18 +68,13 @@ export default function Register() {
       renderGoogleButton(googleBtnContainerRef.current, {
         width: 340,
         emailConsent,
-        onSuccess: (authData) => {
-          navigate(
-            resolvePostAuthDestination(location, { isNewUser: Boolean(authData?.isNewUser) }),
-            { replace: true }
-          );
-        },
+        onSuccess: (authData) => redirectOnce(authData),
         onError: (err) => {
           setError(err.message || "Google sign in failed. Please try again.");
         },
       });
     }
-  }, [gsiLoaded, renderGoogleButton, navigate, location, emailConsent]);
+  }, [gsiLoaded, renderGoogleButton, redirectOnce, emailConsent]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -84,10 +94,7 @@ export default function Register() {
     setSubmitting(true);
     try {
       const authData = await registerWithEmail(name, email, password, { emailConsent });
-      navigate(
-        resolvePostAuthDestination(location, { isNewUser: Boolean(authData?.isNewUser ?? true) }),
-        { replace: true }
-      );
+      redirectOnce(authData, true);
     } catch (err) {
       setError(err.message || "Registration failed. Please try again.");
     } finally {

@@ -56,9 +56,167 @@ async function runPostAuthGuestMigration(c, body, userId) {
 
 const GOOGLE_CLIENT_ID_FALLBACK =
   "929583128715-vha62ek3tmooka7n67dhff3r77na4e0l.apps.googleusercontent.com";
+const GOOGLE_JWKS_URL = "https://www.googleapis.com/oauth2/v3/certs";
+const GOOGLE_VERIFY_TIMEOUT_MS = 4500;
+const GOOGLE_JWKS_MAX_CACHE_MS = 6 * 60 * 60 * 1000;
 const PBKDF2_ITERATIONS = 100000;
 const MIN_PASSWORD_LEN = 8;
 const MAX_PASSWORD_LEN = 128;
+
+// Bounded in-isolate cache for Google's public RS256 JWK signing keys
+let googleJwksCache = { keysByKid: new Map(), expiresAt: 0 };
+let googleJwksInFlight = null;
+
+function base64UrlToBytes(b64u) {
+  const padded = String(b64u || "").replace(/-/g, "+").replace(/_/g, "/");
+  const padLen = (4 - (padded.length % 4)) % 4;
+  const bin = atob(padded + "=".repeat(padLen));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function decodeJwtPart(b64u) {
+  return JSON.parse(new TextDecoder().decode(base64UrlToBytes(b64u)));
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = GOOGLE_VERIFY_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function getGooglePublicKeys(forceRefresh = false) {
+  const now = Date.now();
+  if (!forceRefresh && googleJwksCache.expiresAt > now && googleJwksCache.keysByKid.size > 0) {
+    return googleJwksCache.keysByKid;
+  }
+  if (googleJwksInFlight) return googleJwksInFlight;
+
+  googleJwksInFlight = (async () => {
+    try {
+      const res = await fetchWithTimeout(GOOGLE_JWKS_URL, { method: "GET" }, GOOGLE_VERIFY_TIMEOUT_MS);
+      if (!res.ok) return null;
+      const data = await res.json();
+      const keys = Array.isArray(data?.keys) ? data.keys : [];
+      const map = new Map();
+      for (const jwk of keys) {
+        if (jwk?.kty === "RSA" && jwk?.kid && jwk?.n && jwk?.e) {
+          const cryptoKey = await crypto.subtle.importKey(
+            "jwk",
+            jwk,
+            { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+            false,
+            ["verify"]
+          );
+          map.set(jwk.kid, cryptoKey);
+        }
+      }
+      if (map.size === 0) return null;
+      const cc = res.headers.get("cache-control") || "";
+      const maxAgeMatch = cc.match(/max-age=(\d+)/i);
+      const ttlMs = maxAgeMatch
+        ? Math.min(GOOGLE_JWKS_MAX_CACHE_MS, Math.max(60_000, Number(maxAgeMatch[1]) * 1000))
+        : 3_600_000;
+      googleJwksCache = { keysByKid: map, expiresAt: Date.now() + ttlMs };
+      return map;
+    } catch {
+      return null;
+    } finally {
+      googleJwksInFlight = null;
+    }
+  })();
+
+  return googleJwksInFlight;
+}
+
+/**
+ * Verifies a Google ID token locally via cached Google RS256 JWKS keys (Web Crypto, <2ms warm),
+ * falling back cleanly to Google's tokeninfo endpoint with a strict timeout for compatibility.
+ */
+async function verifyGoogleIdToken(credential) {
+  const parts = credential.split(".");
+  if (parts.length === 3) {
+    try {
+      const header = decodeJwtPart(parts[0]);
+      if (header?.alg === "RS256" && header?.kid) {
+        let keys = await getGooglePublicKeys(false);
+        let key = keys?.get(header.kid);
+        if (!key) {
+          keys = await getGooglePublicKeys(true);
+          key = keys?.get(header.kid);
+        }
+        if (key) {
+          const signedData = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
+          const sigBytes = base64UrlToBytes(parts[2]);
+          const validSig = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, sigBytes, signedData);
+          if (!validSig) {
+            return { ok: false, status: 401, message: "Invalid Google ID token signature." };
+          }
+          const payload = decodeJwtPart(parts[1]);
+          const nowSec = Math.floor(Date.now() / 1000);
+          if (typeof payload.exp !== "number" || payload.exp <= nowSec - 30) {
+            return { ok: false, status: 401, message: "Google ID token has expired." };
+          }
+          if (typeof payload.nbf === "number" && payload.nbf > nowSec + 60) {
+            return { ok: false, status: 401, message: "Google ID token is not yet valid." };
+          }
+          return { ok: true, payload, method: "jwks" };
+        }
+      }
+    } catch {
+      // Fall through to tokeninfo fallback for malformed/non-standard JWTs
+    }
+  }
+
+  let googleRes;
+  try {
+    googleRes = await fetchWithTimeout(
+      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`,
+      { method: "GET" },
+      GOOGLE_VERIFY_TIMEOUT_MS
+    );
+  } catch (err) {
+    if (err?.name === "AbortError") {
+      return { ok: false, status: 504, message: "Google verification timed out. Please try again." };
+    }
+    return { ok: false, status: 502, message: "Unable to reach Google verification service." };
+  }
+
+  if (!googleRes.ok) {
+    const errDetail = await googleRes.text().catch(() => "");
+    console.error("[Google Auth] Token verification failed:", googleRes.status, errDetail);
+    return { ok: false, status: 401, message: "Invalid or expired Google credential." };
+  }
+
+  return { ok: true, payload: await googleRes.json(), method: "tokeninfo" };
+}
+
+function getSafeWaitUntil(c) {
+  try {
+    const ctx = c.executionCtx;
+    return typeof ctx?.waitUntil === "function" ? (p) => ctx.waitUntil(p) : null;
+  } catch {
+    return null;
+  }
+}
+
+function dispatchPostAuthMigration(c, body, userId) {
+  const waitUntil = getSafeWaitUntil(c);
+  if (waitUntil) {
+    const p = runPostAuthGuestMigration(c, body, userId).catch((err) => {
+      console.warn("[Auth] Background guest migration notice:", err?.message || err);
+      return null;
+    });
+    waitUntil(p);
+    return { scheduled: true, promise: null };
+  }
+  return { scheduled: false, promise: runPostAuthGuestMigration(c, body, userId) };
+}
 
 function bytesToHex(bytes) {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
@@ -183,21 +341,16 @@ authRouter.post("/google", async (c) => {
 
     const expectedClientId = c.env.GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID_FALLBACK;
 
-    // Verify token with Google's public tokeninfo service
-    const googleRes = await fetch(
-      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
-    );
-
-    if (!googleRes.ok) {
-      const errDetail = await googleRes.text().catch(() => "");
-      console.error("[Google Auth] Token verification failed:", googleRes.status, errDetail);
+    // Verify Google ID token via cached RS256 JWKS (Web Crypto) with timed tokeninfo fallback
+    const verification = await verifyGoogleIdToken(credential);
+    if (!verification.ok) {
       return c.json(
-        { error: "Unauthorized", message: "Invalid or expired Google credential." },
-        401
+        { error: verification.status === 401 ? "Unauthorized" : "Bad Gateway", message: verification.message },
+        verification.status
       );
     }
 
-    const payload = await googleRes.json();
+    const payload = verification.payload;
 
     // Verify audience, issuer, and verified email status (F-06)
     if (payload.aud !== expectedClientId) {
@@ -263,7 +416,6 @@ authRouter.post("/google", async (c) => {
         user.emailConsentAt = new Date().toISOString();
       }
       user.lastLoginAt = new Date().toISOString();
-      await saveUser(user, c.env);
     } else {
       isNewUser = true;
       // Create new user account
@@ -280,28 +432,34 @@ authRouter.post("/google", async (c) => {
         createdAt: new Date().toISOString(),
         lastLoginAt: new Date().toISOString(),
       };
-      await saveUser(user, c.env);
     }
+
+    // Create session token and persist user + session concurrently
+    const token = generateToken();
+    await Promise.all([
+      saveUser(user, c.env),
+      saveSession(
+        token,
+        {
+          userId: user.id,
+          email: user.email,
+          name: user.name,
+          createdAt: new Date().toISOString(),
+        },
+        c.env
+      ),
+    ]);
+
     if (user.emailConsent) {
-      scheduleConsentedReengagement({ user, env: c.env }).catch((e) =>
+      const reengPromise = scheduleConsentedReengagement({ user, env: c.env }).catch((e) =>
         console.warn("[Auth Google] Reengagement notice:", e?.message || e)
       );
+      const waitUntil = getSafeWaitUntil(c);
+      if (waitUntil) waitUntil(reengPromise);
     }
 
-    // Create session token
-    const token = generateToken();
-    await saveSession(
-      token,
-      {
-        userId: user.id,
-        email: user.email,
-        name: user.name,
-        createdAt: new Date().toISOString(),
-      },
-      c.env
-    );
-
-    const migration = await runPostAuthGuestMigration(c, body, user.id);
+    const migDispatch = dispatchPostAuthMigration(c, body, user.id);
+    const migration = migDispatch.promise ? await migDispatch.promise : null;
 
     // Sanitized user object (no internal secrets)
     const sanitizedUser = {
@@ -329,6 +487,7 @@ authRouter.post("/google", async (c) => {
       token,
       user: sanitizedUser,
       ...(migration ? { migration } : {}),
+      ...(migDispatch.scheduled ? { migrationScheduled: true } : {}),
     });
   } catch (error) {
     console.error("[Auth Google] Exception:", error);
@@ -407,26 +566,30 @@ authRouter.post("/register", async (c) => {
       lastLoginAt: new Date().toISOString(),
     };
 
-    await saveUser(user, c.env);
+    const token = generateToken();
+    await Promise.all([
+      saveUser(user, c.env),
+      saveSession(
+        token,
+        {
+          userId: user.id,
+          email: user.email,
+          name: user.name,
+          createdAt: new Date().toISOString(),
+        },
+        c.env
+      ),
+    ]);
     if (user.emailConsent) {
-      scheduleConsentedReengagement({ user, env: c.env }).catch((e) =>
+      const reengPromise = scheduleConsentedReengagement({ user, env: c.env }).catch((e) =>
         console.warn("[Auth Register] Reengagement notice:", e?.message || e)
       );
+      const waitUntil = getSafeWaitUntil(c);
+      if (waitUntil) waitUntil(reengPromise);
     }
 
-    const token = generateToken();
-    await saveSession(
-      token,
-      {
-        userId: user.id,
-        email: user.email,
-        name: user.name,
-        createdAt: new Date().toISOString(),
-      },
-      c.env
-    );
-
-    const migration = await runPostAuthGuestMigration(c, body, user.id);
+    const migDispatch = dispatchPostAuthMigration(c, body, user.id);
+    const migration = migDispatch.promise ? await migDispatch.promise : null;
 
     const sanitizedUser = {
       id: user.id,
@@ -453,6 +616,7 @@ authRouter.post("/register", async (c) => {
       token,
       user: sanitizedUser,
       ...(migration ? { migration } : {}),
+      ...(migDispatch.scheduled ? { migrationScheduled: true } : {}),
     });
   } catch (error) {
     console.error("[Auth Register] Exception:", error);
@@ -532,21 +696,23 @@ authRouter.post("/login", async (c) => {
     }
 
     user.lastLoginAt = new Date().toISOString();
-    await saveUser(user, c.env);
-
     const token = generateToken();
-    await saveSession(
-      token,
-      {
-        userId: user.id,
-        email: user.email,
-        name: user.name,
-        createdAt: new Date().toISOString(),
-      },
-      c.env
-    );
+    await Promise.all([
+      saveUser(user, c.env),
+      saveSession(
+        token,
+        {
+          userId: user.id,
+          email: user.email,
+          name: user.name,
+          createdAt: new Date().toISOString(),
+        },
+        c.env
+      ),
+    ]);
 
-    const migration = await runPostAuthGuestMigration(c, body, user.id);
+    const migDispatch = dispatchPostAuthMigration(c, body, user.id);
+    const migration = migDispatch.promise ? await migDispatch.promise : null;
 
     const sanitizedUser = {
       id: user.id,
@@ -573,6 +739,7 @@ authRouter.post("/login", async (c) => {
       token,
       user: sanitizedUser,
       ...(migration ? { migration } : {}),
+      ...(migDispatch.scheduled ? { migrationScheduled: true } : {}),
     });
   } catch (error) {
     console.error("[Auth Login] Exception:", error);
