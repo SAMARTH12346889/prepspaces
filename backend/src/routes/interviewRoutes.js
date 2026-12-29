@@ -96,8 +96,39 @@ import { getCoursesCatalog, getCourseMetadata, getCourseModules } from "../servi
 import { getExpandedBankStats } from "../data/expandedInterviewBank.js";
 import { getCoordinatorClient } from "../services/rateLimitAndKeyManager.js";
 import { getInterviewSeoManifest, getInterviewSeoPage } from "../seo/seoContentBuilder.js";
+import { normalizeExperienceLevel } from "../config/interviewTaxonomy.js";
+import {
+  getUserEntitlements,
+  checkExperienceLevelAccess,
+  reserveInterviewStart,
+  confirmInterviewStartConsumed,
+  releaseInterviewStartReservation,
+  applyReportEntitlements,
+  sanitizeEvaluationForBasic,
+  sanitizeSessionForEntitlements,
+  SubscriptionStorageError,
+} from "../services/entitlementService.js";
 
 export const interviewRouter = new Hono();
+
+function isSubscriptionStorageError(err) {
+  return (
+    err instanceof SubscriptionStorageError ||
+    err?.code === "SUBSCRIPTION_STORAGE_UNAVAILABLE" ||
+    err?.name === "SubscriptionStorageError"
+  );
+}
+
+function subscriptionStorageUnavailableResponse(c) {
+  return c.json(
+    {
+      error: "Service Unavailable",
+      code: "SUBSCRIPTION_STORAGE_UNAVAILABLE",
+      message: "Subscription service is temporarily unavailable. Please try again shortly.",
+    },
+    503
+  );
+}
 
 /**
  * Resolves user from Authorization Bearer / HttpOnly cookie or server-issued guest credentials
@@ -413,6 +444,57 @@ interviewRouter.post("/merge-guest", async (c) => {
       "";
     const guestTokenHash = rawGuestToken.startsWith("gst_") ? await hashIdentifier(rawGuestToken) : null;
 
+    // Inspect target session before merging to enforce subscription level/quota rules
+    // (prevents bypassing Basic plan level restrictions by starting as guest and merging).
+    const preMergeSession = await getSession(sessionId, c.env);
+    if (!preMergeSession) {
+      return c.json({ error: "Not Found", message: "Guest interview session not found." }, 404);
+    }
+    const preMergeIsCompleted = preMergeSession.status === "COMPLETED";
+    if (!preMergeIsCompleted) {
+      const targetLevel = normalizeExperienceLevel(preMergeSession.experienceLevel || preMergeSession.level || "beginner");
+      const levelCheck = await checkExperienceLevelAccess({
+        userId: userContext.userId,
+        experienceLevel: targetLevel,
+        env: c.env,
+      });
+      if (!levelCheck.allowed) {
+        return c.json(
+          {
+            success: false,
+            error: levelCheck.code,
+            code: levelCheck.code,
+            requiredPlan: levelCheck.requiredPlan,
+            upgradeRequired: true,
+            experienceLevel: levelCheck.experienceLevel,
+            message: levelCheck.message,
+          },
+          levelCheck.status
+        );
+      }
+
+      const mergeQuota = await reserveInterviewStart({
+        userId: userContext.userId,
+        sessionId,
+        experienceLevel: targetLevel,
+        env: c.env,
+      });
+      if (!mergeQuota.allowed) {
+        return c.json(
+          {
+            success: false,
+            error: mergeQuota.code,
+            code: mergeQuota.code,
+            requiredPlan: mergeQuota.requiredPlan,
+            upgradeRequired: Boolean(mergeQuota.upgradeRequired),
+            message: mergeQuota.message,
+            entitlements: mergeQuota.entitlements,
+          },
+          mergeQuota.status
+        );
+      }
+    }
+
     const merged = await mergeGuestInterviewSession({
       sessionId,
       guestId,
@@ -425,9 +507,15 @@ interviewRouter.post("/merge-guest", async (c) => {
     });
 
     if (!merged) {
+      if (!preMergeIsCompleted) {
+        await releaseInterviewStartReservation({ sessionId, reason: "merge_not_found", env: c.env }).catch(() => {});
+      }
       return c.json({ error: "Not Found", message: "Guest interview session not found." }, 404);
     }
     if (merged.forbidden) {
+      if (!preMergeIsCompleted) {
+        await releaseInterviewStartReservation({ sessionId, reason: "merge_forbidden", env: c.env }).catch(() => {});
+      }
       return c.json(
         {
           error: merged.expired ? "Unauthorized" : "Forbidden",
@@ -437,6 +525,9 @@ interviewRouter.post("/merge-guest", async (c) => {
         },
         merged.expired ? 401 : 403
       );
+    }
+    if (!preMergeIsCompleted) {
+      await confirmInterviewStartConsumed({ sessionId, env: c.env }).catch(() => {});
     }
 
     // Consume/clear HttpOnly guest credential cookie upon successful merge
@@ -467,9 +558,15 @@ interviewRouter.post("/merge-guest", async (c) => {
       }
     } catch (_) {}
 
+    let mergedSessionPayload = merged.session;
+    if (preMergeIsCompleted && mergedSessionPayload?.report) {
+      const mergeEntitlements = await getUserEntitlements(userContext.userId, c.env, { skipReconcile: true });
+      mergedSessionPayload = sanitizeSessionForEntitlements(mergedSessionPayload, mergeEntitlements);
+    }
+
     return c.json({
       success: true,
-      session: merged.session,
+      session: mergedSessionPayload,
       nextQuestion: merged.nextQuestion,
       slotStatus: slotResult?.status || "ADMITTED",
       engine: slotResult?.engine || merged.session.engine || "groq_legacy",
@@ -477,6 +574,7 @@ interviewRouter.post("/merge-guest", async (c) => {
       assignedKeyIndex: slotResult?.assignedKeyIndex ?? merged.session.assignedKeyIndex ?? null,
     });
   } catch (error) {
+    if (isSubscriptionStorageError(error)) return subscriptionStorageUnavailableResponse(c);
     console.error("[InterviewRoutes] Merge guest error:", error);
     return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }
@@ -546,8 +644,12 @@ async function respondWithPublicMetadataCache(c, cacheKey, computeFn) {
 
   if (edgeCache && cacheReq) {
     const putPromise = edgeCache.put(cacheReq, res.clone()).catch(() => {});
-    if (typeof c.executionCtx?.waitUntil === "function") {
-      c.executionCtx.waitUntil(putPromise);
+    try {
+      if (typeof c.executionCtx?.waitUntil === "function") {
+        c.executionCtx.waitUntil(putPromise);
+      }
+    } catch {
+      // Hono throws when c.executionCtx is accessed in bare app.request() calls without ExecutionContext
     }
   }
 
@@ -1105,7 +1207,7 @@ interviewRouter.post("/", async (c) => {
       followUpsEnabled = true,
       maxFollowUpsPerQuestion = 1,
       maxTotalFollowUps = 2,
-      level = "mid",
+      level = null,
       experienceLevel = null,
       difficulty = null,
       interviewRound = null,
@@ -1177,6 +1279,47 @@ interviewRouter.post("/", async (c) => {
     const courseObj = dynamicCourseObj || findExactCourseById(requestedCategory, companyId) || getCourseById(requestedCategory, companyId);
     const resolvedCompanyId = courseObj.companyId || companyId || null;
     const userContext = await resolveInterviewUser(c);
+    const hasExplicitLevel =
+      (experienceLevel !== null && experienceLevel !== undefined && String(experienceLevel).trim() !== "") ||
+      (level !== null && level !== undefined && String(level).trim() !== "");
+    const effectiveRawLevel = hasExplicitLevel ? (experienceLevel || level) : "beginner";
+    const requestedNormalizedLevel = normalizeExperienceLevel(effectiveRawLevel);
+    if (userContext.isGuest && requestedNormalizedLevel !== "beginner") {
+      return c.json(
+        {
+          success: false,
+          error: "LEVEL_LOCKED",
+          code: "LEVEL_LOCKED",
+          requiredPlan: "premium",
+          upgradeRequired: true,
+          experienceLevel: requestedNormalizedLevel,
+          message: "Only Beginner preview interviews are available without a Premium subscription. Sign in and upgrade to unlock Intermediate, Advanced, and Expert levels.",
+        },
+        403
+      );
+    }
+    if (!userContext.isGuest && userContext.userId) {
+      const levelCheck = await checkExperienceLevelAccess({
+        userId: userContext.userId,
+        experienceLevel: requestedNormalizedLevel,
+        env: c.env,
+      });
+      if (!levelCheck.allowed) {
+        return c.json(
+          {
+            success: false,
+            error: levelCheck.code,
+            code: levelCheck.code,
+            requiredPlan: levelCheck.requiredPlan,
+            upgradeRequired: true,
+            experienceLevel: levelCheck.experienceLevel,
+            message: levelCheck.message,
+            entitlements: levelCheck.entitlements,
+          },
+          levelCheck.status
+        );
+      }
+    }
     const deviceId = String(c.req.header("x-device-id") || body.deviceId || "").trim().slice(0, 64) || null;
     // Rely strictly on Cloudflare trusted cf-connecting-ip (never fallback to spoofable x-forwarded-for)
     const rawIp = c.req.header("cf-connecting-ip") || "unknown";
@@ -1244,8 +1387,8 @@ interviewRouter.post("/", async (c) => {
       followUpsEnabled,
       maxFollowUpsPerQuestion,
       maxTotalFollowUps,
-      level,
-      experienceLevel,
+      level: requestedNormalizedLevel,
+      experienceLevel: requestedNormalizedLevel,
       difficulty,
       interviewRound,
       maxQuestions,
@@ -1291,6 +1434,7 @@ interviewRouter.post("/", async (c) => {
       201
     );
   } catch (error) {
+    if (isSubscriptionStorageError(error)) return subscriptionStorageUnavailableResponse(c);
     console.error("[InterviewRoutes] Create session error:", error);
     return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }
@@ -1322,15 +1466,22 @@ interviewRouter.get("/:id", async (c) => {
       if (persistedReport) session.report = persistedReport;
     }
 
-    const currentIdx = session.currentQuestionIndex || 0;
-    const currentQ = session.activeFollowUp || session.questions[currentIdx] || null;
+    let responseSession = session;
+    if (!requester.isGuest && requester.userId && (session.report || (Array.isArray(session.answers) && session.answers.length > 0))) {
+      const entitlements = await getUserEntitlements(requester.userId, c.env, { skipReconcile: true });
+      responseSession = sanitizeSessionForEntitlements(session, entitlements);
+    }
+
+    const currentIdx = responseSession.currentQuestionIndex || 0;
+    const currentQ = responseSession.activeFollowUp || responseSession.questions[currentIdx] || null;
 
     return c.json({
       success: true,
-      session: sanitizeSessionForClient(session),
+      session: sanitizeSessionForClient(responseSession),
       currentQuestion: currentQ,
     });
   } catch (error) {
+    if (isSubscriptionStorageError(error)) return subscriptionStorageUnavailableResponse(c);
     console.error(`[InterviewRoutes] Get session '${sessionId}' error:`, error);
     return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }
@@ -1412,6 +1563,46 @@ interviewRouter.post("/:id/start", async (c) => {
       }).catch(() => {});
     }
 
+    // Enforce subscription level before entering slot queue or deducting any quota
+    if (session.status !== "ACTIVE") {
+      const startNormalizedLevel = normalizeExperienceLevel(session.experienceLevel || session.level || "beginner");
+      if (session.ownerType === "authenticated" && session.ownerAuthUserId) {
+        const levelCheck = await checkExperienceLevelAccess({
+          userId: session.ownerAuthUserId,
+          experienceLevel: startNormalizedLevel,
+          env: c.env,
+        });
+        if (!levelCheck.allowed) {
+          return c.json(
+            {
+              success: false,
+              error: levelCheck.code,
+              code: levelCheck.code,
+              requiredPlan: levelCheck.requiredPlan,
+              upgradeRequired: true,
+              experienceLevel: levelCheck.experienceLevel,
+              message: levelCheck.message,
+              entitlements: levelCheck.entitlements,
+            },
+            levelCheck.status
+          );
+        }
+      } else if (startNormalizedLevel !== "beginner") {
+        return c.json(
+          {
+            success: false,
+            error: "LEVEL_LOCKED",
+            code: "LEVEL_LOCKED",
+            requiredPlan: "premium",
+            upgradeRequired: true,
+            experienceLevel: startNormalizedLevel,
+            message: "Only Beginner preview interviews are available without a Premium subscription.",
+          },
+          403
+        );
+      }
+    }
+
     // Request an interview slot through Distributed Coordinator (Durable Object in Cloudflare)
     const coordinator = getCoordinatorClient(c.env);
     const slotResult = await coordinator.requestInterviewSlot({
@@ -1453,13 +1644,62 @@ interviewRouter.post("/:id/start", async (c) => {
     }
 
     // slotResult.status === "ADMITTED"
-    const started = await startSession(sessionId, c.env, {
-      engine: slotResult.engine || "groq_legacy",
-      slotId: slotResult.slotId,
-      assignedKeyIndex: slotResult.assignedKeyIndex ?? null,
-      ticketId: slotResult.ticketId || null,
-      sessionLease: slotResult.sessionLease || null,
-    });
+    // Atomically reserve interview credit ONLY after slot admission (never charges previews/queued/failed starts).
+    const isAuthSession = session.ownerType === "authenticated" && Boolean(session.ownerAuthUserId);
+    let quotaReservation = null;
+    if (isAuthSession) {
+      quotaReservation = await reserveInterviewStart({
+        userId: session.ownerAuthUserId,
+        sessionId,
+        experienceLevel: session.experienceLevel || session.level || "beginner",
+        env: c.env,
+      });
+      if (!quotaReservation.allowed) {
+        await coordinator.releaseInterviewSlot({ sessionId }).catch(() => {});
+        await releaseClientInstance({ sessionId, clientInstanceId, env: c.env }).catch(() => {});
+        return c.json(
+          {
+            success: false,
+            error: quotaReservation.code,
+            code: quotaReservation.code,
+            requiredPlan: quotaReservation.requiredPlan,
+            upgradeRequired: Boolean(quotaReservation.upgradeRequired),
+            message: quotaReservation.message,
+            entitlements: quotaReservation.entitlements,
+          },
+          quotaReservation.status
+        );
+      }
+    }
+
+    let started;
+    try {
+      started = await startSession(sessionId, c.env, {
+        engine: slotResult.engine || "groq_legacy",
+        slotId: slotResult.slotId,
+        assignedKeyIndex: slotResult.assignedKeyIndex ?? null,
+        ticketId: slotResult.ticketId || null,
+        sessionLease: slotResult.sessionLease || null,
+      });
+      if (!started || started.status !== "ACTIVE") {
+        throw new Error("Interview session failed to transition to ACTIVE state.");
+      }
+    } catch (startErr) {
+      if (isAuthSession && quotaReservation && !quotaReservation.alreadyCharged) {
+        await releaseInterviewStartReservation({
+          sessionId,
+          reason: startErr?.message || "start_session_failed",
+          env: c.env,
+        }).catch(() => {});
+      }
+      await coordinator.releaseInterviewSlot({ sessionId }).catch(() => {});
+      throw startErr;
+    }
+
+    if (isAuthSession) {
+      await confirmInterviewStartConsumed({ sessionId, env: c.env }).catch(() => {});
+    }
+
     return c.json({
       success: true,
       status: "ADMITTED",
@@ -1471,8 +1711,10 @@ interviewRouter.post("/:id/start", async (c) => {
       role: slotResult.role,
       session: sanitizeSessionForClient(started),
       currentQuestion: started.questions[started.currentQuestionIndex || 0],
+      ...(quotaReservation?.entitlements ? { entitlements: quotaReservation.entitlements } : {}),
     });
   } catch (error) {
+    if (isSubscriptionStorageError(error)) return subscriptionStorageUnavailableResponse(c);
     console.error(`[InterviewRoutes] Start session '${sessionId}' error:`, error);
     return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }
@@ -1495,14 +1737,77 @@ interviewRouter.get("/:id/queue-status", async (c) => {
 
     if (queueStatus.status === "ADMITTED") {
       let activeSession = session;
+      let queueEntitlements = null;
       if (session.status !== "ACTIVE" || !session.slotId || !session.engine) {
-        activeSession = await startSession(sessionId, c.env, {
-          engine: queueStatus.engine || "groq_legacy",
-          slotId: queueStatus.slotId,
-          assignedKeyIndex: queueStatus.assignedKeyIndex ?? null,
-          ticketId: queueStatus.ticketId || null,
-          sessionLease: queueStatus.sessionLease || null,
-        });
+        const isAuthSession = session.ownerType === "authenticated" && Boolean(session.ownerAuthUserId);
+        const queueNormalizedLevel = normalizeExperienceLevel(session.experienceLevel || session.level || "beginner");
+        let quotaReservation = null;
+        if (!isAuthSession && session.status !== "ACTIVE" && queueNormalizedLevel !== "beginner") {
+          await coordinator.releaseInterviewSlot({ sessionId }).catch(() => {});
+          return c.json(
+            {
+              success: false,
+              status: "DENIED",
+              error: "LEVEL_LOCKED",
+              code: "LEVEL_LOCKED",
+              requiredPlan: "premium",
+              upgradeRequired: true,
+              experienceLevel: queueNormalizedLevel,
+              message: "Only Beginner preview interviews are available without a Premium subscription.",
+            },
+            403
+          );
+        }
+        if (isAuthSession && session.status !== "ACTIVE") {
+          quotaReservation = await reserveInterviewStart({
+            userId: session.ownerAuthUserId,
+            sessionId,
+            experienceLevel: queueNormalizedLevel,
+            env: c.env,
+          });
+          if (!quotaReservation.allowed) {
+            await coordinator.releaseInterviewSlot({ sessionId }).catch(() => {});
+            return c.json(
+              {
+                success: false,
+                status: "DENIED",
+                error: quotaReservation.code,
+                code: quotaReservation.code,
+                requiredPlan: quotaReservation.requiredPlan,
+                upgradeRequired: Boolean(quotaReservation.upgradeRequired),
+                message: quotaReservation.message,
+                entitlements: quotaReservation.entitlements,
+              },
+              quotaReservation.status
+            );
+          }
+          queueEntitlements = quotaReservation.entitlements || null;
+        }
+        try {
+          activeSession = await startSession(sessionId, c.env, {
+            engine: queueStatus.engine || "groq_legacy",
+            slotId: queueStatus.slotId,
+            assignedKeyIndex: queueStatus.assignedKeyIndex ?? null,
+            ticketId: queueStatus.ticketId || null,
+            sessionLease: queueStatus.sessionLease || null,
+          });
+          if (!activeSession || activeSession.status !== "ACTIVE") {
+            throw new Error("Queued interview session failed to transition to ACTIVE state.");
+          }
+          if (isAuthSession) {
+            await confirmInterviewStartConsumed({ sessionId, env: c.env }).catch(() => {});
+          }
+        } catch (startErr) {
+          if (isAuthSession && quotaReservation && !quotaReservation.alreadyCharged) {
+            await releaseInterviewStartReservation({
+              sessionId,
+              reason: startErr?.message || "queue_admit_start_failed",
+              env: c.env,
+            }).catch(() => {});
+          }
+          await coordinator.releaseInterviewSlot({ sessionId }).catch(() => {});
+          throw startErr;
+        }
       }
       return c.json({
         success: true,
@@ -1514,6 +1819,7 @@ interviewRouter.get("/:id/queue-status", async (c) => {
         sessionLease: queueStatus.sessionLease || null,
         session: sanitizeSessionForClient(activeSession),
         currentQuestion: activeSession.questions[activeSession.currentQuestionIndex || 0],
+        ...(queueEntitlements ? { entitlements: queueEntitlements } : {}),
       });
     }
 
@@ -1522,6 +1828,7 @@ interviewRouter.get("/:id/queue-status", async (c) => {
       ...queueStatus,
     });
   } catch (error) {
+    if (isSubscriptionStorageError(error)) return subscriptionStorageUnavailableResponse(c);
     console.error(`[InterviewRoutes] Queue status error for '${sessionId}':`, error);
     return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }
@@ -1745,17 +2052,33 @@ interviewRouter.post("/:id/answers", async (c) => {
       } catch (_) {}
     }
 
+    // Preserve full Guest Q1 preview feedback; enforce Basic redaction strictly for authenticated Basic users.
+    let responseSession = result.session;
+    let responseEvaluation = result.evaluation;
+    let responseReport = result.report || null;
+    if (!requester.isGuest && requester.userId) {
+      const entitlements = await getUserEntitlements(requester.userId, c.env, { skipReconcile: true });
+      responseSession = sanitizeSessionForEntitlements(result.session, entitlements);
+      if (!entitlements.reportPermissions.detailedReport) {
+        responseEvaluation = sanitizeEvaluationForBasic(result.evaluation);
+      }
+      if (responseReport) {
+        responseReport = applyReportEntitlements(responseReport, entitlements);
+      }
+    }
+
     return c.json({
       success: true,
-      session: sanitizeSessionForClient(result.session),
+      session: sanitizeSessionForClient(responseSession),
       nextQuestion: result.nextQuestion,
-      evaluation: result.evaluation,
-      report: result.report || null,
+      evaluation: responseEvaluation,
+      report: responseReport,
       guestAuthRequired: Boolean(result.guestAuthRequired),
       sprintMilestoneReached: Boolean(result.sprintMilestoneReached),
       notificationMessage: result.evaluation?.notificationMessage || null,
     });
   } catch (error) {
+    if (isSubscriptionStorageError(error)) return subscriptionStorageUnavailableResponse(c);
     console.error(`[InterviewRoutes] Submit answer '${sessionId}' error:`, error);
     return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }
@@ -1770,8 +2093,18 @@ interviewRouter.post("/:id/extend", async (c) => {
   const { session: ownedSession, errorResponse } = await loadOwnedSession(c, sessionId, { requireAuth: true });
   if (errorResponse) return errorResponse;
 
-  if (ownedSession.status === "COMPLETED") {
-    return c.json({ error: "Conflict", message: "Completed interview sessions cannot be extended." }, 409);
+  if (ownedSession.status !== "ACTIVE") {
+    return c.json(
+      {
+        error: "Conflict",
+        code: "SESSION_NOT_ACTIVE",
+        message:
+          ownedSession.status === "COMPLETED"
+            ? "Completed interview sessions cannot be extended."
+            : "Interview session must be started and active before it can be extended.",
+      },
+      409
+    );
   }
 
   const body = await c.req.json().catch(() => ({}));
@@ -1855,6 +2188,45 @@ interviewRouter.post("/evaluate", async (c) => {
     }
 
     if (ownedSession) {
+      if (ownedSession.status === "PENDING") {
+        const evalLevel = normalizeExperienceLevel(ownedSession.experienceLevel || ownedSession.level || "beginner");
+        const isGuestEval = requester.isGuest || ownedSession.ownerType === "guest" || !ownedSession.ownerAuthUserId;
+        if (isGuestEval && evalLevel !== "beginner") {
+          return c.json(
+            {
+              success: false,
+              error: "LEVEL_LOCKED",
+              code: "LEVEL_LOCKED",
+              requiredPlan: "premium",
+              upgradeRequired: true,
+              experienceLevel: evalLevel,
+              message: "Only Beginner preview interviews are available without a Premium subscription.",
+            },
+            403
+          );
+        }
+        if (!requester.isGuest && requester.userId) {
+          const levelCheck = await checkExperienceLevelAccess({
+            userId: requester.userId,
+            experienceLevel: evalLevel,
+            env: c.env,
+          });
+          if (!levelCheck.allowed) {
+            return c.json(
+              {
+                success: false,
+                error: levelCheck.code,
+                code: levelCheck.code,
+                requiredPlan: levelCheck.requiredPlan,
+                upgradeRequired: true,
+                experienceLevel: levelCheck.experienceLevel,
+                message: levelCheck.message,
+              },
+              levelCheck.status
+            );
+          }
+        }
+      }
       const targetQuestionId = String(question.id || "");
       const validQuestionIds = new Set(
         [
@@ -1946,6 +2318,7 @@ interviewRouter.post("/evaluate", async (c) => {
       evaluation,
     });
   } catch (error) {
+    if (isSubscriptionStorageError(error)) return subscriptionStorageUnavailableResponse(c);
     console.error("[InterviewRoutes] Evaluate standalone answer error:", error);
     return c.json({ error: "Internal Server Error", message: "Failed to evaluate answer." }, 500);
   }
@@ -1998,16 +2371,27 @@ interviewRouter.post("/:id/end", async (c) => {
       console.warn(`[InterviewRoutes] Failed to release slot for '${sessionId}':`, releaseErr);
     }
 
+    let reportPayload = result.report;
+    let sessionPayload = result.session;
+    if (!requester.isGuest && requester.userId) {
+      const entitlements = await getUserEntitlements(requester.userId, c.env, { skipReconcile: true });
+      if (reportPayload) {
+        reportPayload = applyReportEntitlements(reportPayload, entitlements);
+      }
+      sessionPayload = sanitizeSessionForEntitlements(sessionPayload, entitlements);
+    }
+
     return c.json({
       success: true,
-      session: sanitizeSessionForClient(result.session),
-      report: result.report,
+      session: sanitizeSessionForClient(sessionPayload),
+      report: reportPayload,
       persisted: Boolean(result.persisted),
       ...(result.persistenceError ? { persistenceError: result.persistenceError } : {}),
       idempotentHit: Boolean(result.idempotentHit),
       slotRelease: slotReleaseInfo,
     });
   } catch (error) {
+    if (isSubscriptionStorageError(error)) return subscriptionStorageUnavailableResponse(c);
     console.error(`[InterviewRoutes] End session '${sessionId}' error:`, error);
     return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }
@@ -2031,12 +2415,23 @@ interviewRouter.get("/:id/report", async (c) => {
       return c.json({ error: res.error || "Error", message: res.message }, res.status);
     }
 
+    let reportPayload = res.report;
+    let studioPayload = res.studio;
+    if (!requester.isGuest && requester.userId && reportPayload) {
+      const entitlements = await getUserEntitlements(requester.userId, c.env, { skipReconcile: true });
+      reportPayload = applyReportEntitlements(reportPayload, entitlements);
+      if (!entitlements.reportPermissions.answerImprovementStudio) {
+        studioPayload = { rewrites: {}, retries: {}, locked: true, required_plan: "premium" };
+      }
+    }
+
     return c.json({
       success: true,
-      report: res.report,
-      studio: res.studio,
+      report: reportPayload,
+      studio: studioPayload,
     });
   } catch (error) {
+    if (isSubscriptionStorageError(error)) return subscriptionStorageUnavailableResponse(c);
     console.error(`[InterviewRoutes] Get report '${sessionId}' error:`, error);
     return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }
@@ -2062,14 +2457,21 @@ interviewRouter.post("/:id/report/retry", async (c) => {
       return c.json({ error: res.error || "Error", message: res.message }, res.status);
     }
 
+    let payload = { ...res };
+    if (!requester.isGuest && requester.userId && payload.report) {
+      const entitlements = await getUserEntitlements(requester.userId, c.env, { skipReconcile: true });
+      payload.report = applyReportEntitlements(payload.report, entitlements);
+    }
+
     return c.json(
       {
         success: true,
-        ...res,
+        ...payload,
       },
       res.status
     );
   } catch (error) {
+    if (isSubscriptionStorageError(error)) return subscriptionStorageUnavailableResponse(c);
     console.error(`[InterviewRoutes] Retry report synthesis '${sessionId}' error:`, error);
     return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }
@@ -2093,11 +2495,42 @@ interviewRouter.get("/:id/studio", async (c) => {
       return c.json({ error: res.error || "Error", message: res.message }, res.status);
     }
 
+    if (requester.isGuest) {
+      return c.json(
+        {
+          success: false,
+          error: "FEATURE_LOCKED",
+          code: "FEATURE_LOCKED",
+          requiredPlan: "premium",
+          upgradeRequired: true,
+          message: "Answer Improvement Studio requires PrepSpaces Premium.",
+        },
+        403
+      );
+    }
+    if (requester.userId) {
+      const entitlements = await getUserEntitlements(requester.userId, c.env, { skipReconcile: true });
+      if (!entitlements.reportPermissions.answerImprovementStudio) {
+        return c.json(
+          {
+            success: false,
+            error: "FEATURE_LOCKED",
+            code: "FEATURE_LOCKED",
+            requiredPlan: "premium",
+            upgradeRequired: true,
+            message: "Answer Improvement Studio requires PrepSpaces Premium.",
+          },
+          403
+        );
+      }
+    }
+
     return c.json({
       success: true,
       studio: res.studio,
     });
   } catch (error) {
+    if (isSubscriptionStorageError(error)) return subscriptionStorageUnavailableResponse(c);
     console.error(`[InterviewRoutes] Get studio '${sessionId}' error:`, error);
     return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }
@@ -2117,6 +2550,35 @@ interviewRouter.post("/:id/studio/rewrite", async (c) => {
     }
 
     const requester = await resolveInterviewUser(c);
+    if (requester.isGuest) {
+      return c.json(
+        {
+          success: false,
+          error: "FEATURE_LOCKED",
+          code: "FEATURE_LOCKED",
+          requiredPlan: "premium",
+          upgradeRequired: true,
+          message: "Answer Improvement Studio rewrites require PrepSpaces Premium.",
+        },
+        403
+      );
+    }
+    if (requester.userId) {
+      const entitlements = await getUserEntitlements(requester.userId, c.env, { skipReconcile: true });
+      if (!entitlements.reportPermissions.answerImprovementStudio) {
+        return c.json(
+          {
+            success: false,
+            error: "FEATURE_LOCKED",
+            code: "FEATURE_LOCKED",
+            requiredPlan: "premium",
+            upgradeRequired: true,
+            message: "Answer Improvement Studio rewrites require PrepSpaces Premium.",
+          },
+          403
+        );
+      }
+    }
     const res = await requestStudioRewrite({
       interviewId: sessionId,
       questionId,
@@ -2141,6 +2603,7 @@ interviewRouter.post("/:id/studio/rewrite", async (c) => {
       rewrite: res.rewrite,
     });
   } catch (error) {
+    if (isSubscriptionStorageError(error)) return subscriptionStorageUnavailableResponse(c);
     console.error(`[InterviewRoutes] Studio rewrite '${sessionId}' error:`, error);
     return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }
@@ -2166,6 +2629,35 @@ interviewRouter.post("/:id/studio/retry", async (c) => {
     }
 
     const requester = await resolveInterviewUser(c);
+    if (requester.isGuest) {
+      return c.json(
+        {
+          success: false,
+          error: "FEATURE_LOCKED",
+          code: "FEATURE_LOCKED",
+          requiredPlan: "premium",
+          upgradeRequired: true,
+          message: "Answer Improvement Studio practice attempts require PrepSpaces Premium.",
+        },
+        403
+      );
+    }
+    if (requester.userId) {
+      const entitlements = await getUserEntitlements(requester.userId, c.env, { skipReconcile: true });
+      if (!entitlements.reportPermissions.answerImprovementStudio) {
+        return c.json(
+          {
+            success: false,
+            error: "FEATURE_LOCKED",
+            code: "FEATURE_LOCKED",
+            requiredPlan: "premium",
+            upgradeRequired: true,
+            message: "Answer Improvement Studio practice attempts require PrepSpaces Premium.",
+          },
+          403
+        );
+      }
+    }
     const res = await submitStudioPracticeAttempt({
       interviewId: sessionId,
       questionId,
@@ -2194,6 +2686,7 @@ interviewRouter.post("/:id/studio/retry", async (c) => {
       allAttemptsForQuestion: res.allAttemptsForQuestion,
     });
   } catch (error) {
+    if (isSubscriptionStorageError(error)) return subscriptionStorageUnavailableResponse(c);
     console.error(`[InterviewRoutes] Studio retry '${sessionId}' error:`, error);
     return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }

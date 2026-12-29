@@ -80,6 +80,11 @@ import {
 } from "../services/interviewGuestService";
 import { parseInterviewPrefillParams } from "../utils/interviewParams";
 import { saveAuthReturnTarget } from "../utils/authRedirect";
+import {
+  fetchMyEntitlements,
+  isLevelAllowedForEntitlements,
+  emitSubscriptionUpdated,
+} from "../services/subscriptionService";
 import { trackEvent } from "../services/analyticsService";
 import { PENDING_INTERVIEW_FEEDBACK_KEY, useFeedback } from "../context/FeedbackContext";
 import FeedbackInvitationBanner from "../Componets/FeedbackInvitationBanner";
@@ -795,8 +800,30 @@ function InterviewRoomInner() {
   const [selectedRound, setSelectedRound] = useState(() => prefill.interviewRound || "all");
   const [selectedDifficulty, setSelectedDifficulty] = useState(() => prefill.difficulty || "adaptive");
   const personalizationActiveRef = useRef(false);
-  const [selectedExperience, setSelectedExperience] = useState(() => prefill.experienceLevel || normalizeExperienceLevel(prefill.level || "mid"));
-  const [selectedLevel, setSelectedLevel] = useState(() => prefill.level || toLegacyLevel(prefill.experienceLevel || "mid"));
+  const [selectedExperience, setSelectedExperience] = useState(() => prefill.experienceLevel || normalizeExperienceLevel(prefill.level || "beginner"));
+  const [selectedLevel, setSelectedLevel] = useState(() => prefill.level || toLegacyLevel(prefill.experienceLevel || "beginner"));
+  const [entitlements, setEntitlements] = useState(null);
+  const [subscriptionNotice, setSubscriptionNotice] = useState(null);
+
+  useEffect(() => {
+    if (!auth?.isAuthenticated) {
+      setEntitlements(null);
+      return;
+    }
+    let active = true;
+    fetchMyEntitlements(auth?.token || getStoredToken()).then((ent) => {
+      if (active && ent) {
+        setEntitlements(ent);
+        if (!isLevelAllowedForEntitlements(selectedExperienceRef.current, ent)) {
+          setSelectedExperience("beginner");
+          setSelectedLevel("entry");
+        }
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [auth?.isAuthenticated, auth?.token]);
 
   const activeCompanyForConfig = selectedCourse === "company-specific" ? selectedCompany : null;
   const currentCourse = React.useMemo(
@@ -3233,9 +3260,44 @@ function InterviewRoomInner() {
                   : Boolean(personalizationActiveRef.current),
             }),
           });
+            if (res.status === 403) {
+              if (mySeq !== initSeqRef.current) return;
+              const subData = await res.json().catch(() => ({}));
+              if (subData.code === "LEVEL_LOCKED" || subData.upgradeRequired) {
+                setSubscriptionNotice({
+                  code: subData.code || "LEVEL_LOCKED",
+                  title: "Premium experience level",
+                  message:
+                    subData.message ||
+                    "Intermediate, Advanced, and Expert interviews require PrepSpaces Premium.",
+                });
+                if (subData.entitlements) setEntitlements(subData.entitlements);
+                setSelectedExperience("beginner");
+                setSelectedLevel("entry");
+                setSession(null);
+                setCurrentQuestion(null);
+                setActiveTab("preflight");
+                return;
+              }
+            }
             if (res.status === 429) {
             if (mySeq !== initSeqRef.current) return;
             const quotaData = await res.json().catch(() => ({}));
+            if (quotaData.code === "DAILY_LIMIT_REACHED" || quotaData.code === "MONTHLY_LIMIT_REACHED") {
+              setSubscriptionNotice({
+                code: quotaData.code,
+                title:
+                  quotaData.code === "DAILY_LIMIT_REACHED"
+                    ? "Daily interview limit reached"
+                    : "Monthly interview limit reached",
+                message: quotaData.message || "You have reached your interview allowance.",
+              });
+              if (quotaData.entitlements) setEntitlements(quotaData.entitlements);
+              setSession(null);
+              setCurrentQuestion(null);
+              setActiveTab("preflight");
+              return;
+            }
             setGuestQuotaError(
               quotaData.message ||
                 "Guest free-trial limit reached on this device or network. Sign in with Google for unlimited practice."
@@ -4340,6 +4402,31 @@ function InterviewRoomInner() {
         return;
       }
 
+      if (res.status === 403 && (data.code === "LEVEL_LOCKED" || data.upgradeRequired)) {
+        setSubscriptionNotice({
+          code: data.code || "LEVEL_LOCKED",
+          title: "Premium experience level",
+          message:
+            data.message ||
+            "Intermediate, Advanced, and Expert interviews require PrepSpaces Premium.",
+        });
+        if (data.entitlements) setEntitlements(data.entitlements);
+        return;
+      }
+
+      if (res.status === 429 && (data.code === "DAILY_LIMIT_REACHED" || data.code === "MONTHLY_LIMIT_REACHED")) {
+        setSubscriptionNotice({
+          code: data.code,
+          title:
+            data.code === "DAILY_LIMIT_REACHED"
+              ? "Daily interview limit reached"
+              : "Interview limit reached",
+          message: data.message || "You have reached your interview allowance for this period.",
+        });
+        if (data.entitlements) setEntitlements(data.entitlements);
+        return;
+      }
+
       if (res.status === 429 || data.status === "QUEUE_FULL") {
         setQueueError(
           data.message ||
@@ -4372,8 +4459,46 @@ function InterviewRoomInner() {
               cache: "no-store",
               headers: buildAuthHeaders(),
             });
+            if (pollRes.status === 403 || pollRes.status === 429) {
+              const deniedData = await pollRes.json().catch(() => ({}));
+              if (
+                deniedData.code === "LEVEL_LOCKED" ||
+                deniedData.code === "DAILY_LIMIT_REACHED" ||
+                deniedData.code === "MONTHLY_LIMIT_REACHED"
+              ) {
+                if (queuePollTimerRef.current) {
+                  clearInterval(queuePollTimerRef.current);
+                  queuePollTimerRef.current = null;
+                }
+                setQueueState({
+                  isQueued: false,
+                  position: null,
+                  candidatesAhead: null,
+                  total: null,
+                  waitingStatus: null,
+                  admittedConfirmation: false,
+                  estimatedWaitSeconds: null,
+                  message: null,
+                });
+                setSubscriptionNotice({
+                  code: deniedData.code,
+                  title:
+                    deniedData.code === "LEVEL_LOCKED"
+                      ? "Premium experience level"
+                      : "Interview limit reached",
+                  message: deniedData.message || "Upgrade to Premium to continue.",
+                });
+                if (deniedData.entitlements) setEntitlements(deniedData.entitlements);
+                return;
+              }
+            }
             if (!pollRes.ok) return;
             const pollData = await pollRes.json();
+
+            if (pollData.entitlements) {
+              setEntitlements(pollData.entitlements);
+              emitSubscriptionUpdated();
+            }
 
             if (pollData.status === "ADMITTED") {
               if (queuePollTimerRef.current) {
@@ -4472,6 +4597,10 @@ function InterviewRoomInner() {
       }
 
       if (res.ok && (data.status === "ADMITTED" || data.session)) {
+        if (data.entitlements) {
+          setEntitlements(data.entitlements);
+          emitSubscriptionUpdated();
+        }
         if (!isTextMode) {
           const finalLive = hasLiveMediaStream(streamRef.current);
           if (!finalLive.hasLiveVideo || !finalLive.hasLiveAudio) {
@@ -6062,6 +6191,39 @@ function InterviewRoomInner() {
             </div>
           )}
 
+          {subscriptionNotice && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="rounded-2xl border border-[#FFD4C0] bg-[#FFF4EE] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div className="flex items-start gap-3">
+                <Lock size={19} className="shrink-0 mt-0.5 text-[#C2410C]" aria-hidden="true" />
+                <div className="space-y-1">
+                  <h2 className="text-[16px] font-bold text-[#111111]">
+                    {subscriptionNotice.title || "Upgrade to Premium"}
+                  </h2>
+                  <p className="text-[14px] text-[#555555] leading-[1.5]">
+                    {subscriptionNotice.message}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setSubscriptionNotice(null)}
+                  className="ps-btn ps-btn-ghost ps-btn-sm"
+                >
+                  Dismiss
+                </button>
+                <Link to="/pricing" className="ps-btn ps-btn-primary ps-btn-sm">
+                  <span>View Plans</span>
+                  <ChevronRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Main Setup Form (Clean 4-step primary flow + collapsed Advanced options) */}
             <div className="lg:col-span-7 rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(17,17,17,0.03)]">
@@ -6167,19 +6329,51 @@ function InterviewRoomInner() {
 
                 {/* 2. Experience Level */}
                 <div className="space-y-2.5">
-                  <p className="text-[14px] font-semibold text-[#111111]">
-                    2. Experience level
-                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-[14px] font-semibold text-[#111111]">
+                      2. Experience level
+                    </p>
+                    {entitlements && (
+                      <div className="flex items-center gap-2 text-[12px]">
+                        <span className="rounded-md bg-[#F4F4F5] border border-[#E5E5E5] px-2 py-0.5 font-semibold text-[#111111]">
+                          {entitlements.planName || (entitlements.plan === "premium" ? "Premium" : "Basic")}
+                        </span>
+                        <span className="text-[#555555] tabular-nums">
+                          {entitlements.remainingInterviewCount ?? 0} / {entitlements.effectiveInterviewAllowance ?? entitlements.monthlyInterviewAllowance ?? 5} left
+                        </span>
+                        {entitlements.plan !== "premium" && (
+                          <Link
+                            to="/pricing"
+                            className="font-semibold text-[#C2410C] hover:text-[#9A3412] underline underline-offset-2"
+                          >
+                            Upgrade
+                          </Link>
+                        )}
+                      </div>
+                    )}
+                  </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 items-stretch">
                     {levelOptions.map((lvl) => {
                       const active = selectedExperience === lvl.id;
                       const legacyLvl = lvl.legacyId || "mid";
+                      const isPaidLevel = lvl.id !== "beginner";
+                      const isLockedForUser = isPaidLevel && Boolean(entitlements) && !isLevelAllowedForEntitlements(lvl.id, entitlements);
                       return (
                         <button
                           key={lvl.id}
                           type="button"
                           aria-pressed={active}
+                          aria-disabled={isLockedForUser || undefined}
                           onClick={() => {
+                            if (isLockedForUser) {
+                              setSubscriptionNotice({
+                                code: "LEVEL_LOCKED",
+                                title: `${lvl.label} is a Premium level`,
+                                message: `${lvl.label} interviews require PrepSpaces Premium. Upgrade to unlock Intermediate, Advanced, and Expert levels.`,
+                              });
+                              return;
+                            }
+                            setSubscriptionNotice(null);
                             setSelectedExperience(lvl.id);
                             setSelectedLevel(legacyLvl);
                             initializeSession(selectedCourse, selectedModule, legacyLvl, {
@@ -6187,12 +6381,28 @@ function InterviewRoomInner() {
                             });
                           }}
                           className={`flex flex-col justify-start min-h-[76px] h-full rounded-lg border px-3 py-2.5 text-left cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B2C] ${
-                            active
+                            isLockedForUser
+                              ? "border-[#E5E5E5] bg-[#F4F4F5]/70 text-[#6B6B6B] hover:border-[#FFD4C0] hover:bg-[#FFF4EE]/40"
+                              : active
                               ? "border-[#111111] bg-[#FFF4EE] text-[#111111] ring-1 ring-[#FF6B2C]/60"
                               : "border-[#E5E5E5] bg-[#FAFAFA] text-[#555555] hover:border-[#D4D4D8] hover:bg-white"
                           }`}
                         >
-                          <span className="block text-[13px] font-semibold text-[#111111] leading-snug">{lvl.label}</span>
+                          <span className="flex flex-col items-start gap-1 text-[13px] font-semibold text-[#111111] leading-snug w-full min-w-0">
+                            <span className="truncate max-w-full">{lvl.label}</span>
+                            {isPaidLevel && (
+                              <span
+                                className={`inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.04em] shrink-0 whitespace-nowrap ${
+                                  isLockedForUser
+                                    ? "bg-[#FFF4EE] border border-[#FFD4C0] text-[#C2410C]"
+                                    : "bg-[#F4F4F5] text-[#555555]"
+                                }`}
+                              >
+                                {isLockedForUser && <Lock size={9} aria-hidden="true" />}
+                                <span>Premium</span>
+                              </span>
+                            )}
+                          </span>
                           <span className="block mt-1 text-[12px] text-[#555555] leading-snug">{lvl.hint}</span>
                         </button>
                       );

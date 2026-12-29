@@ -203,7 +203,7 @@ export function parseInterviewPrefillParams(search = "") {
     }
   }
 
-  const experienceLevel = normalizeExperienceLevel(rawLevel || "intermediate");
+  const experienceLevel = normalizeExperienceLevel(rawLevel || "beginner");
   const level = toLegacyLevel(experienceLevel);
 
   const mode = rawMode === "text" || rawMode === "typed" ? "text" : rawMode === "voice" ? "voice" : null;

@@ -19,6 +19,14 @@
       "id": "REPLACE_WITH_DEV_KV_NAMESPACE_ID"
     }
   ],
+  "d1_databases": [
+    {
+      "binding": "SUBSCRIPTIONS_DB",
+      "database_name": "prepspaces-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
   "durable_objects": {
     "bindings": [
       {
@@ -65,6 +73,14 @@
           "id": "875fa82d4cc244ba838eddb8e16ff727"
         }
       ],
+      "d1_databases": [
+        {
+          "binding": "SUBSCRIPTIONS_DB",
+          "database_name": "prepspaces-db",
+          "database_id": "29df44f6-c9f0-412f-8d7d-b8c9048c237d",
+          "migrations_dir": "migrations"
+        }
+      ],
       "durable_objects": {
         "bindings": [
           {
@@ -98,6 +114,14 @@
         {
           "binding": "PREPSPACES_DB",
           "id": "ae04905af77a48688d6f1098ca3eff17"
+        }
+      ],
+      "d1_databases": [
+        {
+          "binding": "SUBSCRIPTIONS_DB",
+          "database_name": "prepspaces-db-staging",
+          "database_id": "6ceb074c-fb6a-4a84-9bb0-05b081c842b3",
+          "migrations_dir": "migrations"
         }
       ],
       "durable_objects": {

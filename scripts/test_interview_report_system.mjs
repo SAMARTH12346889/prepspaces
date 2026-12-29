@@ -34,6 +34,7 @@ import {
   upsertUserReportsIndex,
   getStudioRecord,
 } from "../backend/src/services/storageService.js";
+import { grantDevTestPremium } from "../backend/src/services/entitlementService.js";
 import {
   ANSWER_STATUS,
   getRubricConfig,
@@ -303,6 +304,7 @@ const env429NoAiBase = {
   GROQ_ORG_ID_1: "org_primary",
 };
 const env429NoAi = {
+  ENVIRONMENT: "test",
   PREPSPACES_DB: kv1,
   INTERVIEW_COORDINATOR: createSimulatedDO(env429NoAiBase),
   ...env429NoAiBase,
@@ -570,9 +572,11 @@ const authBobToken = "tok_bob_report_test";
 
 await saveAuthSession(authAliceToken, { userId: "usr_alice_api", email: "alice@test.com", name: "Alice" }, { PREPSPACES_DB: routeKV });
 await saveAuthSession(authBobToken, { userId: "usr_bob_api", email: "bob@test.com", name: "Bob" }, { PREPSPACES_DB: routeKV });
+await grantDevTestPremium({ userId: "usr_alice_api", env: { ENVIRONMENT: "test", PREPSPACES_DB: routeKV } });
 
 let externalCallsCount = 0;
 const instrumentedEnv = {
+  ENVIRONMENT: "test",
   PREPSPACES_DB: routeKV,
   AI: {
     run: async () => {
@@ -1109,8 +1113,8 @@ try {
   const htmlEmpty = renderShell({ report: null, loading: false, pastReports: [] });
   const htmlError = renderShell({ report: null, loading: false, error: "Forbidden: access denied" });
   assert(
-    htmlLoading.includes("Loading Your Saved Interview Report") &&
-      htmlEmpty.includes("No Completed Interview Report Found") &&
+    htmlLoading.toLowerCase().includes("loading your saved interview report") &&
+      htmlEmpty.toLowerCase().includes("no completed interview report found") &&
       !htmlEmpty.includes("8.0") &&
       htmlError.includes("Forbidden: access denied"),
     "Loading, empty (no fake demo fallback), and error states render cleanly"
@@ -1199,7 +1203,7 @@ assert(
 console.log("\n7. Guest-to-Authenticated Migration, Idempotency & Cross-User Isolation...");
 
 const migKV = createMemoryKV();
-const migEnv = { PREPSPACES_DB: migKV };
+const migEnv = { ENVIRONMENT: "test", PREPSPACES_DB: migKV };
 const guestA = "guest_mig_alpha_123456";
 const guestB = "guest_mig_beta_987654";
 
@@ -1244,7 +1248,7 @@ const gCompRes = await app.request(
   {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-guest-session-id": guestA },
-    body: JSON.stringify({ courseId: "ai-engineering", moduleId: "M01", followUpsEnabled: false }),
+    body: JSON.stringify({ courseId: "ai-engineering", moduleId: "M01", followUpsEnabled: false, guestMode: "trial" }),
   },
   migEnv
 );
@@ -1486,6 +1490,7 @@ await saveInterviewReportRecord(
   migEnv
 );
 await saveAuthSession("tok_alice_mig", { userId: "usr_alice_mig", email: "alice@mig.com", name: "Alice" }, migEnv);
+await grantDevTestPremium({ userId: "usr_alice_mig", env: migEnv });
 const legRes = await app.request(
   `/api/interviews/${legacySession.id}/report`,
   { headers: { Authorization: "Bearer tok_alice_mig" } },

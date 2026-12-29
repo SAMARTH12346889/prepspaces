@@ -300,7 +300,8 @@ async function runInterviewApiTests() {
   {
     const guestId = `guest_trial_${Date.now()}`;
     const deviceId = `dev_trial_${Date.now()}`;
-    const gCreate = await app.request(
+    // Paid levels must be blocked for guests (prevents Premium bypass)
+    const gSeniorBlocked = await app.request(
       "/api/interviews",
       {
         method: "POST",
@@ -321,10 +322,33 @@ async function runInterviewApiTests() {
       },
       mockEnv
     );
+    assert("Guest trial blocks paid level=senior (HTTP 403 LEVEL_LOCKED)", gSeniorBlocked.status === 403);
+
+    const gCreate = await app.request(
+      "/api/interviews",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-guest-session-id": guestId,
+          "x-device-id": deviceId,
+          "cf-connecting-ip": "203.0.113.77",
+        },
+        body: JSON.stringify({
+          courseId: "system-design",
+          moduleId: "caching",
+          level: "beginner",
+          maxQuestions: 3,
+          durationSeconds: 180,
+          guestMode: "trial",
+        }),
+      },
+      mockEnv
+    );
     assert("Guest trial session creation returns HTTP 201", gCreate.status === 201);
     const gData = await gCreate.json();
     assert("Guest trial marks session.isGuest === true", gData.session?.isGuest === true);
-    assert("Guest trial respects maxQuestions=3 & level=senior", gData.session?.maxQuestions === 3 && gData.session?.level === "senior");
+    assert("Guest trial respects maxQuestions=3 & level=beginner", gData.session?.maxQuestions === 3 && gData.session?.experienceLevel === "beginner");
 
     await advanceMockQuestionElapsed(gData.session.id, mockEnv, 31000);
     const gAns1 = await app.request(

@@ -208,6 +208,18 @@ export default function SiteHeader() {
           })}
 
           <Link
+            to="/pricing"
+            aria-current={cleanPath === "/pricing" ? "page" : undefined}
+            className={`inline-flex min-h-[40px] items-center rounded-md px-3 py-2 text-[14px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B2C] ${
+              cleanPath === "/pricing"
+                ? "text-[#111111] bg-[#F4F4F5]"
+                : "text-[#555555] hover:text-[#111111] hover:bg-[#F4F4F5]/70"
+            }`}
+          >
+            Pricing
+          </Link>
+
+          <Link
             to="/about"
             aria-current={isAboutActive ? "page" : undefined}
             className={`inline-flex min-h-[40px] items-center rounded-md px-3 py-2 text-[14px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B2C] ${
@@ -325,8 +337,20 @@ export default function SiteHeader() {
 
           <div className="space-y-1 pt-3 border-t border-[#E5E5E5]">
             <p className="px-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#6B6B6B]">
-              About
+              Plans &amp; Company
             </p>
+            <Link
+              to="/pricing"
+              aria-current={cleanPath === "/pricing" ? "page" : undefined}
+              onClick={() => setMobileOpenPath(null)}
+              className={`flex min-h-[44px] items-center rounded-lg px-2 text-[15px] font-medium ${
+                cleanPath === "/pricing"
+                  ? "bg-[#FFF4EE] text-[#C2410C]"
+                  : "text-[#111111] hover:bg-[#FAFAFA]"
+              }`}
+            >
+              Pricing
+            </Link>
             <Link
               to="/about"
               aria-current={isAboutActive ? "page" : undefined}

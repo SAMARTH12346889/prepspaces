@@ -11,6 +11,10 @@ import {
   getCachedUserInterviewReports,
   getPendingGuestInterview,
 } from "../services/interviewGuestService";
+import {
+  fetchMyEntitlements,
+  SUBSCRIPTION_UPDATED_EVENT,
+} from "../services/subscriptionService";
 import { buildInterviewUrl } from "../utils/interviewUrl";
 import { getLucideIcon } from "../utils/iconMap";
 import Logo from "../Componets/Logo";
@@ -43,6 +47,7 @@ export default function Dashboard() {
 
   const [dashboardData, setDashboardData] = useState(() => getSynchronousInitialProgress());
   const [interviewReports, setInterviewReports] = useState(() => getCachedUserInterviewReports());
+  const [entitlements, setEntitlements] = useState(null);
   const [syncStatus, setSyncStatus] = useState("syncing"); // 'synced' | 'syncing' | 'failed' | 'local'
   const [filter, setFilter] = useState("all"); // 'all' | 'in-progress' | 'completed'
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -68,12 +73,16 @@ export default function Dashboard() {
   const loadProgress = async () => {
     setSyncStatus("syncing");
     try {
-      const [data, reports] = await Promise.all([
+      const [data, reports, ent] = await Promise.all([
         getStudentDashboardProgress(token),
         fetchUserInterviewReports(token),
+        token ? fetchMyEntitlements(token) : Promise.resolve(null),
       ]);
       if (Array.isArray(reports)) {
         setInterviewReports(reports);
+      }
+      if (ent) {
+        setEntitlements(ent);
       }
       if (data && data.success) {
         setDashboardData(data);
@@ -100,9 +109,11 @@ export default function Dashboard() {
     };
 
     window.addEventListener(PROGRESS_UPDATED_EVENT, handleUpdate);
+    window.addEventListener(SUBSCRIPTION_UPDATED_EVENT, handleUpdate);
     return () => {
       clearTimeout(debounceTimer);
       window.removeEventListener(PROGRESS_UPDATED_EVENT, handleUpdate);
+      window.removeEventListener(SUBSCRIPTION_UPDATED_EVENT, handleUpdate);
     };
   }, [token]);
 
@@ -499,6 +510,52 @@ export default function Dashboard() {
                 </section>
               )}
 
+              {/* ================= CURRENT PLAN & INTERVIEW USAGE ================= */}
+              {entitlements && (
+                <section className="rounded-xl border border-[#E5E5E5] bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] ${
+                          entitlements.plan === "premium"
+                            ? "bg-[#111111] text-white"
+                            : "bg-[#F4F4F5] border border-[#E5E5E5] text-[#111111]"
+                        }`}
+                      >
+                        {entitlements.planName || (entitlements.plan === "premium" ? "Premium" : "Basic")} Plan
+                      </span>
+                      <span className="text-[12px] font-medium text-[#6B6B6B]">
+                        {entitlements.usedInterviewCount ?? 0} of {entitlements.effectiveInterviewAllowance ?? entitlements.monthlyInterviewAllowance ?? 5} interviews used
+                        {entitlements.quotaPeriodType === "billing_period" ? " this billing period" : " this month"}
+                      </span>
+                      {entitlements.dailyInterviewLimit !== null && entitlements.dailyInterviewLimit !== undefined && (
+                        <span className="text-[12px] text-[#6B6B6B]">
+                          · Daily: {entitlements.dailyUsedCount ?? 0}/{entitlements.dailyInterviewLimit}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[13px] text-[#555555]">
+                      {entitlements.plan === "premium"
+                        ? `All 4 experience levels unlocked · ${entitlements.remainingInterviewCount ?? 0} interviews remaining${
+                            entitlements.subscriptionExpiresAt
+                              ? ` · Renews/expires ${new Date(entitlements.subscriptionExpiresAt).toLocaleDateString()}`
+                              : ""
+                          }`
+                        : `Beginner level included · ${entitlements.remainingInterviewCount ?? 0} remaining this month · Upgrade to unlock Intermediate, Advanced, Expert & detailed reports.`}
+                    </p>
+                  </div>
+                  <Link
+                    to="/pricing"
+                    className={`shrink-0 ${
+                      entitlements.plan === "premium" ? "ps-btn ps-btn-secondary ps-btn-sm" : "ps-btn ps-btn-primary ps-btn-sm"
+                    }`}
+                  >
+                    <span>{entitlements.plan === "premium" ? "View Plan Details" : "Upgrade to Premium"}</span>
+                    <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
+                </section>
+              )}
+
               {/* ================= AI INTERVIEW PRACTICE BANNER ================= */}
               <section className="rounded-xl border border-[#FFD4C0] bg-[#FFF4EE] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
                 <div className="max-w-2xl">
@@ -874,6 +931,25 @@ export default function Dashboard() {
                     <p className="text-[13px] text-[#6B6B6B]">{studentEmail}</p>
                   </div>
                 </div>
+
+                {entitlements && (
+                  <div className="rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="space-y-0.5">
+                      <p className="text-[13px] font-semibold text-[#111111]">
+                        Subscription: {entitlements.planName || (entitlements.plan === "premium" ? "Premium" : "Basic")}
+                        {entitlements.isTestGrant ? " (Test Grant)" : ""}
+                      </p>
+                      <p className="text-[12px] text-[#555555]">
+                        Interviews used: {entitlements.usedInterviewCount ?? 0} / {entitlements.effectiveInterviewAllowance ?? entitlements.monthlyInterviewAllowance ?? 5}
+                        {entitlements.remainingInterviewCount !== undefined ? ` (${entitlements.remainingInterviewCount} remaining)` : ""}
+                        {entitlements.subscriptionExpiresAt ? ` · Expires ${new Date(entitlements.subscriptionExpiresAt).toLocaleDateString()}` : ""}
+                      </p>
+                    </div>
+                    <Link to="/pricing" className="ps-btn ps-btn-secondary ps-btn-sm shrink-0">
+                      {entitlements.plan === "premium" ? "View Plans" : "Upgrade"}
+                    </Link>
+                  </div>
+                )}
 
                 <div className="pt-1 flex items-center justify-between">
                   <span className="text-[13px] text-[#555555]">Need to switch accounts?</span>

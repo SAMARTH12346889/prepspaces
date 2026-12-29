@@ -90,6 +90,18 @@ function resolveRouteMeta(pathname, deps, conceptsMod = null) {
     };
   }
 
+  if (pathname === "/pricing") {
+    return {
+      isArticle: false,
+      meta: {
+        title: "Pricing — Basic & Premium Plans | PrepSpaces",
+        description:
+          "Compare PrepSpaces Basic (Free) and Premium plans for AI mock interviews, experience levels, detailed reports, and the Answer Improvement Studio.",
+        canonical: `${BASE_URL}/pricing`,
+      },
+    };
+  }
+
   if (pathname === "/concepts") {
     return {
       isArticle: false,

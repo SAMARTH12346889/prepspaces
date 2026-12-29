@@ -18,6 +18,7 @@ const AIInterviewLanding = lazyWithRetry(() => import("./Pages/AIInterviewLandin
 const InterviewsDirectory = lazyWithRetry(() => import("./Pages/InterviewsDirectory"));
 const InterviewSeoRouter = lazyWithRetry(() => import("./Componets/InterviewSeoRouter"));
 const About = lazyWithRetry(() => import("./Pages/About"));
+const Pricing = lazyWithRetry(() => import("./Pages/Pricing"));
 const GuidesHub = lazyWithRetry(() => import("./Pages/GuidesHub"));
 const GuideArticle = lazyWithRetry(() => import("./Pages/GuideArticle"));
 const ConceptsHub = lazyWithRetry(() => import("./Pages/ConceptsHub"));
@@ -2417,6 +2418,7 @@ function App() {
               element={<Navigate to="/ai-interview/database/sql-dbms" replace />}
             />
             <Route path="/ai-interview/*" element={<InterviewSeoRouter />} />
+            <Route path="/pricing" element={<Pricing />} />
             <Route path="/about" element={<About />} />
             <Route path="/guides" element={<GuidesHub />} />
             <Route path="/guides/:slug" element={<GuideArticle />} />

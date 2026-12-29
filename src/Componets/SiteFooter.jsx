@@ -91,6 +91,11 @@ export default function SiteFooter() {
               <h2 className="text-[13px] font-semibold text-[#111111] mb-3">Company</h2>
               <ul className="space-y-1.5 text-[14px]">
                 <li>
+                  <Link to="/pricing" className="inline-flex min-h-[32px] items-center hover:text-[#111111] transition-colors">
+                    Pricing
+                  </Link>
+                </li>
+                <li>
                   <Link to="/about" className="inline-flex min-h-[32px] items-center hover:text-[#111111] transition-colors">
                     About
                   </Link>

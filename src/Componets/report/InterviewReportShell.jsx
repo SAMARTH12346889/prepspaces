@@ -285,29 +285,53 @@ export default function InterviewReportShell({
               retryError={retryError}
             />
 
-            <SectionQuestionAnalysis
-              questions={questions}
-              focusedQuestion={focusedQuestion}
-              onSelectForStudio={handleSelectForStudio}
-            />
+            {report.access_tier === "basic" || report.report_permissions?.detailedReport === false ? (
+              <section
+                aria-label="Premium report features"
+                className="rounded-xl border border-[#FFD4C0] bg-[#FFF4EE]/60 p-6 sm:p-8 text-center space-y-3"
+              >
+                <p className="inline-flex items-center gap-1.5 rounded-md bg-[#FFF4EE] border border-[#FFD4C0] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#C2410C]">
+                  Premium Report Features
+                </p>
+                <h2 className="text-[20px] font-bold text-[#111111]">
+                  Unlock detailed evaluation &amp; Answer Improvement Studio
+                </h2>
+                <p className="text-[14px] text-[#555555] max-w-xl mx-auto leading-relaxed">
+                  Your Basic plan includes your overall score and basic interview history. Upgrade to Premium for question-by-question evaluation, skill-gap analysis, the Answer Improvement Studio, and a personalized improvement plan.
+                </p>
+                <div className="pt-1">
+                  <Link to="/pricing" className="ps-btn ps-btn-primary">
+                    View Plans &amp; Upgrade
+                  </Link>
+                </div>
+              </section>
+            ) : (
+              <>
+                <SectionQuestionAnalysis
+                  questions={questions}
+                  focusedQuestion={focusedQuestion}
+                  onSelectForStudio={handleSelectForStudio}
+                />
 
-            <SectionSkillGapAnalysis
-              conceptAnalysis={report.concept_analysis || {}}
-              questions={questions}
-              onJumpToQuestion={handleJumpToQuestion}
-              onSelectQuestionNumberForStudio={handleSelectForStudio}
-            />
+                <SectionSkillGapAnalysis
+                  conceptAnalysis={report.concept_analysis || {}}
+                  questions={questions}
+                  onJumpToQuestion={handleJumpToQuestion}
+                  onSelectQuestionNumberForStudio={handleSelectForStudio}
+                />
 
-            <SectionImprovementStudio
-              questions={questions}
-              studio={studio}
-              selectedQuestionId={studioQuestionId || questions[0]?.questionId || null}
-              onSelectQuestionId={setStudioQuestionId}
-              onRequestRewrite={onRequestRewrite}
-              onSubmitPractice={onSubmitPractice}
-            />
+                <SectionImprovementStudio
+                  questions={questions}
+                  studio={studio}
+                  selectedQuestionId={studioQuestionId || questions[0]?.questionId || null}
+                  onSelectQuestionId={setStudioQuestionId}
+                  onRequestRewrite={onRequestRewrite}
+                  onSubmitPractice={onSubmitPractice}
+                />
 
-            <SectionPersonalPlan improvementPlan={report.improvement_plan || {}} />
+                <SectionPersonalPlan improvementPlan={report.improvement_plan || {}} />
+              </>
+            )}
           </div>
         )}
       </main>

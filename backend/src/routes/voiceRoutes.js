@@ -15,6 +15,8 @@ import {
 import { extractAuthToken, extractGuestCredentials } from "../middlewares/security.js";
 import { getSession as getInterviewSession } from "../services/interviewService.js";
 import { verifyCandidateOwnership } from "../services/reportService.js";
+import { normalizeExperienceLevel } from "../config/interviewTaxonomy.js";
+import { checkExperienceLevelAccess } from "../services/entitlementService.js";
 
 export const voiceRouter = new Hono();
 
@@ -85,6 +87,49 @@ async function authorizeVoiceAccess(c, sessionId) {
           ownCheck.status
         ),
       };
+    }
+    if (session.status === "PENDING") {
+      const normalizedLevel = normalizeExperienceLevel(session.experienceLevel || session.level || "beginner");
+      const isGuestSession = requester.isGuest || session.ownerType === "guest" || !session.ownerAuthUserId;
+      if (isGuestSession && normalizedLevel !== "beginner") {
+        return {
+          errorResponse: c.json(
+            {
+              success: false,
+              error: "LEVEL_LOCKED",
+              code: "LEVEL_LOCKED",
+              requiredPlan: "premium",
+              upgradeRequired: true,
+              experienceLevel: normalizedLevel,
+              message: "Only Beginner preview interviews are available without a Premium subscription.",
+            },
+            403
+          ),
+        };
+      }
+      if (!requester.isGuest && requester.userId) {
+        const levelCheck = await checkExperienceLevelAccess({
+          userId: requester.userId,
+          experienceLevel: normalizedLevel,
+          env: c.env,
+        });
+        if (!levelCheck.allowed) {
+          return {
+            errorResponse: c.json(
+              {
+                success: false,
+                error: levelCheck.code,
+                code: levelCheck.code,
+                requiredPlan: levelCheck.requiredPlan,
+                upgradeRequired: true,
+                experienceLevel: levelCheck.experienceLevel,
+                message: levelCheck.message,
+              },
+              levelCheck.status
+            ),
+          };
+        }
+      }
     }
     return { requester, session };
   }
@@ -429,6 +474,12 @@ export const handleTranscribe = async (c) => {
       message: "Server-side whisper transcription unavailable; using local browser speech transcription.",
     });
   } catch (error) {
+    if (error?.code === "SUBSCRIPTION_STORAGE_UNAVAILABLE" || error?.name === "SubscriptionStorageError") {
+      return c.json(
+        { error: "Service Unavailable", code: "SUBSCRIPTION_STORAGE_UNAVAILABLE", message: "Subscription service is temporarily unavailable." },
+        503
+      );
+    }
     console.error("[VoiceRoutes] Transcribe exception:", error);
     return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }
@@ -568,6 +619,12 @@ export const handleTextToSpeech = async (c) => {
       },
     });
   } catch (error) {
+    if (error?.code === "SUBSCRIPTION_STORAGE_UNAVAILABLE" || error?.name === "SubscriptionStorageError") {
+      return c.json(
+        { error: "Service Unavailable", code: "SUBSCRIPTION_STORAGE_UNAVAILABLE", message: "Subscription service is temporarily unavailable." },
+        503
+      );
+    }
     if (error instanceof CloudflareVoiceError) {
       const headers = {};
       if (error.retryAfterSeconds) {

@@ -1,6 +1,7 @@
 import app from "../backend/src/index.js";
 import { InterviewCoordinatorDO } from "../backend/src/durableObjects/InterviewCoordinatorDO.js";
 import { saveSession as saveAuthSession } from "../backend/src/services/storageService.js";
+import { grantDevTestPremium } from "../backend/src/services/entitlementService.js";
 import { advanceMockQuestionElapsed } from "./_test_helpers.mjs";
 
 function createMemoryKV() {
@@ -96,6 +97,7 @@ function createSimulatedDO(env = {}) {
 function createGroqAndWorkersAIMockEnv(kv, { groqFailMode = null, workersAiHealthy = true } = {}) {
   const tokenMeter = { groqRequests: 0, inputTokens: 0, outputTokens: 0, totalTokens: 0, workersAiRequests: 0 };
   const env = {
+    ENVIRONMENT: "test",
     PREPSPACES_DB: kv,
     GROQ_API_KEY_1: "gsk_test_slot_1_000001",
     GROQ_API_KEY_2: "gsk_test_slot_2_000002",
@@ -307,6 +309,9 @@ async function runTests() {
     try {
       const userTok = `tok_${spec.id}`;
       await saveAuthSession(userTok, { userId: `usr_${spec.id}`, email: `${spec.id}@test.com`, name: spec.id }, env);
+      if (spec.id !== "beginner") {
+        await grantDevTestPremium({ userId: `usr_${spec.id}`, env });
+      }
 
       // Step A: Create sprint session
       const createRes = await app.request(
@@ -475,16 +480,31 @@ async function runTests() {
       );
       const endJson = await endRes.json();
       const rep = endJson.report;
-      assert(
-        endRes.status === 200 &&
-          rep?.answer_evaluations?.length === spec.total &&
-          rep?.planned_questions_count === spec.total &&
-          rep?.completion_status === "completed" &&
-          rep?.overall_score > 0 &&
-          Boolean(rep?.concept_analysis) &&
-          Boolean(rep?.improvement_plan),
-        `${spec.id}: Final 5-section report includes all ${spec.total} evaluated answers (score=${rep?.overall_score}, status=${rep?.completion_status})`
-      );
+      if (spec.id === "beginner") {
+        assert(
+          endRes.status === 200 &&
+            rep?.access_tier === "basic" &&
+            rep?.answer_evaluations?.length === 0 &&
+            rep?.evaluated_questions_count === spec.total &&
+            rep?.planned_questions_count === spec.total &&
+            rep?.completion_status === "completed" &&
+            rep?.overall_score > 0 &&
+            rep?.concept_analysis?.locked === true &&
+            rep?.improvement_plan?.locked === true,
+          `${spec.id}: Basic report protects Premium details while returning summary score (${rep?.overall_score}, evals=${rep?.evaluated_questions_count})`
+        );
+      } else {
+        assert(
+          endRes.status === 200 &&
+            rep?.answer_evaluations?.length === spec.total &&
+            rep?.planned_questions_count === spec.total &&
+            rep?.completion_status === "completed" &&
+            rep?.overall_score > 0 &&
+            Boolean(rep?.concept_analysis) &&
+            Boolean(rep?.improvement_plan),
+          `${spec.id}: Final 5-section report includes all ${spec.total} evaluated answers (score=${rep?.overall_score}, status=${rep?.completion_status})`
+        );
+      }
 
       measuredConsumption[spec.id] = { ...tokenMeter };
       assert(
@@ -708,6 +728,7 @@ async function runTests() {
             courseId: "ai-engineering",
             experienceLevel: "beginner",
             sprintMode: true,
+            guestMode: "trial",
           }),
         },
         env

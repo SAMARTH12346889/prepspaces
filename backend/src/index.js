@@ -77,9 +77,20 @@ app.notFound((c) => {
   );
 });
 
-// 5. Global Error Handler (sanitized for production)
+// 5. Global Error Handler (sanitized for production; fail-closed 503 for storage errors)
 app.onError((err, c) => {
   console.error("PrepSpaces Worker Unhandled Error:", err);
+  if (err?.code === "SUBSCRIPTION_STORAGE_UNAVAILABLE" || err?.name === "SubscriptionStorageError") {
+    return c.json(
+      {
+        error: "Service Unavailable",
+        code: "SUBSCRIPTION_STORAGE_UNAVAILABLE",
+        message: "Subscription service is temporarily unavailable. Please try again shortly.",
+        status: 503,
+      },
+      503
+    );
+  }
   const isProd = c.env?.ENVIRONMENT === "production";
   return c.json(
     {
