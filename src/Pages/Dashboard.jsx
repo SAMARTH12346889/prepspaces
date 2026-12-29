@@ -578,7 +578,7 @@ export default function Dashboard() {
                         key={course.courseId}
                         className="flex flex-col justify-between rounded-xl border border-[#E5E5E5] bg-white p-5 ps-card-interactive group"
                       >
-                        <div>
+                        <div className="min-w-0">
                           {/* Card Header: Icon & Status Badge */}
                           <div className="flex items-center justify-between gap-2 mb-4">
                             <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#FF6B2C] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
@@ -630,9 +630,9 @@ export default function Dashboard() {
                           </div>
 
                           {/* Last Studied Module */}
-                          <div className="mt-3 text-[12px] text-[#6B6B6B] flex items-center gap-1.5">
+                          <div className="mt-3 text-[12px] text-[#6B6B6B] flex min-w-0 items-center gap-1.5">
                             <Clock size={12} className="text-[#6B6B6B] shrink-0" />
-                            <span className="truncate">
+                            <span className="min-w-0 truncate">
                               {course.currentModuleName ? (
                                 <>
                                   Last:{" "}
