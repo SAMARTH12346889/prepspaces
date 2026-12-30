@@ -72,6 +72,17 @@ export const routeMeta = {
     canonical: `${BASE_URL}/pricing`,
     robots: "noindex, follow",
   },
+  "/practice/dsa": {
+    title: "DSA Arena — Coding Practice & Real-World Challenges | PrepSpaces",
+    description: "Practice topic-wise DSA problems and AI-generated real-world coding challenges in Java, Python, C++, and JavaScript.",
+    canonical: `${BASE_URL}/practice/dsa`,
+  },
+  "/practice/dsa/progress": {
+    title: "DSA Progress & Analytics | PrepSpaces",
+    description: "Track your solved DSA problems, topic mastery, acceptance rate, and practice streak.",
+    canonical: `${BASE_URL}/practice/dsa/progress`,
+    robots: "noindex, follow",
+  },
   "/interview": {
     title: "AI Technical Interview Studio | PrepSpaces",
     description: "Interactive voice-based AI mock interview studio and rubric evaluation workspace from PrepSpaces.",

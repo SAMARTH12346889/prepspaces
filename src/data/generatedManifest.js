@@ -14,8 +14,8 @@ export const GENERATED_MANIFEST = {
     "conceptCategoryCount": 15,
     "conceptCount": 82,
     "guideCount": 8,
-    "indexablePageCount": 547,
-    "prerenderedPageCount": 552
+    "indexablePageCount": 548,
+    "prerenderedPageCount": 554
   },
   "tracks": [
     {
@@ -270,6 +270,7 @@ export const GENERATED_MANIFEST = {
     "/guides/hr-and-behavioral-interview-questions",
     "/guides/interview-questions-for-freshers",
     "/guides/software-engineering-interview-guide",
+    "/practice/dsa",
     "/privacy-policy",
     "/terms-of-service",
     "/learning",
@@ -807,6 +808,7 @@ export const GENERATED_MANIFEST = {
   ],
   "noindexPaths": [
     "/pricing",
+    "/practice/dsa/progress",
     "/interview",
     "/dashboard",
     "/login",

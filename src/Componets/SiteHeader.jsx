@@ -12,8 +12,15 @@ const NAV_GROUPS = [
       p === "/ai-interview" ||
       p.startsWith("/ai-interview/") ||
       p === "/interviews" ||
-      p === "/interview",
+      p === "/interview" ||
+      p === "/practice/dsa" ||
+      p.startsWith("/practice/dsa/"),
     items: [
+      {
+        label: "DSA Arena",
+        description: "Practice coding problems in Java, Python, C++, and JavaScript",
+        to: "/practice/dsa",
+      },
       {
         label: "AI Interviews",
         description: "Voice or text mock interviews with rubric feedback",

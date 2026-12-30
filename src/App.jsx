@@ -25,6 +25,10 @@ const ConceptsHub = lazyWithRetry(() => import("./Pages/ConceptsHub"));
 const ConceptCategoryHub = lazyWithRetry(() => import("./Pages/ConceptCategoryHub"));
 const ConceptDetail = lazyWithRetry(() => import("./Pages/ConceptDetail"));
 const InterviewRoom = lazyWithRetry(() => import("./Pages/InterviewRoom"));
+const DsaDashboardPage = lazyWithRetry(() => import("./Pages/dsa/DsaDashboardPage"));
+const DsaTopicPage = lazyWithRetry(() => import("./Pages/dsa/DsaTopicPage"));
+const DsaProblemPage = lazyWithRetry(() => import("./Pages/dsa/DsaProblemPage"));
+const DsaProgressPage = lazyWithRetry(() => import("./Pages/dsa/DsaProgressPage"));
 const NotFound = lazyWithRetry(() => import("./Pages/NotFound"));
 const OSIntro = lazyWithRetry(() => import("./Componets/OSIntro"));
 const OSArchitecture = lazyWithRetry(() => import("./Componets/OSArchitecture"));
@@ -2419,6 +2423,10 @@ function App() {
             />
             <Route path="/ai-interview/*" element={<InterviewSeoRouter />} />
             <Route path="/pricing" element={<Pricing />} />
+            <Route path="/practice/dsa" element={<DsaDashboardPage />} />
+            <Route path="/practice/dsa/topics/:slug" element={<DsaTopicPage />} />
+            <Route path="/practice/dsa/progress" element={<DsaProgressPage />} />
+            <Route path="/practice/dsa/problems/:slug" element={<DsaProblemPage />} />
             <Route path="/about" element={<About />} />
             <Route path="/guides" element={<GuidesHub />} />
             <Route path="/guides/:slug" element={<GuideArticle />} />
