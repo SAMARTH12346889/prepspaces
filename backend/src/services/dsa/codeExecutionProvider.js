@@ -11,6 +11,7 @@
 
 import { VERDICTS } from "./dsaConstants.js";
 import { createJudge0Provider } from "./providers/judge0Provider.js";
+import { createIsolateRunnerProvider } from "./providers/isolateRunnerProvider.js";
 import { createMockExecutionProvider } from "./providers/mockExecutionProvider.js";
 
 function isDeployedEnv(env) {
@@ -64,6 +65,12 @@ export function setCodeExecutionProviderForTests(provider = null) {
 export function resolveCodeExecutionProvider(env = null) {
   if (customTestProviderOverride) {
     return customTestProviderOverride;
+  }
+
+  const isolateUrl = String(env?.ISOLATE_RUNNER_URL || "").trim();
+  const isolateToken = String(env?.ISOLATE_RUNNER_TOKEN || "").trim();
+  if (isolateUrl && isolateToken) {
+    return createIsolateRunnerProvider(env);
   }
 
   const judge0Url = String(env?.JUDGE0_BASE_URL || "").trim();

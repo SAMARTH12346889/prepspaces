@@ -1,0 +1,20 @@
+# Example Cloudflare Tunnel configuration for PrepSpaces ARM64 Isolate Runner (Zero-Trust).
+# NEVER commit real tunnel IDs or credentials JSON files to Git!
+#
+# Defense-in-depth layers:
+#   1. Runner listens on 127.0.0.1:8080 only (no public inbound port opened in OCI VCN).
+#   2. Cloudflare Access application protects `runner-staging.YOUR-DOMAIN` with a
+#      Service Token policy ONLY (CF-Access-Client-Id + CF-Access-Client-Secret).
+#   3. Staging Worker ALSO authenticates via `X-Runner-Token` (timing-safe >=256-bit secret).
+
+tunnel: REPLACE_WITH_TUNNEL_UUID
+credentials-file: /etc/cloudflared/REPLACE_WITH_TUNNEL_UUID.json
+
+ingress:
+  - hostname: runner-staging.YOUR-DOMAIN
+    service: http://127.0.0.1:8080
+    originRequest:
+      noTLSVerify: false
+      connectTimeout: 5s
+      keepAliveTimeout: 30s
+  - service: http_status:404

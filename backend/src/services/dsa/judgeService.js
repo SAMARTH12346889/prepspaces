@@ -160,8 +160,13 @@ export async function executeSubmissionJob(env, { submissionId, userId, problemI
         stderrSanitized: stderrSafe,
       });
 
-      // Short-circuit on compilation error or infrastructure failure (avoid redundant provider calls)
-      if (caseVerdict === VERDICTS.COMPILATION_ERROR || caseVerdict === VERDICTS.INTERNAL_EXECUTION_ERROR) {
+      // Short-circuit on compilation error, infrastructure failure, OR first hidden test failure in submit mode
+      // (saves runner capacity & Worker wall-time while never leaking hidden test details).
+      if (
+        caseVerdict === VERDICTS.COMPILATION_ERROR ||
+        caseVerdict === VERDICTS.INTERNAL_EXECUTION_ERROR ||
+        (isSubmit && tc.isHidden && caseVerdict !== VERDICTS.ACCEPTED)
+      ) {
         break;
       }
     }
