@@ -45,6 +45,7 @@ console.log(`[build:staging] Target staging API origin: ${stagingOrigin}`);
 const env = {
   ...process.env,
   VITE_API_BASE_URL: stagingOrigin,
+  VITE_API_URL: stagingOrigin,
   VITE_ENVIRONMENT: "staging",
 };
 
