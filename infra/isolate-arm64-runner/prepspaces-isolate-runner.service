@@ -1,0 +1,45 @@
+# Hardened native systemd service for PrepSpaces ARM64 Isolate 2.7 runner.
+# Runs directly on a DEDICATED, EMPTY Oracle Cloud Always Free Ampere A1 VM (Ubuntu 24.04 aarch64),
+# eliminating the outer Docker container and providing clean cgroup v2 delegation via `Delegate=yes`.
+#
+# Install:
+#   sudo cp prepspaces-isolate-runner.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now prepspaces-isolate-runner
+
+[Unit]
+Description=PrepSpaces DSA Arena Native ARM64 Isolate 2.7 Runner
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/prepspaces-isolate-runner
+EnvironmentFile=/etc/prepspaces-runner/runner.env
+ExecStart=/usr/bin/node /opt/prepspaces-isolate-runner/server.mjs
+Restart=on-failure
+RestartSec=3
+
+# Native cgroup v2 delegation for upstream ioi/isolate v2.7 (--cg --cg-timing)
+Delegate=yes
+
+# Filesystem & host hardening (no PrepSpaces prod secrets or home dirs readable)
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/local/lib/isolate /tmp
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=no
+RestrictRealtime=yes
+RestrictSUIDSGID=no
+LockPersonality=yes
+
+# Network: server binds strictly to 127.0.0.1:8080 (fronted by Cloudflare Tunnel + Access)
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+# Resource ceiling for the outer runner daemon itself
+LimitNOFILE=4096
+TasksMax=512
+
+[Install]
+WantedBy=multi-user.target
