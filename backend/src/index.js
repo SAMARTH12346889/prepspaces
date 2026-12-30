@@ -7,6 +7,8 @@ import {
 } from "./middlewares/security.js";
 import { apiRouter } from "./routes/index.js";
 import { healthRouter } from "./routes/health.js";
+import { handleDsaQueueBatch } from "./services/dsa/dsaQueueService.js";
+import { executeSubmissionJob } from "./services/dsa/judgeService.js";
 
 /**
  * Main PrepSpaces Cloudflare Workers backend entry point.
@@ -80,12 +82,17 @@ app.notFound((c) => {
 // 5. Global Error Handler (sanitized for production; fail-closed 503 for storage errors)
 app.onError((err, c) => {
   console.error("PrepSpaces Worker Unhandled Error:", err);
-  if (err?.code === "SUBSCRIPTION_STORAGE_UNAVAILABLE" || err?.name === "SubscriptionStorageError") {
+  if (
+    err?.code === "SUBSCRIPTION_STORAGE_UNAVAILABLE" ||
+    err?.name === "SubscriptionStorageError" ||
+    err?.code === "DSA_STORAGE_UNAVAILABLE" ||
+    err?.name === "DsaStorageError"
+  ) {
     return c.json(
       {
         error: "Service Unavailable",
-        code: "SUBSCRIPTION_STORAGE_UNAVAILABLE",
-        message: "Subscription service is temporarily unavailable. Please try again shortly.",
+        code: err.code || "STORAGE_UNAVAILABLE",
+        message: "Storage service is temporarily unavailable. Please try again shortly.",
         status: 503,
       },
       503
@@ -103,4 +110,11 @@ app.onError((err, c) => {
 });
 
 export { InterviewCoordinatorDO } from "./durableObjects/InterviewCoordinatorDO.js";
+
+// Attach Cloudflare Queues consumer handler while preserving Hono's `app.fetch` default export.
+export async function queue(batch, env, ctx) {
+  await handleDsaQueueBatch(batch, env, executeSubmissionJob, ctx);
+}
+
+app.queue = queue;
 export default app;

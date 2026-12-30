@@ -7,6 +7,8 @@ import { interviewRouter } from "./interviewRoutes.js";
 import { voiceRouter } from "./voiceRoutes.js";
 import { feedbackRouter } from "./feedbackRoutes.js";
 import { subscriptionRouter } from "./subscriptionRoutes.js";
+import { dsaRouter } from "./dsaRoutes.js";
+import { dsaAdminRouter } from "./dsaAdminRoutes.js";
 
 export const apiRouter = new Hono();
 
@@ -29,6 +31,8 @@ apiRouter.get("/", (c) => {
       transcribe: "/api/transcribe",
       feedback: "/api/feedback",
       subscriptions: "/api/subscriptions",
+      dsa: "/api/dsa",
+      adminDsa: "/api/admin/dsa",
     },
   });
 });
@@ -45,3 +49,5 @@ apiRouter.route("/voice", voiceRouter);
 apiRouter.route("/transcribe", voiceRouter);
 apiRouter.route("/feedback", feedbackRouter);
 apiRouter.route("/subscriptions", subscriptionRouter);
+apiRouter.route("/dsa", dsaRouter);
+apiRouter.route("/admin/dsa", dsaAdminRouter);

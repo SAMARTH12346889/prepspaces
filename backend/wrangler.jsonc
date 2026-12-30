@@ -124,6 +124,28 @@
           "migrations_dir": "migrations"
         }
       ],
+      "queues": {
+        "producers": [
+          {
+            "queue": "prepspaces-dsa-exec-staging",
+            "binding": "DSA_EXECUTION_QUEUE"
+          }
+        ],
+        "consumers": [
+          {
+            "queue": "prepspaces-dsa-exec-staging",
+            "max_batch_size": 5,
+            "max_batch_timeout": 5,
+            "max_retries": 3,
+            "dead_letter_queue": "prepspaces-dsa-dlq-staging"
+          },
+          {
+            "queue": "prepspaces-dsa-dlq-staging",
+            "max_batch_size": 5,
+            "max_retries": 0
+          }
+        ]
+      },
       "durable_objects": {
         "bindings": [
           {
@@ -134,6 +156,7 @@
       },
       "vars": {
         "ENVIRONMENT": "staging",
+        "DSA_EXECUTION_ENABLED": "false",
         "CLOUDFLARE_ACCOUNT_ID": "20035ee194fc8b36e7795c9b283578a2",
         "GOOGLE_CLIENT_ID": "929583128715-vha62ek3tmooka7n67dhff3r77na4e0l.apps.googleusercontent.com",
         "GROQ_TTS_MODEL": "canopylabs/orpheus-v1-english",
