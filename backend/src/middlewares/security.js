@@ -20,6 +20,7 @@ const SENSITIVE_NO_STORE_PREFIXES = [
   "/api/feedback",
   "/api/voice",
   "/api/transcribe",
+  "/api/admin/dsa",
 ];
 
 /**

@@ -36,3 +36,16 @@ playwright-report/
 blob-report/
 playwright/.cache/
 
+# Private DSA Arena execution assets (MUST NEVER be committed to public GitHub!)
+# Contains hidden test cases, expected outputs, reference solutions, and trusted drivers.
+backend/migrations/0005_dsa_seed_pilot_problems.sql
+backend/migrations/0007_dsa_seed_88_problems.sql
+backend/migrations/*.private.sql
+backend/private_seeds/
+backend/scripts/generate_dsa_seed.mjs
+backend/scripts/build_dsa_bank_88.mjs
+backend/scripts/dsa_bank/
+backups/
+*.backup.sql
+screenshots*/
+
