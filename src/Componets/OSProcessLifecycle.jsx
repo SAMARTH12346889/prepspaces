@@ -45,7 +45,8 @@ import {
   Clock,
   Eye,
 } from "lucide-react";
-import ModuleNav from "./ModuleNav";
+import ModuleNav, { OS_MODULES } from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -673,6 +674,61 @@ struct list_head sibling;        // Linked list of sibling processes`}</pre>
               </div>
             </article>
 
+            <OSLessonAddition kicker="Module 05 • Addition" title="Why a process can finish but still appear in the process table">
+              <p>
+                A program is instructions and data; a process is an executing instance with resources and an address space. A thread is the entity the OS schedules in common modern implementations. When a runnable thread is selected it executes; if it must wait for an unavailable event, it may block. On event completion it becomes runnable again. A thread can also be preempted from running to runnable.
+              </p>
+              <p>
+                When a Unix-like child exits, most resources can be released while a small exit record remains until its parent (or designated reaper) collects the status. A zombie is an exited, unreaped child, not a task waiting to run or a process retaining its entire memory. After reaping there is no zombie record. An orphan is a still-existing child whose parent exited; on Linux it is reparented to a suitable subreaper or init within the relevant PID namespace. Do not conflate orphan and zombie.
+              </p>
+              <OSFigure
+                src="/os-content/assets/os05-process-states.svg"
+                alt="New to runnable, scheduler selects running, I/O wait blocks then returns runnable. Exit leads to exited/unreaped then reaped."
+                width={1200}
+                height={600}
+                caption="Runnable, running and blocked are execution states; exit and reaping are lifecycle events."
+              />
+              <OSLabFiles
+                title="Demonstration — reaping child exit status & /proc status"
+                commands={`gcc -std=c11 -Wall -Wextra -pthread lab/systems_labs.c -o systems_labs\n./systems_labs process\npython3 lab/local_labs.py proc`}
+                files={[
+                  { href: "/os-content/lab/systems_labs.c", label: "systems_labs.c" },
+                  { href: "/os-content/lab/local_labs.py", label: "local_labs.py" },
+                ]}
+                note="The child exits with status 7 and the parent reaps it (parent reaped child: exit=7). The /proc excerpt reads its own status only; PIDs and memory sizes vary."
+              />
+              <OSFigure
+                src="/os-content/assets/terminal-process.svg"
+                alt="Parent reads child exit status 7."
+                width={1200}
+                height={236}
+                badge="Verified local transcript · Linux C lab"
+                caption="Actual local output from ./systems_labs process."
+              />
+              <OSFigure
+                src="/os-content/assets/terminal-proc.svg"
+                alt="Real local process memory and state excerpt; numbers vary each run."
+                width={1200}
+                height={391}
+                badge="Verified local transcript · Linux /proc"
+                caption="Actual local output from python3 lab/local_labs.py proc; values vary per run."
+              />
+              <p>
+                <strong>Debug scenario:</strong> A supervisor creates workers repeatedly but never collects their exit status. Over time, exited child entries accumulate. Correct design: explicitly reap children with <code className="font-mono text-xs">wait</code>/<code className="font-mono text-xs">waitpid</code> or use an appropriate runtime supervisor; do not leave zombies on purpose. In a real program, handle wait errors and signals.
+              </p>
+              <OSPracticeQA
+                label="Practice"
+                question="A running process blocks on I/O and then the I/O completes. Is it immediately running?"
+                answer="Completion normally makes it runnable; the scheduler chooses when it runs."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question="What is saved during a context switch?"
+                answer="Necessary execution state such as registers, stack and instruction pointer; address-space and architecture-specific state may also change. The kernel's implementation and hardware determine the details."
+              />
+              <OSReferences items={[{ label: "wait(2)", href: "https://man7.org/linux/man-pages/man2/wait.2.html" }]} />
+            </OSLessonAddition>
+
             {/* LESSON 3: CREATION, EXECUTION AND TERMINATION */}
             <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
@@ -1209,7 +1265,7 @@ Timestamp: ${new Date().toISOString()}`;
           </button>
 
           <div className="text-xs text-[#6B6B6B] font-medium">
-            Module 5 of 13 · PrepSpaces Operating Systems Master Course
+            Module 5 of {OS_MODULES.length} · PrepSpaces Operating Systems Master Course
           </div>
 
           <button

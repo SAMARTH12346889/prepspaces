@@ -63,6 +63,7 @@ import {
   ZapOff,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -338,8 +339,8 @@ Explanation:
   // Engineering Mastery Checklist (8 items)
   // ---------------------------------------------------------------------------
   const [checklist, setChecklist] = useState({
-    hdd_ssd_nvme: true,
-    throughput_latency_iops: true,
+    hdd_ssd_nvme: false,
+    throughput_latency_iops: false,
     littles_law_queues: false,
     linux_io_schedulers: false,
     dma_interrupts_polling: false,
@@ -547,6 +548,53 @@ return (
                 </div>
               </div>
             </section>
+
+            <OSLessonAddition kicker="Module 14 • Addition" title="Storage latency, throughput and queue depth">
+              <p>
+                A sequential read of a large file emphasizes bandwidth and can be efficiently prefetched. A random read of small records emphasizes command latency, IOPS and concurrent requests. An HDD has mechanical positioning and rotational delay; solid-state storage has no moving heads but still uses controllers, flash translation, allocation and garbage collection. NVMe is a protocol for storage typically using PCIe, whereas the physical M.2 form factor alone does not prove a drive uses NVMe.
+              </p>
+              <OSFigure
+                src="/os-content/assets/os14-io-path.svg"
+                alt="Application request goes to filesystem/page cache, then block layer, then storage device/controller when needed."
+                width={1200}
+                height={600}
+                caption="The application request may be served by cache or passed through the filesystem, block layer and storage controller."
+              />
+              <OSFigure
+                src="/os-content/assets/hardware-reference.webp"
+                alt="AI-generated top-down illustration of motherboard, processor, RAM modules, 2.5-inch solid-state drive, M.2-form-factor drive, hard disk assembly and PCIe Ethernet card."
+                width={1280}
+                height={853}
+                badge="Illustrative hardware layout"
+                caption="AI-generated illustrative hardware layout; not a verified product photograph. Connector appearances are illustrative; M.2 form factor does not identify the storage protocol."
+              />
+              <p>
+                Queue depth is the number of requests outstanding. Increasing it may use device parallelism and raise throughput until a bottleneck is reached; it can also worsen latency by increasing time spent waiting. Little's Law in a stable steady-state system gives average outstanding operations <strong>L = λ × W</strong>.
+              </p>
+              <div>
+                <h4 className="font-bold text-[#111111]">Worked exercise</h4>
+                <p className="mt-1">
+                  At 8,000 completed operations/s with mean total latency 2 ms, average outstanding operations = 8,000 × 0.002 = <strong>16</strong>. If each operation transfers 4 KiB, ideal data throughput is 32,768,000 B/s ≈ <strong>31.25 MiB/s</strong>; protocol and filesystem overhead are not included. IOPS, latency and bandwidth are not interchangeable.
+                </p>
+              </div>
+              <OSLabFiles
+                title="Bounded local demonstration — 1 MiB fsync write"
+                commands="python3 lab/local_labs.py storage"
+                files={[{ href: "/os-content/lab/local_labs.py", label: "local_labs.py" }]}
+                note="Writes exactly 1 MiB in a temporary directory, flushes buffers and calls fsync. One sample is NOT a storage benchmark and does not prove power-loss durability."
+              />
+              <OSPracticeQA
+                label="Practice"
+                question="Can a higher queue depth increase IOPS while degrading mean latency?"
+                answer="Yes. More concurrent work can keep the device busier but add waiting time per operation."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question="Differentiate async I/O and DMA."
+                answer="Asynchronous I/O describes completion delivered later relative to submission; DMA describes device data transfers without copying every byte using CPU instructions. They are different layers."
+              />
+              <OSReferences items={[{ label: "Linux block layer documentation", href: "https://docs.kernel.org/block/" }]} />
+            </OSLessonAddition>
 
             {/* Lesson 2: I/O Scheduling, Queues, Latency and Throughput */}
             <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">

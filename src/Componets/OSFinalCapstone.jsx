@@ -54,6 +54,7 @@ import {
   Send,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -768,6 +769,81 @@ return (
                   </div>
                 ))}
               </div>
+            </div>
+            <div className="mt-6">
+              <OSLessonAddition kicker="Module 24 • Reference Spec & Rubric" title="Final engineering capstone: bounded worker admission">
+                <p>
+                  Design a bounded work queue with a well-defined capacity, admission policy, backpressure behavior and shutdown semantics. Each work item has a unique ID. Producers submit items, workers complete them and the system reports accepted, completed, rejected and outstanding counts. Begin with a deterministic discrete model before adding concurrency in an isolated local environment.
+                </p>
+                <OSFigure
+                  src="/os-content/assets/os24-bounded-q.svg"
+                  alt="Accept two arrivals, reject one, execute one; queue ends with three outstanding."
+                  width={1200}
+                  height={600}
+                  caption="A finite queue controls admission rather than promising unlimited service."
+                />
+                <div>
+                  <h4 className="font-bold text-[#111111]">Reference workload (capacity = 4, service = 1/tick, arrivals = [3, 3, 0])</h4>
+                  <p className="mt-1">Admit items before service each tick. Totals: accepted 5, rejected 1, completed 3, outstanding 2. Invariant: accepted = completed + outstanding (no cancellations).</p>
+                  <div className="mt-3 overflow-x-auto">
+                    <table className="min-w-full border border-[#E5E5E5] text-left text-xs font-mono">
+                      <thead className="bg-[#F4F4F5] font-sans font-semibold text-[#555555]">
+                        <tr>
+                          <th className="border-b px-3 py-2 text-right">Tick</th>
+                          <th className="border-b px-3 py-2 text-right">Arrivals</th>
+                          <th className="border-b px-3 py-2 text-right">Accepted</th>
+                          <th className="border-b px-3 py-2 text-right">Rejected</th>
+                          <th className="border-b px-3 py-2 text-right">Completed</th>
+                          <th className="border-b px-3 py-2 text-right">Queued after service</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#E5E5E5]">
+                        <tr><td className="px-3 py-1.5 text-right">0</td><td className="px-3 py-1.5 text-right">3</td><td className="px-3 py-1.5 text-right">3</td><td className="px-3 py-1.5 text-right">0</td><td className="px-3 py-1.5 text-right">1</td><td className="px-3 py-1.5 text-right">2</td></tr>
+                        <tr><td className="px-3 py-1.5 text-right">1</td><td className="px-3 py-1.5 text-right">3</td><td className="px-3 py-1.5 text-right">2</td><td className="px-3 py-1.5 text-right">1</td><td className="px-3 py-1.5 text-right">1</td><td className="px-3 py-1.5 text-right">3</td></tr>
+                        <tr><td className="px-3 py-1.5 text-right">2</td><td className="px-3 py-1.5 text-right">0</td><td className="px-3 py-1.5 text-right">0</td><td className="px-3 py-1.5 text-right">0</td><td className="px-3 py-1.5 text-right">1</td><td className="px-3 py-1.5 text-right">2</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <OSLabFiles
+                  title="Verified bounded-queue reference model"
+                  commands={`python3 lab/os_workbench.py queue\npython3 lab/test_workbench.py`}
+                  files={[
+                    { href: "/os-content/lab/os_workbench.py", label: "os_workbench.py" },
+                    { href: "/os-content/lab/test_workbench.py", label: "test_workbench.py" },
+                  ]}
+                  note="Matches qa/queue-reference.json (accepted=5, rejected=1, completed=3, queued=2). Benchmark method: verify correctness first, fix environment/workload, report sample count, median, p95 definition, and limitations."
+                />
+                <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+                  <div className="rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                    <div className="font-bold text-[#111111]">Suggested Rubric (100 pts)</div>
+                    <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[#555555]">
+                      <li>Functional behavior &amp; invariants: 30</li>
+                      <li>Synchronization &amp; error handling: 25</li>
+                      <li>Repeatable tests &amp; failure cases: 20</li>
+                      <li>Meaningful quantitative report: 15</li>
+                      <li>Explanation of trade-offs: 10</li>
+                    </ul>
+                  </div>
+                  <div className="rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                    <div className="font-bold text-[#111111]">Implementation requirements</div>
+                    <p className="mt-1 text-[#555555]">
+                      Specify whether producers reject immediately, block with timeout, or return retry advice; avoid infinite waiting. Test empty, full, concurrent producers, shutdown, and repeated bursts.
+                    </p>
+                  </div>
+                </div>
+                <OSPracticeQA
+                  label="Practice"
+                  question="With capacity 2 and service one per tick, arrivals [3,0] under the stated policy produce what totals?"
+                  answer="Two accepted, one rejected, two completed, zero outstanding after two ticks."
+                />
+                <OSPracticeQA
+                  label="Interview challenge"
+                  question="Why isn't an unbounded queue a solution to overload?"
+                  answer="When sustained arrival exceeds service capacity, backlog grows, causing memory pressure and increasing delay. Bounds and explicit policy make overload behavior predictable."
+                />
+                <OSReferences items={[{ label: "OSTEP concurrency topics", href: "https://pages.cs.wisc.edu/~remzi/OSTEP/" }]} />
+              </OSLessonAddition>
             </div>
           </section>
         )}

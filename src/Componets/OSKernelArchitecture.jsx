@@ -72,6 +72,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -314,8 +315,8 @@ sysretq            ; Atomically drops back to Ring 3`,
   /* CHECKLIST STATE                                                            */
   /* -------------------------------------------------------------------------- */
   const [checklist, setChecklist] = useState({
-    item1: true,
-    item2: true,
+    item1: false,
+    item2: false,
     item3: false,
     item4: false,
     item5: false,
@@ -495,6 +496,57 @@ return (
                   </p>
                 </div>
               </div>
+            </div>
+            <div className="mt-6">
+              <OSLessonAddition kicker="Module 17 • Addition" title="Trace a kernel operation across subsystem boundaries">
+                <p>
+                  The scheduler selects runnable tasks; the memory manager handles address-space and page operations; the virtual filesystem provides a common interface across filesystems; device drivers communicate with hardware and their subsystems. A kernel's internal function calls may cross these logical boundaries without switching processes. The exact implementation depends on the OS version and architecture.
+                </p>
+                <OSFigure
+                  src="/os-content/assets/os17-kernel-boundary.svg"
+                  alt="User read request through syscall entry, descriptor/VFS, then cache/device completion with possible blocking."
+                  width={1200}
+                  height={600}
+                  caption="An open or read can pass through several kernel subsystems, not one monolithic function."
+                />
+                <p>
+                  For a simple read, a syscall enters the kernel, dispatches to the operation handler, checks the descriptor and user buffer, and asks the relevant filesystem/object to supply bytes. If data is already available, the thread may complete without blocking. For uncached storage data, an I/O request may be submitted and the requesting thread may sleep. After completion, data is copied or mapped to the caller according to the interface and return value is supplied.
+                </p>
+                <div>
+                  <h4 className="font-bold text-[#111111]">Kernel debugging concept</h4>
+                  <p className="mt-1">
+                    A trap is an entry into a privileged handler, often associated with a synchronous exception or system call; hardware interrupts can originate from external events. The RISC-V architecture describes traps and interrupts with its own registers and rules, different from x86-64 syscall conventions. Avoid mixing register names or assuming the same saved state in an xv6 example and a Linux x86 example.
+                  </p>
+                </div>
+                <OSFigure
+                  src="/os-content/assets/os23-syscall-trace.svg"
+                  alt="User getppid wrapper enters trap, dispatcher number maps to handler, handler reads parent ID under relationship lock and returns."
+                  width={1200}
+                  height={600}
+                  caption="End-to-end xv6 syscall path across user wrapper, trap entry, dispatcher, and kernel handler."
+                />
+                <OSLabFiles
+                  title="Source reading lab (no changes to host kernel)"
+                  commands={`# In your locally cloned MIT xv6 source tree\ngit rev-parse HEAD\ngit grep -n 'usertrap\\|syscall(void)' -- kernel user`}
+                  note="Inspect user/usys.pl, kernel/trap.c, kernel/syscall.c, and kernel/sysproc.c at your pinned commit. xv6 was not executed in this environment (QEMU/RISC-V toolchain unavailable)."
+                />
+                <OSPracticeQA
+                  label="Practice"
+                  question="Does an internal VFS function call constitute a user/kernel transition?"
+                  answer="No; if both caller and callee execute within kernel code, it is an internal boundary."
+                />
+                <OSPracticeQA
+                  label="Interview challenge"
+                  question="Why teach xv6 when Linux is widely deployed?"
+                  answer="xv6 makes fundamental paths small enough to inspect. It is a teaching OS, not a replacement for Linux production features, drivers or locking complexity."
+                />
+                <OSReferences
+                  items={[
+                    { label: "MIT xv6", href: "https://pdos.csail.mit.edu/6.1810/2023/xv6.html" },
+                    { label: "RISC-V privileged architecture", href: "https://docs.riscv.org/reference/isa/priv/priv-index.html" },
+                  ]}
+                />
+              </OSLessonAddition>
             </div>
           </section>
         )}

@@ -81,6 +81,7 @@ import {
   Filter,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -402,8 +403,8 @@ export default function OSNetworking() {
   /* MASTERY CHECKLIST STATE                                                    */
   /* -------------------------------------------------------------------------- */
   const [checklist, setChecklist] = useState({
-    stackPath: true,
-    tcpVsUdp: true,
+    stackPath: false,
+    tcpVsUdp: false,
     socketLifecycle: false,
     ioMultiplexing: false,
     epollMechanics: false,
@@ -923,6 +924,59 @@ with socket.create_connection((HOST, PORT), timeout=3) as sock:
                   </pre>
                 </div>
               </div>
+            </div>
+            <div className="mt-6">
+              <OSLessonAddition kicker="Module 19 • Addition" title="The application owns message framing">
+                <p>
+                  TCP provides an ordered byte stream while the connection is functioning; it does not preserve application message boundaries. When a client sends "HELLO" and later "WORLD", a receiver might read <code className="font-mono text-xs">HEL</code>, <code className="font-mono text-xs">LOWOR</code> and <code className="font-mono text-xs">LD</code>, or a larger chunk. An application must implement framing. A newline delimiter can be appropriate for a simple text protocol; binary protocols frequently carry explicit lengths and validate those lengths before allocating memory.
+                </p>
+                <OSFigure
+                  src="/os-content/assets/os19-stream-framing.svg"
+                  alt="Sender writes HELLO and WORLD. Receiver can read HEL, LOWOR and LD then reconstruct HELLO WORLD according to framing."
+                  width={1200}
+                  height={600}
+                  caption="Two application messages may be split or coalesced into different stream reads."
+                />
+                <p>
+                  Blocking socket operations may wait for useful progress. Nonblocking operations report when they cannot proceed. A readiness mechanism such as <code className="font-mono text-xs">epoll</code> tells the program that an operation may make progress, not that a complete application message is waiting. With edge-triggered use, software commonly drains nonblocking operations until <code className="font-mono text-xs">EAGAIN</code>, taking care of EOF and errors.
+                </p>
+                <p>
+                  <strong>Backpressure case:</strong> A server produces responses faster than a client reads. A well-designed application uses bounded output queues, pauses upstream reads or generation, applies timeouts, or rejects work according to explicit policy. A bigger socket buffer postpones pressure; it does not fix a sustained mismatch in arrival and service rates.
+                </p>
+                <OSFigure
+                  src="/os-content/assets/hardware-reference.webp"
+                  alt="AI-generated top-down illustration of motherboard, processor, RAM modules, 2.5-inch solid-state drive, M.2-form-factor drive, hard disk assembly and PCIe Ethernet card."
+                  width={1280}
+                  height={853}
+                  badge="Illustrative hardware layout"
+                  caption="AI-generated illustrative hardware layout; not a verified product photograph. Connector appearances are illustrative; M.2 form factor does not identify the storage protocol."
+                />
+                <OSLabFiles
+                  title="Local demonstration — stream framing (TCP loopback verified; AF_UNIX blocked in pack sandbox)"
+                  commands={`python3 lab/tcp_loopback.py\n# Optional on Linux where AF_UNIX socket creation is permitted:\npython3 lab/local_labs.py socket`}
+                  files={[
+                    { href: "/os-content/lab/tcp_loopback.py", label: "tcp_loopback.py" },
+                    { href: "/os-content/lab/local_labs.py", label: "local_labs.py" },
+                  ]}
+                  note="The packaged tcp_loopback.py run passed (recv bytes 3, 3, 2 → ['one', 'two']). The optional AF_UNIX socket lab returned PermissionError (EPERM) in the pack sandbox and is not claimed as verified."
+                />
+                <OSPracticeQA
+                  label="Practice"
+                  question="A recv returned 2 bytes for a 6-byte message. Did TCP lose 4 bytes?"
+                  answer="Not necessarily. The application can receive the remaining stream bytes in later reads. EOF/error before completion is a separate case."
+                />
+                <OSPracticeQA
+                  label="Interview challenge"
+                  question="Why is one thread per connection not always ideal?"
+                  answer="Per-thread resources and scheduling overhead can dominate at high concurrency. Event loops or bounded worker models offer different trade-offs, but require careful state and backpressure management."
+                />
+                <OSReferences
+                  items={[
+                    { label: "tcp(7)", href: "https://man7.org/linux/man-pages/man7/tcp.7.html" },
+                    { label: "epoll(7)", href: "https://man7.org/linux/man-pages/man7/epoll.7.html" },
+                  ]}
+                />
+              </OSLessonAddition>
             </div>
           </section>
         )}

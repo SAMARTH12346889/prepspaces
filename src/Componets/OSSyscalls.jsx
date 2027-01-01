@@ -42,7 +42,8 @@ import {
   Split,
   FolderTree,
 } from "lucide-react";
-import ModuleNav from "./ModuleNav";
+import ModuleNav, { OS_MODULES } from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -583,6 +584,59 @@ for (;;) {
                 </div>
               </div>
             </article>
+
+            <OSLessonAddition kicker="Module 04 • Addition" title="Descriptor number is not the file">
+              <p>
+                A file descriptor is a small integer in a process's descriptor table. It refers to an open-file description maintained by the kernel, which can contain status flags and the current file offset for a seekable object. Separate calls to <code className="font-mono text-xs">open</code> may create separate open-file descriptions for the same inode; <code className="font-mono text-xs">dup</code> and inherited descriptors after <code className="font-mono text-xs">fork</code> can refer to the same one. Closing one descriptor removes one reference; other references may keep the object open.
+              </p>
+              <p>
+                This distinction explains surprising behavior: if fd 3 and fd 4 are duplicates, a read through fd 3 may advance the position observed by fd 4. For pipes and sockets, the notion of a seekable file offset does not apply. An operation can fail with <code className="font-mono text-xs">errno</code>; never treat all descriptors as regular files.
+              </p>
+              <OSFigure
+                src="/os-content/assets/os04-descriptor-sharing.svg"
+                alt="File descriptors 3 and 4 point to one open description with a shared offset. It references filesystem file/inode."
+                width={1200}
+                height={600}
+                caption="Two descriptor numbers can refer to one open-file description and share its offset."
+              />
+              <div>
+                <h4 className="font-bold text-[#111111]">Defensive I/O</h4>
+                <p className="mt-1">
+                  A successful read may return fewer bytes than requested. Zero on a stream normally means end of input, not "try again." A nonblocking read may fail with <code className="font-mono text-xs">EAGAIN</code>/<code className="font-mono text-xs">EWOULDBLOCK</code> and a blocking operation can be interrupted. Handle return values and errors deliberately. Similarly, a write may complete partially. Loop over remaining bytes as required by the application protocol; do not blindly retry permanent errors.
+                </p>
+              </div>
+              <OSLabFiles
+                title="Executable demonstration — shared offset & ESPIPE"
+                commands={`gcc -std=c11 -Wall -Wextra -pthread lab/systems_labs.c -o systems_labs\n./systems_labs descriptor\n./systems_labs process\n# Optional: only on a local system permitting ptrace.\nstrace -f -e trace=read,write,dup,lseek,wait4 ./systems_labs descriptor`}
+                files={[{ href: "/os-content/lab/systems_labs.c", label: "systems_labs.c" }]}
+                note="The first program creates a temporary file, duplicates its descriptor, reads one byte and observes a shared offset of 1, and verifies seeking a pipe fails with ESPIPE. Optional strace was blocked (EPERM) in the pack sandbox and is not claimed as verified."
+              />
+              <OSFigure
+                src="/os-content/assets/terminal-descriptors.svg"
+                alt="Shared open-file offset is 1; lseek on a pipe returns ESPIPE."
+                width={1200}
+                height={267}
+                badge="Verified local transcript · Linux C lab"
+                caption="Actual local output from ./systems_labs descriptor verifying shared offset=1 and ESPIPE on a pipe."
+              />
+              <OSPracticeQA
+                label="Practice"
+                question="Two separate open calls on one file each read a byte. Must they share an offset?"
+                answer="No; independent opens generally create independent open-file descriptions. Duplicates share the referenced description."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question="Does calling read always cause a context switch?"
+                answer="No. It may enter and leave the kernel on the same thread; blocking, preemption or another scheduling event can lead to a switch."
+              />
+              <OSReferences
+                items={[
+                  { label: "open(2)", href: "https://man7.org/linux/man-pages/man2/open.2.html" },
+                  { label: "lseek(2)", href: "https://man7.org/linux/man-pages/man2/lseek.2.html" },
+                  { label: "read(2)", href: "https://man7.org/linux/man-pages/man2/read.2.html" },
+                ]}
+              />
+            </OSLessonAddition>
 
             {/* LESSON 3: PROCESS CREATION AND EXECUTION */}
             <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
@@ -1268,14 +1322,14 @@ Timestamp: ${new Date().toISOString()}`;
           </button>
 
           <div className="text-xs text-[#6B6B6B] font-medium">
-            Module 4 of 13 · PrepSpaces Operating Systems Master Course
+            Module 4 of {OS_MODULES.length} · PrepSpaces Operating Systems Master Course
           </div>
 
           <button
-            onClick={() => navigate("/learning/os/scheduling")}
+            onClick={() => navigate("/learning/os/processes")}
             className="flex items-center gap-2 text-xs font-semibold text-[#C2410C] hover:text-[#C2410C] transition"
           >
-            Next: Module 5 (CPU Scheduling)
+            Next: Module 5 (Processes &amp; Lifecycle)
             <ArrowRight className="w-4 h-4" />
           </button>
         </section>

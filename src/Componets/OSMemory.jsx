@@ -50,7 +50,8 @@ import {
   Database,
   CpuIcon,
 } from "lucide-react";
-import ModuleNav from "./ModuleNav";
+import ModuleNav, { OS_MODULES } from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -555,7 +556,7 @@ return (
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555]">
                   <Database className="w-3.5 h-3.5" />
-                  Module 9 of 15
+                  Module 9 of {OS_MODULES.length}
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
                   PrepSpaces Operating Systems Master Course
@@ -864,6 +865,61 @@ return (
                 </div>
               </div>
             </article>
+
+            <OSLessonAddition kicker="Module 09 • Addition" title="Allocators, fragmentation and locality">
+              <p>
+                An allocator manages chunks inside memory regions obtained from a lower layer. It may maintain free lists, size classes or other metadata. A request can consume more bytes than the requested payload because of metadata, alignment and minimum block size. Internal fragmentation is this wasted space inside an allocated unit; external fragmentation consists of gaps between allocated units, where enough total free bytes may exist but no contiguous gap fits a request.
+              </p>
+              <p>
+                A simplified arena has holes at offsets 0 (12 bytes), 20 (8 bytes) and 35 (4 bytes). For a 6-byte request, first-fit selects the first 12-byte hole, leaving 6 bytes; best-fit selects the 8-byte hole, leaving 2 bytes. Neither strategy universally wins: future workloads, alignment, splitting and coalescing determine long-term fragmentation.
+              </p>
+              <OSFigure
+                src="/os-content/assets/os09-fragmentation.svg"
+                alt="Free holes of 12,8,4 bytes total 24; no hole is 16 bytes. First fit and best fit differ for a request of 6."
+                width={1200}
+                height={600}
+                caption="Free space can be fragmented into holes too small for a large request."
+              />
+              <p>
+                Real malloc implementations often use more sophisticated strategies. Freeing an object does not guarantee RSS immediately falls: an allocator may retain memory for reuse, and the process-to-kernel allocation mechanism varies. Do not infer a leak solely from a high, stable RSS value. Measure allocation growth over repeated operations and investigate object lifetime.
+              </p>
+              <OSLabFiles
+                title="Demonstration — allocator policy & locality teaching models"
+                commands={`python3 lab/local_labs.py allocator\npython3 lab/local_labs.py cache`}
+                files={[{ href: "/os-content/lab/local_labs.py", label: "local_labs.py" }]}
+                note="The allocator model intentionally ignores alignment and metadata. The locality model counts cache-line transitions, not actual CPU misses or runtime."
+              />
+              <OSFigure
+                src="/os-content/assets/terminal-allocator.svg"
+                alt="Teaching model computes first-fit at offset zero and best-fit at offset 20."
+                width={1200}
+                height={267}
+                badge="Verified local transcript · teaching model"
+                caption="Actual local output from python3 lab/local_labs.py allocator."
+              />
+              <OSFigure
+                src="/os-content/assets/terminal-locality.svg"
+                alt="Teaching model computes 4 and 16 cache-line transitions, not actual cache misses."
+                width={1200}
+                height={267}
+                badge="Verified local transcript · teaching model"
+                caption="Actual local output from python3 lab/local_labs.py cache."
+              />
+              <p>
+                <strong>Safety exercise:</strong> Sketch a free-list allocator with split and coalesce. Before splitting, reserve header and alignment overhead. After freeing, merge only adjacent compatible free blocks. Maintain an invariant that allocated ranges never overlap, each free range is within the arena and the sum of disjoint ranges plus metadata matches the arena's capacity.
+              </p>
+              <OSPracticeQA
+                label="Practice"
+                question="Holes of 12, 8 and 4 bytes have 24 total free bytes. Can one 16-byte contiguous allocation always fit?"
+                answer="No. The largest individual hole is 12."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question="What is a use-after-free versus a memory leak?"
+                answer="Use-after-free accesses storage after its lifetime; a leak keeps allocated storage that is no longer usefully reachable or released."
+              />
+              <OSReferences items={[{ label: "malloc(3)", href: "https://man7.org/linux/man-pages/man3/malloc.3.html" }]} />
+            </OSLessonAddition>
 
             {/* LESSON 4: MEMORY SAFETY & GC */}
             <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">

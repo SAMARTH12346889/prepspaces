@@ -72,6 +72,7 @@ import {
   CheckCheck,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -358,8 +359,8 @@ Observation:
   // Engineering Mastery Checklist (8 items)
   // ---------------------------------------------------------------------------
   const [checklist, setChecklist] = useState({
-    fd_vs_inode: true,
-    hard_vs_symlink: true,
+    fd_vs_inode: false,
+    hard_vs_symlink: false,
     extent_allocation: false,
     journal_recovery: false,
     vfs_mount: false,
@@ -502,11 +503,7 @@ return (
 
               <div className="prose prose-stone max-w-none text-[#555555] space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
-                  In Unix-like systems, the file abstraction unifies access to disparate kernel objects. A regular file,
-                  a directory, a terminal device, a named pipe (FIFO), and a network socket can all be accessed through
-                  the universal API: <code className="font-mono text-xs">open()</code>, <code className="font-mono text-xs">read()</code>,
-                  <code className="font-mono text-xs">write()</code>, <code className="font-mono text-xs">lseek()</code>, and
-                  <code className="font-mono text-xs">close()</code>.
+                  In Unix-like systems, many disparate kernel objects are exposed through file descriptors, sharing common calls such as <code className="font-mono text-xs">read()</code>, <code className="font-mono text-xs">write()</code>, and <code className="font-mono text-xs">close()</code>. However, not every operation applies to every descriptor. Regular files and some other seekable descriptors support <code className="font-mono text-xs">lseek()</code>; pipes and sockets are generally not seekable and may return <code className="font-mono text-xs">ESPIPE</code>. Different descriptors can also share one open-file description and file offset (see Module 4).
                 </p>
 
                 <h3 className="text-lg font-bold text-[#111111] mt-6">
@@ -534,6 +531,74 @@ return (
                 </div>
               </div>
             </section>
+
+            <OSLessonAddition kicker="Module 13 • Addition" title="Names, inodes and open descriptors">
+              <p>
+                Unix-like operating systems expose many objects through file descriptors, but not every operation is supported by every descriptor. Regular files are commonly seekable; a pipe, FIFO or socket does not support ordinary <code className="font-mono text-xs">lseek</code>, which fails with <code className="font-mono text-xs">ESPIPE</code> on Linux. Some objects have special semantics, so consult the API and check return values.
+              </p>
+              <OSFigure
+                src="/os-content/assets/os04-descriptor-sharing.svg"
+                alt="File descriptors 3 and 4 point to one open description with a shared offset. It references filesystem file/inode."
+                width={1200}
+                height={600}
+                caption="Two descriptor numbers can refer to one open-file description and share its offset."
+              />
+              <p>
+                A directory maps names to filesystem objects. An inode holds filesystem metadata and information needed to locate file data. A hard link creates another directory entry referencing the same inode, typically within the same filesystem. A symbolic link has its own inode and stores a path to resolve. Renaming or removing one hard-link name does not remove the remaining names. Removing the target of a symbolic link can leave a dangling link.
+              </p>
+              <p>
+                A descriptor may keep an opened file alive even after its last directory link is removed (subject to filesystem behavior and other references). This is one reason disk usage and the sum of visible file sizes can differ.
+              </p>
+              <OSFigure
+                src="/os-content/assets/os13-links.svg"
+                alt="data and hard point to the same inode and file bytes; sym points to path data through a separate symbolic link inode."
+                width={1200}
+                height={600}
+                caption="A hard link is another name for an inode; a symbolic link stores a path."
+              />
+              <OSLabFiles
+                title="Local experiment — temporary directory only"
+                commands={`python3 lab/local_labs.py links\n./systems_labs descriptor`}
+                files={[
+                  { href: "/os-content/lab/local_labs.py", label: "local_labs.py" },
+                  { href: "/os-content/lab/systems_labs.c", label: "systems_labs.c" },
+                ]}
+                note="Expected: hard link same inode True; symlink has own inode True; hard link survives; symlink dangling True. Neither experiment touches user files."
+              />
+              <OSFigure
+                src="/os-content/assets/terminal-links.svg"
+                alt="Hard link preserves data after removal of original name; symbolic link is dangling."
+                width={1200}
+                height={329}
+                badge="Verified local transcript · Python lab"
+                caption="Actual local output from python3 lab/local_labs.py links."
+              />
+              <OSFigure
+                src="/os-content/assets/terminal-descriptors.svg"
+                alt="Shared open-file offset is 1; lseek on a pipe returns ESPIPE."
+                width={1200}
+                height={267}
+                badge="Verified local transcript · Linux C lab"
+                caption="Actual local output from ./systems_labs descriptor."
+              />
+              <OSPracticeQA
+                label="Practice"
+                question="A file has two hard links. Delete one name. Does the data disappear?"
+                answer="No. The other link still references the inode. Space can be reclaimed when relevant links and retained references no longer keep it in use."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question="A process reports data written successfully. Is that data necessarily durable after power loss?"
+                answer="No. The data may be in a volatile cache. Durability depends on synchronization calls and storage/filesystem guarantees; see Module 16."
+              />
+              <OSReferences
+                items={[
+                  { label: "lseek(2)", href: "https://man7.org/linux/man-pages/man2/lseek.2.html" },
+                  { label: "link(2)", href: "https://man7.org/linux/man-pages/man2/link.2.html" },
+                  { label: "inode(7)", href: "https://man7.org/linux/man-pages/man7/inode.7.html" },
+                ]}
+              />
+            </OSLessonAddition>
 
             {/* Lesson 2: Inodes, Links, and Permissions */}
             <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">

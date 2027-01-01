@@ -74,6 +74,7 @@ import {
   Folder,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -416,8 +417,8 @@ brw-rw---- 1 root disk 259, 0 Oct 15 10:00 /dev/nvme0n1`,
   /* CHECKLIST STATE                                                            */
   /* -------------------------------------------------------------------------- */
   const [checklist, setChecklist] = useState({
-    item1: true,
-    item2: true,
+    item1: false,
+    item2: false,
     item3: false,
     item4: false,
     item5: false,
@@ -611,6 +612,56 @@ return (
                   </p>
                 </div>
               </div>
+            </div>
+            <div className="mt-6">
+              <OSLessonAddition kicker="Module 18 • Addition" title="Diagnose a bottleneck using evidence, not one metric">
+                <p>
+                  When a service is slow, high CPU percentage alone does not identify the root cause. A workload could be CPU-bound, waiting on storage, blocked on a lock, constrained by a cgroup, waiting for a downstream service or overloaded despite low utilization. Inspect several signals over the same observation interval.
+                </p>
+                <OSFigure
+                  src="/os-content/assets/os18-diagnostic-tree.svg"
+                  alt="Start with rising latency; collect CPU/runnable, memory pressure, and I/O queue evidence; correlate and retest."
+                  width={1200}
+                  height={600}
+                  caption="Start from symptoms, select evidence and then test a hypothesis."
+                />
+                <p>
+                  Linux load average is not CPU utilization: it includes certain runnable and uninterruptible tasks under Linux's accounting. RSS measures resident pages associated with a process; it is not a unique physical-memory footprint because pages can be shared. VSZ/VmSize includes virtual address space and can be large without equivalent physical residency. I/O wait is CPU accounting and must be interpreted with device latency and workload behavior.
+                </p>
+                <p>
+                  <strong>Case exercise:</strong> A service shows rising p95 response time, a stable CPU percentage, and more time waiting for storage operations. Hypothesis: a storage or access-pattern bottleneck. Collect request rates, process states, device latency and queue information; compare against a known-good interval. Avoid assuming a CPU upgrade will solve it. If profiling reveals a contended lock instead, revise the hypothesis.
+                </p>
+                <OSLabFiles
+                  title="Practical evidence collection (read-only)"
+                  commands={`python3 lab/local_labs.py proc\nvmstat 1 3\n# Optional on local Linux if tools and permissions are available:\n# iostat -xz 1 3`}
+                  files={[{ href: "/os-content/lab/local_labs.py", label: "local_labs.py" }]}
+                  note="Results vary by environment; do not label any one sample 'healthy' without a baseline. Distinguish the first vmstat line (since boot) from subsequent interval lines."
+                />
+                <OSFigure
+                  src="/os-content/assets/terminal-proc.svg"
+                  alt="Real local process memory and state excerpt; numbers vary each run."
+                  width={1200}
+                  height={391}
+                  badge="Verified local transcript · Linux /proc"
+                  caption="Actual local output from python3 lab/local_labs.py proc; values vary per run."
+                />
+                <OSPracticeQA
+                  label="Practice"
+                  question="VmSize = 400 MiB and VmRSS = 60 MiB. Can you conclude it uses 400 MiB of RAM?"
+                  answer="No. Virtual size includes mappings that may not be resident; resident pages may also be shared."
+                />
+                <OSPracticeQA
+                  label="Interview challenge"
+                  question="Why correlate p95 latency with queue depth and service time?"
+                  answer="Tail latency can rise from queuing or slowed processing even when average latency looks acceptable. Compare correlated measurements before choosing remediation."
+                />
+                <OSReferences
+                  items={[
+                    { label: "proc_pid_status(5)", href: "https://man7.org/linux/man-pages/man5/proc_pid_status.5.html" },
+                    { label: "vmstat(8)", href: "https://man7.org/linux/man-pages/man8/vmstat.8.html" },
+                  ]}
+                />
+              </OSLessonAddition>
             </div>
           </section>
         )}

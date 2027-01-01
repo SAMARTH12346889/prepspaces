@@ -48,7 +48,8 @@ import {
   Key,
   ShieldAlert,
 } from "lucide-react";
-import ModuleNav from "./ModuleNav";
+import ModuleNav, { OS_MODULES } from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -433,7 +434,7 @@ return (
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555]">
                   <Lock className="w-3.5 h-3.5" />
-                  Module 8 of 15
+                  Module 8 of {OS_MODULES.length}
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
                   PrepSpaces Operating Systems Master Course
@@ -732,6 +733,53 @@ pthread_mutex_unlock(&mutex);`}</pre>
                 </p>
               </div>
             </article>
+
+            <OSLessonAddition kicker="Module 08 • Addition" title="Synchronization: reason from invariants, not timing">
+              <p>
+                A race condition is a bug whose outcome depends on the order of concurrent events. A C data race has a more specific meaning: conflicting unsynchronized accesses to the same memory location by different threads, where at least one is a write and the accesses are not both atomic. Such a data race can produce undefined behavior. Even data-race-free atomic operations can violate a larger logical invariant—two atomic loads followed by two stores can lose one increment.
+              </p>
+              <p>
+                Consider transferring an amount between accounts in a teaching model. The invariant is that the total across both accounts does not change. Updating each balance independently can expose an inconsistent intermediate state. A suitable lock or transactional protocol protects the whole invariant, not simply each integer.
+              </p>
+              <OSFigure
+                src="/os-content/assets/os08-deadlock-graph.svg"
+                alt="T1 holds A and waits for B, T2 holds B and waits for A. Both taking A then B removes this wait cycle."
+                width={1200}
+                height={600}
+                caption="Opposite lock order creates a circular dependency; consistent acquisition order removes that cycle."
+              />
+              <div>
+                <h4 className="font-bold text-[#111111]">Deadlock analysis</h4>
+                <p className="mt-1">
+                  T1 holds lock A and waits for B. T2 holds B and waits for A. Neither can progress. If all code acquires A before B and releases locks when finished, this specific circular wait cannot occur. Do not use arbitrary sleeps as a correctness fix. A condition variable wait should recheck its predicate in a loop because waking does not guarantee that the condition remains true.
+                </p>
+              </div>
+              <OSLabFiles
+                title="Demonstrate without invoking undefined behavior"
+                commands={`gcc -std=c11 -Wall -Wextra -pthread lab/systems_labs.c -o systems_labs\n./systems_labs threads`}
+                files={[{ href: "/os-content/lab/systems_labs.c", label: "systems_labs.c" }]}
+                note="Observed result: 1 (logical lost update, not an unsynchronized C data race) vs 2 with atomic fetch_add. For multi-field invariants, one fetch_add is not a replacement for a lock."
+              />
+              <OSFigure
+                src="/os-content/assets/terminal-threads.svg"
+                alt="Separate load-store increments give 1; fetch-add gives 2."
+                width={1200}
+                height={267}
+                badge="Verified local transcript · Linux C lab"
+                caption="Actual local output from ./systems_labs threads."
+              />
+              <OSPracticeQA
+                label="Practice"
+                question="In the wait-for graph T1→T2→T3→T1, what is the first prevention strategy to inspect?"
+                answer="Look for a consistent lock-acquisition order. A cycle alone must be interpreted in the system's resource model; for single-instance lock ownership it indicates deadlock if the waits cannot otherwise resolve."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question="Compare a counting semaphore and a mutex."
+                answer="A semaphore tracks permits (for example, bounded pool slots); a mutex normally protects a critical section with ownership rules. A binary semaphore may model exclusion but is not necessarily a mutex equivalent."
+              />
+              <OSReferences items={[{ label: "POSIX pthread_cond_wait(3p)", href: "https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html" }]} />
+            </OSLessonAddition>
 
             {/* LESSON 3: CLASSICAL CONCURRENCY PROBLEMS */}
             <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">

@@ -45,7 +45,8 @@ import {
   GitBranch,
   Split,
 } from "lucide-react";
-import ModuleNav from "./ModuleNav";
+import ModuleNav, { OS_MODULES } from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -476,7 +477,7 @@ return (
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555]">
                   <Split className="w-3.5 h-3.5" />
-                  Module 7 of 15
+                  Module 7 of {OS_MODULES.length}
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
                   PrepSpaces Operating Systems Master Course
@@ -897,6 +898,60 @@ return (
                 </ul>
               </div>
             </article>
+
+            <OSLessonAddition kicker="Module 07 • Addition" title="Thread ownership and measurable scaling">
+              <p>
+                Threads of one process typically share the address space and open descriptors, while keeping distinct stacks, register states and thread-local storage. A shared pointer can reference a common object but access must obey synchronization rules. Joining a thread waits for termination and allows its resources to be reclaimed; detaching a POSIX thread changes joinability, not its scheduling priority.
+              </p>
+              <OSFigure
+                src="/os-content/assets/os07-thread-memory.svg"
+                alt="One process contains shared code, heap, globals and descriptors, and separate thread stacks, registers and thread-local instances."
+                width={1200}
+                height={600}
+                caption="Threads share process resources but have their own execution state and stacks."
+              />
+              <p>
+                Design a thread pool rather than launching an unbounded thread for every task. A bounded queue decouples producers from workers and defines what happens when demand exceeds capacity. A CPU-bound worker count often begins near the available CPU count and is tuned by measurement. I/O-bound workloads can benefit from more concurrency, but memory, descriptors and downstream rate limits still matter.
+              </p>
+              <div>
+                <h4 className="font-bold text-[#111111]">Amdahl's Law example</h4>
+                <p className="mt-1">
+                  If 80% of a program is parallelizable and 20% serial, ideal speedup on four workers is 1/(0.20 + 0.80/4) = 2.5. On infinitely many workers the speedup approaches 5, before accounting for synchronization, scheduling or hardware limits. A measurement exceeding or falling below the simple model can reflect cache effects, changed work and nonideal overhead—not necessarily a calculation error.
+                </p>
+              </div>
+              <OSFigure
+                src="/os-content/assets/os21-false-sharing.svg"
+                alt="Packed independent counters A and B share one cache line; aligned placement in separate lines can avoid ownership traffic."
+                width={1200}
+                height={600}
+                caption="False sharing model: independent counters in the same cache line can trigger coherence traffic (illustrative 64-byte line)."
+              />
+              <OSLabFiles
+                title="Lab — atomic versus composed operations"
+                commands={`gcc -std=c11 -Wall -Wextra -pthread lab/systems_labs.c -o systems_labs\n./systems_labs threads`}
+                files={[{ href: "/os-content/lab/systems_labs.c", label: "systems_labs.c" }]}
+                note="Uses two threads and a rendezvous so both read the same atomic value before storing an increment (result 1 = logical lost update, no C data race). Replacing load/store with atomic fetch_add produces 2. Not a performance benchmark."
+              />
+              <OSFigure
+                src="/os-content/assets/terminal-threads.svg"
+                alt="Separate load-store increments give 1; fetch-add gives 2."
+                width={1200}
+                height={267}
+                badge="Verified local transcript · Linux C lab"
+                caption="Actual local output from ./systems_labs threads."
+              />
+              <OSPracticeQA
+                label="Practice"
+                question="Is thread-local storage shared just because the process address space is shared?"
+                answer="Each thread has a distinct instance of its thread-local object. Explicitly sharing a pointer to an object still requires suitable lifetime and access discipline."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question="Why can adding workers reduce performance?"
+                answer="Contention, false sharing, context switching, memory bandwidth and a serial bottleneck can outweigh parallel work."
+              />
+              <OSReferences items={[{ label: "pthread_create(3)", href: "https://man7.org/linux/man-pages/man3/pthread_create.3.html" }]} />
+            </OSLessonAddition>
 
             {/* LESSON 5: AMDAHL'S LAW & FALSE SHARING */}
             <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">

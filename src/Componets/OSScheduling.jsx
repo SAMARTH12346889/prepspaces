@@ -44,7 +44,14 @@ import {
   Timer,
   GitBranch,
 } from "lucide-react";
-import ModuleNav from "./ModuleNav";
+import ModuleNav, { OS_MODULES } from "./ModuleNav";
+import {
+  DEFAULT_OS_WORKLOAD,
+  scheduleJobs,
+  formatBenchmarkReport,
+  formatSingleResultReport,
+} from "./osSchedulerEngine";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -67,142 +74,36 @@ export default function OSScheduling() {
   const [rrQuantum, setRrQuantum] = useState(2);
   const [contextSwitchCost, setContextSwitchCost] = useState(0);
 
-  // Standard Worked Example Dataset (from Curriculum)
-  const sampleProcesses = [
-    { name: "P1", arrival: 0, burst: 6, priority: 2, color: "bg-[#3F3F46] text-white border-[#3F3F46]" },
-    { name: "P2", arrival: 1, burst: 2, priority: 1, color: "bg-emerald-500 text-white border-emerald-600" },
-    { name: "P3", arrival: 2, burst: 4, priority: 3, color: "bg-[#FF6B2C] text-white border-[#C2410C]" },
-    { name: "P4", arrival: 4, burst: 1, priority: 2, color: "bg-amber-500 text-white border-amber-600" },
-  ];
+  // Standard Worked Example Dataset (authoritative CPU-only model)
+  const sampleProcesses = DEFAULT_OS_WORKLOAD;
 
-  // Dynamic Simulator Engine: Computes exact schedule timeline and metrics
+  // Dynamic Simulator Engine: Single source of truth for timeline, table, metrics, and terminal output
   const simulationResults = useMemo(() => {
-    const jobs = sampleProcesses.map((p) => ({
-      ...p,
-      remaining: p.burst,
-      firstStart: null,
-      completion: null,
-      waiting: 0,
-      turnaround: 0,
-      response: 0,
-    }));
-
-    let time = 0;
-    const timeline = [];
-    const completed = [];
-    let current = null;
-    let currentSlice = 0;
-    const readyQueue = [];
-
-    // Safety limit of 100 cycles to prevent any infinite loop
-    while (completed.length < jobs.length && time < 100) {
-      // 1. Admit arrivals at current time
-      jobs.forEach((j) => {
-        if (j.arrival === time && !readyQueue.includes(j) && !completed.includes(j) && j !== current) {
-          readyQueue.push(j);
-        }
-      });
-
-      // 2. Algorithm Dispatch Logic
-      if (selectedAlgorithm === "FCFS") {
-        if (!current && readyQueue.length > 0) {
-          current = readyQueue.shift();
-          if (current.firstStart === null) current.firstStart = time;
-        }
-      } else if (selectedAlgorithm === "SJF") {
-        if (!current && readyQueue.length > 0) {
-          readyQueue.sort((a, b) => a.burst - b.burst || a.arrival - b.arrival);
-          current = readyQueue.shift();
-          if (current.firstStart === null) current.firstStart = time;
-        }
-      } else if (selectedAlgorithm === "SRTF") {
-        if (current) readyQueue.push(current);
-        if (readyQueue.length > 0) {
-          readyQueue.sort((a, b) => a.remaining - b.remaining || a.arrival - b.arrival);
-          current = readyQueue.shift();
-          if (current.firstStart === null) current.firstStart = time;
-        }
-      } else if (selectedAlgorithm === "Priority") {
-        // Lower numeric value = higher priority
-        if (!current && readyQueue.length > 0) {
-          readyQueue.sort((a, b) => a.priority - b.priority || a.arrival - b.arrival);
-          current = readyQueue.shift();
-          if (current.firstStart === null) current.firstStart = time;
-        }
-      } else if (selectedAlgorithm === "RR") {
-        if (current) {
-          if (currentSlice >= rrQuantum) {
-            readyQueue.push(current);
-            current = readyQueue.shift();
-            currentSlice = 0;
-            if (current && current.firstStart === null) current.firstStart = time;
-          }
-        } else if (readyQueue.length > 0) {
-          current = readyQueue.shift();
-          currentSlice = 0;
-          if (current.firstStart === null) current.firstStart = time;
-        }
-      }
-
-      // 3. Execute 1 time unit
-      if (current) {
-        timeline.push({ time, process: current.name, color: current.color });
-        current.remaining--;
-        currentSlice++;
-
-        if (current.remaining === 0) {
-          current.completion = time + 1;
-          current.turnaround = current.completion - current.arrival;
-          current.waiting = current.turnaround - current.burst;
-          current.response = current.firstStart - current.arrival;
-          completed.push(current);
-          current = null;
-          currentSlice = 0;
-        }
-      } else {
-        timeline.push({ time, process: "IDLE", color: "bg-[#E5E5E5] text-[#555555] border-[#D4D4D8]" });
-      }
-
-      time++;
-    }
-
-    const avgTAT = jobs.reduce((acc, j) => acc + j.turnaround, 0) / jobs.length;
-    const avgWT = jobs.reduce((acc, j) => acc + j.waiting, 0) / jobs.length;
-    const avgRT = jobs.reduce((acc, j) => acc + j.response, 0) / jobs.length;
-    const totalTime = time;
-    const throughput = (jobs.length / totalTime).toFixed(3);
-
-    return { jobs, timeline, avgTAT, avgWT, avgRT, totalTime, throughput };
+    const res = scheduleJobs(sampleProcesses, selectedAlgorithm, rrQuantum);
+    return {
+      ...res,
+      jobs: res.rows.map((r) => ({ ...r, firstStart: r.start })),
+      timeline: res.unitTimeline,
+      avgTAT: res.turnaround,
+      avgWT: res.waiting,
+      avgRT: res.response,
+      totalTime: res.total,
+      throughput: res.throughput.toFixed(3),
+      utilizationPct: (res.utilization * 100).toFixed(1),
+    };
   }, [selectedAlgorithm, rrQuantum]);
 
-  // Terminal Simulator State (Capstone Simulator Sandbox)
-  const [terminalHistory, setTerminalHistory] = useState([
+  // Terminal Simulator State — derived dynamically from the exact same engine
+  const [terminalHistory, setTerminalHistory] = useState(() => [
     {
       cmd: "python3 scheduler_sim.py",
-      out: `=== CPU SCHEDULING SIMULATION RESULTS ===
-Workload: 4 processes (P1: 6, P2: 2, P3: 4, P4: 1)
-
-Algorithm: FCFS
-  P1: ST=0, CT=6,  TAT=6,  WT=0,  RT=0
-  P2: ST=6, CT=8,  TAT=7,  WT=5,  RT=5
-  P3: ST=8, CT=12, TAT=10, WT=6,  RT=6
-  P4: ST=12,CT=13, TAT=9,  WT=8,  RT=8
-  Averages: TAT=8.00, WT=4.75, RT=4.75, Throughput=0.308 jobs/unit
-
-Algorithm: SJF (Shortest Job First)
-  P1: ST=0, CT=6,  TAT=6,  WT=0,  RT=0
-  P4: ST=6, CT=7,  TAT=3,  WT=2,  RT=2
-  P2: ST=7, CT=9,  TAT=8,  WT=6,  RT=6
-  P3: ST=9, CT=13, TAT=11, WT=7,  RT=7
-  Averages: TAT=7.00, WT=3.75, RT=3.75, Throughput=0.308 jobs/unit
-
-Algorithm: SRTF (Preemptive Shortest Remaining Time First)
-  Timeline: P1[0-1], P2[1-3], P4[4-5], P3[5-9], P1[9-14]
-  Averages: TAT=5.50, WT=2.25, RT=1.25, Throughput=0.286 jobs/unit
-
-Algorithm: Round Robin (quantum=2)
-  Timeline: P1[0-2], P2[2-4], P3[4-6], P1[6-8], P4[8-9], P3[9-11], P1[11-13]
-  Averages: TAT=7.25, WT=4.00, RT=1.75, Throughput=0.308 jobs/unit`,
+      out: [
+        formatBenchmarkReport(DEFAULT_OS_WORKLOAD, 2),
+        "",
+        formatSingleResultReport(scheduleJobs(DEFAULT_OS_WORKLOAD, "srtf", 2)),
+        "",
+        formatSingleResultReport(scheduleJobs(DEFAULT_OS_WORKLOAD, "rr", 2)),
+      ].join("\n"),
       type: "success",
     },
   ]);
@@ -290,36 +191,31 @@ Algorithm: Round Robin (quantum=2)
     } else if (raw.includes("taskset")) {
       output = `pid 4892's current affinity list: 0-7\n[Task permitted to run on any of the 8 logical cores]`;
       type = "info";
-    } else if (raw.includes("quantum 1")) {
-      output = `Running Round Robin with quantum=1:
-  Timeline slices: 13 switches
-  Average Turnaround Time: 6.75
-  Average Response Time: 1.00 (Outstanding responsiveness!)
-  Context switch count increased by 85% compared to quantum=4.`;
-      type = "success";
+    } else if (raw.includes("quantum")) {
+      const qMatch = raw.match(/--quantum\s+(-?\d+)/);
+      const qVal = qMatch ? Number(qMatch[1]) : 1;
+      try {
+        const res = scheduleJobs(sampleProcesses, "rr", qVal);
+        output = formatSingleResultReport(res);
+        type = "success";
+      } catch (err) {
+        output = `Error: ${err.message}`;
+        type = "error";
+      }
     } else if (raw.includes("context-switch")) {
       output = `Modeling Context-Switch Overhead (c=1 unit per switch):
   Useful CPU fraction U = q / (q + c) = 2 / (2 + 1) = 66.7%
-  33.3% of total CPU cycles consumed purely by kernel state saving and cache invalidation!`;
+  (Illustrative formula only; the discrete simulator above models zero switch overhead.)`;
       type = "warning";
     } else if (raw.includes("interactive")) {
-      output = `Simulating Interactive Workload (Short bursts + frequent I/O):
-  SJF/SRTF achieves Response Time = 0.50 units
-  FCFS suffers Convoy Effect: Response Time = 6.20 units`;
+      output = formatSingleResultReport(scheduleJobs(sampleProcesses, "srtf", rrQuantum));
       type = "success";
     } else if (raw.includes("scheduler_sim.py")) {
-      output = `=== CPU SCHEDULING BENCHMARK REPORT ===
-Comparing 5 Algorithms on Standard Workload:
----------------------------------------------------------------
-Algorithm   Avg Turnaround   Avg Waiting   Avg Response   Throughput
----------------------------------------------------------------
-FCFS        8.00             4.75          4.75           0.308
-SJF         7.00             3.75          3.75           0.308
-SRTF        5.50             2.25          1.25           0.286
-Priority    8.25             5.00          4.50           0.308
-RR (q=2)    7.25             4.00          1.75           0.308
----------------------------------------------------------------
-Conclusion: SRTF optimizes turnaround; Round Robin optimizes response.`;
+      output = [
+        formatBenchmarkReport(sampleProcesses, rrQuantum),
+        "",
+        formatSingleResultReport(scheduleJobs(sampleProcesses, selectedAlgorithm, rrQuantum)),
+      ].join("\n");
       type = "success";
     } else {
       output = `bash: ${raw}: simulated command complete. Type 'help' to view available scheduling lab commands.`;
@@ -603,6 +499,82 @@ return (
               </div>
             </article>
 
+            <OSLessonAddition kicker="Module 06 • Verified Worked Example" title="Derive every metric from one timeline">
+              <p>
+                For a single CPU, positive burst lengths, zero context-switch cost and no I/O waits, use: turnaround = completion − arrival; waiting = turnaround − CPU burst; response = first start − arrival. Throughput is completed jobs divided by the elapsed observation interval; CPU utilization is busy time divided by elapsed time. This is a discrete teaching model, not Linux EEVDF.
+              </p>
+              <p>
+                Workload: <strong>P1(0, 6, 2), P2(1, 2, 1), P3(2, 4, 3), P4(4, 1, 2)</strong> — lower priority numbers mean higher priority, with ties broken by arrival time then input order.
+              </p>
+              <div>
+                <h4 className="font-bold text-[#111111]">Corrected SRTF worked example</h4>
+                <p className="mt-1">
+                  At t=1 P2 arrives and preempts P1. P2 completes at t=3. P3 has 4 remaining units while P1 has 5, so P3 runs from 3 to 4. P4 arrives at 4 with burst 1, runs until 5, then P3 finishes at 8 and P1 at 13. No idle slot exists at 3–4. Total 13 units; throughput 4/13 ≈ 0.308 jobs/unit; utilization 100%.
+                </p>
+                <div className="mt-3 overflow-x-auto">
+                  <table className="min-w-full border border-[#E5E5E5] text-left text-xs font-mono">
+                    <thead className="bg-[#F4F4F5] font-sans font-semibold text-[#555555]">
+                      <tr>
+                        <th className="border-b px-3 py-2">Process</th>
+                        <th className="border-b px-3 py-2 text-right">Start</th>
+                        <th className="border-b px-3 py-2 text-right">Complete</th>
+                        <th className="border-b px-3 py-2 text-right">Turnaround</th>
+                        <th className="border-b px-3 py-2 text-right">Waiting</th>
+                        <th className="border-b px-3 py-2 text-right">Response</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E5E5E5]">
+                      <tr><td className="px-3 py-1.5 font-bold text-[#111111]">P1</td><td className="px-3 py-1.5 text-right">0</td><td className="px-3 py-1.5 text-right">13</td><td className="px-3 py-1.5 text-right">13</td><td className="px-3 py-1.5 text-right">7</td><td className="px-3 py-1.5 text-right">0</td></tr>
+                      <tr><td className="px-3 py-1.5 font-bold text-[#111111]">P2</td><td className="px-3 py-1.5 text-right">1</td><td className="px-3 py-1.5 text-right">3</td><td className="px-3 py-1.5 text-right">2</td><td className="px-3 py-1.5 text-right">0</td><td className="px-3 py-1.5 text-right">0</td></tr>
+                      <tr><td className="px-3 py-1.5 font-bold text-[#111111]">P3</td><td className="px-3 py-1.5 text-right">3</td><td className="px-3 py-1.5 text-right">8</td><td className="px-3 py-1.5 text-right">6</td><td className="px-3 py-1.5 text-right">2</td><td className="px-3 py-1.5 text-right">1</td></tr>
+                      <tr><td className="px-3 py-1.5 font-bold text-[#111111]">P4</td><td className="px-3 py-1.5 text-right">4</td><td className="px-3 py-1.5 text-right">5</td><td className="px-3 py-1.5 text-right">1</td><td className="px-3 py-1.5 text-right">0</td><td className="px-3 py-1.5 text-right">0</td></tr>
+                      <tr className="bg-[#F4F4F5]/80 font-bold text-[#111111]"><td className="px-3 py-1.5 font-sans">Mean</td><td className="px-3 py-1.5 text-right">—</td><td className="px-3 py-1.5 text-right">—</td><td className="px-3 py-1.5 text-right text-[#C2410C]">5.50</td><td className="px-3 py-1.5 text-right">2.25</td><td className="px-3 py-1.5 text-right text-emerald-700">0.25</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <OSFigure
+                  src="/os-content/assets/os06-srtf-gantt.svg"
+                  alt="Exact verified scheduling timeline: P1 0–1, P2 1–3, P3 3–4, P4 4–5, P3 5–8, P1 8–13. Mean turnaround 5.50 | mean waiting 2.25 | mean response 0.25"
+                  width={1200}
+                  height={600}
+                  caption="Verified SRTF timeline (zero context-switch cost; no idle interval at 3–4)."
+                />
+              </div>
+              <div>
+                <h4 className="font-bold text-[#111111]">Corrected Round Robin worked example (quantum = 2)</h4>
+                <p className="mt-1">
+                  Arrivals at a quantum boundary are admitted before requeueing the unfinished job. Timeline: P1 0–2, P2 2–4, P3 4–6, P1 6–8, P4 8–9, P3 9–11, P1 11–13. Completions: 13, 4, 11, 9. Turnarounds: 13, 3, 9, 5. Waiting: 7, 1, 5, 4. Responses: 0, 1, 2, 4. Mean turnaround <strong>7.50</strong>, waiting <strong>4.25</strong>, response <strong>1.75</strong>.
+                </p>
+                <OSFigure
+                  src="/os-content/assets/os06-rr-gantt.svg"
+                  alt="Exact verified scheduling timeline: P1 0–2, P2 2–4, P3 4–6, P1 6–8, P4 8–9, P3 9–11, P1 11–13. Mean turnaround 7.50 | mean waiting 4.25 | mean response 1.75"
+                  width={1200}
+                  height={600}
+                  caption="Verified Round Robin (q = 2) timeline with boundary arrival admission before requeue."
+                />
+              </div>
+              <OSLabFiles
+                title="Verified teaching model — os_workbench.py"
+                commands={`python3 lab/os_workbench.py test\npython3 lab/os_workbench.py schedule --algorithm srtf\npython3 lab/os_workbench.py schedule --algorithm rr --quantum 2`}
+                files={[
+                  { href: "/os-content/lab/os_workbench.py", label: "os_workbench.py" },
+                  { href: "/os-content/lab/test_workbench.py", label: "test_workbench.py" },
+                ]}
+                note="The interactive simulator in Tab 2 computes its Gantt timeline, table, metrics, and terminal output from this exact single specification (discrete teaching model, not Linux EEVDF)."
+              />
+              <OSPracticeQA
+                label="Practice"
+                question="One job arrives at t=3, burst 2. Is the elapsed time 2 or 5 when observing from t=0?"
+                answer="5; idle 0–3 and busy 3–5. Utilization is 2/5 = 40%."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question="Why can a smaller RR quantum hurt throughput?"
+                answer="More switches can incur scheduler, register, cache and memory-related cost. The zero-overhead model above omits those costs. Compare several quantum values before choosing a policy."
+              />
+              <OSReferences items={[{ label: "OSTEP scheduling chapters", href: "https://pages.cs.wisc.edu/~remzi/OSTEP/" }]} />
+            </OSLessonAddition>
+
             {/* LESSON 3: CLASSICAL SCHEDULING ALGORITHMS */}
             <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
@@ -792,7 +764,7 @@ return (
                     Interactive CPU Scheduling Simulator &amp; Gantt Visualizer
                   </h3>
                   <p className="text-xs sm:text-sm text-[#555555] mt-1">
-                    Select an algorithm to dynamically generate Gantt timelines, compute turnaround ($TAT$), waiting ($WT$), and response times ($RT$) for the 4-process workload.
+                    Select an algorithm to dynamically generate Gantt timelines, compute turnaround ($TAT$), waiting ($WT$), and response times ($RT$) for the 4-process workload (discrete single-core teaching model; zero context-switch cost; lower priority value first; not Linux EEVDF).
                   </p>
                 </div>
               </div>
@@ -853,7 +825,9 @@ return (
               <div className="space-y-2">
                 <div className="text-xs font-bold text-[#555555] uppercase tracking-wide flex justify-between">
                   <span>Gantt Execution Timeline (Total Duration: {simulationResults.totalTime} Time Units)</span>
-                  <span className="font-mono text-[#C2410C]">Throughput: {simulationResults.throughput} jobs/unit</span>
+                  <span className="font-mono text-[#C2410C]">
+                    Throughput: {simulationResults.throughput} jobs/unit · Util: {simulationResults.utilizationPct}%
+                  </span>
                 </div>
 
                 <div className="overflow-x-auto p-1 bg-[#F4F4F5] rounded-xl border border-[#D4D4D8]">
@@ -1225,7 +1199,7 @@ Timestamp: ${new Date().toISOString()}`;
           </button>
 
           <div className="text-xs text-[#6B6B6B] font-medium">
-            Module 6 of 15 · PrepSpaces Operating Systems Master Course
+            Module 6 of {OS_MODULES.length} · PrepSpaces Operating Systems Master Course
           </div>
 
           <button

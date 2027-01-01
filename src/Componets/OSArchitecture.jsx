@@ -39,6 +39,7 @@ import {
   Binary,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -379,6 +380,75 @@ return (
                 </div>
               </div>
             </section>
+
+            <OSLessonAddition kicker="Module 02 • Addition" title="Instructions are not system calls">
+              <p>
+                A typical instruction reads or changes architectural state, such as registers or memory. Real processors can pipeline, speculate and execute instructions out of order internally, yet retire them according to the architecture's rules. A fetch–decode–execute–commit diagram is a useful instruction-level model, not a description of four equal clock cycles on every CPU.
+              </p>
+              <p>
+                Consider an application incrementing a local counter. Its instructions may load, compute and store. It may never call the operating system. A hardware timer interrupt can nevertheless transfer control to an interrupt handler in privileged mode. The kernel records enough state to resume execution, services the interrupt and may select another runnable thread. A mode transition is not automatically a process switch.
+              </p>
+              <OSFigure
+                src="/os-content/assets/os02-timer-interrupt.svg"
+                alt="Running user instructions, timer interrupt, privileged handler, scheduler decision."
+                width={1200}
+                height={600}
+                caption="A hardware timer can return control to the kernel without an application voluntarily yielding."
+              />
+              <div>
+                <h4 className="font-bold text-[#111111]">Memory latency is hierarchical</h4>
+                <p className="mt-1">
+                  Registers and caches are close to execution units. Main memory is farther away and normally much slower; accessing a storage-backed page after a fault can take longer still. Exact latencies vary by processor, workload and hardware. Spatial locality means accessing nearby addresses; temporal locality means reusing recently used data. Neither guarantees cache hits.
+                </p>
+                <p className="mt-2">
+                  <strong>Worked example (simplified):</strong> Assume a row-major 4 × 4 matrix of 8-byte values with 32-byte aligned cache lines. Each row occupies one line. Row-major traversal changes line four times including the first reference; column-wise traversal changes lines sixteen times in this model. Four unique lines are touched in both cases. This is a line-transition count, not a cache miss count—real cache capacity, associativity and prefetching matter.
+                </p>
+              </div>
+              <OSLabFiles
+                title="Practical lab — cache locality & object layout"
+                commands={`python3 lab/local_labs.py cache\ngcc -std=c11 -Wall -Wextra -pthread lab/systems_labs.c -o systems_labs\n./systems_labs layout\nreadelf -h systems_labs`}
+                files={[
+                  { href: "/os-content/lab/local_labs.py", label: "local_labs.py" },
+                  { href: "/os-content/lab/systems_labs.c", label: "systems_labs.c" },
+                ]}
+                note="The first model reports 4 and 16 line transitions; the second reports compiler-specific object layout. In the ELF header identify the machine architecture and file class; do not assume x86-64 or a specific ABI on every computer."
+              />
+              <OSFigure
+                src="/os-content/assets/terminal-locality.svg"
+                alt="Teaching model computes 4 and 16 cache-line transitions, not actual cache misses."
+                width={1200}
+                height={267}
+                badge="Verified local transcript · teaching model"
+                caption="Actual local output from python3 lab/local_labs.py cache (line-transition count, not hardware cache misses)."
+              />
+              <OSFigure
+                src="/os-content/assets/terminal-layout.svg"
+                alt="Compiler object size and offsets, dependent on ABI."
+                width={1200}
+                height={267}
+                badge="Verified local transcript · ABI-dependent"
+                caption="Actual local output from ./systems_labs layout; offsets depend on compiler and ABI."
+              />
+              <OSFigure
+                src="/os-content/assets/hardware-reference.webp"
+                alt="AI-generated top-down illustration of motherboard, processor, RAM modules, 2.5-inch solid-state drive, M.2-form-factor drive, hard disk assembly and PCIe Ethernet card."
+                width={1280}
+                height={853}
+                badge="Illustrative hardware layout"
+                caption="AI-generated illustrative hardware layout; not a verified product photograph. Connector appearances are illustrative; M.2 form factor does not identify the storage protocol."
+              />
+              <OSPracticeQA
+                label="Practice"
+                question="An instruction invokes an invalid memory access. Is it a timer interrupt?"
+                answer="No. It is a synchronous exception associated with the executing instruction. A timer interrupt is normally asynchronous relative to instruction semantics."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question='Why is DMA not "CPU-free I/O"?'
+                answer="Devices can transfer data without a CPU copying every byte, but software configures transfers, manages mappings and handles completion; interrupts, polling and coherence can consume CPU time."
+              />
+              <OSReferences items={[{ label: "Linux DMA API", href: "https://docs.kernel.org/core-api/dma-api-howto.html" }]} />
+            </OSLessonAddition>
 
             {/* 2. CPU Registers and Execution State */}
             <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
@@ -1370,7 +1440,7 @@ return (
               Module 2 Completion Criteria
             </h4>
             <p className="mt-1 leading-relaxed">
-              You are ready to advance to <strong>Module 3: Processes, Threads, and CPU Scheduling</strong> when you can explain CPU register execution state, distinguish mode switching from context switching, trace a system call lifecycle, describe interrupt-driven scheduling, calculate a 12-bit page offset, explain how DMA enables concurrent I/O, and trace the Linux boot sequence from CPU reset to PID 1.
+              You are ready to advance to <strong>Module 3: C &amp; Systems Programming</strong> when you can explain CPU register execution state, distinguish mode switching from context switching, trace a system call lifecycle, describe interrupt-driven scheduling, calculate a 12-bit page offset, explain how DMA enables concurrent I/O, and trace the Linux boot sequence from CPU reset to PID 1.
             </p>
           </div>
         </section>

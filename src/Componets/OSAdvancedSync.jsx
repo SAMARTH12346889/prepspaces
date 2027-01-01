@@ -44,6 +44,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -518,6 +519,61 @@ return (
                   </div>
                 </div>
               </div>
+            </div>
+            <div className="mt-6">
+              <OSLessonAddition kicker="Module 21 • Addition" title="Atomics, false sharing and read-copy-update">
+                <p>
+                  An atomic operation on an object avoids an ordinary conflicting non-atomic access to that object when all threads obey the language's rules. Atomicity does not automatically make multiple objects one transaction. Memory ordering expresses constraints on which operations threads can observe and in which relationship. A release publication paired with an acquire observation can establish a happens-before relationship in the appropriate synchronization pattern; merely declaring an ordinary C variable <code className="font-mono text-xs">volatile</code> does not supply thread synchronization.
+                </p>
+                <p>
+                  A spinlock waits while consuming CPU time and can be reasonable for carefully bounded critical sections in appropriate contexts; a blocking mutex can let a waiter sleep. The right choice depends on hold time, contention, scheduler behavior and whether sleeping is permitted.
+                </p>
+                <OSFigure
+                  src="/os-content/assets/os21-false-sharing.svg"
+                  alt="Packed independent counters A and B share one cache line; aligned placement in separate lines can avoid ownership traffic."
+                  width={1200}
+                  height={600}
+                  caption="False sharing is hardware contention on a shared cache line (illustrative 64-byte line)."
+                />
+                <div>
+                  <h4 className="font-bold text-[#111111]">RCU mental model</h4>
+                  <p className="mt-1">
+                    A reader obtains a protected reference to an old version. An updater creates or publishes a replacement. Readers entering later may see the new version, while pre-existing readers are allowed to finish safely under the RCU protocol. Only after the required grace period can the old object be reclaimed. RCU does not remove the need for update-side synchronization or correct object lifetime.
+                  </p>
+                </div>
+                <OSFigure
+                  src="/os-content/assets/os21-rcu.svg"
+                  alt="Reader uses old object; writer publishes new object; grace period waits for relevant readers; old object safely reclaimed."
+                  width={1200}
+                  height={600}
+                  caption="Read-copy-update separates publication of the new version from reclamation of the old version."
+                />
+                <OSLabFiles
+                  title="Demonstration — separate atomic load/store vs fetch_add"
+                  commands={`gcc -std=c11 -Wall -Wextra -pthread lab/systems_labs.c -o systems_labs\n./systems_labs threads`}
+                  files={[{ href: "/os-content/lab/systems_labs.c", label: "systems_labs.c" }]}
+                  note="Both use atomic accesses, yet load/store loses an update (1) while fetch_add gives 2. No fabricated false-sharing speedup numbers are included."
+                />
+                <OSFigure
+                  src="/os-content/assets/terminal-threads.svg"
+                  alt="Separate load-store increments give 1; fetch-add gives 2."
+                  width={1200}
+                  height={267}
+                  badge="Verified local transcript · Linux C lab"
+                  caption="Actual local output from ./systems_labs threads."
+                />
+                <OSPracticeQA
+                  label="Practice"
+                  question="Why could two independent counters contend in hardware?"
+                  answer="They may occupy a shared cache line, causing coherence traffic."
+                />
+                <OSPracticeQA
+                  label="Interview challenge"
+                  question="When is old RCU data safe to free?"
+                  answer="After a suitable grace period ensures relevant pre-existing readers are no longer using it, according to the chosen RCU API and update protocol."
+                />
+                <OSReferences items={[{ label: "Linux RCU documentation", href: "https://docs.kernel.org/RCU/index.html" }]} />
+              </OSLessonAddition>
             </div>
           </section>
         )}

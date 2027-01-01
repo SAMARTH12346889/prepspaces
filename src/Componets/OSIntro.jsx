@@ -38,6 +38,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -302,6 +303,15 @@ export default function OSIntro() {
                 </p>
               </div>
 
+              <OSFigure
+                src="/os-content/assets/hardware-reference.webp"
+                alt="AI-generated top-down illustration of motherboard, processor, RAM modules, 2.5-inch solid-state drive, M.2-form-factor drive, hard disk assembly and PCIe Ethernet card."
+                width={1280}
+                height={853}
+                badge="Illustrative hardware layout"
+                caption="AI-generated illustrative hardware layout; not a verified product photograph. Connector appearances are illustrative; M.2 form factor does not identify the storage protocol."
+              />
+
               {/* Conceptual Model Diagram */}
               <div className="my-6 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#555555] mb-4 text-center">
@@ -455,6 +465,61 @@ export default function OSIntro() {
                 </div>
               </div>
             </section>
+
+            <OSLessonAddition kicker="Module 01 • Addition" title="What happens when you open a file?">
+              <p>
+                A computer is a physical resource-sharing system. The CPU executes instructions, RAM stores actively used instructions and data, storage retains data across restarts, and controllers connect the system to devices. A program cannot simply assume it owns these resources. The operating system exposes controlled abstractions: an address space for memory, a process for execution, a file descriptor for an open object, and an interface for communication.
+              </p>
+              <OSFigure
+                src="/os-content/assets/os01-request-path.svg"
+                alt="Application calls open/read through a syscall gate. Kernel checks access and cache; cache miss submits storage I/O."
+                width={1200}
+                height={600}
+                caption="A user action crosses software and hardware boundaries."
+              />
+              <p>
+                Imagine a student opening notes in a text editor. The application asks the operating system to open the file. The kernel checks the path and permissions, creates or retrieves an open-file description, and returns a descriptor. A later read may be satisfied by the page cache; otherwise the storage subsystem requests data from the device. When the operation completes, the application receives bytes and renders text. CPU scheduling may let other threads run while the requesting thread waits. The exact path depends on the filesystem, caches, I/O method and device.
+              </p>
+              <div>
+                <h4 className="font-bold text-[#111111]">Mechanism versus policy in one example</h4>
+                <p className="mt-1">
+                  Saving a thread's registers permits the machine to resume the thread later; the mechanism is context switching. Choosing which runnable thread should execute next is scheduling policy. A policy can favor interactive responsiveness, throughput, fairness or deadlines, but its choice does not eliminate the underlying cost of switching.
+                </p>
+                <p className="mt-2">
+                  A typical VM runs a guest kernel behind a hypervisor, whereas a typical container shares the host kernel. Neither boundary guarantees protection against all vulnerabilities. Shared memory can avoid repeated copying after setup, yet synchronization, cache coherence, page faults and communication overhead still exist. Avoid implying either total hardware isolation or zero IPC cost.
+                </p>
+              </div>
+              <OSLabFiles
+                title="Observable evidence — inspect /proc/self/status"
+                commands="python3 lab/local_labs.py proc"
+                files={[{ href: "/os-content/lab/local_labs.py", label: "local_labs.py" }]}
+                note="Inspect the displayed process state, virtual size, resident memory and thread count. The same process can have a large reserved address space and relatively few pages in RAM."
+              />
+              <OSFigure
+                src="/os-content/assets/terminal-proc.svg"
+                alt="Real local process memory and state excerpt; numbers vary each run."
+                width={1200}
+                height={391}
+                badge="Verified local transcript · Linux /proc"
+                caption="Actual local output from python3 lab/local_labs.py proc; values vary per run."
+              />
+              <OSPracticeQA
+                label="Practice"
+                question="A media player is waiting for disk data while a text editor is runnable. Why can the editor continue?"
+                answer="The scheduler can run another runnable thread while the media player's thread is blocked. An I/O completion can make the waiting thread runnable."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question="Distinguish protection from abstraction."
+                answer="Abstraction provides a simpler interface (for example, a file descriptor); protection constrains what a caller may access (for example, ownership and page permissions). They work together but are not interchangeable."
+              />
+              <OSReferences
+                items={[
+                  { label: "OSTEP", href: "https://pages.cs.wisc.edu/~remzi/OSTEP/" },
+                  { label: "Linux kernel documentation", href: "https://docs.kernel.org/" },
+                ]}
+              />
+            </OSLessonAddition>
 
             {/* 2. The OS as an Abstraction Layer, Resource Manager, and Control Program */}
             <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8">
@@ -978,7 +1043,7 @@ export default function OSIntro() {
                     Isolation vs Performance
                   </h3>
                   <p className="mt-2 text-[#555555] leading-relaxed">
-                    Enforcing strict memory boundaries across separate address spaces requires TLB invalidation and context switches. Shared memory reduces IPC cost to zero, but eliminates protection.
+                    Enforcing strict memory boundaries across separate address spaces can involve TLB invalidations and context switches. Shared memory can avoid repeated copying after setup, yet synchronization, cache coherence, page faults, and communication overhead still exist, and shared regions require careful protection design.
                   </p>
                 </div>
 
@@ -988,7 +1053,7 @@ export default function OSIntro() {
                     Containers vs Virtual Machines
                   </h3>
                   <p className="mt-2 text-[#555555] leading-relaxed">
-                    Containers share the host kernel via Linux namespaces and cgroups, providing sub-second startup and near-native performance. Virtual Machines virtualize entire hardware platforms, providing total hardware isolation at higher memory overhead.
+                    A typical container shares the host kernel via Linux namespaces and cgroups, often offering fast startup and low overhead. A typical virtual machine runs a guest kernel behind a hypervisor at higher memory overhead. Neither boundary guarantees protection against all vulnerabilities or misconfigurations.
                   </p>
                 </div>
 
@@ -1504,7 +1569,7 @@ export default function OSIntro() {
               Module 1 Completion Criteria
             </h4>
             <p className="mt-1 leading-relaxed">
-              You are ready to advance to <strong>Module 2: Processes, Threads, and Concurrency</strong> when you can confidently explain the OS's three core roles, trace a system call lifecycle from user-space ABI registers to Ring 0, contrast monolithic vs microkernel architectures, explain why Linux is both monolithic and modular, and inspect live Linux systems using diagnostic utilities.
+              You are ready to advance to <strong>Module 2: Computer Architecture for OS Engineers</strong> when you can confidently explain the OS's three core roles, trace a system call lifecycle from user-space ABI registers to Ring 0, contrast monolithic vs microkernel architectures, explain why Linux is both monolithic and modular, and inspect live Linux systems using diagnostic utilities.
             </p>
           </div>
         </section>

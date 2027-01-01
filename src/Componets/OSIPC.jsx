@@ -62,6 +62,7 @@ import {
   Pause,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -405,8 +406,8 @@ export default function OSIPC() {
   /* CHECKLIST STATE                                                            */
   /* -------------------------------------------------------------------------- */
   const [checklist, setChecklist] = useState({
-    item1: true,
-    item2: true,
+    item1: false,
+    item2: false,
     item3: false,
     item4: false,
     item5: false,
@@ -909,6 +910,56 @@ waitpid(pid, NULL, 0);`}</pre>
                   Reset Pipe State
                 </button>
               </div>
+            </div>
+            <div className="mt-6">
+              <OSLessonAddition kicker="Module 15 • Addition" title="Byte streams, end of input and backpressure">
+                <p>
+                  An anonymous pipe is a kernel-managed byte stream with a reading end and writing end. Writes and reads may occur in different process contexts. Byte streams do not preserve application message boundaries: reading twice from a socket does not guarantee two messages. For stream protocols, define message framing using a delimiter, length prefix or another unambiguous representation and handle partial data.
+                </p>
+                <OSFigure
+                  src="/os-content/assets/os15-pipe-backpressure.svg"
+                  alt="Producer writes bytes into a finite FIFO buffer; consumer reads. Full buffer can delay producer; empty and writers closed means EOF."
+                  width={1200}
+                  height={600}
+                  caption="Consumers drain a finite buffer; full and empty states affect producers and consumers."
+                />
+                <p>
+                  Closing unused pipe ends is essential. Once all writers close and buffered bytes are drained, a reader sees end-of-file (read returns zero). If any inherited write descriptor remains open, the reader may wait unexpectedly. A full blocking pipe can suspend a writer; in nonblocking mode it may report an unavailable resource. Shared memory permits processes to access a shared region but does not supply consistency, message framing or synchronization automatically.
+                </p>
+                <OSLabFiles
+                  title="Demonstration — pipe EOF behavior"
+                  commands={`gcc -std=c11 -Wall -Wextra -pthread lab/systems_labs.c -o systems_labs\n./systems_labs pipe`}
+                  files={[
+                    { href: "/os-content/lab/systems_labs.c", label: "systems_labs.c" },
+                    { href: "/os-content/lab/local_labs.py", label: "local_labs.py" },
+                  ]}
+                  note="Writes two bytes and observes EOF after all writers close. Optional local AF_UNIX socket exercise (python3 lab/local_labs.py socket) was blocked (EPERM) in the pack sandbox and is not claimed as verified."
+                />
+                <OSFigure
+                  src="/os-content/assets/terminal-pipe.svg"
+                  alt="Reads two bytes, then sees EOF after all writers close."
+                  width={1200}
+                  height={267}
+                  badge="Verified local transcript · Linux C lab"
+                  caption="Actual local output from ./systems_labs pipe."
+                />
+                <OSPracticeQA
+                  label="Practice"
+                  question="A parent creates a pipe and forks. The parent waits forever for EOF after child exits. What should you check?"
+                  answer="Whether the parent or another process still has a write-end descriptor open."
+                />
+                <OSPracticeQA
+                  label="Interview challenge"
+                  question="When choose Unix domain sockets instead of shared memory?"
+                  answer="When a message/stream interface, ownership boundaries and simpler kernel-mediated communication outweigh the benefits of shared memory. Shared memory can avoid repeated copies but requires careful synchronization and lifecycle design."
+                />
+                <OSReferences
+                  items={[
+                    { label: "pipe(7)", href: "https://man7.org/linux/man-pages/man7/pipe.7.html" },
+                    { label: "unix(7)", href: "https://man7.org/linux/man-pages/man7/unix.7.html" },
+                  ]}
+                />
+              </OSLessonAddition>
             </div>
           </section>
         )}

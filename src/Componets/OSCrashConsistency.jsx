@@ -67,6 +67,7 @@ import {
   History,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -302,8 +303,8 @@ export default function OSCrashConsistency() {
   /* CHECKLIST STATE                                                            */
   /* -------------------------------------------------------------------------- */
   const [checklist, setChecklist] = useState({
-    item1: true,
-    item2: true,
+    item1: false,
+    item2: false,
     item3: false,
     item4: false,
     item5: false,
@@ -924,6 +925,59 @@ def durable_replace(path: str, data: bytes) -> None:
             os.remove(temp_path)`}</pre>
                 </div>
               </div>
+            </div>
+            <div className="mt-6">
+              <OSLessonAddition kicker="Module 16 • Addition" title="Atomic publication is not the same as durability">
+                <p>
+                  An application write may return after data reaches volatile kernel buffers. A crash may lose buffered data; a partial application-level update can also violate invariants. Atomic visibility describes whether observers see the old or new complete namespace state for an operation, while durability describes whether a completed update survives the specified failure model.
+                </p>
+                <p>
+                  For replacing a regular file on a local filesystem with suitable semantics, write a temporary file in the target directory, flush user-space buffers, sync file data/metadata as needed, rename over the destination, then sync the containing directory. Error checks are necessary at each step. This pattern is not a universal distributed filesystem transaction.
+                </p>
+                <OSFigure
+                  src="/os-content/assets/os16-crash-windows.svg"
+                  alt="Write a temporary file, sync file, rename over destination, sync directory; failure windows change persistence guarantees."
+                  width={1200}
+                  height={600}
+                  caption="The steps required for durable publication are distinct from simply writing or renaming a file."
+                />
+                <ol className="list-decimal space-y-1 pl-5 text-xs sm:text-sm">
+                  <li><strong>Crash before temporary file sync:</strong> the old destination may remain; temporary data may be incomplete.</li>
+                  <li><strong>Crash after temporary sync but before rename:</strong> the old named destination remains under the expected local model.</li>
+                  <li><strong>Crash after rename before directory sync:</strong> new data may be visible during normal execution, but namespace persistence is not yet guaranteed by this pattern.</li>
+                  <li><strong>Successful file sync, rename and directory sync:</strong> the intended durability sequence has completed, subject to reported errors and underlying guarantees.</li>
+                </ol>
+                <OSLabFiles
+                  title="Safe demonstration — normal execution path only"
+                  commands="python3 lab/local_labs.py durable"
+                  files={[{ href: "/os-content/lab/local_labs.py", label: "local_labs.py" }]}
+                  note="Uses an isolated temporary directory; does NOT power-cycle, corrupt a filesystem or prove hardware power-loss durability."
+                />
+                <OSFigure
+                  src="/os-content/assets/terminal-durability.svg"
+                  alt="New contents were published; does not prove power-loss durability."
+                  width={1200}
+                  height={267}
+                  badge="Verified local transcript · normal path only"
+                  caption="Actual local output from python3 lab/local_labs.py durable."
+                />
+                <OSPracticeQA
+                  label="Practice"
+                  question="Why sync the directory after an atomic rename?"
+                  answer="The renamed directory entry is filesystem metadata whose persistence may require separate directory synchronization."
+                />
+                <OSPracticeQA
+                  label="Interview challenge"
+                  question="Why is a database's write-ahead log useful?"
+                  answer="It records changes in an order that supports recovery; recovery and durability still depend on correct log flush ordering, transaction protocol and storage guarantees."
+                />
+                <OSReferences
+                  items={[
+                    { label: "fsync(2)", href: "https://man7.org/linux/man-pages/man2/fsync.2.html" },
+                    { label: "rename(2)", href: "https://man7.org/linux/man-pages/man2/rename.2.html" },
+                  ]}
+                />
+              </OSLessonAddition>
             </div>
           </section>
         )}

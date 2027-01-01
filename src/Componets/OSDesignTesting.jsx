@@ -51,6 +51,7 @@ import {
   Search,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -642,6 +643,58 @@ return (
                 and ASAN/TSAN. However, user-space tests cannot verify hardware interrupt context constraints,
                 DMA coherency, or kernel-only spinlock rules.
               </p>
+            </div>
+            <div className="mt-6">
+              <OSLessonAddition kicker="Module 22 • Addition" title="Verification beyond the happy path">
+                <p>
+                  A system can pass a journey test while violating a property under an unusual ordering. A good systems verification plan starts with a precise model, then invariants and failure conditions. For a single-core CPU scheduling exercise, no process executes before arrival; each job runs for exactly its burst; completion follows execution; response and waiting are nonnegative; elapsed time includes idle slots. Ties are deterministic. The visual chart and terminal must agree with the same trace.
+                </p>
+                <OSFigure
+                  src="/os-content/assets/os22-test-pipeline.svg"
+                  alt="Requirement, reference/invariant, deterministic scenarios, compare result and report."
+                  width={1200}
+                  height={600}
+                  caption="Derive tests from invariants, compare against a reference model and preserve repeatable evidence."
+                />
+                <div className="overflow-x-auto">
+                  <table className="min-w-full border border-[#E5E5E5] text-left text-xs">
+                    <thead className="bg-[#F4F4F5] font-semibold text-[#555555]">
+                      <tr>
+                        <th className="border-b px-3 py-2">Case</th>
+                        <th className="border-b px-3 py-2">Expected property</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E5E5E5]">
+                      <tr><td className="px-3 py-1.5 font-medium text-[#111111]">Arrival at t=3, burst 2, observation starts at 0</td><td className="px-3 py-1.5">idle 0–3; completion 5</td></tr>
+                      <tr><td className="px-3 py-1.5 font-medium text-[#111111]">One job, burst 1</td><td className="px-3 py-1.5">wait and response 0</td></tr>
+                      <tr><td className="px-3 py-1.5 font-medium text-[#111111]">Multiple equal-priority arrivals</td><td className="px-3 py-1.5">stable documented tie rule</td></tr>
+                      <tr><td className="px-3 py-1.5 font-medium text-[#111111]">Zero frame capacity</td><td className="px-3 py-1.5">reject invalid input</td></tr>
+                      <tr><td className="px-3 py-1.5 font-medium text-[#111111]">Capacity one with repeated page</td><td className="px-3 py-1.5">first fault, later hits</td></tr>
+                      <tr><td className="px-3 py-1.5 font-medium text-[#111111]">Full bounded queue</td><td className="px-3 py-1.5">explicit rejection, no silent overflow</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <OSLabFiles
+                  title="Run the reference tests"
+                  commands={`python3 lab/os_workbench.py test\npython3 lab/test_workbench.py`}
+                  files={[
+                    { href: "/os-content/lab/os_workbench.py", label: "os_workbench.py" },
+                    { href: "/os-content/lab/test_workbench.py", label: "test_workbench.py" },
+                  ]}
+                  note="Checks five scheduling algorithms, exact traces, deterministic ties, replacement policies, and bounded queue accounting (including 125 seeded random cases)."
+                />
+                <OSPracticeQA
+                  label="Practice"
+                  question="A scheduler renders a 13-unit timeline but its terminal claims 14. What kind of test catches this?"
+                  answer="A cross-view consistency test comparing both outputs to one reference result, alongside unit tests for the scheduling algorithm."
+                />
+                <OSPracticeQA
+                  label="Interview challenge"
+                  question="What distinguishes a correctness regression gate from a performance benchmark?"
+                  answer="Correctness gates check defined outputs and invariants; benchmarks quantify speed/latency under a specified environment and workload after correctness is established."
+                />
+                <OSReferences items={[{ label: "Linux kernel testing guide", href: "https://docs.kernel.org/dev-tools/testing-overview.html" }]} />
+              </OSLessonAddition>
             </div>
           </section>
         )}

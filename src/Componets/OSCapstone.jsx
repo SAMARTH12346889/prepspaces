@@ -50,6 +50,7 @@ import {
   Compass,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -790,6 +791,58 @@ return (
                   </tbody>
                 </table>
               </div>
+            </div>
+            <div className="mt-6">
+              <OSLessonAddition kicker="Module 23 • Verification Criteria" title="A reproducible, verifiable xv6 syscall extension">
+                <p>
+                  xv6 is an intentionally small teaching operating system. Use the course's pinned RISC-V repository revision rather than version-mixed snippets from tutorials. Record the commit, compiler version, QEMU version and operating environment. Build and boot the unmodified tree first; retain a clean baseline. Use a disposable local emulator, not live infrastructure.
+                </p>
+                <OSFigure
+                  src="/os-content/assets/os23-syscall-trace.svg"
+                  alt="User getppid wrapper enters trap, dispatcher number maps to handler, handler reads parent ID under relationship lock and returns."
+                  width={1200}
+                  height={600}
+                  caption="User wrapper, trap, dispatcher, kernel handler and return form a complete syscall path."
+                />
+                <div className="space-y-2">
+                  <h4 className="font-bold text-[#111111]">Checklist of files to inspect &amp; update in the pinned xv6 tree</h4>
+                  <ul className="list-disc space-y-1 pl-5 text-xs sm:text-sm">
+                    <li><code className="font-mono text-xs">user/user.h</code>: prototype <code className="font-mono text-xs">int getppid(void);</code></li>
+                    <li><code className="font-mono text-xs">user/usys.pl</code>: add <code className="font-mono text-xs">entry("getppid");</code></li>
+                    <li><code className="font-mono text-xs">kernel/syscall.h</code>: pick the next genuinely unused number in your pinned tree</li>
+                    <li><code className="font-mono text-xs">kernel/syscall.c</code>: declare the handler and map its number in the dispatch table</li>
+                    <li><code className="font-mono text-xs">kernel/proc.c</code>: read <code className="font-mono text-xs">self.parent.pid</code> under the parent-relationship lock (<code className="font-mono text-xs">wait_lock</code> or equivalent); return 0 if absent</li>
+                    <li><code className="font-mono text-xs">kernel/defs.h</code> &amp; <code className="font-mono text-xs">kernel/sysproc.c</code>: expose helper and wrap syscall return convention</li>
+                  </ul>
+                </div>
+                <OSLabFiles
+                  title="Course-owned xv6 user test (NOT executed here — requires QEMU/RISC-V)"
+                  commands={`# Build inside your pinned xv6-riscv tree after adding to UPROGS:\n#   $U/_xv6_parent_test`}
+                  files={[{ href: "/os-content/lab/xv6_parent_test.c", label: "xv6_parent_test.c" }]}
+                  note="Status: NOT EXECUTED (QEMU/RISC-V toolchain unavailable in this environment). Validate against a pinned upstream xv6 revision before claiming verified execution."
+                />
+                <div>
+                  <h4 className="font-bold text-[#111111]">Acceptance criteria</h4>
+                  <ol className="mt-1 list-decimal space-y-1 pl-5 text-xs sm:text-sm">
+                    <li>Unmodified baseline builds and boots.</li>
+                    <li>Patched emulator builds and boots.</li>
+                    <li>The new test program reports PASS; existing repository tests still pass.</li>
+                    <li>Invalid/unassigned syscall handling remains unchanged.</li>
+                    <li>Report exact commands, commit hash, output and limitations.</li>
+                  </ol>
+                </div>
+                <OSPracticeQA
+                  label="Practice"
+                  question="Why should the parent remain alive during the deterministic child test?"
+                  answer="If the parent exits first, the child may be reparented, so the expected parent is no longer the original PID."
+                />
+                <OSPracticeQA
+                  label="Interview challenge"
+                  question="Why does adding only a C handler fail to expose a new user syscall?"
+                  answer="The user ABI stub and kernel dispatch mapping must agree on the identifier, and the handler must follow the OS's interface and synchronization rules."
+                />
+                <OSReferences items={[{ label: "MIT xv6 source and book", href: "https://pdos.csail.mit.edu/6.1810/2023/xv6.html" }]} />
+              </OSLessonAddition>
             </div>
           </section>
         )}

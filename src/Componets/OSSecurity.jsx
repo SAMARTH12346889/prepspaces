@@ -55,6 +55,7 @@ import {
   ZapOff,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -392,8 +393,8 @@ export default function OSSecurity() {
   /* MASTERY CHECKLIST STATE                                                    */
   /* -------------------------------------------------------------------------- */
   const [checklist, setChecklist] = useState({
-    leastPrivilege: true,
-    capabilities: true,
+    leastPrivilege: false,
+    capabilities: false,
     filePerms: false,
     specialBits: false,
     namespacesCgroups: false,
@@ -757,6 +758,56 @@ return (
                   </div>
                 </div>
               </div>
+            </div>
+            <div className="mt-6">
+              <OSLessonAddition kicker="Module 20 • Addition" title="Least privilege: what permission bits can and cannot tell you">
+                <p>
+                  An OS establishes security principals using identity and credentials. Traditional Unix mode bits describe read, write and execute/search access for owner, group and others. File access also depends on effective credentials, directory traversal, ACLs, mount configuration and additional mandatory access controls where present. Root-like privileges and capabilities can change what checks apply. A correct answer must distinguish the mode shown by <code className="font-mono text-xs">ls</code> from the process's effective access decision.
+                </p>
+                <OSFigure
+                  src="/os-content/assets/os20-permissions.svg"
+                  alt="Owner rw- = 6, group r-- = 4, other --- = 0."
+                  width={1200}
+                  height={600}
+                  caption="File mode 0640 grants different rights to owner, group and other users; effective access depends on the full policy."
+                />
+                <p>
+                  Consider a regular file with mode <code className="font-mono text-xs">0640</code>. Owner bits 6 mean read+write; group bits 4 mean read; other bits 0 mean neither. Execute is not set. The same bits on a directory have different operational meanings: search/execute permission matters for traversing and looking up names.
+                </p>
+                <p>
+                  Namespaces alter the process's resource view; cgroups account for and constrain resources. Seccomp can restrict the available system-call interface. These mechanisms complement identity and filesystem policy rather than replacing them. No single configuration mechanism proves complete isolation.
+                </p>
+                <OSLabFiles
+                  title="Local demonstration — temporary file mode bits"
+                  commands="python3 lab/local_labs.py permissions"
+                  files={[{ href: "/os-content/lab/local_labs.py", label: "local_labs.py" }]}
+                  note="Expected: mode bits 0o640 and symbolic -rw-r-----. Creates and removes a temporary file owned by the current user; no sudo needed."
+                />
+                <OSFigure
+                  src="/os-content/assets/terminal-permissions.svg"
+                  alt="Mode bits 0640 shown in octal and symbolic form."
+                  width={1200}
+                  height={329}
+                  badge="Verified local transcript · Python lab"
+                  caption="Actual local output from python3 lab/local_labs.py permissions."
+                />
+                <OSPracticeQA
+                  label="Practice"
+                  question="Which mode gives a regular file owner read/write, group read only, others none?"
+                  answer="0640. Effective policy still depends on the rest of the access-control context."
+                />
+                <OSPracticeQA
+                  label="Interview challenge"
+                  question="Why use multiple isolation controls?"
+                  answer="They address different boundaries—identity, visibility, resource limits, syscall restrictions and mandatory policy—so defense does not rely on a single assumption."
+                />
+                <OSReferences
+                  items={[
+                    { label: "chmod(2)", href: "https://man7.org/linux/man-pages/man2/chmod.2.html" },
+                    { label: "Linux user-space API", href: "https://docs.kernel.org/userspace-api/index.html" },
+                  ]}
+                />
+              </OSLessonAddition>
             </div>
           </section>
         )}

@@ -64,6 +64,7 @@ import {
   Share2,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -344,8 +345,8 @@ Mapping Analysis:
   // Engineering Mastery Checklist (8 items)
   // ---------------------------------------------------------------------------
   const [checklist, setChecklist] = useState({
-    mmio_shared: true,
-    hugepages_numa: true,
+    mmio_shared: false,
+    hugepages_numa: false,
     hypervisor_ept: false,
     vm_vs_container: false,
     namespaces_cgroups: false,
@@ -753,6 +754,50 @@ int main(void) {
                 </div>
               </div>
             </section>
+
+            <OSLessonAddition kicker="Module 12 • Addition" title="Isolation, resource accounting and container OOM">
+              <p>
+                A conventional virtual machine presents virtual hardware and runs a guest kernel. A hypervisor mediates the guest's execution and memory mappings. A typical Linux container runs ordinary processes sharing the host kernel, using namespaces to affect what resources they can see and cgroups to manage/account selected resources. Neither isolation approach automatically guarantees security against every configuration mistake or vulnerability.
+              </p>
+              <OSFigure
+                src="/os-content/assets/os12-vm-container.svg"
+                alt="Side-by-side VM guest applications and guest kernels above hypervisor; containers use namespaces/cgroups sharing host kernel."
+                width={1200}
+                height={600}
+                caption="A VM typically has a guest kernel; containers normally share the host kernel."
+              />
+              <p>
+                A PID namespace changes process numbering and visibility; it does not by itself cap memory. A cgroup memory controller accounts and limits memory for a group according to its configuration. A container might be terminated due to its memory limit even when an administrator observes free memory on the host. Inspect the relevant cgroup's <code className="font-mono text-xs">memory.current</code>, <code className="font-mono text-xs">memory.max</code> and <code className="font-mono text-xs">memory.events</code> if available and authorized.
+              </p>
+              <div>
+                <h4 className="font-bold text-[#111111]">Two-stage translation</h4>
+                <p className="mt-1">
+                  In hardware-assisted VMs, a guest virtual address can be translated through guest page tables to a guest physical address and then through nested translation (for example EPT or NPT) to a host physical mapping. Caching and combined translations reduce repeated walks. A container is not automatically subject to a separate guest page-table stage just because it is namespaced.
+                </p>
+              </div>
+              <OSLabFiles
+                title="Read-only demonstration — namespaces & cgroup v2"
+                commands="python3 lab/local_labs.py namespaces"
+                files={[{ href: "/os-content/lab/local_labs.py", label: "local_labs.py" }]}
+                note="Reads only the script's own PID/mount/network/user namespace identifiers and whether memory.max is readable. An unavailable path does not prove the host lacks cgroups."
+              />
+              <OSPracticeQA
+                label="Practice"
+                question="A service sees PID 1 in its container and has a memory limit of 256 MiB. Which mechanism explains each?"
+                answer="PID namespace explains local process numbering; cgroup memory policy explains its configured limit."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question="Why can two VMs be safer for mutually distrustful workloads than two ordinary containers?"
+                answer="Separate guest kernels and the hypervisor boundary change the shared attack surface, but configuration, hypervisor vulnerabilities and host security still matter."
+              />
+              <OSReferences
+                items={[
+                  { label: "Linux cgroup v2", href: "https://docs.kernel.org/admin-guide/cgroup-v2.html" },
+                  { label: "namespaces(7)", href: "https://man7.org/linux/man-pages/man7/namespaces.7.html" },
+                ]}
+              />
+            </OSLessonAddition>
 
             {/* Lesson 5: Linux Namespaces and cgroups */}
             <section className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">

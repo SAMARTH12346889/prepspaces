@@ -60,6 +60,7 @@ import {
   CornerDownRight,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -603,8 +604,8 @@ Explanation of Linux PSI (Pressure Stall Information):
   // Engineering Mastery Checklist
   // ---------------------------------------------------------------------------
   const [checklist, setChecklist] = useState({
-    demand_steps: true,
-    minor_major: true,
+    demand_steps: false,
+    minor_major: false,
     locality_workingset: false,
     thrashing_cliff: false,
     fifo_optimal_lru: false,
@@ -1316,6 +1317,48 @@ def simulate_clock(refs, capacity):
     return faults`}</pre>
               </div>
             </section>
+
+            <OSLessonAddition kicker="Module 11 • Addition" title="Page replacement with a reproducible reference string">
+              <p>
+                Demand paging maps or loads pages when they are first needed. A fault can be handled without storage I/O, such as allocating or mapping a zero-filled anonymous page or performing copy-on-write. A major fault generally requires I/O under Linux's accounting; the exact counters should be interpreted with OS documentation. A high fault count alone does not prove disk thrashing.
+              </p>
+              <p>
+                Replacement policy decides what page to evict when the model has no free frame. FIFO tracks arrival order; LRU approximates recency; Optimal looks ahead and replaces the page used farthest in the future (a theoretical baseline); Clock gives recently referenced pages a second chance. Real kernels implement policy-specific approximations, not necessarily these textbook algorithms.
+              </p>
+              <div>
+                <h4 className="font-bold text-[#111111]">Belady's anomaly — numerical exercise</h4>
+                <p className="mt-1">
+                  Use reference sequence <strong>1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5</strong>, initially empty frames. For FIFO with 3 frames, the first five steps are [1], [1,2], [1,2,3], [2,3,4], [3,4,1]; final total is <strong>9 faults</strong>. With 4 frames the total is <strong>10 faults</strong>. LRU is a stack algorithm in its ideal definition and does not exhibit this anomaly under the same assumptions.
+                </p>
+              </div>
+              <OSFigure
+                src="/os-content/assets/os11-fifo-anomaly.svg"
+                alt="FIFO faults: 9 with 3 frames, 10 with 4 frames."
+                width={1200}
+                height={600}
+                caption="FIFO can fault more often when more frames are available under some reference strings."
+              />
+              <OSLabFiles
+                title="Verified reference model — paging policies"
+                commands={`python3 lab/os_workbench.py paging --algorithm fifo --frames 3\npython3 lab/os_workbench.py paging --algorithm fifo --frames 4\npython3 lab/os_workbench.py paging --algorithm lru --frames 3\npython3 lab/os_workbench.py paging --algorithm optimal --frames 3\npython3 lab/os_workbench.py paging --algorithm clock --frames 3`}
+                files={[
+                  { href: "/os-content/lab/os_workbench.py", label: "os_workbench.py" },
+                  { href: "/os-content/lab/test_workbench.py", label: "test_workbench.py" },
+                ]}
+                note="Expected fault counts: FIFO 9 (3 frames) / 10 (4 frames), LRU 10, Optimal 7, Clock 9. Hits plus faults must equal the number of references."
+              />
+              <OSPracticeQA
+                label="Practice"
+                question="Distinguish locality and working set."
+                answer="Locality refers to patterns of reuse; a working set is an estimate of pages needed over a recent interval. When active working sets exceed available resources, frequent reclaim and refaulting can reduce useful throughput."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question="Can increasing memory frames increase page faults?"
+                answer="Under some FIFO reference strings, yes (Belady's anomaly); it is not true for ideal stack algorithms under fixed conditions."
+              />
+              <OSReferences items={[{ label: "OSTEP", href: "https://pages.cs.wisc.edu/~remzi/OSTEP/" }]} />
+            </OSLessonAddition>
           </div>
         )}
 
@@ -2129,10 +2172,10 @@ def simulate_clock(refs, capacity):
           </button>
 
           <button
-            onClick={() => navigate("/learning/os/filesystems")}
+            onClick={() => navigate("/learning/os/virtualization")}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#111111] hover:bg-[#C2410C]/90 text-white font-medium text-sm transition-colors"
           >
-            <span>Next: Module 12 (File Systems & I/O)</span>
+            <span>Next: Module 12 (Advanced Memory, VMs &amp; Containers)</span>
             <ArrowRight size={16} />
           </button>
         </div>

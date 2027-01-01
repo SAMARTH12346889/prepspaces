@@ -40,7 +40,8 @@ import {
   ExternalLink,
   FileText,
 } from "lucide-react";
-import ModuleNav from "./ModuleNav";
+import ModuleNav, { OS_MODULES } from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -1041,6 +1042,58 @@ int main(void) {
               </div>
             </article>
 
+            <OSLessonAddition kicker="Module 03 • Addition" title="Memory ownership, representation and debugging">
+              <p>
+                A pointer stores an address-like value; it does not prove that the referenced object still exists or that a read or write is in bounds. An automatic object normally stops existing when execution leaves its defining lifetime. Dynamically allocated storage remains allocated until deallocation. After <code className="font-mono text-xs">free</code>, any pointer that still refers to the freed object must not be dereferenced. Setting one pointer to <code className="font-mono text-xs">NULL</code> does not repair aliases.
+              </p>
+              <p>
+                A defensible systems API documents ownership: which function creates an object, who may mutate it, whether an argument is borrowed or transferred, and who releases resources. When returning a pointer, never return the address of a local automatic object. Validate sizes before multiplication or allocation, use appropriate size types, and check errors. Compilers may optimize programs assuming they do not execute undefined behavior; an example that appears to work once is not proof of correctness.
+              </p>
+              <div>
+                <h4 className="font-bold text-[#111111]">Alignment exercise</h4>
+                <p className="mt-1">
+                  Consider <code className="font-mono text-xs">struct record &#123; char kind; int id; double seconds; &#125;;</code>. On a typical 64-bit ABI, the compiler may place fields at offsets 0, 4 and 8 and use 16 bytes for the structure. Three bytes between the first and second fields are padding. This is an example only. Alignment and representation depend on the ABI and compiler. Never transmit raw structure bytes as a portable wire format: define explicit field encodings and byte order instead.
+                </p>
+              </div>
+              <OSFigure
+                src="/os-content/assets/os03-object-layout.svg"
+                alt="Byte 0 kind; bytes 1-3 padding; 4-7 int id; 8-15 double seconds. Total 16 bytes."
+                width={1200}
+                height={600}
+                caption="Object padding is an ABI property, not a portable file format."
+              />
+              <OSLabFiles
+                title="Demonstration — inspect actual object layout"
+                commands={`gcc -std=c11 -Wall -Wextra -Wpedantic -pthread lab/systems_labs.c -o systems_labs\n./systems_labs layout`}
+                files={[{ href: "/os-content/lab/systems_labs.c", label: "systems_labs.c" }]}
+                note="The tested environment reported 16 bytes and offsets 0, 4 and 8. Your environment may differ. Optional: inspect with readelf -h systems_labs or compile with -g -fsanitize=address,undefined on normal lab inputs."
+              />
+              <OSFigure
+                src="/os-content/assets/terminal-layout.svg"
+                alt="Compiler object size and offsets, dependent on ABI."
+                width={1200}
+                height={267}
+                badge="Verified local transcript · ABI-dependent"
+                caption="Actual local output from ./systems_labs layout."
+              />
+              <OSPracticeQA
+                label="Practice"
+                question="Why is copying sizeof(struct record) bytes into a protocol risky?"
+                answer="Padding, byte order, type sizes and representation can differ; padding may also contain unspecified data."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question="A caller holds two aliases to a heap allocation. One is freed and set to NULL. Is the other safe?"
+                answer="No. Both referred to the same object's lifetime. The surviving alias is dangling."
+              />
+              <OSReferences
+                items={[
+                  { label: "GCC manual", href: "https://gcc.gnu.org/onlinedocs/" },
+                  { label: "Linux manual pages", href: "https://man7.org/linux/man-pages/" },
+                ]}
+              />
+            </OSLessonAddition>
+
             {/* LESSON 5: MEMORY SAFETY & DEBUGGING */}
             <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#E5E5E5] pb-4">
@@ -1598,14 +1651,14 @@ Verified on: ${new Date().toISOString()}`;
           </button>
 
           <div className="text-xs text-[#6B6B6B] font-medium">
-            Module 3 of 12 · PrepSpaces Operating Systems Master Course
+            Module 3 of {OS_MODULES.length} · PrepSpaces Operating Systems Master Course
           </div>
 
           <button
-            onClick={() => navigate("/learning/os/processes")}
+            onClick={() => navigate("/learning/os/syscalls")}
             className="flex items-center gap-2 text-xs font-semibold text-[#C2410C] hover:text-[#C2410C] transition"
           >
-            Next: Module 4 (Processes &amp; Threads)
+            Next: Module 4 (Syscalls &amp; Program Execution)
             <ArrowRight className="w-4 h-4" />
           </button>
         </section>

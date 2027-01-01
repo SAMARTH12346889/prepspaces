@@ -51,7 +51,8 @@ import {
   Search,
   Maximize2,
 } from "lucide-react";
-import ModuleNav from "./ModuleNav";
+import ModuleNav, { OS_MODULES } from "./ModuleNav";
+import { OSFigure, OSLessonAddition, OSLabFiles, OSPracticeQA, OSReferences } from "./OSPhase1Widgets";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -480,7 +481,7 @@ return (
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F4F5] text-[#555555]">
                   <Cpu className="w-3.5 h-3.5" />
-                  Module 10 of 15
+                  Module 10 of {OS_MODULES.length}
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#555555]">
                   PrepSpaces Operating Systems Master Course
@@ -796,6 +797,51 @@ Physical Address = (PFN << 12) | Offset (12 bits)`}</pre>
                 </div>
               </div>
             </article>
+
+            <OSLessonAddition kicker="Module 10 • Addition" title="Translate addresses and interpret translation failures">
+              <p>
+                An address issued by a program is normally virtual. The hardware memory-management unit translates it using the process's active mappings and checks permission bits. A TLB caches translations (and information needed for permission checks). A TLB miss means the cached mapping is absent; a hardware walk or software-managed translation mechanism may still find a valid page-table entry. A page fault is a different event and can arise from a missing mapping, a not-present page or a protection violation. Kernel actions depend on the reason and policy.
+              </p>
+              <div>
+                <h4 className="font-bold text-[#111111]">Worked example: 4 KiB pages</h4>
+                <p className="mt-1">
+                  Page size = 4096 = <code className="font-mono text-xs">0x1000</code>, so a byte address has 12 offset bits. Virtual address <code className="font-mono text-xs">0x12345</code> has virtual page <code className="font-mono text-xs">0x12</code> and offset <code className="font-mono text-xs">0x345</code>. Suppose that page maps to physical frame <code className="font-mono text-xs">0x2A</code>. The physical byte address is <code className="font-mono text-xs">0x2A000 + 0x345</code> = <strong>0x2A345</strong> (decimal offset 837). If no mapping exists, the model must return an unmapped result, not physical address zero.
+                </p>
+              </div>
+              <OSFigure
+                src="/os-content/assets/os10-translation.svg"
+                alt="Virtual 0x12345 split into VPN 0x12 and offset 0x345. Table maps VPN 0x12 to frame 0x2A. Physical address 0x2A345."
+                width={1200}
+                height={600}
+                caption="The virtual page number indexes a mapping; the offset within a page remains unchanged."
+              />
+              <div>
+                <h4 className="font-bold text-[#111111]">Effective access time — explicit assumptions</h4>
+                <p className="mt-1">
+                  Assume a serial TLB lookup of 1 ns, one 100 ns main-memory access on a hit, and one additional memory access for a simplified single-level page-table lookup on a miss. For hit rate 95%, EAT = 0.95×101 + 0.05×201 = 106 ns. Real processors can overlap or cache page-walk steps and may traverse multiple levels. This arithmetic is not a measured hardware performance claim.
+                </p>
+              </div>
+              <OSLabFiles
+                title="Demonstration — address translation teaching model"
+                commands={`python3 lab/os_workbench.py translation\npython3 lab/os_workbench.py test`}
+                files={[
+                  { href: "/os-content/lab/os_workbench.py", label: "os_workbench.py" },
+                  { href: "/os-content/lab/test_workbench.py", label: "test_workbench.py" },
+                ]}
+                note="Expected model output: VPN 18, offset 837, frame 42, physical 0x2a345. Missing mappings return an explicit unmapped status."
+              />
+              <OSPracticeQA
+                label="Practice"
+                question="Using the same mapping, translate 0x12FFF."
+                answer="Offset 0xFFF and physical address 0x2AFFF. The next virtual address belongs to another virtual page."
+              />
+              <OSPracticeQA
+                label="Interview challenge"
+                question="Does a TLB miss always access disk?"
+                answer="No. The mapping may be present in memory. Access to backing storage is only one possible resolution of particular faults."
+              />
+              <OSReferences items={[{ label: "Linux page tables", href: "https://docs.kernel.org/mm/page_tables.html" }]} />
+            </OSLessonAddition>
 
             {/* LESSON 4: TLB & EFFECTIVE ACCESS TIME */}
             <article className="bg-white rounded-xl border border-[#E5E5E5] p-6 sm:p-8">
@@ -1479,10 +1525,10 @@ Completion Score: ${Math.round((completedChecklistCount / 9) * 100)}%`;
             Previous: Module 9 (Memory Hierarchy & Allocation)
           </button>
           <button
-            onClick={() => navigate("/learning/os/filesystems")}
+            onClick={() => navigate("/learning/os/demand-paging")}
             className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#111111] hover:bg-[#27272A] rounded-xl transition cursor-pointer"
           >
-            Next: Module 11 (File Systems & I/O)
+            Next: Module 11 (Demand Paging &amp; Replacement)
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
