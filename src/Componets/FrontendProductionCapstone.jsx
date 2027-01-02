@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendProductionCapstoneSections from "./FrontendProductionCapstoneSections";
-import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+import { FrontendPhase5Supplement, FrontendPhase5QuickBar } from "./FrontendPhase5Widgets";
 
 const PHASE5_FE_MOD_14_DATA = {
   "module": 14,
@@ -452,6 +452,14 @@ export default function FrontendProductionCapstone() {
             </button>
           </div>
         </div>
+
+        <FrontendPhase5QuickBar
+          data={PHASE5_FE_MOD_14_DATA}
+          onJump={() => {
+            setActiveTab("curriculum");
+            setTimeout(() => document.getElementById("phase5-supplement")?.scrollIntoView({ behavior: "smooth" }), 60);
+          }}
+        />
 
         {activeTab === "curriculum" ? (
           <>

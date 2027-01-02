@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendResponsiveUiSections from "./FrontendResponsiveUiSections";
-import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+import { FrontendPhase5Supplement, FrontendPhase5QuickBar } from "./FrontendPhase5Widgets";
 
 const PHASE5_FE_MOD_04_DATA = {
   "module": 4,
@@ -405,6 +405,14 @@ export default function FrontendResponsiveUi() {
             </button>
           </div>
         </div>
+
+        <FrontendPhase5QuickBar
+          data={PHASE5_FE_MOD_04_DATA}
+          onJump={() => {
+            setActiveTab("curriculum");
+            setTimeout(() => document.getElementById("phase5-supplement")?.scrollIntoView({ behavior: "smooth" }), 60);
+          }}
+        />
 
         {activeTab === "curriculum" ? (
           <>
