@@ -315,6 +315,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
           <a href="/" style="font-weight: 800; font-size: 1.25rem; color: #111111; text-decoration: none;">PrepSpaces</a>
           <nav aria-label="Primary Navigation" style="display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; font-weight: 600;">
             <a href="/ai-interview" style="color: #111111; text-decoration: none;">AI Interviews</a>
+            <a href="/interviews" style="color: #555555; text-decoration: none;">Interview Directory</a>
             <a href="/learning" style="color: #555555; text-decoration: none;">Courses (${manifest.counts.trackCount})</a>
             <a href="/concepts" style="color: #555555; text-decoration: none;">Concepts (${manifest.counts.conceptCount})</a>
             <a href="/guides" style="color: #555555; text-decoration: none;">Guides (${manifest.counts.guideCount})</a>
@@ -351,6 +352,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
         </main>
         <footer style="border-top: 1px solid #E5E5E5; padding-top: 1.25rem; font-size: 0.85rem; color: #555555; display: flex; flex-wrap: wrap; gap: 1rem;">
           <a href="/ai-interview" style="color: #555555;">AI Interview Practice</a>
+          <a href="/interviews" style="color: #555555;">All Interview Categories</a>
           <a href="/learning" style="color: #555555;">Curriculum Hub</a>
           <a href="/concepts" style="color: #555555;">Concepts Library</a>
           <a href="/guides" style="color: #555555;">Interview Guides</a>
@@ -443,7 +445,6 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
         ${breadcrumbHtml}
         <header style="margin-bottom: 2rem;">
           <h1 style="font-size: 2.25rem; font-weight: 800; color: #111111; margin-bottom: 0.75rem;">AI Interview Practice Across ${manifest.counts.interviewSeoCategoryCount}+ Engineering, Role &amp; Company Tracks</h1>
-          <!-- TODO(editorial): Add named reviewer bio & LinkedIn URL once supplied -->
           <p style="font-size: 0.8rem; color: #6B6B6B; margin-bottom: 0.65rem;">Last updated: ${escapeHtml(BRAND_INFO.lastUpdated)} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
           <p style="font-size: 1.05rem; line-height: 1.6; color: #555555; margin-bottom: 1rem;">${escapeHtml(AI_INTERVIEW_PAGE.directDefinition)}</p>
           <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 0.65rem;">
@@ -509,7 +510,6 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
       <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 70rem; margin: 0 auto; padding: 2rem 1.5rem; color: #111111; background-color: #FAFAFA;">
         ${breadcrumbHtml}
         <h1 style="font-size: 2.25rem; font-weight: 800; color: #111111; margin-bottom: 0.5rem;">About PrepSpaces: AI Interview Practice &amp; Systems Engineering Education</h1>
-        <!-- TODO(editorial): Add named founder bio, credentials & LinkedIn URL once supplied -->
         <p style="font-size: 0.82rem; color: #6B6B6B; margin-bottom: 0.85rem;">Last updated: ${escapeHtml(BRAND_INFO.lastUpdated)} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
         <p style="font-size: 1.05rem; line-height: 1.6; color: #555555; margin-bottom: 1.25rem;">${escapeHtml(ABOUT_PAGE.missionSummary)}</p>
         <section style="background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 1.5rem;">
@@ -720,7 +720,6 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
       <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 70rem; margin: 0 auto; padding: 2rem 1.5rem; color: #111111; background-color: #FAFAFA;">
         ${breadcrumbHtml}
         <h1 style="font-size: 2.25rem; font-weight: 800; color: #111111; margin-bottom: 0.5rem;">${escapeHtml(matchedConceptCategory.title)}</h1>
-        <!-- TODO(editorial): Add named engineering reviewer bio once supplied -->
         <p style="font-size: 0.8rem; color: #6B6B6B; margin-bottom: 0.75rem;">Last updated: ${escapeHtml(BRAND_INFO.lastUpdated)} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
         <p style="font-size: 1.05rem; color: #555555; margin-bottom: 1.5rem;">${escapeHtml(matchedConceptCategory.description)}</p>
         <main style="background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; padding: 1.75rem; margin-bottom: 1.5rem;">${itemsHtml}</main>
@@ -778,7 +777,6 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
       <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 70rem; margin: 0 auto; padding: 2rem 1.5rem; color: #111111; background-color: #FAFAFA;">
         ${breadcrumbHtml}
         <article style="background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; padding: 2rem;">
-          <!-- TODO(editorial): Add named reviewer credentials once supplied -->
           <p style="font-size: 0.8rem; color: #6B6B6B;">Category: ${escapeHtml(catObj.title)} &bull; Subcategory: ${escapeHtml(matchedConcept.subcategory)} &bull; Published: ${matchedConcept.publishedAt} &bull; Last updated: ${matchedConcept.updatedAt} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
           <h1 style="font-size: 2rem; font-weight: 800; color: #111111; margin-bottom: 0.75rem;">${escapeHtml(matchedConcept.title)}</h1>
           <p style="font-size: 1rem; color: #555555; margin-bottom: 1rem;">${escapeHtml(matchedConcept.directAnswer)}</p>
@@ -970,7 +968,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
 removeSubfolderIndexHtml(distDir);
 
 const publicDir = path.resolve(projectRoot, "public");
-["robots.txt", "BingSiteAuth.xml", "_headers", "404.html"].forEach((file) => {
+["robots.txt", "BingSiteAuth.xml", "_headers", "_routes.json", "404.html"].forEach((file) => {
   const src = path.resolve(publicDir, file);
   const dest = path.resolve(distDir, file);
   if (fs.existsSync(src)) {
@@ -998,10 +996,10 @@ fs.writeFileSync(path.resolve(distDir, "llms-full.txt"), llmsFullTxt, "utf8");
 console.log("Generated canonical llms.txt and llms-full.txt in dist/.");
 
 const trackHubSet = new Set((manifest.tracks || []).map((t) => t.route));
+const corePageSet = new Set(["/", "/learning", "/about", "/privacy-policy", "/terms-of-service"]);
 const splitGroups = {
-  "sitemap-courses.xml": manifest.sitemapEntries.filter(
-    (u) => u.path === "/" || u.path === "/learning" || u.path === "/about" || u.path === "/privacy-policy" || u.path === "/terms-of-service" || trackHubSet.has(u.path)
-  ),
+  "sitemap-pages.xml": manifest.sitemapEntries.filter((u) => corePageSet.has(u.path)),
+  "sitemap-courses.xml": manifest.sitemapEntries.filter((u) => trackHubSet.has(u.path)),
   "sitemap-modules.xml": manifest.sitemapEntries.filter(
     (u) => !trackHubSet.has(u.path) && (u.path.startsWith("/learning/") || u.path.startsWith("/courses/"))
   ),
@@ -1040,8 +1038,8 @@ const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex x
   .join("\n")}\n</sitemapindex>\n`;
 
 fs.writeFileSync(path.resolve(distDir, "sitemap.xml"), sitemapIndexXml, "utf8");
-console.log(
-  `Generated sitemap.xml index + 5 split sitemaps (${Object.entries(splitGroups)
+    console.log(
+  `Generated sitemap.xml index + 6 split sitemaps (${Object.entries(splitGroups)
     .map(([k, v]) => `${k}:${v.length}`)
     .join(", ")}) totaling ${assignedCount} URLs.`
 );

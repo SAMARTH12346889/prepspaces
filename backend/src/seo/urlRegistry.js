@@ -12,7 +12,7 @@
  */
 
 export const BASE_URL = "https://prepspaces.com";
-export const EDITORIAL_LAST_UPDATED = "2026-12-05";
+export const EDITORIAL_LAST_UPDATED = "2027-01-02";
 export const EDITORIAL_PUBLISHED = "2026-12-05";
 
 export const INTERVIEW_SEO_REDIRECT_ALIASES = {

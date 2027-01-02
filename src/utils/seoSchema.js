@@ -544,12 +544,19 @@ export function buildPageJsonLdMap(pathname, meta, {
             : {}),
           ...(concept.relatedCourse?.route
             ? {
-                "isPartOf": {
-                  "@type": "Course",
-                  "@id": `${BASE_URL}${concept.relatedCourse.route}#course`,
-                  "name": concept.relatedCourse.title,
-                  "url": `${BASE_URL}${concept.relatedCourse.route}`,
-                },
+                "isPartOf": concept.relatedCourse.route.startsWith("/ai-interview")
+                  ? {
+                      "@type": "WebPage",
+                      "@id": `${BASE_URL}${concept.relatedCourse.route}`,
+                      "name": concept.relatedCourse.title,
+                      "url": `${BASE_URL}${concept.relatedCourse.route}`,
+                    }
+                  : {
+                      "@type": "Course",
+                      "@id": `${BASE_URL}${concept.relatedCourse.route}#course`,
+                      "name": concept.relatedCourse.title,
+                      "url": `${BASE_URL}${concept.relatedCourse.route}`,
+                    },
               }
             : {}),
         };

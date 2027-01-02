@@ -16,8 +16,8 @@ export const BRAND_INFO = {
   email: "support@prepspaces.com",
   instagram: "https://www.instagram.com/prepspaces/",
   tagline: "AI Interview Practice & Technical Systems Learning Platform",
-  lastUpdated: "December 12, 2026",
-  lastUpdatedIso: "2026-12-12",
+  lastUpdated: "January 2, 2027",
+  lastUpdatedIso: "2027-01-02",
   reviewerAttribution: "Reviewed by PrepSpaces Engineering Team",
   // TODO(editorial): Replace generic engineering-team attribution with named founder/reviewer bio, credentials, and LinkedIn profile URL once supplied.
   trackCount: generatedManifest.counts.trackCount,

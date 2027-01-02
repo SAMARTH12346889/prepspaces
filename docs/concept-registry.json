@@ -8,21 +8,20 @@
     "interviewSeoCategoryCount": 113,
     "interviewSeoModuleCount": 28,
     "interviewSeoTotalCount": 141,
-    "conceptCategoryCount": 15,
-    "conceptCount": 82,
+    "conceptCategoryCount": 16,
+    "conceptCount": 121,
     "guideCount": 8,
-    "indexablePageCount": 547,
-    "prerenderedPageCount": 552
+    "indexablePageCount": 587,
+    "prerenderedPageCount": 592
   },
-  "publishedConceptCount": 109,
-  "categoryCount": 15,
+  "publishedConceptCount": 121,
+  "categoryCount": 16,
   "auditSummary": {
-    "totalAuditItems": 238,
+    "totalAuditItems": 239,
     "byStatus": {
-      "fully_covered": 139,
-      "module_only": 70,
-      "partially_covered": 19,
-      "missing": 10
+      "fully_covered": 152,
+      "module_only": 69,
+      "partially_covered": 18
     }
   },
   "auditMatrix": [
@@ -631,8 +630,8 @@
     {
       "category": "backend",
       "concept": "Dependency injection",
-      "canonicalTarget": "/concepts/backend/clean-architecture-mvc",
-      "status": "partially_covered",
+      "canonicalTarget": "/concepts/backend/dependency-injection",
+      "status": "fully_covered",
       "existsAsStandaloneConcept": true
     },
     {
@@ -659,9 +658,9 @@
     {
       "category": "backend",
       "concept": "Database normalization",
-      "canonicalTarget": "/learning/backend-engineering/database-persistence",
-      "status": "module_only",
-      "existsAsStandaloneConcept": false
+      "canonicalTarget": "/concepts/backend/database-normalization",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
     },
     {
       "category": "backend",
@@ -1625,72 +1624,79 @@
     {
       "category": "dsa-programming",
       "concept": "Backtracking",
-      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
-      "status": "missing",
-      "existsAsStandaloneConcept": false
+      "canonicalTarget": "/concepts/dsa/recursion-and-backtracking",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
     },
     {
       "category": "dsa-programming",
       "concept": "Recursion",
-      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
-      "status": "missing",
-      "existsAsStandaloneConcept": false
+      "canonicalTarget": "/concepts/dsa/recursion-and-backtracking",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
     },
     {
       "category": "dsa-programming",
       "concept": "Dynamic programming",
-      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
-      "status": "missing",
-      "existsAsStandaloneConcept": false
+      "canonicalTarget": "/concepts/dsa/dynamic-programming",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
     },
     {
       "category": "dsa-programming",
       "concept": "Divide and conquer",
-      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
-      "status": "missing",
-      "existsAsStandaloneConcept": false
+      "canonicalTarget": "/concepts/dsa/greedy-vs-divide-and-conquer",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
     },
     {
       "category": "dsa-programming",
       "concept": "Greedy algorithms",
-      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
-      "status": "missing",
-      "existsAsStandaloneConcept": false
+      "canonicalTarget": "/concepts/dsa/greedy-vs-divide-and-conquer",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
     },
     {
       "category": "dsa-programming",
       "concept": "Searching and sorting",
-      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
-      "status": "missing",
-      "existsAsStandaloneConcept": false
+      "canonicalTarget": "/concepts/dsa/sorting-algorithms",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
     },
     {
       "category": "dsa-programming",
       "concept": "Time and space complexity (Big-O/Omega/Theta)",
-      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
-      "status": "missing",
-      "existsAsStandaloneConcept": false
+      "canonicalTarget": "/concepts/dsa/time-and-space-complexity",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
     },
     {
       "category": "dsa-programming",
       "concept": "Graph algorithms",
-      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
-      "status": "missing",
-      "existsAsStandaloneConcept": false
+      "canonicalTarget": "/concepts/dsa/graph-traversal-bfs-dfs",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
     },
     {
       "category": "dsa-programming",
       "concept": "Trees and heaps",
-      "canonicalTarget": "/ai-interview/specializations/data-structures-algorithms",
-      "status": "missing",
-      "existsAsStandaloneConcept": false
+      "canonicalTarget": "/concepts/dsa/trees-and-heaps",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
+    },
+    {
+      "category": "dsa-programming",
+      "concept": "Object-oriented programming & SOLID",
+      "canonicalTarget": "/concepts/dsa/object-oriented-programming",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
     },
     {
       "category": "dsa-programming",
       "concept": "Escape sequences & exception handling",
-      "canonicalTarget": "/ai-interview/programming/java",
-      "status": "missing",
-      "existsAsStandaloneConcept": false
+      "canonicalTarget": "/concepts/dsa/exception-handling-and-escapes",
+      "status": "fully_covered",
+      "existsAsStandaloneConcept": true
     }
   ],
   "publishedConcepts": [
@@ -4182,6 +4188,65 @@
       "updatedAt": "2027-01-02"
     },
     {
+      "id": "backend:database-normalization",
+      "name": "Database Normalization (1NF, 2NF, 3NF, BCNF) vs Denormalization",
+      "category": "backend",
+      "subcategory": "Database Design",
+      "canonicalUrl": "https://prepspaces.com/concepts/backend/database-normalization",
+      "route": "/concepts/backend/database-normalization",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/backend-engineering",
+      "relatedModules": [
+        "/learning/backend-engineering/database-persistence"
+      ],
+      "relatedConcepts": [
+        "database-indexing-acid",
+        "database-isolation-levels",
+        "dimensional-modeling"
+      ],
+      "primaryReferences": [
+        "https://www.postgresql.org/docs/current/ddl-constraints.html"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "backend:dependency-injection",
+      "name": "Dependency Injection (DI) & Inversion of Control (IoC) Explained",
+      "category": "backend",
+      "subcategory": "Architecture & Testing",
+      "canonicalUrl": "https://prepspaces.com/concepts/backend/dependency-injection",
+      "route": "/concepts/backend/dependency-injection",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/courses/backend-engineering",
+      "relatedModules": [
+        "/learning/backend-engineering/spring-boot",
+        "/learning/backend-engineering/testing-quality"
+      ],
+      "relatedConcepts": [
+        "clean-architecture-mvc",
+        "object-oriented-programming"
+      ],
+      "primaryReferences": [
+        "https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html",
+        "https://fastapi.tiangolo.com/tutorial/dependencies/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
       "id": "machine-learning:linear-regression",
       "name": "Linear Regression (OLS), Gradient Descent & Residual Analysis",
       "category": "machine-learning",
@@ -4833,6 +4898,297 @@
       "reviewStatus": "engineering_team_reviewed",
       "publishedAt": "2026-12-03",
       "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "dsa:time-and-space-complexity",
+      "name": "Time & Space Complexity: Big-O, Big-Omega & Big-Theta Explained",
+      "category": "dsa",
+      "subcategory": "Complexity Analysis",
+      "canonicalUrl": "https://prepspaces.com/concepts/dsa/time-and-space-complexity",
+      "route": "/concepts/dsa/time-and-space-complexity",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/ai-interview/specializations/data-structures-algorithms",
+      "relatedModules": [
+        "/ai-interview/specializations/data-structures-algorithms"
+      ],
+      "relatedConcepts": [
+        "binary-search",
+        "sorting-algorithms",
+        "dynamic-programming"
+      ],
+      "primaryReferences": [
+        "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "dsa:recursion-and-backtracking",
+      "name": "Recursion vs Backtracking: Call Stack, Pruning & Subsets Pattern",
+      "category": "dsa",
+      "subcategory": "Core Paradigms",
+      "canonicalUrl": "https://prepspaces.com/concepts/dsa/recursion-and-backtracking",
+      "route": "/concepts/dsa/recursion-and-backtracking",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/ai-interview/specializations/data-structures-algorithms",
+      "relatedModules": [
+        "/ai-interview/specializations/data-structures-algorithms"
+      ],
+      "relatedConcepts": [
+        "dynamic-programming",
+        "graph-traversal-bfs-dfs",
+        "time-and-space-complexity"
+      ],
+      "primaryReferences": [
+        "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "dsa:dynamic-programming",
+      "name": "Dynamic Programming: Memoization vs Tabulation & 0/1 Knapsack",
+      "category": "dsa",
+      "subcategory": "Optimization",
+      "canonicalUrl": "https://prepspaces.com/concepts/dsa/dynamic-programming",
+      "route": "/concepts/dsa/dynamic-programming",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/ai-interview/specializations/data-structures-algorithms",
+      "relatedModules": [
+        "/ai-interview/specializations/data-structures-algorithms"
+      ],
+      "relatedConcepts": [
+        "recursion-and-backtracking",
+        "greedy-vs-divide-and-conquer",
+        "time-and-space-complexity"
+      ],
+      "primaryReferences": [
+        "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "dsa:binary-search",
+      "name": "Binary Search & Binary Search on Answer Explained (Loop Invariants)",
+      "category": "dsa",
+      "subcategory": "Searching",
+      "canonicalUrl": "https://prepspaces.com/concepts/dsa/binary-search",
+      "route": "/concepts/dsa/binary-search",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/ai-interview/specializations/data-structures-algorithms",
+      "relatedModules": [
+        "/ai-interview/specializations/data-structures-algorithms"
+      ],
+      "relatedConcepts": [
+        "sorting-algorithms",
+        "time-and-space-complexity",
+        "trees-and-heaps"
+      ],
+      "primaryReferences": [
+        "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "dsa:sorting-algorithms",
+      "name": "Sorting Algorithms Compared: Merge, Quick, Heap, Timsort & Counting Sort",
+      "category": "dsa",
+      "subcategory": "Sorting",
+      "canonicalUrl": "https://prepspaces.com/concepts/dsa/sorting-algorithms",
+      "route": "/concepts/dsa/sorting-algorithms",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/ai-interview/specializations/data-structures-algorithms",
+      "relatedModules": [
+        "/ai-interview/specializations/data-structures-algorithms"
+      ],
+      "relatedConcepts": [
+        "binary-search",
+        "time-and-space-complexity",
+        "trees-and-heaps"
+      ],
+      "primaryReferences": [
+        "https://docs.python.org/3/howto/sorting.html"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "dsa:graph-traversal-bfs-dfs",
+      "name": "Graph Traversal: BFS vs DFS, Topological Sort & Dijkstra Explained",
+      "category": "dsa",
+      "subcategory": "Graphs",
+      "canonicalUrl": "https://prepspaces.com/concepts/dsa/graph-traversal-bfs-dfs",
+      "route": "/concepts/dsa/graph-traversal-bfs-dfs",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/ai-interview/specializations/data-structures-algorithms",
+      "relatedModules": [
+        "/ai-interview/specializations/data-structures-algorithms"
+      ],
+      "relatedConcepts": [
+        "trees-and-heaps",
+        "recursion-and-backtracking",
+        "time-and-space-complexity"
+      ],
+      "primaryReferences": [
+        "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "dsa:trees-and-heaps",
+      "name": "Trees, BSTs & Binary Heaps Explained (Priority Queues & Top-K)",
+      "category": "dsa",
+      "subcategory": "Data Structures",
+      "canonicalUrl": "https://prepspaces.com/concepts/dsa/trees-and-heaps",
+      "route": "/concepts/dsa/trees-and-heaps",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/ai-interview/specializations/data-structures-algorithms",
+      "relatedModules": [
+        "/ai-interview/specializations/data-structures-algorithms"
+      ],
+      "relatedConcepts": [
+        "graph-traversal-bfs-dfs",
+        "sorting-algorithms",
+        "database-indexing-acid"
+      ],
+      "primaryReferences": [
+        "https://docs.python.org/3/library/heapq.html"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "dsa:greedy-vs-divide-and-conquer",
+      "name": "Greedy vs Divide and Conquer vs Dynamic Programming",
+      "category": "dsa",
+      "subcategory": "Core Paradigms",
+      "canonicalUrl": "https://prepspaces.com/concepts/dsa/greedy-vs-divide-and-conquer",
+      "route": "/concepts/dsa/greedy-vs-divide-and-conquer",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Intermediate",
+      "status": "fully_covered",
+      "relatedCourse": "/ai-interview/specializations/data-structures-algorithms",
+      "relatedModules": [
+        "/ai-interview/specializations/data-structures-algorithms"
+      ],
+      "relatedConcepts": [
+        "dynamic-programming",
+        "sorting-algorithms",
+        "recursion-and-backtracking"
+      ],
+      "primaryReferences": [
+        "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "dsa:object-oriented-programming",
+      "name": "Object-Oriented Programming (OOP) & SOLID Principles Explained",
+      "category": "dsa",
+      "subcategory": "Software Design",
+      "canonicalUrl": "https://prepspaces.com/concepts/dsa/object-oriented-programming",
+      "route": "/concepts/dsa/object-oriented-programming",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/ai-interview/programming/java",
+      "relatedModules": [
+        "/ai-interview/programming/java"
+      ],
+      "relatedConcepts": [
+        "dependency-injection",
+        "clean-architecture-mvc",
+        "jvm"
+      ],
+      "primaryReferences": [
+        "https://docs.oracle.com/javase/tutorial/java/concepts/"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "id": "dsa:exception-handling-and-escapes",
+      "name": "Exception Handling, Cleanup & Escape Sequences Explained",
+      "category": "dsa",
+      "subcategory": "Programming Fundamentals",
+      "canonicalUrl": "https://prepspaces.com/concepts/dsa/exception-handling-and-escapes",
+      "route": "/concepts/dsa/exception-handling-and-escapes",
+      "searchIntent": "informational_technical_reference",
+      "difficulty": "Beginner",
+      "status": "fully_covered",
+      "relatedCourse": "/ai-interview/programming/java",
+      "relatedModules": [
+        "/ai-interview/programming/java",
+        "/ai-interview/programming/python"
+      ],
+      "relatedConcepts": [
+        "object-oriented-programming",
+        "time-and-space-complexity"
+      ],
+      "primaryReferences": [
+        "https://docs.python.org/3/tutorial/errors.html",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling"
+      ],
+      "hasComparisonTable": true,
+      "hasCodeExample": true,
+      "interviewQuestionsCount": 3,
+      "reviewStatus": "engineering_team_reviewed",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02"
     }
   ]
 }

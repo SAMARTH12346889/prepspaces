@@ -1400,4 +1400,207 @@ message OrderEvent { string event_type = 1; int64 timestamp_ms = 2; }`,
       summary: "Compare REST, GraphQL, gRPC, caching, and versioning aloud.",
     },
   },
+  {
+    slug: "database-normalization",
+    category: "backend",
+    subcategory: "Database Design",
+    difficulty: "Beginner",
+    readTime: "8 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Database Normalization (1NF, 2NF, 3NF, BCNF) vs Denormalization",
+    metaTitle: "Database Normalization (1NF–BCNF) | PrepSpaces",
+    description:
+      "Learn SQL database normalization from 1NF, 2NF, 3NF to BCNF to stop update anomalies, and when intentional denormalization speeds up reads.",
+    directAnswer:
+      "Database normalization organizes relational tables to eliminate redundant data and prevent insertion, update, and deletion anomalies. 1NF enforces atomic columns, 2NF removes partial dependencies on composite keys, 3NF removes transitive dependencies, and BCNF requires every determinant to be a candidate key.",
+    sections: [
+      {
+        heading: "When to Normalize vs Denormalize",
+        paragraphs: [
+          "Normalize **OLTP transactional schemas** to 3NF/BCNF by default so every fact lives in one authoritative row (no conflicting duplicate emails or stale prices). Denormalize **selectively** (cached counters, materialized views, star-schema OLAP warehouses, JSON snapshots like `order_items.unit_price_at_purchase`) only after measuring real read bottlenecks.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "Normal Forms Quick Reference",
+      headers: ["Form", "Rule Added", "Anomaly Removed"],
+      rows: [
+        ["1NF", "Atomic values; no repeating groups", "Multi-valued CSV columns"],
+        ["2NF", "1NF + no partial dependency on part of composite PK", "Duplicated entity attributes in join tables"],
+        ["3NF", "2NF + no transitive dependency (non-key → non-key)", "Stale derived attributes (e.g., zip → city)"],
+        ["BCNF", "Every determinant is a superkey/candidate key", "Overlapping candidate-key anomalies"],
+      ],
+    },
+    codeExample: {
+      title: "3NF Orders Schema Preserving Historical Price Snapshot",
+      language: "sql",
+      code: `CREATE TABLE customers (
+  id BIGSERIAL PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL
+);
+
+CREATE TABLE orders (
+  id BIGSERIAL PRIMARY KEY,
+  customer_id BIGINT NOT NULL REFERENCES customers(id),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE order_items (
+  order_id BIGINT NOT NULL REFERENCES orders(id),
+  product_id BIGINT NOT NULL,
+  quantity INT NOT NULL CHECK (quantity > 0),
+  unit_price_cents BIGINT NOT NULL, -- Intentional historical snapshot!
+  PRIMARY KEY (order_id, product_id)
+);`,
+      explanation:
+        "Separating `customers`, `orders`, and `order_items` satisfies 3NF while storing `unit_price_cents` intentionally prevents future catalog edits from rewriting past receipts.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Storing comma-separated tags/IDs inside a single SQL column.",
+        correction: "Violates 1NF, breaks foreign keys and indexes; use a join table or PostgreSQL normalized schema.",
+      },
+      {
+        mistake: "Over-denormalizing everything on day one before profiling.",
+        correction: "Causes silent data drift across duplicated columns; normalize first, denormalize selectively.",
+      },
+      {
+        mistake: "Updating `orders` price by joining live `products.price`.",
+        correction: "Historical invoices must snapshot the purchase price at checkout time.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "What are insertion, update, and deletion anomalies?",
+        answer: "Insertion: can't record a department with 0 employees. Update: changing a city name in 10,000 rows misses some and creates drift. Deletion: deleting the last student accidentally erases course metadata.",
+      },
+      {
+        question: "Why do data warehouses prefer Star Schema (denormalized) over 3NF?",
+        answer: "Analytics runs massive read-heavy aggregations where fewer joins boost columnar scan speed; ETL writes controlled batches cleanly.",
+      },
+      {
+        question: "What is the difference between 3NF and BCNF?",
+        answer: "3NF allows a dependency `X -> Y` if `Y` is a prime attribute (part of a candidate key). BCNF strictly requires `X` to be a superkey.",
+      },
+    ],
+    references: [
+      { title: "PostgreSQL Documentation — Data Definition & Constraints", url: "https://www.postgresql.org/docs/current/ddl-constraints.html" },
+    ],
+    relatedConcepts: ["database-indexing-acid", "database-isolation-levels", "dimensional-modeling"],
+    relatedCourse: {
+      title: "Backend Engineering Master Course",
+      route: "/courses/backend-engineering",
+      description: "Design clean relational schemas, indexes, and transactional SQL APIs.",
+    },
+    relatedModules: [
+      { title: "Backend Module 4: Database Persistence & SQL", route: "/learning/backend-engineering/database-persistence" },
+    ],
+    relatedGuides: ["/guides/interview-questions-for-freshers"],
+    practiceAction: {
+      label: "Practice SQL & DBMS Interview",
+      to: "/ai-interview/database/sql-dbms",
+      summary: "Walk through 1NF–BCNF, anomalies, and OLTP vs OLAP modeling.",
+    },
+  },
+  {
+    slug: "dependency-injection",
+    category: "backend",
+    subcategory: "Architecture & Testing",
+    difficulty: "Beginner",
+    readTime: "7 min read",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    title: "Dependency Injection (DI) & Inversion of Control (IoC) Explained",
+    metaTitle: "Dependency Injection & IoC Explained | PrepSpaces",
+    description:
+      "Master Dependency Injection (constructor vs setter vs field), Inversion of Control containers (Spring, FastAPI Depends), and easier unit testing.",
+    directAnswer:
+      "Dependency Injection (DI) is a design pattern where a class receives its required dependencies (repositories, HTTP clients, clocks) from the outside—typically via its constructor—instead of instantiating them with `new` internally. It implements Inversion of Control (IoC) for loose coupling and fast, isolated testing.",
+    sections: [
+      {
+        heading: "Why Constructor Injection Wins",
+        paragraphs: [
+          "Constructor injection makes dependencies explicit, immutable (`final`/`readonly`), guaranteed non-null at runtime, and trivially instantiable inside unit tests without spinning up a heavy framework container. Field injection hides dependencies and slows testing.",
+        ],
+      },
+    ],
+    comparisonTable: {
+      heading: "DI Injection Styles Compared",
+      headers: ["Style", "Immutability", "Testability", "Recommended?"],
+      rows: [
+        ["Constructor Injection", "Yes (`final`)", "Best (plain `new`)", "Yes — default"],
+        ["Setter Injection", "No", "Moderate", "Optional dependencies only"],
+        ["Field Injection", "No", "Needs reflection / container", "Avoid"],
+      ],
+    },
+    codeExample: {
+      title: "FastAPI Dependency Injection vs Hardcoded Client (Python)",
+      language: "python",
+      code: `from fastapi import Depends, FastAPI
+
+app = FastAPI()
+
+def get_db():
+    db = create_session()
+    try:
+        yield db
+    finally:
+        db.close()
+
+@app.get("/users/{user_id}")
+def read_user(user_id: int, db=Depends(get_db)):
+    return db.find_user(user_id)  # Tests override get_db easily!`,
+      explanation:
+        "FastAPI's `Depends` injects a scoped DB session and guarantees cleanup; tests swap it with an in-memory fake via `app.dependency_overrides`.",
+    },
+    commonMistakes: [
+      {
+        mistake: "Using Service Locator (`Container.get(...)`) everywhere inside business classes.",
+        correction: "Hides true dependencies behind global state; pass explicit constructor parameters instead.",
+      },
+      {
+        mistake: "Creating circular dependencies (`ServiceA -> ServiceB -> ServiceA`).",
+        correction: "Extract the shared workflow into a mediator/third service or publish domain events.",
+      },
+      {
+        mistake: "Injecting mutable request-scoped state into a singleton bean.",
+        correction: "Causes cross-user data leaks and race conditions under concurrent requests.",
+      },
+    ],
+    interviewQuestions: [
+      {
+        question: "What is the difference between IoC and DI?",
+        answer: "Inversion of Control (IoC) is the broader principle where a framework/caller controls object lifecycle and flow. Dependency Injection (DI) is a concrete pattern implementing IoC by passing dependencies in.",
+      },
+      {
+        question: "Why is constructor injection preferred over field injection in Spring Boot?",
+        answer: "Enables immutable `final` fields, catches circular dependencies at startup, surfaces bloated classes cleanly, and lets unit tests pass mocks without Spring context overhead.",
+      },
+      {
+        question: "How does DI help testability?",
+        answer: "You swap real databases, payment gateways, or system clocks with fast deterministic fakes/stubs in milliseconds.",
+      },
+    ],
+    references: [
+      { title: "Spring Framework — IoC Container & DI", url: "https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html" },
+      { title: "FastAPI Official Docs — Dependencies", url: "https://fastapi.tiangolo.com/tutorial/dependencies/" },
+    ],
+    relatedConcepts: ["clean-architecture-mvc", "object-oriented-programming"],
+    relatedCourse: {
+      title: "Backend Engineering Master Course",
+      route: "/courses/backend-engineering",
+      description: "Build testable, modular backend services with DI and clean layers.",
+    },
+    relatedModules: [
+      { title: "Backend Module 3: Spring Boot & DI", route: "/learning/backend-engineering/spring-boot" },
+      { title: "Backend Module 8: Testing & Quality", route: "/learning/backend-engineering/testing-quality" },
+    ],
+    relatedGuides: ["/guides/software-engineering-interview-guide"],
+    practiceAction: {
+      label: "Practice Spring / Backend DI Interview",
+      to: "/ai-interview/backend/spring-boot",
+      summary: "Explain IoC, constructor injection, bean scopes, and circular deps.",
+    },
+  },
 ];

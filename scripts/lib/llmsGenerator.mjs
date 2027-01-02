@@ -56,6 +56,7 @@ export function generateLlmsFiles(manifest) {
 ## Core Pages
 - [PrepSpaces Home](${BASE_URL}/) — ${HOME_PAGE.description}
 - [AI Mock Interview Platform](${BASE_URL}/ai-interview) — ${AI_INTERVIEW_PAGE.description}
+- [All Interview Categories Directory](${BASE_URL}/interviews) — Browse all ${counts.interviewSeoCategoryCount} specialized interview categories, roles, skills, and company simulations.
 - [Full Curriculum Hub](${BASE_URL}/learning) — Directory of all ${counts.trackCount} engineering courses (${counts.moduleCount} modules).
 - [Concept Knowledge Library](${BASE_URL}/concepts) — ${counts.conceptCount} deep technical concept lessons across ${counts.conceptCategoryCount} engineering topic hubs.
 - [Interview Preparation Guides](${BASE_URL}/guides) — ${counts.guideCount} original interview prep & career guides.
@@ -129,6 +130,7 @@ ${guideLines}
 ## Core Platform & AI Interview Overview
 - [Home](${BASE_URL}/) — ${HOME_PAGE.whatIsPrepSpaces}
 - [AI Interview Practice Platform](${BASE_URL}/ai-interview) — ${AI_INTERVIEW_PAGE.directDefinition}
+- [All Interview Categories Directory](${BASE_URL}/interviews) — Full browsable directory of ${counts.interviewSeoCategoryCount} interview categories, roles, stacks, and companies.
 - [Curriculum Hub](${BASE_URL}/learning) — Browse all ${counts.trackCount} engineering tracks (${counts.moduleCount} modules).
 - [About PrepSpaces](${BASE_URL}/about) — ${ABOUT_PAGE.missionSummary}
 

@@ -106,11 +106,11 @@ const CONCEPT_AUDIT_ITEMS = [
   ["backend", "Cookies and CORS", "/concepts/frontend/browser-storage-and-cookies", "partially_covered"],
   ["backend", "Middleware", "/learning/backend-engineering/http-api-design", "module_only"],
   ["backend", "MVC architecture", "/concepts/backend/clean-architecture-mvc", "fully_covered"],
-  ["backend", "Dependency injection", "/concepts/backend/clean-architecture-mvc", "partially_covered"],
+  ["backend", "Dependency injection", "/concepts/backend/dependency-injection", "fully_covered"],
   ["backend", "SQL vs NoSQL", "/learning/backend-engineering/database-persistence", "module_only"],
   ["backend", "ACID transactions", "/concepts/backend/database-indexing-acid", "fully_covered"],
   ["backend", "Database isolation levels", "/concepts/backend/database-isolation-levels", "fully_covered"],
-  ["backend", "Database normalization", "/learning/backend-engineering/database-persistence", "module_only"],
+  ["backend", "Database normalization", "/concepts/backend/database-normalization", "fully_covered"],
   ["backend", "Indexing and query optimization", "/concepts/backend/database-indexing-acid", "fully_covered"],
   ["backend", "Connection pooling", "/concepts/backend/orm-and-n-plus-one-queries", "fully_covered"],
   ["backend", "ORM and N+1 queries", "/concepts/backend/orm-and-n-plus-one-queries", "fully_covered"],
@@ -259,17 +259,18 @@ const CONCEPT_AUDIT_ITEMS = [
   ["machine-learning", "Data and model drift", "/learning/machine-learning/real-world-ml-case-studies", "module_only"],
   ["machine-learning", "MLOps", "/ai-interview/specializations/mlops", "partially_covered"],
 
-  // Other CS / DSA / Programming (assign to existing tracks, do NOT duplicate in Phase 1-9)
-  ["dsa-programming", "Backtracking", "/ai-interview/specializations/data-structures-algorithms", "missing"],
-  ["dsa-programming", "Recursion", "/ai-interview/specializations/data-structures-algorithms", "missing"],
-  ["dsa-programming", "Dynamic programming", "/ai-interview/specializations/data-structures-algorithms", "missing"],
-  ["dsa-programming", "Divide and conquer", "/ai-interview/specializations/data-structures-algorithms", "missing"],
-  ["dsa-programming", "Greedy algorithms", "/ai-interview/specializations/data-structures-algorithms", "missing"],
-  ["dsa-programming", "Searching and sorting", "/ai-interview/specializations/data-structures-algorithms", "missing"],
-  ["dsa-programming", "Time and space complexity (Big-O/Omega/Theta)", "/ai-interview/specializations/data-structures-algorithms", "missing"],
-  ["dsa-programming", "Graph algorithms", "/ai-interview/specializations/data-structures-algorithms", "missing"],
-  ["dsa-programming", "Trees and heaps", "/ai-interview/specializations/data-structures-algorithms", "missing"],
-  ["dsa-programming", "Escape sequences & exception handling", "/ai-interview/programming/java", "missing"],
+  // Other CS / DSA / Programming (canonical /concepts/dsa/* hub — zero duplication in Phase 1-9)
+  ["dsa-programming", "Backtracking", "/concepts/dsa/recursion-and-backtracking", "fully_covered"],
+  ["dsa-programming", "Recursion", "/concepts/dsa/recursion-and-backtracking", "fully_covered"],
+  ["dsa-programming", "Dynamic programming", "/concepts/dsa/dynamic-programming", "fully_covered"],
+  ["dsa-programming", "Divide and conquer", "/concepts/dsa/greedy-vs-divide-and-conquer", "fully_covered"],
+  ["dsa-programming", "Greedy algorithms", "/concepts/dsa/greedy-vs-divide-and-conquer", "fully_covered"],
+  ["dsa-programming", "Searching and sorting", "/concepts/dsa/sorting-algorithms", "fully_covered"],
+  ["dsa-programming", "Time and space complexity (Big-O/Omega/Theta)", "/concepts/dsa/time-and-space-complexity", "fully_covered"],
+  ["dsa-programming", "Graph algorithms", "/concepts/dsa/graph-traversal-bfs-dfs", "fully_covered"],
+  ["dsa-programming", "Trees and heaps", "/concepts/dsa/trees-and-heaps", "fully_covered"],
+  ["dsa-programming", "Object-oriented programming & SOLID", "/concepts/dsa/object-oriented-programming", "fully_covered"],
+  ["dsa-programming", "Escape sequences & exception handling", "/concepts/dsa/exception-handling-and-escapes", "fully_covered"],
 ];
 
 const conceptByRoute = new Map(ALL_CONCEPTS.map((c) => [c.route, c]));

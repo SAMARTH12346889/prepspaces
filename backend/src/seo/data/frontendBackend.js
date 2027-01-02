@@ -473,7 +473,7 @@ export default function Layout({ children }) {
       { question: "Should I practice Web Accessibility alongside HTML/CSS?", answer: "Yes, try /ai-interview/frontend/web-accessibility for deep WCAG and ARIA mastery." },
       { question: "Is Question 1 free before signing in?", answer: "Yes, try Question 1 free in Voice or Text Mode right away." },
       { question: "Can I type CSS architecture answers instead of voice?", answer: "Yes, click Use text instead cleanly anytime." },
-      { question: "How fast is a PrepSpaces sprint?", answer: "3 questions take ~3 minutes, with Keep going up to 7 questions and full 0–100 scoring." },
+      { question: "How fast is a PrepSpaces sprint?", answer: "3 questions take ~3 minutes, with Keep going up to 8 questions and full 0–100 scoring." },
     ],
   },
 
@@ -952,7 +952,7 @@ public OrderDto placeOrder(OrderCmd cmd) {
       { question: "Should Python backend developers try both Django and FastAPI?", answer: "Yes, compare synchronous/ORM Django architecture against async FastAPI at /ai-interview/backend/fastapi." },
       { question: "Is Question 1 free without login?", answer: "Yes, start Question 1 immediately in browser Voice or Text mode." },
       { question: "Can I answer by typing instead of speaking?", answer: "Yes, use Text-Only Mode cleanly anytime." },
-      { question: "How long does a sprint take?", answer: "3 questions in ~3 minutes, extendable via Keep going up to 7 questions with full 0–100 (0–4) rubric feedback." },
+      { question: "How long does a sprint take?", answer: "3 questions in ~3 minutes, extendable via Keep going up to 8 questions with full 0–100 (0–4) rubric feedback." },
     ],
   },
 

@@ -18,6 +18,11 @@ import {
   getRoundsForConfig,
   getRubricForConfig,
 } from "../config/courseInterviewConfig.js";
+import {
+  RUBRIC_VERSION,
+  getRubricConfig,
+  resolveInterviewCategory,
+} from "../services/scoringRubrics.js";
 
 const DEFAULT_GUIDES_BY_GROUP = {
   core: ["/guides/technical-interview-preparation-roadmap", "/guides/software-engineering-interview-guide"],
@@ -30,14 +35,6 @@ const DEFAULT_GUIDES_BY_GROUP = {
   specializations: ["/guides/technical-interview-preparation-roadmap", "/guides/ai-mock-interview-scoring-rubric"],
   general: ["/guides/hr-and-behavioral-interview-questions", "/guides/interview-questions-for-freshers"],
   companies: ["/guides/prepspaces-vs-traditional-mock-interviews", "/guides/how-ai-mock-interviews-work"],
-};
-
-const RUBRIC_DESCRIPTIONS = {
-  technical_accuracy: "Correctness of core computer science concepts, runtime mechanics, complexity bounds, protocols, SQL/API semantics, or architectural reasoning (30% weight).",
-  problem_solving: "Logical diagnosis, decomposition, edge-case handling, and direct alignment with the interview prompt constraints (25% weight).",
-  completeness_depth: "Coverage of essential mechanisms, concrete examples, failure modes, edge cases, and quantitative trade-offs (20% weight).",
-  practical_application: "Real-world production impact, scalability boundaries, and applied engineering context instead of rote theory (15% weight).",
-  communication_clarity: "Coherent flow from definition through execution and clear engineering phrasing without penalizing accents or minor grammar (10% weight).",
 };
 
 function buildInterviewLaunchUrl(entry, moduleId = null, extras = {}) {
@@ -134,24 +131,31 @@ export function assembleInterviewSeoPage(entry, authoredRecord) {
     })
     .filter(Boolean);
 
-  const rubricItems = [
-    ...Object.entries(RUBRIC_DESCRIPTIONS).map(([key, description]) => ({
-      key,
-      label: key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+  // Derive rubric items directly from the real backend evaluation engine (scoringRubrics.js)
+  const resolvedRubricKey = resolveInterviewCategory({
+    courseId: entry.categoryId,
+    categoryId: entry.categoryId,
+    subtype: entry.subtype,
+    interviewRound:
+      entry.categoryId === "hr"
+        ? "hr"
+        : entry.categoryId === "behavioral"
+        ? "behavioral"
+        : entry.categoryId === "system-design"
+        ? "system-design"
+        : "",
+  });
+  const engineRubric = getRubricConfig(resolvedRubricKey);
+  const rubricItems = (engineRubric?.dimensions || []).map((dim) => {
+    const pct = Math.round((dim.weight || 0) * 100);
+    return {
+      key: dim.key,
+      label: dim.label,
       scale: "0–4 (0–100%)",
-      description,
-    })),
-    ...(rubricObj?.name && rubricObj?.focus
-      ? [
-          {
-            key: rubricObj.id || "domain_focus",
-            label: rubricObj.name,
-            scale: "0–4 (0–100%)",
-            description: rubricObj.focus,
-          },
-        ]
-      : []),
-  ];
+      weightPct: pct,
+      description: `${dim.description} (${pct}% weight — ${engineRubric.label}, rubric v${RUBRIC_VERSION}).`,
+    };
+  });
 
   return {
     path: entry.path,

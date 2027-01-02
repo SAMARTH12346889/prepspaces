@@ -476,7 +476,7 @@ auto root = std::make_shared<Node>(); // 1 single allocation for T + control blo
       { question: "Should I also take the ASP.NET Core interview?", answer: "Yes, pair C# language prep with /ai-interview/backend/aspnet-core for full .NET full-stack/backend interviews." },
       { question: "Is Question 1 free before login?", answer: "Yes. Answer Question 1 free right away in browser Voice or Text Mode." },
       { question: "Can I type code-architecture explanations without a mic?", answer: "Yes, click Use text instead to run the mock silently." },
-      { question: "How long is one C# mock sprint?", answer: "3 focused questions (~3 min), with Keep going up to 7 questions and full 0–100 (0–4) rubric feedback." },
+      { question: "How long is one C# mock sprint?", answer: "3 focused questions (~3 min), with Keep going up to 8 questions and full 0–100 (0–4) rubric feedback." },
     ],
   },
 

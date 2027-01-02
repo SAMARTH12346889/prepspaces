@@ -48,6 +48,14 @@ function isUiNoiseHeading(text) {
   );
 }
 
+const headingState = { lastLevel: 1 };
+
+function clampHeadingTag(rawLevel, inner, style) {
+  const safeLevel = Math.max(2, Math.min(rawLevel, headingState.lastLevel + 1, 6));
+  headingState.lastLevel = safeLevel;
+  return `<h${safeLevel} style="${style}">${inner}</h${safeLevel}>\n`;
+}
+
 function escapeHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
@@ -167,10 +175,10 @@ function vdomToHtml(node, depth = 0) {
   if (type === "summary") {
     return `<summary style="font-weight:700;color:#111111;cursor:pointer;">${inner}</summary>`;
   }
-  if (type === "h1") return isUiNoiseHeading(inner) ? "" : `<h2>${inner}</h2>\n`;
-  if (type === "h2") return isUiNoiseHeading(inner) ? "" : `<h2 style="font-size:1.3rem; font-weight:800; color:#111111; margin:1.25rem 0 0.5rem;">${inner}</h2>\n`;
-  if (type === "h3") return isUiNoiseHeading(inner) ? "" : `<h3 style="font-size:1.05rem; font-weight:700; color:#111111; margin:0.9rem 0 0.35rem;">${inner}</h3>\n`;
-  if (type === "h4") return isUiNoiseHeading(inner) ? "" : `<h4 style="font-size:0.98rem; font-weight:700; color:#111111; margin:0.75rem 0 0.25rem;">${inner}</h4>\n`;
+  if (type === "h1") return isUiNoiseHeading(inner) ? "" : clampHeadingTag(2, inner, "font-size:1.3rem; font-weight:800; color:#111111; margin:1.25rem 0 0.5rem;");
+  if (type === "h2") return isUiNoiseHeading(inner) ? "" : clampHeadingTag(2, inner, "font-size:1.3rem; font-weight:800; color:#111111; margin:1.25rem 0 0.5rem;");
+  if (type === "h3") return isUiNoiseHeading(inner) ? "" : clampHeadingTag(3, inner, "font-size:1.05rem; font-weight:700; color:#111111; margin:0.9rem 0 0.35rem;");
+  if (type === "h4") return isUiNoiseHeading(inner) ? "" : clampHeadingTag(4, inner, "font-size:0.98rem; font-weight:700; color:#111111; margin:0.75rem 0 0.25rem;");
   if (type === "p") return `<p style="font-size:0.95rem; line-height:1.65; color:#555555; margin:0 0 0.65rem;">${inner}</p>\n`;
   if (type === "ul" || type === "ol") {
     return `<${type} style="line-height:1.7; color:#555555; padding-left:1.35rem; margin:0 0 0.85rem;">${inner}</${type}>\n`;
@@ -637,6 +645,7 @@ export function createModuleContentRenderer(projectRoot) {
   }
 
   async function renderComponentFile(relFilePath) {
+    headingState.lastLevel = 1;
     const absPath = path.resolve(projectRoot, relFilePath);
     if (!fs.existsSync(absPath)) return "";
 

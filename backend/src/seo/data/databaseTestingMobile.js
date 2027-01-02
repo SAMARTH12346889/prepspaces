@@ -277,7 +277,7 @@ WHERE state IN ('queued', 'retrying');`,
       { question: "Are comparisons with PostgreSQL MVCC included cleanly?", answer: "Yes—Understanding InnoDB Undo vs Postgres dead-tuple MVCC stands out immediately in backend interviews." },
       { question: "Is Question 1 free before signing up?", answer: "Yes, answer Question 1 immediately in browser Voice or Text mode." },
       { question: "Can I type responses silently?", answer: "Yes, Text-Only Mode needs zero microphone setup." },
-      { question: "How long does one sprint take?", answer: "3 questions in ~3 minutes, extendable cleanly up to 7 questions with 0–100 (0–4) rubric feedback." },
+      { question: "How long does one sprint take?", answer: "3 questions in ~3 minutes, extendable cleanly up to 8 questions with 0–100 (0–4) rubric feedback." },
     ],
   },
 

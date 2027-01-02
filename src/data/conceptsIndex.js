@@ -10,6 +10,7 @@ import { CONCEPTS_FRONTEND } from "./concepts/conceptsFrontend.js";
 import { CONCEPTS_BACKEND_DATA } from "./concepts/conceptsBackendData.js";
 import { CONCEPTS_ML_BLOCKCHAIN } from "./concepts/conceptsMlBlockchain.js";
 import { CONCEPTS_DATA_SCIENCE_ANALYTICS } from "./concepts/conceptsDataScienceAnalytics.js";
+import { CONCEPTS_DSA } from "./concepts/conceptsDsa.js";
 import generatedManifest from "./generatedManifest.js";
 
 const trackCountById = new Map(
@@ -198,6 +199,18 @@ export const CONCEPT_CATEGORIES = [
       "Applied statistical inference and experimentation fundamentals from frequentist testing and causal identification to Bayesian and time series modeling.",
     companionCourse: { title: `Data Science & Statistics (${modsLabel("data-science", 15)})`, route: "/learning/data-science" },
   },
+  {
+    id: "dsa",
+    route: "/concepts/dsa",
+    title: "Data Structures, Algorithms & Core CS",
+    shortTitle: "DSA & Core CS",
+    metaTitle: "DSA, Algorithms & OOP Concepts Library | PrepSpaces",
+    description:
+      "Master Big-O complexity, recursion, backtracking, dynamic programming, binary search, sorting, graph traversal, trees, heaps, and OOP fundamentals.",
+    overview:
+      "Core problem-solving algorithms, data structures, complexity bounds, and software design foundations tested across coding and placement interviews.",
+    companionCourse: { title: "DSA AI Mock Interview Track", route: "/ai-interview/specializations/data-structures-algorithms" },
+  },
 ];
 
 export const ALL_CONCEPTS = [
@@ -209,6 +222,7 @@ export const ALL_CONCEPTS = [
   ...CONCEPTS_BACKEND_DATA,
   ...CONCEPTS_ML_BLOCKCHAIN,
   ...CONCEPTS_DATA_SCIENCE_ANALYTICS,
+  ...CONCEPTS_DSA,
 ].map((c) => ({
   ...c,
   route: `/concepts/${c.category}/${c.slug}`,

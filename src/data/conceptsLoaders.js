@@ -19,6 +19,7 @@ const CATEGORY_LOADERS = {
   blockchain: () => import("./concepts/conceptsMlBlockchain.js").then((m) => m.CONCEPTS_ML_BLOCKCHAIN),
   "data-analytics": () => import("./concepts/conceptsDataScienceAnalytics.js").then((m) => m.CONCEPTS_DATA_SCIENCE_ANALYTICS),
   "data-science": () => import("./concepts/conceptsDataScienceAnalytics.js").then((m) => m.CONCEPTS_DATA_SCIENCE_ANALYTICS),
+  dsa: () => import("./concepts/conceptsDsa.js").then((m) => m.CONCEPTS_DSA),
 };
 
 const resolvedCache = new Map();
