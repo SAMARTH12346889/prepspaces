@@ -1,7 +1,7 @@
 import React from "react";
-import BackendCurriculumRenderer from "./BackendCurriculumRenderer";
+import FrontendLessonBrowser from "./FrontendLessonBrowser";
 import moduleData from "../data/frontend-curriculum/module-11.json";
 
-export default function FrontendNextjsArchitectureSections() {
-  return <BackendCurriculumRenderer data={moduleData} />;
+export default function FrontendNextjsArchitectureSections({ supplement }) {
+  return <FrontendLessonBrowser data={moduleData} supplement={supplement} />;
 }

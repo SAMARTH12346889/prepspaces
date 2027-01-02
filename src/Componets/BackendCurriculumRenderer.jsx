@@ -153,7 +153,7 @@ function parsePipeCells(text) {
   return { cells, isSeparator };
 }
 
-function groupBlocks(blocks) {
+export function groupBlocks(blocks) {
   if (!Array.isArray(blocks)) return [];
   const result = [];
   let i = 0;
@@ -458,7 +458,7 @@ function PracticeExerciseCard({ text }) {
   );
 }
 
-function renderBlock(block, idx) {
+export function renderBlock(block, idx) {
   if (!block) return null;
 
   if (block.type === "table") {

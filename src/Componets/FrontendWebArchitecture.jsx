@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendWebArchitectureSections from "./FrontendWebArchitectureSections";
-import { FrontendPhase5Supplement, FrontendPhase5QuickBar } from "./FrontendPhase5Widgets";
 
 const PHASE5_FE_MOD_01_DATA = {
   "module": 1,
@@ -393,19 +392,8 @@ export default function FrontendWebArchitecture() {
           </div>
         </div>
 
-        <FrontendPhase5QuickBar
-          data={PHASE5_FE_MOD_01_DATA}
-          onJump={() => {
-            setActiveTab("curriculum");
-            setTimeout(() => document.getElementById("phase5-supplement")?.scrollIntoView({ behavior: "smooth" }), 60);
-          }}
-        />
-
         {activeTab === "curriculum" ? (
-          <>
-            <FrontendWebArchitectureSections />
-            <FrontendPhase5Supplement data={PHASE5_FE_MOD_01_DATA} />
-          </>
+          <FrontendWebArchitectureSections supplement={PHASE5_FE_MOD_01_DATA} />
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
