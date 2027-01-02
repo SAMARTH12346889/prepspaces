@@ -41,6 +41,177 @@ import {
   ChaosExperimentSimulatorDiagram,
   default as VisualDiagramComponentModule24,
 } from "./SystemDesignCapstoneDiagrams";
+import { SDPhase3Supplement, SDLabFiles } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_24_DATA = {
+  "module": 24,
+  "kicker": "Phase 3 Supplement · Module 24",
+  "title": "Build, measure, break and defend an actual vertical slice",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Complete a reproducible architecture defense"
+    },
+    {
+      "type": "p",
+      "text": "Use the supplied fictional session service: a standard-library HTTP application bound only to localhost, with a temporary SQLite database. It implements stable idempotency keys, creation and conditional completion; completion stores an outbox event in the same database transaction. A synthetic dependency-failure flag returns 503 before completion. The server has no real authentication, external AI, provider or payment system. Do not deploy it, connect it to PrepSpaces staging, or benchmark a public target. The aim is to demonstrate design discipline, not claim production readiness."
+    },
+    {
+      "type": "h3",
+      "text": "Run and record"
+    },
+    {
+      "type": "p",
+      "text": "Extract the learner lab ZIP and execute `python3 -m unittest discover -s lab -p 'test_*.py' -v`, `python3 lab/design_workbench.py all`, `python3 lab/sqlite_cases.py`, and `python3 lab/benchmark.py`. The benchmark starts its own ephemeral port on 127.0.0.1 and sends forty real HTTP create requests with at most four worker threads. It records response counts, wall-clock elapsed time, observed rate and nearest-rank p50/p95. Measured values vary by hardware and environment. It also tests create, identical replay, conflicting payload, deliberate 503, preserved CREATED state, successful completion, replayed completion, and state read after stopping/restarting the server against the same database. Expected final rows: 41 sessions and one outbox record. The fault is deliberately simulated, not a real production incident or network outage."
+    },
+    {
+      "type": "p",
+      "text": "For students who already have free k6 installed, optionally run `python3 lab/local_service.py --serve` in one terminal, then `k6 run lab/local_k6.js` in a second. It targets only 127.0.0.1:8765, has two virtual users and twenty iterations, and checks successful creates/replays. Stop the temporary server afterward. The Python benchmark is the tested complete alternative; the optional k6 script has not been executed in this authoring environment. Never change its URL to staging/production."
+    },
+    {
+      "type": "h3",
+      "text": "Defense checklist and supplemental 100-point rubric"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Dimension",
+        "Points",
+        "Evidence"
+      ],
+      "rows": [
+        [
+          "Requirements & workload",
+          "15",
+          "objectives, SLI/SLO, consistent units, capacity model"
+        ],
+        [
+          "Architecture & data ownership",
+          "20",
+          "context/container diagram, ADR and contracts"
+        ],
+        [
+          "Data integrity & idempotency",
+          "20",
+          "SQL/index, rollback, duplicate and conflict proof"
+        ],
+        [
+          "Resilience & security",
+          "20",
+          "fault/recovery, ownership negative tests and limitations"
+        ],
+        [
+          "Measurement",
+          "15",
+          "repeatable local benchmark, observed counts and p50/p95"
+        ],
+        [
+          "Communication & reproducibility",
+          "10",
+          "commands, assumptions, rollback and untested conditions"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Use this as evidence criteria aligned to the existing course rubric, not additional marks. A prototype with no authentication and single database is not a production system."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd24-capstone.svg",
+      "alt": "Local create 201, duplicate 200, conflict 409, simulated fault 503, recover 200 and restart persists completed.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Capstone: design, run, break, recover — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-benchmark.svg",
+      "alt": "Real localhost benchmark 40 successful creates, simulated fault, restart persistence, one outbox record.",
+      "width": 1200,
+      "height": 400,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Actual localhost HTTP benchmark — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-transactions.svg",
+      "alt": "Actual SQLite results show one outbox, one projection and tenant mismatch denied.",
+      "width": 1200,
+      "height": 366,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "SQLite correctness proof — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/benchmark.py",
+      "label": "lab/benchmark.py"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/lab/local_k6.js",
+      "label": "lab/local_k6.js"
+    },
+    {
+      "href": "/system-design-content/lab/local_service.py",
+      "label": "lab/local_service.py"
+    },
+    {
+      "href": "/system-design-content/lab/sqlite_cases.py",
+      "label": "lab/sqlite_cases.py"
+    },
+    {
+      "href": "/system-design-content/lab/test_system_design.py",
+      "label": "lab/test_system_design.py"
+    },
+    {
+      "href": "/system-design-content/qa/benchmark-reference.json",
+      "label": "qa/benchmark-reference.json"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    },
+    {
+      "href": "/system-design-content/qa/sqlite-reference.json",
+      "label": "qa/sqlite-reference.json"
+    },
+    {
+      "href": "/system-design-content/qa/tests.txt",
+      "label": "qa/tests.txt"
+    }
+  ],
+  "downloadNote": "Run locally from the extracted ZIP against 127.0.0.1 only — never point benchmark or load scripts at PrepSpaces staging or production. The Python benchmark (benchmark.py + local_service.py) is the complete tested localhost alternative; optional local_k6.js targets 127.0.0.1:8765 only and was not executed in this authoring environment.",
+  "qa": [
+    {
+      "label": "Final interview",
+      "question": "When can you claim the capstone meets a production SLO?",
+      "answer": "Only with evidence in a representative environment under defined workload, failure model, measurement window and security controls; localhost sample results are insufficient."
+    }
+  ],
+  "references": [
+    {
+      "label": "k6 documentation",
+      "href": "https://grafana.com/docs/k6/latest/"
+    },
+    {
+      "label": "SQLite query plan",
+      "href": "https://www.sqlite.org/eqp.html"
+    },
+    {
+      "label": "Google SRE workbook",
+      "href": "https://sre.google/workbook/table-of-contents/"
+    }
+  ]
+};
 
 export default function SystemDesignCapstone() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "capstone");
@@ -502,6 +673,24 @@ return (
                 </div>
 
                 <ChaosExperimentSimulatorDiagram />
+
+                <SDLabFiles
+                  title="Local Benchmark Deliverables, Learner ZIP & QA References (Module 24.5)"
+                  files={[
+                    { href: "/system-design-content/fixtures/system-design-learner-lab.zip", label: "system-design-learner-lab.zip" },
+                    { href: "/system-design-content/lab/benchmark.py", label: "lab/benchmark.py" },
+                    { href: "/system-design-content/lab/local_service.py", label: "lab/local_service.py" },
+                    { href: "/system-design-content/lab/local_k6.js", label: "lab/local_k6.js" },
+                    { href: "/system-design-content/lab/design_workbench.py", label: "lab/design_workbench.py" },
+                    { href: "/system-design-content/lab/sqlite_cases.py", label: "lab/sqlite_cases.py" },
+                    { href: "/system-design-content/lab/test_system_design.py", label: "lab/test_system_design.py" },
+                    { href: "/system-design-content/qa/benchmark-reference.json", label: "qa/benchmark-reference.json" },
+                    { href: "/system-design-content/qa/model-reference.json", label: "qa/model-reference.json" },
+                    { href: "/system-design-content/qa/sqlite-reference.json", label: "qa/sqlite-reference.json" },
+                    { href: "/system-design-content/qa/tests.txt", label: "qa/tests.txt" },
+                  ]}
+                  note="Run locally from the extracted ZIP against 127.0.0.1 only — never point benchmark scripts at PrepSpaces staging or production. The Python benchmark (benchmark.py + local_service.py) is the complete tested localhost path; optional local_k6.js targets 127.0.0.1:8765 only and was not executed in this authoring environment."
+                />
               </div>
             )}
 
@@ -531,6 +720,7 @@ return (
                 </div>
               </div>
             )}
+            <SDPhase3Supplement data={PHASE3_MOD_24_DATA} />
           </div>
         )}
 
@@ -747,7 +937,7 @@ return (
                       </div>
                       <div className="text-xs mt-0.5">
                         {score >= 6
-                          ? "Congratulations! You have completed the System Design Masterclass with distinction."
+                          ? "Strong defense score on this assessment. Review any remaining course modules and lab evidence to complete the full track."
                           : "Review the question explanations below to polish your architectural defense."}
                       </div>
                     </div>
@@ -1002,15 +1192,15 @@ return (
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#111111] text-white mb-3">
                 <Award className="w-4 h-4" />
-                SYSTEM DESIGN MASTERCLASS · ALL 24 MODULES COMPLETE
+                SYSTEM DESIGN CAPSTONE · MODULE 24 SUMMARY
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
-                You Have Completed the Complete System Design Masterclass
+                System Design Capstone Summary
               </h3>
               <p className="text-sm text-[#555555] mt-2 max-w-2xl leading-relaxed">
                 From networking foundations and database sharding to real-time WebSockets, multi-region failover,
-                AI inference serving, and the final production capstone defense—you possess the full engineering
-                discipline to architect, benchmark, break, and defend high-scale distributed systems.
+                AI inference serving, and the final capstone defense—use this module to assemble reproducible
+                ADRs, local benchmark evidence, and failure tests across all 24 modules.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">

@@ -1,0 +1,48 @@
+{
+  "index": {
+    "before": [
+      "SCAN events",
+      "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "after": [
+      "SEARCH events USING COVERING INDEX events_tenant_created (tenant=?)"
+    ],
+    "rows": [
+      [
+        994,
+        993
+      ],
+      [
+        984,
+        983
+      ],
+      [
+        974,
+        973
+      ]
+    ]
+  },
+  "first": {
+    "status": "created",
+    "id": 1
+  },
+  "replay": {
+    "status": "replayed",
+    "id": 1
+  },
+  "conflict": {
+    "status": "conflict",
+    "id": 1
+  },
+  "available_after_rollback": 1,
+  "outbox_rows": 1,
+  "delivery": [
+    "applied",
+    "duplicate"
+  ],
+  "projection_count": 1,
+  "tenant_access": {
+    "own": "A only",
+    "other": null
+  }
+}

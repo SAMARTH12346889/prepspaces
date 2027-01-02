@@ -39,6 +39,106 @@ import {
   CircuitBreakerDiagram,
   VisualDiagramComponentModule9,
 } from "./SystemDesignDistributedSystemsDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_09_DATA = {
+  "module": 9,
+  "kicker": "Phase 3 Supplement · Module 09",
+  "title": "Design for uncertain outcomes and bounded time",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — A timeout is a symptom, not a diagnosis"
+    },
+    {
+      "type": "p",
+      "text": "A client receives no response after sending a request. The worker may have never received it, may still be executing, or may have committed a durable change before the response was lost. A network timeout cannot distinguish these outcomes. Design a status lookup or an idempotent retry contract that reconciles unknown outcomes. Avoid representing “timeout” as “operation never happened.” A timed-out caller does not necessarily cancel downstream work immediately; propagate deadlines and cancellation explicitly when supported."
+    },
+    {
+      "type": "p",
+      "text": "For elapsed time, use a monotonic clock within the process. For timestamps people compare across machines, use a synchronized wall clock and account for uncertainty. A Lamport clock can preserve happened-before ordering (if A caused B, L(A) is less than L(B)), but the converse does not hold: a smaller Lamport value alone does not establish causation. Vector clocks encode more causal relationships at a metadata cost; use sequence numbers scoped to a stream when that simpler contract is sufficient."
+    },
+    {
+      "type": "h3",
+      "text": "Deadline fixture"
+    },
+    {
+      "type": "p",
+      "text": "Budget 100 ms. Attempt 1 uses 35 ms. Backoff 10 ms and attempt 2 uses 35 ms, reaching 80 ms. Attempt 3 needs at least 55 ms (20 ms backoff + 35 ms request) but has 20 ms. Do not start it. Real latency is uncertain: choose an attempt timeout using remaining budget, reserve response time, and bound total attempts. A retryable response does not oblige a retry when caller/dependency capacity is exhausted."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py retries`, then `python3 lab/benchmark.py`. Compare the deterministic deadline model with actual HTTP 503 simulation and later successful retry. The latter models a dependency response, not network partition or process crash mid-commit."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd09-deadline.svg",
+      "alt": "Attempt 1 35 ms; backoff 10 ms; attempt 2 to 80 ms; 20 ms remaining, insufficient for third.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "A deadline includes attempts and backoff — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-retries.svg",
+      "alt": "Two modeled attempts complete at 35 and 80 ms; 20 ms remains.",
+      "width": 1200,
+      "height": 366,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Deadline model — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/benchmark.py",
+      "label": "lab/benchmark.py"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/lab/local_service.py",
+      "label": "lab/local_service.py"
+    },
+    {
+      "href": "/system-design-content/qa/benchmark-reference.json",
+      "label": "qa/benchmark-reference.json"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Two events have wall-clock times 10:00:00.001 and 10:00:00.003 on different hosts. Is their causal order proven?",
+      "answer": "No; clock uncertainty and independent execution matter. Find causal linkage such as request and corresponding response."
+    },
+    {
+      "label": "Interview",
+      "question": "Why can “retry until success” damage reliability?",
+      "answer": "It amplifies load, repeats unsafe effects, ignores user deadlines and increases queue delay."
+    }
+  ],
+  "references": [
+    {
+      "label": "Lamport clocks",
+      "href": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf"
+    },
+    {
+      "label": "Timeouts and retries",
+      "href": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+    }
+  ]
+};
 
 export default function SystemDesignDistributedSystems() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "distributed-systems");
@@ -802,6 +902,7 @@ return (
                 </div>
               </div>
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_09_DATA} />
           </div>
         )}
 
@@ -1542,10 +1643,10 @@ return (
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => navigate("/learning/system-design/replication")}
+                    onClick={() => navigate("/learning/system-design/storage")}
                     className="flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-2 text-xs font-bold text-[#555555] hover:bg-[#F4F4F5] transition cursor-pointer"
                   >
-                    <span>Back to Module 7</span>
+                    <span>Back to Module 8</span>
                   </button>
                   <button
                     type="button"

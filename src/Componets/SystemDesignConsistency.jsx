@@ -41,6 +41,94 @@ import {
   ConcurrentWritesCasDiagram,
   VisualDiagramComponentModule10,
 } from "./SystemDesignConsistencyDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_10_DATA = {
+  "module": 10,
+  "kicker": "Phase 3 Supplement · Module 10",
+  "title": "Intersection is not a complete consistency proof",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Identify the guarantee the caller needs"
+    },
+    {
+      "type": "p",
+      "text": "An account balance must not be presented as if a just-confirmed debit never happened when the contract requires immediate freshness. A feed may tolerate short delays. State operations and observable semantics before selecting a consistency model. Linearizability requires operations appear to take effect atomically at a point between invocation and response, respecting real-time order of nonoverlapping operations. Sequential consistency preserves per-process ordering but need not honor external real-time ordering. Eventual consistency typically promises convergence given no new updates and appropriate delivery/repair assumptions; it does not specify a deadline by itself. Session guarantees such as read-your-writes have narrower scope than global ordering."
+    },
+    {
+      "type": "p",
+      "text": "For N=5 fixed replicas, W=3 acknowledgements and R=3 read responses, any read set and write set intersect in at least R+W−N = 1 replica. Enumeration in our model verifies a minimum intersection of one. For R=2 and W=3 the sets can be disjoint. These are set properties. In systems with sloppy quorums, concurrent writes, version reconciliation, failed or stale replicas, reconfiguration or weaker read protocols, intersection does not alone establish linearizability. Protocol correctness determines what the intersecting replica can return and how conflicts are resolved. Likewise CAP is about consistency and availability under a network partition, not a generic pick-two-of-three menu."
+    },
+    {
+      "type": "h3",
+      "text": "Worked selection"
+    },
+    {
+      "type": "p",
+      "text": "A catalog tolerates stale previews but a permission change must be enforced before serving protected content. Choose separate read paths: cached previews as allowed, authoritative authorization checks for restricted access. Clearly define what happens if the authorization dependency is unreachable (deny or safe restricted mode)."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py quorum`. Modify N/R/W in a disposable copy and enumerate a disjoint pair, then write a protocol requirement beyond arithmetic."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd10-quorum.svg",
+      "alt": "Write set A B C and read set C D E overlap at C; intersection does not ensure linearizability.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Quorum overlap: a set property — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-quorum.svg",
+      "alt": "Quorum minimum overlap one and stale fencing token rejected.",
+      "width": 1200,
+      "height": 332,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Quorum and fencing models — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Does R+W>N mean every read sees the most recent committed value?",
+      "answer": "Not without assumptions about fixed replica sets, version/ordering, acknowledgement semantics, concurrent writes and the read protocol."
+    },
+    {
+      "label": "Interview",
+      "question": "How would you test read-your-writes?",
+      "answer": "Complete a write in a defined client session, issue reads through all supported routes, and verify the promised version remains observable under failover."
+    }
+  ],
+  "references": [
+    {
+      "label": "Gilbert & Lynch CAP",
+      "href": "https://users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf"
+    },
+    {
+      "label": "Jepsen consistency models",
+      "href": "https://jepsen.io/consistency"
+    }
+  ]
+};
 
 export default function SystemDesignConsistency() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "consistency");
@@ -843,6 +931,7 @@ return (
                 </div>
               </div>
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_10_DATA} />
           </div>
         )}
 

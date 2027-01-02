@@ -45,6 +45,94 @@ import {
   CdnSecurityDiagram,
   default as VisualDiagramComponentModule20,
 } from "./SystemDesignSearchDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_20_DATA = {
+  "module": 20,
+  "kicker": "Phase 3 Supplement · Module 20",
+  "title": "Distinguish relevance, freshness and delivery",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Search is a derived view with a correctness boundary"
+    },
+    {
+      "type": "p",
+      "text": "A canonical document store owns content and permissions. A change pipeline indexes derived searchable fields. An index may be behind the source; design a freshness objective (for example, time from committed update until eligible to appear) and track lag. For protected content, filters must enforce authoritative access at appropriate boundaries; stale authorization in a derived index can reveal results even if the detail endpoint denies access. Remove stale access with an explicit policy such as authoritative permission check on retrieval or another verified access propagation design."
+    },
+    {
+      "type": "p",
+      "text": "For a labeled query, four documents d1,d2,d3,d4 are relevant. Ranking returns d2,d8,d4,d5,d1. At k=3, two relevant hits: precision@3 = 2/3 = 66.67%; recall@3 = 2/4 = 50%. The labels are fictional judgments, not measured recommendation accuracy. Precision describes relevance among returned items; recall describes relevant items recovered. Use labeled representative queries, consistent relevance definitions, ranking-sensitive metrics if rank matters, and report sample size."
+    },
+    {
+      "type": "h3",
+      "text": "Feed and CDN tradeoffs"
+    },
+    {
+      "type": "p",
+      "text": "Fanout-on-write precomputes recipient entries but may overwhelm writes on a popular account; fanout-on-read computes at request time and can increase read latency. A hybrid design selects behavior by account/fanout workload. Track duplicate entries, deletion propagation and pagination cursor stability. CDN caching should use appropriate representation keys, such as path and supported variant headers; private authorized responses must not leak through shared cache keys. Correct invalidation includes derived media, index and permission changes. CDN hits reduce origin load but do not automatically improve authorization or data freshness."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py retrieval`. Reorder d1 into the top three and calculate metrics again. Write a delete/update pipeline test whose acceptance includes both search visibility and authoritative availability."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd20-search.svg",
+      "alt": "Ranked d2 d8 d4 d5 d1, two relevant among top three; precision 2/3 recall 2/4.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Relevance at k=3 and source freshness — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-retrieval.svg",
+      "alt": "Precision two thirds and recall one half at k=3.",
+      "width": 1200,
+      "height": 298,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Retrieval evaluation model — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Why can high recall harm user experience?",
+      "answer": "Returning many irrelevant items may increase recall but reduce precision; choose metrics that reflect ranking and actual task."
+    },
+    {
+      "label": "Interview",
+      "question": "What happens if a post is deleted but remains cached in a recipient feed?",
+      "answer": "Enforce a defined deletion/visibility policy through appropriate authorization and invalidation; separate delivery freshness from durable source state."
+    }
+  ],
+  "references": [
+    {
+      "label": "RFC 9111 HTTP caching",
+      "href": "https://www.rfc-editor.org/rfc/rfc9111"
+    },
+    {
+      "label": "Stanford Introduction to Information Retrieval",
+      "href": "https://nlp.stanford.edu/IR-book/"
+    }
+  ]
+};
 
 export default function SystemDesignSearch() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "search");
@@ -1058,6 +1146,7 @@ LIMIT 20;
                 </div>
               )}
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_20_DATA} />
           </div>
         )}
 
@@ -1490,15 +1579,15 @@ LIMIT 20;
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                Module 20 Completion Criteria Met
+                Module 20 Summary
               </div>
               <h3 className="text-lg font-bold text-[#111111]">
-                You Have Mastered Search, Feeds, Recommendations & Content Delivery
+                Search, Feeds, Recommendations & Content Delivery Summary
               </h3>
               <p className="text-xs text-[#555555] mt-1 max-w-2xl leading-relaxed">
-                You now possess the complete architecture to index millions of records with inverted
-                indexes, engineer hybrid fan-out feeds, build multi-stage recommendation pipelines,
-                and securely deliver edge-cached media and signed reports worldwide.
+                This module covers indexing millions of records with inverted indexes, engineering hybrid
+                fan-out feeds, building multi-stage recommendation pipelines, and securely delivering
+                edge-cached media and signed reports. Complete the quiz and lab checklist to verify your mastery.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">

@@ -47,6 +47,94 @@ import {
   HotPartitionSkewDiagram,
   VisualDiagramComponentModule7,
 } from "./SystemDesignReplicationDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_07_DATA = {
+  "module": 7,
+  "kicker": "Phase 3 Supplement · Module 07",
+  "title": "Rebalance ownership without confusing it with replication",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Moving a shard and copying a replica are different"
+    },
+    {
+      "type": "p",
+      "text": "Sharding assigns subsets of keys to logical owners. Replication maintains copies of state to satisfy resilience or read requirements. A shard can have several replicas; adding a replica does not necessarily expand write capacity if writes still funnel through one leader. If a router maps hash(key) mod N, changing N can move many keys. A consistent-hash ring maps a key to the clockwise successor token; virtual nodes spread ownership across many token positions. With fixed existing tokens when a node is added, keys that change owner should move to that added node, assuming no unrelated reconfiguration."
+    },
+    {
+      "type": "p",
+      "text": "Use 1,000 fictional object keys and SHA-256-derived 64-bit tokens. Three nodes A/B/C each have 64 virtual tokens. Add D. In this exact fixture, modulo remaps 759 keys, whereas the ring moves 270, all to D. The fraction is specific to the chosen keys and ring; it is not a universal performance promise. Real partition traffic can be skewed by hot tenants and large values; use observed bytes, request frequencies and load distribution, not key count alone."
+    },
+    {
+      "type": "h3",
+      "text": "Live migration contract"
+    },
+    {
+      "type": "p",
+      "text": "Prepare target shard, copy a consistent snapshot, track mutations while copying, verify checksums and logical invariants, then switch the owning routing metadata with an epoch. Fence stale writers at the storage boundary so two owners cannot both accept conflicting updates. Keep a rollback plan until validated. Cross-shard queries, unique constraints and transactions need explicit mechanisms; a hash function does not resolve them."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py sharding`. Explain why adding D remaps fewer keys in the test. Change virtual-token count and report maximum/minimum ownership; do not equate this with latency."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd07-shards.svg",
+      "alt": "Modulo moved 759 keys and ring moved 270 keys, all ring moves to D.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Adding node D: remapped key counts — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-sharding.svg",
+      "alt": "Modulo remaps 759 keys; consistent ring remaps 270 in deterministic fixture.",
+      "width": 1200,
+      "height": 366,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Consistent hash reference — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "What happens when one tenant sends half of all requests to one key?",
+      "answer": "Uniform hashing of keys may still leave a hot shard. Consider key-specific caching, splitting key workload where correctness permits, admission limits or redesign."
+    },
+    {
+      "label": "Interview",
+      "question": "What must be true before declaring a shard moved?",
+      "answer": "Ownership epoch, copied data and outstanding mutation state must satisfy agreed correctness invariants; old writers must be prevented from writing."
+    }
+  ],
+  "references": [
+    {
+      "label": "Dynamo paper",
+      "href": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+    },
+    {
+      "label": "Raft paper",
+      "href": "https://raft.github.io/raft.pdf"
+    }
+  ]
+};
 
 export default function SystemDesignReplication() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "replication");
@@ -910,6 +998,7 @@ return (
                 </div>
               </div>
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_07_DATA} />
           </div>
         )}
 

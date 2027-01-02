@@ -44,6 +44,94 @@ import {
   HybridRetrievalDiagram,
   default as VisualDiagramComponentModule21,
 } from "./SystemDesignAIServingDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_21_DATA = {
+  "module": 21,
+  "kicker": "Phase 3 Supplement · Module 21",
+  "title": "Capacity and evaluation for AI serving without a paid API",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Separate tokens, memory and latency"
+    },
+    {
+      "type": "p",
+      "text": "Use a fictional serving workload: four requests/s, mean 800 prompt tokens and 200 generated tokens. This yields 3,200 input tokens/s and 800 output tokens/s. Neither figure alone sizes servers: prefill and decode have different compute/memory behavior, requests vary, batching changes throughput and time to first token, and scheduling matters. Measure TTFT (time to first token), inter-token latency, end-to-end latency, queue age, cancellation and actual token usage. Do not use a model's parameter count as its end-to-end serving memory."
+    },
+    {
+      "type": "p",
+      "text": "For a simplified transformer KV cache with 32 layers, eight key/value heads, head dimension 128 and 2 bytes per element (FP16), K and V together require 2 × 32 × 8 × 128 × 2 = 131,072 bytes per token (128 KiB) per sequence. At 1,024 cached tokens this is 128 MiB; 16 such sequences require 2 GiB just for modeled KV data. This ignores weights, allocator/page metadata, fragmentation, intermediate activations, padding and device-specific optimizations. Alternative attention architecture, quantized KV, sharing and sliding windows can alter storage; verify the actual model/runtime. The exercise is arithmetic, not a loaded GPU model."
+    },
+    {
+      "type": "h3",
+      "text": "Retrieval and failure contracts"
+    },
+    {
+      "type": "p",
+      "text": "A RAG pipeline retrieves authorized material, ranks candidates and builds context. Measure retrieval independently from answer quality: the supplied precision/recall@3 model reports 66.67% and 50%. A grounded answer can still be wrong, and retrieving the right document is not proof the generated text uses it correctly. Use curated labeled questions, review evidence/citations, test refusal and missing context, and treat retrieved content as data rather than instructions. Fallback should never claim unavailable AI output was generated; use clear pending/error state, bounded admission, rate caps and deterministic rubrics where supported."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py inference` and `python3 lab/design_workbench.py retrieval`. Calculate memory for 32 equal sequences. No GPU, paid provider or API call required."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd21-ai.svg",
+      "alt": "4 requests/s yields 3200 input and 800 output tokens/s; KV 128 KiB per token, 2 GiB for 16 ×1024 token sequences.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Token workload and KV cache memory — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-ai.svg",
+      "alt": "3200 input and 800 output tokens/s, modeled 2 GiB KV for 16 sequences.",
+      "width": 1200,
+      "height": 366,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Inference workload model — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Is 800 output tokens/s always enough to support four requests/s?",
+      "answer": "Only for the modeled average output volume, if achievable under the real input workload, latency objectives, burst variation and scheduling."
+    },
+    {
+      "label": "Interview",
+      "question": "Why might a smaller faster model still be unsuitable?",
+      "answer": "Evaluate correctness, task quality, privacy, availability, costs and latency under representative workload rather than throughput alone."
+    }
+  ],
+  "references": [
+    {
+      "label": "PagedAttention paper",
+      "href": "https://arxiv.org/abs/2309.06180"
+    },
+    {
+      "label": "NIST AI RMF",
+      "href": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+  ]
+};
 
 export default function SystemDesignAIServing() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "ai-systems");
@@ -833,6 +921,7 @@ return (
                 </div>
               )}
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_21_DATA} />
           </div>
         )}
 
@@ -1266,15 +1355,15 @@ return (
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                Module 21 Completion Criteria Met
+                Module 21 Summary
               </div>
               <h3 className="text-lg font-bold text-[#111111]">
-                You Have Mastered AI System Architecture & Model-Serving Scalability
+                AI System Architecture & Model-Serving Scalability Summary
               </h3>
               <p className="text-xs text-[#555555] mt-1 max-w-2xl leading-relaxed">
-                You now possess the complete architecture to design low-latency RAG pipelines, calculate
-                dynamic KV-cache memory, orchestrate continuous batching inference servers, manage GPU
-                capacity, and defend production systems against prompt injection.
+                This module covers designing low-latency RAG pipelines, calculating dynamic KV-cache memory,
+                orchestrating continuous batching inference servers, managing GPU capacity, and defending
+                systems against prompt injection. Complete the quiz and lab checklist to verify your mastery.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">

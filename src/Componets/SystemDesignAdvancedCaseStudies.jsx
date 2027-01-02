@@ -43,6 +43,140 @@ import {
   AIServiceSchedulerDiagram,
   default as VisualDiagramComponentModule23,
 } from "./SystemDesignAdvancedCaseStudiesDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_23_DATA = {
+  "module": 23,
+  "kicker": "Phase 3 Supplement · Module 23",
+  "title": "Evaluate complex systems by their most expensive failure",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Different products fail differently"
+    },
+    {
+      "type": "p",
+      "text": "A video platform separates durable originals, processing jobs and playable renditions. A ride matching service separates approximate candidate discovery from authoritative assignment. A payment-like workflow must maintain a reconciled business ledger and handle ambiguous provider outcomes without charging twice. AI serving must distinguish accepted task, pending evaluation, failed request and validated output. These are fictional educational designs; they do not claim to reproduce company systems or advise real payment operations."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Domain",
+        "Correctness boundary",
+        "Example test"
+      ],
+      "rows": [
+        [
+          "Video",
+          "verified object and manifest before publication",
+          "Retry processing; only verified rendition becomes READY"
+        ],
+        [
+          "Ride matching",
+          "one authoritative assignment per active request under declared policy",
+          "Two competing assignments; conditional transition permits one; investigate unknown state"
+        ],
+        [
+          "Payment-like order",
+          "stable intent, authoritative outcome, auditable ledger",
+          "Duplicate callback/key; reconcile one logical effect, no fabricated success"
+        ],
+        [
+          "AI service",
+          "durable request, bounded provider queue, truthful report status",
+          "Inject dependency failure; preserved request, no fake completed report"
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Quantify one dimension per system"
+    },
+    {
+      "type": "p",
+      "text": "Video: use 10,000 uploads/day ×160 MiB source+renditions ×30 days = 45.776 TiB logical retention before replication. Ride matching: candidate search may return an approximate or stale location; do not treat a candidate as an assignment. Declare location freshness and authorization. Payment-like workflow: timeout means unknown; use verified external intent/result and reconcile, never assume all callbacks arrive in order; this lab performs no payments. AI serving: four requests/s × 800/200 tokens = 3,200 input and 800 generated tokens/s; capacity depends on real workload and constraints. Bound retries, limit admission and use explicit degraded states."
+    },
+    {
+      "type": "h3",
+      "text": "Defensive review exercise"
+    },
+    {
+      "type": "p",
+      "text": "For each design, identify the state owner, a failure after commitment but before acknowledgement, a duplicate request, an unavailable dependency, and rollback limitations. Write the expected visible behavior. A reliability effort should not bypass permissions, double-count financial state, or report output that did not exist."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py storage`, `python3 lab/design_workbench.py inference`, and `python3 lab/sqlite_cases.py`. The inventory example demonstrates a conditional write and idempotent order intent, not a ride or payment integration."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd23-advanced.svg",
+      "alt": "Video verifies blob, ride assignment atomic, payment-like intent reconciled, AI truthful status.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Failure contracts in advanced case studies — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-ai.svg",
+      "alt": "3200 input and 800 output tokens/s, modeled 2 GiB KV for 16 sequences.",
+      "width": 1200,
+      "height": 366,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Inference workload model — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/lab/sqlite_cases.py",
+      "label": "lab/sqlite_cases.py"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    },
+    {
+      "href": "/system-design-content/qa/sqlite-reference.json",
+      "label": "qa/sqlite-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "If matching calculates a nearest candidate, is the ride assigned?",
+      "answer": "No. A separate authoritative transition must establish the assignment considering current constraints."
+    },
+    {
+      "label": "Interview",
+      "question": "What prevents a duplicate result after a retry?",
+      "answer": "An operation-specific stable identifier, atomic or otherwise safe deduplication and reconciliation with the authoritative owner."
+    }
+  ],
+  "references": [
+    {
+      "label": "Transactional outbox",
+      "href": "https://microservices.io/patterns/data/transactional-outbox.html"
+    },
+    {
+      "label": "RFC 9110 idempotence",
+      "href": "https://www.rfc-editor.org/rfc/rfc9110"
+    },
+    {
+      "label": "PagedAttention",
+      "href": "https://arxiv.org/abs/2309.06180"
+    }
+  ]
+};
 
 export default function SystemDesignAdvancedCaseStudies() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "advanced-case-studies");
@@ -849,6 +983,7 @@ return (
                 </div>
               </div>
             )}
+            <SDPhase3Supplement data={PHASE3_MOD_23_DATA} />
           </div>
         )}
 
@@ -1274,14 +1409,15 @@ return (
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                Module 23 Completion Criteria Met
+                Module 23 Summary
               </div>
               <h3 className="text-lg font-bold text-[#111111]">
-                You Have Mastered Advanced System Design Case Studies
+                Advanced System Design Case Studies Summary
               </h3>
               <p className="text-xs text-[#555555] mt-1 max-w-2xl leading-relaxed">
-                You can independently design video streaming architectures, ride-hailing geospatial dispatchers,
+                This module examines video streaming architectures, ride-hailing geospatial dispatchers,
                 auditable double-entry payment platforms, and continuous batching AI serving schedulers.
+                Complete the assignments and quiz to verify your progress.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">

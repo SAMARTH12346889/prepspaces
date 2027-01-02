@@ -46,6 +46,129 @@ import {
   IdorDefenseDiagram,
   VisualDiagramComponentModule18,
 } from "./SystemDesignSecurityDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_18_DATA = {
+  "module": 18,
+  "kicker": "Phase 3 Supplement · Module 18",
+  "title": "Test resource ownership, not only login",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Authentication and authorization have different boundaries"
+    },
+    {
+      "type": "p",
+      "text": "Authentication establishes a principal; authorization decides whether that principal can perform an operation on a particular resource. An authenticated user is not automatically authorized to read every identifier. For multi-tenant records, derive tenant scope from a server-validated identity/session and membership policy, not from an untrusted request field. Include resource ownership in database queries and mutations, and apply the appropriate relationship or role policy. Use default denial for undefined permissions. Do not assume an unguessable ID is authorization; test access controls even with known IDs."
+    },
+    {
+      "type": "p",
+      "text": "The SQLite practice database has document A belonging to tenant-a and document B belonging to tenant-b. Its simple authorization query is parameterized by principal tenant and document ID. Tenant-a receives A only; requesting B returns no result. This is a teaching implementation of row scoping, not a full identity provider, role system, database row-level security deployment or production security audit. Real systems must also check action permissions, current membership, sharing semantics, background jobs, caches, indexes, object storage signed URLs and exports. For denial responses, avoid leaking sensitive existence information where appropriate."
+    },
+    {
+      "type": "h3",
+      "text": "Negative test matrix"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Principal",
+        "Resource",
+        "Expected"
+      ],
+      "rows": [
+        [
+          "tenant-a reader",
+          "A owned by tenant-a",
+          "Allow read"
+        ],
+        [
+          "tenant-a reader",
+          "B owned by tenant-b",
+          "Deny"
+        ],
+        [
+          "No validated principal",
+          "private A",
+          "Deny"
+        ],
+        [
+          "tenant-a reader",
+          "write A without write permission",
+          "Deny"
+        ],
+        [
+          "Former member",
+          "private A after revocation under stated policy",
+          "Deny"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The supplied SQLite code directly tests only the first two rows; the remaining rows are design tests for a production implementation. Keep fixture identities fictional. Do not run tests against actual accounts or live systems outside an explicitly approved staging test."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/sqlite_cases.py`. Verify own: “A only” and other: null; explain why parameterizing ID prevents SQL injection but does not itself provide authorization."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd18-tenant.svg",
+      "alt": "Tenant-a access to own document allowed; access to tenant-b document denied.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Authorization scopes the resource query — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-transactions.svg",
+      "alt": "Actual SQLite results show one outbox, one projection and tenant mismatch denied.",
+      "width": 1200,
+      "height": 366,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "SQLite correctness proof — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/sqlite_cases.py",
+      "label": "lab/sqlite_cases.py"
+    },
+    {
+      "href": "/system-design-content/qa/sqlite-reference.json",
+      "label": "qa/sqlite-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Should a tenant-specific response be cached by document ID alone?",
+      "answer": "No. Include scope and permissions where appropriate, or avoid shared caching of protected responses."
+    },
+    {
+      "label": "Interview",
+      "question": "Why must authorization also be enforced in asynchronous workers?",
+      "answer": "Jobs may contain untrusted identifiers or stale permissions; ownership and operation-specific checks must hold at each relevant trust boundary."
+    }
+  ],
+  "references": [
+    {
+      "label": "OWASP API Security Top 10",
+      "href": "https://owasp.org/API-Security/"
+    },
+    {
+      "label": "OWASP authorization cheat sheet",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    }
+  ]
+};
 
 export default function SystemDesignSecurity() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "security");
@@ -795,6 +918,7 @@ return (
                 </div>
               </div>
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_18_DATA} />
           </div>
         )}
 

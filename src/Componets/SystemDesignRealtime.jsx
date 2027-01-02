@@ -45,6 +45,94 @@ import {
   MultiNodeWebSocketDiagram,
   default as VisualDiagramComponentModule19,
 } from "./SystemDesignRealtimeDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_19_DATA = {
+  "module": 19,
+  "kicker": "Phase 3 Supplement · Module 19",
+  "title": "Reconnect without losing authoritative events",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — A connection is not durable delivery"
+    },
+    {
+      "type": "p",
+      "text": "WebSocket is a bidirectional transport, not a guarantee that a disconnected user sees every logical event. Suppose a user last applied event sequence 14, disconnects and misses 15–17. On reconnect the client presents its authorized stream cursor, and the service replays available events after 14. The client deduplicates by event ID, applies monotonic sequence according to its stream contract and tolerates duplicate transport deliveries. If retention no longer includes the missed range, request an authorized snapshot with a new cursor rather than silently displaying incomplete data. Sequence scope, stream identity, authentication/authorization, retention and gap handling belong to the API contract."
+    },
+    {
+      "type": "p",
+      "text": "Presence is usually soft state. A heartbeat refreshes a bounded lease; when it expires, show a qualified offline or unknown state. Presence must not determine permission to see private chats. A durable notification is persisted independently of any live socket; a live signal can prompt the recipient to fetch the authoritative state."
+    },
+    {
+      "type": "h3",
+      "text": "Capacity example"
+    },
+    {
+      "type": "p",
+      "text": "20,000 concurrent connections each average two delivered messages/s and 400 payload bytes/message. Result: 40,000 messages/s, 16,000,000 B/s or 128 decimal Mbit/s before protocol framing, TLS overhead, retransmission and fanout. Client churn matters: if 20,000 reconnect across 40 seconds, average is 500 reconnects/s, with potential transient peaks. Model memory per connection, authentication work and reconnect jitter. Enforce a bounded per-client queue; for nonessential messages coalesce updates where contract permits, or disconnect slow clients and recover via replay. Durable events must not vanish silently."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py realtime`. Design an event log with sequences 14–17 and a reconnect worksheet. Test duplicate 16, missing 15, retention expiry, and authorization failure. This is a model and design exercise; no WebSocket server or external messaging service is provisioned."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd19-realtime.svg",
+      "alt": "Client last saw 14, misses 15–17, reconnects using cursor and replays missing events.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Resume a durable stream after a disconnect — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-realtime.svg",
+      "alt": "20k connections 40k messages/s 128 Mbit/s payload and 500 reconnects/s.",
+      "width": 1200,
+      "height": 332,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Real-time capacity model — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Is “message sent to socket” proof the user read it?",
+      "answer": "No. Define delivery, acknowledgement and read semantics separately."
+    },
+    {
+      "label": "Interview",
+      "question": "Why do reconnect storms require separate sizing?",
+      "answer": "Session setup, authorization, TLS and replay can consume more resources than ordinary steady-state messages."
+    }
+  ],
+  "references": [
+    {
+      "label": "RFC 6455 WebSocket",
+      "href": "https://www.rfc-editor.org/rfc/rfc6455"
+    },
+    {
+      "label": "OWASP WebSocket security",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html"
+    }
+  ]
+};
 
 export default function SystemDesignRealtime() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "realtime");
@@ -855,6 +943,7 @@ WHERE read_at IS NULL;`}</pre>
                 </div>
               )}
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_19_DATA} />
           </div>
         )}
 
@@ -1475,15 +1564,15 @@ WHERE read_at IS NULL;`}</pre>
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                Module 19 Completion Criteria Met
+                Module 19 Summary
               </div>
               <h3 className="text-lg font-bold text-[#111111]">
-                You Have Mastered Real-Time Distributed Architecture
+                Real-Time Distributed Architecture Summary
               </h3>
               <p className="text-xs text-[#555555] mt-1 max-w-2xl leading-relaxed">
-                You now possess the complete toolkit to select real-time transports, scale WebSockets
-                across server clusters, engineer heartbeat presence leases, implement durable outbox
-                notifications, and recover state after edge disconnections.
+                This module covers selecting real-time transports, scaling WebSockets across server clusters,
+                engineering heartbeat presence leases, implementing durable outbox notifications, and recovering
+                state after edge disconnections. Complete the quiz and lab checklist to verify your mastery.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">

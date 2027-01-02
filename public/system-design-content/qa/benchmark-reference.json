@@ -1,0 +1,24 @@
+{
+  "scope": "measured locally only; not a production capacity benchmark",
+  "load": {
+    "requests": 40,
+    "concurrency": 4,
+    "http_201": 40,
+    "elapsed_s": 0.1925,
+    "observed_rps": 207.77,
+    "p50_ms": 14.795,
+    "p95_ms": 39.96
+  },
+  "fault": {
+    "initial_create": 201,
+    "replay": 200,
+    "conflicting_payload": 409,
+    "simulated_dependency_failure": 503,
+    "state_after_failure": "CREATED",
+    "recovery": 200,
+    "repeat_complete": 200,
+    "state_after_restart": "COMPLETED",
+    "session_rows": 41,
+    "outbox_rows": 1
+  }
+}

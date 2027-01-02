@@ -1,0 +1,325 @@
+{
+  "capacity": {
+    "daily_requests": 15000000,
+    "average_rps": 173.61111111111111,
+    "peak_rps": 1041.6666666666667,
+    "daily_gib": 286.102294921875,
+    "peak_mib_s": 20.345052083333336,
+    "instance_safe_rps": 162.5,
+    "active_instances": 7,
+    "n_plus_one": 8,
+    "remaining_capacity_if_one_fails": 1137.5
+  },
+  "fanout": {
+    "branches": 10,
+    "per_branch_fast": 0.99,
+    "all_fast": 0.9043820750088044,
+    "at_least_one_slow": 0.09561792499119559
+  },
+  "queue": {
+    "rows": [
+      {
+        "tick": 0,
+        "arrive": 4,
+        "accepted": 4,
+        "rejected": 0,
+        "completed": 3,
+        "queued": 1
+      },
+      {
+        "tick": 1,
+        "arrive": 5,
+        "accepted": 4,
+        "rejected": 1,
+        "completed": 3,
+        "queued": 2
+      },
+      {
+        "tick": 2,
+        "arrive": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 3,
+        "queued": 0
+      },
+      {
+        "tick": 3,
+        "arrive": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "completed": 0,
+        "queued": 0
+      },
+      {
+        "tick": 4,
+        "arrive": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "completed": 0,
+        "queued": 0
+      }
+    ],
+    "arrived": 10,
+    "completed": 9,
+    "rejected": 1,
+    "remaining": 0
+  },
+  "bucket": {
+    "rows": [
+      {
+        "time": 0,
+        "accepted": true,
+        "tokens_after": 2
+      },
+      {
+        "time": 0,
+        "accepted": true,
+        "tokens_after": 1
+      },
+      {
+        "time": 0,
+        "accepted": true,
+        "tokens_after": 0
+      },
+      {
+        "time": 0,
+        "accepted": false,
+        "tokens_after": 0
+      },
+      {
+        "time": 0,
+        "accepted": false,
+        "tokens_after": 0
+      },
+      {
+        "time": 0.5,
+        "accepted": true,
+        "tokens_after": 0.0
+      },
+      {
+        "time": 1,
+        "accepted": true,
+        "tokens_after": 0.0
+      },
+      {
+        "time": 1,
+        "accepted": false,
+        "tokens_after": 0.0
+      },
+      {
+        "time": 2,
+        "accepted": true,
+        "tokens_after": 1.0
+      }
+    ],
+    "accepted": 6,
+    "rejected": 3
+  },
+  "cache": {
+    "database_version": 2,
+    "naive_cached_version": 1,
+    "conditional_cached_version": 2
+  },
+  "sharding": {
+    "keys": 1000,
+    "modulo_moved": 759,
+    "ring_moved": 270,
+    "all_ring_moves_to_new": true
+  },
+  "quorum": {
+    "N": 5,
+    "R": 3,
+    "W": 3,
+    "min_intersection": 1,
+    "guaranteed_intersection": true,
+    "warning": "Intersection alone does not establish linearizability."
+  },
+  "fencing": [
+    {
+      "token": 41,
+      "description": "initial",
+      "accepted": true,
+      "last_token": 41
+    },
+    {
+      "token": 42,
+      "description": "new leader",
+      "accepted": true,
+      "last_token": 42
+    },
+    {
+      "token": 41,
+      "description": "delayed old leader",
+      "accepted": false,
+      "last_token": 42
+    }
+  ],
+  "retries": {
+    "deadline_ms": 100,
+    "attempts": 2,
+    "completed_at_ms": [
+      35,
+      80
+    ],
+    "remaining_ms": 20
+  },
+  "storage": {
+    "uploads_per_day": 10000,
+    "object_total_mib": 160,
+    "daily_gib": 1562.5,
+    "retained_tib": 45.7763671875
+  },
+  "recovery": {
+    "failure_s": 120,
+    "recovery_s": 165,
+    "last_recoverable_write_s": 90,
+    "observed_rto_s": 45,
+    "observed_rpo_age_s": 30
+  },
+  "slo": {
+    "total": 100000,
+    "bad": 350,
+    "sli": 0.9965,
+    "budget": 100.0,
+    "budget_used": 3.5,
+    "burn_rate": 3.5
+  },
+  "realtime": {
+    "connections": 20000,
+    "messages_s": 40000,
+    "payload_bytes_s": 16000000,
+    "payload_mbit_s": 128.0,
+    "reconnects_per_s": 500.0
+  },
+  "retrieval": {
+    "relevant": 4,
+    "k": 3,
+    "hits": 2,
+    "precision_at_k": 0.6666666666666666,
+    "recall_at_k": 0.5
+  },
+  "inference": {
+    "requests_s": 4,
+    "input_tokens_s": 3200,
+    "output_tokens_s": 800,
+    "kv_bytes_per_token": 131072,
+    "kv_mib_per_1024_token_sequence": 128.0,
+    "kv_gib_for_16_sequences": 2.0
+  },
+  "url_codes": {
+    "space": 3521614606208,
+    "writes": 1000000,
+    "approx_any_collision": 0.13236155308220082
+  },
+  "little_law": {
+    "rate_per_second": 800,
+    "mean_seconds": 0.12,
+    "mean_in_flight": 96.0
+  },
+  "percentiles": {
+    "samples_ms": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "p95_ms": 10,
+    "p99_ms": 1000
+  }
+}

@@ -28,6 +28,94 @@ import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { useSyncedTopic } from "../utils/navigation";
 import { VisualDiagramComponentModule3 } from "./SystemDesignNetworkingDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_03_DATA = {
+  "module": 3,
+  "kicker": "Phase 3 Supplement · Module 03",
+  "title": "Contracts, deadlines and retry-safe APIs",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — A timeout is not proof that an operation failed"
+    },
+    {
+      "type": "p",
+      "text": "A client sends POST /sessions with a caller-generated idempotency key. The service validates the request and records the key, a fingerprint representing the operation and the resulting resource in one durable transaction. It responds 201 for a new resource. If the response is lost, resending the same key and same semantic payload can return the existing resource (200 in this exercise). Reusing the key for a different payload returns 409. This contract is an application choice for POST; HTTP method semantics alone do not implement deduplication. A production key is scoped to the authenticated principal and operation, with a documented retention and synchronization policy. Store no unnecessary sensitive request data."
+    },
+    {
+      "type": "p",
+      "text": "A request deadline bounds the total path, including backoff and remaining downstream budget. For a 100 ms budget, assume two attempts each modeled at 35 ms, separated by a 10 ms backoff. At 80 ms elapsed, only 20 ms remains. A third attempt with 20 ms backoff and 35 ms duration cannot finish within budget. Avoid retrying at every service layer because independent retries can multiply total downstream calls. Use randomized capped backoff only when appropriate, respect overload signals and stop when the caller has abandoned work."
+    },
+    {
+      "type": "h3",
+      "text": "Local HTTP contract exercise"
+    },
+    {
+      "type": "p",
+      "text": "Run `python3 lab/benchmark.py`. The actual HTTP implementation binds only to 127.0.0.1. Expected: first create 201, same key replays 200, conflicting payload 409. A controlled failure returns 503 and leaves session CREATED. Retry without failure transitions to COMPLETED. A second completion does not add another outbox record. Real timings vary; the fixture has no authentication and must never be exposed to the internet."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd03-api.svg",
+      "alt": "Client and service timeline for original request, lost response, same-key replay, conflicting payload.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Retry-safe request contract — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-benchmark.svg",
+      "alt": "Real localhost benchmark 40 successful creates, simulated fault, restart persistence, one outbox record.",
+      "width": 1200,
+      "height": 400,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Actual localhost HTTP benchmark — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/benchmark.py",
+      "label": "lab/benchmark.py"
+    },
+    {
+      "href": "/system-design-content/lab/local_service.py",
+      "label": "lab/local_service.py"
+    },
+    {
+      "href": "/system-design-content/qa/benchmark-reference.json",
+      "label": "qa/benchmark-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Should a client blindly retry a payment-like API after a timeout?",
+      "answer": "No. Determine whether a retry-safe contract exists, use the same stable intent key and reconcile the authoritative outcome; unknown outcomes need investigation."
+    },
+    {
+      "label": "Interview",
+      "question": "What should distributed tracing record here?",
+      "answer": "Correlation IDs, bounded timing, attempt and response status, and appropriate error metadata, without exposing secrets or personal payloads."
+    }
+  ],
+  "references": [
+    {
+      "label": "RFC 9110 HTTP semantics",
+      "href": "https://www.rfc-editor.org/rfc/rfc9110"
+    },
+    {
+      "label": "Timeouts, retries and backoff with jitter",
+      "href": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* SYSTEM DESIGN MASTERCLASS · MODULE 3                                       */
@@ -935,6 +1023,7 @@ return (
                 )}
               </div>
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_03_DATA} />
           </div>
         )}
 

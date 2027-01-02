@@ -33,6 +33,119 @@ import {
   VisualDiagramComponent,
   LabArchitectureTopologyDiagram,
 } from "./SystemDesignDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_01_DATA = {
+  "module": 1,
+  "kicker": "Phase 3 Supplement · Module 01",
+  "title": "Architecture is a set of testable decisions",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Start with a contract, not a technology list"
+    },
+    {
+      "type": "p",
+      "text": "A system design is a set of decisions under constraints. For a fictional interview preparation platform, define a learner, a web client, a session service, a database, an evaluation worker and an optional notification component. A context view shows people and external dependencies; a container view shows independently running applications and data stores. Do not confuse a C4 container with a Docker container. The example is a teaching design, not the deployed PrepSpaces architecture."
+    },
+    {
+      "type": "p",
+      "text": "Write an architecture decision record (ADR) before selecting a queue or a database. State the issue, alternatives, decision, reasoning, consequences, evidence and a revisit trigger. Example: “Persist accepted answers before acknowledging submission. A synchronous transaction provides a clear durability boundary; slow evaluation runs asynchronously. We accept delay between persistence and report. Revisit when the measured queue age threatens a specified completion SLO.” Do not promise loss-free delivery without defining the storage and failure assumptions; distinguish acknowledgement of an answer from acknowledgement of its eventual evaluation."
+    },
+    {
+      "type": "h3",
+      "text": "Invariants, constraints and change triggers"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Contract",
+        "Evidence to collect"
+      ],
+      "rows": [
+        [
+          "Acknowledged submission is durable in the declared database failure model",
+          "Restart and read the same identifier"
+        ],
+        [
+          "Retrying the same intent does not create another submission",
+          "Replay same idempotency key; verify row count"
+        ],
+        [
+          "Evaluation can fail without deleting a submitted answer",
+          "Introduce a controlled dependency failure; verify state"
+        ],
+        [
+          "Session owner controls access",
+          "Negative cross-owner tests"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Sketch the supplied context view, label synchronous versus asynchronous arrows and propose one alternative. Run `python3 lab/benchmark.py` for the simplified actual localhost service; it demonstrates persistence and replay of a fictional session, not a production interview service."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd01-context.svg",
+      "alt": "Learner sends requests to session service; durable database stores state, evaluation worker consumes work and returns result.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "A session design has explicit ownership — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-benchmark.svg",
+      "alt": "Real localhost benchmark 40 successful creates, simulated fault, restart persistence, one outbox record.",
+      "width": 1200,
+      "height": 400,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Actual localhost HTTP benchmark — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/benchmark.py",
+      "label": "lab/benchmark.py"
+    },
+    {
+      "href": "/system-design-content/lab/local_service.py",
+      "label": "lab/local_service.py"
+    },
+    {
+      "href": "/system-design-content/qa/benchmark-reference.json",
+      "label": "qa/benchmark-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Why should a design record a revisit trigger?",
+      "answer": "A sound decision can become unsuitable when workload, reliability constraints or ownership changes; measured triggers make reevaluation objective."
+    },
+    {
+      "label": "Interview",
+      "question": "Would you choose microservices simply because the user count rises?",
+      "answer": "No; compare bottlenecks, deployment independence, team boundaries, data ownership and operational cost first."
+    }
+  ],
+  "references": [
+    {
+      "label": "C4 model",
+      "href": "https://c4model.com/"
+    },
+    {
+      "label": "Architecture decision records",
+      "href": "https://adr.github.io/"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* SYSTEM DESIGN MASTERCLASS · MODULE 1                                       */
@@ -885,6 +998,7 @@ return (
                 )}
               </div>
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_01_DATA} />
           </div>
         )}
 

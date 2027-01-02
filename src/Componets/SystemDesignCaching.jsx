@@ -48,6 +48,94 @@ import {
   RedisEvictionPoliciesDiagram,
   VisualDiagramComponentModule6,
 } from "./SystemDesignCachingDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_06_DATA = {
+  "module": 6,
+  "kicker": "Phase 3 Supplement · Module 06",
+  "title": "Diagnose a stale cache fill after invalidation",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Invalidating after a write does not end every race"
+    },
+    {
+      "type": "p",
+      "text": "Cache-aside often reads the cache, loads the database on miss and fills the cache. Consider a user profile at version 1: request A misses and reads v1, then pauses. Request B commits v2 and invalidates the cached value. A resumes and fills the cache with v1. A correct deletion occurred, yet the cache now serves stale data. A simple TTL bounds time until expiration but not staleness relative to each write if fills keep racing."
+    },
+    {
+      "type": "p",
+      "text": "For a strict freshness requirement, use authoritative reads or implement a protocol that compares the read version against the current committed version atomically with the conditional cache update, backed by a reliable version/invalidation mechanism. Checking database version and separately writing Redis is another race unless the protocol actually provides the needed atomicity or fencing. An easier choice for many applications is bounded staleness: versioned metadata, short TTL, invalidations through durable events and explicit revalidation on correctness-sensitive commands. Cache failure should fall back with bounded load, not overwhelm the source."
+    },
+    {
+      "type": "h3",
+      "text": "Prevent overload during refresh"
+    },
+    {
+      "type": "p",
+      "text": "Use request coalescing per key to avoid hundred concurrent misses executing the same database query. Choose a bounded wait or stale-while-revalidate policy only for data allowed to be stale. Jitter expiration to spread refresh load, but do not use randomness to bypass freshness or authorization requirements. Protect high-cardinality keys and avoid caching user-private data under a shared key. Metrics: hit rate, miss latency, origin load, age, errors and skew/hot keys."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py cache`. The deterministic model yields authoritative v2, naive cached v1, conditionally refreshed v2. The model assumes an atomic version decision; it is not a Redis deployment or proof of a race-free distributed implementation."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd06-cache.svg",
+      "alt": "A reads DB v1; B updates to v2 and invalidates; A fills v1; protected conditional path refreshes v2.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Stale fill after invalidation — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-cache.svg",
+      "alt": "Model shows authoritative version two, stale version one, corrected version two.",
+      "width": 1200,
+      "height": 332,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Stale-fill model output — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Why can a very high hit ratio still mask bad caching?",
+      "answer": "Users may receive stale or cross-tenant data; correctness and latency distributions are separate metrics."
+    },
+    {
+      "label": "Interview",
+      "question": "What should happen if the cache fails?",
+      "answer": "Bound fallback concurrency, protect the database, degrade optional work and preserve authoritative state. Whether to serve stale data is a product-level decision."
+    }
+  ],
+  "references": [
+    {
+      "label": "RFC 9111 HTTP caching",
+      "href": "https://www.rfc-editor.org/rfc/rfc9111"
+    },
+    {
+      "label": "Redis caching patterns",
+      "href": "https://redis.io/docs/latest/develop/reference/client-side-caching/"
+    }
+  ]
+};
 
 export default function SystemDesignCaching() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "caching");
@@ -713,6 +801,7 @@ return (
                 </div>
               </div>
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_06_DATA} />
           </div>
         )}
 

@@ -55,6 +55,101 @@ import {
   RegionalFailoverDiagram,
   VisualDiagramComponentModule16,
 } from "./SystemDesignMultiRegionDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_16_DATA = {
+  "module": 16,
+  "kicker": "Phase 3 Supplement · Module 16",
+  "title": "Quantify the recovery actually achieved",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — A failover plan is not a restore test"
+    },
+    {
+      "type": "p",
+      "text": "Recovery time objective (RTO) is an acceptable target for restoring service; recovery point objective (RPO) is an acceptable target for data loss expressed in time. They are objectives, not automatic results. Define service scope, the failure event, the point when service is acceptably restored, and the latest recoverable data. In our fictional incident, a regional failure occurs at t=120 seconds, recovery is verified at t=165 seconds, and the latest recoverable write timestamp is t=90 seconds. Observed recovery duration is 45 seconds and recovery-point age is 30 seconds. If a requirement is RTO ≤60 s and RPO ≤20 s, the drill passes recovery time but fails recovery point. Actual lost business operations require reconciliation, not just timestamp subtraction."
+    },
+    {
+      "type": "p",
+      "text": "Synchronous cross-region replication may reduce a declared data-loss window under specific failure assumptions but adds latency and can reduce availability; asynchronous replication allows lag and possible data loss during failover. Backup retention, tested restore and replay procedures still matter. Replication is not a substitute for protection against accidental deletion or replicated corruption. Active-active designs need clear ownership, conflict rules, traffic routing and geographic/data residency constraints."
+    },
+    {
+      "type": "h3",
+      "text": "Recovery runbook"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Identify failure scope and use authorized operator control.",
+        "Fence the old writer before accepting writes in the recovery region.",
+        "Choose a recoverable state and reconcile unknown or missing operations.",
+        "Validate read/write invariants, dependent services and security policies.",
+        "Restore traffic gradually, measure service restoration and record actual RTO/RPO evidence.",
+        "Plan safe return; do not assume traffic can simply be flipped back without state reconciliation."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py recovery`; compare the two observed results with the targets. Write a drill report, distinguishing modeled times from genuine clock measurements."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd16-recovery.svg",
+      "alt": "Timeline with 30s recovery point age and 45s recovery duration.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Measure recovery time and recovery-point age — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-recovery.svg",
+      "alt": "Modeled recovery duration 45 and recovery-point age 30; budget burn 3.5.",
+      "width": 1200,
+      "height": 366,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Recovery and error-budget models — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Why can an active-active topology still lose data?",
+      "answer": "Correlated failures, incorrect conflict resolution, unreplicated operations and replicated corruption remain possible."
+    },
+    {
+      "label": "Interview",
+      "question": "What proves failover success?",
+      "answer": "Measured user-visible restoration and validated correctness, data freshness, safe write authority and explicit residual risks, compared with objectives."
+    }
+  ],
+  "references": [
+    {
+      "label": "NIST contingency planning guide SP 800-34",
+      "href": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+    },
+    {
+      "label": "Google SRE managing critical state",
+      "href": "https://sre.google/sre-book/managing-critical-state/"
+    }
+  ]
+};
 
 export default function SystemDesignMultiRegion() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "multi-region");
@@ -1130,6 +1225,7 @@ return (
                 </div>
               </div>
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_16_DATA} />
           </div>
         )}
 

@@ -43,6 +43,141 @@ import {
   SocialFeedFanoutDiagram,
   default as VisualDiagramComponentModule22,
 } from "./SystemDesignCaseStudiesDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_22_DATA = {
+  "module": 22,
+  "kicker": "Phase 3 Supplement · Module 22",
+  "title": "Defend four designs with explicit failure contracts",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Apply the same design discipline across different products"
+    },
+    {
+      "type": "p",
+      "text": "Do not memorize one canonical big-tech architecture. Build each case from workload, invariants, access, failure, measurements and tradeoffs. The following are hypothetical reference designs, not replicas of a proprietary service."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Case",
+        "Authoritative state",
+        "Invariant",
+        "Failure response"
+      ],
+      "rows": [
+        [
+          "URL shortener",
+          "code → destination record",
+          "Unique code and allowed redirect policy",
+          "Handle collisions by unique constraint and retry; avoid open redirect abuse by policy"
+        ],
+        [
+          "Chat",
+          "messages and conversation membership",
+          "Only authorized members can send/read; stream sequence semantics",
+          "Resume after cursor, deduplicate, recover gap with snapshot"
+        ],
+        [
+          "Notification",
+          "durable recipient intent and attempt state",
+          "Distinguish accepted, sent, delivered and read",
+          "Bounded retries and explicit unknown result; use provider idempotency if available"
+        ],
+        [
+          "Social feed",
+          "posts, relationships and visibility",
+          "Current authorization/visibility enforced",
+          "Derived feed may lag; delete/permission policy must remain safe"
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "URL allocation example"
+    },
+    {
+      "type": "p",
+      "text": "A seven-character uniformly generated base62 space has 62^7 = 3,521,614,606,208 possibilities. For one million independent draws, birthday approximation gives probability of at least one collision ≈ 1−exp(−n(n−1)/(2M)) = 13.24%. This is not a 13.24% chance per generated code. Collision probability depends on generator distribution; always enforce unique storage, retry safely and bound attempts. Consider custom aliases, expiration, abuse prevention and redirect caching. 301 and 302 have different redirect semantics; caching depends on status and cache controls, not a guarantee that a browser will never revisit."
+    },
+    {
+      "type": "h3",
+      "text": "Student design deliverable"
+    },
+    {
+      "type": "p",
+      "text": "For each row, draw the write path, read path, state ownership, failure boundary and one negative test. Include capacity dimensions: creation rate vs redirects, concurrent chat connections and churn, notification fanout and retries, feed read/write skew. Avoid copying company production internals or assuming speculative scale numbers."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py url_codes`, `python3 lab/design_workbench.py realtime` and `python3 lab/sqlite_cases.py`. Interpret the local deduplication result as a teaching invariant, not a complete chat or notification implementation."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd22-cases.svg",
+      "alt": "Shortener owns code-to-target, chat owns messages, notifications own intent state, feed owns posts and visibility.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Four case studies, four ownership contracts — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-realtime.svg",
+      "alt": "20k connections 40k messages/s 128 Mbit/s payload and 500 reconnects/s.",
+      "width": 1200,
+      "height": 332,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Real-time capacity model — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/lab/sqlite_cases.py",
+      "label": "lab/sqlite_cases.py"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    },
+    {
+      "href": "/system-design-content/qa/sqlite-reference.json",
+      "label": "qa/sqlite-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "What is shared by all four case studies?",
+      "answer": "Stable identifiers, authoritative state, explicit visibility rules, bounded work, recovery and testable invariants."
+    },
+    {
+      "label": "Interview",
+      "question": "Which design should prioritize low latency versus durability?",
+      "answer": "Identify which event must be durable (e.g., accepted message), then optimize its delivery path without compromising required correctness."
+    }
+  ],
+  "references": [
+    {
+      "label": "RFC 9110",
+      "href": "https://www.rfc-editor.org/rfc/rfc9110"
+    },
+    {
+      "label": "RFC 6455",
+      "href": "https://www.rfc-editor.org/rfc/rfc6455"
+    }
+  ]
+};
 
 export default function SystemDesignCaseStudies() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "case-studies");
@@ -971,6 +1106,7 @@ return (
                 </div>
               </div>
             )}
+            <SDPhase3Supplement data={PHASE3_MOD_22_DATA} />
           </div>
         )}
 
@@ -1499,14 +1635,15 @@ return (
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                Module 22 Completion Criteria Met
+                Module 22 Summary
               </div>
               <h3 className="text-lg font-bold text-[#111111]">
-                You Have Mastered Core System Design Case Studies
+                Core System Design Case Studies Summary
               </h3>
               <p className="text-xs text-[#555555] mt-1 max-w-2xl leading-relaxed">
-                You can now independently design all four systems, calculate workload and capacity, explain critical
-                data models, defend architectural trade-offs, and solve complex edge cases under heavy production traffic.
+                This module applies workload analysis, capacity sizing, explicit data models, trade-off
+                defense, and failure handling across four core systems. Complete the assignments and quiz
+                to verify your progress.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">

@@ -53,6 +53,86 @@ import {
   CircuitBreakerStateDiagram,
   VisualDiagramComponentModule14,
 } from "./SystemDesignTrafficDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_14_DATA = {
+  "module": 14,
+  "kicker": "Phase 3 Supplement · Module 14",
+  "title": "Admission limits and bounded queues prevent overload",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Keep admission, scheduling and rejection separate"
+    },
+    {
+      "type": "p",
+      "text": "Rate limiting bounds arrival over time, concurrency limiting bounds active work, load balancing chooses an eligible destination, and backpressure signals downstream saturation. None alone guarantees a response-time target. A token bucket with capacity 3 and refill rate 2 tokens/s permits three immediate unit-cost requests, then refills as time passes. In the fixed sequence t=0,0,0,0,0,0.5,1,1,2 seconds, three of five initial requests pass, one passes at 0.5, one of two at 1, and one at 2: six accepted, three rejected. Distinguish the burst allowance from sustainable long-run rate. A multi-instance limit requires a stated coordination/partition strategy; a per-process counter is only a local limit."
+    },
+    {
+      "type": "p",
+      "text": "A queue with capacity five and service three requests per tick admits before serving. At tick 0, four arrivals leave one queued after three complete. Tick 1 receives five, accepts four, rejects one, serves three, leaves two. Tick 2 receives one, accepts it, completes three, queue drains. Total 10 arrived = 9 completed + 1 rejected + 0 remaining. This is a discrete illustrative model, not a real latency measurement. Different event order or service times produce different results."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py bucket` and `python3 lab/design_workbench.py queue`. Change burst size or queue size and compare accepted, rejected, completed and leftover. In real APIs distinguish 429 for policy limits from 503 for temporary capacity failure; specify when and how callers may retry, and respect deadlines."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd14-admission.svg",
+      "alt": "10 arrivals, 9 completed, 1 rejected and no buffered remainder.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Admission before service — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-queue.svg",
+      "alt": "Queue conserves arrivals and token bucket admits six of nine.",
+      "width": 1200,
+      "height": 332,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Queue and token bucket models — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Why can a larger queue make the user experience worse even if drops decrease?",
+      "answer": "Extra buffered work increases waiting time and can miss deadlines; stale work consumes resources."
+    },
+    {
+      "label": "Interview",
+      "question": "What should load balancers do with an overwhelmed dependency?",
+      "answer": "Avoid sending traffic to unhealthy endpoints, but do not treat every saturation as a health failure. Coordinate admission, bounded queues, health checks, circuit policy and recovery."
+    }
+  ],
+  "references": [
+    {
+      "label": "RFC 6585 429 status",
+      "href": "https://www.rfc-editor.org/rfc/rfc6585"
+    },
+    {
+      "label": "Google SRE handling overload",
+      "href": "https://sre.google/sre-book/handling-overload/"
+    }
+  ]
+};
 
 export default function SystemDesignTraffic() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "traffic");
@@ -235,9 +315,9 @@ export default function SystemDesignTraffic() {
   // PRACTICAL LAB CHECKLIST TRACKER (Phases A through E)
   // ---------------------------------------------------------------------------
   const [projectChecklist, setProjectChecklist] = useState({
-    phaseA_load_balancer: true,
-    phaseA_health_checks: true,
-    phaseB_token_bucket: true,
+    phaseA_load_balancer: false,
+    phaseA_health_checks: false,
+    phaseB_token_bucket: false,
     phaseB_global_quota: false,
     phaseC_bounded_queue: false,
     phaseC_admission_control: false,
@@ -1127,6 +1207,7 @@ return (
                 </div>
               )}
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_14_DATA} />
           </div>
         )}
 

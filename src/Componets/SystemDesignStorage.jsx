@@ -49,6 +49,131 @@ import {
   SearchInvertedIndexDiagram,
   DataPipelineLakehouseDiagram,
 } from "./SystemDesignStorageDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_08_DATA = {
+  "module": 8,
+  "kicker": "Phase 3 Supplement · Module 08",
+  "title": "Plan storage lifecycle and validate pipeline delivery",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — A blob lifecycle is more than upload and download"
+    },
+    {
+      "type": "p",
+      "text": "A hypothetical media platform accepts 10,000 uploads daily. Each source is 100 MiB and derived renditions total 60 MiB. Logical data created per day is 10,000 × 160 MiB = 1,562.5 GiB. If all objects live 30 days at steady input rate with no deletion delay, retained logical data is 45.776 TiB. This excludes replication/erasure coding, versions, incomplete multipart uploads, metadata, backup copies and transfer overhead. Do not guess costs without provider-specific billable units."
+    },
+    {
+      "type": "p",
+      "text": "An ingestion API authenticates the user and creates an authorized upload intent. Object storage receives blob bytes. Persist metadata (tenant, object ID, expected size/checksum, processing state) separately. After verifying the blob, a durable task triggers processing. A worker produces deterministic derivative identifiers and records completion. Retrying a task must not publish duplicate logical assets. An unfinished or failed upload must not become publicly visible."
+    },
+    {
+      "type": "h3",
+      "text": "Trace pipeline visibility"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "State",
+        "Learner-visible action"
+      ],
+      "rows": [
+        [
+          "UPLOAD_PENDING",
+          "Await bytes, no public media"
+        ],
+        [
+          "VERIFIED",
+          "Enqueue processing safely"
+        ],
+        [
+          "PROCESSING",
+          "Display bounded progress state"
+        ],
+        [
+          "READY",
+          "Authorize access and return correct manifest"
+        ],
+        [
+          "FAILED",
+          "Explain retry/recovery options"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Object retention and deletion require coordination between object data, metadata, index, CDN and backup policy; age-based cleanup alone cannot enforce every user deletion request."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py storage`. Double retention and recompute; model derivative sizes separately. Use `python3 lab/sqlite_cases.py` to observe deduplicated projection after replay as a simplified ingestion pattern."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd08-storage.svg",
+      "alt": "Upload intent, verified object, durable task, renditions, authorized ready; 45.776 TiB logical retention.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Object lifecycle and processing — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-storage.svg",
+      "alt": "Logical object retention of 45.776 TiB for source and renditions.",
+      "width": 1200,
+      "height": 366,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Logical retention worksheet — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/lab/sqlite_cases.py",
+      "label": "lab/sqlite_cases.py"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    },
+    {
+      "href": "/system-design-content/qa/sqlite-reference.json",
+      "label": "qa/sqlite-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Why store metadata in a database rather than infer everything from paths?",
+      "answer": "Metadata supports state, identity, access control and lifecycle queries; path naming alone does not enforce these rules."
+    },
+    {
+      "label": "Interview",
+      "question": "Where should checksum verification happen?",
+      "answer": "At a defined ingestion boundary and optionally at transfer/restore checks; match expected content and storage/provider semantics."
+    }
+  ],
+  "references": [
+    {
+      "label": "RFC 9110 range requests",
+      "href": "https://www.rfc-editor.org/rfc/rfc9110"
+    },
+    {
+      "label": "SQLite foreign keys",
+      "href": "https://www.sqlite.org/foreignkeys.html"
+    }
+  ]
+};
 
 export default function SystemDesignStorage() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "storage");
@@ -792,6 +917,7 @@ return (
               {/* Architectural Diagram */}
               <div>{currentUnitData.diagram}</div>
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_08_DATA} />
           </div>
         )}
 

@@ -56,6 +56,106 @@ import {
   ErrorBudgetDiagram,
   VisualDiagramComponentModule17,
 } from "./SystemDesignReliabilityDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_17_DATA = {
+  "module": 17,
+  "kicker": "Phase 3 Supplement · Module 17",
+  "title": "Turn a reliability objective into a release decision",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Count user-visible good events"
+    },
+    {
+      "type": "p",
+      "text": "An SLI defines measurement of service quality, an SLO sets a target for that SLI, and an SLA states an agreement, potentially with specified consequences. For a request-based availability SLI, define eligible requests and which outcomes count as good. Do not silently exclude timeouts or requests the service rejected when users should reasonably expect service. Exclusions need explicit business definition and consistent measurement. Measure from an observation point that represents user experience."
+    },
+    {
+      "type": "p",
+      "text": "In a synthetic observation window of 100,000 eligible requests, 350 are bad. Availability SLI = 99,650 / 100,000 = 99.65%. A 99.9% SLO allows 100 bad requests at that volume. Actual consumption is 350/100 = 350% of budget. Error-rate burn rate = 0.35% / 0.1% = 3.5. A rate of 1 consumes budget at the sustainable rate for the SLO window; a rate of 3.5 means elevated consumption relative to the allowed fraction. Do not project remaining calendar time solely from this sample without specifying traffic and ongoing error rates. Multi-window alerts use sustained short and long signals to detect significant burn while reducing noise."
+    },
+    {
+      "type": "h3",
+      "text": "Response policy"
+    },
+    {
+      "type": "p",
+      "text": "If a rollout caused elevated user-visible failures, stop further risky releases, isolate the affected path and choose a mitigation within authority. Graceful degradation should preserve core correctness. For a report-generation dependency failure, acknowledge durable submission and show pending status instead of claiming a report is complete. Do not remove authorization or falsify results to improve availability metrics. Track recovery, compare SLI, and document root-cause evidence and follow-up actions."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py slo`. Change bad events to 50 and 100; calculate budget consumption and choose a release policy. Execute `python3 lab/benchmark.py` to see intentional 503 and state preservation; do not include the toy result in a production SLO."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd17-slo.svg",
+      "alt": "100 allowed bad requests, 350 observed, 3.5x burn rate, availability 99.65%.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Error budget: 350% consumed — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-recovery.svg",
+      "alt": "Modeled recovery duration 45 and recovery-point age 30; budget burn 3.5.",
+      "width": 1200,
+      "height": 366,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Recovery and error-budget models — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/benchmark.py",
+      "label": "lab/benchmark.py"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/lab/local_service.py",
+      "label": "lab/local_service.py"
+    },
+    {
+      "href": "/system-design-content/qa/benchmark-reference.json",
+      "label": "qa/benchmark-reference.json"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Why can an endpoint return HTTP 200 yet still be counted bad?",
+      "answer": "It may return incomplete, stale or wrong content contrary to the defined quality contract."
+    },
+    {
+      "label": "Interview",
+      "question": "What are the golden signals and why do they not replace an SLI?",
+      "answer": "Latency, traffic, errors and saturation help diagnose causes; a user-oriented SLI defines acceptable service."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google SRE error budgets",
+      "href": "https://sre.google/workbook/error-budget-policy/"
+    },
+    {
+      "label": "Alerting on SLOs",
+      "href": "https://sre.google/workbook/alerting-on-slos/"
+    }
+  ]
+};
 
 export default function SystemDesignReliability() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "reliability");
@@ -1065,6 +1165,7 @@ return (
                 </div>
               </div>
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_17_DATA} />
           </div>
         )}
 

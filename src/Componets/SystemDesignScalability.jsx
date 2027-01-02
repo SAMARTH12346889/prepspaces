@@ -54,6 +54,102 @@ import {
   BottleneckDiagnosticDiagram,
   VisualDiagramComponentModule15,
 } from "./SystemDesignScalabilityDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_15_DATA = {
+  "module": 15,
+  "kicker": "Phase 3 Supplement · Module 15",
+  "title": "Percentiles, fanout and throughput tell different stories",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Averages conceal the slow path"
+    },
+    {
+      "type": "p",
+      "text": "Nearest-rank p95 of 100 measurements is the 95th sorted value. In an illustrative sample with 95 latencies of 10 ms and five of 1000 ms, p95 is 10 ms and p99 is 1000 ms. Other quantile interpolation conventions can give different boundary numbers; declare the algorithm. Do not average p95 values across instances as if that yields fleet p95; merge appropriate raw samples or compatible histogram counts. A short sample establishes only the observed distribution, not an SLO guarantee."
+    },
+    {
+      "type": "p",
+      "text": "A request waits for ten independent branches, each with probability 0.99 of completing within a particular threshold. The probability all ten complete within that threshold is 0.99^10 = approximately 90.44%. At least one is slow with probability 9.56%. This assumes independence and a common threshold; shared queues, networks or storage create correlation. Do not extrapolate a p99 latency by simply multiplying branch percentiles. Select critical dependencies, cache allowed intermediate results, bound parallel fanout and provide partial responses only if the contract permits."
+    },
+    {
+      "type": "h3",
+      "text": "Reproducible performance practice"
+    },
+    {
+      "type": "p",
+      "text": "Run `python3 lab/design_workbench.py percentiles`, `python3 lab/design_workbench.py fanout`, and `python3 lab/benchmark.py`. The latter executes 40 bounded local HTTP requests with at most four worker threads against a disposable service. It reports actual elapsed time, observed rate and p50/p95. Record CPU environment, request mix and duration when comparing runs. This finite workload and SQLite toy service are not representative of production capacity or a distributed service. No live staging load is authorized by this lab."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd15-tail.svg",
+      "alt": "All ten fast 90.44%; at least one slow 9.56%; p95 10 ms, p99 1000 ms in separate illustrative sample.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "A slow branch can dominate a fanout request — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-performance.svg",
+      "alt": "Nearest-rank p95 10, p99 1000; ten-branch all-fast probability 90.44%.",
+      "width": 1200,
+      "height": 366,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Percentile and fanout models — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/benchmark.py",
+      "label": "lab/benchmark.py"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/lab/local_service.py",
+      "label": "lab/local_service.py"
+    },
+    {
+      "href": "/system-design-content/qa/benchmark-reference.json",
+      "label": "qa/benchmark-reference.json"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "A system's CPU is low while users wait seconds. What next?",
+      "answer": "Examine queue age, dependency timing, connection pool occupancy, I/O waits and traces; CPU alone is insufficient."
+    },
+    {
+      "label": "Interview",
+      "question": "Why is p95 latency not equal to average latency under fanout?",
+      "answer": "A percentile describes a distribution and a fanout request's completion depends on branch order, dependencies and the slowest required branch."
+    }
+  ],
+  "references": [
+    {
+      "label": "The Tail at Scale",
+      "href": "https://research.google/pubs/the-tail-at-scale/"
+    },
+    {
+      "label": "Google SRE monitoring",
+      "href": "https://sre.google/sre-book/monitoring-distributed-systems/"
+    }
+  ]
+};
 
 export default function SystemDesignScalability() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "scalability");
@@ -769,6 +865,7 @@ return (
                 </div>
               )}
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_15_DATA} />
           </div>
         )}
 

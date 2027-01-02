@@ -47,6 +47,98 @@ import {
   PartitioningVsShardingDiagram,
   VisualDiagramComponentModule5,
 } from "./SystemDesignDatabasesDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_05_DATA = {
+  "module": 5,
+  "kicker": "Phase 3 Supplement · Module 05",
+  "title": "Use the actual query plan, not an indexing slogan",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Design an index from a concrete access pattern"
+    },
+    {
+      "type": "p",
+      "text": "Imagine a multi-tenant activity history. Queries ask for the three latest events of a particular tenant. The teaching fixture inserts 1,000 events in ten tenants using SQLite. The query is: `SELECT id, created FROM events WHERE tenant = ? ORDER BY created DESC LIMIT 3`. A composite index on (tenant, created DESC) aligns the equality predicate followed by sorted traversal. A covering index can satisfy a particular projection without reading the base row; whether it covers depends on projected fields and engine implementation. SQLite's rowid can be available from secondary indexes, while other engines differ."
+    },
+    {
+      "type": "p",
+      "text": "The actual pre-index plan is SCAN events plus USE TEMP B-TREE FOR ORDER BY. After creating the index, the run reports SEARCH events USING COVERING INDEX events_tenant_created (tenant=?). The returned event IDs and timestamps are unchanged: (994,993), (984,983), (974,973). Exact plan text can differ across SQLite versions. A changed plan is evidence of access strategy, not proof of better latency or bounded memory in production. Test representative data, selectivity, write amplification and realistic cache states."
+    },
+    {
+      "type": "h3",
+      "text": "When an index is not enough"
+    },
+    {
+      "type": "p",
+      "text": "An index does not guarantee correctness across concurrent writes. The library enforces nonnegative inventory with a CHECK constraint and conditional UPDATE with available >= quantity. A transaction groups stock update, order and outbox. Check the affected-row count before accepting an order. In more complex engines, isolation behavior, retries and concurrent locking must be tested under the intended transaction model."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/sqlite_cases.py`. Compare query plans. Add payload to the projection and rerun in a disposable copy; ask whether the plan still covers it. Explain why the index cannot replace tenant authorization."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd05-index.svg",
+      "alt": "Before index scan and sort; after covering index search; returned rows unchanged.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "One query, two actual SQLite plans — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-sqlite.svg",
+      "alt": "Actual EXPLAIN QUERY PLAN scan and sort before covering index, rows unchanged.",
+      "width": 1200,
+      "height": 400,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Actual SQLite index plan — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/sqlite_cases.py",
+      "label": "lab/sqlite_cases.py"
+    },
+    {
+      "href": "/system-design-content/qa/sqlite-reference.json",
+      "label": "qa/sqlite-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Why not index every field?",
+      "answer": "Additional indexes consume storage, increase write and maintenance costs, and may be redundant for actual queries."
+    },
+    {
+      "label": "Interview",
+      "question": "When does a query planner choose a scan despite an index?",
+      "answer": "For example, when many rows match or a table is small; decisions depend on statistics, cost model and engine."
+    }
+  ],
+  "references": [
+    {
+      "label": "SQLite query plan",
+      "href": "https://www.sqlite.org/eqp.html"
+    },
+    {
+      "label": "SQLite query planner",
+      "href": "https://www.sqlite.org/queryplanner.html"
+    },
+    {
+      "label": "SQLite transactions",
+      "href": "https://www.sqlite.org/lang_transaction.html"
+    }
+  ]
+};
 
 export default function SystemDesignDatabases() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "databases");
@@ -901,6 +993,7 @@ return (
                 </div>
               </div>
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_05_DATA} />
           </div>
         )}
 

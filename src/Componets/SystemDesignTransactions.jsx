@@ -50,6 +50,94 @@ import {
   IdempotencyKeyLifecycleDiagram,
   VisualDiagramComponentModule13,
 } from "./SystemDesignTransactionsDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_13_DATA = {
+  "module": 13,
+  "kicker": "Phase 3 Supplement · Module 13",
+  "title": "Keep business invariants through retries and compensation",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Write invariants before distributed workflow steps"
+    },
+    {
+      "type": "p",
+      "text": "The fictional inventory holds two seats. A transaction may allocate a positive quantity only if enough seats remain. A conditional SQL UPDATE checks available >= requested and subtracts in one statement; a CHECK constraint guards against negative values. Only then insert the order and durable outbox intent. A unique key scoped by tenant and operation protects against duplicate orders; a fingerprint detects reusing the key for a different quantity."
+    },
+    {
+      "type": "p",
+      "text": "In the actual SQLite example the first request allocates one seat, duplicate request reuses the same order, same key with different quantity conflicts, and a deliberately aborted second transaction rolls back stock and event insertion. One seat remains and one outbox record exists. The final projection increments once when the same event is delivered twice. SQLite serializes writers in this fixture; do not infer stronger concurrency guarantees for every database engine. For separate services, identify the real authoritative reservation and release interfaces."
+    },
+    {
+      "type": "h3",
+      "text": "Saga reasoning"
+    },
+    {
+      "type": "p",
+      "text": "A saga coordinates local commits and compensating actions. When reservation succeeds but evaluation/payment-like processing fails, a compensating release may be appropriate. It is a new business operation, not a global database rollback: other actors may have observed the committed reservation, the release may itself fail, and an already executed irreversible side effect cannot simply be erased. Each step needs an intent identity, durable state, allowed transitions, retries and reconciliation. “Unknown” outcome is not the same as failed."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/sqlite_cases.py` and `python3 -m unittest discover -s lab -p 'test_*.py' -v`. Verify two-seat stock, conflict, insufficient allocation, rollback and projection uniqueness. Sketch a separate durable compensation record, and write one negative test for repeated release."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd13-transaction.svg",
+      "alt": "Create one order leaves 1 seat; duplicate/conflict and abort add no new effects.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Conditional write + transaction protect stock — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-transactions.svg",
+      "alt": "Actual SQLite results show one outbox, one projection and tenant mismatch denied.",
+      "width": 1200,
+      "height": 366,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "SQLite correctness proof — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/sqlite_cases.py",
+      "label": "lab/sqlite_cases.py"
+    },
+    {
+      "href": "/system-design-content/qa/sqlite-reference.json",
+      "label": "qa/sqlite-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "A retry uses the same business intent but a new key. Is it deduplicated automatically?",
+      "answer": "No. Store stable intent identifiers and robust uniqueness at the correct business scope."
+    },
+    {
+      "label": "Interview",
+      "question": "Why is 2PC not equivalent to a saga?",
+      "answer": "Two-phase commit coordinates atomic commit across participating transactional resources under its protocol assumptions; a saga sequences already committed actions and compensations with visible intermediate states."
+    }
+  ],
+  "references": [
+    {
+      "label": "SQLite transactions",
+      "href": "https://www.sqlite.org/lang_transaction.html"
+    },
+    {
+      "label": "Sagas paper",
+      "href": "https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf"
+    }
+  ]
+};
 
 export default function SystemDesignTransactions() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "transactions");
@@ -361,9 +449,9 @@ export default function SystemDesignTransactions() {
   // PRACTICAL LAB CHECKLIST TRACKER (Phases A through E)
   // ---------------------------------------------------------------------------
   const [projectChecklist, setProjectChecklist] = useState({
-    phaseA_occ: true,
-    phaseA_conditional: true,
-    phaseB_idemp_table: true,
+    phaseA_occ: false,
+    phaseA_conditional: false,
+    phaseB_idemp_table: false,
     phaseB_middleware: false,
     phaseC_orchestrator: false,
     phaseC_compensations: false,
@@ -1316,6 +1404,7 @@ COMMIT;
                 </div>
               )}
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_13_DATA} />
           </div>
         )}
 

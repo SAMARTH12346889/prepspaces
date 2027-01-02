@@ -45,6 +45,92 @@ import {
   StranglerFigMigrationDiagram,
   VisualDiagramComponentModule4,
 } from "./SystemDesignArchitectureDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_04_DATA = {
+  "module": 4,
+  "kicker": "Phase 3 Supplement · Module 04",
+  "title": "Extract a service only when its boundary is defensible",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Trace ownership before splitting a codebase"
+    },
+    {
+      "type": "p",
+      "text": "Use a fictional course-and-interview platform. A learning module owns course content and progress; a session module owns interview lifecycle; evaluation owns scoring computation and report assembly. Each module exposes a stable interface. A modular monolith can run these modules in one process while enforcing explicit dependencies and ownership. Shared storage may be practical initially, but modules must not silently update one another's private tables. If later extracting evaluation, avoid cross-service transactions using a shared writable database as a shortcut."
+    },
+    {
+      "type": "p",
+      "text": "Start with an explicit dependency graph. Session calls an interface to record an evaluation request after accepting the answer. Evaluation consumes durable intent and publishes a result, which session incorporates using an idempotent state transition. Failure of evaluation should not block acceptance of an answer. Do not split a function merely because it is slow: separate CPU work from network or I/O bottlenecks, and measure before designing a new service."
+    },
+    {
+      "type": "h3",
+      "text": "Migration and rollback"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Establish baseline request latency, failure rate, queue age and transaction invariants.",
+        "Add an internal interface and tests for allowed dependencies. Place durable work intent beside authoritative state in one transaction.",
+        "Run a shadow computation on synthetic data, with no duplicate external side effects. Compare result differences.",
+        "Route a small test-only cohort to the new worker. Observe counters, deadlines and error budgets.",
+        "If quality regresses, stop new routing, drain or reconcile outstanding work, and restore the earlier path using a compatible schema. Rollback does not undo already executed external effects."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/sqlite_cases.py`; inspect the committed outbox record and the single projection update after duplicate delivery. Identify what the shared database in this teaching fixture does not model (separate service deployment and network partitions)."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd04-boundaries.svg",
+      "alt": "Session owns lifecycle; evaluation owns computation; explicit interface and outbox allow a separate worker.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Extract a service at a defensible seam — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/sqlite_cases.py",
+      "label": "lab/sqlite_cases.py"
+    },
+    {
+      "href": "/system-design-content/qa/sqlite-reference.json",
+      "label": "qa/sqlite-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Identify the owner of the session lifecycle.",
+      "answer": "The session module; evaluation reports results via contracted messages, not arbitrary writes to session tables."
+    },
+    {
+      "label": "Interview",
+      "question": "Why is a distributed monolith dangerous?",
+      "answer": "It incurs network and partial-failure overhead while preserving tightly coupled releases and shared state that prevent independent decisions."
+    }
+  ],
+  "references": [
+    {
+      "label": "Transactional outbox pattern",
+      "href": "https://microservices.io/patterns/data/transactional-outbox.html"
+    },
+    {
+      "label": "C4 model",
+      "href": "https://c4model.com/"
+    }
+  ]
+};
 
 export default function SystemDesignArchitecture() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "architecture");
@@ -918,6 +1004,7 @@ return (
                 </div>
               </div>
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_04_DATA} />
           </div>
         )}
 

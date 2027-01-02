@@ -1,0 +1,12 @@
+test_capacity (test_system_design.DesignTests.test_capacity) ... ok
+test_distributed_models (test_system_design.DesignTests.test_distributed_models) ... ok
+test_flow (test_system_design.DesignTests.test_flow) ... ok
+test_loopback (test_system_design.DesignTests.test_loopback) ... ok
+test_metrics (test_system_design.DesignTests.test_metrics) ... ok
+test_sqlite (test_system_design.DesignTests.test_sqlite) ... ok
+test_waiting (test_system_design.DesignTests.test_waiting) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.528s
+
+OK

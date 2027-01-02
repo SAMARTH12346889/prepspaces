@@ -46,6 +46,94 @@ import {
   StreamWindowingDiagram,
   VisualDiagramComponentModule12,
 } from "./SystemDesignMessagingDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_12_DATA = {
+  "module": 12,
+  "kicker": "Phase 3 Supplement · Module 12",
+  "title": "Delivery and effects are two different guarantees",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — Design for the crash between publish and acknowledgement"
+    },
+    {
+      "type": "p",
+      "text": "Imagine an accepted order that reduces available seats and later notifies another service. Writing order state and publishing to a remote broker independently creates a dual-write failure window: the database may commit while publication fails or a message may be sent before the state is durable. A transactional outbox records business state and event intent in one database transaction. A relay reads eligible events and publishes them. If the relay crashes after publishing but before recording publication, it may publish again. The downstream consumer therefore must handle duplicate event IDs."
+    },
+    {
+      "type": "p",
+      "text": "The SQLite exercise records an order and an outbox entry atomically. A consumer inserts the event ID into a unique inbox table and updates its projection in the same transaction. First delivery returns applied; second returns duplicate; projection count remains 1. This is an actual local transactional result. It is not a complete distributed broker; it models the correctness boundary required for a broker's at-least-once delivery. If a side effect happens outside the consumer's database (email or other service), one transaction with the inbox cannot atomically cover that effect; use the external operation's retry-safe contract and reconciliation."
+    },
+    {
+      "type": "h3",
+      "text": "Ordering and scaling"
+    },
+    {
+      "type": "p",
+      "text": "A partitioned broker commonly provides ordering within a partition, not one global order across all partitions. Select partition key according to the entity whose order must be preserved. Retries and concurrently processed tasks can reorder effects even when delivery is ordered; use expected sequence numbers or conditional writes where required. More consumer workers than partitions may leave idle workers under one-consumer-per-partition group assignment. Measure queue depth, oldest age, lag, processing throughput, duplicate rate and failure rate."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/sqlite_cases.py`. Inspect one outbox row and one applied event after two delivery attempts. Simulate a transaction abort before commit and confirm no extra outbox record."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd12-outbox.svg",
+      "alt": "Order and outbox in one transaction; relay may duplicate; inbox and projection in one consumer transaction.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Atomic intent and idempotent consumption — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-transactions.svg",
+      "alt": "Actual SQLite results show one outbox, one projection and tenant mismatch denied.",
+      "width": 1200,
+      "height": 366,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "SQLite correctness proof — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/sqlite_cases.py",
+      "label": "lab/sqlite_cases.py"
+    },
+    {
+      "href": "/system-design-content/qa/sqlite-reference.json",
+      "label": "qa/sqlite-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "Does “exactly once” from a messaging product automatically prevent two email deliveries?",
+      "answer": "No; guarantee scope matters. The external destination must support safe deduplication or reconciliation."
+    },
+    {
+      "label": "Interview",
+      "question": "When would you choose a retained event stream rather than a work queue?",
+      "answer": "When independent consumers need replayable ordered partitions and retained history, subject to retention, cost and privacy controls."
+    }
+  ],
+  "references": [
+    {
+      "label": "Kafka documentation",
+      "href": "https://kafka.apache.org/documentation/"
+    },
+    {
+      "label": "Transactional outbox",
+      "href": "https://microservices.io/patterns/data/transactional-outbox.html"
+    }
+  ]
+};
 
 export default function SystemDesignMessaging() {
   const { data: moduleData, loading, error, reload } = useModuleContent("system-design", "messaging");
@@ -180,8 +268,8 @@ export default function SystemDesignMessaging() {
   // PRACTICAL LAB CHECKLIST TRACKER (Phases A through E)
   // ---------------------------------------------------------------------------
   const [projectChecklist, setProjectChecklist] = useState({
-    phaseA_schema: true,
-    phaseA_validation: true,
+    phaseA_schema: false,
+    phaseA_validation: false,
     phaseB_outbox_tx: false,
     phaseB_cdc_relay: false,
     phaseC_consumers: false,
@@ -745,6 +833,7 @@ return (
                 </div>
               </div>
             )}
+            <SDPhase3Supplement data={PHASE3_MOD_12_DATA} />
           </div>
         )}
 

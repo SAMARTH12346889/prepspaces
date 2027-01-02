@@ -32,6 +32,94 @@ import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { useSyncedTopic } from "../utils/navigation";
 import { VisualDiagramComponentModule2 } from "./SystemDesignRequirementsDiagrams";
+import { SDPhase3Supplement } from "./SystemDesignPhase3Widgets";
+
+const PHASE3_MOD_02_DATA = {
+  "module": 2,
+  "kicker": "Phase 3 Supplement · Module 02",
+  "title": "Calculate capacity with consistent units and failure margin",
+  "blocks": [
+    {
+      "type": "h3",
+      "text": "Lesson addition — A fleet must survive the stated failure"
+    },
+    {
+      "type": "p",
+      "text": "A fictional service has 250,000 daily active learners, 60 requests each per day, and a sixfold peak multiplier. Average = 15,000,000 / 86,400 = 173.611 requests/s; peak = 1,041.667 requests/s. These are model assumptions, not real PrepSpaces usage. The multiplier is a planning estimate, not a measured percentile. If one tested instance sustains 250 requests/s at the required SLO and the design uses 65% of that throughput, safe per-instance capacity is 162.5 requests/s. At least ceil(1041.667 / 162.5) = 7 active instances, so **8 instances** are needed for N+1 under these assumptions. Seven remaining supply 1,137.5 requests/s. Verify the failure domain: eight instances in one zone do not provide zone-failure tolerance."
+    },
+    {
+      "type": "h3",
+      "text": "Separate bytes, time, and concurrency"
+    },
+    {
+      "type": "p",
+      "text": "Payload = combined request+response 20 KiB. Daily payload = 15 million × 20 KiB = 286.102 GiB; peak = 20.345 MiB/s. If payload is exactly 20 kB (20,000 bytes), the decimal answers instead are 300 GB/day and 20.833 MB/s. Neither includes protocol overhead, storage retention, compression or retries. Preserve full precision until rounding for display; when provisioning, apply ceiling to the unrounded peak divided by the safe rate."
+    },
+    {
+      "type": "p",
+      "text": "If mean arrival rate is 800/s and mean residence time is 0.12 s in a stable system, Little's Law gives 96 mean in-flight requests. It does not give p95 or the connections needed under every burst."
+    },
+    {
+      "type": "p",
+      "text": "**Lab:** Run `python3 lab/design_workbench.py capacity` and `python3 lab/design_workbench.py little_law`. Compare with the existing simulator at its default values and change the peak multiplier. Test higher demand and loss of an instance."
+    }
+  ],
+  "visuals": [
+    {
+      "src": "/system-design-content/assets/sd02-capacity.svg",
+      "alt": "Eight instances, one failed, seven remain at 162.5 RPS; remaining capacity 1137.5 exceeds 1041.67 RPS peak.",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Capacity with N+1 headroom — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "src": "/system-design-content/assets/terminal-capacity.svg",
+      "alt": "Capacity fixture: 15 million requests/day, 1041.67 peak RPS, eight N+1 instances.",
+      "width": 1200,
+      "height": 366,
+      "badge": "Reference Output / Local Model Rendering",
+      "caption": "Capacity model reference — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/system-design-content/fixtures/system-design-learner-lab.zip",
+      "label": "system-design-learner-lab.zip"
+    },
+    {
+      "href": "/system-design-content/lab/design_workbench.py",
+      "label": "lab/design_workbench.py"
+    },
+    {
+      "href": "/system-design-content/qa/model-reference.json",
+      "label": "qa/model-reference.json"
+    }
+  ],
+  "downloadNote": "Extract system-design-learner-lab.zip locally to run the standard-library Python scripts and SQLite checks offline (127.0.0.1 only). These fixtures are educational teaching models, not live PrepSpaces production services.",
+  "qa": [
+    {
+      "label": "Practice",
+      "question": "If a benchmark's maximum throughput was measured with unrealistic cached reads, should it directly size the write-heavy service?",
+      "answer": "No. Rebenchmark the representative mix with latency, error and resource thresholds."
+    },
+    {
+      "label": "Interview",
+      "question": "How can a capacity plan be revised without changing requirements?",
+      "answer": "Replace unverified workload assumptions with measurements and preserve constraints, headroom, failure margins and units."
+    }
+  ],
+  "references": [
+    {
+      "label": "NIST binary prefixes",
+      "href": "https://physics.nist.gov/cuu/Units/binary.html"
+    },
+    {
+      "label": "Google SRE capacity planning",
+      "href": "https://sre.google/sre-book/software-engineering-in-sre/"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* SYSTEM DESIGN MASTERCLASS · MODULE 2                                       */
@@ -68,17 +156,20 @@ export default function SystemDesignRequirements() {
   const [userAnswers, setUserAnswers] = useState({});
   const [submittedQuiz, setSubmittedQuiz] = useState(false);
 
-  // Math Calculations for Capacity Planning
+  // Math Calculations for Capacity Planning (binary payload units: KiB -> GiB / MiB/s; unrounded peak for provisioning)
   const totalDailyRequests = calcDau * calcRequestsPerUser;
   const averageRps = (totalDailyRequests / 86400).toFixed(1);
-  const peakRps = Math.round((totalDailyRequests / 86400) * calcPeakMultiplier);
-  const dailyTransferGb = ((totalDailyRequests * calcPayloadKb) / (1024 * 1024)).toFixed(1);
-  const peakTransferMBs = (((totalDailyRequests / 86400) * calcPeakMultiplier * calcPayloadKb) / 1024).toFixed(1);
+  const rawPeakRps = (totalDailyRequests / 86400) * calcPeakMultiplier;
+  const peakRps = rawPeakRps.toFixed(4);
+  const dailyTransferGib = ((totalDailyRequests * calcPayloadKb) / (1024 * 1024)).toFixed(3);
+  const peakTransferMiBs = ((rawPeakRps * calcPayloadKb) / 1024).toFixed(3);
 
-  // Instance Sizing
-  const designRpsPerInstance = (calcInstanceRps * (calcDesignUtilPercent / 100)).toFixed(1);
-  const baseInstancesNeeded = Math.ceil(peakRps / (calcInstanceRps * (calcDesignUtilPercent / 100)));
+  // Instance Sizing (compute ceiling using unrounded peak RPS; round only for display)
+  const designRpsPerInstanceNum = calcInstanceRps * (calcDesignUtilPercent / 100);
+  const designRpsPerInstance = designRpsPerInstanceNum.toFixed(1);
+  const baseInstancesNeeded = Math.ceil(rawPeakRps / designRpsPerInstanceNum);
   const nPlusOneInstances = baseInstancesNeeded + 1;
+  const survivingFleetRps = ((nPlusOneInstances - 1) * designRpsPerInstanceNum).toFixed(1);
 
   // Queue Calculations
   const averageJobsInProgress = (queueArrivalRps * queueDurationSec).toFixed(1);
@@ -827,6 +918,7 @@ return (
                 )}
               </div>
             </div>
+            <SDPhase3Supplement data={PHASE3_MOD_02_DATA} />
           </div>
         )}
 
@@ -963,7 +1055,7 @@ return (
                 <div className="rounded-xl border border-[#E5E5E5] bg-[#faf8f4] p-4">
                   <div className="flex justify-between items-center text-xs font-bold text-[#555555] mb-2">
                     <span>Combined Payload Size</span>
-                    <span className="text-[#C2410C] font-mono">{calcPayloadKb} KB</span>
+                    <span className="text-[#C2410C] font-mono">{calcPayloadKb} KiB</span>
                   </div>
                   <input
                     type="range"
@@ -975,9 +1067,9 @@ return (
                     className="w-full accent-[#111111] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] text-neutral-400 mt-1">
-                    <span>5 KB</span>
-                    <span>50 KB</span>
-                    <span>100 KB</span>
+                    <span>5 KiB</span>
+                    <span>50 KiB</span>
+                    <span>100 KiB</span>
                   </div>
                 </div>
               </div>
@@ -1019,9 +1111,9 @@ return (
                     Daily Egress
                   </span>
                   <span className="text-xl sm:text-2xl font-black text-[#111111] font-mono mt-1 block">
-                    {dailyTransferGb} GB
+                    {dailyTransferGib} GiB
                   </span>
-                  <span className="text-[11px] text-[#6B6B6B]">Peak: {peakTransferMBs} MB/s</span>
+                  <span className="text-[11px] text-[#6B6B6B]">Peak: {peakTransferMiBs} MiB/s</span>
                 </div>
 
                 <div className="rounded-xl border-2 border-emerald-400 bg-emerald-50/70 p-4 text-center">
@@ -1037,9 +1129,10 @@ return (
 
               <div className="rounded-xl bg-[#faf8f4] border border-[#E5E5E5] p-4 text-xs text-[#555555] leading-relaxed font-mono">
                 Fleet Proof: Each instance design capacity = {calcInstanceRps} RPS × {calcDesignUtilPercent}% ={" "}
-                <strong>{designRpsPerInstance} RPS</strong>. If one instance crashes, the remaining{" "}
+                <strong>{designRpsPerInstance} RPS</strong>. Using unrounded peak ({peakRps} RPS), base fleet = ⌈{peakRps} / {designRpsPerInstance}⌉ ={" "}
+                <strong>{baseInstancesNeeded} active</strong>; N+1 adds 1 standby = <strong>{nPlusOneInstances} total</strong>. If one instance crashes, the remaining{" "}
                 <strong>{nPlusOneInstances - 1} instances</strong> sustain a combined{" "}
-                <strong>{((nPlusOneInstances - 1) * designRpsPerInstance).toFixed(0)} RPS</strong> (comfortably above the {peakRps} peak target).
+                <strong>{survivingFleetRps} RPS</strong> (above the {peakRps} RPS peak target). Binary payload units (1 KiB = 1,024 B, 1 MiB = 1,024 KiB, 1 GiB = 1,024 MiB).
               </div>
             </div>
 
