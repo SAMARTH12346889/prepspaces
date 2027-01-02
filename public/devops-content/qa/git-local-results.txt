@@ -1,0 +1,19 @@
+
+PASS fast-forward; main and feature same commit
+Auto-merging note.txt
+CONFLICT (content): Merge conflict in note.txt
+Automatic merge failed; fix conflicts and then commit the result.
+
+--- conflict status ---
+UU note.txt
+
+--- commit DAG ---
+*   cc8ac43 resolve
+|\  
+| * d187351 conflict-feature
+* | 168208a main-conflict
+|/  
+* f41366d feature
+* 9cc9373 baseline
+
+PASS explicit conflict, resolution and two-parent merge. Disposable repository removed on exit.

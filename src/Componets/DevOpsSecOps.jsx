@@ -84,6 +84,111 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { DevOpsPhase7Supplement } from "./DevOpsPhase7Widgets";
+
+const PHASE7_DEVOPS_MOD_10_DATA = {
+  "module": 10,
+  "kicker": "Phase 7 Supplement · Module 10",
+  "title": "Explain build evidence and enforce a toy release policy",
+  "liveDemo": {
+    "href": "/devops-content/demos/10-devsecops.html",
+    "label": "Live Simulation: 10-devsecops.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Evaluate synthetic scan severity, SBOM, signature and approved provenance evidence. This supplement extends the existing course; it does not replace its theory, quizzes or existing exercises."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops10-architecture.svg",
+      "alt": "Explain build evidence and enforce a toy release policy: original illustrative diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Supply-chain policy gate](/devops-content/demos/10-devsecops.html). Synthetic data only; no system, cluster or cloud resource changes."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Local DevOps engineering labs and instructions](/devops-content/fixtures/devops-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Verify what the supply-chain evidence actually proves"
+    },
+    {
+      "type": "p",
+      "text": "A DevSecOps pipeline incorporates security checks throughout development and delivery. Static analysis examines code patterns, composition analysis examines dependencies, secret scanning detects known credential patterns, image scanning assesses packaged software, and IaC scanning flags risky configuration. None guarantees the absence of vulnerabilities. A software bill of materials lists known component inventory; provenance describes how an artifact was built and what inputs/identity were associated; signatures enable verification of who signed particular content under a trusted key/identity policy. A signature alone does not prove safety, and an SBOM is not a vulnerability verdict."
+    },
+    {
+      "type": "p",
+      "text": "Use least-privilege build runners, isolated credentials, reviewed dependencies, immutable artifact references and transparent policy. Do not place source secrets in Docker layers or logs. Verification must check the actual artifact digest, trusted signing identity, provenance policy and relevant timestamps/freshness. Runtime policies (least privileges, network restrictions, resource limits) complement build-time evidence."
+    },
+    {
+      "type": "h3",
+      "text": "Toy policy gate"
+    },
+    {
+      "type": "p",
+      "text": "The interactive lab evaluates a simple deterministic release policy: any critical finding blocks; high findings block absent an approved time-bounded exception; SBOM, verified signature and trusted provenance are all required. Default high=1 means BLOCK. Enable approved high exception: ALLOW candidate if evidence present. Set critical=1: BLOCK even with high exception. Return critical to zero and uncheck verified signature: BLOCK because required evidence missing. The checkbox represents prior verification; the lab does not create, verify or fake a real signature, scanner report or SBOM. Actual risk acceptance needs named owner, expiry, compensating controls and independent authority."
+    },
+    {
+      "type": "h3",
+      "text": "Local exercise"
+    },
+    {
+      "type": "p",
+      "text": "Run the Python CI lab; its \"synthetic fixture gate\" is intentionally a small marker check, not a scanner. Review Dockerfile non-root user and Kubernetes workload restricted privileges, read-only root filesystem and no automatic service account token, but acknowledge the base tag isn't a reviewed immutable digest. A production workflow should validate image and dependencies, generate SBOM, verify provenance/signatures, enforce policy, review exceptions and keep logs without secrets."
+    },
+    {
+      "type": "p",
+      "text": "**Interview:** Why distinguish image tag from digest? **Answer:** A tag can be mutable; a digest references particular content. Match the verified digest to deployment. **Practice:** Provenance exists but signing identity is untrusted. **Answer:** Block until trust/verification policy passes, even if no high vulnerabilities were found."
+    },
+    {
+      "type": "h3",
+      "text": "Demo screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops10-lab.webp",
+      "alt": "Supply-chain evidence gate",
+      "width": 1100,
+      "height": 992,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Supply-chain evidence gate. Captured from the supplied interactive training model; not production telemetry."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/devops-content/fixtures/devops-learner-lab.zip",
+      "label": "devops-learner-lab.zip"
+    },
+    {
+      "href": "/devops-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no real shell, host filesystem, container runtime, cluster, cloud credentials, or backend execution). Simulated outputs are educational models — not production telemetry or security certifications.",
+  "qa": [],
+  "references": [
+    {
+      "label": "NIST Secure Software Development Framework",
+      "href": "https://csrc.nist.gov/pubs/sp/800/218/final"
+    },
+    {
+      "label": "SLSA provenance",
+      "href": "https://slsa.dev/spec/v1.0/provenance"
+    }
+  ]
+};
 
 export default function DevOpsSecOps() {
   const { data: moduleData, loading, error, reload } = useModuleContent("devops", "secops");
@@ -1789,6 +1894,7 @@ spec:
             </button>
           </div>
         </div>
+        <DevOpsPhase7Supplement data={PHASE7_DEVOPS_MOD_10_DATA} />
       </div>
     </div>
   );

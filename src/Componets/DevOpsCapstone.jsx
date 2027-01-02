@@ -92,6 +92,155 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { DevOpsPhase7Supplement } from "./DevOpsPhase7Widgets";
+
+const PHASE7_DEVOPS_MOD_12_DATA = {
+  "module": 12,
+  "kicker": "Phase 7 Supplement · Module 12",
+  "title": "Production incident triage and rollback runbook",
+  "liveDemo": {
+    "href": "/devops-content/demos/12-capstone.html",
+    "label": "Live Simulation: 12-capstone.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Triage synthetic rollout, dependency, and disk incidents using evidence, mitigation and verification. This supplement extends the existing course; it does not replace its theory, quizzes or existing exercises."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops12-architecture.svg",
+      "alt": "Production incident triage and rollback runbook: original illustrative diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Incident command game day](/devops-content/demos/12-capstone.html). Synthetic data only; no system, cluster or cloud resource changes."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Local DevOps engineering labs and instructions](/devops-content/fixtures/devops-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "End-to-end production incident game day"
+    },
+    {
+      "type": "p",
+      "text": "Treat this capstone as a controlled exercise, not permission to fault a production service. A reliable service needs versioned source, repeatable builds, safe delivery, verified artifacts, a monitored runtime, incident ownership and recovery objectives. Tie these together with explicit evidence. Consider the small notes API: source commit -> CI tests -> artifact digest -> reviewed release -> healthy deployment -> observable response, with stable fallback. Real databases or queues would add persistence and recovery requirements."
+    },
+    {
+      "type": "p",
+      "text": "A good incident response separates detection, declaration, technical evidence, mitigation, verification and learning. Assign commander/technical owner/communications roles where appropriate. State impact in terms of failed operations, time windows and denominators. Keep evidence and changes observable; avoid blame and avoid leaking user information in incident records."
+    },
+    {
+      "type": "h3",
+      "text": "Three synthetic scenarios"
+    },
+    {
+      "type": "p",
+      "text": "**Canary regression.** Alert: 5xx errors rose immediately after v2 exposure. Inspect: stable error 0.1%, v2 8%, readiness green, no database saturation in fixture. Hypothesis: candidate regression despite readiness. Approved mitigation: roll back candidate traffic; verify candidate share zero and stable errors back to baseline."
+    },
+    {
+      "type": "p",
+      "text": "**Dependency saturation.** Alert: latency and timeouts rose without deploy. Inspect: saturated dependency, retry amplification, healthy app pods. Mitigate by reducing admission/attempt budget and following dependency-owner runbook. Verify attempts/queue age drop and accepted requests recover."
+    },
+    {
+      "type": "p",
+      "text": "**Disk exhaustion.** Alert: write errors, filesystem full, earlier restart didn't change capacity. Inspect actual file/disk evidence before approved cleanup or capacity recovery. Verify free headroom and successful writes. A blind restart is the negative path in each scenario."
+    },
+    {
+      "type": "p",
+      "text": "Open the incident lab. Attempt mitigation without inspection: refused. Inspect, choose the evidence-supported mitigation, verify recovery. Do not label a modeled response as measured production recovery. Reset and repeat all three fixtures."
+    },
+    {
+      "type": "h3",
+      "text": "Local production-like practice"
+    },
+    {
+      "type": "p",
+      "text": "Run the downloaded CI script and real local Python app. Start v2 with synthetic failures, query health, notes and metrics. Compare with v1; stop the failing local process, restart healthy fixture and verify readiness/notes. No actual data persistence or network load generation. Optionally use the isolated local Docker/kind/Terraform labs if installed. Fill the supplied incident record with timestamps, evidence, mitigation, verification and follow-up. Do not use real user data."
+    },
+    {
+      "type": "h3",
+      "text": "Evaluation rubric"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "20% evidence and correct hypothesis; 20% bounded mitigation; 20% verification including unaffected path; 20% reproducible tests and immutable artifact reasoning; 20% incident communication/follow-up and safe scope.",
+        "Explain why a healthy readiness endpoint can miss a functional failure; why rollback may not restore data; and why actual RTO/RPO require measured recovery and recoverable data evidence."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Demo screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops12-lab.webp",
+      "alt": "Incident command exercise with evidence and verification controls",
+      "width": 1100,
+      "height": 1088,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Incident command exercise with evidence and verification controls. Captured from the supplied interactive training model; not production telemetry."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops12-mobile.webp",
+      "alt": "Incident command exercise with evidence and verification controls at mobile width",
+      "width": 390,
+      "height": 1809,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Incident command exercise with evidence and verification controls at mobile width. Captured from the supplied interactive training model; not production telemetry."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/devops-content/fixtures/devops-learner-lab.zip",
+      "label": "devops-learner-lab.zip"
+    },
+    {
+      "href": "/devops-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    },
+    {
+      "href": "/devops-content/qa/git-local-results.txt",
+      "label": "qa/git-local-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/linux-local-results.txt",
+      "label": "qa/linux-local-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/local-ci-results.txt",
+      "label": "qa/local-ci-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/python-service-results.txt",
+      "label": "qa/python-service-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/static-validation.json",
+      "label": "qa/static-validation.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no real shell, host filesystem, container runtime, cluster, cloud credentials, or backend execution). Simulated outputs are educational models — not production telemetry or security certifications.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Google SRE Workbook: Incident Response",
+      "href": "https://sre.google/workbook/incident-response/"
+    }
+  ]
+};
 
 export default function DevOpsCapstone() {
   const { data: moduleData, loading, error, reload } = useModuleContent("devops", "capstone");
@@ -1491,6 +1640,7 @@ return (
             </button>
           </div>
         </div>
+        <DevOpsPhase7Supplement data={PHASE7_DEVOPS_MOD_12_DATA} />
       </div>
     </div>
   );

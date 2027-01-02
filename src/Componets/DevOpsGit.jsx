@@ -36,6 +36,139 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { DevOpsPhase7Supplement } from "./DevOpsPhase7Widgets";
+
+const PHASE7_DEVOPS_MOD_02_DATA = {
+  "module": 2,
+  "kicker": "Phase 7 Supplement · Module 02",
+  "title": "See commit history, staging and merge conflicts",
+  "liveDemo": {
+    "href": "/devops-content/demos/02-git.html",
+    "label": "Live Simulation: 02-git.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Stage a change, commit, branch, diverge, merge and resolve an explicit conflict. This supplement extends the existing course; it does not replace its theory, quizzes or existing exercises."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops02-architecture.svg",
+      "alt": "See commit history, staging and merge conflicts: original illustrative diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Git history visualizer](/devops-content/demos/02-git.html). Synthetic data only; no system, cluster or cloud resource changes."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Local DevOps engineering labs and instructions](/devops-content/fixtures/devops-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Git is a graph of snapshots, not a collection of filenames"
+    },
+    {
+      "type": "p",
+      "text": "A commit records a tree snapshot and parent references. A branch is a movable reference to a commit; HEAD typically points to the checked-out branch. The working tree holds edited files, the index contains the staged snapshot, and committing records that staged snapshot. Editing after staging does not automatically update the index. Remote repositories are separate; commit is local, and push/pull synchronize according to configured strategy and access."
+    },
+    {
+      "type": "p",
+      "text": "A fast-forward merge updates the target branch reference when its current tip is an ancestor of the source tip. No merge commit is necessary. When histories diverge, Git generally performs a three-way merge using the common ancestor and the two tip snapshots. If both edit the same content in incompatible ways, Git may require manual resolution. Rebase instead replays changes on another base and generally creates new commit identities; do not rewrite shared history without team agreement. A revert records a new inverse change rather than removing shared history."
+    },
+    {
+      "type": "h3",
+      "text": "Interactive Git conflict exercise"
+    },
+    {
+      "type": "p",
+      "text": "The original browser graph tracks a single training file with snapshots and commit parents. It uses identifiers C0, C1 rather than actual hashes and a simple conflict rule for divergent modifications; not Git's real line-level merge implementation."
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Create branch feature at C0 and switch to it.",
+        "Edit file to \"feature change\", stage, commit C1. Switch to main.",
+        "Edit to \"main change\", stage, commit C2. Now main and feature diverged from C0.",
+        "Merge feature into main. The model reports a conflict because both branch tips changed the same training file differently.",
+        "Type \"resolved both\" and resolve. C3 records C2 and C1 as parents. Check table and graph, rather than only the branch name.",
+        "Reset and repeat without a main-side commit; the merge can fast-forward."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "An unstaged edit or a clean index must be considered before switching/merging. The model deliberately blocks switching with dirty state, while actual Git may permit safe switches in some cases."
+    },
+    {
+      "type": "h3",
+      "text": "Run real Git locally"
+    },
+    {
+      "type": "p",
+      "text": "The downloaded Bash script uses git init in a disposable directory, configures a local fictional identity, performs fast-forward and divergent conflicting merges, resolves the conflict, checks two parents and prints the real git log graph. No remote or real user credentials. Compare with the browser graph; actual hash values vary."
+    },
+    {
+      "type": "h3",
+      "text": "Interview checks"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "What is a conflict? **Answer:** Git cannot automatically reconcile changes under the selected merge strategy; resolve, review, stage and commit.",
+        "Why is a file after git add not necessarily the same content that git commit records? **Answer:** Later edits may be unstaged.",
+        "Explain rollback after a shared bad commit. **Answer:** Prefer a reviewable revert commit when appropriate; coordinate if data or dependent changes need separate recovery."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Demo screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops02-lab.webp",
+      "alt": "Git repository model with commit and branch state",
+      "width": 1100,
+      "height": 1230,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Git repository model with commit and branch state. Captured from the supplied interactive training model; not production telemetry."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops02-merge-conflict.webp",
+      "alt": "Git model with unresolved merge conflict and two diverging histories",
+      "width": 1100,
+      "height": 1287,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Git model with unresolved merge conflict and two diverging histories. Captured from the supplied interactive training model; not production telemetry."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/devops-content/fixtures/devops-learner-lab.zip",
+      "label": "devops-learner-lab.zip"
+    },
+    {
+      "href": "/devops-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no real shell, host filesystem, container runtime, cluster, cloud credentials, or backend execution). Simulated outputs are educational models — not production telemetry or security certifications.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Git branching and merging",
+      "href": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging.html"
+    }
+  ]
+};
 
 export default function DevOpsGit() {
   const { data: moduleData, loading, error, reload } = useModuleContent("devops", "git");
@@ -1181,6 +1314,7 @@ return (
             </button>
           </div>
         </div>
+        <DevOpsPhase7Supplement data={PHASE7_DEVOPS_MOD_02_DATA} />
       </div>
     </div>
   );

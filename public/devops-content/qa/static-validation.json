@@ -1,0 +1,11 @@
+{
+  "svg_count": 12,
+  "svg_xml_and_no_embedded_scripts_or_external_refs": "PASS",
+  "webp_count": 22,
+  "kubernetes_and_monitoring_yaml_parse": "PASS (syntax only)",
+  "platform_json_parse": "PASS",
+  "browser_assertions": 84,
+  "axe_scans": 24,
+  "assets_bytes": 854225,
+  "runtime_docker_kubernetes_terraform": "NOT RUN"
+}

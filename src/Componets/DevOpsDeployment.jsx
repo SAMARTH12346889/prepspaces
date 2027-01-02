@@ -59,6 +59,117 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { DevOpsPhase7Supplement } from "./DevOpsPhase7Widgets";
+
+const PHASE7_DEVOPS_MOD_07_DATA = {
+  "module": 7,
+  "kicker": "Phase 7 Supplement · Module 07",
+  "title": "Canary exposure, weighted failures and rollback",
+  "liveDemo": {
+    "href": "/devops-content/demos/07-deployment.html",
+    "label": "Live Simulation: 07-deployment.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Compare percentage exposure, observed errors, thresholds, and the rollback decision. This supplement extends the existing course; it does not replace its theory, quizzes or existing exercises."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops07-architecture.svg",
+      "alt": "Canary exposure, weighted failures and rollback: original illustrative diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Canary and rollback simulator](/devops-content/demos/07-deployment.html). Synthetic data only; no system, cluster or cloud resource changes."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Local DevOps engineering labs and instructions](/devops-content/fixtures/devops-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Deployment risk is driven by exposure and recovery, not a label"
+    },
+    {
+      "type": "p",
+      "text": "Blue/green maintains a second environment and switches traffic after validation. Canary exposes a fraction of traffic to a candidate and compares it with a stable cohort. Rolling updates replace instances gradually. Each approach must account for in-flight connections, readiness, capacity, persistence, client compatibility, database migrations, idempotency and recovery. A blue/green switch can still be interrupted by routing propagation or incompatible schema; rolling deployment can lack spare capacity; canary can be too small to reveal a low-frequency failure."
+    },
+    {
+      "type": "p",
+      "text": "A blended error rate can hide a candidate problem. Compare error rates within each cohort using request counts, equivalent time windows, comparable request mix and sufficient sample size. Evaluate latency/resource saturation too. Avoid promotion based on a single noisy sample; use policy thresholds, sustained observations and independent verification."
+    },
+    {
+      "type": "h3",
+      "text": "Worked canary example"
+    },
+    {
+      "type": "p",
+      "text": "10,000 requests, 10% routed candidate, stable error rate 0.1%, candidate 8%. Stable receives 9,000 and has 9 modeled errors. Candidate receives 1,000 and has 80 modeled errors. Overall 89/10,000 = 0.89%, while candidate is 80/1,000=8%. The candidate exceeds an illustrative 2% rollback threshold. A global threshold alone might miss it."
+    },
+    {
+      "type": "p",
+      "text": "Open the simulator. Increase candidate share to 50%: 5 stable errors + 400 candidate errors = 405/10,000 = 4.05%. Roll back to zero candidate traffic; the candidate error rate becomes \"No sample\", not 0% measured. Blended errors now follow stable cohort under the model. Counts are rounded to integer events; real observations vary and lack of candidate traffic says nothing about the candidate's health."
+    },
+    {
+      "type": "h3",
+      "text": "Deployment and rollback runbook"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Verify artifact, environment, health probes, resource capacity and backup/migration strategy.",
+        "Start with a reviewed candidate and safe exposure; define guardrails and monitoring windows.",
+        "If a gate fails, freeze promotion and apply approved traffic rollback. Preserve evidence and check old version compatibility.",
+        "Drain connections cleanly; verify error rate, latency, correct writes and service endpoints. Reconcile any ambiguous writes.",
+        "Record decision, impact, time-to-mitigate and follow-up action."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Interview:** Can rollback of code alone reverse a destructive data migration? **Answer:** Not necessarily. Use compatible migrations, independent backups and a tested recovery strategy before the rollout."
+    },
+    {
+      "type": "h3",
+      "text": "Demo screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops07-lab.webp",
+      "alt": "Canary cohort comparison and rollback decision",
+      "width": 1100,
+      "height": 1134,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Canary cohort comparison and rollback decision. Captured from the supplied interactive training model; not production telemetry."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/devops-content/fixtures/devops-learner-lab.zip",
+      "label": "devops-learner-lab.zip"
+    },
+    {
+      "href": "/devops-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no real shell, host filesystem, container runtime, cluster, cloud credentials, or backend execution). Simulated outputs are educational models — not production telemetry or security certifications.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Kubernetes Deployment rollouts",
+      "href": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+    }
+  ]
+};
 
 export default function DevOpsDeployment() {
   const { data: moduleData, loading, error, reload } = useModuleContent("devops", "deployment");
@@ -1625,6 +1736,7 @@ Post-Deployment Verification & Database Contract (Phase 4)`}
             </button>
           </div>
         </div>
+        <DevOpsPhase7Supplement data={PHASE7_DEVOPS_MOD_07_DATA} />
       </div>
     </div>
   );

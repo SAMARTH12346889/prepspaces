@@ -1,0 +1,25 @@
+Workspace: /tmp/prepspaces-linux.dBhCsN
+/mnt/data/PrepSpaces_DevOps_Phase7/labs
+
+--- File and line count ---
+total 4
+-rw-r--r-- 1 agent agent 65 Jan  2 09:06 web.log
+4 /tmp/prepspaces-linux.dBhCsN/logs/web.log
+
+--- Error lines ---
+ERROR disk write
+ERROR service not ready
+
+--- Pipeline count ---
+2
+
+--- Permission after chmod ---
+-rw------- 1 agent agent 65 Jan  2 09:06 /tmp/prepspaces-linux.dBhCsN/logs/web.log
+
+--- Process and disk read-only inspection ---
+    PID COMMAND
+     21 bash
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           4.9G  294M  4.6G   6% /tmp
+
+PASS local file, stream, permission and read-only process/disk exercise. Workspace removed on exit.

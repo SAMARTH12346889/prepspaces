@@ -89,6 +89,115 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { DevOpsPhase7Supplement } from "./DevOpsPhase7Widgets";
+
+const PHASE7_DEVOPS_MOD_11_DATA = {
+  "module": 11,
+  "kicker": "Phase 7 Supplement · Module 11",
+  "title": "Golden path request, ownership and guardrails",
+  "liveDemo": {
+    "href": "/devops-content/demos/11-platform.html",
+    "label": "Live Simulation: 11-platform.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Generate a safe declarative service request, validate scope and inspect its local lifecycle. This supplement extends the existing course; it does not replace its theory, quizzes or existing exercises."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops11-architecture.svg",
+      "alt": "Golden path request, ownership and guardrails: original illustrative diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Self-service platform workbench](/devops-content/demos/11-platform.html). Synthetic data only; no system, cluster or cloud resource changes."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Local DevOps engineering labs and instructions](/devops-content/fixtures/devops-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Internal platforms turn good defaults into reusable paths"
+    },
+    {
+      "type": "p",
+      "text": "Platform engineering offers capabilities as a product for application teams: developer self-service, standard service templates, catalog ownership, CI/CD, observability and security defaults. A golden path should make common safe work easier without hiding important ownership or operational constraints. An IDP may expose APIs and a portal, but the control plane must validate request, scope, policy, approvals and resource lifecycle. Provisioning is ideally declarative/idempotent; retries must not create duplicates. A catalog is not itself a runtime or proof that a service exists; reconciliation and observed status matter."
+    },
+    {
+      "type": "p",
+      "text": "A service request should specify service name, owner, environment, template, resource intent, access and support expectations. Platform teams need clear responsibility boundaries, escalation routes and service-level goals. For an API template, a standard pipeline, readiness endpoints, dashboards, alerts, service ownership and security defaults may be supplied. For a worker, queue visibility, idempotency and backpressure defaults are especially relevant. Templates must be versioned, reviewed and maintainable."
+    },
+    {
+      "type": "h3",
+      "text": "Service workbench exercise"
+    },
+    {
+      "type": "p",
+      "text": "The lab accepts name notes-api, owner learning-team, staging environment, HTTP API template and two replicas. Inspect the generated JSON teaching schema. Register a virtual request and see local state REGISTERED (virtual); actual provisioned resources remain zero. Change environment to production: blocked. Select staging but enable public admin: blocked. Change name, owner or template and re-register a valid request. The schema is original instructional data, not an actual Kubernetes CRD, Backstage portal or Crossplane controller."
+    },
+    {
+      "type": "p",
+      "text": "A real self-service API would need authentication, authorization, request ownership, tenancy isolation, validation, reconciliation, cost controls, audit logs, deletion policy, retries/idempotency and safe lifecycle handling. Generated manifests should undergo policy review before any authorized provisioning. Do not embed credentials in templates."
+    },
+    {
+      "type": "h3",
+      "text": "Practice"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Who owns on-call for a service created through a golden path? **Answer:** Document the service team and platform support boundary; a catalog alone does not transfer responsibility.",
+        "What measures platform success? **Answer:** Time to first safe deployment, task success, developer satisfaction, adoption with appropriate reliability, and reduction of toil; not portal visits alone.",
+        "Why reject production requests in this learning model? **Answer:** Training scope does not authorize actual resource changes. Environment isolation and approval are deliberate safety boundaries."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Inspect labs/platform/service-request.json; compare it with the browser request and identify the metadata and desired-state fields. No real provisioning is attempted."
+    },
+    {
+      "type": "h3",
+      "text": "Demo screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops11-lab.webp",
+      "alt": "Platform service request and catalog validation",
+      "width": 1100,
+      "height": 1174,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Platform service request and catalog validation. Captured from the supplied interactive training model; not production telemetry."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/devops-content/fixtures/devops-learner-lab.zip",
+      "label": "devops-learner-lab.zip"
+    },
+    {
+      "href": "/devops-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no real shell, host filesystem, container runtime, cluster, cloud credentials, or backend execution). Simulated outputs are educational models — not production telemetry or security certifications.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Backstage software catalog",
+      "href": "https://backstage.io/docs/features/software-catalog/"
+    }
+  ]
+};
 
 export default function DevOpsPlatform() {
   const { data: moduleData, loading, error, reload } = useModuleContent("devops", "platform");
@@ -1522,6 +1631,7 @@ spec:
             </button>
           </div>
         </div>
+        <DevOpsPhase7Supplement data={PHASE7_DEVOPS_MOD_11_DATA} />
       </div>
     </div>
   );

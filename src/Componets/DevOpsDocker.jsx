@@ -36,6 +36,115 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { DevOpsPhase7Supplement } from "./DevOpsPhase7Widgets";
+
+const PHASE7_DEVOPS_MOD_03_DATA = {
+  "module": 3,
+  "kicker": "Phase 7 Supplement · Module 03",
+  "title": "Image layers, build invalidation and container ports",
+  "liveDemo": {
+    "href": "/devops-content/demos/03-docker.html",
+    "label": "Live Simulation: 03-docker.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Change a dependency or source layer, rebuild, and compare an image with running containers. This supplement extends the existing course; it does not replace its theory, quizzes or existing exercises."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops03-architecture.svg",
+      "alt": "Image layers, build invalidation and container ports: original illustrative diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Docker image and runtime model](/devops-content/demos/03-docker.html). Synthetic data only; no system, cluster or cloud resource changes."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Local DevOps engineering labs and instructions](/devops-content/fixtures/devops-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "An image is not a running container"
+    },
+    {
+      "type": "p",
+      "text": "A container image provides immutable content-addressed filesystem layers and configuration. The running container uses the image plus writable runtime state, process isolation and resource constraints on a host kernel. Namespaces isolate views of resources, cgroups control resource usage, and the runtime configures networking, mounts and process capabilities. A container is not a virtual machine with an independent guest kernel by default. Images, containers, named volumes and bind mounts are distinct. Removing a container does not necessarily remove its image or persistent volume; inspect the actual lifecycle."
+    },
+    {
+      "type": "p",
+      "text": "For a simple Dockerfile, the base, dependency installation and source-copy steps are commonly ordered to maximize reuse. The training model has three sequential cache inputs: base, dependencies and source. A change invalidates that layer and later layers. Actual BuildKit cache keys depend on instruction, input content, build context, mount flags and execution semantics; some builds can reuse independent stages. An image ID/digest identifies content; a mutable tag may later refer to other content."
+    },
+    {
+      "type": "h3",
+      "text": "Worked build and port exercise"
+    },
+    {
+      "type": "p",
+      "text": "Start with base v1, dependencies v1 and source v1. Change only source to v2 and build: the model reuses two layers and rebuilds the source layer. Start a container from image #2. Change dependencies and build again: one reused, two rebuilt. The already running container still uses image #2; a new build does not alter it automatically. Replace the container deliberately."
+    },
+    {
+      "type": "p",
+      "text": "A published port maps a host address/port to a container port; EXPOSE in a Dockerfile is metadata, not publication. The process inside the container must listen on a reachable container interface. In the fixture, publish host 8080 mapped to 8080, bind application on 0.0.0.0 inside container, and restrict host bind to 127.0.0.1: reachable in the model. Replace it with application listening only on container loopback: not reachable from host publication. Turn publication off: also not reachable from the host. Actual firewall, namespace and rootless networking differ by platform."
+    },
+    {
+      "type": "h3",
+      "text": "Real optional Docker lab"
+    },
+    {
+      "type": "p",
+      "text": "The download contains a small Python HTTP service and Dockerfile running as numeric non-root user, no application dependency install, no secrets, and loopback-only publication instructions. Build locally if you have Docker; pulling a base image may require network access. The tag is not a verified digest; production builds should use reviewed immutable references, scanning and provenance checks. Readiness and health endpoints are independent. Author environment lacks Docker; real container execution is not claimed."
+    },
+    {
+      "type": "p",
+      "text": "**Practice:** A host curl fails after docker build yet container is unchanged. **Answer:** Verify the running image, process bind, port mapping, logs and readiness before replacing. **Interview:** Why put dependency steps before source copy? **Answer:** Source edits should not invalidate dependency installation if earlier dependency inputs remain identical; real cache keys govern reuse."
+    },
+    {
+      "type": "h3",
+      "text": "Demo screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops03-lab.webp",
+      "alt": "Docker build cache and container reachability model",
+      "width": 1100,
+      "height": 1180,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Docker build cache and container reachability model. Captured from the supplied interactive training model; not production telemetry."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/devops-content/fixtures/devops-learner-lab.zip",
+      "label": "devops-learner-lab.zip"
+    },
+    {
+      "href": "/devops-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no real shell, host filesystem, container runtime, cluster, cloud credentials, or backend execution). Simulated outputs are educational models — not production telemetry or security certifications.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Docker build cache",
+      "href": "https://docs.docker.com/build/cache/"
+    },
+    {
+      "label": "Dockerfile overview",
+      "href": "https://docs.docker.com/build/concepts/dockerfile/"
+    }
+  ]
+};
 
 export default function DevOpsDocker() {
   const { data: moduleData, loading, error, reload } = useModuleContent("devops", "docker");
@@ -1012,6 +1121,7 @@ return (
             </button>
           </div>
         </div>
+        <DevOpsPhase7Supplement data={PHASE7_DEVOPS_MOD_03_DATA} />
       </div>
     </div>
   );

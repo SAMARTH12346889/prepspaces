@@ -35,6 +35,155 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { DevOpsPhase7Supplement } from "./DevOpsPhase7Widgets";
+
+const PHASE7_DEVOPS_MOD_01_DATA = {
+  "module": 1,
+  "kicker": "Phase 7 Supplement · Module 01",
+  "title": "Filesystem, process and service diagnosis with a safe terminal",
+  "liveDemo": {
+    "href": "/devops-content/demos/01-linux.html",
+    "label": "Live Simulation: 01-linux.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Virtual terminal with files, commands, diagnostics and restart decisions. This supplement extends the existing course; it does not replace its theory, quizzes or existing exercises."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops01-architecture.svg",
+      "alt": "Filesystem, process and service diagnosis with a safe terminal: original illustrative diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Linux terminal incident lab](/devops-content/demos/01-linux.html). Synthetic data only; no system, cluster or cloud resource changes."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Local DevOps engineering labs and instructions](/devops-content/fixtures/devops-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "From a symptom to the Linux subsystem"
+    },
+    {
+      "type": "p",
+      "text": "A Linux service depends on processes, files, permissions, storage, networking and its service manager. The kernel mediates resource access through system calls. A shell interprets commands in user space: its working directory affects relative paths, its environment affects programs, and pipelines connect one command's standard output to another command's standard input. Real shells support expansion, globbing, substitution, redirection and many other features. This practice shell intentionally implements a small allowlist in a browser-only virtual filesystem. It never executes a real shell or reaches a host, network, credential or PrepSpaces backend. It models permission bits as metadata rather than pretending to enforce Linux kernel permission semantics."
+    },
+    {
+      "type": "p",
+      "text": "Inspect the diagram. A request reaches a socket bound to an address and port; the service process needs readable configuration and writable data/log paths. A supervisor may restart a crashed process but cannot make a saturated disk or bad configuration recover by itself. Begin with least-invasive diagnostics. Use available evidence rather than indiscriminately restarting services."
+    },
+    {
+      "type": "h3",
+      "text": "Terminal walkthrough — type the commands"
+    },
+    {
+      "type": "p",
+      "text": "Start on the stopped-web-service fixture. Type:"
+    },
+    {
+      "type": "code",
+      "lang": "sh",
+      "code": "pwd\nls -l\ncat notes.txt\nmkdir practice\ncd practice\necho \"first finding\" > evidence.txt\necho \"second finding\" >> evidence.txt\ncat evidence.txt | wc -l\nchmod 600 evidence.txt\nstat evidence.txt"
+    },
+    {
+      "type": "p",
+      "text": "Expected: two lines; mode 0600 in the training file metadata. Redirection replaces or appends, a pipe passes text to the next supported command. Try reading /etc/web.conf, but writing to /etc is rejected by the training guardrail; writes are confined to /home/learner and /tmp. The input supports Up/Down command history, quick commands, clear and reset. No arbitrary shell syntax, sudo, package installation or network calls."
+    },
+    {
+      "type": "p",
+      "text": "Next inspect:"
+    },
+    {
+      "type": "code",
+      "lang": "sh",
+      "code": "ps\ndf\nss\nsystemctl status web\njournalctl -u web\nsystemctl restart web\nss"
+    },
+    {
+      "type": "p",
+      "text": "The fixture shows a stopped process and no modeled listener, then an active service and 127.0.0.1:8080 after the simulated restart. Change fixture to disk-full. The model shows 100% disk use and a write error. Restart fails; do not repeat it blindly. In a real incident, inspect filesystem use and inode exhaustion, identify ownership, follow approved cleanup/capacity procedures and verify writes. Changing permission bits without understanding ownership can cause harm; avoid blanket recursive chmod."
+    },
+    {
+      "type": "h3",
+      "text": "Local exercise and interview"
+    },
+    {
+      "type": "p",
+      "text": "Download the lab ZIP, run the Linux script in a disposable environment. It uses a temporary workspace, creates logs, counts error lines, changes mode only on its own file, and reads process/disk information. It never calls actual systemctl."
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Why can df show capacity yet a write fail? **Answer:** Inode exhaustion, quotas, read-only mount, permissions or filesystem errors may matter; inspect evidence.",
+        "Why can a service be running but unreachable? **Answer:** Incorrect bind/listen port, policy, routing, readiness or dependency failures.",
+        "Why inspect before restart? **Answer:** Preserve evidence and avoid amplifying a dependency or resource problem."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Demo screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops01-lab.webp",
+      "alt": "Linux terminal with virtual diagnostic command output",
+      "width": 1100,
+      "height": 1085,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Linux terminal with virtual diagnostic command output. Captured from the supplied interactive training model; not production telemetry."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops01-mobile.webp",
+      "alt": "Linux terminal with virtual diagnostic command output at mobile width",
+      "width": 390,
+      "height": 1740,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Linux terminal with virtual diagnostic command output at mobile width. Captured from the supplied interactive training model; not production telemetry."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops01-terminal-session.webp",
+      "alt": "Virtual terminal incident session showing evidence commands",
+      "width": 1100,
+      "height": 1196,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Virtual terminal incident session showing evidence commands. Captured from the supplied interactive training model; not production telemetry."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/devops-content/fixtures/devops-learner-lab.zip",
+      "label": "devops-learner-lab.zip"
+    },
+    {
+      "href": "/devops-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no real shell, host filesystem, container runtime, cluster, cloud credentials, or backend execution). Simulated outputs are educational models — not production telemetry or security certifications.",
+  "qa": [],
+  "references": [
+    {
+      "label": "GNU Bash manual",
+      "href": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "label": "Linux man-pages project",
+      "href": "https://www.kernel.org/doc/man-pages/"
+    }
+  ]
+};
 
 export default function DevOpsLinux() {
   const { data: moduleData, loading, error, reload } = useModuleContent("devops", "linux");
@@ -856,6 +1005,7 @@ return (
             </button>
           </div>
         </div>
+        <DevOpsPhase7Supplement data={PHASE7_DEVOPS_MOD_01_DATA} />
       </div>
     </div>
   );

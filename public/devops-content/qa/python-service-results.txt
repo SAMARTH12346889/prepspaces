@@ -1,0 +1,20 @@
+"GET /api/notes HTTP/1.1" 200 -
+"GET /api/notes HTTP/1.1" 503 -
+"GET /api/notes HTTP/1.1" 200 -
+"GET /api/notes HTTP/1.1" 503 -
+"GET /metrics HTTP/1.1" 200 -
+"GET /metrics HTTP/1.1" 200 -
+."GET /healthz HTTP/1.1" 200 -
+"GET /readyz HTTP/1.1" 200 -
+."GET /metrics HTTP/1.1" 200 -
+"GET /metrics HTTP/1.1" 200 -
+."GET /api/notes HTTP/1.1" 200 -
+."GET /healthz HTTP/1.1" 200 -
+"GET /readyz HTTP/1.1" 503 -
+"GET /api/notes HTTP/1.1" 503 -
+."GET /missing HTTP/1.1" 404 -
+.
+----------------------------------------------------------------------
+Ran 6 tests in 3.082s
+
+OK

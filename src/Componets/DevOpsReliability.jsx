@@ -76,6 +76,107 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { DevOpsPhase7Supplement } from "./DevOpsPhase7Widgets";
+
+const PHASE7_DEVOPS_MOD_09_DATA = {
+  "module": 9,
+  "kicker": "Phase 7 Supplement · Module 09",
+  "title": "Retry amplification and bounded capacity",
+  "liveDemo": {
+    "href": "/devops-content/demos/09-reliability.html",
+    "label": "Live Simulation: 09-reliability.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Apply bounded retry and admission decisions to a synthetic dependency outage. This supplement extends the existing course; it does not replace its theory, quizzes or existing exercises."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops09-architecture.svg",
+      "alt": "Retry amplification and bounded capacity: original illustrative diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Retry and load-shedding simulator](/devops-content/demos/09-reliability.html). Synthetic data only; no system, cluster or cloud resource changes."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Local DevOps engineering labs and instructions](/devops-content/fixtures/devops-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Cascading failures and why retries need budgets"
+    },
+    {
+      "type": "p",
+      "text": "When a downstream dependency slows, callers can accumulate waiting work, sockets, memory and queues. Timeouts bound how long a request waits, but a timed-out request may already have executed. Retrying non-idempotent operations can duplicate effects. Use idempotency keys and deduplication where appropriate, allocate per-hop timeouts from an end-to-end deadline, use bounded retry policies with backoff/jitter and respect server hints. Do not retry permanently invalid requests by default. Circuit breakers, bulkheads and admission control reduce failure amplification; backpressure prevents unbounded queues. Load shedding deliberately rejects excess work to preserve useful success for accepted work."
+    },
+    {
+      "type": "h3",
+      "text": "Worked deterministic retry model"
+    },
+    {
+      "type": "p",
+      "text": "Incoming 100; accept at most 100; dependency capacity 100 attempts per wave; 50% failure rate; at most two retries. Wave 0: 100 attempts, 50 successes, 50 remaining. Wave 1: 50 attempts, 25 succeed, 25 remain. Wave 2: 25 attempts, floor(12.5)=12 succeed, 13 remain. Total attempted 175, success 87, final failure 13. Amplification 1.75× incoming. Every retry wave has a fresh capacity allowance and excess attempt demand fails rather than queues. This fixed batch example is not a probability model, timing model or real load generator."
+    },
+    {
+      "type": "p",
+      "text": "Disable retries: 100 attempted, 50 successes, 50 failed. Set admission to 60: 40 shed, 60 attempted, 30 succeeded, 30 failed. This does not magically improve total user success in this artificial fixture; in a real overload, limiting concurrent requests can preserve latency, capacity and prevent collapse. Measure goodput and rejected demand, not only CPU."
+    },
+    {
+      "type": "h3",
+      "text": "Design a safe resilience drill"
+    },
+    {
+      "type": "p",
+      "text": "Choose a single hypothesis (\"bounded attempts prevent queue explosion during synthetic upstream failure\"). Use a disposable local environment with synthetic traffic. Establish baseline success, latency, attempts and queue age, enforce hard stop criteria, inject controlled failure, observe evidence and revert. Never run chaos experiments on production without organizational authorization and safeguards. The supplied service failure switch outputs deterministic errors; the browser model never sends load."
+    },
+    {
+      "type": "p",
+      "text": "**Interview:** Does the presence of a circuit breaker prove resilience? **Answer:** No. Configure threshold, recovery, fallback, timeouts, bulkhead capacity, and measure actual user-visible impact. **Practice:** Why can three services each retrying twice multiply backend traffic? **Answer:** Retries at successive layers can multiply attempts, not just add them; allocate coordinated retry budgets and do work at the appropriate layer."
+    },
+    {
+      "type": "h3",
+      "text": "Demo screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops09-lab.webp",
+      "alt": "Retry wave and load-shedding model",
+      "width": 1100,
+      "height": 1113,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Retry wave and load-shedding model. Captured from the supplied interactive training model; not production telemetry."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/devops-content/fixtures/devops-learner-lab.zip",
+      "label": "devops-learner-lab.zip"
+    },
+    {
+      "href": "/devops-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no real shell, host filesystem, container runtime, cluster, cloud credentials, or backend execution). Simulated outputs are educational models — not production telemetry or security certifications.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Google SRE: Addressing Cascading Failures",
+      "href": "https://sre.google/sre-book/addressing-cascading-failures/"
+    }
+  ]
+};
 
 export default function DevOpsReliability() {
   const { data: moduleData, loading, error, reload } = useModuleContent("devops", "reliability");
@@ -2390,6 +2491,7 @@ def execute_with_full_jitter(operation, max_retries=${maxRetries}, base_sec=${(b
             </button>
           </div>
         </div>
+        <DevOpsPhase7Supplement data={PHASE7_DEVOPS_MOD_09_DATA} />
       </div>
     </div>
   );

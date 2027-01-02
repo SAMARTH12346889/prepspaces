@@ -1,0 +1,27 @@
+"GET /api/notes HTTP/1.1" 200 -
+"GET /api/notes HTTP/1.1" 503 -
+"GET /api/notes HTTP/1.1" 200 -
+"GET /api/notes HTTP/1.1" 503 -
+"GET /metrics HTTP/1.1" 200 -
+"GET /metrics HTTP/1.1" 200 -
+."GET /healthz HTTP/1.1" 200 -
+"GET /readyz HTTP/1.1" 200 -
+."GET /metrics HTTP/1.1" 200 -
+"GET /metrics HTTP/1.1" 200 -
+."GET /api/notes HTTP/1.1" 200 -
+."GET /healthz HTTP/1.1" 200 -
+"GET /readyz HTTP/1.1" 503 -
+"GET /api/notes HTTP/1.1" 503 -
+."GET /missing HTTP/1.1" 404 -
+.
+----------------------------------------------------------------------
+Ran 6 tests in 3.070s
+
+OK
+PASS unit/integration tests
+PASS build artifact sha256: b1e8c0a484e9ef4b5d831031aea6dda92ac7caea1de951562fe9c5335759b5f2
+PASS synthetic fixture gate (not a security scan)
+"GET /readyz HTTP/1.1" 200 -
+"GET /api/notes HTTP/1.1" 200 -
+PASS same-artifact loopback readiness and smoke
+CANDIDATE READY — no production deployment; temporary artifact cleaned

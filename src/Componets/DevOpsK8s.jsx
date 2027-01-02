@@ -39,6 +39,137 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { DevOpsPhase7Supplement } from "./DevOpsPhase7Widgets";
+
+const PHASE7_DEVOPS_MOD_04_DATA = {
+  "module": 4,
+  "kicker": "Phase 7 Supplement · Module 04",
+  "title": "Desired state, health probes and controlled rollback",
+  "liveDemo": {
+    "href": "/devops-content/demos/04-k8s.html",
+    "label": "Live Simulation: 04-k8s.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Step through old/new replica sets and probe failures; practise rollback and replacement. This supplement extends the existing course; it does not replace its theory, quizzes or existing exercises."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops04-architecture.svg",
+      "alt": "Desired state, health probes and controlled rollback: original illustrative diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Kubernetes rollout visualizer](/devops-content/demos/04-k8s.html). Synthetic data only; no system, cluster or cloud resource changes."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Local DevOps engineering labs and instructions](/devops-content/fixtures/devops-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Kubernetes continuously reconciles desired state"
+    },
+    {
+      "type": "p",
+      "text": "A Deployment declares a desired replica count and pod template. The Deployment controller manages ReplicaSets; a ReplicaSet drives pod count. Scheduler places eligible pods on nodes, kubelet runs containers and reports status, and the API server persists control-plane state via etcd. A Service selects matching pods and abstracts endpoint changes. A ready pod can be eligible for Service traffic subject to endpoint and policy details; merely Running is not the same as Ready. Readiness failure generally removes a pod from ready endpoints, whereas liveness failure can cause container restart. A startup probe delays liveness/readiness probing until startup succeeds."
+    },
+    {
+      "type": "p",
+      "text": "Rolling updates use maxSurge and maxUnavailable to balance extra capacity, availability and progress. With desired 3, maxSurge=1 and maxUnavailable=0, the simplified model starts three old ready pods and introduces one pending candidate. It only removes an old pod once a candidate becomes ready. At most four modeled pods exist, with three ready endpoints throughout. Real scheduling, pod termination, minReadySeconds, endpoint propagation, quota, PDB and controller behavior complicate this; termination may temporarily increase observed pod count."
+    },
+    {
+      "type": "h3",
+      "text": "Visual rollout exercise"
+    },
+    {
+      "type": "p",
+      "text": "Start rollout with 3 desired replicas. Step once: old 3 ready, new 0, one warming. Disable candidate readiness and step. Expected: blocked by readiness; old 3 remain, pending 1. Re-enable readiness, step: old 2, new 1. Continue alternating warm and ready until old 0, new 3. The model never feeds traffic to pending candidates. Try rollback, which restores old state instantaneously as a deliberate simplification, not a real Kubernetes timing promise."
+    },
+    {
+      "type": "h3",
+      "text": "Practical optional local cluster"
+    },
+    {
+      "type": "p",
+      "text": "Use the supplied isolated kind configuration and Deployment/Service YAML. Build the local image and load it into the uniquely named local cluster. Apply to explicit kind-prepspaces-lab context and prepspaces-lab namespace only. Inspect rollout status, pods, describe/events and ready Service endpoints. Port-forward only to loopback. Inject an intentionally not-ready candidate in this dedicated cluster, observe timeout and old endpoints, undo and confirm recovery. Delete only the cluster created for the exercise. No remote cluster, cloud, public LoadBalancer or real production mutation. Docker/kind/kubectl were unavailable for author execution; the manifest is a runnable example for learners with the tools."
+    },
+    {
+      "type": "h3",
+      "text": "Interview checks"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "What does a readiness failure do? **Answer:** Typically excludes the pod from ready Service endpoints; not necessarily a restart.",
+        "Why may a rollout get stuck with maxUnavailable=0? **Answer:** New candidates cannot become ready or surge capacity cannot be scheduled; investigate resources, image, probes and logs.",
+        "How can a rollback still fail? **Answer:** Images, configuration or dependencies may no longer work; schema changes may not be reversible. Validate the old path and data safety."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Demo screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops04-lab.webp",
+      "alt": "Kubernetes rollout model with ready and warming replicas",
+      "width": 1100,
+      "height": 984,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Kubernetes rollout model with ready and warming replicas. Captured from the supplied interactive training model; not production telemetry."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops04-mobile.webp",
+      "alt": "Kubernetes rollout model with ready and warming replicas at mobile width",
+      "width": 390,
+      "height": 1584,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Kubernetes rollout model with ready and warming replicas at mobile width. Captured from the supplied interactive training model; not production telemetry."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops04-readiness-failure.webp",
+      "alt": "Kubernetes model blocked by readiness with old replicas available",
+      "width": 1100,
+      "height": 984,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Kubernetes model blocked by readiness with old replicas available. Captured from the supplied interactive training model; not production telemetry."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/devops-content/fixtures/devops-learner-lab.zip",
+      "label": "devops-learner-lab.zip"
+    },
+    {
+      "href": "/devops-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no real shell, host filesystem, container runtime, cluster, cloud credentials, or backend execution). Simulated outputs are educational models — not production telemetry or security certifications.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Kubernetes Deployments",
+      "href": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+    },
+    {
+      "label": "Kubernetes probes",
+      "href": "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+    }
+  ]
+};
 
 export default function DevOpsK8s() {
   const { data: moduleData, loading, error, reload } = useModuleContent("devops", "k8s");
@@ -960,6 +1091,7 @@ return (
             </button>
           </div>
         </div>
+        <DevOpsPhase7Supplement data={PHASE7_DEVOPS_MOD_04_DATA} />
       </div>
     </div>
   );

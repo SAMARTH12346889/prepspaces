@@ -1,0 +1,308 @@
+[
+  {
+    "filename": "devops01-architecture.svg",
+    "kind": "original educational diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 6108,
+    "alt": "Terminal through user-space process and socket; filesystem, permission and logs evidence; disk and permission failures are not fixed by restart.",
+    "source": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+  },
+  {
+    "filename": "devops02-architecture.svg",
+    "kind": "original educational diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4521,
+    "alt": "Git DAG initial C0 branches to C1 feature and C2 main, then merge C3 with two parents; pointers main C3 and feature C1.",
+    "source": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+  },
+  {
+    "filename": "devops03-architecture.svg",
+    "kind": "original educational diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5104,
+    "alt": "Three Docker layer stack base/dependency cached source rebuilt, image created then container and loopback-published port.",
+    "source": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+  },
+  {
+    "filename": "devops04-architecture.svg",
+    "kind": "original educational diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 7158,
+    "alt": "Four rolling update steps starting three old ready, then one pending, then two old and one new ready, finally three new ready; three ready endpoints at each step.",
+    "source": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+  },
+  {
+    "filename": "devops05-architecture.svg",
+    "kind": "original educational diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4587,
+    "alt": "Desired configuration and observed state lead to plan review and virtual apply; drift invalidates review and blocks stale apply.",
+    "source": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+  },
+  {
+    "filename": "devops06-architecture.svg",
+    "kind": "original educational diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5624,
+    "alt": "Eight-stage snake pipeline from checkout/test/build/scan to approval/deploy staging/smoke/promote candidate, downstream blocked on failure or missing approval.",
+    "source": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+  },
+  {
+    "filename": "devops07-architecture.svg",
+    "kind": "original educational diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 3683,
+    "alt": "Traffic router splits 9000 stable with 9 failures and 1000 candidate with 80 failures, 0.89 percent blended while 8 percent candidate exceeds threshold.",
+    "source": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+  },
+  {
+    "filename": "devops08-architecture.svg",
+    "kind": "original educational diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 3734,
+    "alt": "Error budget of 1000 with 600 consumed 400 remaining, long and short window 18x burn both exceed 14.4x paging threshold.",
+    "source": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+  },
+  {
+    "filename": "devops09-architecture.svg",
+    "kind": "original educational diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4226,
+    "alt": "Three retry waves 100,50,25; 175 total attempts, 87 successes, 13 failed and 1.75x amplification.",
+    "source": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+  },
+  {
+    "filename": "devops10-architecture.svg",
+    "kind": "original educational diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4981,
+    "alt": "Release artifact with evidence bundle and separate findings/SBOM/signature/provenance gates leading to allow/block candidate.",
+    "source": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+  },
+  {
+    "filename": "devops11-architecture.svg",
+    "kind": "original educational diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4695,
+    "alt": "Developer request passes scope validation, creates a virtual catalog record, real delivery/reconcile/observability roles shown separately.",
+    "source": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+  },
+  {
+    "filename": "devops12-architecture.svg",
+    "kind": "original educational diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5768,
+    "alt": "Four incident stages declare inspect mitigate verify, branching rollout rollback, dependency admission controls and approved disk recovery.",
+    "source": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+  },
+  {
+    "filename": "devops01-lab.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1085,
+    "bytes": 36854,
+    "alt": "Linux terminal with virtual diagnostic command output",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops01-mobile.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 390,
+    "height": 1740,
+    "bytes": 35968,
+    "alt": "Linux terminal with virtual diagnostic command output at mobile width",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops01-terminal-session.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1196,
+    "bytes": 39896,
+    "alt": "Virtual terminal incident session showing evidence commands",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops02-lab.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1230,
+    "bytes": 35550,
+    "alt": "Git repository model with commit and branch state",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops02-merge-conflict.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1287,
+    "bytes": 38956,
+    "alt": "Git model with unresolved merge conflict and two diverging histories",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops03-lab.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1180,
+    "bytes": 41534,
+    "alt": "Docker build cache and container reachability model",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops04-lab.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 984,
+    "bytes": 34542,
+    "alt": "Kubernetes rollout model with ready and warming replicas",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops04-mobile.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 390,
+    "height": 1584,
+    "bytes": 33282,
+    "alt": "Kubernetes rollout model with ready and warming replicas at mobile width",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops04-readiness-failure.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 984,
+    "bytes": 35070,
+    "alt": "Kubernetes model blocked by readiness with old replicas available",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops05-lab.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1205,
+    "bytes": 34736,
+    "alt": "Terraform plan review and drift workbench",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops06-lab.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1195,
+    "bytes": 39612,
+    "alt": "CI/CD pipeline paused for approval",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops06-mobile.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 390,
+    "height": 2167,
+    "bytes": 38018,
+    "alt": "CI/CD pipeline paused for approval at mobile width",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops06-pipeline-failed.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1195,
+    "bytes": 37926,
+    "alt": "Pipeline stopped at failing test gate; downstream stages waiting",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops06-pipeline-passed.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1195,
+    "bytes": 37204,
+    "alt": "Pipeline candidate ready after staging gates; production deploy count zero",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops07-lab.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1134,
+    "bytes": 34244,
+    "alt": "Canary cohort comparison and rollback decision",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops08-lab.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1244,
+    "bytes": 32954,
+    "alt": "SLO and multi-window burn-rate calculator",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops08-mobile.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 390,
+    "height": 1848,
+    "bytes": 31356,
+    "alt": "SLO and multi-window burn-rate calculator at mobile width",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops09-lab.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1113,
+    "bytes": 35210,
+    "alt": "Retry wave and load-shedding model",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops10-lab.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 992,
+    "bytes": 31172,
+    "alt": "Supply-chain evidence gate",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops11-lab.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1174,
+    "bytes": 37696,
+    "alt": "Platform service request and catalog validation",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops12-lab.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 1100,
+    "height": 1088,
+    "bytes": 36630,
+    "alt": "Incident command exercise with evidence and verification controls",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  },
+  {
+    "filename": "devops12-mobile.webp",
+    "kind": "captured browser simulation screenshot",
+    "width": 390,
+    "height": 1809,
+    "bytes": 35626,
+    "alt": "Incident command exercise with evidence and verification controls at mobile width",
+    "source": "Actual standalone Phase 7 browser demo captured in local Chromium. Simulated data, not a live vendor console or staging screenshot."
+  }
+]

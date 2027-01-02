@@ -55,6 +55,142 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { DevOpsPhase7Supplement } from "./DevOpsPhase7Widgets";
+
+const PHASE7_DEVOPS_MOD_06_DATA = {
+  "module": 6,
+  "kicker": "Phase 7 Supplement · Module 06",
+  "title": "Animated promotion pipeline with stop gates",
+  "liveDemo": {
+    "href": "/devops-content/demos/06-cicd.html",
+    "label": "Live Simulation: 06-cicd.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Run or step a commit-to-staging pipeline, inject test/scan/smoke failures and inspect promotion gates. This supplement extends the existing course; it does not replace its theory, quizzes or existing exercises."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops06-architecture.svg",
+      "alt": "Animated promotion pipeline with stop gates: original illustrative diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open CI/CD pipeline animation](/devops-content/demos/06-cicd.html). Synthetic data only; no system, cluster or cloud resource changes."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Local DevOps engineering labs and instructions](/devops-content/fixtures/devops-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Continuous integration and delivery are evidence gates"
+    },
+    {
+      "type": "p",
+      "text": "CI integrates and validates changes frequently. Continuous delivery keeps an artifact ready to release with an appropriate release decision; continuous deployment automatically releases passing changes under its policy. A useful pipeline separates code checkout, deterministic tests, artifact build, vulnerability/license policy, approval, staging deployment, smoke verification and release candidate promotion. A failing prerequisite stops dependent jobs. Parallel jobs can save time but need explicit dependencies. A pipeline must track commit and artifact identity so the item tested is the item promoted; rebuilding from a mutable tag or a changed dependency can produce a different artifact. Secrets belong in tightly scoped secret management, not in logs or source."
+    },
+    {
+      "type": "h3",
+      "text": "Animated pipeline walkthrough"
+    },
+    {
+      "type": "p",
+      "text": "The browser animation uses eight discrete gates from Checkout to Promote candidate. Start with no approval. Press Run animation. Each passed stage turns green; the current stage is outlined. It pauses at approval and stops with downstream waiting. Approve staging, then resume; successful smoke verification sets CANDIDATE READY while production deployments stays zero. Pause and step are supported, and animation respects reduced-motion preferences. The artifact label is a synthetic demo identity, not a cryptographic digest claim."
+    },
+    {
+      "type": "p",
+      "text": "Reset and inject Test failure, then run. Checkout passes, Test fails, Build and later stages remain waiting. Try Scan or Smoke test failure; downstream promotion is blocked. A deployment on staging does not itself certify safe production release. In a real CI runner verify artifact digest, test results, policy and release approval; keep secrets out of artifact metadata and never use production tokens in a course lab."
+    },
+    {
+      "type": "h3",
+      "text": "Real local CI lab"
+    },
+    {
+      "type": "p",
+      "text": "Use the supplied Python service and ci/run_pipeline.py. It runs actual unit/integration tests, packages the tested source into a temporary file, computes a SHA-256 digest, checks a deliberately narrow synthetic secret-marker fixture gate, verifies digest and runs a loopback readiness/HTTP smoke test from the artifact. This is a real local execution with no registry or remote deployment. It is not a substitute for SAST, SCA, SBOM, signature/provenance verification or actual staged HTTPS acceptance."
+    },
+    {
+      "type": "h3",
+      "text": "Practice and answers"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Test passes but smoke fails after deploy. **Answer:** Stop promotion, preserve logs and artifact identity, investigate environment/configuration/dependency differences; roll back staging changes if authorized.",
+        "Why avoid rebuilding a candidate during promotion? **Answer:** It could differ from the tested artifact; promote the immutable verified content.",
+        "Why explicit approval? **Answer:** Separate automated readiness from risk/ownership decision; production changes need actual policy and authorization."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Demo screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops06-lab.webp",
+      "alt": "CI/CD pipeline paused for approval",
+      "width": 1100,
+      "height": 1195,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "CI/CD pipeline paused for approval. Captured from the supplied interactive training model; not production telemetry."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops06-mobile.webp",
+      "alt": "CI/CD pipeline paused for approval at mobile width",
+      "width": 390,
+      "height": 2167,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "CI/CD pipeline paused for approval at mobile width. Captured from the supplied interactive training model; not production telemetry."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops06-pipeline-failed.webp",
+      "alt": "Pipeline stopped at failing test gate; downstream stages waiting",
+      "width": 1100,
+      "height": 1195,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Pipeline stopped at failing test gate; downstream stages waiting. Captured from the supplied interactive training model; not production telemetry."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops06-pipeline-passed.webp",
+      "alt": "Pipeline candidate ready after staging gates; production deploy count zero",
+      "width": 1100,
+      "height": 1195,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Pipeline candidate ready after staging gates; production deploy count zero. Captured from the supplied interactive training model; not production telemetry."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/devops-content/fixtures/devops-learner-lab.zip",
+      "label": "devops-learner-lab.zip"
+    },
+    {
+      "href": "/devops-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no real shell, host filesystem, container runtime, cluster, cloud credentials, or backend execution). Simulated outputs are educational models — not production telemetry or security certifications.",
+  "qa": [],
+  "references": [
+    {
+      "label": "GitHub Actions workflow syntax",
+      "href": "https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions"
+    }
+  ]
+};
 
 export default function DevOpsCICD() {
   const { data: moduleData, loading, error, reload } = useModuleContent("devops", "cicd");
@@ -1991,6 +2127,7 @@ return (
             </button>
           </div>
         </div>
+        <DevOpsPhase7Supplement data={PHASE7_DEVOPS_MOD_06_DATA} />
       </div>
     </div>
   );

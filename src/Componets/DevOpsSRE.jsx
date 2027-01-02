@@ -67,6 +67,120 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { DevOpsPhase7Supplement } from "./DevOpsPhase7Widgets";
+
+const PHASE7_DEVOPS_MOD_08_DATA = {
+  "module": 8,
+  "kicker": "Phase 7 Supplement · Module 08",
+  "title": "Monitor a service with request-based SLOs and burn rate",
+  "liveDemo": {
+    "href": "/devops-content/demos/08-sre.html",
+    "label": "Live Simulation: 08-sre.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Calculate SLI, remaining error budget and multi-window burn from request counts. This supplement extends the existing course; it does not replace its theory, quizzes or existing exercises."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops08-architecture.svg",
+      "alt": "Monitor a service with request-based SLOs and burn rate: original illustrative diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open SLO and alert calculator](/devops-content/demos/08-sre.html). Synthetic data only; no system, cluster or cloud resource changes."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Local DevOps engineering labs and instructions](/devops-content/fixtures/devops-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Observability answers questions; SLOs define acceptable outcomes"
+    },
+    {
+      "type": "p",
+      "text": "Metrics provide aggregate numeric trends, logs record discrete events, and traces follow request paths across components. A service level indicator (SLI) measures a precise user-facing success property. A service level objective (SLO) defines a target for a window. A service level agreement (SLA) is a contractual agreement and is distinct from engineering objectives. For a request-based success SLI, good requests/eligible requests. Define what is eligible: health checks, client errors, retries and maintenance exclusions need explicit policy. Percentages with zero denominator are undefined, and aggregation can hide critical operations."
+    },
+    {
+      "type": "p",
+      "text": "A 99.9% SLO permits 0.1% bad eligible requests. On one million eligible requests the modeled budget is 1,000 bad requests. With 600 failures, 400 remaining and achieved SLI 99.94%. Burn rate divides observed error rate by allowed error fraction. In a 1h sample of 100,000 with 1,800 bad, rate=1.8%, burn=18×. In 5 min with 10,000 and 180 bad, same 18×. An illustrative fast-burn paging gate requires both 1h and 5min burn ≥14.4× for a 30-day objective. A longer window confirms sustained impact while short window helps determine if it is ongoing; choose actual alerts based on SLO and response strategy."
+    },
+    {
+      "type": "h3",
+      "text": "Exercise"
+    },
+    {
+      "type": "p",
+      "text": "Use the default counters and confirm 1000 allowed, 400 remaining, 18×/18×, PAGE. Lower short window failures to 10: 0.1%=1×, the conjunctive fast-burn gate becomes NO PAGE. Long burn still high; this does not imply every alert should be silenced. The inputs are independent teaching samples, not an actual aggregated time series. Invalid bad>total counters are rejected."
+    },
+    {
+      "type": "h3",
+      "text": "Real local monitoring lab"
+    },
+    {
+      "type": "p",
+      "text": "Start the downloaded Python app and query /healthz, /readyz, /api/notes and /metrics on loopback. Run a fixture version returning synthetic 503 every second eligible request. Read counter increments over a window; subtract earlier counters from later values when no restart/reset occurred. Real Prometheus rate functions handle counter resets differently; use nonzero denominators, correct labels and scrape windows. The supplied alert YAML is illustrative, not a deployed monitoring stack."
+    },
+    {
+      "type": "p",
+      "text": "**Interview:** Why is averaging per-instance success percentages wrong for unequally loaded instances? **Answer:** Weight by eligible requests or sum good/total counters across scope; low-volume instances should not count equally with high-volume ones."
+    },
+    {
+      "type": "h3",
+      "text": "Demo screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops08-lab.webp",
+      "alt": "SLO and multi-window burn-rate calculator",
+      "width": 1100,
+      "height": 1244,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "SLO and multi-window burn-rate calculator. Captured from the supplied interactive training model; not production telemetry."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops08-mobile.webp",
+      "alt": "SLO and multi-window burn-rate calculator at mobile width",
+      "width": 390,
+      "height": 1848,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "SLO and multi-window burn-rate calculator at mobile width. Captured from the supplied interactive training model; not production telemetry."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/devops-content/fixtures/devops-learner-lab.zip",
+      "label": "devops-learner-lab.zip"
+    },
+    {
+      "href": "/devops-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no real shell, host filesystem, container runtime, cluster, cloud credentials, or backend execution). Simulated outputs are educational models — not production telemetry or security certifications.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Google SRE Workbook: Alerting on SLOs",
+      "href": "https://sre.google/workbook/alerting-on-slos/"
+    },
+    {
+      "label": "Prometheus metric types",
+      "href": "https://prometheus.io/docs/concepts/metric_types/"
+    }
+  ]
+};
 
 export default function DevOpsSRE() {
   const { data: moduleData, loading, error, reload } = useModuleContent("devops", "sre");
@@ -1474,6 +1588,7 @@ return (
             </button>
           </div>
         </div>
+        <DevOpsPhase7Supplement data={PHASE7_DEVOPS_MOD_08_DATA} />
       </div>
     </div>
   );

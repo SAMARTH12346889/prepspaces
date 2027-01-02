@@ -40,6 +40,111 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { DevOpsPhase7Supplement } from "./DevOpsPhase7Widgets";
+
+const PHASE7_DEVOPS_MOD_05_DATA = {
+  "module": 5,
+  "kicker": "Phase 7 Supplement · Module 05",
+  "title": "Review a deterministic plan and detect stale state",
+  "liveDemo": {
+    "href": "/devops-content/demos/05-iac.html",
+    "label": "Live Simulation: 05-iac.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Review create/update/delete/replace actions, reject stale plans, apply only virtual changes. This supplement extends the existing course; it does not replace its theory, quizzes or existing exercises."
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops05-architecture.svg",
+      "alt": "Review a deterministic plan and detect stale state: original illustrative diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching visual; not vendor artwork, measured production data or an actual console."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Terraform plan and drift model](/devops-content/demos/05-iac.html). Synthetic data only; no system, cluster or cloud resource changes."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Local DevOps engineering labs and instructions](/devops-content/fixtures/devops-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Terraform compares configuration, state and observed infrastructure"
+    },
+    {
+      "type": "p",
+      "text": "Infrastructure as code expresses desired resources declaratively. Terraform uses configuration, tracked state, provider schemas and observed resource information to calculate a proposed plan. The state maps resource addresses to managed objects and can contain sensitive values. A plan is a proposal, not proof of successful apply; replacement/destroy may have unexpected blast radius. Review dependencies and lifecycle constraints with explicit environment targeting. State access, locking and allowed operations need governance."
+    },
+    {
+      "type": "p",
+      "text": "Drift means managed infrastructure changed outside the expected configuration/state workflow. Refresh and review changes; do not blindly accept or overwrite drift. Concurrent writes can invalidate assumptions. Use review and appropriate state locking; do not manually edit state as a routine recovery tool. A saved plan is tied to its context; verify target workspace and current state before applying using the real tooling's semantics. The browser lab uses two in-memory snapshots and an exact review token; this is an explanatory model, not Terraform's internal state parser."
+    },
+    {
+      "type": "h3",
+      "text": "Plan and drift walkthrough"
+    },
+    {
+      "type": "p",
+      "text": "The fixture begins with API and worker in training location A, size small. Desired API size large: update. Review plan. Inject observed drift, then attempt apply: the model refuses because the review token no longer matches current and desired. Change API location to B: replace under the toy resource's immutable region rule. Uncheck keep worker: delete. Add cache: create. Review again and apply only the virtual changes; plan becomes no-op. Note that actual provider schema decides if an attribute is updateable or replacement-causing; there is no universal region rule."
+    },
+    {
+      "type": "h3",
+      "text": "Local Terraform exercise (optional)"
+    },
+    {
+      "type": "p",
+      "text": "The supplied main.tf uses only built-in terraform_data, local state and no cloud provider. Copy into a disposable directory, run init and validate, inspect plan, apply a saved course-only plan. Change replicas from two to three and inspect update; set training location to B and inspect replacement trigger. Destroy only the local training object you created, never real infrastructure. Terraform is not installed in author environment, so execution is pending learner/operator QA."
+    },
+    {
+      "type": "p",
+      "text": "**Interview exercise:** Why can an apply fail even after a plan looks good? **Answer:** Permissions, quota, provider API errors, dependencies, concurrent changes, unavailable resources, and timing can differ at apply. Review, lock, monitor and design rollback/recovery as appropriate. **Practice:** A plan unexpectedly deletes worker and replaces API. **Answer:** Stop, investigate desired configuration and state/environment, review dependencies/data impact and get authorized approval before any real apply."
+    },
+    {
+      "type": "h3",
+      "text": "Demo screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/devops-content/assets/devops05-lab.webp",
+      "alt": "Terraform plan review and drift workbench",
+      "width": 1100,
+      "height": 1205,
+      "badge": "Actual Standalone Lab Capture (Not Production Telemetry)",
+      "caption": "Terraform plan review and drift workbench. Captured from the supplied interactive training model; not production telemetry."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/devops-content/fixtures/devops-learner-lab.zip",
+      "label": "devops-learner-lab.zip"
+    },
+    {
+      "href": "/devops-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/devops-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no real shell, host filesystem, container runtime, cluster, cloud credentials, or backend execution). Simulated outputs are educational models — not production telemetry or security certifications.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Terraform data resource",
+      "href": "https://developer.hashicorp.com/terraform/language/resources/terraform-data"
+    },
+    {
+      "label": "Terraform plan command",
+      "href": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+    }
+  ]
+};
 
 export default function DevOpsIaC() {
   const { data: moduleData, loading, error, reload } = useModuleContent("devops", "iac");
@@ -877,6 +982,7 @@ return (
             </button>
           </div>
         </div>
+        <DevOpsPhase7Supplement data={PHASE7_DEVOPS_MOD_05_DATA} />
       </div>
     </div>
   );

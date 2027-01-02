@@ -1,0 +1,41 @@
+PASS terminal starts virtual learner
+PASS normalize traversal inside virtual root
+PASS terminal writes and persisted read
+PASS grep and wc pipeline
+PASS virtual readonly etc
+PASS invalid and injection syntax blocked
+PASS chmod model and stat
+PASS restart stopped service
+PASS disk and permission restart not a fix
+PASS terminal clear does not mutate files
+PASS Git commit snapshots staging not later edits
+PASS Git nothing staged
+PASS Git fast forward
+PASS Git conflict and two parents
+PASS Git dirty switch blocked
+PASS Docker source change uses two cached
+PASS Docker dependency invalidates following
+PASS Docker port and listener
+PASS K8s rollout availability and surge
+PASS K8s failed readiness blocks progress
+PASS K8s rollback fixture
+PASS Terraform plan create/delete/replace
+PASS Terraform update and stale review
+PASS CI tests block all downstream
+PASS CI approval required
+PASS CI all gates pass
+PASS canary cohort vs blended
+PASS zero candidate no sample
+PASS SLO allowance and 18x burn
+PASS SLO both windows threshold
+PASS SLO invalid counter
+PASS retry amplification and conservation
+PASS retry cap and admission
+PASS supply-chain missing evidence denied
+PASS critical cannot be waived by toy high exception
+PASS high exception and valid policy
+PASS platform valid request
+PASS platform production and public admin rejected
+PASS incident evidence required
+PASS incident correct action then verify
+40 engine tests PASS
