@@ -47,6 +47,10 @@ import {
   ListChecks,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { NetPhase2Supplement } from "./NetworkPhase2Widgets";
+
+const PHASE2_MOD_06_DATA = {"kicker":"Module 06 • Verified Evidence","title":"Address planning and next-hop state are different","blocks":[{"type":"p","text":"The documentation prefix 2001:db8:1200::/48 leaves sixteen bits for /64 subnet IDs. Assign 2001:db8:1200:10::/64 to users, :20::/64 to services and :30::/64 to management. Those are three distinct subnet prefixes under the /48; a /48 contains 2^16 = **65,536** /64 subnets. Conventional SLAAC on normal Ethernet networks uses /64; /127 and /128 have other routing and point-to-point uses. Avoid describing /64 as a universal requirement for every IPv6 link."},{"type":"p","text":"Hosts may form link-local addresses and discover routers using IPv6 Neighbor Discovery, including Router Solicitation and Router Advertisement. Router Advertisements can communicate on-link prefixes and default-router information. An address alone does not guarantee a default route. DNS resolver information may be provided through router advertisements or DHCPv6 depending on configuration. Duplicate Address Detection can affect whether an address is usable."},{"type":"h3","text":"Failure case: small requests succeed, larger transfers stall"},{"type":"p","text":"Assume an IPv6 link below the path MTU refuses a 1,500-byte packet and sends ICMPv6 Packet Too Big with new path MTU 1,280. Unlike IPv4 routers under some configurations, IPv6 routers do not fragment packets in transit. The source must adapt packet size; source fragmentation is possible but generally avoidable for suitable transport protocols. Blocking essential ICMPv6 indiscriminately can produce black holes."},{"type":"p","text":"On an authorized host use `ip -6 addr show`, `ip -6 route show` and `ip -6 neigh show`. Look for the expected prefix, default route and neighbor reachability state; do not assume an address means working DNS or a route to every destination. Do not change firewall rules in production; document what evidence is missing and request an approved lab environment."}],"visuals":[{"src":"/networks-content/assets/net06-ipv6.svg","alt":"Three distinct /64 networks are carved from /48; remaining 16-bit subnet field supports 65536 subnet IDs.","width":1200,"height":600,"badge":"Original teaching diagram (illustrative model)","caption":"A /48 contains 65,536 /64 subnets — Original vector teaching diagram; declared illustrative models or decoded synthetic capture, not a hardware measurement or external screenshot."}],"downloads":[],"qa":[{"label":"Practice","question":"Expand 2001:db8:1200::1.","answer":"2001:0db8:1200:0000:0000:0000:0000:0001. Only one double-colon omission is allowed."},{"label":"Interview","question":"Why does successful IPv4 access not prove IPv6 works?","answer":"Separate addresses, routes, neighbor mechanisms, device policies and path MTUs can fail independently. Dual-stack clients may fall back, masking a broken IPv6 path."}],"references":[{"label":"RFC 8200","href":"https://www.rfc-editor.org/rfc/rfc8200"},{"label":"RFC 4861","href":"https://www.rfc-editor.org/rfc/rfc4861"},{"label":"RFC 4862","href":"https://www.rfc-editor.org/rfc/rfc4862"},{"label":"RFC 6164","href":"https://www.rfc-editor.org/rfc/rfc6164"}]};
+
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -1284,6 +1288,7 @@ return (
                 </div>
               </section>
             </main>
+            <NetPhase2Supplement data={PHASE2_MOD_06_DATA} />
           </div>
         )}
 

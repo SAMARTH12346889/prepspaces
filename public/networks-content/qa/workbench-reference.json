@@ -1,0 +1,145 @@
+{
+  "delay": {
+    "tx_ms": 0.24,
+    "prop_ms": 0.5,
+    "queue_ms": 0.8,
+    "processing_ms": 0.2,
+    "one_way_ms": 1.74
+  },
+  "bdp_bytes": 500000.0,
+  "vlsm": [
+    {
+      "name": "Engineering",
+      "requested": 100,
+      "cidr": "10.20.0.0/25",
+      "first": "10.20.0.1",
+      "last": "10.20.0.126",
+      "broadcast": "10.20.0.127",
+      "usable": 126,
+      "allocated": 128
+    },
+    {
+      "name": "Operations",
+      "requested": 50,
+      "cidr": "10.20.0.128/26",
+      "first": "10.20.0.129",
+      "last": "10.20.0.190",
+      "broadcast": "10.20.0.191",
+      "usable": 62,
+      "allocated": 64
+    },
+    {
+      "name": "Support",
+      "requested": 25,
+      "cidr": "10.20.0.192/27",
+      "first": "10.20.0.193",
+      "last": "10.20.0.222",
+      "broadcast": "10.20.0.223",
+      "usable": 30,
+      "allocated": 32
+    },
+    {
+      "name": "Management",
+      "requested": 12,
+      "cidr": "10.20.0.224/28",
+      "first": "10.20.0.225",
+      "last": "10.20.0.238",
+      "broadcast": "10.20.0.239",
+      "usable": 14,
+      "allocated": 16
+    },
+    {
+      "name": "Transit LAN",
+      "requested": 2,
+      "cidr": "10.20.0.240/30",
+      "first": "10.20.0.241",
+      "last": "10.20.0.242",
+      "broadcast": "10.20.0.243",
+      "usable": 2,
+      "allocated": 4
+    }
+  ],
+  "lpm": [
+    {
+      "prefix": "10.20.18.0/24",
+      "next_hop": "specific"
+    }
+  ],
+  "before": {
+    "cost": 5,
+    "path": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "after": {
+    "cost": 7,
+    "path": [
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  "queue": {
+    "steps": [
+      {
+        "tick": 0,
+        "arrivals": 2,
+        "accepted": 2,
+        "dropped": 0,
+        "sent": 2,
+        "queued": 0
+      },
+      {
+        "tick": 1,
+        "arrivals": 5,
+        "accepted": 4,
+        "dropped": 1,
+        "sent": 2,
+        "queued": 2
+      },
+      {
+        "tick": 2,
+        "arrivals": 1,
+        "accepted": 1,
+        "dropped": 0,
+        "sent": 2,
+        "queued": 1
+      },
+      {
+        "tick": 3,
+        "arrivals": 0,
+        "accepted": 0,
+        "dropped": 0,
+        "sent": 1,
+        "queued": 0
+      },
+      {
+        "tick": 4,
+        "arrivals": 0,
+        "accepted": 0,
+        "dropped": 0,
+        "sent": 0,
+        "queued": 0
+      }
+    ],
+    "sent": 7,
+    "drop": 1,
+    "remaining": 0
+  },
+  "detection": {
+    "precision": 0.8,
+    "recall": 0.9,
+    "false_positive_rate": 0.009375
+  },
+  "diff": {
+    "add": [
+      "web->api:8443"
+    ],
+    "remove": [
+      "web->db:5432"
+    ]
+  }
+}

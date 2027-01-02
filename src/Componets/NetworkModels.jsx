@@ -37,6 +37,10 @@ import {
   Lock,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { NetPhase2Supplement } from "./NetworkPhase2Widgets";
+
+const PHASE2_MOD_02_DATA = {"kicker":"Module 02 • Verified Evidence","title":"A packet capture is evidence, not omniscience","blocks":[{"type":"p","text":"OSI is a conceptual seven-layer decomposition. Real Internet implementations frequently combine presentation/session functions into application protocols and libraries. The distinction remains useful: identify what each layer guarantees and which fields an observer can inspect. Link addresses identify a particular link's endpoints; IP addresses and transport endpoints describe routing and conversations. MAC addresses are typically rewritten across routed links. IP source/destination stay unchanged under ordinary forwarding, except mechanisms such as translation, proxies or tunneling. An IPv4 router decrements TTL and updates the IPv4 header checksum."},{"type":"p","text":"The supplied fictional capture is an Ethernet/IPv4 teaching file. Client 192.0.2.10 contacts service 198.51.100.20 through next hop 192.0.2.1. The client's Ethernet destination for service traffic is the gateway's MAC address, while the IP destination remains 198.51.100.20. Packet 8 carries TCP source port 50000, destination port 80 and 62 bytes of cleartext HTTP request. The captured TCP ACK value describes received bytes, not whether a human or application has read them."},{"type":"h3","text":"Read the nested headers"},{"type":"p","text":"Open `captures/perimeter-eth0-mirror.pcap` in Wireshark (offline). Select frame 8. Expand Ethernet II → IPv4 → TCP → HTTP if HTTP decoding is enabled. Inspect source and destination at each layer. Apply display filter `frame.number == 8`; compare the encoded payload with the validated worksheet image. Use `tcp.port == 80` to show this conversation. For command-line validation without Wireshark run `python3 lab/inspect_capture.py`."},{"type":"p","text":"If TLS is in use, a passive observation normally cannot read encrypted HTTP paths, headers or request bodies. It can still inspect visible link/IP/transport headers and some protocol metadata; details depend on TLS version, extension use, capture point and keys. The offline teaching packet uses cleartext HTTP intentionally, never real user credentials."}],"visuals":[{"src":"/networks-content/assets/net02-encapsulation.svg","alt":"Client frame to gateway MAC, router removes Ethernet header and next-link framing is added; IP destination stays 198.51.100.20.","width":1200,"height":600,"badge":"Original teaching diagram (illustrative model)","caption":"Encapsulation across two routed links — Original vector teaching diagram; declared illustrative models or decoded synthetic capture, not a hardware measurement or external screenshot."},{"src":"/networks-content/assets/packet-evidence.svg","alt":"Frames 5–10 show handshake and HTTP cleartext. Frame 8 has source 192.0.2.10 to 198.51.100.20, TCP 50000 to 80, absolute seq1001 ack7001 and 62 payload bytes.","width":1200,"height":600,"badge":"Original teaching diagram (illustrative model)","caption":"Decoded packet worksheet: frame 8 — Original vector teaching diagram; declared illustrative models or decoded synthetic capture, not a hardware measurement or external screenshot."}],"downloads":[{"href":"/networks-content/captures/network-learner-lab.zip","label":"network-learner-lab.zip"},{"href":"/networks-content/captures/perimeter-eth0-mirror.pcap","label":"perimeter-eth0-mirror.pcap"},{"href":"/networks-content/lab/inspect_capture.py","label":"inspect_capture.py"},{"href":"/networks-content/qa/pcap-reference.json","label":"pcap-reference.json"}],"downloadNote":"Synthetic teaching capture (SHA-256: 6b2c4df784393f062dd788d5e7d57bb8d2bcf3852f098c5560d618e0155ea366). Unzip network-learner-lab.zip and run Python scripts from its extracted root.","qa":[{"label":"Practice","question":"A remote server has IP 198.51.100.20. Why does the frame carry a gateway MAC?","answer":"The server is outside the local prefix; Ethernet only delivers the packet to the selected link-local next hop."},{"label":"Interview","question":"How do you isolate an application timeout by layer?","answer":"Check local link and IP configuration, route/neighbor, transport establishment, then name resolution and application/TLS evidence as appropriate. A successful lower-layer check is necessary evidence, not proof of end-to-end service availability."}],"references":[{"label":"Wireshark manual","href":"https://www.wireshark.org/docs/man-pages/wireshark"},{"label":"RFC 9293","href":"https://www.rfc-editor.org/rfc/rfc9293"}]};
+
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -78,7 +82,7 @@ export default function NetworkModels() {
   const samplePackets = [
     {
       id: 1,
-      name: "Packet #1: HTTPS GET over TLS 1.3 (TCP Port 443)",
+      name: "Packet #1: TLS application data over TCP port 443 (encrypted; illustrative model)",
       summary: "192.168.1.142:54210 → 104.21.58.192:443 [PSH, ACK] Seq=1 Ack=1 Len=517",
       eth: {
         srcMac: "52:54:00:12:34:56 (Client Laptop NIC)",
@@ -684,6 +688,7 @@ return (
                 </div>
               </div>
             </section>
+            <NetPhase2Supplement data={PHASE2_MOD_02_DATA} />
           </div>
         )}
 
@@ -725,7 +730,7 @@ return (
             {/* Active Packet Summary Banner */}
             <div className="p-3.5 rounded-xl bg-[#111111] text-emerald-400 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="text-neutral-400">Captured Trace:</span>{" "}
+                <span className="text-neutral-400">Illustrative Packet Model:</span>{" "}
                 <strong className="text-white">{samplePackets[selectedPacketIdx].name}</strong>
               </div>
               <div className="text-[11px] text-neutral-400">{samplePackets[selectedPacketIdx].summary}</div>

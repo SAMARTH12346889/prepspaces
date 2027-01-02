@@ -59,6 +59,10 @@ import {
   Volume2,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { NetPhase2Supplement } from "./NetworkPhase2Widgets";
+
+const PHASE2_MOD_10_DATA = {"kicker":"Module 10 • Verified Evidence","title":"What QUIC actually removes","blocks":[{"type":"p","text":"UDP delivers individual datagrams to a receiving socket when delivery succeeds. Unlike TCP it does not guarantee ordering or reliable delivery; applications still need suitable rate control, timeout and integrity/security handling. The UDP checksum is optional in standard IPv4 UDP (zero checksum field indicates no checksum). For IPv6 UDP it is normally required, with narrowly specified exceptions. QUIC uses UDP as a substrate but implements reliable streams, loss recovery, congestion control and integrated cryptographic handshake."},{"type":"p","text":"Consider two independent HTTP responses A and B. With HTTP/2 over one TCP connection, a missing earlier TCP byte can hold delivery of later bytes to the application even if they contain B's frames. QUIC assigns stream offsets independently; losing data from stream A need not block delivery of already received data for stream B. However, ordering still matters *within* each ordered stream. Shared connection congestion control and flow-control limits, packets containing data from multiple streams, stream dependencies and implementation behavior can still cause delays. HTTP/3 does not promise zero latency or zero blocking."},{"type":"p","text":"0-RTT early data is available in appropriate resumed sessions, not every first connection. A request sent as early data may be replayed. Only use application operations explicitly safe under replay constraints and server policy; do not equate “GET” with guaranteed side-effect-free behavior in a poorly designed application."},{"type":"h3","text":"Application boundaries"},{"type":"p","text":"Run `python3 lab/loopback_http.py`. The same script sends two TCP newline-delimited records and receives them in bounded-size chunks, then sends two separate local UDP datagrams. Typical output is TCP chunks [3, 3, 3, 2] and complete records ['alpha','beta']; datagrams ['alpha','beta']. TCP chunk sizes can vary; the preservation of reconstructed records is the invariant. The UDP run is a real loopback demonstration, not a demonstration of public-network loss or QUIC."}],"visuals":[{"src":"/networks-content/assets/net10-quic.svg","alt":"TCP A and B bytes share one sequence space; missing A delays subsequent delivery. QUIC independent B data can advance despite missing data on stream A.","width":1200,"height":600,"badge":"Original teaching diagram (illustrative model)","caption":"TCP connection-wide vs QUIC stream-local ordering — Original vector teaching diagram; declared illustrative models or decoded synthetic capture, not a hardware measurement or external screenshot."},{"src":"/networks-content/assets/terminal-loopback.svg","alt":"Actual localhost output shows reconstructing TCP records, distinct UDP datagrams.","width":1200,"height":330,"badge":"Verified local output transcript (not UI screenshot)","caption":"Real localhost TCP and UDP run — Rendered compact transcript or selected output from actual local execution of supplied models/decoder/loopback; see qa outputs; not a UI screenshot."}],"downloads":[{"href":"/networks-content/captures/network-learner-lab.zip","label":"network-learner-lab.zip"},{"href":"/networks-content/lab/loopback_http.py","label":"loopback_http.py"}],"downloadNote":"Unzip network-learner-lab.zip and run Python 3 standard-library commands from its extracted root.","qa":[{"label":"Practice","question":"A video application can tolerate dropping a stale frame but not a late frame. Does that automatically mean raw UDP is right?","answer":"No. Compare security, congestion control, jitter, loss handling and delivery deadlines. A managed real-time protocol may be better than raw UDP."},{"label":"Interview","question":"Why does QUIC improve multiplexing relative to HTTP/2 over TCP?","answer":"Independent stream offsets reduce connection-wide transport head-of-line blocking; shared bandwidth and other dependencies still matter."}],"references":[{"label":"RFC 768","href":"https://www.rfc-editor.org/rfc/rfc768"},{"label":"RFC 9000","href":"https://www.rfc-editor.org/rfc/rfc9000"},{"label":"RFC 9114","href":"https://www.rfc-editor.org/rfc/rfc9114"},{"label":"RFC 8446","href":"https://www.rfc-editor.org/rfc/rfc8446"}]};
+
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -338,11 +342,11 @@ return (
                 <Zap size={14} className="text-[#C2410C]" />
                 <span>Datagram Sockets, Modern Web Transport &amp; DDoS Defense</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                 From Minimal 8-Byte Datagrams to User-Space QUIC &amp; HTTP/3
-              </h2>
+              </h1>
               <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
-                While TCP provides an ordered, reliable byte stream, modern engineering demands different trade-offs: instantaneous real-time datagrams, voice without retransmission latency, and multiplexed secure streams that eliminate transport-layer head-of-line blocking. Explore RFC 768 UDP, application-managed reliability, the architecture of QUIC (RFC 9000), HTTP/3 (RFC 9114), and defensive mitigation of UDP amplification attacks.
+                While TCP provides an ordered, reliable byte stream, modern engineering demands different trade-offs: instantaneous real-time datagrams, voice without retransmission latency, and multiplexed secure streams that avoid TCP-style cross-stream transport head-of-line blocking. Explore RFC 768 UDP, application-managed reliability, the architecture of QUIC (RFC 9000), HTTP/3 (RFC 9114), and defensive mitigation of UDP amplification attacks.
               </p>
             </div>
 
@@ -356,7 +360,7 @@ return (
                 <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">QUIC Handshake</div>
               </div>
               <div className="p-3 rounded-xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
-                <div className="text-xl font-black text-[#111111]">Zero HoL</div>
+                <div className="text-xl font-black text-[#111111]">Reduced cross-stream HoL</div>
                 <div className="text-[11px] font-medium text-[#6B6B6B] uppercase tracking-wide">QUIC Streams</div>
               </div>
               <div className="p-3 rounded-xl bg-[#fbfaf7] border border-[#E5E5E5] text-center">
@@ -843,7 +847,7 @@ return (
                   <span>Head-of-Line Blocking Analysis</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-4">
-                  QUIC Multiplexing &amp; Eliminating Transport Head-of-Line (HoL) Blocking
+                  QUIC Multiplexing &amp; Avoiding TCP-Style Cross-Stream Head-of-Line (HoL) Blocking
                 </h3>
                 <p className="text-[#555555] text-sm leading-relaxed mb-4">
                   To understand QUIC's greatest architectural triumph, one must analyze the evolution of Head-of-Line (HoL) blocking from HTTP/1.1 to HTTP/3:
@@ -1028,6 +1032,7 @@ interface GigabitEthernet0/0/1
                 </p>
               </section>
             </div>
+            <NetPhase2Supplement data={PHASE2_MOD_10_DATA} />
           </div>
         )}
 

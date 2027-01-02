@@ -35,6 +35,10 @@ import {
   Lock,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { NetPhase2Supplement } from "./NetworkPhase2Widgets";
+
+const PHASE2_MOD_18_DATA = {"kicker":"Module 18 • Verified Evidence","title":"Work from an actual file, with known provenance","blocks":[{"type":"p","text":"Download `captures/perimeter-eth0-mirror.pcap` and keep a pristine copy. This 19-packet **synthetic teaching PCAP** contains valid Ethernet, ARP, IPv4, UDP/DNS and TCP/HTTP bytes generated offline using documentation IP addresses. It is not captured from a real production network, and no packets were sent. It intentionally models observation at the client's LAN: the gateway supplies the Ethernet next hop for off-link IP traffic. All timestamp intervals are invented for reproducible analysis, not measured networking performance."},{"type":"p","text":"Open the file in Wireshark; no administrator access or capture privileges are needed for offline analysis. Verify the SHA-256 against `qa/pcap-reference.json` as a file-integrity check. On Linux use `sha256sum captures/perimeter-eth0-mirror.pcap`; Windows PowerShell can use `Get-FileHash captures/perimeter-eth0-mirror.pcap -Algorithm SHA256`. The reference decoder is `python3 lab/inspect_capture.py`. Link both the pcap and decoder. The supplied packet worksheet is a rendered educational view of the decoded bytes, not a Wireshark screenshot."},{"type":"h3","text":"Investigation tasks and verified answer key"},{"type":"ol","items":["Filter `arp`: frames 1–2 show gateway resolution, 192.0.2.1 → 02:00:00:00:00:01.","Filter `dns`: frames 3–4 successfully resolve lab.example to 198.51.100.20. Frames 16–17 show NXDOMAIN for missing.example.","Filter `tcp.port == 80`: frames 5–7 establish the connection. SYN → SYN/ACK time is 20 ms **in the synthetic timeline**.","Select frame **8** (not frame 1). Follow → TCP Stream. The request is GET /health and the response is 200 OK with body OK followed by a newline. Cleartext is intentional for decoding; real HTTPS is encrypted.","Filter `tcp.flags.reset == 1`: frame 19 is RST, ACK responding to frame 18 on port 443. Report only that rejection is visible; don't infer a device vendor, risk level or exact cause from a reset alone.","Compare capture filter concepts with display filters: a live capture filter determines which traffic enters the file, while a display filter hides/shows already stored packets. This exercise requires no live capture."]}],"visuals":[{"src":"/networks-content/assets/packet-evidence.svg","alt":"Frames 5–10 show handshake and HTTP cleartext. Frame 8 has source 192.0.2.10 to 198.51.100.20, TCP 50000 to 80, absolute seq1001 ack7001 and 62 payload bytes.","width":1200,"height":600,"badge":"Original teaching diagram (illustrative model)","caption":"Decoded packet worksheet: frame 8 — Original vector teaching diagram; declared illustrative models or decoded synthetic capture, not a hardware measurement or external screenshot."},{"src":"/networks-content/assets/net18-evidence.svg","alt":"Download capture, verify SHA256, filter exact frames, reconstruct cleartext stream and report limitations.","width":1200,"height":600,"badge":"Original teaching diagram (illustrative model)","caption":"Packet investigation: evidence workflow — Original vector teaching diagram; declared illustrative models or decoded synthetic capture, not a hardware measurement or external screenshot."},{"src":"/networks-content/assets/terminal-pcap.svg","alt":"Verified 19 frame teaching file with valid IPv4 and transport checksums.","width":1200,"height":376,"badge":"Verified local output transcript (not UI screenshot)","caption":"PCAP validation results — Rendered compact transcript or selected output from actual local execution of supplied models/decoder/loopback; see qa outputs; not a UI screenshot."}],"downloads":[{"href":"/networks-content/captures/network-learner-lab.zip","label":"network-learner-lab.zip"},{"href":"/networks-content/captures/perimeter-eth0-mirror.pcap","label":"perimeter-eth0-mirror.pcap"},{"href":"/networks-content/lab/inspect_capture.py","label":"inspect_capture.py"},{"href":"/networks-content/qa/pcap-reference.json","label":"pcap-reference.json"}],"downloadNote":"Synthetic teaching capture (SHA-256: 6b2c4df784393f062dd788d5e7d57bb8d2bcf3852f098c5560d618e0155ea366). Unzip network-learner-lab.zip and run Python scripts from its extracted root.","qa":[{"label":"Assessment","question":"Write a short report listing frame numbers, observations, hypotheses, capture point and limitations.","answer":"Identify both successful DNS/HTTP lookup and distinct NXDOMAIN/RST cases; do not call the trace a real cyberattack or claim actual network performance. Attach hash and keep the original unmodified."}],"references":[{"label":"Wireshark User Guide","href":"https://www.wireshark.org/docs/wsug_html_chunked/"},{"label":"Wireshark display filter manual","href":"https://www.wireshark.org/docs/man-pages/wireshark-filter"}]};
+
 
 export default function NetworkPacketAnalysis() {
   const { data: moduleData, loading, error, reload } = useModuleContent("computer-networks", "packet-analysis");
@@ -708,6 +712,7 @@ return (
                 </div>
               </div>
             </div>
+            <NetPhase2Supplement data={PHASE2_MOD_18_DATA} />
           </div>
         )}
 
@@ -1215,7 +1220,7 @@ return (
               </div>
 
               <p className="text-[#555555] text-sm sm:text-base leading-relaxed mb-6">
-                Investigate a provided packet capture file (<code>perimeter-eth0-mirror.pcap</code>) to reconstruct key conversations, identify active services, distinguish legitimate traffic from anomalous port scans, and document findings with full chain-of-custody integrity.
+                Investigate the downloadable synthetic teaching capture (<a href="/networks-content/captures/perimeter-eth0-mirror.pcap" download className="font-mono text-[#C2410C] underline">perimeter-eth0-mirror.pcap</a> — 19 valid frames, SHA-256 <code className="font-mono text-[11px]">6b2c4df784393f062dd788d5e7d57bb8d2bcf3852f098c5560d618e0155ea366</code>) to reconstruct DNS, ARP, TCP handshake, cleartext HTTP over port 80, and a separate RST on port 443.
               </p>
 
               {/* Step-by-step investigation cards */}
@@ -1240,7 +1245,7 @@ return (
                 <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
                   <span className="font-bold text-[#111111] block mb-1">Step 3 — Follow TCP Streams</span>
                   <p className="text-[#555555] leading-relaxed">
-                    Filter by <code>tcp.port == 443</code>. Right-click packet #1 and select <strong>Follow &rarr; TCP Stream</strong>. Note connection setup, payload exchanges, and verify whether retransmissions or resets occurred.
+                    Filter by <code>tcp.port == 80</code>. Right-click frame <strong>8</strong> (not frame 1) and select <strong>Follow &rarr; TCP Stream</strong> to inspect the cleartext <code>GET /health</code> request (62 bytes) and <code>200 OK</code> response (60 bytes). Frame 19 is a separate RST, ACK on port 443.
                   </p>
                 </div>
               </div>

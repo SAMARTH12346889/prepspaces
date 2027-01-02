@@ -1,0 +1,5 @@
+TCP receive chunk sizes: [3, 3, 3, 2]
+TCP complete records: ['alpha', 'beta']
+UDP datagrams: ['alpha', 'beta']
+First: 200 "lab-v1" 15 body bytes
+Revalidate: 304 0 body bytes

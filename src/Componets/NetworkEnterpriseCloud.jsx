@@ -33,6 +33,10 @@ import {
   Zap,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { NetPhase2Supplement } from "./NetworkPhase2Widgets";
+
+const PHASE2_MOD_16_DATA = {"kicker":"Module 16 • Verified Evidence","title":"Reachability is a conjunction of routing and policy","blocks":[{"type":"p","text":"Use fictional VPC 10.60.0.0/16. Public ingress/load balancer subnets in two availability zones are 10.60.0.0/24 and 10.60.1.0/24; private application subnets 10.60.10.0/24 and 10.60.11.0/24; isolated database subnets 10.60.20.0/24 and 10.60.21.0/24. Only ingress is exposed to intended public client traffic. The load balancer routes to app targets; app reaches the database over the required service port, not arbitrarily. Private egress to required dependencies is deliberate: NAT, approved proxy or private endpoints as appropriate. Exact route-table, security-group and ACL semantics depend on the cloud provider."},{"type":"h3","text":"Health checks and failure domains"},{"type":"p","text":"A TCP health probe can pass while a downstream dependency fails. Conversely, an overly deep check that rejects every target when a noncritical shared dependency is unavailable can worsen an outage. Choose readiness checks appropriate to the traffic contract and separately observe dependency health. Test one target unhealthy, recovery, and an availability-zone loss inside a no-cost simulation. Record which requests failed, duration and whether alternate capacity is sufficient."},{"type":"h3","text":"Worked encapsulation example"},{"type":"p","text":"A tunnel adds 50 bytes of outer Ethernet (14), IPv4 (20), UDP (8) and VXLAN (8) overhead worked relative to the inner Ethernet frame. Under a common MTU convention, a 1,500-byte inner L3 packet plus its 14-byte inner Ethernet header, UDP 8, VXLAN 8 and outer IPv4 20 requires **1,550-byte outer IP MTU**. Outer Ethernet framing adds another 14 bytes outside the IP packet. VLAN tags, IPv6 outer headers, encryption and other options can add more. State the accounting boundary; don't double-count or call every platform exactly 50 bytes of L3 overhead."}],"visuals":[{"src":"/networks-content/assets/net16-vpc.svg","alt":"Public ingress in two zones, private app in two zones, isolated DB in two zones; client to ingress to app to DB only.","width":1200,"height":600,"badge":"Original teaching diagram (illustrative model)","caption":"Multi-tier VPC in two failure domains — Original vector teaching diagram; declared illustrative models or decoded synthetic capture, not a hardware measurement or external screenshot."}],"downloads":[],"qa":[{"label":"Practice","question":"A private app can reach the database, but the database is reachable directly from public clients too. Is this desired?","answer":"No; prove the allowed app-to-DB path and deny direct public access using explicit cloud policy and routing."},{"label":"Interview","question":"How do redundancy and resilience differ?","answer":"Redundant components provide alternatives; resilience also requires independent failure domains, capacity, correct failover behavior, monitoring and recovery tests."}],"references":[{"label":"RFC 7348 VXLAN","href":"https://www.rfc-editor.org/rfc/rfc7348"},{"label":"NIST SP 800-207","href":"https://csrc.nist.gov/pubs/sp/800/207/final"}]};
+
 
 export default function NetworkEnterpriseCloud() {
   const { data: moduleData, loading, error, reload } = useModuleContent("computer-networks", "enterprise-cloud");
@@ -802,6 +806,7 @@ return (
                 </div>
               </div>
             </div>
+            <NetPhase2Supplement data={PHASE2_MOD_16_DATA} />
           </div>
         )}
 

@@ -1,0 +1,11 @@
+timestamp_utc,src_role,dst_role,service,result,observed
+2026-01-01T12:00:00Z,client,web,443,ALLOW,health_ok
+2026-01-01T12:00:01Z,web,db,5432,ALLOW,query_ok
+2026-01-01T12:00:02Z,client,db,5432,DENY,explicit_policy
+2026-01-01T12:00:03Z,client,web,443,ALLOW,health_ok
+2026-01-01T12:00:04Z,web,db,5432,ALLOW,query_ok
+2026-01-01T12:00:05Z,internet,management,22,DENY,explicit_policy
+2026-01-01T12:00:06Z,client,web,443,ALLOW,health_timeout
+2026-01-01T12:00:07Z,web,db,5432,ALLOW,upstream_timeout
+2026-01-01T12:00:08Z,client,db,5432,DENY,explicit_policy
+2026-01-01T12:00:09Z,client,web,443,ALLOW,health_ok

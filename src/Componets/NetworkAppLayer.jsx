@@ -66,6 +66,10 @@ import {
   FileBadge2,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { NetPhase2Supplement } from "./NetworkPhase2Widgets";
+
+const PHASE2_MOD_12_DATA = {"kicker":"Module 12 • Verified Evidence","title":"Observe HTTP semantics independently of transport","blocks":[{"type":"p","text":"A client retrieves /lesson and receives 200 OK, ETag \"lab-v1\", Cache-Control: max-age=60 and a response body. ETag identifies a particular selected representation for validation, rather than being automatically a cryptographic hash. While the response is reusable under its cache rules, the client can avoid a new transfer. When validation is needed, a conditional request with If-None-Match: \"lab-v1\" lets an origin answer 304 Not Modified without sending a new representation body. The cache can refresh stored metadata and reuse its cached representation under the relevant HTTP rules. A validator mismatch can result in a new 200 representation. Shared cache rules, authorization and Vary can affect which representations are reusable."},{"type":"p","text":"Run the real local demo `python3 lab/loopback_http.py`; its tiny server binds only to 127.0.0.1 and returns:"},{"type":"code","text":"First: 200 \"lab-v1\" 15 body bytes\nRevalidate: 304 0 body bytes"},{"type":"p","text":"This explicitly requests revalidation rather than pretending to implement a browser's cache. No credentials or external API calls are used. A 304 response is not a redirect to another URL."},{"type":"h3","text":"HTTPS and proxy failure isolation"},{"type":"p","text":"A TLS session authenticates the peer according to certificate chain, hostname/SAN, validity and trust configuration, then protects traffic according to negotiated parameters. A connection that succeeds at TCP can still fail TLS verification. A reverse proxy can terminate TLS, enforce policies or forward requests to an upstream. A 502 or 504 from a proxy provides useful evidence about an upstream path; it does not prove whether DNS, route, health check, TLS or application processing caused the issue. Record whether the error came from client, proxy or origin. Never disable certificate verification simply to make an error disappear."}],"visuals":[{"src":"/networks-content/assets/net12-http-cache.svg","alt":"First GET returns HTTP 200 with ETag lab-v1 and 15 bytes. Conditional If-None-Match returns 304 and 0 body bytes.","width":1200,"height":600,"badge":"Original teaching diagram (illustrative model)","caption":"Conditional HTTP revalidation — Original vector teaching diagram; declared illustrative models or decoded synthetic capture, not a hardware measurement or external screenshot."},{"src":"/networks-content/assets/terminal-http.svg","alt":"Real localhost HTTP 200 and ETag conditional 304 with no body.","width":1200,"height":330,"badge":"Verified local output transcript (not UI screenshot)","caption":"Local HTTP conditional validation — Rendered compact transcript or selected output from actual local execution of supplied models/decoder/loopback; see qa outputs; not a UI screenshot."}],"downloads":[{"href":"/networks-content/captures/network-learner-lab.zip","label":"network-learner-lab.zip"},{"href":"/networks-content/lab/loopback_http.py","label":"loopback_http.py"}],"downloadNote":"Unzip network-learner-lab.zip and run Python 3 standard-library commands from its extracted root.","qa":[{"label":"Practice","question":"The client receives a 304 with no new body. Should it display an empty document?","answer":"No; a valid cache reuses the previously stored representation after successful conditional validation. If no cached body exists, fix the invalid cache/request workflow."},{"label":"Interview","question":"Why can requests from a browser fail while a command-line HTTP client succeeds?","answer":"Browser policies and context (including CORS, cookie rules, mixed content and caching) differ. Compare the same request method, credentials, origin and network path before drawing a conclusion."}],"references":[{"label":"RFC 9110 HTTP semantics","href":"https://www.rfc-editor.org/rfc/rfc9110"},{"label":"RFC 9111 HTTP caching","href":"https://www.rfc-editor.org/rfc/rfc9111"},{"label":"RFC 8446 TLS 1.3","href":"https://www.rfc-editor.org/rfc/rfc8446"}]};
+
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -392,9 +396,9 @@ return (
                 <Layers size={14} className="text-[#C2410C]" />
                 <span>HTTP Semantics, TLS 1.3 Cryptography, Proxies &amp; WebSockets</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                 Application-Layer Protocols &amp; Web Infrastructure Engineering
-              </h2>
+              </h1>
               <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
                 The application layer is where network communication becomes meaningful software logic. Transport sockets deliver bytes; application protocols define semantics, security boundaries, and user experience. Master HTTP methods, status codes, conditional caching (ETags), TLS 1.3 handshakes, X.509 PKI certificate chains, SSH/SFTP vs FTP, reverse proxy routing (502 vs 504), REST APIs, CORS boundaries, and full-duplex WebSockets.
               </p>
@@ -1001,6 +1005,7 @@ Level 4: HTTP Status      &rarr; curl -Iv https://prepspaces.com/ (Inspect heade
                 </div>
               </section>
             </div>
+            <NetPhase2Supplement data={PHASE2_MOD_12_DATA} />
           </div>
         )}
 

@@ -1,0 +1,42 @@
+{
+  "events": 10,
+  "decisions": {
+    "ALLOW": 7,
+    "DENY": 3
+  },
+  "timeouts": [
+    {
+      "timestamp_utc": "2026-01-01T12:00:06Z",
+      "src_role": "client",
+      "dst_role": "web",
+      "observed": "health_timeout"
+    },
+    {
+      "timestamp_utc": "2026-01-01T12:00:07Z",
+      "src_role": "web",
+      "dst_role": "db",
+      "observed": "upstream_timeout"
+    }
+  ],
+  "denials": [
+    {
+      "timestamp_utc": "2026-01-01T12:00:02Z",
+      "src_role": "client",
+      "dst_role": "db",
+      "service": "5432"
+    },
+    {
+      "timestamp_utc": "2026-01-01T12:00:05Z",
+      "src_role": "internet",
+      "dst_role": "management",
+      "service": "22"
+    },
+    {
+      "timestamp_utc": "2026-01-01T12:00:08Z",
+      "src_role": "client",
+      "dst_role": "db",
+      "service": "5432"
+    }
+  ],
+  "note": "synthetic logs; a denial is not itself evidence of malicious activity; temporal correlation is not proof of causation"
+}

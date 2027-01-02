@@ -1,0 +1,177 @@
+{
+  "source": "synthetic offline packet bytes; no packets transmitted",
+  "sha256": "6b2c4df784393f062dd788d5e7d57bb8d2bcf3852f098c5560d618e0155ea366",
+  "packets": [
+    {
+      "n": 1,
+      "ms": 0.0,
+      "source": "192.0.2.10",
+      "destination": "192.0.2.1",
+      "protocol": "ARP",
+      "summary": "request",
+      "bytes": 60
+    },
+    {
+      "n": 2,
+      "ms": 1.0,
+      "source": "192.0.2.1",
+      "destination": "192.0.2.10",
+      "protocol": "ARP",
+      "summary": "reply",
+      "bytes": 60
+    },
+    {
+      "n": 3,
+      "ms": 2.0,
+      "source": "192.0.2.10",
+      "destination": "192.0.2.53",
+      "protocol": "DNS",
+      "summary": "53000>53 id=0x1234 query lab.example rcode=0 answers=0",
+      "bytes": 71
+    },
+    {
+      "n": 4,
+      "ms": 12.0,
+      "source": "192.0.2.53",
+      "destination": "192.0.2.10",
+      "protocol": "DNS",
+      "summary": "53>53000 id=0x1234 response lab.example rcode=0 answers=1 A=198.51.100.20 TTL=120s",
+      "bytes": 87
+    },
+    {
+      "n": 5,
+      "ms": 20.0,
+      "source": "192.0.2.10",
+      "destination": "198.51.100.20",
+      "protocol": "TCP",
+      "summary": "50000>80 SYN seq=1000 ack=0 len=0",
+      "bytes": 60
+    },
+    {
+      "n": 6,
+      "ms": 40.0,
+      "source": "198.51.100.20",
+      "destination": "192.0.2.10",
+      "protocol": "TCP",
+      "summary": "80>50000 SYN,ACK seq=7000 ack=1001 len=0",
+      "bytes": 60
+    },
+    {
+      "n": 7,
+      "ms": 41.0,
+      "source": "192.0.2.10",
+      "destination": "198.51.100.20",
+      "protocol": "TCP",
+      "summary": "50000>80 ACK seq=1001 ack=7001 len=0",
+      "bytes": 60
+    },
+    {
+      "n": 8,
+      "ms": 42.0,
+      "source": "192.0.2.10",
+      "destination": "198.51.100.20",
+      "protocol": "TCP",
+      "summary": "50000>80 ACK,PSH seq=1001 ack=7001 len=62 GET /health HTTP/1.1",
+      "bytes": 116
+    },
+    {
+      "n": 9,
+      "ms": 62.0,
+      "source": "198.51.100.20",
+      "destination": "192.0.2.10",
+      "protocol": "TCP",
+      "summary": "80>50000 ACK seq=7001 ack=1063 len=0",
+      "bytes": 60
+    },
+    {
+      "n": 10,
+      "ms": 65.0,
+      "source": "198.51.100.20",
+      "destination": "192.0.2.10",
+      "protocol": "TCP",
+      "summary": "80>50000 ACK,PSH seq=7001 ack=1063 len=60 HTTP/1.1 200 OK",
+      "bytes": 114
+    },
+    {
+      "n": 11,
+      "ms": 85.0,
+      "source": "192.0.2.10",
+      "destination": "198.51.100.20",
+      "protocol": "TCP",
+      "summary": "50000>80 ACK seq=1063 ack=7061 len=0",
+      "bytes": 60
+    },
+    {
+      "n": 12,
+      "ms": 90.0,
+      "source": "198.51.100.20",
+      "destination": "192.0.2.10",
+      "protocol": "TCP",
+      "summary": "80>50000 ACK,FIN seq=7061 ack=1063 len=0",
+      "bytes": 60
+    },
+    {
+      "n": 13,
+      "ms": 110.0,
+      "source": "192.0.2.10",
+      "destination": "198.51.100.20",
+      "protocol": "TCP",
+      "summary": "50000>80 ACK seq=1063 ack=7062 len=0",
+      "bytes": 60
+    },
+    {
+      "n": 14,
+      "ms": 111.0,
+      "source": "192.0.2.10",
+      "destination": "198.51.100.20",
+      "protocol": "TCP",
+      "summary": "50000>80 ACK,FIN seq=1063 ack=7062 len=0",
+      "bytes": 60
+    },
+    {
+      "n": 15,
+      "ms": 131.0,
+      "source": "198.51.100.20",
+      "destination": "192.0.2.10",
+      "protocol": "TCP",
+      "summary": "80>50000 ACK seq=7062 ack=1064 len=0",
+      "bytes": 60
+    },
+    {
+      "n": 16,
+      "ms": 140.0,
+      "source": "192.0.2.10",
+      "destination": "192.0.2.53",
+      "protocol": "DNS",
+      "summary": "53001>53 id=0x5678 query missing.example rcode=0 answers=0",
+      "bytes": 75
+    },
+    {
+      "n": 17,
+      "ms": 150.0,
+      "source": "192.0.2.53",
+      "destination": "192.0.2.10",
+      "protocol": "DNS",
+      "summary": "53>53001 id=0x5678 response missing.example rcode=3 answers=0",
+      "bytes": 75
+    },
+    {
+      "n": 18,
+      "ms": 160.0,
+      "source": "192.0.2.10",
+      "destination": "198.51.100.20",
+      "protocol": "TCP",
+      "summary": "50001>443 SYN seq=9000 ack=0 len=0",
+      "bytes": 60
+    },
+    {
+      "n": 19,
+      "ms": 180.0,
+      "source": "198.51.100.20",
+      "destination": "192.0.2.10",
+      "protocol": "TCP",
+      "summary": "443>50001 ACK,RST seq=0 ack=9001 len=0",
+      "bytes": 60
+    }
+  ]
+}

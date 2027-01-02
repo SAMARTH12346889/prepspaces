@@ -1,0 +1,23 @@
+Synthetic teaching PCAP: perimeter-eth0-mirror.pcap
+SHA256: 6b2c4df784393f062dd788d5e7d57bb8d2bcf3852f098c5560d618e0155ea366
+ No  Time(ms) Source          Destination     Proto  Decoded fields (absolute TCP sequence numbers)
+  1     0.000 192.0.2.10      192.0.2.1       ARP    request
+  2     1.000 192.0.2.1       192.0.2.10      ARP    reply
+  3     2.000 192.0.2.10      192.0.2.53      DNS    53000>53 id=0x1234 query lab.example rcode=0 answers=0
+  4    12.000 192.0.2.53      192.0.2.10      DNS    53>53000 id=0x1234 response lab.example rcode=0 answers=1 A=198.51.100.20 TTL=120s
+  5    20.000 192.0.2.10      198.51.100.20   TCP    50000>80 SYN seq=1000 ack=0 len=0
+  6    40.000 198.51.100.20   192.0.2.10      TCP    80>50000 SYN,ACK seq=7000 ack=1001 len=0
+  7    41.000 192.0.2.10      198.51.100.20   TCP    50000>80 ACK seq=1001 ack=7001 len=0
+  8    42.000 192.0.2.10      198.51.100.20   TCP    50000>80 ACK,PSH seq=1001 ack=7001 len=62 GET /health HTTP/1.1
+  9    62.000 198.51.100.20   192.0.2.10      TCP    80>50000 ACK seq=7001 ack=1063 len=0
+ 10    65.000 198.51.100.20   192.0.2.10      TCP    80>50000 ACK,PSH seq=7001 ack=1063 len=60 HTTP/1.1 200 OK
+ 11    85.000 192.0.2.10      198.51.100.20   TCP    50000>80 ACK seq=1063 ack=7061 len=0
+ 12    90.000 198.51.100.20   192.0.2.10      TCP    80>50000 ACK,FIN seq=7061 ack=1063 len=0
+ 13   110.000 192.0.2.10      198.51.100.20   TCP    50000>80 ACK seq=1063 ack=7062 len=0
+ 14   111.000 192.0.2.10      198.51.100.20   TCP    50000>80 ACK,FIN seq=1063 ack=7062 len=0
+ 15   131.000 198.51.100.20   192.0.2.10      TCP    80>50000 ACK seq=7062 ack=1064 len=0
+ 16   140.000 192.0.2.10      192.0.2.53      DNS    53001>53 id=0x5678 query missing.example rcode=0 answers=0
+ 17   150.000 192.0.2.53      192.0.2.10      DNS    53>53001 id=0x5678 response missing.example rcode=3 answers=0
+ 18   160.000 192.0.2.10      198.51.100.20   TCP    50001>443 SYN seq=9000 ack=0 len=0
+ 19   180.000 198.51.100.20   192.0.2.10      TCP    443>50001 ACK,RST seq=0 ack=9001 len=0
+PASS: parsed 19 frames; IPv4 and TCP/UDP checksums validated.

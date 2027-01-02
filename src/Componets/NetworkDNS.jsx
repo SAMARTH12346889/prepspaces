@@ -62,6 +62,10 @@ import {
   FileCheck,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import { NetPhase2Supplement } from "./NetworkPhase2Widgets";
+
+const PHASE2_MOD_11_DATA = {"kicker":"Module 11 • Verified Evidence","title":"Four different DNS outcomes","blocks":[{"type":"p","text":"DNS translates names into resource records (not always IP addresses). A recursive resolver may answer from a cache, consult authoritative servers, or return a failure. NOERROR with an A record means an address record was returned; NOERROR with no record of the requested type is distinct from NXDOMAIN, which means the queried name does not exist as indicated by the response. SERVFAIL indicates failure processing the query, for example resolver/upstream errors or validation problems. A client-side timeout means the client got no usable answer in time; it is not the same as NXDOMAIN."},{"type":"p","text":"The offline example uses two DNS transactions. Frames 3–4 have ID 0x1234, question lab.example, answer A 198.51.100.20 and TTL 120 seconds. Frames 16–17 use a different ID 0x5678 and return NXDOMAIN for missing.example. In this simplified NXDOMAIN example there is no authority SOA; do not use it to infer a specific negative caching TTL. Real negative caching depends on relevant authoritative negative response information."},{"type":"h3","text":"Worked TTL timeline"},{"type":"p","text":"Assume a resolver receives an A record at t=0 with TTL 120 s. At t=45 s, a cache hit can report 75 seconds remaining. At t=100, 20 seconds remain. At t=120, it needs fresh information according to its caching policy; different resolvers may have queried at different times. An authoritative server changing a record at t=50 does not instantly erase a resolver's already-cached record. Some implementations serve stale records under limited policies, so this is a normal positive caching example rather than a universal timing guarantee."},{"type":"p","text":"**Lab:** Open the synthetic PCAP offline, filter `dns`, compare response code and transaction ID of frames 4 and 17. Inspect the A answer's TTL. Use `python3 lab/inspect_capture.py` to reproduce the header evidence. On a learner-owned network, optional `dig <authorized-hostname> A` and `dig <authorized-hostname> AAAA` show resolver behavior; do not use the fictional .example name expecting a public service."}],"visuals":[{"src":"/networks-content/assets/net11-dns.svg","alt":"Timeline t=0 120 seconds, t45 75 seconds, t100 20 seconds, t120 refresh normally needed.","width":1200,"height":600,"badge":"Original teaching diagram (illustrative model)","caption":"DNS cache expiry: a timed observation — Original vector teaching diagram; declared illustrative models or decoded synthetic capture, not a hardware measurement or external screenshot."},{"src":"/networks-content/assets/terminal-dns.svg","alt":"Decoder output shows successful A answer and separate NXDOMAIN response.","width":1200,"height":330,"badge":"Verified local output transcript (not UI screenshot)","caption":"DNS transaction evidence — Rendered compact transcript or selected output from actual local execution of supplied models/decoder/loopback; see qa outputs; not a UI screenshot."}],"downloads":[{"href":"/networks-content/captures/network-learner-lab.zip","label":"network-learner-lab.zip"},{"href":"/networks-content/captures/perimeter-eth0-mirror.pcap","label":"perimeter-eth0-mirror.pcap"},{"href":"/networks-content/lab/inspect_capture.py","label":"inspect_capture.py"},{"href":"/networks-content/qa/pcap-reference.json","label":"pcap-reference.json"}],"downloadNote":"Synthetic teaching capture (SHA-256: 6b2c4df784393f062dd788d5e7d57bb8d2bcf3852f098c5560d618e0155ea366). Unzip network-learner-lab.zip and run Python scripts from its extracted root.","qa":[{"label":"Practice","question":"DNS returns the right address but TCP fails. Is the DNS problem solved?","answer":"The intended DNS answer is evidenced. Transport, routing, policy or service availability may still fail."},{"label":"Interview","question":"Difference between DNSSEC and DoH?","answer":"DNSSEC authenticates DNS data and relevant denial-of-existence proofs; DoH encrypts a client-resolver transport. Neither automatically replaces the other."}],"references":[{"label":"RFC 1034","href":"https://www.rfc-editor.org/rfc/rfc1034"},{"label":"RFC 2308","href":"https://www.rfc-editor.org/rfc/rfc2308"},{"label":"RFC 8484","href":"https://www.rfc-editor.org/rfc/rfc8484"}]};
+
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -438,9 +442,9 @@ return (
                 <Globe size={14} className="text-[#C2410C]" />
                 <span>Distributed Namespace, Zone Delegation, Encrypted DNS &amp; Forensics</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
                 Translating Human Intent to Global Network Routing
-              </h2>
+              </h1>
               <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
                 The Domain Name System (DNS) is the global, distributed, hierarchical database that bridges human-readable names with numerical IP addresses. When DNS misbehaves, the internet ceases to function for end users even when underlying fiber links and BGP routes are operational. Master root authorities, recursive vs iterative lookups, 12-byte wire headers, resource records (A, AAAA, CNAME, MX, TXT, PTR), negative caching, DoH/DoT encryption, DNSSEC trust chains, and forensic DNS tunneling detection.
               </p>
@@ -999,6 +1003,7 @@ Response TXT: "c2_command_exec_powershell"    <------ Receives C2 instruction!`}
                 </p>
               </section>
             </div>
+            <NetPhase2Supplement data={PHASE2_MOD_11_DATA} />
           </div>
         )}
 
