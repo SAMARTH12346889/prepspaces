@@ -36,6 +36,121 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CloudPhase6Supplement } from "./CloudPhase6Widgets";
+
+const PHASE6_CLOUD_MOD_13_DATA = {
+  "module": 13,
+  "kicker": "Phase 6 Supplement · Module 13",
+  "title": "Quorums, edge cache and partial failure",
+  "liveDemo": {
+    "href": "/cloud-content/demos/13-advanced.html",
+    "label": "Live Simulation: 13-advanced.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Change reachable nodes, origin availability and cache state. This supplement adds practical evidence to the existing course rather than replacing its theory."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud13-architecture.svg",
+      "alt": "Client → cache → origin → majority group",
+      "width": 1200,
+      "height": 580,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original illustrative diagram; not measured or vendor artwork."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/datacenter-cabinet-row.webp",
+      "alt": "Row of computer servers housed in cabinets",
+      "width": 1280,
+      "height": 853,
+      "badge": "Licensed Photograph (CC BY 3.0)",
+      "caption": "Photograph: Row of computer servers housed in cabinets — CSIRO, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [source](https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg). Resized and converted to WebP."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Quorum and edge failure exercise](/cloud-content/demos/13-advanced.html). No cloud account is required; the model uses synthetic data."
+    },
+    {
+      "type": "h3",
+      "text": "Edge caching and consensus have different failure semantics"
+    },
+    {
+      "type": "p",
+      "text": "A distributed system consists of processes communicating over imperfect networks. A timeout is ambiguous: the remote operation might have failed, still be running, or completed but lost its response. Retries must respect idempotency and deduplication. A control plane manages configuration and placement; the data plane handles requests. Their failure modes can differ. Logical clocks order events under their model; physical clock synchronization has uncertainty."
+    },
+    {
+      "type": "p",
+      "text": "A consensus group of five voting nodes has a majority of floor(5/2)+1=3. With three mutually reachable nodes, a correct majority-based protocol may make progress if leader election and log constraints are satisfied. With only two reachable voters, it cannot form a new majority. Majority availability alone does not guarantee consistency; actual Raft or similar protocols enforce voting, term and log invariants. Membership changes need special handling; do not equate quorum size with arbitrary read/write consistency guarantees."
+    },
+    {
+      "type": "p",
+      "text": "An edge cache can serve an already cached response while the origin is down, depending on TTL, cache status, freshness, authorization and allowed stale behavior. It cannot create a new authoritative database commit. Some operations must fail or return an explicit unavailable state when the origin/quorum is unreachable."
+    },
+    {
+      "type": "h3",
+      "text": "Worked combined outage"
+    },
+    {
+      "type": "p",
+      "text": "Set group size five and reachable voters three. The model reports majority possible; cached response may be separately available. Reduce reachable voters to two: new writes cannot form a majority even if cached reads still work. Disable cached response and origin reachability: the model becomes unavailable for edge reads. Restore voters to three but keep origin unavailable: majority may exist yet the application path still fails. This exercise deliberately omits election timing and cache TTL, so interpret it as an operation-level dependency model."
+    },
+    {
+      "type": "p",
+      "text": "Use the physical cabinet photo to connect logical failure isolation with real racks, power and network paths. Hyperscale systems distribute replicas to avoid correlated hardware failures; specific placement policies and topologies vary by platform and are not inferred from the photograph."
+    },
+    {
+      "type": "h3",
+      "text": "Capstone failure exercise"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Design a read-heavy learning service with cached public educational assets and authoritative progress writes.",
+        "Separate cached public content availability from progress submission; do not cache private personalized data as public.",
+        "Model five voters and a partition leaving two reachable. Make progress writes fail safely; avoid reporting false success. Use idempotency for retries and explicit pending/failed states.",
+        "Restore connectivity, verify leader/replication state using the actual system's protocol, reconcile retries, measure availability by operation and document what did not recover."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Interview:** Why isn't CAP a choice between three features in normal operation? **Answer:** Under a network partition, a system must make trade-offs for consistency and availability as defined by the theorem. Interpret guarantees per operation and failure model."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud13-lab.webp",
+      "alt": "Module 13 Advanced Cloud Systems & Edge Computing: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 1100,
+      "height": 935,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cloud-content/fixtures/cloud-learner-lab.zip",
+      "label": "cloud-learner-lab.zip"
+    },
+    {
+      "href": "/cloud-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/cloud-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no cloud account, credentials, billing API, or real provisioning). Synthetic USD rates and recovery timings are illustrative educational models — not live provider quotes or guarantees.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Raft paper",
+      "href": "https://raft.github.io/raft.pdf"
+    }
+  ]
+};
 
 export default function CloudAdvanced() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cloud", "advanced");
@@ -1035,6 +1150,7 @@ return (
             </button>
           </div>
         </div>
+        <CloudPhase6Supplement data={PHASE6_CLOUD_MOD_13_DATA} />
       </div>
     </div>
   );

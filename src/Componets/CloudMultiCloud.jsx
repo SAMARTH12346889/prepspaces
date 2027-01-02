@@ -55,6 +55,122 @@ import {
 import { useNavigate } from "react-router-dom";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CloudPhase6Supplement } from "./CloudPhase6Widgets";
+
+const PHASE6_CLOUD_MOD_10_DATA = {
+  "module": 10,
+  "kicker": "Phase 6 Supplement · Module 10",
+  "title": "Cross-cloud failover and recovery objectives",
+  "liveDemo": {
+    "href": "/cloud-content/demos/10-multicloud.html",
+    "label": "Live Simulation: 10-multicloud.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Test RPO/RTO and shared dependencies. This supplement adds practical evidence to the existing course rather than replacing its theory."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud10-architecture.svg",
+      "alt": "Primary → data replication → standby; shared identity",
+      "width": 1200,
+      "height": 660,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original illustrative diagram; not measured or vendor artwork."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Cross-cloud disaster recovery simulator](/cloud-content/demos/10-multicloud.html). No cloud account is required; the model uses synthetic data."
+    },
+    {
+      "type": "h3",
+      "text": "DR architecture spans dependencies, not vendor names"
+    },
+    {
+      "type": "p",
+      "text": "Multi-cloud can reduce certain concentration risks, but it introduces duplicated tooling, connectivity, identity, data synchronization, cost and operational complexity. Draw the end-to-end dependency graph. Two clouds can still share a DNS provider, identity service, certificate authority, source repository, deployment system, third-party payment API or operator access path. A failure in such a common dependency may eliminate both environments."
+    },
+    {
+      "type": "p",
+      "text": "Active-passive keeps a secondary environment ready to take traffic, ranging from backup/restore to pilot light and warm standby. Active-active serves traffic in multiple locations, but write ownership, consistency and conflict resolution become harder. DNS-based traffic steering may be affected by cached records and client behavior; a single DNS change cannot guarantee every client immediately moves."
+    },
+    {
+      "type": "p",
+      "text": "RPO and RTO are business objectives. Time since last recoverable data is the observed loss window. Detection, declaration, provisioning/promotion, traffic switching and validation contribute to elapsed recovery. A realistic drill tests authentication, key access, certificates, dependency readiness and routing, not just whether secondary VMs boot."
+    },
+    {
+      "type": "h3",
+      "text": "Worked disaster recovery fixture"
+    },
+    {
+      "type": "p",
+      "text": "Primary fails at 12:00. Last recoverable data replicated to standby at 11:56, so observed loss window four minutes. Detect and declare in three minutes; switch and verify in seven, modeled recovery time ten minutes. For RPO five minutes and RTO 15 minutes the model passes both. Increase lag to nine and RPO fails. Choose a shared identity failure with common identity enabled: even if compute and database are ready, the modeled secondary cannot be used. Turn off that common dependency in the model: secondary reachable if prepared; this is an assumption, not proof that real clouds are independent."
+    },
+    {
+      "type": "h3",
+      "text": "DR exercise and decision record"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Choose a failure scope, quantify business RPO/RTO and identify all dependencies.",
+        "Record last recoverable timestamp and detection time; fence the old writer before promoting the standby.",
+        "Verify authenticated routes, data checksums or representative records, idempotent operations and traffic switch.",
+        "Measure the actual recovery time; run failback as a separate controlled operation with reconciliation.",
+        "Compare duplicate capacity, storage replication, egress and on-call complexity with the expected benefit."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Interview:** Is backup-and-restore inherently cheaper than warm standby? **Answer:** It commonly needs less always-running infrastructure, but restore time, transfer, retention and labor matter; compare measured trade-offs rather than assuming universal prices."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud10-lab.webp",
+      "alt": "Module 10 Multi-Cloud Strategy & Hybrid Architectures: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 1100,
+      "height": 1232,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud10-mobile.webp",
+      "alt": "Module 10 Multi-Cloud Strategy & Hybrid Architectures: Actual mobile Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 390,
+      "height": 1888,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual mobile Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cloud-content/fixtures/cloud-learner-lab.zip",
+      "label": "cloud-learner-lab.zip"
+    },
+    {
+      "href": "/cloud-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/cloud-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no cloud account, credentials, billing API, or real provisioning). Synthetic USD rates and recovery timings are illustrative educational models — not live provider quotes or guarantees.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Google Cloud disaster recovery planning",
+      "href": "https://docs.cloud.google.com/architecture/disaster-recovery"
+    },
+    {
+      "label": "Azure disaster recovery architecture",
+      "href": "https://learn.microsoft.com/en-us/azure/architecture/reliability/disaster-recovery"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 10: MULTI-CLOUD ARCHITECTURE                        */
@@ -1023,6 +1139,7 @@ return (
             </button>
           </div>
         </div>
+        <CloudPhase6Supplement data={PHASE6_CLOUD_MOD_10_DATA} />
       </div>
     </div>
   );

@@ -49,6 +49,106 @@ import {
 import { useNavigate } from "react-router-dom";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CloudPhase6Supplement } from "./CloudPhase6Widgets";
+
+const PHASE6_CLOUD_MOD_08_DATA = {
+  "module": 8,
+  "kicker": "Phase 6 Supplement · Module 08",
+  "title": "Azure VM console workflow and architecture",
+  "liveDemo": {
+    "href": "/cloud-content/demos/08-azure.html",
+    "label": "Live Simulation: 08-azure.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Review a synthetic Azure VM plan, simulate creation and cleanup. This supplement adds practical evidence to the existing course rather than replacing its theory."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud08-architecture.svg",
+      "alt": "Subscription → resource group → VNet → VM",
+      "width": 1200,
+      "height": 580,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original illustrative diagram; not measured or vendor artwork."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Azure guided console exercise](/cloud-content/demos/08-azure.html). No cloud account is required; the model uses synthetic data."
+    },
+    {
+      "type": "h3",
+      "text": "Azure: identify the resource container before creating compute"
+    },
+    {
+      "type": "p",
+      "text": "A Microsoft Entra tenant supplies identity. An Azure subscription is a resource and billing scope; a resource group organizes related resource lifecycles and can be a governance scope. Azure Virtual Network is a regional virtual network. A subnet is an address range within the VNet. Network security groups apply network rules at supported association points; managed identities provide workloads with identity without storing long-lived secrets."
+    },
+    {
+      "type": "p",
+      "text": "Review Microsoft's [official Linux VM portal quickstart](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-portal). The actual portal supports creation through Virtual machines and a configuration/review flow; do not submit a real deployment. The provided lab is a distinct original educational UI using synthetic scope names, locations and sizes."
+    },
+    {
+      "type": "h3",
+      "text": "Guided console practice — no account required"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Select a synthetic subscription/resource-group scope. An actual resource group may contain resources across regions; check resource-specific residency requirements.",
+        "In the VM configuration, choose an illustrative Region, Linux image and size. Real sizes and zones are region-specific and quotas vary.",
+        "Review boot disk, VNet/subnet and private administration. Use the lab's private-access option; compare with the broad-public-admin negative case, which the teaching guardrail rejects.",
+        "Review; deliberately change the resource name after review. Attempt simulation before re-review: it must be blocked because configuration changed.",
+        "Re-review and simulate create. Look at the local resource state and 0 billable resources. Simulate delete; the lab does not touch Azure.",
+        "In the official guide, study cleanup. Real resources can outlive the VM (disks, addresses, snapshots, load balancers); deleting a resource group has broader consequences, so never do it blindly."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "For many interchangeable VM replicas, Azure Virtual Machine Scale Sets provide group management and scaling integration. Instance count depends on metrics, image, startup readiness, scaling configuration, orchestration and region support. A resource group does not guarantee availability-zone distribution."
+    },
+    {
+      "type": "p",
+      "text": "**Practice:** You place a backend VM in a subnet with an NSG but accidentally grant a broad permission at subscription scope. **Answer:** NSG is network control, not resource management authorization. Scope roles narrowly and inspect inheritance. **Interview:** What distinguishes a managed identity from a resource group? **Answer:** Identity enables authentication/authorization; a resource group contains and organizes resources."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud08-lab.webp",
+      "alt": "Module 08 Microsoft Azure Architecture & Enterprise Cloud: Actual desktop Chromium screenshot of the supplied standalone provider guided simulation in REVIEWED state (not a live provider console).",
+      "width": 1100,
+      "height": 1360,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual desktop Chromium screenshot of the supplied standalone provider guided simulation in REVIEWED state (not a live provider console)."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cloud-content/fixtures/cloud-learner-lab.zip",
+      "label": "cloud-learner-lab.zip"
+    },
+    {
+      "href": "/cloud-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/cloud-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no cloud account, credentials, billing API, or real provisioning). Synthetic USD rates and recovery timings are illustrative educational models — not live provider quotes or guarantees.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Azure portal VM quickstart",
+      "href": "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-portal"
+    },
+    {
+      "label": "Azure VM Scale Sets",
+      "href": "https://learn.microsoft.com/en-us/azure/virtual-machines/flexible-virtual-machine-scale-sets"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 8: AZURE ARCHITECTURE                               */
@@ -903,6 +1003,7 @@ return (
           </div>
         </div>
 
+        <CloudPhase6Supplement data={PHASE6_CLOUD_MOD_08_DATA} />
       </div>
     </div>
   );

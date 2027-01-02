@@ -57,6 +57,103 @@ import { useNavigate } from "react-router-dom";
 import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { useSyncedTopic } from "../utils/navigation";
+import { CloudPhase6Supplement } from "./CloudPhase6Widgets";
+
+const PHASE6_CLOUD_MOD_06_DATA = {
+  "module": 6,
+  "kicker": "Phase 6 Supplement · Module 06",
+  "title": "Multi-zone sizing and failure capacity",
+  "liveDemo": {
+    "href": "/cloud-content/demos/06-architecture.html",
+    "label": "Live Simulation: 06-architecture.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Test how surviving zones handle demand. This supplement adds practical evidence to the existing course rather than replacing its theory."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud06-architecture.svg",
+      "alt": "LB → three zones → resilient data layer",
+      "width": 1200,
+      "height": 660,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original illustrative diagram; not measured or vendor artwork."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Architecture outage simulator](/cloud-content/demos/06-architecture.html). No cloud account is required; the model uses synthetic data."
+    },
+    {
+      "type": "h3",
+      "text": "Capacity planning around failure domains"
+    },
+    {
+      "type": "p",
+      "text": "A three-tier system separates ingress, application execution and data persistence. The load balancer routes requests to healthy application targets; stateless application replicas can be replaced. Sessions and durable state must survive the failure assumptions. The architecture also needs resilient DNS, secrets, control dependencies, monitoring and database capacity. A multi-zone application without a resilient data tier is not end-to-end multi-zone."
+    },
+    {
+      "type": "p",
+      "text": "Define success in workload terms: requests served within latency and error budgets, recovery objectives, data integrity and cost envelope. A deployment spread evenly over three zones may survive one zone loss only if other zones have enough capacity. Place spare capacity before an outage, or accept a verified period of slowdown/shedding while scaling. Avoid synchronously retrying every failed request at once; timeouts, bounded retries with jitter, circuit breakers and admission control help prevent amplification."
+    },
+    {
+      "type": "h3",
+      "text": "Worked N−1 scenario"
+    },
+    {
+      "type": "p",
+      "text": "Three zones each serve 200 requests/minute, for normal aggregate capacity 600. Demand is 450. Lose one zone: 400 remains, so 50 per minute are unserved. To support 450 after loss of any zone in the equal-capacity model, each surviving zone needs at least ceil(450/2)=225. Using 250 per zone gives 500 remaining and 50 headroom. A healthy capacity count is insufficient if traffic distribution is skewed or the database saturates."
+    },
+    {
+      "type": "p",
+      "text": "In the lab change per-zone capacity, failures, and demand. Start with the fixture 3×200, one lost zone, 450 traffic. Increase to 250; the output changes to meets demand. Lose two zones: only 250 remains and 200 are unserved. Run a planned staging exercise in an isolated synthetic environment, not on a live production service."
+    },
+    {
+      "type": "h3",
+      "text": "Architecture review scenario"
+    },
+    {
+      "type": "p",
+      "text": "A review service accepts 450 requests/minute, requires one-zone tolerance, and cannot lose committed review records. Propose health-checked regional ingress, three stateless app groups, a resilient database with service-specific failover guarantees, versioned backups and fault-isolated dependencies. Evaluate recovery in a game day by disabling one modeled zone, confirming remaining capacity, testing database promotion and measuring tail latency. Keep the preexisting course's architecture ADR and circuit-breaker simulators; this lab complements them."
+    },
+    {
+      "type": "p",
+      "text": "**Interview:** Is an additional availability zone always better? **Answer:** It may reduce correlated failure exposure but costs and cross-zone dependencies can rise. Validate failure independence, spare capacity, latency and pricing."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud06-lab.webp",
+      "alt": "Module 06 Well-Architected Cloud Framework: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 1100,
+      "height": 992,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cloud-content/fixtures/cloud-learner-lab.zip",
+      "label": "cloud-learner-lab.zip"
+    },
+    {
+      "href": "/cloud-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/cloud-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no cloud account, credentials, billing API, or real provisioning). Synthetic USD rates and recovery timings are illustrative educational models — not live provider quotes or guarantees.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Google Cloud disaster recovery planning",
+      "href": "https://docs.cloud.google.com/architecture/disaster-recovery"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 6: CLOUD ARCHITECTURE                               */
@@ -1075,6 +1172,7 @@ return (
             </div>
           </div>
         </div>
+        <CloudPhase6Supplement data={PHASE6_CLOUD_MOD_06_DATA} />
       </div>
     </div>
   );

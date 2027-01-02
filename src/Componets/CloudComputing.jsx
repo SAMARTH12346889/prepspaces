@@ -44,6 +44,126 @@ import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { autoCompleteModule } from "../services/unlockingService";
 import { useSyncedTopic } from "../utils/navigation";
+import { CloudPhase6Supplement } from "./CloudPhase6Widgets";
+
+const PHASE6_CLOUD_MOD_01_DATA = {
+  "module": 1,
+  "kicker": "Phase 6 Supplement · Module 01",
+  "title": "Physical datacenters, virtualization and capacity",
+  "liveDemo": {
+    "href": "/cloud-content/demos/01-physical-capacity.html",
+    "label": "Live Simulation: 01-physical-capacity.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Change physical cores, usable memory, VM size and host count. This supplement adds practical evidence to the existing course rather than replacing its theory."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud01-architecture.svg",
+      "alt": "Host → hypervisor → VM → application",
+      "width": 1200,
+      "height": 660,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original illustrative diagram; not measured or vendor artwork."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/datacenter-rack-row.webp",
+      "alt": "Rack of computers in a datacenter",
+      "width": 1024,
+      "height": 768,
+      "badge": "Licensed Photograph (Public domain dedication)",
+      "caption": "Photograph: Rack of computers in a datacenter — Wil Weterings (Wilweterings), [Public domain dedication](https://creativecommons.org/publicdomain/mark/1.0/), [source](https://commons.wikimedia.org/wiki/File:Datacenter.jpg). Resized and converted to WebP."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/datacenter-aisle.webp",
+      "alt": "Server racks in a datacenter aisle",
+      "width": 1280,
+      "height": 853,
+      "badge": "Licensed Photograph (CC BY 2.0)",
+      "caption": "Photograph: Server racks in a datacenter aisle — Carl Lender, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), [source](https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg). Resized and converted to WebP."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Host capacity model](/cloud-content/demos/01-physical-capacity.html). No cloud account is required; the model uses synthetic data."
+    },
+    {
+      "type": "h3",
+      "text": "Physical evidence: a virtual server has a physical home"
+    },
+    {
+      "type": "p",
+      "text": "A cloud region is a geographic area containing infrastructure. A failure domain is a boundary within which failures can be correlated; availability zones are provider-defined isolation boundaries within a region. A zone is not necessarily one building. Real facilities require electrical power, UPS and generator capacity, cooling, network connectivity and physical access controls. A rack organizes servers, power distribution and network links. A host or top-of-rack failure can take many workloads down together. The photos below show generic physical facilities, not a proprietary cloud provider's internal layout."
+    },
+    {
+      "type": "p",
+      "text": "Follow a request from the client to a VM. The network interface receives packets, a virtual switch routes traffic toward the guest, the hypervisor schedules virtual CPUs on physical execution resources, and the guest OS runs your process. Virtual memory, virtual disk and networking are abstractions backed by physical resources. The cloud control plane manages resource configuration; the data plane executes your workload. A transient control-plane failure does not imply every existing VM is immediately down, but it can prevent provisioning or repair."
+    },
+    {
+      "type": "p",
+      "text": "A type-1 hypervisor runs directly over host hardware, while a type-2 hypervisor runs in a hosted OS environment. Containers instead share the host kernel, isolate workloads through operating-system mechanisms, and apply resource limits. They are not automatically as isolated as independent VMs. An image describes the starting software; an instance is a running or stopped resource derived from that image."
+    },
+    {
+      "type": "h3",
+      "text": "Worked capacity calculation"
+    },
+    {
+      "type": "p",
+      "text": "Suppose each of two homogeneous hosts has 16 physical cores and 64 GiB usable memory. Use the illustrative allocation ratio of two vCPUs per core; each VM requests 4 vCPU and 8 GiB RAM. CPU allocation supports floor(32/4)=8 VMs, RAM supports floor(64/8)=8, so each host fits at most eight VMs under these assumptions. Two hosts fit 16; losing one leaves eight. An allocation ratio is not a throughput commitment, and placement, system reservations, local disks, licenses and contention can reduce real density."
+    },
+    {
+      "type": "p",
+      "text": "**Try:** Reduce each host's usable RAM to 32 GiB. The model returns four VMs per host, eight total and four surviving after loss. If the business needs to keep eight VMs alive under one-host failure, reserve enough capacity, rather than filling both hosts to their normal limit."
+    },
+    {
+      "type": "h3",
+      "text": "Interview and practice"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Why can two VMs with identical specifications show different latency? **Answer:** Host contention, CPU scheduling, network placement and storage behavior matter; benchmark representative traffic.",
+        "Why is 2× vCPU allocation not 2× application capacity? **Answer:** The hardware is unchanged, and simultaneous CPU-bound workloads compete.",
+        "How does a region outage differ from a host outage? **Answer:** More dependencies and workloads may be unavailable; design separate recovery paths and verify actual provider fault-domain definitions.",
+        "Would containers remove the need for fault domains? **Answer:** No; containers still depend on hosts, the kernel, network, storage and orchestration."
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud01-lab.webp",
+      "alt": "Module 01 Cloud Computing & Architecture Course: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 1100,
+      "height": 1160,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cloud-content/fixtures/cloud-learner-lab.zip",
+      "label": "cloud-learner-lab.zip"
+    },
+    {
+      "href": "/cloud-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/cloud-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no cloud account, credentials, billing API, or real provisioning). Synthetic USD rates and recovery timings are illustrative educational models — not live provider quotes or guarantees.",
+  "qa": [],
+  "references": [
+    {
+      "label": "NIST cloud computing definition",
+      "href": "https://csrc.nist.gov/pubs/sp/800/145/final"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 1: CLOUD FOUNDATIONS                               */
@@ -538,6 +658,7 @@ return (
             </main>
           </div>
         </div>
+        <CloudPhase6Supplement data={PHASE6_CLOUD_MOD_01_DATA} />
       </div>
     </div>
   );

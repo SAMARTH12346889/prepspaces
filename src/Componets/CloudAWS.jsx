@@ -49,6 +49,102 @@ import {
 import { useNavigate } from "react-router-dom";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CloudPhase6Supplement } from "./CloudPhase6Widgets";
+
+const PHASE6_CLOUD_MOD_07_DATA = {
+  "module": 7,
+  "kicker": "Phase 6 Supplement · Module 07",
+  "title": "AWS EC2 console workflow and architecture",
+  "liveDemo": {
+    "href": "/cloud-content/demos/07-aws.html",
+    "label": "Live Simulation: 07-aws.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Review a synthetic EC2 plan, simulate creation and cleanup. This supplement adds practical evidence to the existing course rather than replacing its theory."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud07-architecture.svg",
+      "alt": "Account → VPC → subnet → EC2 + EBS",
+      "width": 1200,
+      "height": 580,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original illustrative diagram; not measured or vendor artwork."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open AWS guided console exercise](/cloud-content/demos/07-aws.html). No cloud account is required; the model uses synthetic data."
+    },
+    {
+      "type": "h3",
+      "text": "AWS: navigate resource ownership and lifecycle"
+    },
+    {
+      "type": "p",
+      "text": "The AWS account is a governance and billing boundary; an IAM principal acts with permissions. Most EC2 instance operations are regional, with the instance placed in a subnet associated with an Availability Zone. A VPC spans a region, while its subnets are AZ-specific. An AMI specifies the image, instance type selects resource characteristics, EBS supplies block storage, security groups constrain traffic, and IAM roles provide temporary service permissions rather than embedded access keys."
+    },
+    {
+      "type": "p",
+      "text": "Follow the [official AWS EC2 getting-started guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html). Study the launch, connection and cleanup sections, but do not launch a real resource as part of this course. The page is the authoritative console reference; exact screen labels can change. The embedded lab is an original guided simulation, not a recreation or screenshot of the actual AWS Console."
+    },
+    {
+      "type": "h3",
+      "text": "Guided console practice — no account required"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Understand Region and Availability Zone selection. Choose the synthetic training scope and location.",
+        "Review the AMI and instance type selections. The small training size is illustrative (not an AWS SKU).",
+        "Select a 20 GiB boot disk and private administration without public IP. In real AWS, verify the actual VPC, subnet routes, security group and permission-controlled connection method.",
+        "Review the plan. Change admin exposure to broad public access and review again: the lab's training guardrail rejects the plan. This is not a claim that AWS rejects every such request.",
+        "Correct the access setting, review the current config and simulate create. The browser shows RUNNING, resource exists only in page memory, billable resources zero.",
+        "Simulate delete. In a real cleanup, inspect volumes, snapshots, load balancers, NAT gateways, elastic addresses and other related resources; stopping a VM is not the same as deleting everything."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "On the architecture diagram see account, VPC/subnet, compute and EBS. The real service equivalents for scaling are EC2 Auto Scaling groups, launch templates and health checks; the service has warm-up, capacity, metrics and quotas to configure."
+    },
+    {
+      "type": "p",
+      "text": "**Practice:** The security group allows SSH only from administration scope but the instance is in a private subnet without a valid management path. **Answer:** A permission rule doesn't establish a network route. Use a vetted private access path and least privilege. **Interview:** Why avoid long-lived credentials in user-data or disk? **Answer:** They may leak through images, logs or compromise. Use scoped workload identity wherever possible."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud07-lab.webp",
+      "alt": "Module 07 Deep AWS Engineering & Architecture Mastery: Actual desktop Chromium screenshot of the supplied standalone provider guided simulation in REVIEWED state (not a live provider console).",
+      "width": 1100,
+      "height": 1360,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual desktop Chromium screenshot of the supplied standalone provider guided simulation in REVIEWED state (not a live provider console)."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cloud-content/fixtures/cloud-learner-lab.zip",
+      "label": "cloud-learner-lab.zip"
+    },
+    {
+      "href": "/cloud-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/cloud-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no cloud account, credentials, billing API, or real provisioning). Synthetic USD rates and recovery timings are illustrative educational models — not live provider quotes or guarantees.",
+  "qa": [],
+  "references": [
+    {
+      "label": "AWS EC2 guide",
+      "href": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 7: DEEP AWS ENGINEERING                             */
@@ -866,6 +962,7 @@ return (
           </div>
         </div>
 
+        <CloudPhase6Supplement data={PHASE6_CLOUD_MOD_07_DATA} />
       </div>
     </div>
   );

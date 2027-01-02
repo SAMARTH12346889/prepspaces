@@ -1,0 +1,266 @@
+[
+  {
+    "module": 1,
+    "demo": "01-physical-capacity.html",
+    "checks": [
+      "16 total VMs",
+      "RAM bound",
+      "8 total VMs",
+      "After losing one host",
+      "N-1 zero capacity"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "unlabelled_controls": 0,
+    "axe_desktop": [],
+    "axe_mobile": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 2,
+    "demo": "02-network-trace.html",
+    "checks": [
+      "ALLOWED",
+      "BLOCKED",
+      "No direct inbound",
+      "NAT",
+      "No route",
+      "10.20.30.0/24",
+      "No endpoint"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "unlabelled_controls": 0,
+    "axe_desktop": [],
+    "axe_mobile": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 3,
+    "demo": "03-autoscale.html",
+    "checks": [
+      "Minute 3: 2 ready, 4 warming, 320 rejected",
+      "Minute 5: 6 ready, 0 rejected",
+      "max 3 cap",
+      "scrollable table keyboard focus"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "unlabelled_controls": 0,
+    "axe_desktop": [],
+    "axe_mobile": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 4,
+    "demo": "04-storage.html",
+    "checks": [
+      "300",
+      "150",
+      "3 losses unavailable",
+      "No independent backup"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "unlabelled_controls": 0,
+    "axe_desktop": [],
+    "axe_mobile": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 5,
+    "demo": "05-database.html",
+    "checks": [
+      "4 min",
+      "5 min",
+      "30 min",
+      "45 min"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "unlabelled_controls": 0,
+    "axe_desktop": [],
+    "axe_mobile": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 6,
+    "demo": "06-architecture.html",
+    "checks": [
+      "400",
+      "50 unserved",
+      "N-1 meets demand"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "unlabelled_controls": 0,
+    "axe_desktop": [],
+    "axe_mobile": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 7,
+    "demo": "07-aws.html",
+    "checks": [
+      "DRAFT",
+      "Review the current valid plan",
+      "blocks broad inbound",
+      "REVIEWED",
+      "Review the current valid plan",
+      "RUNNING",
+      "Billable resources",
+      "Delete the running simulated resource",
+      "DELETED"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "unlabelled_controls": 0,
+    "axe_desktop": [],
+    "axe_mobile": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 8,
+    "demo": "08-azure.html",
+    "checks": [
+      "DRAFT",
+      "Review the current valid plan",
+      "blocks broad inbound",
+      "REVIEWED",
+      "Review the current valid plan",
+      "RUNNING",
+      "Billable resources",
+      "Delete the running simulated resource",
+      "DELETED"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "unlabelled_controls": 0,
+    "axe_desktop": [],
+    "axe_mobile": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 9,
+    "demo": "09-gcp.html",
+    "checks": [
+      "DRAFT",
+      "Review the current valid plan",
+      "blocks broad inbound",
+      "REVIEWED",
+      "Review the current valid plan",
+      "RUNNING",
+      "Billable resources",
+      "Delete the running simulated resource",
+      "DELETED"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "unlabelled_controls": 0,
+    "axe_desktop": [],
+    "axe_mobile": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 10,
+    "demo": "10-multicloud.html",
+    "checks": [
+      "PASS",
+      "Shared identity dependency failed",
+      "FAIL",
+      "PASS",
+      "FAIL"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "unlabelled_controls": 0,
+    "axe_desktop": [],
+    "axe_mobile": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 11,
+    "demo": "11-security.html",
+    "checks": [
+      "DENY",
+      "ALLOW",
+      "Scope mismatch",
+      "Explicit deny"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "unlabelled_controls": 0,
+    "axe_desktop": [],
+    "axe_mobile": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 12,
+    "demo": "12-economics.html",
+    "checks": [
+      "$103.80",
+      "$85.80",
+      "$49.30"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "unlabelled_controls": 0,
+    "axe_desktop": [],
+    "axe_mobile": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 13,
+    "demo": "13-advanced.html",
+    "checks": [
+      "Possible with protocol",
+      "No majority",
+      "Unavailable"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "unlabelled_controls": 0,
+    "axe_desktop": [],
+    "axe_mobile": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  }
+]

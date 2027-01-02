@@ -44,6 +44,121 @@ import { useNavigate } from "react-router-dom";
 import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { useSyncedTopic } from "../utils/navigation";
+import { CloudPhase6Supplement } from "./CloudPhase6Widgets";
+
+const PHASE6_CLOUD_MOD_02_DATA = {
+  "module": 2,
+  "kicker": "Phase 6 Supplement · Module 02",
+  "title": "Trace a private cloud network",
+  "liveDemo": {
+    "href": "/cloud-content/demos/02-network-trace.html",
+    "label": "Live Simulation: 02-network-trace.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Compare inbound, private, outbound and inspection routes. This supplement adds practical evidence to the existing course rather than replacing its theory."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud02-architecture.svg",
+      "alt": "Internet → LB → private app; NAT and endpoint",
+      "width": 1200,
+      "height": 660,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original illustrative diagram; not measured or vendor artwork."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Network path simulator](/cloud-content/demos/02-network-trace.html). No cloud account is required; the model uses synthetic data."
+    },
+    {
+      "type": "h3",
+      "text": "Follow packets, not just service icons"
+    },
+    {
+      "type": "p",
+      "text": "Design an illustrative VPC with CIDR 10.20.0.0/16. Use dedicated public ingress subnets, private application subnets and isolated data subnets. Example ranges: 10.20.10.0/24 public, 10.20.20.0/24 application and 10.20.30.0/24 inspection/data example. Non-overlapping subnets are a prerequisite for clear routing. Real workloads need explicit route table association, return routes, policy and working next hops."
+    },
+    {
+      "type": "p",
+      "text": "A load balancer accepts HTTPS on port 443; it forwards only to healthy app targets on a private service port such as 8080. The application does not need a public address. A NAT service can provide outbound connections to external destinations without making a private application directly reachable from the internet. In the fixed exercise, a private endpoint provides a separate service route to object storage. Actual provider endpoint routing and network-policy semantics differ. NAT and gateways are not firewalls and must not substitute for security policies."
+    },
+    {
+      "type": "p",
+      "text": "Route lookup uses longest-prefix matching in the conventional IPv4 model. If 10.20.30.0/24, 10.20.0.0/16 and 0.0.0.0/0 all match a destination of 10.20.30.15, the /24 route is most specific. This exercise models an inspection next hop, not a default AWS VPC configuration; deploying inspection needs provider-supported route targets and symmetric return behavior."
+    },
+    {
+      "type": "h3",
+      "text": "Guided troubleshooting"
+    },
+    {
+      "type": "p",
+      "text": "Choose Internet → public HTTPS load balancer. With the modeled ingress rule enabled, the path is allowed. Disable it and observe the block. Choose direct inbound to the private app: it is blocked even if HTTPS ingress is allowed at the public load balancer. Switch to private app → internet and remove the NAT route. The path is blocked because no route matches 203.0.113.10 (documentation-only address). Re-enable NAT. Select inspection: /24 overrides /16. Select private storage and disable the endpoint; this private-only path is unavailable. In production an alternative public endpoint might exist and must be governed deliberately."
+    },
+    {
+      "type": "p",
+      "text": "Use this troubleshooting sequence: source and destination → DNS resolution → route selection → network controls → target listener → health check → return path. A packet path model cannot prove TCP or TLS success."
+    },
+    {
+      "type": "h3",
+      "text": "Interview and practice"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Why does a public subnet not automatically make every instance public? **Answer:** Routing alone is insufficient; address assignment, inbound rules and listeners matter.",
+        "Which route wins for 10.20.30.15? **Answer:** /24 under longest-prefix matching.",
+        "Can a successful health check guarantee an application request succeeds? **Answer:** No; health checks may be shallow, and application dependencies can fail.",
+        "Design two zones and two app subnets. **Answer:** Use distinct non-overlapping ranges, resilient ingress, least-privilege app access, and zone-aware egress/endpoint choices."
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud02-lab.webp",
+      "alt": "Module 02 Cloud Networking: VPCs, Subnets & Gateways: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 1100,
+      "height": 959,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud02-mobile.webp",
+      "alt": "Module 02 Cloud Networking: VPCs, Subnets & Gateways: Actual mobile Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 390,
+      "height": 1488,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual mobile Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cloud-content/fixtures/cloud-learner-lab.zip",
+      "label": "cloud-learner-lab.zip"
+    },
+    {
+      "href": "/cloud-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/cloud-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no cloud account, credentials, billing API, or real provisioning). Synthetic USD rates and recovery timings are illustrative educational models — not live provider quotes or guarantees.",
+  "qa": [],
+  "references": [
+    {
+      "label": "AWS VPC route tables",
+      "href": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+    },
+    {
+      "label": "AWS internet gateways",
+      "href": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 2: CLOUD NETWORKING                                 */
@@ -481,6 +596,7 @@ return (
             </main>
           </div>
         </div>
+        <CloudPhase6Supplement data={PHASE6_CLOUD_MOD_02_DATA} />
       </div>
     </div>
   );

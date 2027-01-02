@@ -1,0 +1,15 @@
+{
+  "total": 34,
+  "by_kind": {
+    "photograph": 4,
+    "original diagram": 13,
+    "actual browser capture": 17
+  },
+  "total_image_bytes": 1145069,
+  "webp_decode": "PASS",
+  "svg_parse": "PASS",
+  "asset_manifest_paths": "PASS",
+  "manuscript_image_references": "PASS",
+  "all_demo_link_paths": "PASS",
+  "learner_zip_integrity": "PASS"
+}

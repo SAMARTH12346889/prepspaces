@@ -44,6 +44,135 @@ import { useNavigate } from "react-router-dom";
 import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { useSyncedTopic } from "../utils/navigation";
+import { CloudPhase6Supplement } from "./CloudPhase6Widgets";
+
+const PHASE6_CLOUD_MOD_03_DATA = {
+  "module": 3,
+  "kicker": "Phase 6 Supplement · Module 03",
+  "title": "VM sizing and autoscaling with warmup",
+  "liveDemo": {
+    "href": "/cloud-content/demos/03-autoscale.html",
+    "label": "Live Simulation: 03-autoscale.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Exploit the teaching model to compare warmup, target and maximum capacity. This supplement adds practical evidence to the existing course rather than replacing its theory."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud03-architecture.svg",
+      "alt": "Demand → controller → pending VMs → ready",
+      "width": 1200,
+      "height": 580,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original illustrative diagram; not measured or vendor artwork."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/server-rack-cabling.webp",
+      "alt": "Rear of rack-mounted servers with network cabling",
+      "width": 699,
+      "height": 1050,
+      "badge": "Licensed Photograph (CC BY-SA 3.0)",
+      "caption": "Photograph: Rear of rack-mounted servers with network cabling — Abigor, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [source](https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg). Resized and converted to WebP."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Autoscaling simulator](/cloud-content/demos/03-autoscale.html). No cloud account is required; the model uses synthetic data."
+    },
+    {
+      "type": "h3",
+      "text": "Sizing and scaling are related, not interchangeable"
+    },
+    {
+      "type": "p",
+      "text": "A VM machine family describes a combination of compute, memory, network and accelerator characteristics. CPU-bound work may benefit from compute-optimized resources; memory-intensive caches need sufficient memory; I/O-bound workloads may hit disk or network limits first. A vCPU count alone does not tell you throughput. Measure requests per second, p95/p99 latency, CPU, memory, queue age and downstream limits before selecting resources."
+    },
+    {
+      "type": "p",
+      "text": "Horizontal scaling adds replicas; vertical scaling changes capacity of a resource. Horizontal scaling works best when replicas can accept interchangeable requests, with persistent state externalized or coordinated. A target-tracking controller uses a workload metric and a desired target. The goal is not simply maximum utilization: keep headroom for bursts, health checks, cold starts and dependency saturation. Scaling requires quotas, placement and healthy initialization. A scale-out request creates pending capacity; only healthy ready capacity serves new traffic."
+    },
+    {
+      "type": "h3",
+      "text": "Worked autoscaling timeline"
+    },
+    {
+      "type": "p",
+      "text": "The teaching simulator uses 100 requests/minute maximum capacity per ready instance and target 70%. The desired count is ceil(demand/(100×0.70)), clamped between minimum 2 and maximum 6. It starts with two ready instances; pending instances take two one-minute ticks to become ready. It records served=min(demand, ready×100), rejected=demand−served. There is no retry queue; this is a discrete model, not the actual autoscaling algorithm of any vendor."
+    },
+    {
+      "type": "p",
+      "text": "At minute 3, demand rises from 120 to 520. Desired=ceil(520/70)=8, capped to six. Two ready instances serve 200 and 320 requests are rejected. Four new instances warm up. At minute 5, six are ready, so 520 are served and zero rejected. At later points the policy may scale in after warmup. The model applies scale-in at the next interval, not during warmup; providers use more nuanced stabilization and safeguards."
+    },
+    {
+      "type": "h3",
+      "text": "Practice and answers"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Set max to 3. **Answer:** Peak desired becomes three; after warmup a 520 request/minute load still exceeds 300 capacity, so 220/minute remain unserved.",
+        "Raise min from two to four (max six). **Answer:** At the spike, if four are ready, 400 can be served and 120 rejected before extra capacity arrives. More baseline capacity costs money.",
+        "Compare a ramp with a sudden spike. **Answer:** Gradual demand gives a delayed controller more time to add capacity. Consider predictive or scheduled capacity for known events.",
+        "What if only the database saturates? **Answer:** Scaling app replicas can increase contention; use admission control, pooling, query improvements or database capacity measures.",
+        "Why may CPU target tracking fail for a queue worker? **Answer:** Queue age/backlog and service rate may better represent work and latency goals."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Interview:** Explain min, max, desired, pending, healthy and actual traffic separately; autoscaling is not an SLA."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud03-lab.webp",
+      "alt": "Module 03 Cloud Compute: Virtual Machines to Serverless: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 1100,
+      "height": 1393,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud03-mobile.webp",
+      "alt": "Module 03 Cloud Compute: Virtual Machines to Serverless: Actual mobile Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 390,
+      "height": 2127,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual mobile Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cloud-content/fixtures/cloud-learner-lab.zip",
+      "label": "cloud-learner-lab.zip"
+    },
+    {
+      "href": "/cloud-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/cloud-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no cloud account, credentials, billing API, or real provisioning). Synthetic USD rates and recovery timings are illustrative educational models — not live provider quotes or guarantees.",
+  "qa": [],
+  "references": [
+    {
+      "label": "AWS target tracking scaling policies",
+      "href": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+    },
+    {
+      "label": "Azure VM Scale Sets",
+      "href": "https://learn.microsoft.com/en-us/azure/virtual-machines/flexible-virtual-machine-scale-sets"
+    },
+    {
+      "label": "Google Cloud managed instance groups",
+      "href": "https://docs.cloud.google.com/compute/docs/instance-groups"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 3: COMPUTE                                          */
@@ -460,6 +589,7 @@ return (
             </main>
           </div>
         </div>
+        <CloudPhase6Supplement data={PHASE6_CLOUD_MOD_03_DATA} />
       </div>
     </div>
   );

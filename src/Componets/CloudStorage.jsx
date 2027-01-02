@@ -52,6 +52,99 @@ import { useNavigate } from "react-router-dom";
 import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { useSyncedTopic } from "../utils/navigation";
+import { CloudPhase6Supplement } from "./CloudPhase6Widgets";
+
+const PHASE6_CLOUD_MOD_04_DATA = {
+  "module": 4,
+  "kicker": "Phase 6 Supplement · Module 04",
+  "title": "Redundancy and independent backups",
+  "liveDemo": {
+    "href": "/cloud-content/demos/04-storage.html",
+    "label": "Live Simulation: 04-storage.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Change scheme, logical data and failures. This supplement adds practical evidence to the existing course rather than replacing its theory."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud04-architecture.svg",
+      "alt": "Object → copies or shards; separate backup",
+      "width": 1200,
+      "height": 580,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original illustrative diagram; not measured or vendor artwork."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Storage failure simulator](/cloud-content/demos/04-storage.html). No cloud account is required; the model uses synthetic data."
+    },
+    {
+      "type": "h3",
+      "text": "Understand the data and redundancy mechanisms"
+    },
+    {
+      "type": "p",
+      "text": "Block storage exposes a volume of addressable blocks, commonly used for VM disks or database files. File storage exposes hierarchical names and file access semantics (e.g., NFS or SMB). Object storage exposes named objects with metadata through service APIs, rather than ordinary shared POSIX filesystem semantics. Select based on access pattern, consistency requirements, latency, throughput, IOPS, durability, sharing and pricing."
+    },
+    {
+      "type": "p",
+      "text": "Replicating three full copies of 100 GiB consumes 300 GiB logical physical payload in the model. A 4+2 erasure code divides data into four equally sized data shards and computes two parity shards; six stored fragments contain 150 GiB of payload. With ideal reconstruction, any four accessible shards suffice, allowing loss of up to two. Actual storage includes metadata, alignment, repair traffic and availability placement. Real object services do not expose every internal replica or erasure layout to customers."
+    },
+    {
+      "type": "p",
+      "text": "Replication copies current state and may reproduce corruption, deletion or bad application writes. A separately retained backup or version history lets recovery move to a prior good state. Independent retention, identity, encryption keys, region placement and restore testing prevent a replicated mistake from becoming permanent. Availability measures the ability to access data at a given time; durability measures its probability of surviving over a defined interval. These are not interchangeable."
+    },
+    {
+      "type": "h3",
+      "text": "Practical lab and answers"
+    },
+    {
+      "type": "p",
+      "text": "Start with 100 GiB, three copies and one failed copy. Storage is 300 GiB and data remains readable. Switch to 4+2; physical payload becomes 150 GiB. Increase lost shards to two: readable. Increase to three: fewer than four remain, so unavailable. Disable independent backup: model shows no fallback. Enable it: restoration can be attempted, but it still requires a valid retained backup, accessible key, authorization, destination capacity and verification."
+    },
+    {
+      "type": "p",
+      "text": "**Exercise:** You retain a backup at 12:00, deletion occurs 12:10, and replication applies the deletion to every live copy. **Answer:** Replica count alone does not help. Restore a known-good point, verify completeness and reconcile subsequent legitimate writes where possible. Document measured restore time."
+    },
+    {
+      "type": "p",
+      "text": "**Interview:** Why might 4+2 erasure coding be a poor fit for a tiny latency-sensitive synchronous write path? **Answer:** Encoding, fragment coordination and repair can add complexity and latency; the trade-off depends on workload, not solely storage overhead."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud04-lab.webp",
+      "alt": "Module 04 Cloud Storage: Object, Block & File Systems: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 1100,
+      "height": 944,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cloud-content/fixtures/cloud-learner-lab.zip",
+      "label": "cloud-learner-lab.zip"
+    },
+    {
+      "href": "/cloud-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/cloud-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no cloud account, credentials, billing API, or real provisioning). Synthetic USD rates and recovery timings are illustrative educational models — not live provider quotes or guarantees.",
+  "qa": [],
+  "references": [
+    {
+      "label": "AWS disaster recovery strategies",
+      "href": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-database-disaster-recovery/defining.html"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 4: CLOUD STORAGE                                    */
@@ -1162,14 +1255,15 @@ return (
                 Module 5: Cloud Databases & Distributed Consensus (CAP Theorem, DynamoDB, Aurora & Spanner).
               </p>
               <button
-                disabled
-                className="w-full rounded-xl bg-[#F4F4F5] py-2.5 text-xs font-bold text-neutral-400 cursor-not-allowed"
+                onClick={() => navigate("/learning/cloud/databases")}
+                className="w-full rounded-xl bg-[#111111] py-2.5 text-xs font-bold text-white hover:bg-[#C2410C] transition cursor-pointer"
               >
-                Module 5 Coming Soon
+                Launch Module 5: Databases
               </button>
             </div>
           </div>
         </div>
+        <CloudPhase6Supplement data={PHASE6_CLOUD_MOD_04_DATA} />
       </div>
     </div>
   );

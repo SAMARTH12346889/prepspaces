@@ -65,6 +65,165 @@ import {
 import { useNavigate } from "react-router-dom";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CloudPhase6Supplement } from "./CloudPhase6Widgets";
+
+const PHASE6_CLOUD_MOD_12_DATA = {
+  "module": 12,
+  "kicker": "Phase 6 Supplement · Module 12",
+  "title": "Workload-based infrastructure cost model",
+  "liveDemo": {
+    "href": "/cloud-content/demos/12-economics.html",
+    "label": "Live Simulation: 12-economics.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Change synthetic rates, usage and average fleet size. This supplement adds practical evidence to the existing course rather than replacing its theory."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud12-architecture.svg",
+      "alt": "Compute + storage + transfer + requests + fixed",
+      "width": 1200,
+      "height": 580,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original illustrative diagram; not measured or vendor artwork."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Cloud cost calculator](/cloud-content/demos/12-economics.html). No cloud account is required; the model uses synthetic data."
+    },
+    {
+      "type": "h3",
+      "text": "Cost is a workload equation, not a single price tag"
+    },
+    {
+      "type": "p",
+      "text": "Cloud bills can contain many independent meters: runtime, machine shape, provisioned storage, snapshots, operations, traffic, network appliance processing, public addresses, managed-service fixed fees, logs and support. Some rates depend on region, tier, volume, usage shape, commitments, architecture and tax. Stopping compute may leave disks, snapshots or other resources billable. Budgets and alerts notify; they do not necessarily cap all usage or automatically delete resources."
+    },
+    {
+      "type": "p",
+      "text": "An infrastructure cost exercise must label its assumed currency, period and usage. Use synthetic USD prices here to avoid asserting live provider pricing or free-tier eligibility. The browser calculator never connects to a cloud billing API."
+    },
+    {
+      "type": "h3",
+      "text": "Worked fictional monthly estimate"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Component",
+        "Usage × synthetic rate",
+        "USD/month"
+      ],
+      "rows": [
+        [
+          "Compute",
+          "2 instances × 730 h × $0.05/h",
+          "73.00"
+        ],
+        [
+          "Storage",
+          "100 GiB-month × $0.02/GiB-month",
+          "2.00"
+        ],
+        [
+          "Egress",
+          "200 GiB × $0.09/GiB",
+          "18.00"
+        ],
+        [
+          "Request charges",
+          "2 million × $0.40/million",
+          "0.80"
+        ],
+        [
+          "Other",
+          "fixed illustrative amount",
+          "10.00"
+        ],
+        [
+          "Total",
+          "sum",
+          "103.80"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The 730 hours is an assumed planning month, not every calendar month's actual hours. With egress reduced to zero under these assumptions, total is $85.80; if average instances are reduced to one as well, total is $49.30. Do not remove capacity blindly: return to M3 and M6, check burst handling and one-zone failure load. A cheaper configuration that violates the workload objectives is not automatically better."
+    },
+    {
+      "type": "p",
+      "text": "For provider-specific research, use official calculators: [AWS Pricing Calculator](https://calculator.aws/), [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/), [Google Cloud Pricing Calculator](https://cloud.google.com/products/calculator). Use the actual selected region, service and expected usage. No checkout or sign-up is required for this fictional lab; any real account activity requires independent authorization."
+    },
+    {
+      "type": "h3",
+      "text": "Practice and answers"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "At 20,000 successful operations per month under the fixture, unit cost=$103.80/20,000=$0.00519 per operation, ignoring other business costs.",
+        "Doubling egress to 400 GiB adds $18 at the stated flat rate; total $121.80. Real pricing may be tiered.",
+        "Before choosing a commitment, compare stable baseline usage, contractual constraints and forecast risk. The exercise intentionally does not recommend a purchase or assert a vendor discount.",
+        "To avoid surprise cost, define tagging/allocation, budget alerts, provisioning permissions, cleanup checks and recurring review of idle resources."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Interview:** Why can an apparently cheaper instance create a larger overall bill? **Answer:** It may need more replicas, longer runtime, more data transfer or additional managed-service capacity."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud12-lab.webp",
+      "alt": "Module 12 Cloud Economics & FinOps Cost Optimization: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 1100,
+      "height": 1496,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud12-mobile.webp",
+      "alt": "Module 12 Cloud Economics & FinOps Cost Optimization: Actual mobile Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 390,
+      "height": 2040,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual mobile Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cloud-content/fixtures/cloud-learner-lab.zip",
+      "label": "cloud-learner-lab.zip"
+    },
+    {
+      "href": "/cloud-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/cloud-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no cloud account, credentials, billing API, or real provisioning). Synthetic USD rates and recovery timings are illustrative educational models — not live provider quotes or guarantees.",
+  "qa": [],
+  "references": [
+    {
+      "label": "AWS calculator",
+      "href": "https://calculator.aws/"
+    },
+    {
+      "label": "Azure calculator",
+      "href": "https://azure.microsoft.com/en-us/pricing/calculator/"
+    },
+    {
+      "label": "Google Cloud calculator",
+      "href": "https://cloud.google.com/products/calculator"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 12: CLOUD ECONOMICS & FINOPS                        */
@@ -993,6 +1152,7 @@ return (
             </button>
           </div>
         </div>
+        <CloudPhase6Supplement data={PHASE6_CLOUD_MOD_12_DATA} />
       </div>
     </div>
   );

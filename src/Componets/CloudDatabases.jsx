@@ -53,6 +53,114 @@ import { useNavigate } from "react-router-dom";
 import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { useSyncedTopic } from "../utils/navigation";
+import { CloudPhase6Supplement } from "./CloudPhase6Widgets";
+
+const PHASE6_CLOUD_MOD_05_DATA = {
+  "module": 5,
+  "kicker": "Phase 6 Supplement · Module 05",
+  "title": "Database failover, recovery points and restore",
+  "liveDemo": {
+    "href": "/cloud-content/demos/05-database.html",
+    "label": "Live Simulation: 05-database.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Compare promoting an asynchronous replica with restoring a recoverable backup point. This supplement adds practical evidence to the existing course rather than replacing its theory."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud05-architecture.svg",
+      "alt": "Primary → replica; backup → restore target",
+      "width": 1200,
+      "height": 580,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original illustrative diagram; not measured or vendor artwork."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Database recovery exercise](/cloud-content/demos/05-database.html). No cloud account is required; the model uses synthetic data."
+    },
+    {
+      "type": "h3",
+      "text": "Make a recovery decision using committed data"
+    },
+    {
+      "type": "p",
+      "text": "A managed database service reduces some operational work but cannot choose your business recovery policy. Write-ahead logging, transactions, replication and backups serve different jobs. A synchronous standby may protect committed writes against a particular failure domain when acknowledgements and fencing are configured appropriately. An asynchronous replica can lag; promotion might omit acknowledged-but-not-replicated writes. A read replica is not necessarily an automatic failover target. Read-your-writes and transaction semantics also vary by service."
+    },
+    {
+      "type": "p",
+      "text": "Recovery point objective (RPO) is a maximum acceptable data-loss interval. Recovery time objective (RTO) is a maximum acceptable service-restoration interval. These are targets, not promised service metrics. A restore drill records actual recoverable point and actual restoration time, including provisioning, permissions, keys, routing and validation."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example: 12:00 failure"
+    },
+    {
+      "type": "p",
+      "text": "The last recoverable committed write on an async standby is 11:56, so the modeled loss window is four minutes. Promotion, validation and routing take an illustrative five minutes. The latest usable backup/recovery point is 11:30, so recovery from it loses up to 30 minutes and takes 45 minutes in the fixture. If RPO=5 and RTO=15, replica promotion meets both modeled targets; restoring 11:30 does not. This does not prove promotion is safe when the primary has corrupted data."
+    },
+    {
+      "type": "p",
+      "text": "Open the lab, compare promote vs restore. Change lag to 12 minutes: RPO is missed even if the modeled recovery time remains five. For accidental corruption, pick a known-good pre-corruption point via available PITR rather than blindly promoting a replica that has replayed the bad transaction."
+    },
+    {
+      "type": "h3",
+      "text": "Recovery runbook"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Detect and declare the incident. Identify the affected database and last healthy writes.",
+        "Pause or fence writers as appropriate; avoid creating two authoritative primaries.",
+        "Select a recoverable replica or independent restore point; ensure keys, credentials and capacity exist.",
+        "Restore/promote to a target; validate row counts, relevant invariants and representative read/write transactions.",
+        "Switch application endpoint carefully, monitor errors and replication, and reconcile ambiguous writes idempotently.",
+        "Document actual RPO/RTO and repair the backup/replication gap."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Interview:** Does a managed multi-zone database automatically provide cross-region DR? **Answer:** No; understand the service's topology, selected options, recovery path and region-wide failure assumptions. PITR retention is not a substitute for successful restore testing."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud05-lab.webp",
+      "alt": "Module 05 Managed Cloud Databases: RDS, DynamoDB & Aurora: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 1100,
+      "height": 992,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cloud-content/fixtures/cloud-learner-lab.zip",
+      "label": "cloud-learner-lab.zip"
+    },
+    {
+      "href": "/cloud-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/cloud-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no cloud account, credentials, billing API, or real provisioning). Synthetic USD rates and recovery timings are illustrative educational models — not live provider quotes or guarantees.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Azure disaster recovery architecture",
+      "href": "https://learn.microsoft.com/en-us/azure/architecture/reliability/disaster-recovery"
+    },
+    {
+      "label": "AWS database disaster recovery strategy",
+      "href": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-database-disaster-recovery/defining.html"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 5: CLOUD DATABASES                                  */
@@ -1140,14 +1248,15 @@ return (
                 Module 6: Cloud Security, Identity & Zero-Trust Architecture (IAM, KMS, OAuth2 & Network Isolation).
               </p>
               <button
-                disabled
-                className="w-full rounded-xl bg-[#F4F4F5] py-2.5 text-xs font-bold text-neutral-400 cursor-not-allowed"
+                onClick={() => navigate("/learning/cloud/architecture")}
+                className="w-full rounded-xl bg-[#111111] py-2.5 text-xs font-bold text-white hover:bg-[#C2410C] transition cursor-pointer"
               >
-                Module 6 Coming Soon
+                Launch Module 6: Architecture
               </button>
             </div>
           </div>
         </div>
+        <CloudPhase6Supplement data={PHASE6_CLOUD_MOD_05_DATA} />
       </div>
     </div>
   );

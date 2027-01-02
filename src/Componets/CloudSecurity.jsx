@@ -61,6 +61,108 @@ import {
 import { useNavigate } from "react-router-dom";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CloudPhase6Supplement } from "./CloudPhase6Widgets";
+
+const PHASE6_CLOUD_MOD_11_DATA = {
+  "module": 11,
+  "kicker": "Phase 6 Supplement · Module 11",
+  "title": "Scoped permissions and access decisions",
+  "liveDemo": {
+    "href": "/cloud-content/demos/11-security.html",
+    "label": "Live Simulation: 11-security.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Evaluate a simplified access policy with a scoped role. This supplement adds practical evidence to the existing course rather than replacing its theory."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud11-architecture.svg",
+      "alt": "Principal → scope → policy → decision",
+      "width": 1200,
+      "height": 580,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original illustrative diagram; not measured or vendor artwork."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Least-privilege simulator](/cloud-content/demos/11-security.html). No cloud account is required; the model uses synthetic data."
+    },
+    {
+      "type": "h3",
+      "text": "Identity, authorization and least privilege"
+    },
+    {
+      "type": "p",
+      "text": "Authentication establishes who or what is making a request. Authorization determines whether that authenticated principal may perform a particular action on a resource, under applicable conditions. Network reachability is separate: a request might reach a private endpoint and still be denied by IAM, or a correctly authorized principal might have no network path."
+    },
+    {
+      "type": "p",
+      "text": "A human role should reflect job duties, and machine-to-machine access should use workload identity with short-lived credentials where possible. Grant the smallest required action and scope, review inheritance, capture access decisions, and separate administrative authority from application identity. Never paste access keys, tokens or passwords into the browser lab. Use safe fixtures and inspect policy assumptions, not live account data."
+    },
+    {
+      "type": "p",
+      "text": "AWS IAM policies and permission boundaries, Azure role assignments at management scopes, and Google Cloud IAM roles and policies have distinct evaluation rules. The exercise intentionally uses a simplified decision table: Reader can read; Operator can read/restart; Administrator can read/restart/delete; scope must match; an explicit toy deny wins. It does not claim to implement any vendor's complete policy system."
+    },
+    {
+      "type": "h3",
+      "text": "Guided access-review experiment"
+    },
+    {
+      "type": "p",
+      "text": "Start Reader, Development scope, Development resource, Delete: DENY. Select Operator and Restart: ALLOW. Switch resource to Production: scope mismatch, DENY. Move resource back to Development and apply explicit deny: DENY. A role called Administrator in this model is still scope-limited. Actual roles can have inheritance, conditions, identity and resource policies, deny rules, organization guardrails and service-specific exceptions."
+    },
+    {
+      "type": "h3",
+      "text": "Practice and controls"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "A pipeline only needs to read artifacts from one bucket. **Answer:** Scope access to the relevant object path/resources and required read actions, use workload identity, and verify audit events; do not give blanket admin.",
+        "An app can connect to a database endpoint but receives permission denied. **Answer:** Keep network and identity tests separate; review service identity, database permissions and scope.",
+        "Why rotate secrets and restrict encryption key access? **Answer:** A compromised credential or key affects recoverability and confidentiality; design rotation and recovery with access logging and approved procedures.",
+        "Why record denied decisions in a drill? **Answer:** They provide evidence that guardrails work and highlight mis-scoped access; protect logs from containing secrets."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Interview:** Zero trust is not simply a firewall or a VPN. It requires explicit identity, context and least privilege across request boundaries, with ongoing verification and observability."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud11-lab.webp",
+      "alt": "Module 11 Cloud Security, IAM & Zero-Trust Governance: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+      "width": 1100,
+      "height": 1028,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cloud-content/fixtures/cloud-learner-lab.zip",
+      "label": "cloud-learner-lab.zip"
+    },
+    {
+      "href": "/cloud-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/cloud-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no cloud account, credentials, billing API, or real provisioning). Synthetic USD rates and recovery timings are illustrative educational models — not live provider quotes or guarantees.",
+  "qa": [],
+  "references": [
+    {
+      "label": "NIST Zero Trust architecture",
+      "href": "https://csrc.nist.gov/pubs/sp/800/207/final"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 11: CLOUD SECURITY ARCHITECTURE                     */
@@ -1138,6 +1240,7 @@ return (
             </button>
           </div>
         </div>
+        <CloudPhase6Supplement data={PHASE6_CLOUD_MOD_11_DATA} />
       </div>
     </div>
   );

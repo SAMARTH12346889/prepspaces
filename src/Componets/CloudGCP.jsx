@@ -51,6 +51,102 @@ import {
 import { useNavigate } from "react-router-dom";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CloudPhase6Supplement } from "./CloudPhase6Widgets";
+
+const PHASE6_CLOUD_MOD_09_DATA = {
+  "module": 9,
+  "kicker": "Phase 6 Supplement · Module 09",
+  "title": "Google Cloud Compute Engine console workflow",
+  "liveDemo": {
+    "href": "/cloud-content/demos/09-gcp.html",
+    "label": "Live Simulation: 09-gcp.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Review a synthetic Compute Engine plan, simulate creation and cleanup. This supplement adds practical evidence to the existing course rather than replacing its theory."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud09-architecture.svg",
+      "alt": "Project → global VPC → regional subnet → zonal VM",
+      "width": 1200,
+      "height": 580,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original illustrative diagram; not measured or vendor artwork."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open Google Cloud guided console exercise](/cloud-content/demos/09-gcp.html). No cloud account is required; the model uses synthetic data."
+    },
+    {
+      "type": "h3",
+      "text": "Google Cloud: global network, regional subnet, zonal VM"
+    },
+    {
+      "type": "p",
+      "text": "A Google Cloud project groups resources, IAM policy and service usage and associates with billing when applicable. The VPC network is global; subnets are regional. A Compute Engine VM is zonal, with machine type, boot disk, network interfaces and access configuration. A regional managed instance group (MIG) can place replicas across zones, depending on configuration; a zonal group cannot by itself tolerate a full zone outage."
+    },
+    {
+      "type": "p",
+      "text": "Read the [official Compute Engine create/start guide](https://docs.cloud.google.com/compute/docs/instances/create-start-instance), including Machine configuration, OS and storage, Networking, Security and equivalent-code options if offered. Do not enable services or submit a real create action merely to finish the lesson. The original educational workflow intentionally does not copy Google's console interface."
+    },
+    {
+      "type": "h3",
+      "text": "Guided console practice — no account required"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Choose synthetic project scope and training location; in a real console select the correct project, region and zone.",
+        "Choose an illustrative machine type and boot image. These are training sizes, not exact available Google SKUs.",
+        "Set a 20 GiB disk. Review the network interface, external IP decision, firewall and workload identity. Keep the training VM private.",
+        "Review plan, simulate create and inspect RUNNING in browser memory. The lab cannot provision a real VM. Test unsafe broad administrative access and see the local training guardrail reject it (not a Google policy emulator).",
+        "Simulate delete and verify DELETED. Real cleanup includes persistent disks, static IPs, snapshots, load balancers and other dependencies as applicable.",
+        "For production, inspect the official [MIG documentation](https://docs.cloud.google.com/compute/docs/instance-groups). Instance templates, autoscaling and autohealing have distinct roles; a load-balancer health check routes traffic while an autohealing check may trigger replacement."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Practice:** Compare AWS's regional VPC/AZ subnet with GCP's global VPC/regional subnet. **Answer:** Their scope models differ, so avoid mapping subnet placement one-to-one. Azure VNet is regional; its subnets are scoped inside that VNet. **Interview:** Will autoscaling repair an unhealthy VM automatically? **Answer:** Autoscaling changes capacity; autohealing/health checks determine repair in their configured context. Validate the actual group behavior."
+    },
+    {
+      "type": "figure",
+      "src": "/cloud-content/assets/cloud09-lab.webp",
+      "alt": "Module 09 Google Cloud Platform (GCP) Architecture: Actual desktop Chromium screenshot of the supplied standalone provider guided simulation in REVIEWED state (not a live provider console).",
+      "width": 1100,
+      "height": 1360,
+      "badge": "Actual Standalone Lab Capture (Not a Live Cloud Console)",
+      "caption": "Actual desktop Chromium screenshot of the supplied standalone provider guided simulation in REVIEWED state (not a live provider console)."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cloud-content/fixtures/cloud-learner-lab.zip",
+      "label": "cloud-learner-lab.zip"
+    },
+    {
+      "href": "/cloud-content/qa/engine-test-results.txt",
+      "label": "qa/engine-test-results.txt"
+    },
+    {
+      "href": "/cloud-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive lab runs purely in your browser using deterministic local fixtures (no cloud account, credentials, billing API, or real provisioning). Synthetic USD rates and recovery timings are illustrative educational models — not live provider quotes or guarantees.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Google Cloud Compute Engine instance guide",
+      "href": "https://docs.cloud.google.com/compute/docs/instances/create-start-instance"
+    },
+    {
+      "label": "Google Cloud MIGs",
+      "href": "https://docs.cloud.google.com/compute/docs/instance-groups"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 9: GOOGLE CLOUD ARCHITECTURE                        */
@@ -883,6 +979,7 @@ return (
           </div>
         </div>
 
+        <CloudPhase6Supplement data={PHASE6_CLOUD_MOD_09_DATA} />
       </div>
     </div>
   );

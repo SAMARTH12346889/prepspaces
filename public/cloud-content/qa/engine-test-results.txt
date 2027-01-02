@@ -1,0 +1,32 @@
+PASS VM packing and N-1
+PASS RAM bound
+PASS one host failure removes capacity
+PASS longest prefix over default
+PASS route miss
+PASS private direct inbound blocked
+PASS HTTPS permitted/denied
+PASS NAT outbound removed
+PASS private endpoint removed
+PASS scale spike ready delayed
+PASS min/max and accounting
+PASS steady workload no reject
+PASS invalid scale range
+PASS replication 3x and two tolerated
+PASS 4+2 1.5x and two tolerated
+PASS independent backup absence
+PASS replica vs backup
+PASS N-1 undercapacity
+PASS N-1 adequate
+PASS valid provider plan
+PASS broad administration rejected
+PASS invalid name, disk, scope
+PASS DR both objectives
+PASS common mode dependency
+PASS lag misses RPO
+PASS scope and role
+PASS toy deny overrides allow
+PASS worked cost total
+PASS zero egress removes component
+PASS quorum + cached response
+PASS majority but cache miss origin down
+31 engine assertions PASS

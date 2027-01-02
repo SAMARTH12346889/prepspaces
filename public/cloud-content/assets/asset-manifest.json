@@ -1,0 +1,324 @@
+[
+  {
+    "filename": "datacenter-rack-row.webp",
+    "kind": "photograph",
+    "alt": "Rack of computers in a datacenter",
+    "width": 1024,
+    "height": 768,
+    "bytes": 94414,
+    "author": "Wil Weterings (Wilweterings)",
+    "license": "Public domain dedication",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Datacenter.jpg",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "changes": "Resized and converted to WebP; EXIF removed."
+  },
+  {
+    "filename": "datacenter-aisle.webp",
+    "kind": "photograph",
+    "alt": "Server racks in a datacenter aisle",
+    "width": 1280,
+    "height": 853,
+    "bytes": 148056,
+    "author": "Carl Lender",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "changes": "Resized and converted to WebP; EXIF removed."
+  },
+  {
+    "filename": "datacenter-cabinet-row.webp",
+    "kind": "photograph",
+    "alt": "Row of computer servers housed in cabinets",
+    "width": 1280,
+    "height": 853,
+    "bytes": 143384,
+    "author": "CSIRO",
+    "license": "CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "changes": "Resized and converted to WebP; EXIF removed."
+  },
+  {
+    "filename": "server-rack-cabling.webp",
+    "kind": "photograph",
+    "alt": "Rear of rack-mounted servers with network cabling",
+    "width": 699,
+    "height": 1050,
+    "bytes": 122938,
+    "author": "Abigor",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized and converted to WebP; EXIF removed."
+  },
+  {
+    "filename": "cloud01-architecture.svg",
+    "kind": "original diagram",
+    "width": 1200,
+    "height": 660,
+    "bytes": 7330,
+    "alt": "Two physical hosts with type-1 hypervisors, guest OS and application VMs; 8 modeled VM slots per host and 8 after one host fails.",
+    "source": "Original illustrative diagram; not measured or vendor artwork."
+  },
+  {
+    "filename": "cloud02-architecture.svg",
+    "kind": "original diagram",
+    "width": 1200,
+    "height": 660,
+    "bytes": 5410,
+    "alt": "Illustrative VPC topology with public load balancer, private application, outbound NAT, inspection and private object-storage endpoint; specific route wins.",
+    "source": "Original illustrative diagram; not measured or vendor artwork."
+  },
+  {
+    "filename": "cloud03-architecture.svg",
+    "kind": "original diagram",
+    "width": 1200,
+    "height": 580,
+    "bytes": 3453,
+    "alt": "Scaling is a delayed control loop: Demand \u2192 controller \u2192 pending VMs \u2192 ready. Warmup creates an overload window; Bounded by quotas and max size",
+    "source": "Original illustrative diagram; not measured or vendor artwork."
+  },
+  {
+    "filename": "cloud04-architecture.svg",
+    "kind": "original diagram",
+    "width": 1200,
+    "height": 580,
+    "bytes": 3587,
+    "alt": "Redundancy and backup are different: Object \u2192 copies or shards; separate backup. Durability \u2260 availability; Replication \u2260 point-in-time backup",
+    "source": "Original illustrative diagram; not measured or vendor artwork."
+  },
+  {
+    "filename": "cloud05-architecture.svg",
+    "kind": "original diagram",
+    "width": 1200,
+    "height": 580,
+    "bytes": 3484,
+    "alt": "Plan database recovery, not only failover: Primary \u2192 replica; backup \u2192 restore target. RPO is loss window objective; RTO is recovery time objective",
+    "source": "Original illustrative diagram; not measured or vendor artwork."
+  },
+  {
+    "filename": "cloud06-architecture.svg",
+    "kind": "original diagram",
+    "width": 1200,
+    "height": 660,
+    "bytes": 4131,
+    "alt": "Load balancer with three zones, unavailable zone A, surviving B/C each 200; 400 surviving capacity and 50 unserved; separate resilient data tier.",
+    "source": "Original illustrative diagram; not measured or vendor artwork."
+  },
+  {
+    "filename": "cloud07-architecture.svg",
+    "kind": "original diagram",
+    "width": 1200,
+    "height": 580,
+    "bytes": 3445,
+    "alt": "AWS launch, review and cleanup: Account \u2192 VPC \u2192 subnet \u2192 EC2 + EBS. Illustrative AWS resource mapping; No actual AWS resource created",
+    "source": "Original illustrative diagram; not measured or vendor artwork."
+  },
+  {
+    "filename": "cloud08-architecture.svg",
+    "kind": "original diagram",
+    "width": 1200,
+    "height": 580,
+    "bytes": 3477,
+    "alt": "Azure resource organization and VM review: Subscription \u2192 resource group \u2192 VNet \u2192 VM. Resource group is not a network; Region and VM zone are distinct",
+    "source": "Original illustrative diagram; not measured or vendor artwork."
+  },
+  {
+    "filename": "cloud09-architecture.svg",
+    "kind": "original diagram",
+    "width": 1200,
+    "height": 580,
+    "bytes": 3494,
+    "alt": "Google Cloud VM location and project scope: Project \u2192 global VPC \u2192 regional subnet \u2192 zonal VM. Global network, regional subnets; MIG can span multiple zones",
+    "source": "Original illustrative diagram; not measured or vendor artwork."
+  },
+  {
+    "filename": "cloud10-architecture.svg",
+    "kind": "original diagram",
+    "width": 1200,
+    "height": 660,
+    "bytes": 4703,
+    "alt": "Active primary and prepared secondary cloud with asynchronous replica, traffic steering and shared identity failure dependency; modeled loss and recovery window.",
+    "source": "Original illustrative diagram; not measured or vendor artwork."
+  },
+  {
+    "filename": "cloud11-architecture.svg",
+    "kind": "original diagram",
+    "width": 1200,
+    "height": 580,
+    "bytes": 3439,
+    "alt": "Identity is not permission: Principal \u2192 scope \u2192 policy \u2192 decision. Authentication \u2260 authorization; Real providers evaluate different policies",
+    "source": "Original illustrative diagram; not measured or vendor artwork."
+  },
+  {
+    "filename": "cloud12-architecture.svg",
+    "kind": "original diagram",
+    "width": 1200,
+    "height": 580,
+    "bytes": 3496,
+    "alt": "Monthly cost is a sum of separate meters: Compute + storage + transfer + requests + fixed. Synthetic USD rates, not cloud quotes; Compare unit cost and architecture risk",
+    "source": "Original illustrative diagram; not measured or vendor artwork."
+  },
+  {
+    "filename": "cloud13-architecture.svg",
+    "kind": "original diagram",
+    "width": 1200,
+    "height": 580,
+    "bytes": 3486,
+    "alt": "Distinguish quorum from cached availability: Client \u2192 cache \u2192 origin \u2192 majority group. Availability depends on operation; Majority alone does not prove safety",
+    "source": "Original illustrative diagram; not measured or vendor artwork."
+  },
+  {
+    "filename": "cloud01-lab.webp",
+    "kind": "actual browser capture",
+    "width": 1100,
+    "height": 1160,
+    "bytes": 32608,
+    "alt": "Module 01 Cloud Computing & Architecture Course: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud02-lab.webp",
+    "kind": "actual browser capture",
+    "width": 1100,
+    "height": 959,
+    "bytes": 32928,
+    "alt": "Module 02 Cloud Networking: VPCs, Subnets & Gateways: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud02-mobile.webp",
+    "kind": "actual browser capture",
+    "width": 390,
+    "height": 1488,
+    "bytes": 31704,
+    "alt": "Module 02 Cloud Networking: VPCs, Subnets & Gateways: Actual mobile Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud03-lab.webp",
+    "kind": "actual browser capture",
+    "width": 1100,
+    "height": 1393,
+    "bytes": 34862,
+    "alt": "Module 03 Cloud Compute: Virtual Machines to Serverless: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud03-mobile.webp",
+    "kind": "actual browser capture",
+    "width": 390,
+    "height": 2127,
+    "bytes": 31584,
+    "alt": "Module 03 Cloud Compute: Virtual Machines to Serverless: Actual mobile Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud04-lab.webp",
+    "kind": "actual browser capture",
+    "width": 1100,
+    "height": 944,
+    "bytes": 30116,
+    "alt": "Module 04 Cloud Storage: Object, Block & File Systems: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud05-lab.webp",
+    "kind": "actual browser capture",
+    "width": 1100,
+    "height": 992,
+    "bytes": 32258,
+    "alt": "Module 05 Managed Cloud Databases: RDS, DynamoDB & Aurora: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud06-lab.webp",
+    "kind": "actual browser capture",
+    "width": 1100,
+    "height": 992,
+    "bytes": 31376,
+    "alt": "Module 06 Well-Architected Cloud Framework: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud07-lab.webp",
+    "kind": "actual browser capture",
+    "width": 1100,
+    "height": 1360,
+    "bytes": 42724,
+    "alt": "Module 07 Deep AWS Engineering & Architecture Mastery: Actual desktop Chromium screenshot of the supplied standalone provider guided simulation in REVIEWED state (not a live provider console).",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud08-lab.webp",
+    "kind": "actual browser capture",
+    "width": 1100,
+    "height": 1360,
+    "bytes": 43176,
+    "alt": "Module 08 Microsoft Azure Architecture & Enterprise Cloud: Actual desktop Chromium screenshot of the supplied standalone provider guided simulation in REVIEWED state (not a live provider console).",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud09-lab.webp",
+    "kind": "actual browser capture",
+    "width": 1100,
+    "height": 1360,
+    "bytes": 43916,
+    "alt": "Module 09 Google Cloud Platform (GCP) Architecture: Actual desktop Chromium screenshot of the supplied standalone provider guided simulation in REVIEWED state (not a live provider console).",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud10-lab.webp",
+    "kind": "actual browser capture",
+    "width": 1100,
+    "height": 1232,
+    "bytes": 35180,
+    "alt": "Module 10 Multi-Cloud Strategy & Hybrid Architectures: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud10-mobile.webp",
+    "kind": "actual browser capture",
+    "width": 390,
+    "height": 1888,
+    "bytes": 33196,
+    "alt": "Module 10 Multi-Cloud Strategy & Hybrid Architectures: Actual mobile Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud11-lab.webp",
+    "kind": "actual browser capture",
+    "width": 1100,
+    "height": 1028,
+    "bytes": 28586,
+    "alt": "Module 11 Cloud Security, IAM & Zero-Trust Governance: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud12-lab.webp",
+    "kind": "actual browser capture",
+    "width": 1100,
+    "height": 1496,
+    "bytes": 33594,
+    "alt": "Module 12 Cloud Economics & FinOps Cost Optimization: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud12-mobile.webp",
+    "kind": "actual browser capture",
+    "width": 390,
+    "height": 2040,
+    "bytes": 31042,
+    "alt": "Module 12 Cloud Economics & FinOps Cost Optimization: Actual mobile Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  },
+  {
+    "filename": "cloud13-lab.webp",
+    "kind": "actual browser capture",
+    "width": 1100,
+    "height": 935,
+    "bytes": 34492,
+    "alt": "Module 13 Advanced Cloud Systems & Edge Computing: Actual desktop Chromium screenshot of the supplied standalone educational lab in its default scenario.",
+    "source": "Real Chromium 143.0.7499.0 local synthetic browser QA, lossless WebP. Not integrated PrepSpaces staging."
+  }
+]
