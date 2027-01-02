@@ -1,0 +1,122 @@
+[
+  {
+    "filename": "01-intro.ipynb",
+    "code_cells": 2,
+    "sha256": "6d9057a7a9ddf0846a581405d731021cc03f59e27360f670b72496b177af2bbf"
+  },
+  {
+    "filename": "02-numpy.ipynb",
+    "code_cells": 2,
+    "sha256": "dd0b245b882663e4d39f48809a7ae8af28e698d40ebff9d85c2a8577193f2906"
+  },
+  {
+    "filename": "03-pandas.ipynb",
+    "code_cells": 2,
+    "sha256": "addb2a9cf3afbbef7d0adb13d7a30c9ae34be2ec60f9897cfecda1645178b686"
+  },
+  {
+    "filename": "04-eda.ipynb",
+    "code_cells": 2,
+    "sha256": "dc4cfd1a4d9e67e41621f329590b0a5fa08840b8d086986142dd874f123129c9"
+  },
+  {
+    "filename": "05-regression.ipynb",
+    "code_cells": 2,
+    "sha256": "7b3d1a24537af203e76e16411244426b51dd9bbb0057ff3cd6ef28a10db7f197"
+  },
+  {
+    "filename": "06-advanced-regression.ipynb",
+    "code_cells": 2,
+    "sha256": "1f7ce7aa8cb9049a4a0004a04b795bfa860bfeff3016b48bc896a84943930735"
+  },
+  {
+    "filename": "07-classification.ipynb",
+    "code_cells": 2,
+    "sha256": "bf99d66821523f4b319025810721b4437f305b3ee6dd584a079827b07a02fd4c"
+  },
+  {
+    "filename": "08-decision-trees.ipynb",
+    "code_cells": 2,
+    "sha256": "8262b01ea85ecd30d71740d0cd26a603f384b60f90eab51cc1a4e0173e574877"
+  },
+  {
+    "filename": "09-ensemble-learning.ipynb",
+    "code_cells": 2,
+    "sha256": "4b883bfe27317fb3f7fb38c193f8357b30d03211874f9649b61af9bdc384ee84"
+  },
+  {
+    "filename": "10-svm.ipynb",
+    "code_cells": 2,
+    "sha256": "4ec1cab9bc9a252c3843824ea4cc1ef89e40c94a372c11916cad30cf304f625d"
+  },
+  {
+    "filename": "11-knn-naive-bayes.ipynb",
+    "code_cells": 2,
+    "sha256": "cad11eb8781dcf99ec7b2922f36c7dc8e4470c4169ff79c1d7fcd0c8996a16e8"
+  },
+  {
+    "filename": "12-model-evaluation.ipynb",
+    "code_cells": 2,
+    "sha256": "c0bd068a6d1bf8589cc0dd08a2e25d5f710d98f44fb4e3975ffb36f5b0aae6e7"
+  },
+  {
+    "filename": "13-feature-engineering.ipynb",
+    "code_cells": 2,
+    "sha256": "640a433b370b13206b673e77116ea3077315eb2eb5c7f654a3e4f803dc91391c"
+  },
+  {
+    "filename": "14-ml-pipelines.ipynb",
+    "code_cells": 2,
+    "sha256": "65915db45551a3118503770b38da706664874880b54a3e0192f48a9cf9de181f"
+  },
+  {
+    "filename": "15-unsupervised-clustering.ipynb",
+    "code_cells": 2,
+    "sha256": "2f4a6c5c1449bc5155af6965bd121a3455bac868db75f175e8209f2541c83308"
+  },
+  {
+    "filename": "16-dimensionality-reduction.ipynb",
+    "code_cells": 2,
+    "sha256": "86a54f8ce7b1a9c30e02bbe32ec43db33bfb87d65048b00f18affea8b4f14f0f"
+  },
+  {
+    "filename": "17-anomaly-detection.ipynb",
+    "code_cells": 2,
+    "sha256": "2a8a9e40af1cb0c6da51cccbdaa326d3dd1816471b2afa76c34417edf444420d"
+  },
+  {
+    "filename": "18-recommendation-systems.ipynb",
+    "code_cells": 2,
+    "sha256": "4ca1924140ab5964e37aee58744c06ffa8099400556e69fd90faca5c3462af87"
+  },
+  {
+    "filename": "19-time-series-forecasting.ipynb",
+    "code_cells": 2,
+    "sha256": "32ab3878c7f54589160e1ff2d44ce23af926eeab730880653b1c55cd5fd1595c"
+  },
+  {
+    "filename": "20-probabilistic-machine-learning.ipynb",
+    "code_cells": 2,
+    "sha256": "a30e9d47cbdfc6ac462761d2543cd7c6a15c0f67fdae27fe76597e832ec0ade0"
+  },
+  {
+    "filename": "21-advanced-statistical-learning.ipynb",
+    "code_cells": 2,
+    "sha256": "7564a4c1d25ba04143d2fad0fa79c6265696b9a4361a63e961bdda8b998ffbf8"
+  },
+  {
+    "filename": "22-hyperparameter-optimization-xai.ipynb",
+    "code_cells": 2,
+    "sha256": "237061ef0bb9fb7e032607ba50241b840be62eaebd8b062cfbb28d3be1646114"
+  },
+  {
+    "filename": "23-real-world-ml-case-studies.ipynb",
+    "code_cells": 2,
+    "sha256": "23d88867af760d81cbb179ab243ba0d07a993757b63f8479aa47e801ef20adda"
+  },
+  {
+    "filename": "24-final-capstone.ipynb",
+    "code_cells": 2,
+    "sha256": "f4d469916754daff68e4b68fbec8fb2928d6c85ee97fb78d91c1f59d769e6988"
+  }
+]

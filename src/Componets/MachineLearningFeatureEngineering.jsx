@@ -39,6 +39,133 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningFeatureEngineeringSections from "./MachineLearningFeatureEngineeringSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_13_DATA = {
+  "module": 13,
+  "kicker": "Phase 9 Supplement · Module 13",
+  "title": "Train-only preprocessing and feature construction",
+  "liveDemo": {
+    "href": "/ml-content/demos/13-feature-engineering.html",
+    "label": "Live Lab: 13-feature-engineering.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/13-feature-engineering.ipynb",
+    "label": "13-feature-engineering.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/mixed.csv",
+    "label": "mixed.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Feature Engineering & Data Preprocessing · **Placement:** 4. Feature Scaling: StandardScaler vs MinMaxScaler vs RobustScaler vs Normalizer"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml13-architecture.svg",
+      "alt": "Train-only preprocessing and feature construction: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Scaling and leak-free column transforms](/ml-content/demos/13-feature-engineering.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 13 notebook](/ml-content/notebooks/13-feature-engineering.ipynb). · **Dataset:** [Download mixed.csv](/ml-content/datasets/mixed.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Transformations change representation and therefore model behavior. StandardScaler fits μ and population σ on training data, then z=(x−μ)/σ. MinMaxScaler maps using training min/max; new values can be outside [0,1]. RobustScaler centers around median and scales by interquartile range; it is less sensitive to extreme training values. Zero variance requires special handling; scikit-learn's StandardScaler does not divide by zero. Tree models generally do not need scaling for split order, while distance- and gradient-based models often benefit."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "One-hot encoding creates categorical indicator columns without imposing artificial order. Unknown categories at inference require an explicit policy, e.g. ignore in a pipeline, or reject by input contract. Imputation, feature selection, encoding, and scaling must be fit on the training partition. Target encoding is especially leak-prone and needs out-of-fold construction. Log transform requires valid domain and changes interpretation; check units and positivity."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "For train values [2,4,6], μ=4 and population σ=√(8/3)=1.633. Query x=8 has z≈2.449, while min-max query=(8−2)/(6−2)=1.5. This out-of-range transformed value is expected; refitting on the query would contaminate evaluation."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Change transform and incoming value; inspect train statistics and transformed result. Use the notebook's ColumnTransformer to impute numerical data, scale, encode category and fit a logistic model without leaking validation."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Feature engineering is part of the estimator. Use identical fitted transformations for validation and inference; monitor changes in missingness, unknown categories and value distribution."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml13-lab.webp",
+      "alt": "Scaling and leak-free column transforms workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1148,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Scaling and leak-free column transforms workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/preprocessing.html",
+      "href": "https://scikit-learn.org/stable/modules/preprocessing.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningFeatureEngineering() {
   const navigate = useNavigate();
@@ -1039,6 +1166,8 @@ export default function MachineLearningFeatureEngineering() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_13_DATA} />
 
         {/* Bottom Nav: Previous Module / Return Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

@@ -26,6 +26,182 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningRegressionSections from "./MachineLearningRegressionSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_05_DATA = {
+  "module": 5,
+  "kicker": "Phase 9 Supplement · Module 05",
+  "title": "Gradient descent and regression internals",
+  "liveDemo": {
+    "href": "/ml-content/demos/05-regression.html",
+    "label": "Live Lab: 05-regression.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/05-regression.ipynb",
+    "label": "05-regression.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/regression.csv",
+    "label": "regression.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Module 5: Regression Analysis & Linear Models · **Placement:** 10. Cost Functions & Evaluation Metrics: MAE, MSE, RMSE, & R²"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml05-architecture.svg",
+      "alt": "Gradient descent and regression internals: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Animated batch gradient descent and OLS](/ml-content/demos/05-regression.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 05 notebook](/ml-content/notebooks/05-regression.ipynb). · **Dataset:** [Download regression.csv](/ml-content/datasets/regression.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "For y_hat = wx+b, the MSE surface is quadratic in w and b; for more features it remains convex in linear parameters. The normal equations are XᵀXw=Xᵀy for an intercept-augmented X, but solving least squares with QR or SVD is usually numerically safer than explicitly inverting XᵀX. Batch gradient descent provides an iterative alternative and is especially valuable when data is large or models lack closed-form solutions."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Compute predictions and residuals, then update w and b simultaneously from the old gradient: w←w−η(2/n)Σxᵢrᵢ, b←b−η(2/n)Σrᵢ. The learning rate controls the step size; excessively small rates converge slowly and excessively large rates oscillate or diverge. Standardizing input scales often improves conditioning. Loss history is training behavior, not generalization. MAE averages absolute errors; RMSE is the square root of MSE, expressed in target units."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "For x=[−2,−1,0,1,2], y=2x+1, start w=b=0. Initial MSE=9, ∂w=−8, ∂b=−2. η=0.1 gives w=0.8, b=0.2 and MSE=3.52. η=0.6 makes the slope oscillation grow since the w-direction factor is 1−4η=−1.4. The synthetic optimum is w=2,b=1, loss 0."
+    },
+    {
+      "type": "h3",
+      "text": "Confirm the update in Python"
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "r = w*x + b - y\ndw = 2 * np.mean(x*r)\ndb = 2 * np.mean(r)\nw, b = w - rate*dw, b - rate*db"
+    },
+    {
+      "type": "p",
+      "text": "The right-hand side uses both gradients from the old parameters. This is the actual calculation in the notebook and browser model."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Play, pause, step and reset the real gradient animation at η=0.1 and 0.6. Inspect the regression fit and actual losses. Execute the notebook to reproduce the gradient updates and compare with least-squares solution."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Gradient methods minimize the chosen training objective. Convergence is not equivalent to a good model; select preprocessing and hyperparameters on validation data and evaluate unseen data after selection."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml05-notebook-chart.webp",
+      "alt": "Actual stable and divergent gradient descent loss trajectories (log scale)",
+      "width": 737,
+      "height": 424,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Actual stable and divergent gradient descent loss trajectories (log scale). Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml05-gradient-divergence.webp",
+      "alt": "Unstable learning rate 0.6; increasing actual MSE",
+      "width": 1100,
+      "height": 1427,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Unstable learning rate 0.6; increasing actual MSE. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml05-gradient-running.webp",
+      "alt": "Stable learning rate after actual gradient steps; decreasing MSE",
+      "width": 1100,
+      "height": 1427,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Stable learning rate after actual gradient steps; decreasing MSE. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml05-lab.webp",
+      "alt": "Animated batch gradient descent and OLS workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1427,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Animated batch gradient descent and OLS workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml05-mobile.webp",
+      "alt": "Animated batch gradient descent and OLS workbench showing computed fixture values at mobile width",
+      "width": 390,
+      "height": 1853,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Animated batch gradient descent and OLS workbench showing computed fixture values at mobile width. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://developers.google.com/machine-learning/crash-course/linear-regression",
+      "href": "https://developers.google.com/machine-learning/crash-course/linear-regression"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningRegression() {
   const navigate = useNavigate();
@@ -727,6 +903,8 @@ joblib.dump(model, "housing_price_model.pkl")`;
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_05_DATA} />
 
         {/* Bottom Nav: Previous Module / Next Step */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

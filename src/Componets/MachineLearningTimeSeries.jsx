@@ -30,6 +30,142 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import MachineLearningTimeSeriesSections from "./MachineLearningTimeSeriesSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_19_DATA = {
+  "module": 19,
+  "kicker": "Phase 9 Supplement · Module 19",
+  "title": "Time-aware forecasting and backtesting",
+  "liveDemo": {
+    "href": "/ml-content/demos/19-time-series-forecasting.html",
+    "label": "Live Lab: 19-time-series-forecasting.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/19-time-series-forecasting.ipynb",
+    "label": "19-time-series-forecasting.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/series.csv",
+    "label": "series.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Module 19: Time Series Analysis & Forecasting · **Placement:** 2. Trend, Seasonality, Cycles & Noise Patterns"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml19-architecture.svg",
+      "alt": "Time-aware forecasting and backtesting: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Chronological forecasting baselines](/ml-content/demos/19-time-series-forecasting.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 19 notebook](/ml-content/notebooks/19-time-series-forecasting.ipynb). · **Dataset:** [Download series.csv](/ml-content/datasets/series.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Forecasting predicts future values from information available at the forecast origin. A time series may have trend, seasonality, irregular events and stochastic noise. At time t, a lag feature y_{t−1} is valid; a centered moving average that includes future observations is leakage unless used only for retrospective description. A random split can permit future data in training and overstate forecasting ability."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Use a simple persistence baseline y_hat_t=y_{t−1} or seasonal naive y_hat_t=y_{t−s}. A rolling one-step evaluation observes the actual previous value before each next forecast; a fixed-horizon deployment cannot use unknown future actual values. Choose a backtest matching real serving horizon. MAE/RMSE measure error in target units; MAPE is undefined near zero. Walk-forward or expanding-window evaluation preserves time order; fit preprocessing per fold."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "For observed [10,12,11,13,12] and next true 14, persistence predicts 12 (absolute error 2); a 3-value trailing mean (11+13+12)/3=12 also gives error 2. If seasonal period 2, y_{t−2}=13 gives error 1. The browser computes actual one-step forecasts on a fixed holdout series and reports MAE."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Compare persistence, seasonal and trailing-mean forecasts; inspect time axis, forecast errors and observed points. Run series.csv notebook with chronological split and rolling one-step baselines; never use future labels to tune."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Forecasting validation must reproduce the prediction horizon and information set. Reporting rolling one-step accuracy as a multi-step forecast is misleading."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml19-notebook-chart.webp",
+      "alt": "Chronological one-step actual and naive forecast series",
+      "width": 987,
+      "height": 436,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Chronological one-step actual and naive forecast series. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml19-lab.webp",
+      "alt": "Chronological forecasting baselines workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1133,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Chronological forecasting baselines workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
+      "href": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningTimeSeries() {
   const navigate = useNavigate();
@@ -1022,6 +1158,8 @@ export default function MachineLearningTimeSeries() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_19_DATA} />
 
         {/* Bottom Navigation: Previous Module / Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

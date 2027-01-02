@@ -1,0 +1,92 @@
+[
+  {
+    "filename": "anomalies.csv",
+    "rows": 220,
+    "columns": [
+      "a",
+      "b",
+      "is_anomaly"
+    ],
+    "sha256": "6e4cd083d63232da5ea6d1133d9e5d148d865a60aa3ab314bfc1c4e496f14fbc"
+  },
+  {
+    "filename": "classification.csv",
+    "rows": 360,
+    "columns": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "label"
+    ],
+    "sha256": "3b9265a18dbd590a7c577d4b300eb65a69fdcc4d09590440765f9a1f7d24b39c"
+  },
+  {
+    "filename": "clusters.csv",
+    "rows": 180,
+    "columns": [
+      "x",
+      "y"
+    ],
+    "sha256": "41e0f898b8193406fdf46ed0d5ef1f7bafc394e1cdeca28a05d2b1d405c82818"
+  },
+  {
+    "filename": "correlated.csv",
+    "rows": 180,
+    "columns": [
+      "a",
+      "b",
+      "c"
+    ],
+    "sha256": "853e3bb6eacc3631b0229929308205741e99aa594ec4f6d55f07c993847cbb69"
+  },
+  {
+    "filename": "mixed.csv",
+    "rows": 180,
+    "columns": [
+      "amount",
+      "duration",
+      "category",
+      "label"
+    ],
+    "sha256": "72ea157b47fd0fd0449cbcd47f6941b49d3488dc6acdd0cac81429afdbbdb96d"
+  },
+  {
+    "filename": "ratings.csv",
+    "rows": 86,
+    "columns": [
+      "user",
+      "item",
+      "rating"
+    ],
+    "sha256": "3fb7853652b404838572d59a76ea3990305a99f22f17325850cd1d96e2480973"
+  },
+  {
+    "filename": "regression.csv",
+    "rows": 240,
+    "columns": [
+      "x",
+      "z",
+      "target"
+    ],
+    "sha256": "82f1da68e503e4f60dc51b766fbf8b33ac1968624f6e94e2acb5c6fa0d3a05d4"
+  },
+  {
+    "filename": "series.csv",
+    "rows": 120,
+    "columns": [
+      "period",
+      "value"
+    ],
+    "sha256": "b138c15b068bc20700065d4ec52894735432977290a187df8a947ab668118c14"
+  },
+  {
+    "filename": "trials.csv",
+    "rows": 100,
+    "columns": [
+      "trial",
+      "success"
+    ],
+    "sha256": "43768c5efbc16d38e8d577a65c6c16012183276d7e7271c06c27fc84aa951482"
+  }
+]

@@ -32,6 +32,142 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningSVMSections from "./MachineLearningSVMSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_10_DATA = {
+  "module": 10,
+  "kicker": "Phase 9 Supplement · Module 10",
+  "title": "SVM margin, hinge loss and kernels",
+  "liveDemo": {
+    "href": "/ml-content/demos/10-svm.html",
+    "label": "Live Lab: 10-svm.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/10-svm.ipynb",
+    "label": "10-svm.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/classification.csv",
+    "label": "classification.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Module 10: Support Vector Machines (SVM) · **Placement:** 6 & 7. Soft-Margin SVM & Hinge Loss Optimization"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml10-architecture.svg",
+      "alt": "SVM margin, hinge loss and kernels: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Hinge-loss candidate evaluator](/ml-content/demos/10-svm.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 10 notebook](/ml-content/notebooks/10-svm.ipynb). · **Dataset:** [Download classification.csv](/ml-content/datasets/classification.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "A linear SVM uses score f(x)=wᵀx+b and class sign(f). When labels are ±1, margin term y f(x) must be at least 1 for zero hinge loss. Distance from the hyperplane in the normalized representation is |f|/||w||; canonical margin width between f=±1 is 2/||w||. Support vectors determine the optimum. For a soft margin formulation one common objective is (1/2)||w||²+C Σ max(0,1−y_i f_i). The C parameter controls the tradeoff between margin and violations."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Large C increases penalty for violations; small C permits more violations to favor a wider margin. This is a candidate objective, not a direct rule that a particular C always yields a specific prediction. Feature scaling is essential for dot-product and RBF distances. A kernel computes inner products in an implicit feature representation; a common RBF k(x,z)=exp(−γ||x−z||²). Gamma and C interact, so tune inside CV."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "For one point y=+1 and f=0.3, hinge loss=0.7; f=1.2 yields zero. If w=(3,4), norm=5, margin width=0.4 in canonical units. The lab varies a 1D candidate weight and C, computing actual hinge objective on a fixed dataset rather than claiming to solve the optimizer."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Select candidate w and C; inspect margin violations and objective. Compare scaled linear/RBF SVC on validation predictions in the notebook. Keep the final test untouched for selection."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** An SVM does not produce a calibrated probability by default; hinge loss is not cross-entropy. Margin is meaningful only with the chosen normalization and feature scaling."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml10-notebook-chart.webp",
+      "alt": "Hinge loss versus signed margin",
+      "width": 727,
+      "height": 412,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Hinge loss versus signed margin. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml10-lab.webp",
+      "alt": "Hinge-loss candidate evaluator workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1206,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Hinge-loss candidate evaluator workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/svm.html",
+      "href": "https://scikit-learn.org/stable/modules/svm.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningSVM() {
   const navigate = useNavigate();
@@ -964,6 +1100,8 @@ export default function MachineLearningSVM() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_10_DATA} />
 
         {/* Bottom Nav: Previous Module / Return Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

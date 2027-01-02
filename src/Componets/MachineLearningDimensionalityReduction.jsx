@@ -22,6 +22,142 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import MachineLearningDimensionalityReductionSections from "./MachineLearningDimensionalityReductionSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_16_DATA = {
+  "module": 16,
+  "kicker": "Phase 9 Supplement · Module 16",
+  "title": "PCA covariance, eigenvectors and projection",
+  "liveDemo": {
+    "href": "/ml-content/demos/16-dimensionality-reduction.html",
+    "label": "Live Lab: 16-dimensionality-reduction.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/16-dimensionality-reduction.ipynb",
+    "label": "16-dimensionality-reduction.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/correlated.csv",
+    "label": "correlated.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Dimensionality Reduction & Feature Extraction · **Placement:** 5. Principal Component Analysis (PCA) — Mathematical Derivation"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml16-architecture.svg",
+      "alt": "PCA covariance, eigenvectors and projection: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [PCA eigenvalues and reconstruction](/ml-content/demos/16-dimensionality-reduction.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 16 notebook](/ml-content/notebooks/16-dimensionality-reduction.ipynb). · **Dataset:** [Download correlated.csv](/ml-content/datasets/correlated.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "PCA finds orthogonal directions of maximum variance in centered features. For centered matrix X with n rows, sample covariance S=XᵀX/(n−1). Eigenvectors v_j of symmetric S give principal axes and eigenvalues λ_j ≥0 give sample variances along them. Sort descending; projection score Z=X V_k. Explained variance ratio λ_j/Σλ summarizes variance captured, not target predictive value. Singular value decomposition of centered X gives equivalent principal axes with λ_j=s_j²/(n−1)."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Centering is required; standardization is a choice when the feature scales differ. Fit scaling and PCA on training data if part of a supervised pipeline, then transform unseen data. Component sign is arbitrary: v and −v represent the same axis. PCA is linear and variance-driven, so it can discard a low-variance direction important for prediction. Reconstruction adds the mean back after projecting onto selected axes."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Covariance [[3,2],[2,3]] has eigenvalues 5 and 1 with first axis proportional to (1,1). First component explains 5/6≈83.33% variance. For centered point (2,0), score on unit axis (1,1)/√2 is √2 and projection is (1,1)."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Change the covariance off-diagonal and inspect principal axis and eigenvalues. Run PCA with 1,2,3 components on correlated.csv; examine explained variance and reconstruction MSE on unseen rows, using train-fit scaler."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** PCA is feature extraction rather than feature selection. Explained variance is not predictive importance, and loadings must be interpreted in the chosen feature scale."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml16-notebook-chart.webp",
+      "alt": "Training explained variance ratio per PCA component",
+      "width": 737,
+      "height": 412,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Training explained variance ratio per PCA component. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml16-lab.webp",
+      "alt": "PCA eigenvalues and reconstruction workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1169,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "PCA eigenvalues and reconstruction workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/decomposition.html",
+      "href": "https://scikit-learn.org/stable/modules/decomposition.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningDimensionalityReduction() {
   const navigate = useNavigate();
@@ -920,6 +1056,8 @@ export default function MachineLearningDimensionalityReduction() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_16_DATA} />
 
         {/* Bottom Nav: Previous Module / Return Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

@@ -53,6 +53,172 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import MachineLearningFinalCapstoneSections from "./MachineLearningFinalCapstoneSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_24_DATA = {
+  "module": 24,
+  "kicker": "Phase 9 Supplement · Module 24",
+  "title": "Complete model-development capstone",
+  "liveDemo": {
+    "href": "/ml-content/demos/24-final-capstone.html",
+    "label": "Live Lab: 24-final-capstone.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/24-final-capstone.ipynb",
+    "label": "24-final-capstone.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/classification.csv",
+    "label": "classification.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Final ML Capstone & Interview Mastery · **Placement:** Algorithm Selection, Validation & Hyperparameter Tuning"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml24-architecture.svg",
+      "alt": "Complete model-development capstone: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [End-to-end model optimization project](/ml-content/demos/24-final-capstone.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 24 notebook](/ml-content/notebooks/24-final-capstone.ipynb). · **Dataset:** [Download classification.csv](/ml-content/datasets/classification.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Build a reproducible synthetic binary prediction project: define task and label, split once into development training/validation and untouched test, fit baseline, compare candidate pipelines using a stated validation metric, document preprocessing and select configuration. If doing CV, perform it only within development data and apply transformations inside each fold. Fit the final selected configuration on development train+validation only after selection, then compute final holdout metrics once."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Evaluate accuracy, precision, recall, F1, ROC-AUC and confusion matrix with a stated threshold. Report sample counts, seed, metric conventions and data limitations; add error analysis by class. For threshold optimization reserve validation and keep predefined threshold or lock chosen threshold before test. Avoid overclaim from a small synthetic dataset. A README, tests, reproducible environment and model card should travel with deliverable; safe deployment requires independent checks not present here."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Given three candidates' actual validation scores, choose the highest according to the declared metric and deterministic tie-break. A model that wins accuracy may not win recall; specify the metric in advance. In this browser lab the final test is never exposed, so you cannot repeatedly optimize to it. The capstone notebook computes final holdout metrics after choosing the configuration, with explicit partitioning."
+    },
+    {
+      "type": "h3",
+      "text": "Actual project evaluation example"
+    },
+    {
+      "type": "p",
+      "text": "The supplied project compared four candidate models using validation F1 and selected logistic. After refitting the chosen candidate on all development rows, evaluation used the locked 72-row synthetic test partition. Accuracy 0.9583; precision 0.9583; recall 0.9200; F1 0.9388. The confusion matrix with rows actual 0/1 and columns predicted 0/1 is [[46, 1], [2, 23]]. These reported metrics are synthetic, not proof of generalization to a new real-world population. Do not use the held-out results to reselect a candidate."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Compare model-selection validation metrics in the browser, lock the candidate choice, and inspect evidence checklist. Run the complete notebook and command-line project; verify reproducible split, train-only preprocessing, valid prediction contract and report. Complete the worksheet with limitations, out-of-scope uses and possible improvements."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Choose the procedure on validation, not test. A toy capstone does not authorize consequential decisions or production deployment. The final report should disclose the dataset is synthetic and all metrics are fixture measurements."
+    },
+    {
+      "type": "p",
+      "text": "The browser locks metric selection when the evidence checklist is submitted; reset begins a new toy exercise, and no final test is accessible. In the learner ZIP, projects/capstone.py performs real classification selection and projects/MODEL_CARD.md records limits and evaluation evidence."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml24-notebook-chart.webp",
+      "alt": "Actual candidate validation F1 used for classification model selection",
+      "width": 863,
+      "height": 424,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Actual candidate validation F1 used for classification model selection. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml24-lab.webp",
+      "alt": "End-to-end model optimization project workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1169,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "End-to-end model optimization project workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml24-mobile.webp",
+      "alt": "End-to-end model optimization project workbench showing computed fixture values at mobile width",
+      "width": 390,
+      "height": 1626,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "End-to-end model optimization project workbench showing computed fixture values at mobile width. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml24-transition-evidence.webp",
+      "alt": "Locked selected validation candidate; final holdout not exposed",
+      "width": 1100,
+      "height": 1169,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Locked selected validation candidate; final holdout not exposed. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningFinalCapstone() {
   const navigate = useNavigate();
@@ -1471,6 +1637,8 @@ export default function MachineLearningFinalCapstone() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_24_DATA} />
 
         {/* Bottom Navigation: Previous Module & Track Completion */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

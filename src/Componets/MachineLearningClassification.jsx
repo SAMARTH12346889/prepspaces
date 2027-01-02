@@ -31,6 +31,142 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningClassificationSections from "./MachineLearningClassificationSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_07_DATA = {
+  "module": 7,
+  "kicker": "Phase 9 Supplement · Module 07",
+  "title": "Logistic probability and decision threshold",
+  "liveDemo": {
+    "href": "/ml-content/demos/07-classification.html",
+    "label": "Live Lab: 07-classification.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/07-classification.ipynb",
+    "label": "07-classification.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/classification.csv",
+    "label": "classification.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Module 7: Classification & Logistic Regression · **Placement:** 6. Logistic Regression"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml07-architecture.svg",
+      "alt": "Logistic probability and decision threshold: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Sigmoid and threshold boundary](/ml-content/demos/07-classification.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 07 notebook](/ml-content/notebooks/07-classification.ipynb). · **Dataset:** [Download classification.csv](/ml-content/datasets/classification.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Binary logistic regression models log-odds as z=wᵀx+b, with probability p=1/(1+e^(−z)). Odds p/(1−p) multiply by e^w_j for a one-unit change in feature j when other features are fixed. The boundary for threshold 0.5 is z=0; a different threshold changes the action while the probabilities remain unchanged. Probabilities from a model are not guaranteed calibrated."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Binary cross-entropy is −mean[y log p+(1−y) log(1−p)]. A stable implementation clips only for display or uses logaddexp rather than computing log(0). Its gradient is Xᵀ(p−y)/n for unregularized mean loss. Logistic regression does not minimize ordinary squared error or directly optimize accuracy. Use regularization and fit scaling within the training pipeline; decide threshold using cost or precision/recall goals on validation data."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "At z=0, p=0.5. At z=ln 3≈1.099, p=0.75. With threshold 0.7 that point is positive, but threshold 0.8 makes it negative without changing p. The browser evaluates a fixed coefficient and the selected score/threshold to show this separation."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Change z or the decision threshold. Observe the sigmoid and selected prediction. Run the classification notebook on the synthetic dataset; compare accuracy, log loss and validation confusion matrix at candidate thresholds."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** A prediction label is not a probability and a probability is not necessarily calibrated. Distinguish model parameters from operating threshold and validate probabilities if decisions depend on them."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml07-notebook-chart.webp",
+      "alt": "Calculated logistic sigmoid probability versus logit",
+      "width": 738,
+      "height": 424,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Calculated logistic sigmoid probability versus logit. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml07-lab.webp",
+      "alt": "Sigmoid and threshold boundary workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1133,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Sigmoid and threshold boundary workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://developers.google.com/machine-learning/crash-course/logistic-regression",
+      "href": "https://developers.google.com/machine-learning/crash-course/logistic-regression"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningClassification() {
   const navigate = useNavigate();
@@ -810,6 +946,8 @@ export default function MachineLearningClassification() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_07_DATA} />
 
         {/* Bottom Nav: Previous Module / Next Step */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

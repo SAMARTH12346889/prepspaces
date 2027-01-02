@@ -26,6 +26,142 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import MachineLearningAnomalyDetectionSections from "./MachineLearningAnomalyDetectionSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_17_DATA = {
+  "module": 17,
+  "kicker": "Phase 9 Supplement · Module 17",
+  "title": "Anomaly scores and imbalanced evaluation",
+  "liveDemo": {
+    "href": "/ml-content/demos/17-anomaly-detection.html",
+    "label": "Live Lab: 17-anomaly-detection.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/17-anomaly-detection.ipynb",
+    "label": "17-anomaly-detection.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/anomalies.csv",
+    "label": "anomalies.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Anomaly Detection & Imbalanced Learning · **Placement:** 3. Statistical Anomaly Detection — Z-Score, IQR & MAD"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml17-architecture.svg",
+      "alt": "Anomaly scores and imbalanced evaluation: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Anomaly score and threshold](/ml-content/demos/17-anomaly-detection.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 17 notebook](/ml-content/notebooks/17-anomaly-detection.ipynb). · **Dataset:** [Download anomalies.csv](/ml-content/datasets/anomalies.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "An anomaly score measures unusualness relative to assumptions and training distribution; it is not proof of fraud or a defective item. A z-score uses z=(x−μ)/σ and is sensitive to mean/std contamination. Robust alternatives use median and MAD or IQR. Isolation Forest uses randomly partitioned trees: easily isolated examples tend toward shorter paths; Local Outlier Factor compares local density. The model's contamination/threshold settings affect alert volume and need an appropriate validation protocol."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Train an unsupervised detector on a reference population without future labels (or a known-normal subset when justified) and reserve labeled holdout for evaluation. For imbalanced classification, resampling belongs in training folds only. Precision/recall and alert volume matter; accuracy can be misleading. Treat alerts as review signals and investigate shifts rather than labeling people or systems negatively."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Reference values [8,10,12] have mean 10 and population std √(8/3)=1.633. Incoming 15 has z≈3.062, so threshold |z|≥3 flags it; threshold 4 does not. This is a statistical threshold on synthetic data, not a calibrated incident probability."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Change incoming observation and threshold; inspect z-score and decision. Run the IsolationForest notebook using a training split of known-normal fixture rows and evaluate anomaly labels on held-out rows; report precision/recall."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Outliers may be valid rare observations or distribution shifts. Choose the reference population, validation metric and review process; don't confuse outlier score with class probability."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml17-notebook-chart.webp",
+      "alt": "Held-out predictions from trained IsolationForest (orange predicted flags, not truth)",
+      "width": 738,
+      "height": 462,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Held-out predictions from trained IsolationForest (orange predicted flags, not truth). Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml17-lab.webp",
+      "alt": "Anomaly score and threshold workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1111,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Anomaly score and threshold workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/outlier_detection.html",
+      "href": "https://scikit-learn.org/stable/modules/outlier_detection.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningAnomalyDetection() {
   const navigate = useNavigate();
@@ -950,6 +1086,8 @@ export default function MachineLearningAnomalyDetection() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_17_DATA} />
 
         {/* Bottom Nav: Previous Module / Return Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

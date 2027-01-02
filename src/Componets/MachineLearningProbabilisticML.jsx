@@ -30,6 +30,142 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import MachineLearningProbabilisticMLSections from "./MachineLearningProbabilisticMLSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_20_DATA = {
+  "module": 20,
+  "kicker": "Phase 9 Supplement · Module 20",
+  "title": "Bayesian updating and uncertainty",
+  "liveDemo": {
+    "href": "/ml-content/demos/20-probabilistic-machine-learning.html",
+    "label": "Live Lab: 20-probabilistic-machine-learning.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/20-probabilistic-machine-learning.ipynb",
+    "label": "20-probabilistic-machine-learning.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/trials.csv",
+    "label": "trials.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Probabilistic ML & Bayesian Methods · **Placement:** 4. Prior Distributions, Likelihoods & Conjugate Families"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml20-architecture.svg",
+      "alt": "Bayesian updating and uncertainty: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Beta-binomial posterior update](/ml-content/demos/20-probabilistic-machine-learning.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 20 notebook](/ml-content/notebooks/20-probabilistic-machine-learning.ipynb). · **Dataset:** [Download trials.csv](/ml-content/datasets/trials.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Bayes' theorem updates a prior with data: posterior ∝ likelihood×prior. The likelihood treats observed data as fixed and is a function of parameters; it is not a probability distribution over parameters until multiplied by a prior and normalized. For independent Bernoulli trials with success probability θ, likelihood θ^s(1−θ)^f; a Beta(α,β) prior is conjugate and posterior is Beta(α+s,β+f). Predictive mean E[θ|D]=(α+s)/(α+β+s+f)."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "MLE for success probability is s/(s+f), while MAP maximizes posterior density (interior mode formula (a−1)/(a+b−2) only when a,b>1). Posterior mean and MAP are different summaries. A credible interval conditions on model and prior assumptions; a frequentist confidence interval has a repeated-sampling coverage interpretation, not the same definition. Uncertainty should widen when data is scarce and can be sensitive to model misspecification."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Uniform prior Beta(1,1), 8 successes and 2 failures gives Beta(9,3) posterior mean 9/12=0.75, MLE=0.8, interior MAP=8/10=0.8. A stronger Beta(5,5) prior gives Beta(13,7) mean 0.65, illustrating shrinkage toward prior mean 0.5."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Change prior strength and observed counts; inspect actual beta density and expected value. Use trials.csv notebook to update counts and compute posterior mean/variance, with probability grid for visualization."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Bayesian estimates depend on the likelihood, prior and observed data. Point estimates conceal uncertainty; do not claim credible intervals or probabilities are validated without checking assumptions."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml20-notebook-chart.webp",
+      "alt": "Computed Beta prior and posterior probability densities",
+      "width": 738,
+      "height": 424,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Computed Beta prior and posterior probability densities. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml20-lab.webp",
+      "alt": "Beta-binomial posterior update workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1191,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Beta-binomial posterior update workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://developers.google.com/machine-learning/crash-course",
+      "href": "https://developers.google.com/machine-learning/crash-course"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningProbabilisticML() {
   const navigate = useNavigate();
@@ -1055,6 +1191,8 @@ export default function MachineLearningProbabilisticML() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_20_DATA} />
 
         {/* Bottom Navigation: Previous Module / Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

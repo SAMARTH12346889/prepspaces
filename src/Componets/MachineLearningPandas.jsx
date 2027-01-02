@@ -25,6 +25,142 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningPandasSections from "./MachineLearningPandasSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_03_DATA = {
+  "module": 3,
+  "kicker": "Phase 9 Supplement · Module 03",
+  "title": "Tabular cleaning with explicit semantics",
+  "liveDemo": {
+    "href": "/ml-content/demos/03-pandas.html",
+    "label": "Live Lab: 03-pandas.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/03-pandas.ipynb",
+    "label": "03-pandas.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/mixed.csv",
+    "label": "mixed.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Data Analysis & Manipulation with Pandas · **Placement:** 8. Missing Value Detection & Strategic Imputation"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml03-architecture.svg",
+      "alt": "Tabular cleaning with explicit semantics: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Schema, missingness and joins](/ml-content/demos/03-pandas.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 03 notebook](/ml-content/notebooks/03-pandas.ipynb). · **Dataset:** [Download mixed.csv](/ml-content/datasets/mixed.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "EDA begins with a schema and a unit of observation: define each column, data type, valid range, null meaning and key. A duplicated row may be an accidental repeat or a legitimate repeated event; only remove it after understanding the intended unit. A null may represent missing measurement rather than zero. Imputing a categorical null as an unknown level can preserve information, but the missingness mechanism can still introduce bias."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Pandas operations such as isna, groupby, merge and duplicated are useful, but joins can silently fan out rows if both keys contain duplicates. Validate relationship cardinality and compare row counts before and after merging. For numerical imputation, a mean is sensitive to extremes while a median is robust. In a prediction pipeline the imputer must be fit only on training data, then reused without refitting."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "For [2,4,NaN,10], the observed mean is 16/3≈5.333 and median is 4. Adding a duplicate 10 changes the mean to 26/4=6.5 and median to 7; that is a reason to investigate duplicates rather than blindly discard them. The browser fixture deliberately has a repeated record ID, so keeping/removing it changes observed counts."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Toggle duplicate handling and mean/median in the lab. Compare missing counts and imputation value. Open mixed.csv in the notebook, inspect types/missingness, and calculate training-only imputation statistics for a split."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Never infer a missing-data rule from the test partition. Confirm that row counts, join cardinality and imputation values match the data contract. Record decisions rather than treating cleaning as merely cosmetic."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml03-notebook-chart.webp",
+      "alt": "Training-partition missingness by column",
+      "width": 737,
+      "height": 411,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Training-partition missingness by column. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml03-lab.webp",
+      "alt": "Schema, missingness and joins workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1111,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Schema, missingness and joins workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+      "href": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningPandas() {
   const navigate = useNavigate();
@@ -834,6 +970,8 @@ y = df["Revenue"].to_numpy()`;
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_03_DATA} />
 
         {/* Bottom Nav: Previous Module / Next Step */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

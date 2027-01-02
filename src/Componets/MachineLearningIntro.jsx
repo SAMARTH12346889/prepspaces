@@ -22,6 +22,151 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningIntroSections from "./MachineLearningIntroSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_01_DATA = {
+  "module": 1,
+  "kicker": "Phase 9 Supplement · Module 01",
+  "title": "Experiment workflow and reproducible baselines",
+  "liveDemo": {
+    "href": "/ml-content/demos/01-intro.html",
+    "label": "Live Lab: 01-intro.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/01-intro.ipynb",
+    "label": "01-intro.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/classification.csv",
+    "label": "classification.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Machine Learning Environment & Workflow · **Placement:** 9. The 10-Stage ML Experiment Workflow"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml01-architecture.svg",
+      "alt": "Experiment workflow and reproducible baselines: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Classification baseline and train/validation/test split](/ml-content/demos/01-intro.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 01 notebook](/ml-content/notebooks/01-intro.ipynb). · **Dataset:** [Download classification.csv](/ml-content/datasets/classification.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Define the prediction point before choosing an algorithm: the row represents one unit at the moment when a prediction would be made, features must be available then, and the target is observed later. In a regression problem the target is numeric; in classification it is a class or probability. A baseline that predicts the majority class or training-set mean gives a reference for any added model complexity. A high metric without an honest baseline and independent evaluation is not an engineering result."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Separate data into training, model-selection validation, and final untouched test partitions. For independent observations a seeded shuffle can be appropriate; for groups use group separation and for temporal data use chronological splits. Fit imputation, scaling and feature selection on each training partition only. A fixed seed helps reconstruct randomness, but versions, dataset bytes, preprocessing, split indices and hyperparameters must also be recorded. A notebook is exploration; convert reusable preparation and prediction into explicit functions or pipelines."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "With 100 independent records, a 60/20/20 split has 60 training, 20 validation and 20 test rows. The majority baseline in a training set with 42 class-0 and 18 class-1 examples always predicts 0; its training accuracy is 42/60 = 70%. The validation/test proportions can differ, so compute their actual metrics instead of assuming 70%."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Change the split fractions and seed in the browser lab. Inspect disjoint row counts. Run the notebook on classification.csv to compare the DummyClassifier and logistic model on a validation partition. Preserve the final test until the chosen configuration is locked."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** A seed is not enough: record dataset version/hash, split strategy and IDs, package versions, preprocessing fit scope, model parameters and metrics. Never select a model on the final test."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml01-notebook-chart.webp",
+      "alt": "Validation accuracy for majority baseline and logistic candidate",
+      "width": 738,
+      "height": 411,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Validation accuracy for majority baseline and logistic candidate. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml01-lab.webp",
+      "alt": "Classification baseline and train/validation/test split workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1169,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Classification baseline and train/validation/test split workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml01-mobile.webp",
+      "alt": "Classification baseline and train/validation/test split workbench showing computed fixture values at mobile width",
+      "width": 390,
+      "height": 1669,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Classification baseline and train/validation/test split workbench showing computed fixture values at mobile width. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningIntro() {
   const navigate = useNavigate();
@@ -697,6 +842,8 @@ print("Model serialized to models/house_price_model.joblib successfully.")`}
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_01_DATA} />
 
         {/* Bottom Nav: Next Module */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

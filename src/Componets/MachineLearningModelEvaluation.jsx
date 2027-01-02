@@ -38,6 +38,160 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningModelEvaluationSections from "./MachineLearningModelEvaluationSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_12_DATA = {
+  "module": 12,
+  "kicker": "Phase 9 Supplement · Module 12",
+  "title": "Confusion matrices, costs and validation",
+  "liveDemo": {
+    "href": "/ml-content/demos/12-model-evaluation.html",
+    "label": "Live Lab: 12-model-evaluation.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/12-model-evaluation.ipynb",
+    "label": "12-model-evaluation.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/classification.csv",
+    "label": "classification.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Module 12: Model Evaluation & Cross-Validation · **Placement:** 11 – 17. Confusion Matrix, Precision, Recall & F1-Score"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml12-architecture.svg",
+      "alt": "Confusion matrices, costs and validation: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Threshold, confusion matrix and cost](/ml-content/demos/12-model-evaluation.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 12 notebook](/ml-content/notebooks/12-model-evaluation.ipynb). · **Dataset:** [Download classification.csv](/ml-content/datasets/classification.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "For binary predictions, TP and TN are correct positives/negatives; FP is negative predicted positive; FN is positive predicted negative. Accuracy=(TP+TN)/N, precision=TP/(TP+FP), recall=TP/(TP+FN), F1=2PR/(P+R). If a denominator is zero, report undefined (or explicitly document library convention). For imbalanced outcomes, predicting all negative may obtain high accuracy while failing to detect any positive. Use metrics aligned to the operational cost."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "ROC curves plot TPR versus FPR over thresholds; PR curves plot precision versus recall and are informative when positives are rare. AUC measures ranking, not calibration or the cost of a chosen cutoff. Cross-validation repeatedly fits independent training folds and scores validation folds; preprocessor fitting belongs inside each fold. Tune options within inner CV, then use an independent outer evaluation or locked test for honest generalization. Report variability across splits."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "TP=3, FP=2, FN=1, TN=4 gives accuracy 7/10=0.7, precision 3/5=0.6, recall 3/4=0.75, F1≈0.6667. With costs C_FP=1, C_FN=4 total cost = 2+4=6. The browser computes counts from eight fixed scores, so its output may differ from this illustrative matrix."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Move threshold, choose FN/FP costs, inspect confusion counts and metrics. Run the notebook's stratified CV with a pipeline and calculate validation ROC-AUC/average precision. Never select threshold on the final test."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Threshold selection is a validation decision; a ranking metric is not a business action. Evaluate calibration and cohort-specific error when appropriate."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml12-notebook-chart.webp",
+      "alt": "Actual validation precision-recall curve",
+      "width": 738,
+      "height": 424,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Actual validation precision-recall curve. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml12-lab.webp",
+      "alt": "Threshold, confusion matrix and cost workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1317,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Threshold, confusion matrix and cost workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml12-mobile.webp",
+      "alt": "Threshold, confusion matrix and cost workbench showing computed fixture values at mobile width",
+      "width": 390,
+      "height": 1790,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Threshold, confusion matrix and cost workbench showing computed fixture values at mobile width. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml12-transition-threshold.webp",
+      "alt": "Threshold 1 gives no predicted positives; precision explicitly undefined",
+      "width": 1100,
+      "height": 1317,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Threshold 1 gives no predicted positives; precision explicitly undefined. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "href": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningModelEvaluation() {
   const navigate = useNavigate();
@@ -1229,6 +1383,8 @@ export default function MachineLearningModelEvaluation() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_12_DATA} />
 
         {/* Bottom Nav: Previous Module / Return Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

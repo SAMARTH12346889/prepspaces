@@ -33,6 +33,142 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningKNNNaiveBayesSections from "./MachineLearningKNNNaiveBayesSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_11_DATA = {
+  "module": 11,
+  "kicker": "Phase 9 Supplement · Module 11",
+  "title": "Neighborhood distance and Bayesian classification",
+  "liveDemo": {
+    "href": "/ml-content/demos/11-knn-naive-bayes.html",
+    "label": "Live Lab: 11-knn-naive-bayes.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/11-knn-naive-bayes.ipynb",
+    "label": "11-knn-naive-bayes.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/classification.csv",
+    "label": "classification.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Module 11: KNN & Naive Bayes Algorithms · **Placement:** 2 & 3. K-Nearest Neighbors (KNN) & Distance Metrics"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml11-architecture.svg",
+      "alt": "Neighborhood distance and Bayesian classification: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [KNN neighbor order and Gaussian NB comparison](/ml-content/demos/11-knn-naive-bayes.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 11 notebook](/ml-content/notebooks/11-knn-naive-bayes.ipynb). · **Dataset:** [Download classification.csv](/ml-content/datasets/classification.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "K-nearest neighbors stores or indexes training examples and predicts from nearby points. For p=2, Euclidean distance is √Σ(x_j−z_j)²; Manhattan uses Σ|x_j−z_j|. Features measured on larger scales dominate raw distances. A small k has low smoothing and high sensitivity to noise; larger k smooths more, may blur boundaries and tends toward majority class as k approaches training size. Ties need a deterministic policy."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Naive Bayes instead evaluates p(y|x) proportional to p(y)∏p(x_j|y), a conditional-independence assumption given class. Work in log probabilities to avoid underflow. Gaussian NB models continuous features as class-conditional Gaussians; multinomial NB suits nonnegative counts; Bernoulli NB suits binary features. Smoothing prevents unseen categorical counts from making a likelihood exactly zero. Validate whether its assumptions are adequate rather than requiring them to be literally true."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "At a query with neighbors at distances 0.2(label 1), 0.5(label 0), 0.6(label 0), k=1 predicts 1, k=3 predicts 0. In a Bayes example prior P(+)=0.4, likelihood P(e|+)=0.8, P(e|−)=0.2; posterior P(+|e)=0.32/(0.32+0.12)=0.7273."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Change query point, k and distance metric; examine ordered neighbor distances and prediction. Run the notebook comparing scaled KNN and GaussianNB on a held-out validation set."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** KNN is sensitive to scale and high dimensions; Naive Bayes can be probability-miscalibrated despite useful classification. Evaluate actual error and cost."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml11-notebook-chart.webp",
+      "alt": "Scaled KNN accuracy across k compared with Gaussian Naive Bayes",
+      "width": 738,
+      "height": 412,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Scaled KNN accuracy across k compared with Gaussian Naive Bayes. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml11-lab.webp",
+      "alt": "KNN neighbor order and Gaussian NB comparison workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1317,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "KNN neighbor order and Gaussian NB comparison workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/neighbors.html",
+      "href": "https://scikit-learn.org/stable/modules/neighbors.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningKNNNaiveBayes() {
   const navigate = useNavigate();
@@ -871,6 +1007,8 @@ export default function MachineLearningKNNNaiveBayes() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_11_DATA} />
 
         {/* Bottom Nav: Previous Module / Return Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

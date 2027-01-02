@@ -26,6 +26,142 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningEdaSections from "./MachineLearningEdaSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_04_DATA = {
+  "module": 4,
+  "kicker": "Phase 9 Supplement · Module 04",
+  "title": "EDA: distributions, association and outliers",
+  "liveDemo": {
+    "href": "/ml-content/demos/04-eda.html",
+    "label": "Live Lab: 04-eda.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/04-eda.ipynb",
+    "label": "04-eda.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/mixed.csv",
+    "label": "mixed.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Exploratory Data Analysis & Visualization · **Placement:** 8. Correlation Analysis: Pearson, Spearman, & Multicollinearity"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml04-architecture.svg",
+      "alt": "EDA: distributions, association and outliers: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Scatter, missingness and Pearson association](/ml-content/demos/04-eda.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 04 notebook](/ml-content/notebooks/04-eda.ipynb). · **Dataset:** [Download mixed.csv](/ml-content/datasets/mixed.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "An exploratory chart is a hypothesis generator, not a substitute for evaluation. A histogram depends on bin widths, a box plot summarizes quartiles and potential outliers, and a scatter plot exposes nonlinear trends and clusters. Pearson correlation is covariance divided by the product of standard deviations and measures linear association. Spearman is Pearson on ranks, describing monotone association. Neither establishes causation; an omitted variable can explain an apparently strong relationship."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Use the IQR rule as a flag rather than a deletion rule: IQR=Q3−Q1, with fences Q1−1.5 IQR and Q3+1.5 IQR. Check the source of flagged observations and whether the future data distribution has similar values. Explore only the training data when a choice influences the model. The test set exists to evaluate the final chosen procedure, not to choose features or thresholds. A random extreme can change correlation markedly in a small sample."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "For paired points (1,2),(2,4),(3,6),(4,8), Pearson r=1. Add (5,−3): the slope of a fit and correlation both drop; the browser computes the exact correlation from these arrays. That does not prove the final point is erroneous; it may represent a different process."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Toggle the outlier and inspect the scatter plot and Pearson value. Use mixed.csv to draw numeric distributions and group summaries on a training subset. Investigate missing values before drawing conclusions."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** A high correlation can arise from leakage, grouping or confounding. Plot the points, inspect axes and units, examine temporal/group structure where relevant, and validate hypotheses on independent data."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml04-notebook-chart.webp",
+      "alt": "Actual training histogram and paired scatter plot",
+      "width": 987,
+      "height": 424,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Actual training histogram and paired scatter plot. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml04-lab.webp",
+      "alt": "Scatter, missingness and Pearson association workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1096,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Scatter, missingness and Pearson association workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://pandas.pydata.org/docs/user_guide/visualization.html",
+      "href": "https://pandas.pydata.org/docs/user_guide/visualization.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningEda() {
   const navigate = useNavigate();
@@ -728,6 +864,8 @@ plt.show()`;
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_04_DATA} />
 
         {/* Bottom Nav: Previous Module / Next Step */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

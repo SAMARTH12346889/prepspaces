@@ -33,6 +33,173 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningDecisionTreesSections from "./MachineLearningDecisionTreesSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_08_DATA = {
+  "module": 8,
+  "kicker": "Phase 9 Supplement · Module 08",
+  "title": "Greedy decision-tree splitting and pruning",
+  "liveDemo": {
+    "href": "/ml-content/demos/08-decision-trees.html",
+    "label": "Live Lab: 08-decision-trees.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/08-decision-trees.ipynb",
+    "label": "08-decision-trees.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/classification.csv",
+    "label": "classification.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Module 8: Decision Trees & Rule-Based Learning · **Placement:** 5. Recursive Partitioning & Greedy Splitting"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml08-architecture.svg",
+      "alt": "Greedy decision-tree splitting and pruning: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Animated CART-style split search](/ml-content/demos/08-decision-trees.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 08 notebook](/ml-content/notebooks/08-decision-trees.ipynb). · **Dataset:** [Download classification.csv](/ml-content/datasets/classification.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "A classification tree recursively divides feature space into regions. At a numerical candidate threshold t, left contains x≤t; right contains x>t. Candidate midpoints between adjacent distinct sorted feature values avoid splitting equal values arbitrarily. At each node choose a local split that maximizes impurity reduction (subject to constraints), not necessarily the globally optimal tree."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "For class proportions p_k, Gini impurity G=1−Σp_k². The weighted post-split impurity is (n_L/n)G_L+(n_R/n)G_R; gain=G_parent−weighted. Entropy uses −Σp log₂ p with 0 log 0=0. A node is a leaf when pure, too small, or limited by depth. A tree predicts the majority class or class fractions at a leaf; regression leaves predict a mean for squared-error criterion. Deeper trees may isolate noise and produce unstable boundaries. Control depth, leaf size or cost-complexity pruning via cross-validation."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Labels [0,0,0,1,1,1] have parent Gini 0.5. A split placing the three zeros left and three ones right yields zero child impurity, gain 0.5. A threshold with two zeros left and [0,1,1,1] right has weighted impurity (4/6)×0.375=0.25 and gain 0.25. The real browser model tests midpoint candidates and chooses the best gain."
+    },
+    {
+      "type": "h3",
+      "text": "Split criterion in Python"
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "def gini(labels):\n    p = np.mean(labels)\n    return 1 - p**2 - (1-p)**2\n\nweighted = (len(left)*gini(left) + len(right)*gini(right)) / len(parent)\ngain = gini(parent) - weighted"
+    },
+    {
+      "type": "p",
+      "text": "This binary-label formula assumes both children are nonempty; candidate selection, tie handling and depth constraints are implemented by the workbench and verified in the model library notebook."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Animate node expansion, pause or step, change max depth, and inspect selected splits, sample counts, gains and leaf class. Run the notebook to compare shallow and deeper DecisionTreeClassifier metrics on a validation partition."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** A tree is greedy and interpretable per path, not automatically robust or causal. Inspect validation score, leaf support and stability; do not claim global optimality from local gain."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml08-notebook-chart.webp",
+      "alt": "Actual fitted depth-2 decision tree with node sample counts, features and impurity",
+      "width": 1112,
+      "height": 548,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Actual fitted depth-2 decision tree with node sample counts, features and impurity. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml08-lab.webp",
+      "alt": "Animated CART-style split search workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1337,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Animated CART-style split search workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml08-mobile.webp",
+      "alt": "Animated CART-style split search workbench showing computed fixture values at mobile width",
+      "width": 390,
+      "height": 1800,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Animated CART-style split search workbench showing computed fixture values at mobile width. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml08-tree-complete.webp",
+      "alt": "Fully revealed greedy depth-3 tree with actual computed node impurity and samples",
+      "width": 1100,
+      "height": 1631,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Fully revealed greedy depth-3 tree with actual computed node impurity and samples. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/tree.html",
+      "href": "https://scikit-learn.org/stable/modules/tree.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningDecisionTrees() {
   const navigate = useNavigate();
@@ -836,6 +1003,8 @@ export default function MachineLearningDecisionTrees() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_08_DATA} />
 
         {/* Bottom Nav: Previous Module / Next Step */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

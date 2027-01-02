@@ -35,6 +35,142 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import MachineLearningStatisticalLearningSections from "./MachineLearningStatisticalLearningSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_21_DATA = {
+  "module": 21,
+  "kicker": "Phase 9 Supplement · Module 21",
+  "title": "Statistical learning and empirical risk",
+  "liveDemo": {
+    "href": "/ml-content/demos/21-advanced-statistical-learning.html",
+    "label": "Live Lab: 21-advanced-statistical-learning.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/21-advanced-statistical-learning.ipynb",
+    "label": "21-advanced-statistical-learning.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/regression.csv",
+    "label": "regression.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Advanced Statistical Learning & ML Research · **Placement:** 4. Bias-Variance Decomposition: Mathematical Formulation & Trade-off"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml21-architecture.svg",
+      "alt": "Statistical learning and empirical risk: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Generalization bound and repeated fit experiment](/ml-content/demos/21-advanced-statistical-learning.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 21 notebook](/ml-content/notebooks/21-advanced-statistical-learning.ipynb). · **Dataset:** [Download regression.csv](/ml-content/datasets/regression.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Empirical risk is the average training loss; population risk is expected loss on new data from the assumed distribution. Empirical risk minimization can select a hypothesis that fits sample noise. For squared error under standard conditions, expected prediction error can decompose into irreducible noise plus squared bias and prediction variance. The decomposition is an expectation over training samples, not an exact identity between two observed error measurements."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "A simple finite-class generalization argument assumes n independent identically distributed samples, a fixed finite hypothesis family of size H chosen independent of the data, and loss in [0,1]. A union bound with Hoeffding yields with probability ≥1−δ that every hypothesis has |R−R_hat|≤√(ln(2H/δ)/(2n)). It may be loose; if family is data-dependent, loss unbounded, or independence broken, this guarantee does not apply. Model capacity and effective sample size both affect generalization."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "For H=100, n=200, δ=0.05, ln(4000)≈8.294; bound √(8.294/400)=0.1440. Increasing n to 800 halves that bound to ≈0.072. This is a bound under stated assumptions, not a measured validation gap or guarantee for a neural network."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Adjust H,n,δ and inspect the actual bound, clipped to 1 as the trivial bounded-loss ceiling. Run the notebook's repeated train/validation polynomial experiment to show variation in actual MSE, separately from the theoretical bounded-loss result."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Capacity control, data quantity, independence and model selection matter. Never apply finite-class bound to unbounded MSE or complex adaptive searches without additional theory."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml21-notebook-chart.webp",
+      "alt": "Finite-class bounded-loss generalization bound as sample size changes",
+      "width": 738,
+      "height": 412,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Finite-class bounded-loss generalization bound as sample size changes. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml21-lab.webp",
+      "alt": "Generalization bound and repeated fit experiment workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1154,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Generalization bound and repeated fit experiment workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_learning_curve.html",
+      "href": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_learning_curve.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningStatisticalLearning() {
   const navigate = useNavigate();
@@ -1120,6 +1256,8 @@ export default function MachineLearningStatisticalLearning() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_21_DATA} />
 
         {/* Bottom Navigation: Previous Module / Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

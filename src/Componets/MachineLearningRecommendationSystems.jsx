@@ -31,6 +31,142 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import MachineLearningRecommendationSystemsSections from "./MachineLearningRecommendationSystemsSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_18_DATA = {
+  "module": 18,
+  "kicker": "Phase 9 Supplement · Module 18",
+  "title": "Recommendation ranking and offline evaluation",
+  "liveDemo": {
+    "href": "/ml-content/demos/18-recommendation-systems.html",
+    "label": "Live Lab: 18-recommendation-systems.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/18-recommendation-systems.ipynb",
+    "label": "18-recommendation-systems.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/ratings.csv",
+    "label": "ratings.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Recommendation Systems & Personalization · **Placement:** 3. User-Item Interaction Matrices: Feedback Types & Sparsity"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml18-architecture.svg",
+      "alt": "Recommendation ranking and offline evaluation: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Cosine top-k ranking](/ml-content/demos/18-recommendation-systems.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 18 notebook](/ml-content/notebooks/18-recommendation-systems.ipynb). · **Dataset:** [Download ratings.csv](/ml-content/datasets/ratings.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Recommendation can predict an explicit rating or rank a set of eligible items. Implicit feedback (view, click) reflects exposure and behavior, not necessarily preference, and missing interaction usually means unknown rather than negative. Content-based models compare item feature vectors with a user profile. Collaborative filtering uses interaction patterns, with user/item neighborhoods or latent factors, which require sufficient overlap. Cold-start users/items need fallbacks."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Cosine similarity = uᵀv/(||u|| ||v||), with zero-norm case handled explicitly. Filter items already consumed or unavailable before ranking. Do not let future interactions influence user profiles at recommendation time. Rating RMSE measures numeric error, not top-k utility. Recall@k=|recommended relevant items|/|held-out relevant items|, with documented denominator and eligibility. Offline evaluation on observed data is exposure-biased and cannot prove user value."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "For profile (1,1,0), item A=(1,0,0) similarity≈0.707; B=(1,1,0) similarity 1; C=(0,0,1) similarity 0. If B already seen, rank A then C. A held-out relevant set of two items and one hit in recommended top 2 yields recall@2=0.5."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Select topic profile and seen item; inspect ranked fixed candidates and similarity scores. Run the ratings notebook's leave-one-out baseline using training-only item means; compare MAE and discuss cold start."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** A recommendation score is not causation or user benefit. Report coverage, eligible ranking, cold start, and exposure limitations; avoid real profile data in these labs."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml18-notebook-chart.webp",
+      "alt": "Held-out rating versus item-mean prediction",
+      "width": 721,
+      "height": 412,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Held-out rating versus item-mean prediction. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml18-lab.webp",
+      "alt": "Cosine top-k ranking workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1295,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Cosine top-k ranking workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html",
+      "href": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningRecommendationSystems() {
   const navigate = useNavigate();
@@ -946,6 +1082,8 @@ export default function MachineLearningRecommendationSystems() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_18_DATA} />
 
         {/* Bottom Navigation: Previous Module / Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

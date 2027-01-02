@@ -43,6 +43,142 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningPipelinesSections from "./MachineLearningPipelinesSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_14_DATA = {
+  "module": 14,
+  "kicker": "Phase 9 Supplement · Module 14",
+  "title": "Pipeline fitting boundaries and reproducible inference",
+  "liveDemo": {
+    "href": "/ml-content/demos/14-ml-pipelines.html",
+    "label": "Live Lab: 14-ml-pipelines.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/14-ml-pipelines.ipynb",
+    "label": "14-ml-pipelines.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/mixed.csv",
+    "label": "mixed.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Module 14: ML Pipelines & Workflow Automation · **Placement:** 3. ColumnTransformer for Heterogeneous Tabular Datasets"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml14-architecture.svg",
+      "alt": "Pipeline fitting boundaries and reproducible inference: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Leakage demonstration and actual pipeline CV](/ml-content/demos/14-ml-pipelines.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 14 notebook](/ml-content/notebooks/14-ml-pipelines.ipynb). · **Dataset:** [Download mixed.csv](/ml-content/datasets/mixed.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "A pipeline chains fit/transform steps and a final estimator. During training, a transformer learns parameters from the current training input; during prediction it only transforms using its stored state. ColumnTransformer applies distinct preprocessing to numeric and categorical columns, then concatenates results. Column ordering, missing-value behavior, category policy, and feature type must match the serving contract."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Cross-validation clones and fits a pipeline per fold, so imputation and scaling are trained on each fold's training partition. Passing transformed data created from full data before CV leaks held-out statistics. Persist only trusted artifacts because pickle/joblib loading can execute code. Record environment version and dataset hash; never deserialize an unknown model. In a production pipeline, validate schema, version the artifact, expose prediction contract and use approved staged release."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "For training numbers [2,4,6], the mean is 4. If holdout is [20,22], computing the global mean 10.8 transforms training using future data. For query 20, proper centering is 16; globally centered value 9.2 visibly demonstrates leakage. The invalid fit option in the browser is labeled as a counterexample, never used as recommended training."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Toggle train-only or invalid global fit and inspect statistic and output. Execute the pipeline notebook with cross_val_score on a ColumnTransformer+logistic estimator. Inspect the named steps and confirm one test partition stays outside CV."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Pipeline protects fit boundaries only when the entire pipeline is inside the split/CV call. It cannot fix target leakage already embedded in a feature or bad time/group splitting."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml14-notebook-chart.webp",
+      "alt": "Actual four-fold validation F1 for the complete preprocessing pipeline",
+      "width": 736,
+      "height": 412,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Actual four-fold validation F1 for the complete preprocessing pipeline. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml14-lab.webp",
+      "alt": "Leakage demonstration and actual pipeline CV workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1132,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Leakage demonstration and actual pipeline CV workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/compose.html",
+      "href": "https://scikit-learn.org/stable/modules/compose.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningPipelines() {
   const navigate = useNavigate();
@@ -936,6 +1072,8 @@ export default function MachineLearningPipelines() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_14_DATA} />
 
         {/* Bottom Nav: Previous Module / Return Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

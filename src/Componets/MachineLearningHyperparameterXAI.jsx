@@ -35,6 +35,146 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import MachineLearningHyperparameterXAISections from "./MachineLearningHyperparameterXAISections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_22_DATA = {
+  "module": 22,
+  "kicker": "Phase 9 Supplement · Module 22",
+  "title": "Nested tuning and explainability",
+  "liveDemo": {
+    "href": "/ml-content/demos/22-hyperparameter-optimization-xai.html",
+    "label": "Live Lab: 22-hyperparameter-optimization-xai.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/22-hyperparameter-optimization-xai.ipynb",
+    "label": "22-hyperparameter-optimization-xai.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/classification.csv",
+    "label": "classification.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Hyperparameter Optimization & Explainable ML · **Placement:** 2. Hyperparameter Optimization: Grid, Random, Bayesian & Optuna"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml22-architecture.svg",
+      "alt": "Nested tuning and explainability: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Actual CV candidate comparison and permutation importance](/ml-content/demos/22-hyperparameter-optimization-xai.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 22 notebook](/ml-content/notebooks/22-hyperparameter-optimization-xai.ipynb). · **Dataset:** [Download classification.csv](/ml-content/datasets/classification.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Parameters are learned by fitting; hyperparameters define the learning procedure, e.g. tree depth, regularization or kernel width. Grid search visits chosen combinations, random search samples configurations and Bayesian optimization chooses trials using a surrogate or acquisition policy. All spend validation information; tuning repeatedly on one fold can overfit it. Use CV within training data, reserve final test, or use nested CV to estimate the selection procedure."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Permutation importance measures drop in validation score after shuffling one feature, while leaving the fitted estimator unchanged. It depends on the dataset, metric and correlated features; a low importance may be due to redundant predictors. PDP averages predictions across other features and may evaluate implausible combinations; ICE shows individual curves. SHAP explains a chosen model under a specified background and feature assumptions, not causality. Probability calibration and threshold choice require independent validation data."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "If three candidate depths have fold accuracies [0.7,0.8,0.8], [0.8,0.9,0.7], [0.9,0.6,0.8], their means are 0.767, 0.8, 0.767. Choose depth 2 by the stated mean rule, not the best individual fold. The browser computes actual fold scores on a fixed deterministic tree fixture, and the notebook performs GridSearchCV plus validation permutation importance."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Compare candidate depth CV means and fold variability. Run the notebook to tune a pipeline on development training rows then inspect permutation drop on validation. Do not repeatedly inspect holdout to tune."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Explainability is about model behavior under assumptions. Feature importance and SHAP attribution do not prove causal effect or fairness. Record search budget, metric, folds and chosen configuration."
+    },
+    {
+      "type": "p",
+      "text": "For additional hands-on optimization, run projects/regression_optimization.py from the learner ZIP. Inspect all candidate train/CV scores before reading the final holdout summary. Practice a new search on fresh development data, never the same holdout."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml22-notebook-chart.webp",
+      "alt": "Actual validation F1 decrease after feature shuffling, with repeat standard deviations",
+      "width": 738,
+      "height": 424,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Actual validation F1 decrease after feature shuffling, with repeat standard deviations. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml22-lab.webp",
+      "alt": "Actual CV candidate comparison and permutation importance workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1132,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Actual CV candidate comparison and permutation importance workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/grid_search.html",
+      "href": "https://scikit-learn.org/stable/modules/grid_search.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningHyperparameterXAI() {
   const navigate = useNavigate();
@@ -1024,6 +1164,8 @@ export default function MachineLearningHyperparameterXAI() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_22_DATA} />
 
         {/* Bottom Navigation: Previous Module / Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

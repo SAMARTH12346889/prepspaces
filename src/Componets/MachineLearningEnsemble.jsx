@@ -37,6 +37,142 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningEnsembleSections from "./MachineLearningEnsembleSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_09_DATA = {
+  "module": 9,
+  "kicker": "Phase 9 Supplement · Module 09",
+  "title": "Ensemble averaging and residual learning",
+  "liveDemo": {
+    "href": "/ml-content/demos/09-ensemble-learning.html",
+    "label": "Live Lab: 09-ensemble-learning.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/09-ensemble-learning.ipynb",
+    "label": "09-ensemble-learning.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/classification.csv",
+    "label": "classification.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Ensemble Learning & Boosting Algorithms · **Placement:** 2. Bagging — Bootstrap Aggregating & Out-of-Bag (OOB)"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml09-architecture.svg",
+      "alt": "Ensemble averaging and residual learning: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Ensemble aggregation and boosting](/ml-content/demos/09-ensemble-learning.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 09 notebook](/ml-content/notebooks/09-ensemble-learning.ipynb). · **Dataset:** [Download classification.csv](/ml-content/datasets/classification.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Bagging trains estimators on resampled data and aggregates predictions. For regression averaging can reduce variance when learners' errors are not perfectly correlated; classification often aggregates votes or class probabilities. Random forests add feature subsampling at splits to decorrelate trees. Bootstrap sampling n times with replacement leaves approximately (1−1/n)^n≈e^(−1)≈36.8% out of a large bootstrap sample, enabling out-of-bag estimates within training data."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Boosting is sequential rather than independent: gradient boosting fits a new learner to the negative gradient of the current loss. For squared error, the negative gradient is proportional to residual y−F(x); a shrinkage factor updates F←F+ηh. Smaller η may require more estimators. Bagging reduces variance, boosting may reduce bias and also overfit with excessive capacity. Validation-based early stopping and subsampling are distinct controls."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "For three regressors predicting 2,4,6 against y=4, their mean prediction is 4 and squared error 0, despite individual errors 4,0,4. This is an example of canceling errors, not a guarantee. In a boosting residual example truth=7, current model=5, residual=2 and η=0.25 yields new prediction 5.5 if the next learner fits residual exactly."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Select how many fixed estimator predictions to average; inspect actual mean and squared error. Run the notebook comparing tree, forest and gradient boosting on validation data; note that estimator count and depth are hyperparameters."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Ensembles do not automatically improve every dataset. Correlated learners provide little averaging benefit, and sequential learners need capacity control. Compare with a simple baseline."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml09-notebook-chart.webp",
+      "alt": "Actual validation accuracy of tree, random forest and gradient boosting",
+      "width": 738,
+      "height": 424,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Actual validation accuracy of tree, random forest and gradient boosting. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml09-lab.webp",
+      "alt": "Ensemble aggregation and boosting workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1148,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Ensemble aggregation and boosting workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/ensemble.html",
+      "href": "https://scikit-learn.org/stable/modules/ensemble.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningEnsemble() {
   const navigate = useNavigate();
@@ -767,6 +903,8 @@ export default function MachineLearningEnsemble() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_09_DATA} />
 
         {/* Bottom Nav: Previous Module / Next Step */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

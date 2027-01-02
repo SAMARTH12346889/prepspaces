@@ -29,6 +29,181 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningAdvancedRegressionSections from "./MachineLearningAdvancedRegressionSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_06_DATA = {
+  "module": 6,
+  "kicker": "Phase 9 Supplement · Module 06",
+  "title": "Polynomial capacity and regularization",
+  "liveDemo": {
+    "href": "/ml-content/demos/06-advanced-regression.html",
+    "label": "Live Lab: 06-advanced-regression.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/06-advanced-regression.ipynb",
+    "label": "06-advanced-regression.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/regression.csv",
+    "label": "regression.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Module 6: Advanced Regression & Regularization · **Placement:** 6 - 9. Regularization Foundations: Ridge, Lasso, & Elastic Net"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml06-architecture.svg",
+      "alt": "Polynomial capacity and regularization: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Polynomial fit and loss comparison](/ml-content/demos/06-advanced-regression.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 06 notebook](/ml-content/notebooks/06-advanced-regression.ipynb). · **Dataset:** [Download regression.csv](/ml-content/datasets/regression.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Polynomial features create a linear-in-parameters model that can represent nonlinear curves in the original input. Degree d in one variable contains [1,x,…,x^d]. With multiple variables, interactions expand the feature space combinatorially and may become poorly conditioned. An unregularized least-squares fit can memorize noise in sparsely sampled regions and give high validation error despite low training error."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Ridge adds λΣw_j² to a squared-error objective (convention-dependent scaling); an intercept is typically not penalized. Lasso adds λΣ|w_j| and may set coefficients exactly to zero. Ridge stabilizes many correlated weights but generally does not select exact zeros. Alpha values differ across APIs because loss normalization differs. Scale comparable feature columns inside the pipeline and tune on validation/CV rather than test. Polynomial features do not need to be generated outside of a pipeline."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Suppose two candidate models produce training MSE 0.04 and 0.02, but validation MSE 0.09 and 0.40 respectively (illustrative). The second's smaller training loss does not justify selecting it. The browser compares actual polynomial ridge fits on fixed noisy train points and separate validation points; changing degree/penalty recomputes both metrics rather than playing a scripted chart."
+    },
+    {
+      "type": "h3",
+      "text": "Actual model optimization project result"
+    },
+    {
+      "type": "p",
+      "text": "The supplied regression_optimization.py executed 16 degree/alpha combinations with four-fold CV on 192 training rows; 48 final test rows remained outside the search. Selected degree 2, alpha 0.1. On the locked synthetic holdout, candidate RMSE 0.6877 versus predetermined mean baseline RMSE 2.5189. Candidate MAE 0.5638. These are measured classroom fixture results, not real-property price prediction or real-world accuracy. Exact candidate table and train/CV variability are in the project report."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Use degrees 1,3,7 with penalty 0,0.1,1. Compare train and validation MSE; inspect the curve outside sampled points. Run the notebook to compare PolynomialFeatures→StandardScaler→Ridge models via a validation set, then evaluate the selected configuration once on the holdout."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Overfitting means a gap between fit and generalization, not simply many parameters. Select capacity and constraint using independent validation and inspect error regions. Never tune using the final holdout."
+    },
+    {
+      "type": "p",
+      "text": "The browser uses a small bounded normal-equation demonstration to expose coefficients; do not generalize this solver to ill-conditioned real data. Use numerically stable library solvers in the supplied notebook and regression optimization project. The learner ZIP also contains projects/regression_optimization.py, which searches 16 configurations inside training-only cross-validation and produces a reproducible report."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml06-notebook-chart.webp",
+      "alt": "Actual train vs validation MSE as polynomial degree increases; alpha 0.01",
+      "width": 738,
+      "height": 424,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Actual train vs validation MSE as polynomial degree increases; alpha 0.01. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml06-lab.webp",
+      "alt": "Polynomial fit and loss comparison workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1191,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Polynomial fit and loss comparison workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml06-mobile.webp",
+      "alt": "Polynomial fit and loss comparison workbench showing computed fixture values at mobile width",
+      "width": 390,
+      "height": 1632,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Polynomial fit and loss comparison workbench showing computed fixture values at mobile width. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml06-transition-alpha.webp",
+      "alt": "Degree-7 fit with ridge penalty; recomputed train/validation loss and curve",
+      "width": 1100,
+      "height": 1191,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Degree-7 fit with ridge penalty; recomputed train/validation loss and curve. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml06-transition-degree.webp",
+      "alt": "Unpenalized degree-7 interpolation; near-zero train MSE but high separate validation MSE",
+      "width": 1100,
+      "height": 1191,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Unpenalized degree-7 interpolation; near-zero train MSE but high separate validation MSE. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/linear_model.html",
+      "href": "https://scikit-learn.org/stable/modules/linear_model.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningAdvancedRegression() {
   const navigate = useNavigate();
@@ -675,6 +850,8 @@ export default function MachineLearningAdvancedRegression() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_06_DATA} />
 
         {/* Bottom Nav: Previous Module / Next Step */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

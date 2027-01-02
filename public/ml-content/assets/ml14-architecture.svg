@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img">
+<title>Pipeline fitting boundaries and reproducible inference</title><desc>Separate development &amp; test; Fit within each CV fold; Reuse fitted transformer; Score validation fold. Training [2,4,6] mean 4; transform 20 → 16. Global [2,4,6,20,22] mean 10.8. A pipeline helps only if fitted inside the split/CV and inputs themselves contain no target leakage.</desc>
+<rect width="1200" height="620" fill="#f8fafb"/>
+<text x="26" y="43" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#152637">Pipeline fitting boundaries and reproducible inference</text>
+<text x="26" y="76" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#516475">PrepSpaces · Machine learning engineering · Worked synthetic example</text>
+<rect x="26" y="112" width="264" height="170" rx="12" fill="#e7f1f7" stroke="#b7c7d2" stroke-width="1.5"/>
+<text x="40" y="140" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#355b76">01</text>
+<text x="40" y="169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#152637">Split first</text>
+<text x="40" y="224" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a">Separate development &amp;</text><text x="40" y="244" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a">test</text>
+<path d="M290 196 H310 M306 190 L313 196 L306 202" fill="none" stroke="#456783" stroke-width="3"/>
+<rect x="318" y="112" width="264" height="170" rx="12" fill="#e7f1f7" stroke="#b7c7d2" stroke-width="1.5"/>
+<text x="332" y="140" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#355b76">02</text>
+<text x="332" y="169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#152637">Fit pipeline per fold</text>
+<text x="332" y="224" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a">Fit within each CV fold</text>
+<path d="M582 196 H602 M598 190 L605 196 L598 202" fill="none" stroke="#456783" stroke-width="3"/>
+<rect x="610" y="112" width="264" height="170" rx="12" fill="#e7f1f7" stroke="#b7c7d2" stroke-width="1.5"/>
+<text x="624" y="140" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#355b76">03</text>
+<text x="624" y="169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#152637">Transform only</text>
+<text x="624" y="224" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a">Reuse fitted transformer</text>
+<path d="M874 196 H894 M890 190 L897 196 L890 202" fill="none" stroke="#456783" stroke-width="3"/>
+<rect x="902" y="112" width="264" height="170" rx="12" fill="#e7f1f7" stroke="#b7c7d2" stroke-width="1.5"/>
+<text x="916" y="140" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#355b76">04</text>
+<text x="916" y="169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#152637">Predict &amp; log</text>
+<text x="916" y="224" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a">Score validation fold</text>
+<text x="26" y="321" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#152637">Numerical interpretation</text>
+<rect x="26" y="342" width="562" height="145" rx="12" fill="#e9f3f8" stroke="#9cb7c9" stroke-width="1.5"/>
+<text x="45" y="374" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#234c69">Correct mean</text>
+<text x="45" y="416" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183b52">Training [2,4,6] mean 4; transform 20 → 16.</text>
+<rect x="612" y="342" width="562" height="145" rx="12" fill="#fff0e6" stroke="#e1ac8c" stroke-width="1.5"/>
+<text x="631" y="374" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#8a3512">Leakage counterexample</text>
+<text x="631" y="416" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#60351f">Global [2,4,6,20,22] mean 10.8.</text>
+<rect x="26" y="516" width="1148" height="77" rx="12" fill="#172b3d" stroke="#172b3d" stroke-width="1.5"/>
+<text x="44" y="546" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#ffffff">A pipeline helps only if fitted inside the split/CV and inputs themselves contain no target leakage.</text>
+</svg>

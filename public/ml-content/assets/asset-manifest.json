@@ -1,0 +1,776 @@
+[
+  {
+    "filename": "ml01-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4787,
+    "alt": "Define row, target, prediction time; Fit candidate models; Choose using validation; Evaluate locked procedure. Fit preprocessing on the training partition only. Using test results to choose parameters contaminates evaluation. 100-row example: train 60; validation 20; test 20. Group and time splits need different strategies.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml02-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4377,
+    "alt": "2 rows \u00d7 2 features; w = [2, \u22121], b = 1; Predictions [1, 3]; \u2207w = [2, 2]. Residuals [\u22121, 1]; average squared residual. \u03b7 = 0.1 \u2192 weights [1.8, \u22121.2]. X\u1d40r has the same shape as w; finite differences can verify the analytical gradient.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml03-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4861,
+    "alt": "One row per observation; Identify missing & repeated IDs; Mean 16/3 or median 4; Reuse fitted statistic. [2, 4, missing, 10] \u2192 median 4. Including future validation or test values leaks data. A repeated row can be legitimate; check the unit and join cardinality before dropping it.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml04-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4557,
+    "alt": "Train partition only; Visualize paired observations; Pearson r / IQR; Record limitations. (1,2), (2,4), (3,6), (4,8): r=1. Add (5,\u22123); correlation changes sharply. Association does not establish cause. An outlier flag does not justify deletion.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml05-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4396,
+    "alt": "w=0, b=0; loss 9; r = prediction \u2212 target; \u2202w=\u22128; \u2202b=\u22122; \u03b7=0.1 updates w,b. w=0.8, b=0.2; MSE 3.52. \u03b7=0.6 multiplies slope error by \u22121.4 per step. All updates use the old residual vector. Falling train loss alone is not holdout evidence.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml06-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4747,
+    "alt": "Degree controls capacity; Minimize SSE + \u03bb||w||\u00b2; Observe fitted training curve; Compare independent points. Can be achieved by memorizing noise. Prefer independent validation loss over train fit alone. The supplied workbench fits actual polynomial coefficients. Ridge leaves intercept unpenalized.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml07-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4328,
+    "alt": "z = w\u1d40x+b; p = 1/(1+exp(\u2212z)); Choose cutoff t; 1 if p\u2265t; else 0. Predict class 1. Predict class 0; probability unchanged. Threshold controls action; calibration and probability estimation are separate tasks.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml08-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4479,
+    "alt": "Parent labels 0,0,0,1,1,1; Search adjacent midpoints; Weighted child impurity; Greedy best gain. 3 zeros and 3 ones split apart: gain 0.5. 2 zeros left; remaining four right: gain 0.25. Max depth and minimum leaf size limit capacity; local split gain does not ensure a global optimum.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml09-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4521,
+    "alt": "Bootstrap / feature samples; Independent base models; Average or vote; Evaluate ensemble. 2, 4, 6 \u2192 mean 4. Ensemble squared error 0; individual mean error 8/3. Boosting instead adds a weak learner to the current prediction using loss gradients.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml10-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4293,
+    "alt": "w\u00b7x+b; Signed margin = y f(x); max(0,1\u2212margin); \u00bd||w||\u00b2 + C\u03a3hinge. Hinge loss 0.7. Hinge loss 0. Canonical full margin width 2/||w||; the browser evaluates candidates, not a solved SVM optimum.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml11-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4519,
+    "alt": "Select x and distance; Compute distances to fixtures; Nearest k with tie rule; Majority label. Nearest neighbor label 1 \u2192 class 1. Neighbor labels 1,0,0 \u2192 class 0. Scaling changes geometry. Naive Bayes instead combines prior and class-conditional likelihoods.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml12-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4393,
+    "alt": "Fixed validation scores; Classify at threshold; Count correct and errors; Choose cost / metric. TP=3, FP=2, FN=1 \u2192 P=.6, R=.75. FP cost 1, FN cost 4 \u2192 total cost 6. The threshold, evaluation data and zero-denominator convention must be recorded.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml13-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4368,
+    "alt": "Train values [2,4,6]; \u03bc=4, \u03c3=\u221a(8/3); Apply statistic to x=8; Inspect output range. (8\u22124)/1.633 \u2248 2.449. (8\u22122)/(6\u22122)=1.5. Validation can transform outside training range. Never refit preprocessing on incoming query.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml14-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4629,
+    "alt": "Separate development & test; Fit within each CV fold; Reuse fitted transformer; Score validation fold. Training [2,4,6] mean 4; transform 20 \u2192 16. Global [2,4,6,20,22] mean 10.8. A pipeline helps only if fitted inside the split/CV and inputs themselves contain no target leakage.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml15-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4408,
+    "alt": "Choose k seed centroids; Assign Euclidean nearest; Average assigned points; Repeat until convergence. (0,0),(8,8); four-point inertia 8. (0,1),(8,9); inertia 4. Inertia tends to fall with k. Examine silhouette, stability and use case; labels are arbitrary.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml16-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4722,
+    "alt": "Mean-center observations; S = X\u1d40X/(n\u22121); Compute orthogonal eigenvectors; Project to chosen components. Eigenvalues 5,1; first variance fraction 5/6. (2,0) on axis (1,1)/\u221a2 \u2192 (1,1). Component sign is arbitrary. High explained variance does not equal high predictive importance.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml17-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4297,
+    "alt": "Reference [8,10,12]; \u03bc=10, \u03c3\u22481.633; Observation 15: z\u22483.062; Compare absolute threshold. Flag for review. No threshold flag. An anomalous score is not an event probability or proof of wrongdoing.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml18-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4490,
+    "alt": "Profile (1,1,0); Dot product divided by norms; Remove seen or unavailable; Sort score; top-k. Cosine \u22480.707. Cosine 1; remove if already seen. Missing feedback is unknown, not negative; offline ranking is affected by exposure bias.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml19-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4500,
+    "alt": "Past values only; Lag 1 or seasonal lag; Rolling origin forecast; Compute held-out errors. Last value 12 \u2192 predict 12; truth 14 \u2192 |error|=2. Previous season 13 \u2192 predict 13; |error|=1. A rolling one-step forecast uses actuals available at each origin, unlike a fixed multi-step horizon.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml20-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4358,
+    "alt": "Prior Beta(1,1); 8 successes, 2 failures; Posterior Beta(9,3); Mean = 9/12. Posterior mean .75; MLE .8. Posterior Beta(13,7), mean .65. Posterior uncertainty depends on prior and likelihood. MAP and mean are different summaries.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml21-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4366,
+    "alt": "Loss bounded in [0,1]; Fixed H=100 hypotheses; n independent observations; sqrt(log(2H/\u03b4)/(2n)). Bound \u2248 0.144. Bound \u2248 0.072. This finite-class bound does not apply to unbounded MSE or arbitrary adaptive model search.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml22-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4679,
+    "alt": "Define candidates & metric; Fit each training fold; Compare mean validation; Interpret on separate data. Use mean and variability, not best individual fold. Measure validation score decrease after shuffle; not causality. Do not tune with locked final holdout. Correlated features complicate importance interpretation.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml23-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4728,
+    "alt": "Training reference mean; Measure incoming distribution; Schema / labels / drift checks; Review, not auto-deploy. Values [1,2,3,4]. Shift 3.0 exceeds illustrative review threshold 1. Input drift does not prove performance or concept drift; verify labels, schema and owner review.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml24-architecture.svg",
+    "kind": "original instructional diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 4804,
+    "alt": "Define target & split; Fit baseline and candidates; Select by validation F1; Refit selected; final test. 216 train + 72 validation classroom records. 72 test records, evaluated only after selection in project. Save data hash, versions, selected model, metrics, negative test and limitations; synthetic results only.",
+    "source": "Original authored synthetic mathematical example; no vendor or production data."
+  },
+  {
+    "filename": "ml01-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 738,
+    "height": 411,
+    "bytes": 4486,
+    "alt": "Validation accuracy for majority baseline and logistic candidate",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml02-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 738,
+    "height": 411,
+    "bytes": 6568,
+    "alt": "Analytic weight gradient and central finite-difference verification",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml03-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 737,
+    "height": 411,
+    "bytes": 4762,
+    "alt": "Training-partition missingness by column",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml04-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 987,
+    "height": 424,
+    "bytes": 10198,
+    "alt": "Actual training histogram and paired scatter plot",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml05-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 737,
+    "height": 424,
+    "bytes": 12486,
+    "alt": "Actual stable and divergent gradient descent loss trajectories (log scale)",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml06-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 738,
+    "height": 424,
+    "bytes": 13736,
+    "alt": "Actual train vs validation MSE as polynomial degree increases; alpha 0.01",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml07-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 738,
+    "height": 424,
+    "bytes": 10682,
+    "alt": "Calculated logistic sigmoid probability versus logit",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml08-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 1112,
+    "height": 548,
+    "bytes": 28344,
+    "alt": "Actual fitted depth-2 decision tree with node sample counts, features and impurity",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml09-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 738,
+    "height": 424,
+    "bytes": 5058,
+    "alt": "Actual validation accuracy of tree, random forest and gradient boosting",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml10-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 727,
+    "height": 412,
+    "bytes": 7942,
+    "alt": "Hinge loss versus signed margin",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml11-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 738,
+    "height": 412,
+    "bytes": 12034,
+    "alt": "Scaled KNN accuracy across k compared with Gaussian Naive Bayes",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml12-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 738,
+    "height": 424,
+    "bytes": 5762,
+    "alt": "Actual validation precision-recall curve",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml14-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 736,
+    "height": 412,
+    "bytes": 4742,
+    "alt": "Actual four-fold validation F1 for the complete preprocessing pipeline",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml15-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 737,
+    "height": 462,
+    "bytes": 16158,
+    "alt": "Actual fitted K-means clusters and centroids on synthetic two-dimensional data",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml16-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 737,
+    "height": 412,
+    "bytes": 5618,
+    "alt": "Training explained variance ratio per PCA component",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml17-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 738,
+    "height": 462,
+    "bytes": 10098,
+    "alt": "Held-out predictions from trained IsolationForest (orange predicted flags, not truth)",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml18-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 721,
+    "height": 412,
+    "bytes": 8736,
+    "alt": "Held-out rating versus item-mean prediction",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml19-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 987,
+    "height": 436,
+    "bytes": 27120,
+    "alt": "Chronological one-step actual and naive forecast series",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml20-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 738,
+    "height": 424,
+    "bytes": 11502,
+    "alt": "Computed Beta prior and posterior probability densities",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml21-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 738,
+    "height": 412,
+    "bytes": 10312,
+    "alt": "Finite-class bounded-loss generalization bound as sample size changes",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml22-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 738,
+    "height": 424,
+    "bytes": 5414,
+    "alt": "Actual validation F1 decrease after feature shuffling, with repeat standard deviations",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml23-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 737,
+    "height": 412,
+    "bytes": 6456,
+    "alt": "Synthetic input distribution shift, not concept drift proof",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml24-notebook-chart.webp",
+    "kind": "actual executed notebook chart",
+    "width": 863,
+    "height": 424,
+    "bytes": 8884,
+    "alt": "Actual candidate validation F1 used for classification model selection",
+    "source": "Original actual Matplotlib plot generated by supplied notebook code during local authoring, using synthetic data."
+  },
+  {
+    "filename": "ml01-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1169,
+    "bytes": 32082,
+    "alt": "Classification baseline and train/validation/test split workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml01-mobile.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 390,
+    "height": 1669,
+    "bytes": 29404,
+    "alt": "Classification baseline and train/validation/test split workbench showing computed fixture values at mobile width",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml02-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1148,
+    "bytes": 30586,
+    "alt": "Linear algebra and finite difference check workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml03-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1111,
+    "bytes": 30146,
+    "alt": "Schema, missingness and joins workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml04-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1096,
+    "bytes": 29484,
+    "alt": "Scatter, missingness and Pearson association workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml05-gradient-divergence.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1427,
+    "bytes": 38272,
+    "alt": "Unstable learning rate 0.6; increasing actual MSE",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml05-gradient-running.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1427,
+    "bytes": 38162,
+    "alt": "Stable learning rate after actual gradient steps; decreasing MSE",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml05-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1427,
+    "bytes": 33880,
+    "alt": "Animated batch gradient descent and OLS workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml05-mobile.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 390,
+    "height": 1853,
+    "bytes": 31578,
+    "alt": "Animated batch gradient descent and OLS workbench showing computed fixture values at mobile width",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml06-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1191,
+    "bytes": 36812,
+    "alt": "Polynomial fit and loss comparison workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml06-mobile.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 390,
+    "height": 1632,
+    "bytes": 32970,
+    "alt": "Polynomial fit and loss comparison workbench showing computed fixture values at mobile width",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml06-transition-alpha.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1191,
+    "bytes": 36646,
+    "alt": "Degree-7 fit with ridge penalty; recomputed train/validation loss and curve",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml06-transition-degree.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1191,
+    "bytes": 37576,
+    "alt": "Unpenalized degree-7 interpolation; near-zero train MSE but high separate validation MSE",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml07-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1133,
+    "bytes": 34314,
+    "alt": "Sigmoid and threshold boundary workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml08-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1337,
+    "bytes": 34576,
+    "alt": "Animated CART-style split search workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml08-mobile.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 390,
+    "height": 1800,
+    "bytes": 32986,
+    "alt": "Animated CART-style split search workbench showing computed fixture values at mobile width",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml08-tree-complete.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1631,
+    "bytes": 43786,
+    "alt": "Fully revealed greedy depth-3 tree with actual computed node impurity and samples",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml09-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1148,
+    "bytes": 29028,
+    "alt": "Ensemble aggregation and boosting workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml10-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1206,
+    "bytes": 34742,
+    "alt": "Hinge-loss candidate evaluator workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml11-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1317,
+    "bytes": 34580,
+    "alt": "KNN neighbor order and Gaussian NB comparison workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml12-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1317,
+    "bytes": 30446,
+    "alt": "Threshold, confusion matrix and cost workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml12-mobile.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 390,
+    "height": 1790,
+    "bytes": 28580,
+    "alt": "Threshold, confusion matrix and cost workbench showing computed fixture values at mobile width",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml12-transition-threshold.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1317,
+    "bytes": 30364,
+    "alt": "Threshold 1 gives no predicted positives; precision explicitly undefined",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml13-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1148,
+    "bytes": 31114,
+    "alt": "Scaling and leak-free column transforms workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml14-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1132,
+    "bytes": 29286,
+    "alt": "Leakage demonstration and actual pipeline CV workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml15-centroids-updated.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1154,
+    "bytes": 32490,
+    "alt": "Actual Lloyd iteration and updated centroid values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml15-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1154,
+    "bytes": 31896,
+    "alt": "K-means centroid updates workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml15-mobile.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 390,
+    "height": 1549,
+    "bytes": 29986,
+    "alt": "K-means centroid updates workbench showing computed fixture values at mobile width",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml16-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1169,
+    "bytes": 33662,
+    "alt": "PCA eigenvalues and reconstruction workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml17-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1111,
+    "bytes": 29982,
+    "alt": "Anomaly score and threshold workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml18-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1295,
+    "bytes": 31270,
+    "alt": "Cosine top-k ranking workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml19-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1133,
+    "bytes": 37818,
+    "alt": "Chronological forecasting baselines workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml20-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1191,
+    "bytes": 35878,
+    "alt": "Beta-binomial posterior update workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml21-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1154,
+    "bytes": 35920,
+    "alt": "Generalization bound and repeated fit experiment workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml22-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1132,
+    "bytes": 29746,
+    "alt": "Actual CV candidate comparison and permutation importance workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml23-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1185,
+    "bytes": 31498,
+    "alt": "Model release decision and drift signals workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml24-lab.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1169,
+    "bytes": 33008,
+    "alt": "End-to-end model optimization project workbench showing computed fixture values",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml24-mobile.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 390,
+    "height": 1626,
+    "bytes": 30928,
+    "alt": "End-to-end model optimization project workbench showing computed fixture values at mobile width",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  },
+  {
+    "filename": "ml24-transition-evidence.webp",
+    "kind": "actual local browser workbench capture",
+    "width": 1100,
+    "height": 1169,
+    "bytes": 34806,
+    "alt": "Locked selected validation candidate; final holdout not exposed",
+    "source": "Actual local Chromium capture of standalone Phase 9 model; synthetic data, not site staging evidence."
+  }
+]

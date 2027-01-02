@@ -22,6 +22,142 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningNumpySections from "./MachineLearningNumpySections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_02_DATA = {
+  "module": 2,
+  "kicker": "Phase 9 Supplement · Module 02",
+  "title": "Matrix shapes, dot products and derivatives",
+  "liveDemo": {
+    "href": "/ml-content/demos/02-numpy.html",
+    "label": "Live Lab: 02-numpy.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/02-numpy.ipynb",
+    "label": "02-numpy.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/regression.csv",
+    "label": "regression.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Module 2: Numerical Computing with NumPy · **Placement:** 9. Linear Algebra & 11. Machine Learning Mathematics in NumPy"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml02-architecture.svg",
+      "alt": "Matrix shapes, dot products and derivatives: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Linear algebra and finite difference check](/ml-content/demos/02-numpy.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 02 notebook](/ml-content/notebooks/02-numpy.ipynb). · **Dataset:** [Download regression.csv](/ml-content/datasets/regression.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "An ndarray stores a homogeneous numeric buffer with shape, dtype and strides. Vectorization performs operations on entire arrays; it is not magic speed for every case, and broadcasting follows trailing-dimension compatibility (equal lengths or one). A feature matrix X with n rows and d columns multiplies a coefficient vector w of length d to return n predictions. Matrix multiplication combines axes rather than multiplying elements independently."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "For linear prediction y_hat = Xw + b, residual r = y_hat − y. Define mean squared error L = (rᵀr)/n. By the chain rule, ∇w L = 2Xᵀr/n and ∂L/∂b = 2 mean(r). The gradient has the same shape as w; forgetting the factor of two or confusing a sum with a mean changes the effective learning rate. Compute the gradient using matrix operations, and check a coordinate with the central finite difference [L(w+εe_j) − L(w−εe_j)]/(2ε)."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "X = [[1,2],[3,4]], w = [2,−1], b = 1 gives predictions [1,3]. For y=[2,2], r=[−1,1], MSE=1; Xᵀr=[2,2] so gradient [2,2], and bias gradient 0. The next step with η=0.1 changes w to [1.8,−1.2]."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Adjust w1 and w2 in the browser, verify predicted values, MSE and gradients. Run the NumPy notebook and compare the analytical gradient against a finite difference; use a tolerance, not exact float equality."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Use shape annotations before computing. X is n×d, Xᵀr is d×1. Vectorized operations do not eliminate the need for numerical stability, dtype awareness or memory budgeting."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml02-notebook-chart.webp",
+      "alt": "Analytic weight gradient and central finite-difference verification",
+      "width": 738,
+      "height": 411,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Analytic weight gradient and central finite-difference verification. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml02-lab.webp",
+      "alt": "Linear algebra and finite difference check workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1148,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Linear algebra and finite difference check workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://numpy.org/doc/stable/user/basics.broadcasting.html",
+      "href": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningNumpy() {
   const navigate = useNavigate();
@@ -645,10 +781,12 @@ print("Test MSE:", mse)`}
           </div>
         )}
 
+        <MLPhase9Supplement data={PHASE9_ML_MOD_02_DATA} />
+
         {/* Bottom Nav: Previous Module / Next Module */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
-            onClick={() => navigate("/courses/machine-learning")}
+            onClick={() => navigate("/learning/machine-learning/intro")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />

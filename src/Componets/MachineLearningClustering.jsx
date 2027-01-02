@@ -43,6 +43,160 @@ import {
 import ModuleNav from "./ModuleNav";
 import { useSafeBack } from "../utils/navigation";
 import MachineLearningClusteringSections from "./MachineLearningClusteringSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_15_DATA = {
+  "module": 15,
+  "kicker": "Phase 9 Supplement · Module 15",
+  "title": "K-means iteration and cluster quality",
+  "liveDemo": {
+    "href": "/ml-content/demos/15-unsupervised-clustering.html",
+    "label": "Live Lab: 15-unsupervised-clustering.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/15-unsupervised-clustering.ipynb",
+    "label": "15-unsupervised-clustering.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/clusters.csv",
+    "label": "clusters.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Module 15: Unsupervised Learning & Clustering · **Placement:** 3. K-Means & K-Means++ Probabilistic Initialization"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml15-architecture.svg",
+      "alt": "K-means iteration and cluster quality: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [K-means centroid updates](/ml-content/demos/15-unsupervised-clustering.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 15 notebook](/ml-content/notebooks/15-unsupervised-clustering.ipynb). · **Dataset:** [Download clusters.csv](/ml-content/datasets/clusters.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "K-means minimizes within-cluster sum of squared Euclidean distances, called inertia. Lloyd's algorithm alternates assigning each point to its nearest centroid and updating nonempty centroids to means of assigned points. Each update does not increase inertia for a fixed dataset under the usual implementation; convergence can be to a local optimum. Initialization matters: k-means++ spreads initial seeds probabilistically, multiple restarts reduce bad starts."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "The algorithm assumes roughly compact isotropic clusters in scaled feature space; unequal densities, elongated or nonconvex groups can require different techniques. DBSCAN defines dense neighborhoods using eps and min_samples, labeling some points noise; scaling and parameter sensitivity matter. Silhouette compares within-cluster cohesion versus nearest alternative cluster; its score does not prove business usefulness. Cluster labels are arbitrary identifiers, not ordinal classes."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "For points (0,0),(0,2),(8,8),(8,10), centers (0,0),(8,8) assign the first pair to cluster 1 and second pair to cluster 2. Recomputed centers are (0,1),(8,9) with inertia 4, versus old inertia 8. The browser uses a slightly larger fixed 2D fixture and updates real assignments and centroids."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Step the iteration, inspect inertia and cluster assignments, change k and reset. Run k-means and DBSCAN in the notebook on clusters.csv; compare silhouette only when at least two nontrivial clusters exist and state how noise is handled."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Inertia generally decreases as k grows; it does not independently choose the best k. Combine stability, geometry, validation and intended use."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml15-notebook-chart.webp",
+      "alt": "Actual fitted K-means clusters and centroids on synthetic two-dimensional data",
+      "width": 737,
+      "height": 462,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Actual fitted K-means clusters and centroids on synthetic two-dimensional data. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml15-centroids-updated.webp",
+      "alt": "Actual Lloyd iteration and updated centroid values",
+      "width": 1100,
+      "height": 1154,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Actual Lloyd iteration and updated centroid values. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml15-lab.webp",
+      "alt": "K-means centroid updates workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1154,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "K-means centroid updates workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml15-mobile.webp",
+      "alt": "K-means centroid updates workbench showing computed fixture values at mobile width",
+      "width": 390,
+      "height": 1549,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "K-means centroid updates workbench showing computed fixture values at mobile width. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/modules/clustering.html",
+      "href": "https://scikit-learn.org/stable/modules/clustering.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningClustering() {
   const navigate = useNavigate();
@@ -1105,6 +1259,8 @@ export default function MachineLearningClustering() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_15_DATA} />
 
         {/* Bottom Nav: Previous Module / Return Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

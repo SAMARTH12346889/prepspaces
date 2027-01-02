@@ -46,6 +46,142 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import MachineLearningRealWorldCaseStudiesSections from "./MachineLearningRealWorldCaseStudiesSections";
+import { MLPhase9Supplement } from "./MLPhase9Widgets";
+
+const PHASE9_ML_MOD_23_DATA = {
+  "module": 23,
+  "kicker": "Phase 9 Supplement · Module 23",
+  "title": "Production readiness, drift and monitoring",
+  "liveDemo": {
+    "href": "/ml-content/demos/23-real-world-ml-case-studies.html",
+    "label": "Live Lab: 23-real-world-ml-case-studies.html"
+  },
+  "notebook": {
+    "href": "/ml-content/notebooks/23-real-world-ml-case-studies.ipynb",
+    "label": "23-real-world-ml-case-studies.ipynb"
+  },
+  "dataset": {
+    "href": "/ml-content/datasets/classification.csv",
+    "label": "classification.csv"
+  },
+  "zipFile": {
+    "href": "/ml-content/fixtures/ml-learner-lab.zip",
+    "label": "ml-learner-lab.zip"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing module:** Real-World ML Engineering & Case Studies · **Placement:** 1, 2 & 3. Problem Formulation, Data Acquisition & Quality Assessment"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml23-architecture.svg",
+      "alt": "Production readiness, drift and monitoring: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original authored synthetic mathematical example; no vendor or production data."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive lab:** [Model release decision and drift signals](/ml-content/demos/23-real-world-ml-case-studies.html). It uses bounded, deterministic synthetic examples and actual calculations in the browser. No server training or external service."
+    },
+    {
+      "type": "p",
+      "text": "**Executable notebook:** [Module 23 notebook](/ml-content/notebooks/23-real-world-ml-case-studies.ipynb). · **Dataset:** [Download classification.csv](/ml-content/datasets/classification.csv). For reproducible setup and all datasets, use [complete learner ZIP](/ml-content/fixtures/ml-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Foundations and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "A model solves a defined task for a specified population and feature availability window. Production reliability requires input validation, monitoring, versioned feature calculation, model rollback plan and human review when consequences demand it. Data drift is a change in input distribution, concept drift concerns conditional relationships, and performance drift is a change in observed outcomes. Input change does not prove target relationships changed, especially when labels arrive late."
+    },
+    {
+      "type": "h3",
+      "text": "Mathematical and algorithmic internals"
+    },
+    {
+      "type": "p",
+      "text": "Monitor schema, missingness, feature distribution and model scores, plus task metrics when labels arrive. Compare monitoring window to a documented reference; account for seasonal changes, sampling and delayed labels. A safer release uses a staged model comparison, approved thresholds and rollback criteria rather than replacing an existing service immediately. Record model limitations and never treat synthetic validation as real deployment evidence."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Reference feature values [1,2,3,4] mean 2.5; incoming [4,5,6,7] mean 5.5, shift 3.0. A toy gate with allowed shift≤1 raises review. It cannot conclude the model has lower accuracy without labels. If documented validation score falls below target or schema differs, block release separately."
+    },
+    {
+      "type": "h3",
+      "text": "Guided lab and notebook"
+    },
+    {
+      "type": "p",
+      "text": "Change monitoring shift and schema/label evidence conditions. Inspect gate reasons. Run the case study notebook calculating a training reference mean and simulated shifted fixture mean; create a review record and compare a baseline and candidate on validation."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What does this method optimize or estimate, and what is the key validation limitation?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Drift detection is a signal for diagnosis, not automatic retraining permission. Confirm data quality, task change and performance. Deploy only after authorized evaluation and rollback planning."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Reproduce the numerical example by hand or in the notebook; identify variables, units, objective and assumptions.",
+        "Change one control, record the actual result and explain what changed mathematically and what did not.",
+        "Record the partition, fit scope, metric and model limitation. Where applicable, compare a baseline and a candidate without optimizing the final test.",
+        "Extend the notebook using only a fresh development split or independent synthetic data. Document your evidence and random seed."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Computed plots and workbench captures"
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml23-notebook-chart.webp",
+      "alt": "Synthetic input distribution shift, not concept drift proof",
+      "width": 737,
+      "height": 412,
+      "badge": "Executed Notebook Output (Synthetic Data)",
+      "caption": "Synthetic input distribution shift, not concept drift proof. Actual output of supplied notebook code on a local synthetic dataset."
+    },
+    {
+      "type": "figure",
+      "src": "/ml-content/assets/ml23-lab.webp",
+      "alt": "Model release decision and drift signals workbench showing computed fixture values",
+      "width": 1100,
+      "height": 1185,
+      "badge": "Actual Standalone Workbench Capture (Not Real-World Model Results)",
+      "caption": "Model release decision and drift signals workbench showing computed fixture values. Actual standalone workbench capture; not staging or real-world model performance."
+    }
+  ],
+  "downloadNote": "Browser labs perform bounded deterministic calculations locally (no server-side training or external calls). Individual notebooks require their paired CSV datasets and project files — download ml-learner-lab.zip for the full reproducible bundle. All datasets and models are synthetic educational examples.",
+  "references": [
+    {
+      "label": "https://scikit-learn.org/stable/model_persistence.html",
+      "href": "https://scikit-learn.org/stable/model_persistence.html"
+    },
+    {
+      "label": "Scikit-learn: common pitfalls and data leakage",
+      "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ]
+};
 
 export default function MachineLearningRealWorldCaseStudies() {
   const navigate = useNavigate();
@@ -958,6 +1094,8 @@ export default function MachineLearningRealWorldCaseStudies() {
             )}
           </div>
         )}
+
+        <MLPhase9Supplement data={PHASE9_ML_MOD_23_DATA} />
 
         {/* Bottom Navigation: Previous Module / Overview */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
