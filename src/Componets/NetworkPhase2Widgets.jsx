@@ -185,7 +185,7 @@ export function NetReferences({ items = [] }) {
 export function NetPhase2Supplement({ data }) {
   if (!data) return null;
   return (
-    <section className="my-6 rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-4">
+    <section className="col-span-full my-6 w-full rounded-xl border border-[#E5E5E5] bg-white p-6 sm:p-8 space-y-4">
       <div className="border-b border-[#E5E5E5] pb-3">
         <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C]">
           {data.kicker}
