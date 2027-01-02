@@ -52,6 +52,128 @@ import {
   PackageCheck,
   Gauge
 } from "lucide-react";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_16_DATA = {
+  "module": 16,
+  "kicker": "Phase 8 Supplement · Module 16",
+  "title": "Code review finding to regression test",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/16-secure-code-review.html",
+    "label": "Live Workbench: 16-secure-code-review.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** Secure Code Review, SAST & DAST · **Placement:** Manual Secure Code Review Methodology"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber16-architecture.svg",
+      "alt": "Code review finding to regression test: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Code review finding to regression test workbench](/cybersecurity-content/demos/16-secure-code-review.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Secure review examines a data flow from sources to sensitive operations, including how validation, authorization and output handling are applied. SAST inspects code, DAST observes behavior of a running authorized test system, SCA evaluates dependencies and IAST instruments applications. Each detects different evidence and can produce false positives or false negatives."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "Use synthetic review cards instead of scanning any deployed service. A missing owner-check card has an explicit policy requirement, an unsafe query-construction card calls for bound values, and a stale dependency card requires component applicability evidence. Classify a candidate by confirmation, owner and test. A false positive is documented with reasoning; it is not merely suppressed to make the report green."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "A card with an established missing check and a failing negative test becomes confirmed; after a tested fix and passing positive/negative regression, its status becomes retest-pass. If evidence is absent, status remains investigate. A single passed test cannot prove freedom from other security issues."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Select a finding, set evidence and regression test result, and review the status. Write a test case that checks denial and allowed behavior. Use the supplied Python test suite as a small example of behavioral regression."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Code review turns an observation into a verifiable requirement and accountable repair. Tools complement review but never replace scope, evidence and owner judgment."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber16-lab.webp",
+      "alt": "Code review finding to regression test workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Code review finding to regression test workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://owasp.org/www-project-code-review-guide/",
+      "href": "https://owasp.org/www-project-code-review-guide/"
+    },
+    {
+      "label": "https://owasp.org/www-project-application-security-verification-standard/",
+      "href": "https://owasp.org/www-project-application-security-verification-standard/"
+    }
+  ]
+};
 
 export default function CybersecuritySecureCodeReview() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "secure-code-review");
@@ -1882,6 +2004,8 @@ return (
 
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION (PREVIOUS & NEXT MODULE)                                */}
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_16_DATA} />
+
         {/* ========================================================================= */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button

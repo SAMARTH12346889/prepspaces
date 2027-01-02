@@ -51,6 +51,163 @@ import {
   Hash,
   LockKeyhole
 } from "lucide-react";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_15_DATA = {
+  "module": 15,
+  "kicker": "Phase 8 Supplement · Module 15",
+  "title": "API object and property authorization matrix",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/15-auth-api-security.html",
+    "label": "Live Workbench: 15-auth-api-security.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** API Security: BOLA, JWT & OWASP API · **Placement:** Access Control: BOLA, BFLA, and Object Property Authorization"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber15-architecture.svg",
+      "alt": "API object and property authorization matrix: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the API object and property authorization matrix workbench](/cybersecurity-content/demos/15-auth-api-security.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "An API request may present a valid token yet lack access to the selected record or operation. Object authorization checks an identifier's relation to the actor; function authorization checks whether the actor may perform the operation; property authorization controls which fields may be read or changed. A signed token needs signature, issuer, audience, expiration and appropriate claims validation according to the integration."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "Use the predefined two-owner toy matrix. A request by learner A can view their note or update its title, but cannot edit its owner or another person's note. The broken fixture omits the object check only for the demonstration; no endpoints, identifiers outside the fixture, JWT forgery, or real service requests are provided. The local implementation uses a direct in-memory policy model and explicit allowed properties."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Valid session + other note + broken object check returns an intentionally incorrect ALLOW for view, marked failure. With enforcement on it returns DENY. Even own note + owner field returns DENY by property policy. Invalid token always denies. The correct implementation must test these independent cases."
+    },
+    {
+      "type": "h3",
+      "text": "Explicit property allowlist"
+    },
+    {
+      "type": "p",
+      "text": "The local policy additionally prevents owner-field edits, including requests containing both an allowed and an unapproved field."
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "def permit_update(actor, session_valid, note_id, changes):\n    return (authorize(actor, session_valid, note_id, \"update-title\")\n            and set(changes) == {\"title\"}\n            and isinstance(changes[\"title\"], str)\n            and 1 <= len(changes[\"title\"]) <= 100)"
+    },
+    {
+      "type": "p",
+      "text": "Authorization must use the trusted identity and actual stored record. This small function is not a token decoder or complete API. The learner ZIP tests own title, other title, owner property, mixed fields and invalid sessions."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Exercise all three operations and both ownership choices. Compare broken vs fixed behavior. Run the local policy tests for own title, other title, owner field and invalid session."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Server middleware for token validation cannot replace ownership and action checks near the data operation. Reject unapproved fields rather than trusting the UI or blindly binding request JSON."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber15-lab.webp",
+      "alt": "API object and property authorization matrix workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 893,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "API object and property authorization matrix workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber15-mobile.webp",
+      "alt": "API object and property authorization matrix workbench showing fixed fixture decision at mobile width",
+      "width": 390,
+      "height": 1554,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "API object and property authorization matrix workbench showing fixed fixture decision at mobile width. Captured from the supplied local workbench; not production evidence."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber15-transition.webp",
+      "alt": "Fixed object authorization denies non-owned record",
+      "width": 1100,
+      "height": 893,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Fixed object authorization denies non-owned record. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://owasp.org/www-project-api-security/",
+      "href": "https://owasp.org/www-project-api-security/"
+    },
+    {
+      "label": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    }
+  ]
+};
 
 export default function CybersecurityAuthAPISecurity() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "auth-api-security");
@@ -2207,6 +2364,8 @@ return (
 
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION (PREVIOUS & NEXT MODULE)                                */}
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_15_DATA} />
+
         {/* ========================================================================= */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button

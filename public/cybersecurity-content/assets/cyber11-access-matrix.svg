@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img">
+<title>Authentication and authorization test matrix</title><desc>Four fixture rows: valid A own note allow; valid A other note deny; expired A own note deny; valid A own note owner-field update deny. Failures occur at session, ownership or property checks.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#456783"/></marker></defs>
+<rect width="1200" height="640" fill="#f8fafb"/>
+<text x="26" y="43" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#152637">Authentication and authorization test matrix</text>
+<text x="26" y="76" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#516475">PrepSpaces · Defensive engineering · Original instructional diagram</text>
+<rect x="26" y="109" width="1148" height="66" rx="10" fill="#dce9f2" stroke="#b2c2d1" stroke-width="1.5"/>
+<text x="44" y="150" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#152637">Fixture actor</text>
+<text x="263" y="150" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#152637">Session</text>
+<text x="479" y="150" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#152637">Object / action</text>
+<text x="697" y="150" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#152637">Enforcement</text>
+<text x="932" y="150" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#152637">Expected</text>
+<rect x="26" y="188" width="1148" height="70" rx="10" fill="#ffffff" stroke="#b2c2d1" stroke-width="1.5"/>
+<text x="44" y="230" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Learner A</text>
+<text x="263" y="230" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Valid</text>
+<text x="479" y="230" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Own note / view</text>
+<text x="697" y="230" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Owner matches</text>
+<text x="932" y="230" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#185b40">ALLOW</text>
+<rect x="26" y="270" width="1148" height="70" rx="10" fill="#eef3f6" stroke="#b2c2d1" stroke-width="1.5"/>
+<text x="44" y="312" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Learner A</text>
+<text x="263" y="312" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Valid</text>
+<text x="479" y="312" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Other note / view</text>
+<text x="697" y="312" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Owner mismatch</text>
+<text x="932" y="312" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#8a3512">DENY</text>
+<rect x="26" y="352" width="1148" height="70" rx="10" fill="#ffffff" stroke="#b2c2d1" stroke-width="1.5"/>
+<text x="44" y="394" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Learner A</text>
+<text x="263" y="394" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Expired</text>
+<text x="479" y="394" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Own note / view</text>
+<text x="697" y="394" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Session invalid</text>
+<text x="932" y="394" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#8a3512">DENY</text>
+<rect x="26" y="434" width="1148" height="70" rx="10" fill="#eef3f6" stroke="#b2c2d1" stroke-width="1.5"/>
+<text x="44" y="476" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Learner A</text>
+<text x="263" y="476" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Valid</text>
+<text x="479" y="476" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Own / owner field</text>
+<text x="697" y="476" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152637">Field prohibited</text>
+<text x="932" y="476" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#8a3512">DENY</text>
+<rect x="26" y="560" width="1148" height="58" rx="10" fill="#172b3d" stroke="#172b3d" stroke-width="1.5"/>
+<text x="44" y="586" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#ffffff">A valid session never implies access to another person’s object or an unapproved field; verify the intended</text><text x="44" y="608" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#ffffff">positive case too.</text>
+</svg>

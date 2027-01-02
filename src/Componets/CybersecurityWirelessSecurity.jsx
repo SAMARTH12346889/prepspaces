@@ -54,6 +54,128 @@ import {
   Settings,
   Radar
 } from "lucide-react";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_17_DATA = {
+  "module": 17,
+  "kicker": "Phase 8 Supplement · Module 17",
+  "title": "Wireless configuration review without radio activity",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/17-wireless-security.html",
+    "label": "Live Workbench: 17-wireless-security.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** Module 17: Wireless Security & Wi-Fi Defense · **Placement:** 3.3 Access Point Hardening Best Practices (CERT-In)"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber17-architecture.svg",
+      "alt": "Wireless configuration review without radio activity: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Wireless configuration review without radio activity workbench](/cybersecurity-content/demos/17-wireless-security.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Wireless links need authentication, confidentiality and integrity plus an appropriate trust relationship with network infrastructure. WPA3-Personal uses SAE; enterprise deployments can use 802.1X with suitable EAP and server certificate validation. Protected Management Frames protect specified management traffic, not every availability problem. A guest network should be isolated from sensitive internal services."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "The model reviews fictional configuration evidence only. It never lists nearby access points, collects handshakes, transmits frames, discovers credentials or accesses physical devices. On an enterprise profile, verify intended certificate trust and identity policy; on personal profile, consider approved mode, credential hygiene and PMF. Disable obsolete protocols as appropriate to the approved organization's compatibility requirements."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "An illustrative enterprise profile with modern approved mode, certificate validation, PMF and guest isolation passes four baseline checks. Turning certificate validation off yields a serious configuration finding. The model is not a certification standard and does not validate any real device."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Choose personal/enterprise and toggle the relevant baseline settings. Identify which check is not applicable to personal mode and explain what evidence an authorized network administrator should provide."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Wireless security includes client trust, network isolation, configuration lifecycle and physical coverage. Do not assume encryption alone guarantees a trustworthy network."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber17-lab.webp",
+      "alt": "Wireless configuration review without radio activity workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 1064,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Wireless configuration review without radio activity workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://www.wi-fi.org/discover-wi-fi/security",
+      "href": "https://www.wi-fi.org/discover-wi-fi/security"
+    },
+    {
+      "label": "https://csrc.nist.gov/pubs/sp/800/153/final",
+      "href": "https://csrc.nist.gov/pubs/sp/800/153/final"
+    }
+  ]
+};
 
 export default function CybersecurityWirelessSecurity() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "wireless-security");
@@ -1754,6 +1876,8 @@ return (
 
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION (PREVIOUS & NEXT MODULE)                                */}
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_17_DATA} />
+
         {/* ========================================================================= */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button

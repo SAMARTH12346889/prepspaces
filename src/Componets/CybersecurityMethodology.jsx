@@ -39,6 +39,128 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_05_DATA = {
+  "module": 5,
+  "kicker": "Phase 8 Supplement · Module 05",
+  "title": "Ethical assessment: permission before action",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/05-methodology.html",
+    "label": "Live Workbench: 05-methodology.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** Ethical Hacking Scoping & Methodology · **Placement:** 1. Comprehensive Learning Objectives"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber05-architecture.svg",
+      "alt": "Ethical assessment: permission before action: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Ethical assessment: permission before action workbench](/cybersecurity-content/demos/05-methodology.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Security testing starts with written authorization from a responsible asset owner. A scope states the exact assets, allowed techniques, time window, test accounts, data handling, escalation owner and stop conditions. A public website or exposed service is not permission to test it. Classroom exercises here use fixed synthetic data and run without external requests."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "Separate discovery from validation, findings from hypotheses, and testing from remediation. Decide on a safe simulation before any action; never expand scope by guessing related domains or using production credentials. If a classroom fixture shows unexpected personal data, stop, preserve only the minimum approved evidence and notify the designated owner. Permission and operational safety are independent requirements."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Training scope allows reviewing two named fictional services during a scheduled window, using only offline fixtures. An out-of-scope service or a missing authorization record produces STOP even when the exercise is read-only. An approved fixture in the window proceeds only as a local review."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Switch the authorization, asset and window fields. Confirm all conditions are required. Draft a one-page scope statement with explicit prohibited activity and escalation contact placeholder."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** An authorization record must identify the owner and exact permitted activity. A general statement that testing is educational is not enough; refuse or pause if the scope is unclear."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber05-lab.webp",
+      "alt": "Ethical assessment: permission before action workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Ethical assessment: permission before action workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://csrc.nist.gov/pubs/sp/800/115/final",
+      "href": "https://csrc.nist.gov/pubs/sp/800/115/final"
+    },
+    {
+      "label": "https://owasp.org/www-project-web-security-testing-guide/",
+      "href": "https://owasp.org/www-project-web-security-testing-guide/"
+    }
+  ]
+};
 
 export default function CybersecurityMethodology() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "methodology");
@@ -2161,6 +2283,8 @@ If unexpected latency exceeds 2,500ms or production services fail, testers shall
             </div>
           </div>
         )}
+
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_05_DATA} />
 
         {/* 5. FOOTER NAVIGATION (PREVIOUS & NEXT MODULE) */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">

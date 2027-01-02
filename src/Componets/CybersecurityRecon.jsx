@@ -38,6 +38,128 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_07_DATA = {
+  "module": 7,
+  "kicker": "Phase 8 Supplement · Module 07",
+  "title": "Defensive inventory reconciliation",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/07-recon.html",
+    "label": "Live Workbench: 07-recon.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** Active Recon, Nmap & Enumeration · **Placement:** 1. Network Discovery & The Technical Assessment Workflow"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber07-architecture.svg",
+      "alt": "Defensive inventory reconciliation: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Defensive inventory reconciliation workbench](/cybersecurity-content/demos/07-recon.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Inventory establishes which assets an owner expects to operate and which services are approved. Discovery output is a snapshot that may be incomplete or stale. An open-port observation alone is not proof of a vulnerability or a service's true identity. In this lesson use only a static training fixture; no scanning, enumeration requests, network packets, target inputs or tools run."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "Compare approved and observed service lists by asset identifier and logical service, then classify expected, unexpected, missing and unknown observations. A missing observation may reflect downtime, filtering or incomplete telemetry; ask the owner to corroborate before drawing conclusions. An unexpected observation warrants scope and inventory review, not unsanctioned probing."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Approved services: edge HTTPS and private API. Fixture A observes both; fixture B observes edge HTTPS and an unapproved debug service. Fixture B yields one expected, one unexpected and one missing, using set difference. A named debug service is merely a fixture label, not proof of exploitability."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Select both snapshots and examine the counts. Compare evidence to the approved inventory, then write an owner review request for the unexpected service. Do not contact it."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** A finding requires evidence and context. Inventory drift is a useful signal; only an authorized owner can confirm the service and decide whether to remediate."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber07-lab.webp",
+      "alt": "Defensive inventory reconciliation workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Defensive inventory reconciliation workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://csrc.nist.gov/pubs/sp/800/115/final",
+      "href": "https://csrc.nist.gov/pubs/sp/800/115/final"
+    },
+    {
+      "label": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final",
+      "href": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final"
+    }
+  ]
+};
 
 export default function CybersecurityRecon() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "recon");
@@ -1374,6 +1496,8 @@ return (
             </div>
           </div>
         )}
+
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_07_DATA} />
 
         {/* 5. FOOTER NAVIGATION (PREVIOUS & NEXT MODULE) */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">

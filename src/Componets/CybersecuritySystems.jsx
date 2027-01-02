@@ -64,6 +64,128 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_03_DATA = {
+  "module": 3,
+  "kicker": "Phase 8 Supplement · Module 03",
+  "title": "Host privilege and filesystem boundary",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/03-systems.html",
+    "label": "Live Workbench: 03-systems.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** Operating System Internals & Systems Hardening · **Placement:** Traditional Linux Permissions & Octal Calculation"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber03-architecture.svg",
+      "alt": "Host privilege and filesystem boundary: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Host privilege and filesystem boundary workbench](/cybersecurity-content/demos/03-systems.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Operating systems enforce access at process and kernel boundaries. A process runs with an effective identity and supplementary groups; file mode owner, group and other bits determine discretionary rights. Directory search permission and ACLs also matter. Administrative capability, process isolation, mandatory controls and container boundaries are separate mechanisms. A real system's effective access is more complex than the model."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "Each octal digit encodes read=4, write=2, execute=1. A private configuration file should be readable only by the intended service account or approved group. A process running with excess privilege can widen the consequences of a bug. The model evaluates a regular file using only the selected role and octal bits; root, ACLs, filesystem mounts and directory permissions are explicitly outside it."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "A file with mode 640 is readable by the owner and group, writable by the owner only, and inaccessible to others. Changing to 644 permits other read access. A report must record which identity actually requires access and test that an unrelated account is denied."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Set mode 640 and choose group write; verify DENY. Compare owner write and other read with 644. Run the supplied Node engine tests for mode bits; they operate only on fixture values."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Least privilege is not simply chmod 000. The legitimate service needs enough rights to function; verify normal service operation and denial for unauthorized identities."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber03-lab.webp",
+      "alt": "Host privilege and filesystem boundary workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Host privilege and filesystem boundary workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html",
+      "href": "https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html"
+    },
+    {
+      "label": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* PREPSPACES CYBERSECURITY MASTERCLASS: MODULE 3                             */
@@ -1181,6 +1303,8 @@ return (
             </section>
           </div>
         )}
+
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_03_DATA} />
 
         {/* Next Module Navigation Footer */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">

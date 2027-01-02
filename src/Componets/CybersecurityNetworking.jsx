@@ -61,6 +61,128 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_02_DATA = {
+  "module": 2,
+  "kicker": "Phase 8 Supplement · Module 02",
+  "title": "Network trust boundaries and request paths",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/02-networking.html",
+    "label": "Live Workbench: 02-networking.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** Computer Networking for Cybersecurity Engineers · **Placement:** Lesson 7.1–7.5: Transport Security & What HTTPS Does NOT Prove"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber02-architecture.svg",
+      "alt": "Network trust boundaries and request paths: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Network trust boundaries and request paths workbench](/cybersecurity-content/demos/02-networking.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "An IP address identifies a network endpoint in a routing context; a port identifies a transport endpoint, not an application identity. DNS resolves names, TCP offers reliable ordered bytes, and TLS adds authenticated encryption when configured and verified correctly. TLS does not by itself establish whether the user may read a particular resource. UDP-based transports have different delivery semantics; do not infer application safety from a port number."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "Trace the fictional browser-to-proxy-to-API path. The edge accepts HTTPS from the Internet; only the edge service may contact the private API; only the API identity reaches its database. Define both source and destination, protocol, direction and expected response; the model's policy is stateless and intentionally narrower than a real firewall. Stateful response tracking and route tables are separate. Do not infer that blocked traffic proves a host is absent."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "With the default synthetic policy, edge→API TCP/8443 is allowed and guest→database TCP/5432 is denied. Changing a guest source to the edge zone is a simulated policy change, not a valid technique to impersonate an actual host. The database requires API identity independently of filtering."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Select the source zone and destination, then compare allowed vs denied traffic. Draw the reason a TLS padlock cannot grant object access. Compare denial with authentication failure."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Network segmentation reduces reachable paths; server authorization still must validate each object and action. Test a permitted path and a forbidden path, and audit both decisions."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber02-lab.webp",
+      "alt": "Network trust boundaries and request paths workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Network trust boundaries and request paths workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://www.rfc-editor.org/rfc/rfc8446",
+      "href": "https://www.rfc-editor.org/rfc/rfc8446"
+    },
+    {
+      "label": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final",
+      "href": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* PREPSPACES CYBERSECURITY MASTERCLASS: MODULE 2                             */
@@ -1341,6 +1463,8 @@ return (
             </section>
           </div>
         )}
+
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_02_DATA} />
 
         {/* Next Module Navigation Footer */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">

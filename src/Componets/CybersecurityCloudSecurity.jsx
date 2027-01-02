@@ -62,6 +62,128 @@ import {
   RotateCcw,
   Workflow
 } from "lucide-react";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_18_DATA = {
+  "module": 18,
+  "kicker": "Phase 8 Supplement · Module 18",
+  "title": "Cloud least privilege and shared responsibility",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/18-cloud-security.html",
+    "label": "Live Workbench: 18-cloud-security.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** Cloud Security, Containers, IAM Policies & K8s · **Placement:** 2. Identity & Access Management (IAM)"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber18-architecture.svg",
+      "alt": "Cloud least privilege and shared responsibility: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Cloud least privilege and shared responsibility workbench](/cybersecurity-content/demos/18-cloud-security.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Cloud providers operate parts of infrastructure while customers remain responsible for their identities, data, configuration and application controls according to service model and contract. A service account should receive only the operations and resources it needs. Explicit deny rules, inherited permissions, trust conditions and organization boundaries can affect effective access; real IAM evaluation is provider-specific."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "The browser fixture defines an app identity that may read its private notes bucket, an operator identity with approved monitor rights, and a public actor with no rights. A deliberately overbroad toy grant allows extra actions to show why permission expansion needs review. Workloads should avoid embedded long-lived keys, use workload identity where available, and keep secrets outside images. Kubernetes namespace names alone are not isolation; evaluate RBAC and network policy."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "App + own store read is allowed under narrow policy. App + admin configuration write is denied. Overbroad fixture policy makes the second operation improperly allowed and flags the invariant. Public access remains a separate explicit setting."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Select identity, action and resource grant. Compare narrow versus overbroad permissions and document a least-privilege replacement. No console, provider API, credentials or real resource are involved."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Shared responsibility does not equal shared permission. Validate provider-specific policy, deny unnecessarily broad rights, and verify with scoped tests and audit evidence."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber18-lab.webp",
+      "alt": "Cloud least privilege and shared responsibility workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Cloud least privilege and shared responsibility workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+      "href": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+    },
+    {
+      "label": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final",
+      "href": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final"
+    }
+  ]
+};
 
 export default function CybersecurityCloudSecurity() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "cloud-security");
@@ -2407,6 +2529,8 @@ CMD ["node", "server.js"]`}
 
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION (PREVIOUS & NEXT MODULE)                                */}
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_18_DATA} />
+
         {/* ========================================================================= */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button

@@ -70,6 +70,128 @@ import {
   Filter,
   AlertCircle
 } from "lucide-react";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_22_DATA = {
+  "module": 22,
+  "kicker": "Phase 8 Supplement · Module 22",
+  "title": "Purple-team defensive validation loop",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/22-red-blue-purple-teams.html",
+    "label": "Live Workbench: 22-red-blue-purple-teams.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** Red, Blue & Purple Team Operations · **Placement:** One Scenario, Three Perspectives"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber22-architecture.svg",
+      "alt": "Purple-team defensive validation loop: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Purple-team defensive validation loop workbench](/cybersecurity-content/demos/22-red-blue-purple-teams.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Red-team exercises emulate agreed adversary behaviors under explicit authorization; blue teams focus on prevention, detection and response; purple collaboration connects exercise evidence to defensive improvements; a white-team owner manages scope and safety. This lesson uses only a synthetic event replay with no adversary command, payload, credential activity, system probing or exploitation."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "Start with a declared detection objective, such as recognizing repeated denied access decisions. Replay already-provided records in memory, check whether telemetry was collected, whether the rule triggered and whether analyst context was sufficient. Improve rule or instrumentation, retest the same fixture and compare gaps. A missing signal may reflect collection failure rather than a weak rule."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "A generated synthetic event exists but telemetry is off, so the result is not observed. With telemetry on but detection off, evidence exists without alert. Both on and a runbook available produce a validated toy exercise; a real control still needs broader representative testing."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Toggle collection, detection and response runbook. Observe stage outcomes. Record who owns each gap and what evidence confirms the repair."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Purple teaming is a feedback process, not a contest or a claim that a single scenario measures total resilience. Use safe, repeatable test cases and clear success criteria."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber22-lab.webp",
+      "alt": "Purple-team defensive validation loop workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Purple-team defensive validation loop workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://attack.mitre.org/",
+      "href": "https://attack.mitre.org/"
+    },
+    {
+      "label": "https://csrc.nist.gov/projects/incident-response",
+      "href": "https://csrc.nist.gov/projects/incident-response"
+    }
+  ]
+};
 
 export default function CybersecurityRedBluePurple() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "red-blue-purple-teams");
@@ -2189,6 +2311,8 @@ THEN
 
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION (PREVIOUS & NEXT MODULE)                                */}
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_22_DATA} />
+
         {/* ========================================================================= */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button

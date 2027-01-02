@@ -54,6 +54,172 @@ import {
   Compass,
   FileSignature
 } from "lucide-react";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_20_DATA = {
+  "module": 20,
+  "kicker": "Phase 8 Supplement · Module 20",
+  "title": "Log correlation and incident triage",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/20-soc-siem.html",
+    "label": "Live Workbench: 20-soc-siem.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** SIEM Monitoring & Incident Response · **Placement:** 7. Timelines & Incident Reconstruction"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber20-architecture.svg",
+      "alt": "Log correlation and incident triage: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Log correlation and incident triage workbench](/cybersecurity-content/demos/20-soc-siem.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Logs should make an event reconstructable without exposing secrets. Capture time in UTC, correlation ID, actor pseudonym, operation, object class, outcome and reason; exclude passwords, tokens and private note contents. Clock skew, delayed ingestion and missing events affect timeline quality. A SIEM normalizes events and supports detection logic; it does not decide incident truth automatically."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "The fixture has six authentication and access events for invented accounts across a five-minute window. The model counts failed authentications for one actor, correlates a later success and shows an analyst review signal at the configured threshold. An owned-note read may be normal; denied object access is separate evidence. A successful login after failures can be legitimate and needs context."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber20-log-timeline.svg",
+      "alt": "UTC timeline for actor A: 09:00, 09:00:30 and 09:02 login denied; 09:03 login allowed; 09:04 other note denied. Actor B has one login denial at 09:01. A reaches review threshold of three failed authentications; B does not.",
+      "width": 1200,
+      "height": 640,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; fictional architecture and examples."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Actor A has three failures before a success, and actor B has one failure. For threshold 3, A triggers review and B does not. Raising to 4 suppresses the toy count-based alert; it does not prove the system safe. A real detection should consider time windows, noise, identity context and missed telemetry."
+    },
+    {
+      "type": "h3",
+      "text": "Correlation logic"
+    },
+    {
+      "type": "p",
+      "text": "The fixture parser first filters the requested actor and a five-minute UTC window, then counts only failed login events:"
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "failed = sum(r[\"action\"] == \"login\" and r[\"outcome\"] == \"denied\"\n             for r in rows)\nreview_alert = failed >= threshold"
+    },
+    {
+      "type": "p",
+      "text": "Rows are sorted by UTC time. Do not count a denied note read as failed login. No secrets are present in this JSONL file; real collection needs privacy and retention decisions. Test actor A at thresholds 3 and 4, and actor B at threshold 3."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Select the actor and threshold, inspect ordered records and correlation signal. Run labs/security_lab.py log tests; they read only the supplied JSONL records. Write the analyst's initial hypothesis and at least one alternative explanation."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Alert means triage, not conviction. Preserve evidence, establish impact, authorize containment, verify recovery and record lessons. Follow the current incident response framework rather than assuming a universal linear sequence."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber20-lab.webp",
+      "alt": "Log correlation and incident triage workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 1009,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Log correlation and incident triage workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber20-mobile.webp",
+      "alt": "Log correlation and incident triage workbench showing fixed fixture decision at mobile width",
+      "width": 390,
+      "height": 1562,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Log correlation and incident triage workbench showing fixed fixture decision at mobile width. Captured from the supplied local workbench; not production evidence."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber20-transition.webp",
+      "alt": "Actor A reaches count threshold; review alert",
+      "width": 1100,
+      "height": 1009,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Actor A reaches count threshold; review alert. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+    },
+    {
+      "label": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "href": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+    }
+  ]
+};
 
 export default function CybersecuritySOCSIEM() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "soc-siem");
@@ -1986,6 +2152,8 @@ THEN: Alert(Severity="HIGH", Playbook="Account_Takeover")`}
 
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION (PREVIOUS & NEXT MODULE)                                */}
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_20_DATA} />
+
         {/* ========================================================================= */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button

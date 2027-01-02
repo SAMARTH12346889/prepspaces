@@ -49,6 +49,128 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_09_DATA = {
+  "module": 9,
+  "kicker": "Phase 8 Supplement · Module 09",
+  "title": "Network policy observation and enforcement",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/09-network-security.html",
+    "label": "Live Workbench: 09-network-security.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** Firewalls, IDS/IPS & Network Defense · **Placement:** 1.4 Understand the Traffic Flow Before Choosing a Control"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber09-architecture.svg",
+      "alt": "Network policy observation and enforcement: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Network policy observation and enforcement workbench](/cybersecurity-content/demos/09-network-security.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "A firewall enforces a traffic policy; an IDS alerts on observations; an IPS may block traffic according to its policy. These roles may coexist but detection is not the same as prevention. Define a narrow rule set, deny unmatched flows and collect decision evidence. Inspect how a legitimate dependency travels through zones before changing policy."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "The static model permits edge-to-app HTTPS and app-to-db database traffic; guests may not reach the database. A suspicious event is a pre-labeled synthetic indicator, not an evasion or exploit recipe. IDS mode observes the event and reports an alert, while IPS mode blocks that allowed flow because the toy rule matches; a real IPS may have false positives, availability tradeoffs and encrypted visibility constraints."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "An edge-to-app allowed flow with a fixture indicator yields ALLOW + ALERT in IDS mode and BLOCK + ALERT in IPS mode. A guest-to-database flow is denied by firewall independent of the indicator. Normal traffic remains allowed when no indicator is selected."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Switch flow and detection mode, compare verdict and alert. Write a rollout plan for a new rule: observe, tune, verify benign traffic, approve enforcement, and monitor rollback criteria."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Detection controls require quality telemetry, tuning, review and response ownership. A noisy alert is not evidence of a compromise."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber09-lab.webp",
+      "alt": "Network policy observation and enforcement workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Network policy observation and enforcement workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://csrc.nist.gov/pubs/sp/800/94/final",
+      "href": "https://csrc.nist.gov/pubs/sp/800/94/final"
+    },
+    {
+      "label": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final",
+      "href": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final"
+    }
+  ]
+};
 
 export default function CybersecurityNetworkSecurity() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "network-security");
@@ -2392,6 +2514,8 @@ return (
             </div>
           </div>
         )}
+
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_09_DATA} />
 
         {/* 5. FOOTER NAVIGATION (PREVIOUS & NEXT MODULE) */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">

@@ -73,6 +73,146 @@ import {
   Printer,
   GraduationCap
 } from "lucide-react";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_24_DATA = {
+  "module": 24,
+  "kicker": "Phase 8 Supplement · Module 24",
+  "title": "Integrated defensive engineering capstone",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/24-final-capstone.html",
+    "label": "Live Workbench: 24-final-capstone.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** Final Capstone · **Placement:** Lab Architecture & Trust Boundary Explorer"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber24-architecture.svg",
+      "alt": "Integrated defensive engineering capstone: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Integrated defensive engineering capstone workbench](/cybersecurity-content/demos/24-final-capstone.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Your fictional Notes service must protect identity, object ownership, data handling and service availability. Start with a scope record and assets, draw trust boundaries, document a testable ownership requirement, implement a secure policy, collect minimal telemetry and triage a synthetic incident. Use the same fixed fixtures throughout and never connect the exercises to a production website or user accounts."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "Run the standalone Python tests for owner policy, property protection, literal query data, output encoding, HMAC, salted password verification and log correlation. Choose the real AES-GCM browser lab separately for cryptography. For the capstone workflow, each checked item must be linked to evidence: scope authorization, threat model, allowed and denied tests, input safety, log review, retest and response note. These are not certifications or claims of comprehensive security."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "The toy rubric has 6 criteria worth one point each: scope, risk model, access controls, safe data handling, monitoring and retest/recovery evidence. All six earns 6/6 fixture readiness; missing authorization blocks execution regardless of score. A failure must be triaged, fixed, retested and recorded. Real security assessment requires expanded scope and risk ownership."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Select evidence conditions in the workbench. Run actual local unit tests, inspect the synthetic incident log, and submit the downloadable capstone template with decisions and remaining limitations. Do not merely check boxes without evidence."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** An assessment closes when accountable reviewers accept the evidence and remaining risks. Passing toy tests is a learning outcome, not a guarantee or a claim of professional certification."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber24-lab.webp",
+      "alt": "Integrated defensive engineering capstone workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 1064,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Integrated defensive engineering capstone workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber24-mobile.webp",
+      "alt": "Integrated defensive engineering capstone workbench showing fixed fixture decision at mobile width",
+      "width": 390,
+      "height": 1743,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Integrated defensive engineering capstone workbench showing fixed fixture decision at mobile width. Captured from the supplied local workbench; not production evidence."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber24-transition.webp",
+      "alt": "All six capstone evidence controls selected, toy fixture ready",
+      "width": 1100,
+      "height": 1064,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "All six capstone evidence controls selected, toy fixture ready. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://owasp.org/www-project-application-security-verification-standard/",
+      "href": "https://owasp.org/www-project-application-security-verification-standard/"
+    },
+    {
+      "label": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "href": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+    }
+  ]
+};
 
 export default function CybersecurityFinalCapstone() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "final-capstone");
@@ -1439,6 +1579,8 @@ return (
 
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION                                                         */}
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_24_DATA} />
+
         {/* ========================================================================= */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button

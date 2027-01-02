@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img">
+<title>TLS peer authentication and encrypted channel</title><desc>Browser checks certificate hostname, time validity and trusted signature chain from leaf through intermediate to configured root; only after protocol verification is the encrypted channel usable. Application identity and authorization remain separate.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#456783"/></marker></defs>
+<rect width="1200" height="640" fill="#f8fafb"/>
+<text x="26" y="43" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#152637">TLS peer authentication and encrypted channel</text>
+<text x="26" y="76" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#516475">PrepSpaces · Defensive engineering · Original instructional diagram</text>
+<rect x="26" y="120" width="320" height="186" rx="10" fill="#e7f1f7" stroke="#b2c2d1" stroke-width="1.5"/>
+<text x="44" y="151" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#152637">Client / browser</text>
+<text x="44" y="184" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">Expected hostname, trust</text><text x="44" y="209" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">store, current time,</text><text x="44" y="234" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">handshake verification</text>
+<rect x="448" y="120" width="320" height="186" rx="10" fill="#e7f1f7" stroke="#b2c2d1" stroke-width="1.5"/>
+<text x="467" y="151" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#152637">Server certificate</text>
+<text x="467" y="184" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">Leaf identity and public key;</text><text x="467" y="209" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">intermediate issuer</text><text x="467" y="234" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">certificates</text>
+<rect x="854" y="120" width="320" height="186" rx="10" fill="#e7f1f7" stroke="#b2c2d1" stroke-width="1.5"/>
+<text x="873" y="151" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#152637">Local trust anchor</text>
+<text x="873" y="184" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">Root trusted by client</text><text x="873" y="209" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">policy, not because server</text><text x="873" y="234" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">sends it</text>
+<path d="M346 206 L448 206" fill="none" stroke="#456783" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M768 206 L854 206" fill="none" stroke="#456783" stroke-width="3" marker-end="url(#arr)"/>
+<text x="354" y="183" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#152637">verify</text>
+<text x="783" y="183" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#152637">chain</text>
+<rect x="26" y="344" width="562" height="171" rx="10" fill="#e5f3ea" stroke="#8dbda1" stroke-width="1.5"/>
+<text x="44" y="376" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#185b40">Expected peer + valid handshake</text>
+<text x="44" y="415" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">Authenticated key agreement → derived traffic keys</text><text x="44" y="440" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">→ encrypted and integrity-protected records.</text>
+<rect x="612" y="344" width="562" height="171" rx="10" fill="#fff0e6" stroke="#e1ac8c" stroke-width="1.5"/>
+<text x="630" y="376" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#8a3512">Certificate or handshake verification fails</text>
+<text x="630" y="415" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">Connection must fail according to secure policy.</text><text x="630" y="440" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">Never bypass verification to “fix” a certificate</text><text x="630" y="465" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#152637">problem.</text>
+<rect x="26" y="560" width="1148" height="58" rx="10" fill="#172b3d" stroke="#172b3d" stroke-width="1.5"/>
+<text x="44" y="586" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#ffffff">TLS protects the transport under the verified trust relationship. The application still authenticates the user and</text><text x="44" y="608" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#ffffff">checks access.</text>
+</svg>

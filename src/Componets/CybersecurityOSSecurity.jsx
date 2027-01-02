@@ -53,6 +53,124 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_10_DATA = {
+  "module": 10,
+  "kicker": "Phase 8 Supplement · Module 10",
+  "title": "Hardening evidence and drift",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/10-os-security.html",
+    "label": "Live Workbench: 10-os-security.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** OS Security & Host Hardening · **Placement:** 1.4–1.5 Vulnerability vs. Misconfiguration & True Hardening"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber10-architecture.svg",
+      "alt": "Hardening evidence and drift: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Hardening evidence and drift workbench](/cybersecurity-content/demos/10-os-security.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Hardening is the reduction of attack surface and privilege while preserving required functionality. A baseline can include supported versions, patch status, restricted administration, file access, least-privilege service identities and audit collection. Measure actual settings against a versioned approved baseline. Some systems need documented deviations; not every difference is malicious."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "Treat controls as separate checks. Restricted administration limits access, non-privileged service identity limits impact, patch evidence reduces known weaknesses, and logging enables investigation. A policy cannot assert that a patch was applied without checking the deployed version. Test a normal workflow after changes and track exemptions with owners and expiry."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "The fictional host has 4 required controls. If patches and logging pass but administration and service identity fail, compliance is 2/4 and remediation is required. The percentage measures this tiny checklist only; it is not a universal security rating."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Toggle patch evidence, admin restriction, service privilege and log collection. Observe findings; then propose an order based on exposed risk, service impact and verification."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Hardening is continuous because configurations drift. Retesting should confirm both security requirements and intended service behavior."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber10-lab.webp",
+      "alt": "Hardening evidence and drift workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 893,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Hardening evidence and drift workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final",
+      "href": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final"
+    }
+  ]
+};
 
 export default function CybersecurityOSSecurity() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "os-security");
@@ -1739,6 +1857,8 @@ return (
             </div>
           </div>
         )}
+
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_10_DATA} />
 
         {/* 5. FOOTER NAVIGATION (PREVIOUS & NEXT MODULE) */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">

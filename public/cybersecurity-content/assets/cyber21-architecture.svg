@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img">
+<title>Rules of engagement readiness check</title>
+<desc>Scope approval → Contacts + window → Safety + stop → Offline exercise. Offline review may proceed. Pause; consult responsible owner. Scope can be withdrawn; no permission to test any real service.</desc>
+<rect x="0" y="0" width="1200" height="620" rx="0" fill="#f8fafb" stroke="#edf0f2" stroke-width="1.5"/>
+<text x="26" y="42" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#182532" text-anchor="start">Rules of engagement readiness check</text>
+<text x="26" y="74" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526373" text-anchor="start">PrepSpaces · Defensive engineering model · Synthetic evidence only</text>
+<rect x="26" y="112" width="264" height="170" rx="12" fill="#e7f1f7" stroke="#bccbd4" stroke-width="1.5"/>
+<text x="40" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#355b76" text-anchor="start">01</text>
+<text x="40" y="169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#182532" text-anchor="start">Scope approval</text>
+<text x="40" y="224" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a" text-anchor="start">Signed fictional scope</text>
+<path d="M290 196 H310" stroke="#456783" stroke-width="3" fill="none"/><path d="M306 190 L313 196 L306 202" fill="none" stroke="#456783" stroke-width="3" stroke-linecap="round"/>
+<rect x="318" y="112" width="264" height="170" rx="12" fill="#e7f1f7" stroke="#bccbd4" stroke-width="1.5"/>
+<text x="332" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#355b76" text-anchor="start">02</text>
+<text x="332" y="169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#182532" text-anchor="start">Contacts + window</text>
+<text x="332" y="224" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a" text-anchor="start">Liaison + approved time</text>
+<path d="M582 196 H602" stroke="#456783" stroke-width="3" fill="none"/><path d="M598 190 L605 196 L598 202" fill="none" stroke="#456783" stroke-width="3" stroke-linecap="round"/>
+<rect x="610" y="112" width="264" height="170" rx="12" fill="#e7f1f7" stroke="#bccbd4" stroke-width="1.5"/>
+<text x="624" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#355b76" text-anchor="start">03</text>
+<text x="624" y="169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#182532" text-anchor="start">Safety + stop</text>
+<text x="624" y="224" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a" text-anchor="start">Stop signal + readiness</text>
+<path d="M874 196 H894" stroke="#456783" stroke-width="3" fill="none"/><path d="M890 190 L897 196 L890 202" fill="none" stroke="#456783" stroke-width="3" stroke-linecap="round"/>
+<rect x="902" y="112" width="264" height="170" rx="12" fill="#e7f1f7" stroke="#bccbd4" stroke-width="1.5"/>
+<text x="916" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#355b76" text-anchor="start">04</text>
+<text x="916" y="169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#182532" text-anchor="start">Offline exercise</text>
+<text x="916" y="224" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a" text-anchor="start">Proceed only offline</text>
+<text x="26" y="320" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#182532" text-anchor="start">Compare the decision and evidence</text>
+<rect x="26" y="342" width="562" height="145" rx="12" fill="#e5f3ea" stroke="#8dbda1" stroke-width="1.5"/>
+<rect x="612" y="342" width="562" height="145" rx="12" fill="#fff0e6" stroke="#e1ac8c" stroke-width="1.5"/>
+<text x="45" y="374" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#185b40" text-anchor="start">All gates met</text>
+<text x="45" y="418" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183b2d" text-anchor="start">Offline review may proceed.</text>
+<text x="631" y="374" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#8a3512" text-anchor="start">Active operational issue</text>
+<text x="631" y="418" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#60351f" text-anchor="start">Pause; consult responsible owner.</text>
+<rect x="26" y="516" width="1148" height="77" rx="10" fill="#172b3d" stroke="#172b3d" stroke-width="1.5"/>
+<text x="45" y="546" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#ffffff" text-anchor="start">Scope can be withdrawn; no permission to test any real service.</text>
+</svg>

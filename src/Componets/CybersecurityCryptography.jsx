@@ -58,6 +58,176 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_12_DATA = {
+  "module": 12,
+  "kicker": "Phase 8 Supplement · Module 12",
+  "title": "Actual authenticated encryption and digest verification",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/12-cryptography.html",
+    "label": "Live Workbench: 12-cryptography.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** Applied Cryptography, PKI & TLS Architecture · **Placement:** 2. Symmetric, Asymmetric & Hybrid"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber12-architecture.svg",
+      "alt": "Actual authenticated encryption and digest verification: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Actual authenticated encryption and digest verification workbench](/cybersecurity-content/demos/12-cryptography.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Encryption protects confidentiality; authenticated encryption also verifies integrity of the protected ciphertext and associated data. A SHA-256 digest is unkeyed and can detect an accidental change if a trusted reference is available; it is not proof of origin. HMAC uses a secret key; a digital signature uses a private signing key and public verification key. Password storage needs dedicated salted password hashing rather than fast raw SHA-256."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "Use a randomly generated ephemeral AES-GCM key and a fresh 96-bit nonce for each encryption. Web Crypto performs real encryption inside the browser; the key never leaves memory and no secret is entered by a student. The example shows ciphertext and digest of a fixed synthetic message. It flips one bit of a copy of ciphertext to demonstrate authentication failure; no plaintext is returned after failed verification. Never reuse a nonce with the same AES-GCM key. TLS additionally establishes a peer trust relationship through certificate validation and handshake key agreement; the demo is not a TLS implementation."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber12-tls-trust-chain.svg",
+      "alt": "Browser checks certificate hostname, time validity and trusted signature chain from leaf through intermediate to configured root; only after protocol verification is the encrypted channel usable. Application identity and authorization remain separate.",
+      "width": 1200,
+      "height": 640,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; fictional architecture and examples."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Hash the same fixed byte string twice and compare equality. Encrypt it twice with fresh random nonces: ciphertext should differ, both decrypt correctly, and the modified copy should fail. A ciphertext length contains the authentication tag as produced by Web Crypto; the exact hex changes each run."
+    },
+    {
+      "type": "h3",
+      "text": "Actual Web Crypto primitive"
+    },
+    {
+      "type": "p",
+      "text": "The workbench generates a non-exportable key and a different random 96-bit nonce for each encryption. This shortened excerpt illustrates one encryption, verification and error handling; use the complete supplied implementation for the two-encryption and tamper exercise."
+    },
+    {
+      "type": "code",
+      "lang": "javascript",
+      "code": "const key = await crypto.subtle.generateKey(\n  {name: \"AES-GCM\", length: 256}, false, [\"encrypt\", \"decrypt\"]\n);\nconst iv = crypto.getRandomValues(new Uint8Array(12));\nconst plain = new TextEncoder().encode(\"PrepSpaces synthetic note A\");\nconst sealed = await crypto.subtle.encrypt({name: \"AES-GCM\", iv}, key, plain);\nconst recovered = await crypto.subtle.decrypt({name: \"AES-GCM\", iv}, key, sealed);"
+    },
+    {
+      "type": "p",
+      "text": "An authentication error must fail closed without using unverified data. The complete demo catches the expected failed verification, does not release plaintext, and never persists the key. TLS peer verification is a different protocol-level function; see the trust chain diagram."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Choose the tamper setting and run real AES-GCM verification. Compare digest, nonce, ciphertext and verdict. Use the local HMAC and password-verification tests for complementary keyed integrity and salted derivation."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Do not design custom crypto or store keys in source. A secure primitive still needs key management, nonce discipline, trust validation, and context-specific protocol design."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber12-lab.webp",
+      "alt": "Actual authenticated encryption and digest verification workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 1161,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Actual authenticated encryption and digest verification workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber12-mobile.webp",
+      "alt": "Actual authenticated encryption and digest verification workbench showing fixed fixture decision at mobile width",
+      "width": 390,
+      "height": 1738,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Actual authenticated encryption and digest verification workbench showing fixed fixture decision at mobile width. Captured from the supplied local workbench; not production evidence."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber12-transition.webp",
+      "alt": "Real Web Crypto rejects modified AES-GCM ciphertext; no plaintext released",
+      "width": 1100,
+      "height": 1161,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Real Web Crypto rejects modified AES-GCM ciphertext; no plaintext released. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+    },
+    {
+      "label": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt",
+      "href": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt"
+    },
+    {
+      "label": "https://www.rfc-editor.org/rfc/rfc8446",
+      "href": "https://www.rfc-editor.org/rfc/rfc8446"
+    }
+  ]
+};
 
 export default function CybersecurityCryptography() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "cryptography");
@@ -1665,6 +1835,8 @@ return (
 
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION (PREVIOUS & NEXT MODULE)                                */}
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_12_DATA} />
+
         {/* ========================================================================= */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button

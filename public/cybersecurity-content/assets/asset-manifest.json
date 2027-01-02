@@ -1,0 +1,578 @@
+[
+  {
+    "filename": "cyber01-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5382,
+    "alt": "Untrusted note identifier; Valid session + owner check; Read only authorized record; Decision log + recovery. Learner A \u2192 own note: allowed. Valid A \u2192 B note: fail if owner check missing.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber02-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5019,
+    "alt": "Guest zone; TCP/443 edge; TCP/8443 from edge; TCP/5432 from API. Edge \u2192 private API on 8443. Guest \u2192 database on 5432: denied.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber03-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5066,
+    "alt": "Actor: group member; File mode: 640; Group digit = 4; Read allowed; write denied. 4 + 2 = read and write. No permissions in this simple mode model.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber04-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5709,
+    "alt": "Learner A selects note ID; Untrusted ID crosses boundary; Private note B belongs to B; Require owner rule + deny test. Information disclosure: A can view B if check absent. Policy test denies other-owner read; residual risk remains.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber05-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5195,
+    "alt": "Named responsible owner; Fixture asset + method; Time window + stop conditions; Review synthetic data only. Permission, scope and window all valid. Missing scope, unapproved asset or wrong window.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber06-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5394,
+    "alt": "Register / brochure / rumor; Check provenance + freshness; Remove irrelevant fields; Label fact vs unknown. Register: 2 days old, authoritative in fixture. Brochure: 90 days; rumor unverified.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber07-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5210,
+    "alt": "Edge HTTPS + private API; Snapshot B: edge + debug; Expected 1; unexpected 1; Missing private API; review. 2 expected, 0 unexpected, 0 missing. 1 expected, 1 unexpected, 1 missing.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber08-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5252,
+    "alt": "Training severity 9.0; Component affected?; Exposure + threat context; Priority and accountable owner. Record A: urgent review in toy rubric. Record C: validate before closing.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber09-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5233,
+    "alt": "Guest / edge / app zones; Allow known dependencies; Sensor matches fixed indicator; Log final decision. Allowed edge\u2192app flow: allow + alert. Same fixture indicator: block + alert.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber10-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5070,
+    "alt": "4 required checks; Patch + logs observed; Admin + identity missing; Remediate and retest. 2 / 4 checks satisfied. 4 / 4 selected checks verified in model.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber11-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5399,
+    "alt": "Session A valid?; Resolve A, not caller role; Note A owner A / note B owner B; Default deny on mismatch. A + own note + valid session. A + B note when owner policy omitted (fixture failure).",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber12-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5932,
+    "alt": "Fixed note bytes + random key; Encrypt with fresh 96-bit nonce; Ciphertext + authentication tag; Verify tag before decryption. Correct ciphertext/tag: recover fixed note. One changed bit: authentication fails; no plaintext released.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber13-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5245,
+    "alt": "Origin = scheme/host/port; Cross-origin read rule; Authorization + CSRF check; Read and write differ. Same origin or approved explicit CORS rule. Authorized action AND valid CSRF token in this fixture.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber14-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5383,
+    "alt": "Validate type + length; SQL statement + bound values; WHERE owner = ? AND title = ?; Escape output for context. A searches O\u2019Reilly: one own record. B searches same title: no row.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber15-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5437,
+    "alt": "Issuer/audience/expiry + signature; Stored owner relation; Allowed action + field; Return only scoped result. Authorized A can edit title. Other note or owner field: denied under intended policy.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber16-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5235,
+    "alt": "Candidate from review; Trace source to operation; Implement required control; Positive + negative regression. Investigate and document evidence quality. Confirmed finding fixed; specific tests pass.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber17-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5272,
+    "alt": "Personal or enterprise; Enterprise validates cert; Approved mode and PMF; Guest cannot reach private data. Mode, cert validation, PMF, isolation reviewed. Certificate validation missing: review.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber18-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5268,
+    "alt": "App / operator / public; Only specified permissions; App read notes; operator monitor; Default deny other actions. App read private notes: allow. App admin-write: improper allow in toy broad policy.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber19-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5217,
+    "alt": "Inert metadata only; Reference digest comparison; Independent alert evidence; Analyst reviews confidence. Investigate; not confirmed infection. Escalate for authorized analyst review.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber20-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5073,
+    "alt": "UTC events A/B; Window 09:00\u201309:05; Count failures by actor; Review threshold = 3. 3 failures + later success \u2192 review signal. 1 failure \u2192 no count alert.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber21-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5029,
+    "alt": "Signed fictional scope; Liaison + approved time; Stop signal + readiness; Proceed only offline. Offline review may proceed. Pause; consult responsible owner.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber22-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5073,
+    "alt": "Fixed event replay; Telemetry observed?; Rule produces alert?; Runbook + owner review. Event exists but never reaches detection. Telemetry + rule + runbook: fixture validated.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber23-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5089,
+    "alt": "Specific finding; Owner applies scoped fix; Positive AND negative test; Retest evidence + status. Await retest; no verified closure. Retest pass for this finding only.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber24-architecture.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 620,
+    "bytes": 5105,
+    "alt": "Authorization + DFD; Access and data tests; UTC log correlation; Retest + incident record. All six documented: fixture ready. STOP regardless of numerical score.",
+    "source": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+  },
+  {
+    "filename": "cyber01-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 870,
+    "bytes": 27346,
+    "alt": "Security properties and layered controls workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber01-mobile.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 390,
+    "height": 1471,
+    "bytes": 26964,
+    "alt": "Security properties and layered controls workbench showing fixed fixture decision at mobile width",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber02-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 25240,
+    "alt": "Network trust boundaries and request paths workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber03-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 26094,
+    "alt": "Host privilege and filesystem boundary workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber04-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 26150,
+    "alt": "Threat model with testable mitigations workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber04-mobile.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 390,
+    "height": 1385,
+    "bytes": 25560,
+    "alt": "Threat model with testable mitigations workbench showing fixed fixture decision at mobile width",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber04-transition.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 26528,
+    "alt": "STRIDE matching mitigation and residual risk",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber05-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 25916,
+    "alt": "Ethical assessment: permission before action workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber06-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 26516,
+    "alt": "Privacy-preserving evidence review workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber07-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 23610,
+    "alt": "Defensive inventory reconciliation workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber08-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 26764,
+    "alt": "Vulnerability prioritization beyond score workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber09-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 26870,
+    "alt": "Network policy observation and enforcement workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber10-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 893,
+    "bytes": 26210,
+    "alt": "Hardening evidence and drift workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber11-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 26294,
+    "alt": "Authentication versus object authorization workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber11-mobile.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 390,
+    "height": 1408,
+    "bytes": 26064,
+    "alt": "Authentication versus object authorization workbench showing fixed fixture decision at mobile width",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber11-transition.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 25118,
+    "alt": "Fixed ownership enforcement denies other learner note",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber12-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 1161,
+    "bytes": 35170,
+    "alt": "Actual authenticated encryption and digest verification workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber12-mobile.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 390,
+    "height": 1738,
+    "bytes": 34106,
+    "alt": "Actual authenticated encryption and digest verification workbench showing fixed fixture decision at mobile width",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber12-transition.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 1161,
+    "bytes": 35564,
+    "alt": "Real Web Crypto rejects modified AES-GCM ciphertext; no plaintext released",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber13-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 893,
+    "bytes": 27796,
+    "alt": "Browser security decision boundaries workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber14-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 26478,
+    "alt": "Secure data handling and parameterized queries workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber15-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 893,
+    "bytes": 28788,
+    "alt": "API object and property authorization matrix workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber15-mobile.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 390,
+    "height": 1554,
+    "bytes": 28108,
+    "alt": "API object and property authorization matrix workbench showing fixed fixture decision at mobile width",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber15-transition.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 893,
+    "bytes": 27866,
+    "alt": "Fixed object authorization denies non-owned record",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber16-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 26218,
+    "alt": "Code review finding to regression test workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber17-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 1064,
+    "bytes": 28632,
+    "alt": "Wireless configuration review without radio activity workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber18-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 26898,
+    "alt": "Cloud least privilege and shared responsibility workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber19-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 26604,
+    "alt": "Malware evidence without executable samples workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber20-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 1009,
+    "bytes": 26534,
+    "alt": "Log correlation and incident triage workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber20-mobile.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 390,
+    "height": 1562,
+    "bytes": 25864,
+    "alt": "Log correlation and incident triage workbench showing fixed fixture decision at mobile width",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber20-transition.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 1009,
+    "bytes": 26534,
+    "alt": "Actor A reaches count threshold; review alert",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber21-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 978,
+    "bytes": 25698,
+    "alt": "Rules of engagement readiness check workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber22-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 25264,
+    "alt": "Purple-team defensive validation loop workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber23-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 850,
+    "bytes": 25592,
+    "alt": "Findings report and retest evidence workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber24-lab.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 1064,
+    "bytes": 27274,
+    "alt": "Integrated defensive engineering capstone workbench showing fixed fixture decision",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber24-mobile.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 390,
+    "height": 1743,
+    "bytes": 26386,
+    "alt": "Integrated defensive engineering capstone workbench showing fixed fixture decision at mobile width",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber24-transition.webp",
+    "kind": "local browser workbench screenshot",
+    "width": 1100,
+    "height": 1064,
+    "bytes": 27674,
+    "alt": "All six capstone evidence controls selected, toy fixture ready",
+    "source": "Actual standalone Phase 8 local Chromium screenshot, using fictional data. Not a staging or vendor console screenshot."
+  },
+  {
+    "filename": "cyber12-tls-trust-chain.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 640,
+    "bytes": 5277,
+    "alt": "Browser checks certificate hostname, time validity and trusted signature chain from leaf through intermediate to configured root; only after protocol verification is the encrypted channel usable. Application identity and authorization remain separate.",
+    "source": "Original teaching diagram; fictional architecture and examples."
+  },
+  {
+    "filename": "cyber11-access-matrix.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 640,
+    "bytes": 5234,
+    "alt": "Four fixture rows: valid A own note allow; valid A other note deny; expired A own note deny; valid A own note owner-field update deny. Failures occur at session, ownership or property checks.",
+    "source": "Original teaching diagram; fictional architecture and examples."
+  },
+  {
+    "filename": "cyber20-log-timeline.svg",
+    "kind": "original instructional architecture diagram",
+    "width": 1200,
+    "height": 640,
+    "bytes": 4397,
+    "alt": "UTC timeline for actor A: 09:00, 09:00:30 and 09:02 login denied; 09:03 login allowed; 09:04 other note denied. Actor B has one login denial at 09:01. A reaches review threshold of three failed authentications; B does not.",
+    "source": "Original teaching diagram; fictional architecture and examples."
+  }
+]

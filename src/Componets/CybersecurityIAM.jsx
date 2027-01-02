@@ -56,6 +56,172 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_11_DATA = {
+  "module": 11,
+  "kicker": "Phase 8 Supplement · Module 11",
+  "title": "Authentication versus object authorization",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/11-iam.html",
+    "label": "Live Workbench: 11-iam.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** Identity, Authentication & Access Control (IAM) · **Placement:** 1.3 Authentication vs. Authorization"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber11-architecture.svg",
+      "alt": "Authentication versus object authorization: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Authentication versus object authorization workbench](/cybersecurity-content/demos/11-iam.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Authentication establishes identity with a verified credential or session; authorization checks whether that identity can perform an action on an object. Session expiration and revocation are part of identity lifecycle. Strong MFA reduces credential takeover risk but never replaces object-level policy. Treat client-provided role claims as untrusted unless issued and validated under a defined trust relationship."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "The simulator has two invented learners and two note objects. A valid session for learner A is sufficient to read A's note but not B's note. An intentionally broken policy model omits the ownership check and shows a failed security invariant using fixed records. The corrected policy checks session validity before owner or approved support role; a guest or invalid session is denied."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber11-access-matrix.svg",
+      "alt": "Four fixture rows: valid A own note allow; valid A other note deny; expired A own note deny; valid A own note owner-field update deny. Failures occur at session, ownership or property checks.",
+      "width": 1200,
+      "height": 640,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; fictional architecture and examples."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Valid learner A session + B's note + missing ownership check yields FAIL: improper allow. Enabling the check returns DENY. Expired session denies even an owned note. A separate explicit audited support role can be allowed only if the actual policy grants it."
+    },
+    {
+      "type": "h3",
+      "text": "Secure policy in code"
+    },
+    {
+      "type": "p",
+      "text": "The object owner is resolved from stored fixture data, not trusted from a request body."
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "def authorize(actor, session_valid, note_id, action):\n    record = NOTES.get(note_id)\n    return bool(session_valid is True and actor in ACTORS\n                and record is not None and record[\"owner\"] == actor\n                and action in {\"view\", \"update-title\"})"
+    },
+    {
+      "type": "p",
+      "text": "The owned positive case passes; invalid sessions, other owners and unknown actions are denied. See the actual unit tests in the learner ZIP. In production use your identity middleware, persistent scoped data and account/session lifecycle rather than this in-memory fixture."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Compare valid/expired, own/other and enforcement on/off. Run the Python authorization tests and inspect the negative regression tests for non-owned data."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** UI hiding and valid authentication are not access controls. Enforce action/object authorization on the server for every request, default deny and test the whole matrix."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber11-lab.webp",
+      "alt": "Authentication versus object authorization workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Authentication versus object authorization workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber11-mobile.webp",
+      "alt": "Authentication versus object authorization workbench showing fixed fixture decision at mobile width",
+      "width": 390,
+      "height": 1408,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Authentication versus object authorization workbench showing fixed fixture decision at mobile width. Captured from the supplied local workbench; not production evidence."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber11-transition.webp",
+      "alt": "Fixed ownership enforcement denies other learner note",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Fixed ownership enforcement denies other learner note. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+    },
+    {
+      "label": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    }
+  ]
+};
 
 export default function CybersecurityIAM() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "iam");
@@ -1648,6 +1814,8 @@ return (
             </div>
           </div>
         )}
+
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_11_DATA} />
 
         {/* 5. FOOTER NAVIGATION (PREVIOUS & NEXT MODULE) */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">

@@ -60,6 +60,128 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_13_DATA = {
+  "module": 13,
+  "kicker": "Phase 8 Supplement · Module 13",
+  "title": "Browser security decision boundaries",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/13-web-security.html",
+    "label": "Live Workbench: 13-web-security.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** Web App & Browser Security (CSP, CORS) · **Placement:** Same-Origin Policy (SOP), CORS, and Content Security Policy (CSP)"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber13-architecture.svg",
+      "alt": "Browser security decision boundaries: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Browser security decision boundaries workbench](/cybersecurity-content/demos/13-web-security.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "An origin consists of scheme, host and port. Same-origin policy restricts cross-origin reads, while CORS can allow specific origins to read responses. CORS is not a substitute for server authentication or authorization, and it does not guarantee that requests cannot be sent. CSP restricts permitted script and resource sources and is a defense-in-depth measure, not a replacement for output encoding."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "Cookie flags have separate properties: Secure restricts cookie transport to HTTPS, HttpOnly prevents ordinary script access to the cookie, and SameSite influences cookie inclusion across sites. A state-changing action should validate authorization and CSRF protections where applicable. The browser model uses a deliberately simplified same-origin/cross-origin read decision; actual credentialed CORS must match explicit allowed origins and credentials settings."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "With a cross-origin request and explicit disallow, browser read is denied. The server may still process an authorized request, so a missing CSRF check can be a separate risk. With valid authorization and verified CSRF token, the fictional state change is allowed. A valid credential alone does not guarantee it."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Change origin, CORS permission, authorization and CSRF token. Compare browser read and server write independently. Explain why wildcard origin cannot be used with credentialed CORS."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Fix the actual control boundary: CORS for permitted cross-origin reads, server authorization for actions, CSRF defense for ambient credential state changes, CSP and context-aware output handling for script risk."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber13-lab.webp",
+      "alt": "Browser security decision boundaries workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 893,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Browser security decision boundaries workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+    },
+    {
+      "label": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+    }
+  ]
+};
 
 export default function CybersecurityWebSecurity() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "web-security");
@@ -1600,6 +1722,8 @@ if (nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
 
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION (PREVIOUS & NEXT MODULE)                                */}
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_13_DATA} />
+
         {/* ========================================================================= */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button

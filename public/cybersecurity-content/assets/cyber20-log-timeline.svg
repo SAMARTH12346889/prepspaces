@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img">
+<title>Synthetic authentication timeline and review threshold</title><desc>UTC timeline for actor A: 09:00, 09:00:30 and 09:02 login denied; 09:03 login allowed; 09:04 other note denied. Actor B has one login denial at 09:01. A reaches review threshold of three failed authentications; B does not.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#456783"/></marker></defs>
+<rect width="1200" height="640" fill="#f8fafb"/>
+<text x="26" y="43" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#152637">Synthetic authentication timeline and review threshold</text>
+<text x="26" y="76" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#516475">PrepSpaces · Defensive engineering · Original instructional diagram</text>
+<text x="25" y="128" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#152637">Actor A</text>
+<text x="25" y="340" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#152637">Actor B</text>
+<path d="M130 208 H1130 M130 404 H1130" stroke="#708697" stroke-width="3"/>
+<circle cx="130" cy="208" r="10" fill="#b54b26" stroke="white" stroke-width="3"/>
+<text x="102" y="148" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#152637">09:00:00</text>
+<text x="102" y="171" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#152637">Login denied</text>
+<circle cx="230.0" cy="208" r="10" fill="#b54b26" stroke="white" stroke-width="3"/>
+<text x="202.0" y="236" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#152637">09:00:30</text>
+<text x="202.0" y="259" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#152637">Login denied</text>
+<circle cx="530" cy="208" r="10" fill="#b54b26" stroke="white" stroke-width="3"/>
+<text x="502" y="148" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#152637">09:02:00</text>
+<text x="502" y="171" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#152637">Login denied</text>
+<circle cx="730" cy="208" r="10" fill="#186140" stroke="white" stroke-width="3"/>
+<text x="702" y="148" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#152637">09:03:00</text>
+<text x="702" y="171" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#152637">Login allowed</text>
+<circle cx="930" cy="208" r="10" fill="#b54b26" stroke="white" stroke-width="3"/>
+<text x="902" y="148" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#152637">09:04:00</text>
+<text x="902" y="171" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#152637">Other-note denied</text>
+<circle cx="330" cy="404" r="10" fill="#b54b26" stroke="white" stroke-width="3"/>
+<text x="302" y="432" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#152637">09:01:00</text>
+<text x="302" y="455" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#152637">Login denied</text>
+<rect x="26" y="473" width="562" height="68" rx="10" fill="#fff0e6" stroke="#e1ac8c" stroke-width="1.5"/>
+<text x="44" y="514" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#8a3512">A: 3 failed logins → REVIEW ALERT</text>
+<rect x="612" y="473" width="562" height="68" rx="10" fill="#e5f3ea" stroke="#8dbda1" stroke-width="1.5"/>
+<text x="630" y="514" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#185b40">B: 1 failed login → no count alert</text>
+<rect x="26" y="560" width="1148" height="58" rx="10" fill="#172b3d" stroke="#172b3d" stroke-width="1.5"/>
+<text x="44" y="586" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#ffffff">A denied object access is not counted as a login failure. An alert initiates review; it is not proof of</text><text x="44" y="608" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#ffffff">compromise.</text>
+</svg>

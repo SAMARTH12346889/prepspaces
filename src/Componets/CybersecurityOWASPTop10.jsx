@@ -60,6 +60,145 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_14_DATA = {
+  "module": 14,
+  "kicker": "Phase 8 Supplement · Module 14",
+  "title": "Secure data handling and parameterized queries",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/14-owasp-top-10.html",
+    "label": "Live Workbench: 14-owasp-top-10.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** OWASP Top 10 & Injection Defenses · **Placement:** SQL Injection (SQLi) and Parameterized Database Access"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber14-architecture.svg",
+      "alt": "Secure data handling and parameterized queries: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Secure data handling and parameterized queries workbench](/cybersecurity-content/demos/14-owasp-top-10.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Injection arises when untrusted data is interpreted as instructions in a query, command or template. The engineering fix is a typed boundary: use prepared SQL with bound values, never concatenate caller-controlled strings into interpreter syntax. Validate data for expected length, type and domain, but do not use input validation alone as injection protection."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "The local lab uses an in-memory SQLite database with only synthetic notes. It binds owner and search term as separate parameters (see labs/security_lab.py). Apostrophes in names remain literal data; no exploit payload, arbitrary query input or unsafe query runner is provided. Output encoding is context dependent: HTML text should be escaped, URLs validated according to permitted schemes, JSON serialized, and dangerous scripting contexts avoided."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "Searching learner A's own notes for O'Reilly returns exactly that synthetic title. Searching learner B with the same term returns no row. The browser model reports policy PASS only when parameter binding, semantic validation and context-aware rendering are selected; it is not executing a database."
+    },
+    {
+      "type": "h3",
+      "text": "Verified local prepared statement"
+    },
+    {
+      "type": "p",
+      "text": "The local SQLite example binds data into placeholders and scopes the result to an authorized owner."
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "rows = db.execute(\n    \"SELECT title FROM notes WHERE owner = ? AND title = ?\",\n    (actor, title)\n).fetchall()"
+    },
+    {
+      "type": "p",
+      "text": "Fixture titles with apostrophes remain data. Never let the caller choose query syntax. The same exercise also uses html.escape for an HTML text context. It is not a general sanitizer for JavaScript, CSS, rich HTML or URLs."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Toggle the three safeguards and inspect which boundary is missing. Run the local unit tests for literal apostrophes, exact owner isolation and escaped markup; review the fixed prepared statement."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Parameterized queries separate query structure from values. They do not automatically authorize the rows. Use a scoped predicate and enforce permissions separately; never rely on WAF alone."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber14-lab.webp",
+      "alt": "Secure data handling and parameterized queries workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Secure data handling and parameterized queries workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    },
+    {
+      "label": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+    }
+  ]
+};
 
 export default function CybersecurityOWASPTop10() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "owasp-top-10");
@@ -1543,6 +1682,8 @@ prepspaces-app:x:1001:1001::/home/app:/bin/bash`}
 
         {/* ========================================================================= */}
         {/* FOOTER NAVIGATION (PREVIOUS & NEXT MODULE)                                */}
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_14_DATA} />
+
         {/* ========================================================================= */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
           <button

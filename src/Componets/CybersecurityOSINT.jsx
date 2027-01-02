@@ -38,6 +38,124 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_06_DATA = {
+  "module": 6,
+  "kicker": "Phase 8 Supplement · Module 06",
+  "title": "Privacy-preserving evidence review",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/06-osint.html",
+    "label": "Live Workbench: 06-osint.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** OSINT & Passive Reconnaissance · **Placement:** Lesson 1.4: OSINT vs. Passive Reconnaissance vs. Active Reconnaissance"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber06-architecture.svg",
+      "alt": "Privacy-preserving evidence review: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Privacy-preserving evidence review workbench](/cybersecurity-content/demos/06-osint.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "OSINT concerns information obtained from accessible sources, but accessibility does not mean unrestricted use or collection. An ethical analyst begins with purpose, authorization, source reliability, age and minimization. Facts, inference and guesses require different confidence labels. Never collect real people's identifiers or contact details for this course."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "Use the invented records supplied here: an approved asset register, a dated public-facing service brochure and an unverified rumor. Compare their claims, dates and provenance. Remove irrelevant personal-looking fields before sharing a report. Preserve the original synthetic evidence separately, record the transformation, and avoid stating that a rumor proves an exposed service."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "An authoritative asset register is 2 days old; a brochure is 90 days old and a rumor has no date. With a 30-day teaching review window, the register is current, the brochure is stale, and the rumor is unverified. The stale source can be a lead for the owner, not verified current state."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Choose a record and review its age, reliability, and privacy field. Toggle minimization; produce a sanitized summary without contacting a real service or person."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Source validity and relevance are independent. Retention and sharing should be limited to authorized purpose even when a source is accurate."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber06-lab.webp",
+      "alt": "Privacy-preserving evidence review workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Privacy-preserving evidence review workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final",
+      "href": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final"
+    }
+  ]
+};
 
 export default function CybersecurityOSINT() {
   const { data: moduleData, loading, error, reload } = useModuleContent("cybersecurity", "osint");
@@ -1505,6 +1623,8 @@ return (
             </div>
           </div>
         )}
+
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_06_DATA} />
 
         {/* 5. FOOTER NAVIGATION (PREVIOUS & NEXT MODULE) */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">

@@ -61,6 +61,146 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
+import { CybersecurityPhase8Supplement } from "./CybersecurityPhase8Widgets";
+
+const PHASE8_CYBER_MOD_04_DATA = {
+  "module": 4,
+  "kicker": "Phase 8 Supplement · Module 04",
+  "title": "Threat model with testable mitigations",
+  "liveDemo": {
+    "href": "/cybersecurity-content/demos/04-threat-modeling.html",
+    "label": "Live Workbench: 04-threat-modeling.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Existing lesson:** STRIDE Threat Modeling Framework & Architecture · **Placement:** Lesson 4.3: Data-Flow Diagram (DFD) Standard Elements"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber04-architecture.svg",
+      "alt": "Threat model with testable mitigations: original instructional architecture diagram",
+      "width": 1200,
+      "height": 620,
+      "badge": "Illustrative Architecture Diagram (Model)",
+      "caption": "Original teaching diagram; synthetic architecture and data, not vendor artwork or measured production evidence."
+    },
+    {
+      "type": "p",
+      "text": "**Interactive practice:** [Open the Threat model with testable mitigations workbench](/cybersecurity-content/demos/04-threat-modeling.html). These exercises use only synthetic records, in-memory policy decisions and isolated local files. No real targets, active scans or external requests."
+    },
+    {
+      "type": "p",
+      "text": "**Download:** [Cybersecurity engineering lab source and worksheets](/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip)."
+    },
+    {
+      "type": "h3",
+      "text": "Concept and engineering context"
+    },
+    {
+      "type": "p",
+      "text": "Start with assets and a data-flow diagram, not a list of tools. A user creates and retrieves notes; the frontend submits a session cookie to the API; the API checks ownership and writes a database record. The external user, application and data store are distinct trust zones. Mark the user-controlled resource identifier and data crossing each boundary. STRIDE names spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege."
+    },
+    {
+      "type": "h3",
+      "text": "Practical defensive engineering"
+    },
+    {
+      "type": "p",
+      "text": "Translate a threat into a measurable requirement. For information disclosure, a valid user must never read another user's note; the acceptance test submits a synthetic non-owned identifier and expects denial. For spoofing, require a verified session and expiry. For repudiation, record actor, decision and correlation ID without storing tokens or private text. A threat model is revised when identity, data flow or dependencies change."
+    },
+    {
+      "type": "h3",
+      "text": "Worked example"
+    },
+    {
+      "type": "p",
+      "text": "The following fictional design has high-value notes (impact 4). With a missing ownership test, modeled likelihood is 4 and score 16. Add the ownership requirement and negative test; modeled likelihood drops to 2 (score 8). No actual attack is performed; the scoring rubric is illustrative, not CVSS."
+    },
+    {
+      "type": "h3",
+      "text": "Guided practice"
+    },
+    {
+      "type": "p",
+      "text": "Select a STRIDE category and the related control. Record the residual risk and one negative acceptance test. Change the control and observe whether the risk is reduced for the selected category."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check and model answer"
+    },
+    {
+      "type": "p",
+      "text": "**Question:** What is the security boundary or evidence requirement in this exercise, and what does a passing result prove?"
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** A mitigation is not complete just because it appears in a diagram. Identify its enforcement point, owner, negative test, and operational signal. Review uncovered categories separately."
+    },
+    {
+      "type": "h3",
+      "text": "Verify your understanding"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Identify the data or policy that must be trusted and what must remain untrusted.",
+        "Change the specified controls and record the observed output; distinguish an observed result from an assumption.",
+        "Write a positive test for intended behavior and a negative test for a forbidden or failed condition. State one limitation of the teaching model.",
+        "Record the evidence without real secrets, private records or external target details."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Workbench screenshots"
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber04-lab.webp",
+      "alt": "Threat model with testable mitigations workbench showing fixed fixture decision",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Threat model with testable mitigations workbench showing fixed fixture decision. Captured from the supplied local workbench; not production evidence."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber04-mobile.webp",
+      "alt": "Threat model with testable mitigations workbench showing fixed fixture decision at mobile width",
+      "width": 390,
+      "height": 1385,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "Threat model with testable mitigations workbench showing fixed fixture decision at mobile width. Captured from the supplied local workbench; not production evidence."
+    },
+    {
+      "type": "figure",
+      "src": "/cybersecurity-content/assets/cyber04-transition.webp",
+      "alt": "STRIDE matching mitigation and residual risk",
+      "width": 1100,
+      "height": 850,
+      "badge": "Actual Local Workbench Capture (Not Production Evidence)",
+      "caption": "STRIDE matching mitigation and residual risk. Captured from the supplied local workbench; not production evidence."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/cybersecurity-content/fixtures/cybersecurity-learner-lab.zip",
+      "label": "cybersecurity-learner-lab.zip"
+    }
+  ],
+  "downloadNote": "Interactive workbenches run strictly in your browser using bounded synthetic fixtures (no real targets, scanning, exploits, credentials, malware, sockets, or backend execution). Module 12 executes real browser Web Crypto AES-GCM with ephemeral keys and fresh random nonces. Model verdicts are educational — not certifications of production security.",
+  "qa": [],
+  "references": [
+    {
+      "label": "https://owasp.org/www-community/Threat_Modeling",
+      "href": "https://owasp.org/www-community/Threat_Modeling"
+    },
+    {
+      "label": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    }
+  ]
+};
 
 /* -------------------------------------------------------------------------- */
 /* PREPSPACES CYBERSECURITY MASTERCLASS: MODULE 4                            */
@@ -2281,6 +2421,8 @@ return (
             </section>
           </div>
         )}
+
+        <CybersecurityPhase8Supplement data={PHASE8_CYBER_MOD_04_DATA} />
 
         {/* Next Module Navigation Footer */}
         <div className="module-footer-nav mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">

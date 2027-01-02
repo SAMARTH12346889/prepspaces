@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img">
+<title>Actual authenticated encryption and digest verification</title>
+<desc>Synthetic plaintext → AES-GCM + fresh nonce → Ciphertext + tag → Verify before release. Correct ciphertext/tag: recover fixed note. One changed bit: authentication fails; no plaintext released. Actual Web Crypto AES-256-GCM demonstration; not a TLS protocol implementation.</desc>
+<rect x="0" y="0" width="1200" height="620" rx="0" fill="#f8fafb" stroke="#edf0f2" stroke-width="1.5"/>
+<text x="26" y="42" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#182532" text-anchor="start">Actual authenticated encryption and digest verification</text>
+<text x="26" y="74" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526373" text-anchor="start">PrepSpaces · Defensive engineering model · Synthetic evidence only</text>
+<rect x="26" y="112" width="264" height="170" rx="12" fill="#e7f1f7" stroke="#bccbd4" stroke-width="1.5"/>
+<text x="40" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#355b76" text-anchor="start">01</text>
+<text x="40" y="169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#182532" text-anchor="start">Synthetic plaintext</text>
+<text x="40" y="224" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a" text-anchor="start">Fixed note bytes + random</text><text x="40" y="244" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a" text-anchor="start">key</text>
+<path d="M290 196 H310" stroke="#456783" stroke-width="3" fill="none"/><path d="M306 190 L313 196 L306 202" fill="none" stroke="#456783" stroke-width="3" stroke-linecap="round"/>
+<rect x="318" y="112" width="264" height="170" rx="12" fill="#e7f1f7" stroke="#bccbd4" stroke-width="1.5"/>
+<text x="332" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#355b76" text-anchor="start">02</text>
+<text x="332" y="169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#182532" text-anchor="start">AES-GCM + fresh nonce</text>
+<text x="332" y="224" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a" text-anchor="start">Encrypt with fresh 96-bit</text><text x="332" y="244" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a" text-anchor="start">nonce</text>
+<path d="M582 196 H602" stroke="#456783" stroke-width="3" fill="none"/><path d="M598 190 L605 196 L598 202" fill="none" stroke="#456783" stroke-width="3" stroke-linecap="round"/>
+<rect x="610" y="112" width="264" height="170" rx="12" fill="#e7f1f7" stroke="#bccbd4" stroke-width="1.5"/>
+<text x="624" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#355b76" text-anchor="start">03</text>
+<text x="624" y="169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#182532" text-anchor="start">Ciphertext + tag</text>
+<text x="624" y="224" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a" text-anchor="start">Ciphertext +</text><text x="624" y="244" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a" text-anchor="start">authentication tag</text>
+<path d="M874 196 H894" stroke="#456783" stroke-width="3" fill="none"/><path d="M890 190 L897 196 L890 202" fill="none" stroke="#456783" stroke-width="3" stroke-linecap="round"/>
+<rect x="902" y="112" width="264" height="170" rx="12" fill="#e7f1f7" stroke="#bccbd4" stroke-width="1.5"/>
+<text x="916" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#355b76" text-anchor="start">04</text>
+<text x="916" y="169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#182532" text-anchor="start">Verify before release</text>
+<text x="916" y="224" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a" text-anchor="start">Verify tag before</text><text x="916" y="244" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27465a" text-anchor="start">decryption</text>
+<text x="26" y="320" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#182532" text-anchor="start">Compare the decision and evidence</text>
+<rect x="26" y="342" width="562" height="145" rx="12" fill="#e5f3ea" stroke="#8dbda1" stroke-width="1.5"/>
+<rect x="612" y="342" width="562" height="145" rx="12" fill="#fff0e6" stroke="#e1ac8c" stroke-width="1.5"/>
+<text x="45" y="374" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#185b40" text-anchor="start">Original</text>
+<text x="45" y="418" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183b2d" text-anchor="start">Correct ciphertext/tag: recover fixed note.</text>
+<text x="631" y="374" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#8a3512" text-anchor="start">Modified copy</text>
+<text x="631" y="418" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#60351f" text-anchor="start">One changed bit: authentication fails; no plaintext</text><text x="631" y="443" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#60351f" text-anchor="start">released.</text>
+<rect x="26" y="516" width="1148" height="77" rx="10" fill="#172b3d" stroke="#172b3d" stroke-width="1.5"/>
+<text x="45" y="546" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#ffffff" text-anchor="start">Actual Web Crypto AES-256-GCM demonstration; not a TLS protocol implementation.</text>
+</svg>
