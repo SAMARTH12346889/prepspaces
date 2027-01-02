@@ -5,17 +5,26 @@ import React from "react";
  * and handles accidental raw markdown links ([label](url)) cleanly without exposing
  * broken syntax, scraped non-English image links, or dead openai static URLs.
  */
-const INLINE_TOKEN_RE = /(`[^`\n]+`|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g;
+const INLINE_TOKEN_RE = /(\*\*[^*\n]+\*\*|`[^`\n]+`|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g;
 const NON_LATIN_SCRIPT_RE = /[\u3040-\u30ff\u4e00-\u9faf\u0e00-\u0e7f]/;
 
 export function renderInlineText(text) {
-  if (typeof text !== "string" || (!text.includes("`") && !text.includes("]("))) {
+  if (typeof text !== "string" || (!text.includes("`") && !text.includes("](") && !text.includes("**"))) {
     return text;
   }
 
   const parts = text.split(INLINE_TOKEN_RE);
   return parts.map((part, idx) => {
     if (!part) return null;
+
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      const inner = part.slice(2, -2);
+      return (
+        <strong key={idx} className="font-semibold text-[#111111]">
+          {renderInlineText(inner)}
+        </strong>
+      );
+    }
 
     if (part.startsWith("`") && part.endsWith("`") && part.length >= 2) {
       const code = part.slice(1, -1);

@@ -66,6 +66,12 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function formatInlineHtml(str) {
+  return escapeHtml(str)
+    .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`\n]+)`/g, "<code>$1</code>");
+}
+
 function renderBreadcrumbHtml(breadcrumbSchema) {
   if (!breadcrumbSchema?.itemListElement?.length) return "";
   const items = breadcrumbSchema.itemListElement;
@@ -741,11 +747,11 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
       .map(
         (sec) =>
           `<section style="margin-bottom: 1.5rem;"><h2 style="font-size: 1.25rem; font-weight: 700; color: #111111;">${escapeHtml(sec.heading)}</h2>${sec.paragraphs
-            .map((p) => `<p style="font-size: 0.95rem; line-height: 1.65; color: #555555;">${escapeHtml(p)}</p>`)
+            .map((p) => `<p style="font-size: 0.95rem; line-height: 1.65; color: #555555;">${formatInlineHtml(p)}</p>`)
             .join("")}${
             sec.bullets?.length
               ? `<ul style="line-height: 1.7; color: #555555; padding-left: 1.25rem;">${sec.bullets
-                  .map((b) => `<li>${escapeHtml(b)}</li>`)
+                  .map((b) => `<li>${formatInlineHtml(b)}</li>`)
                   .join("")}</ul>`
               : ""
           }</section>`
@@ -779,7 +785,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
         <article style="background: white; border: 1px solid #E5E5E5; border-radius: 0.75rem; padding: 2rem;">
           <p style="font-size: 0.8rem; color: #6B6B6B;">Category: ${escapeHtml(catObj.title)} &bull; Subcategory: ${escapeHtml(matchedConcept.subcategory)} &bull; Published: ${matchedConcept.publishedAt} &bull; Last updated: ${matchedConcept.updatedAt} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
           <h1 style="font-size: 2rem; font-weight: 800; color: #111111; margin-bottom: 0.75rem;">${escapeHtml(matchedConcept.title)}</h1>
-          <p style="font-size: 1rem; color: #555555; margin-bottom: 1rem;">${escapeHtml(matchedConcept.directAnswer)}</p>
+          <p style="font-size: 1rem; color: #555555; margin-bottom: 1rem;">${formatInlineHtml(matchedConcept.directAnswer)}</p>
           <p style="margin-bottom: 1.25rem;"><a href="${escapeHtml(matchedConcept.practiceAction.to)}" style="display: inline-flex; padding: 0.65rem 1.2rem; border-radius: 0.75rem; background: #111111; color: #ffffff; font-weight: 700; text-decoration: none;">Start Practice &rarr;</a></p>
           ${sectionsHtml}
           ${conceptTableHtml}
