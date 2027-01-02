@@ -15,6 +15,113 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendResponsiveUiSections from "./FrontendResponsiveUiSections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_04_DATA = {
+  "module": 4,
+  "kicker": "Phase 5 Supplement · Module 04",
+  "title": "Test responsive components and keyboard interaction",
+  "liveDemo": {
+    "href": "/frontend-content/demos/04-responsive.html",
+    "label": "Live Playground: 04-responsive.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Responsive design should preserve usable content and controls across widths, text size and interaction modes. A mobile-first layout defines a usable narrow default, then expands when space permits. Viewport media queries depend on the viewport, while container queries depend on the chosen containing element. A card component can sit in a narrow sidebar on a wide screen, so component-level width matters."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe04-responsive.svg",
+      "alt": "Container query, keyboard focus and dialog return",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Responsive to container width, not device labels — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Live responsive container"
+    },
+    {
+      "type": "p",
+      "text": "[Open responsive and accessibility playground](/frontend-content/demos/04-responsive.html). Drag the requested width slider to 300 px and then 760 px. The browser reports actual rendered container width and grid tracks. The preview is constrained by available viewport width, so requesting 760 px on a narrow device does not force 760 px of layout. A CSS container query changes the component from one column to two when its content width reaches 520 px."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe04-lab.webp",
+      "alt": "Actual browser screenshot — Responsive container and keyboard dialog",
+      "width": 1100,
+      "height": 949,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "Responsive container and keyboard dialog — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe04-mobile.webp",
+      "alt": "Responsive component at 390px",
+      "width": 390,
+      "height": 1231,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "Responsive component at 390px — Real local Chromium screenshot captured during automated verification, lossless WebP."
+    },
+    {
+      "type": "code",
+      "lang": "css",
+      "text": ".preview-wrap { container-type: inline-size; max-width: 100%; }\n.adaptive { display: grid; grid-template-columns: 1fr; }\n@container (min-width: 520px) {\n  .adaptive { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}"
+    },
+    {
+      "type": "h3",
+      "text": "Keyboard and focus exercise"
+    },
+    {
+      "type": "p",
+      "text": "Tab to **Open accessible dialog**, press Enter, inspect which control receives focus, then press Escape. The native dialog has an explicit accessible name through aria-labelledby; the close event restores focus to the trigger. A modal needs a predictable way to dismiss, focus containment while open, and return focus after close. Never remove visible focus outlines without providing a usable replacement."
+    },
+    {
+      "type": "p",
+      "text": "At 200% zoom, check whether text and controls remain readable without overlapping. At a mobile viewport, test long content and touch controls. WCAG 2.2 establishes multiple criteria; this exercise demonstrates a subset, not a certification. Normal text generally needs 4.5:1 contrast at WCAG AA (large text 3:1 under the relevant definition); color alone must not be the only carrier of important status."
+    },
+    {
+      "type": "h3",
+      "text": "Debug and answer"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Why does using positive tabindex often cause problems? It can create a sequence that diverges from document order. Start with logical HTML order and native controls.",
+        "Why does a screen reader need labels and landmarks even if the page looks good? It navigates semantic structure and accessible names, not visual placement alone.",
+        "Why do automated axe checks not guarantee accessibility? They verify machine-detectable rules; users and keyboard/screen-reader manual testing are still needed."
+      ]
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "web.dev keyboard focus",
+      "href": "https://web.dev/learn/accessibility/focus"
+    },
+    {
+      "label": "WCAG 2.2",
+      "href": "https://www.w3.org/TR/WCAG22/"
+    }
+  ]
+};
 
 const ENGINEERING_PILLARS = [
   {
@@ -300,7 +407,10 @@ export default function FrontendResponsiveUi() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendResponsiveUiSections />
+          <>
+            <FrontendResponsiveUiSections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_04_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

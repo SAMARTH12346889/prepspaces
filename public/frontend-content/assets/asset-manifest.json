@@ -1,0 +1,299 @@
+[
+  {
+    "filename": "fe01-rendering.svg",
+    "title": "From HTTP bytes to visible pixels",
+    "alt": "HTML and CSS become DOM and CSSOM; style, layout, paint and compositing produce visible pixels.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 5078
+  },
+  {
+    "filename": "fe02-html.svg",
+    "title": "Semantic structure and validation",
+    "alt": "Landmark main includes headings and form; connected label and input; required/email validation blocks invalid submission.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 4854
+  },
+  {
+    "filename": "fe03-css.svg",
+    "title": "A declared width is not always outer width",
+    "alt": "Content-box outer width 220; border-box outer width 180 and content width 140.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 3088
+  },
+  {
+    "filename": "fe04-responsive.svg",
+    "title": "Responsive to container width, not device labels",
+    "alt": "Narrow component one column, wide component two; dialog opens with keyboard and restores focus.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 3645
+  },
+  {
+    "filename": "fe05-js.svg",
+    "title": "Closures keep distinct lexical bindings",
+    "alt": "Counter A with binding count 2; counter B count 1; dynamic buttons delegated to list.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 4422
+  },
+  {
+    "filename": "fe06-event-loop.svg",
+    "title": "Observed task and microtask ordering",
+    "alt": "Sync start and end, microtask, then timer task.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 5380
+  },
+  {
+    "filename": "fe07-types.svg",
+    "title": "Type checking is not runtime validation",
+    "alt": "Compile time TSC reports TS2322; runtime JSON parse then guard before use.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 4347
+  },
+  {
+    "filename": "fe08-react-state.svg",
+    "title": "A state snapshot differs from updater functions",
+    "alt": "Three direct setCount(count+1) queue 1,1,1 gives 1; three functional updaters yield 1,2,3.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 5142
+  },
+  {
+    "filename": "fe09-keys-effects.svg",
+    "title": "Preserve identity and clean up effects",
+    "alt": "Stable keys retain notes with logical course; index keys retain position; unmount removes listener.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 5211
+  },
+  {
+    "filename": "fe10-query.svg",
+    "title": "Optimistic mutation has two outcomes",
+    "alt": "Cache snapshot then optimistic pending row; success invalidates/refetches, error restores previous list.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 4393
+  },
+  {
+    "filename": "fe11-hydration.svg",
+    "title": "Initial HTML and hydration are different phases",
+    "alt": "Build creates counter zero markup; player sees initial HTML; client bundle hydrates; click updates count.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 4656
+  },
+  {
+    "filename": "fe12-testing.svg",
+    "title": "Prove a test detects the bug",
+    "alt": "3 expected values versus buggy and fixed actual values.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 5584
+  },
+  {
+    "filename": "fe13-performance.svg",
+    "title": "Reserve geometry and render data safely",
+    "alt": "Unreserved block pushes target down 100px; reservation avoids movement; textContent treats text literally.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 4227
+  },
+  {
+    "filename": "fe14-capstone.svg",
+    "title": "Course planner: state, derivation and acceptance",
+    "alt": "Search state creates filtered view; completion IDs create progress over total records; verify accessibility and reset.",
+    "width": 1200,
+    "height": 600,
+    "source": "Original educational vector diagram; illustrative model, not a production architecture or measured data.",
+    "bytes": 5007
+  },
+  {
+    "filename": "fe01-lab.webp",
+    "title": "Browser rendering and measured geometry",
+    "alt": "Actual Chromium screenshot of the browser rendering and measured geometry demo after exercising its controls.",
+    "width": 1100,
+    "height": 1449,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 29962
+  },
+  {
+    "filename": "fe02-lab.webp",
+    "title": "Semantic HTML form and live text preview",
+    "alt": "Actual Chromium screenshot of the semantic html form and live text preview demo after exercising its controls.",
+    "width": 1100,
+    "height": 1270,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 28694
+  },
+  {
+    "filename": "fe03-lab.webp",
+    "title": "CSS computed layout and box model",
+    "alt": "Actual Chromium screenshot of the css computed layout and box model demo after exercising its controls.",
+    "width": 1100,
+    "height": 964,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 21650
+  },
+  {
+    "filename": "fe04-lab.webp",
+    "title": "Responsive container and keyboard dialog",
+    "alt": "Actual Chromium screenshot of the responsive container and keyboard dialog demo after exercising its controls.",
+    "width": 1100,
+    "height": 949,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 27414
+  },
+  {
+    "filename": "fe05-lab.webp",
+    "title": "JavaScript closure and delegated list",
+    "alt": "Actual Chromium screenshot of the javascript closure and delegated list demo after exercising its controls.",
+    "width": 1100,
+    "height": 1033,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 23574
+  },
+  {
+    "filename": "fe06-lab.webp",
+    "title": "Actual task/microtask order and Fetch status",
+    "alt": "Actual Chromium screenshot of the actual task/microtask order and fetch status demo after exercising its controls.",
+    "width": 1100,
+    "height": 967,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 23340
+  },
+  {
+    "filename": "fe07-lab.webp",
+    "title": "Runtime validation and compiler diagnostic",
+    "alt": "Actual Chromium screenshot of the runtime validation and compiler diagnostic demo after exercising its controls.",
+    "width": 1100,
+    "height": 981,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 28078
+  },
+  {
+    "filename": "fe08-lab.webp",
+    "title": "React state and filtered props",
+    "alt": "Actual Chromium screenshot of the react state and filtered props demo after exercising its controls.",
+    "width": 1100,
+    "height": 871,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 22080
+  },
+  {
+    "filename": "fe09-lab.webp",
+    "title": "React key identity and effect cleanup",
+    "alt": "Actual Chromium screenshot of the react key identity and effect cleanup demo after exercising its controls.",
+    "width": 1100,
+    "height": 893,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 26398
+  },
+  {
+    "filename": "fe10-lab.webp",
+    "title": "TanStack Query cache and mutation state",
+    "alt": "Actual Chromium screenshot of the tanstack query cache and mutation state demo after exercising its controls.",
+    "width": 1100,
+    "height": 913,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 24192
+  },
+  {
+    "filename": "fe11-lab.webp",
+    "title": "Actual hydrated React counter",
+    "alt": "Actual Chromium screenshot of the actual hydrated react counter demo after exercising its controls.",
+    "width": 1100,
+    "height": 800,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 18212
+  },
+  {
+    "filename": "fe12-lab.webp",
+    "title": "Browser assertion outcomes",
+    "alt": "Actual Chromium screenshot of the browser assertion outcomes demo after exercising its controls.",
+    "width": 1100,
+    "height": 936,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 22074
+  },
+  {
+    "filename": "fe13-lab.webp",
+    "title": "Measured displacement and safe text",
+    "alt": "Actual Chromium screenshot of the measured displacement and safe text demo after exercising its controls.",
+    "width": 1100,
+    "height": 1192,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 27620
+  },
+  {
+    "filename": "fe14-lab.webp",
+    "title": "React course planner",
+    "alt": "Actual Chromium screenshot of the react course planner demo after exercising its controls.",
+    "width": 1100,
+    "height": 800,
+    "source": "Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI.",
+    "bytes": 19176
+  },
+  {
+    "filename": "fe04-mobile.webp",
+    "title": "Responsive component at 390px",
+    "alt": "Actual browser screenshot: Responsive component at 390px",
+    "width": 390,
+    "height": 1231,
+    "source": "Real local Chromium screenshot captured during automated verification, lossless WebP.",
+    "bytes": 27026
+  },
+  {
+    "filename": "fe14-mobile.webp",
+    "title": "Course planner at 390px",
+    "alt": "Actual browser screenshot: Course planner at 390px",
+    "width": 390,
+    "height": 1174,
+    "source": "Real local Chromium screenshot captured during automated verification, lossless WebP.",
+    "bytes": 18194
+  },
+  {
+    "filename": "fe11-before-hydration.webp",
+    "title": "Prerendered markup with JavaScript disabled",
+    "alt": "Actual browser screenshot: Prerendered markup with JavaScript disabled",
+    "width": 1100,
+    "height": 800,
+    "source": "Real local Chromium screenshot captured during automated verification, lossless WebP.",
+    "bytes": 18740
+  },
+  {
+    "filename": "fe-devtools-elements.webp",
+    "title": "Actual DevTools Elements and Styles",
+    "alt": "Genuine Chrome DevTools Elements panel showing local async document DOM body, CSS rules and box model.",
+    "width": 1440,
+    "height": 710,
+    "source": "Genuine Chrome DevTools frontend from matching Chromium revision; synthetic loopback exercise; cropped to useful panel, lossless WebP. No fabricated UI.",
+    "bytes": 27048
+  },
+  {
+    "filename": "fe-devtools-network.webp",
+    "title": "Actual DevTools Network requests",
+    "alt": "Genuine Chrome DevTools Network table showing local courses.json request status 200, fetch type, initiator and transferred bytes.",
+    "width": 1440,
+    "height": 320,
+    "source": "Genuine Chrome DevTools frontend from matching Chromium revision; synthetic loopback exercise; cropped to useful panel, lossless WebP. No fabricated UI.",
+    "bytes": 16726
+  }
+]

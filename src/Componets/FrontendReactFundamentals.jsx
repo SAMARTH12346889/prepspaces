@@ -15,6 +15,109 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendReactFundamentalsSections from "./FrontendReactFundamentalsSections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_08_DATA = {
+  "module": 8,
+  "kicker": "Phase 5 Supplement · Module 08",
+  "title": "Work with React state snapshots, props and render results",
+  "liveDemo": {
+    "href": "/frontend-content/demos/08-react-state.html",
+    "label": "Live Playground: 08-react-state.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A React component describes UI for a set of inputs and state. React schedules rendering when relevant state changes, computes the component output, and commits necessary host updates. Rendering a component does not always imply changing the DOM. State is represented by a snapshot for a given render. An event handler captures the values from that render; an update queues the next state rather than changing the captured variable immediately."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe08-react-state.svg",
+      "alt": "React state snapshot versus queued functional updates",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "A state snapshot differs from updater functions — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Real React component playground"
+    },
+    {
+      "type": "p",
+      "text": "[Open React state playground](/frontend-content/demos/08-react-state.html). Reset the count to zero. Click Snapshot +3. Its handler queues three replacements based on the same captured count, so this isolated example changes 0 to 1. Reset; click Updater +3. Each queued function receives the pending value, resulting in 3."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe08-lab.webp",
+      "alt": "Actual browser screenshot — React state and filtered props",
+      "width": 1100,
+      "height": 871,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "React state and filtered props — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "code",
+      "lang": "jsx",
+      "text": "setCount(count + 1);\nsetCount(count + 1);\nsetCount(count + 1);\n// vs.\nsetCount(n => n + 1);\nsetCount(n => n + 1);\nsetCount(n => n + 1);"
+    },
+    {
+      "type": "p",
+      "text": "Avoid treating this as a general timing guarantee outside the example. When updates depend on previous state, functional updaters express the relationship explicitly and should be pure."
+    },
+    {
+      "type": "h3",
+      "text": "Controlled input and props"
+    },
+    {
+      "type": "p",
+      "text": "Type \"CSS\" in the search box. React state owns the current input, a filtered array is derived during rendering, and each matching item is passed as props to a reusable CourseCard. Search is stored; matching results are calculated from it rather than stored independently. Keeping redundant derived state creates opportunities for stale values."
+    },
+    {
+      "type": "p",
+      "text": "This is actual React, built from the downloadable source project using pinned dependencies, not a simulation. Use the source file src/components.jsx to follow event handler and render changes. The compiled bundle is local and loaded only on the React playground pages."
+    },
+    {
+      "type": "h3",
+      "text": "Practice and answers"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Add a reset control that clears count and search; verify both states independently.",
+        "Why should props not be mutated? They are inputs; mutating a shared object can invalidate assumptions and prevent predictable rendering.",
+        "What are common reasons to lift state up? Two sibling components need coordinated data or a shared authoritative value; move the state to the nearest common owner and pass it down.",
+        "Why use a stable key for each mapped item? It tells React which item corresponds to which existing component across changes in order."
+      ]
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "React state as a snapshot",
+      "href": "https://react.dev/learn/state-as-a-snapshot"
+    },
+    {
+      "label": "React rendering lists",
+      "href": "https://react.dev/learn/rendering-lists"
+    }
+  ]
+};
 
 const REACT_PILLARS = [
   {
@@ -310,7 +413,10 @@ export default function FrontendReactFundamentals() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendReactFundamentalsSections />
+          <>
+            <FrontendReactFundamentalsSections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_08_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

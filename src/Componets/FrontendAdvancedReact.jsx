@@ -15,6 +15,104 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendAdvancedReactSections from "./FrontendAdvancedReactSections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_09_DATA = {
+  "module": 9,
+  "kicker": "Phase 5 Supplement · Module 09",
+  "title": "Reconcile component identity and synchronize effect lifecycles",
+  "liveDemo": {
+    "href": "/frontend-content/demos/09-react-keys.html",
+    "label": "Live Playground: 09-react-keys.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "React uses component type, position and keys to decide whether state is preserved or reset. An array index may appear to work for a static list but can associate state with the wrong item after reorder, insert or deletion. Stable keys represent item identity among siblings; they are not automatically available as ordinary props."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe09-keys-effects.svg",
+      "alt": "React list identity, effect setup and cleanup",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Preserve identity and clean up effects — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "React keys and intentional bug fixture"
+    },
+    {
+      "type": "p",
+      "text": "[Open advanced React playground](/frontend-content/demos/09-react-keys.html). Type a note for HTML Foundations, reverse the item order and inspect the notes. With stable course IDs as keys, the note remains attached to HTML. Now enable the clearly marked index-key bug fixture; type a new note and reverse. The note follows the list position instead of the logical item. Changing key mode intentionally resets the example."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe09-lab.webp",
+      "alt": "Actual browser screenshot — React key identity and effect cleanup",
+      "width": 1100,
+      "height": 893,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "React key identity and effect cleanup — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "p",
+      "text": "The demo also includes a reducer for a nonnegative quantity. Actions describe intent, and the reducer produces the next state from the previous state. Use a pure reducer when related update logic should be centralized and tested. Decreasing at zero remains zero."
+    },
+    {
+      "type": "h3",
+      "text": "Effect cleanup"
+    },
+    {
+      "type": "p",
+      "text": "Click Dispatch event while the listener is mounted. The count increases once. Unmount the listener and dispatch again; the count does not increase. Remount and dispatch. The component uses useEffect to connect to an external EventTarget, and returns a cleanup function that removes the specific listener. React runs appropriate cleanup before a changed effect is set up again and on unmount. Development Strict Mode may deliberately expose setup/cleanup bugs; do not \"fix\" it by disabling Strict Mode instead of making effects correct."
+    },
+    {
+      "type": "p",
+      "text": "Effects synchronize with external systems; they are not the default place to calculate a derived value from existing state. Compute a filtered list during render when possible. Memoization may reduce expensive repeated work when dependencies and identity warrant it; it is not a universal performance improvement."
+    },
+    {
+      "type": "h3",
+      "text": "Practice"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Type notes for both items and compare stable-key and index-key behavior. Explain the different identity rules.",
+        "Temporarily remove the effect cleanup in a private local source copy, reproduce duplicate event delivery under repeated setup, then restore the cleanup. Never deploy this intentional broken variant.",
+        "Add a reducer reset action and a test for zero bound.",
+        "Explain why routing and lazy loading should preserve meaningful focus and loading states; a protected client route is not a server authorization boundary."
+      ]
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "React preserving and resetting state",
+      "href": "https://react.dev/learn/preserving-and-resetting-state"
+    },
+    {
+      "label": "React synchronizing with effects",
+      "href": "https://react.dev/learn/synchronizing-with-effects"
+    }
+  ]
+};
 
 const ARCHITECTURE_PILLARS = [
   {
@@ -315,7 +413,10 @@ export default function FrontendAdvancedReact() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendAdvancedReactSections />
+          <>
+            <FrontendAdvancedReactSections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_09_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

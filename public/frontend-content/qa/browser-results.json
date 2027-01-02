@@ -1,0 +1,252 @@
+[
+  {
+    "module": 1,
+    "route": "01-rendering.html",
+    "checks": [
+      "actual layout width increases",
+      "transform preserves offsetWidth",
+      "actual resource timing"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 2,
+    "route": "02-html.html",
+    "checks": [
+      "valid form data",
+      "invalid native email blocked",
+      "literal text not parsed"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 3,
+    "route": "03-css.html",
+    "checks": [
+      "computed flex",
+      "content-box includes padding/border",
+      "border-box fixed declared size"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 4,
+    "route": "04-responsive.html",
+    "checks": [
+      "container one column",
+      "container two columns",
+      "dialog opens with keyboard",
+      "focus restored",
+      "mobile container one track",
+      "mobile dialog open/close and focus restoration"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 5,
+    "route": "05-javascript.html",
+    "checks": [
+      "independent closure state",
+      "array filter",
+      "delegated event"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 6,
+    "route": "06-async.html",
+    "checks": [
+      "real microtask ordering",
+      "same-origin fetch",
+      "abort",
+      "no stale completion",
+      "modeled error state"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 7,
+    "route": "07-typescript.html",
+    "checks": [
+      "valid unknown shape",
+      "invalid shape rejected",
+      "real diagnostic"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 8,
+    "route": "08-react-state.html",
+    "checks": [
+      "snapshot +1",
+      "updater +3",
+      "filter props"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 9,
+    "route": "09-react-keys.html",
+    "checks": [
+      "stable key preserves note",
+      "intentional index key failure observed",
+      "effect listener receives once",
+      "cleanup removes listener",
+      "reducer nonnegative invariant",
+      "reducer increment"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 10,
+    "route": "10-react-query.html",
+    "checks": [
+      "real query fetch",
+      "optimistic pending",
+      "rollback message",
+      "rollback list",
+      "successful cache update",
+      "refetch confirms local fixture update",
+      "successful refetch ready state"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 11,
+    "route": "11-hydration.html",
+    "checks": [
+      "actual hydration",
+      "hydrated handler"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 12,
+    "route": "12-testing.html",
+    "checks": [
+      "intentional failure detected",
+      "fixed logic passes"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 13,
+    "route": "13-performance.html",
+    "checks": [
+      "unreserved displacement",
+      "reserved displacement zero",
+      "text rendered literally",
+      "no interpreted element"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  },
+  {
+    "module": 14,
+    "route": "14-capstone.html",
+    "checks": [
+      "completion derived from state",
+      "filter renders one card",
+      "completion persists through filter",
+      "reset clears completion"
+    ],
+    "desktop_overflow": 0,
+    "tablet_overflow": 0,
+    "mobile_overflow": 0,
+    "axe_violations": [],
+    "axe_initial_violations": [],
+    "page_errors": [],
+    "console_errors": [],
+    "outside_requests": []
+  }
+]

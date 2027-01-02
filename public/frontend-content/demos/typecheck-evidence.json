@@ -1,0 +1,4 @@
+{
+  "diagnostic": "invalid.ts(3,23): error TS2322: Type 'number' is not assignable to type 'string'.",
+  "source": "Actual TypeScript 5.9.3 compiler on intentionally invalid fixture"
+}

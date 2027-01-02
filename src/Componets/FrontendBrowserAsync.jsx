@@ -15,6 +15,130 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendBrowserAsyncSections from "./FrontendBrowserAsyncSections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_06_DATA = {
+  "module": 6,
+  "kicker": "Phase 5 Supplement · Module 06",
+  "title": "Trace actual JavaScript task ordering and cancel obsolete work",
+  "liveDemo": {
+    "href": "/frontend-content/demos/06-async.html",
+    "label": "Live Playground: 06-async.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A browser event loop executes tasks and drains microtasks at specified checkpoints. JavaScript on an execution agent executes code to completion; timers do not interrupt running code. Promise reaction callbacks execute as microtasks, whereas a timer callback is scheduled as a task. A zero-millisecond timeout is not a promise of immediate execution. Rendering opportunities depend on the browser and timing, and endlessly scheduling microtasks can postpone rendering."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe06-event-loop.svg",
+      "alt": "Task, microtask checkpoint and next task",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Observed task and microtask ordering — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Run the actual event loop example"
+    },
+    {
+      "type": "p",
+      "text": "[Open browser APIs and Fetch playground](/frontend-content/demos/06-async.html). Predict this sequence:"
+    },
+    {
+      "type": "code",
+      "lang": "js",
+      "text": "log(\"sync start\");\nsetTimeout(() => log(\"timer task\"), 0);\nPromise.resolve().then(() => log(\"promise microtask\"));\nlog(\"sync end\");"
+    },
+    {
+      "type": "p",
+      "text": "Click Run experiment. The observed order is sync start, sync end, promise microtask, timer task. Promise scheduling does not make CPU-heavy synchronous code run elsewhere. Workers can move suitable CPU work off the main thread, with explicit message passing and ownership of data."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe06-lab.webp",
+      "alt": "Actual browser screenshot — Actual task/microtask order and Fetch status",
+      "width": 1100,
+      "height": 967,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "Actual task/microtask order and Fetch status — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "h3",
+      "text": "Fetch and cancellation"
+    },
+    {
+      "type": "p",
+      "text": "Click Fetch local courses. The request actually retrieves courses.json from the same origin, checks response.ok and parses JSON. A fulfilled Fetch promise does not guarantee a 2xx HTTP response; handle response status before assuming success. JSON parsing can fail independently. The demo then shows three synthetic records."
+    },
+    {
+      "type": "p",
+      "text": "Click Start delayed lookup and immediately Cancel lookup. The delay is intentionally modeled with a timer; an AbortController cancels that wait or the subsequent fetch. A monotonically increasing intent sequence prevents stale callbacks from overwriting a newer result, even if earlier work completes. Cancellation is not a guarantee that a server-side operation has been undone."
+    },
+    {
+      "type": "p",
+      "text": "Click Model failure to exercise error UI without contacting an actual failing external endpoint. The failure is explicitly simulated, not measured network behavior."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe-devtools-network.webp",
+      "alt": "Actual Chrome DevTools Network panel showing courses.json with status 200",
+      "width": 1440,
+      "height": 320,
+      "badge": "Genuine Chrome DevTools Capture (Local Lab, Synthetic Data)",
+      "caption": "Actual DevTools Network requests — Genuine Chrome DevTools frontend from matching Chromium revision; synthetic loopback exercise; cropped to useful panel, lossless WebP. No fabricated UI."
+    },
+    {
+      "type": "p",
+      "text": "The captured local request is a real 200 Fetch response. Other rows may be cached or 304 on reload; these timings are not a staging benchmark."
+    },
+    {
+      "type": "h3",
+      "text": "Practice and answers"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Open Network, filter by \"courses.json\", click Fetch and observe status, initiator and response. Do not use production endpoints.",
+        "Why must loading, error, empty and success states be distinct? Each implies a different action and prevents displaying a misleading empty list during a pending request.",
+        "Why is CORS unrelated to whether a fetch result should be trusted? CORS is a browser cross-origin policy; the application still validates response structure and server authorization.",
+        "For search-as-you-type, abort replaced requests and also ignore old result identities. Do not use unbounded retries."
+      ]
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    },
+    {
+      "href": "/frontend-content/qa/cdp-evidence.json",
+      "label": "qa/cdp-evidence.json"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "MDN JavaScript execution model",
+      "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+    },
+    {
+      "label": "MDN microtask guide",
+      "href": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide"
+    }
+  ]
+};
 
 const ASYNC_APIS_PILLARS = [
   {
@@ -269,7 +393,10 @@ export default function FrontendBrowserAsync() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendBrowserAsyncSections />
+          <>
+            <FrontendBrowserAsyncSections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_06_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

@@ -15,6 +15,108 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendSemanticHtmlSections from "./FrontendSemanticHtmlSections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_02_DATA = {
+  "module": 2,
+  "kicker": "Phase 5 Supplement · Module 02",
+  "title": "Build a semantic, accessible form with live HTML",
+  "liveDemo": {
+    "href": "/frontend-content/demos/02-html.html",
+    "label": "Live Playground: 02-html.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Semantic elements carry meaning to browsers, accessibility tools and maintainers. Use a real heading for a section, a button for an action, a link for navigation, and a label associated with each input. A div with a click handler does not inherit button keyboard support, name calculation and default behavior. Prefer native controls before adding custom ARIA behavior."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe02-html.svg",
+      "alt": "Semantic document landmarks and form validation",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Semantic structure and validation — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Run the form playground"
+    },
+    {
+      "type": "p",
+      "text": "[Open HTML and forms playground](/frontend-content/demos/02-html.html). Try submitting without entering the required name. The browser blocks submission and reports native validity. Click **Fill synthetic example**, then submit. The app prevents network submission and displays the real FormData produced by the form. Change the email to an invalid value and submit again. The submission handler must not run for invalid native constraints."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe02-lab.webp",
+      "alt": "Actual browser screenshot — Semantic HTML form and live text preview",
+      "width": 1100,
+      "height": 1270,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "Semantic HTML form and live text preview — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "code",
+      "lang": "html",
+      "text": "<label for=\"email\">Email (required)</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>"
+    },
+    {
+      "type": "p",
+      "text": "The label provides an accessible name and clicking it focuses the control. The name attribute determines the FormData key, while id associates the label. They serve different purposes. A client-side valid value is not necessarily acceptable to a backend: authorization, uniqueness and business validation still belong to the server."
+    },
+    {
+      "type": "h3",
+      "text": "Live DOM construction"
+    },
+    {
+      "type": "p",
+      "text": "Change the section title to a string containing angle brackets, such as the literal text `<em>Practice</em>`. The script uses textContent, not innerHTML; the actual DOM contains text instead of treating the input as markup. Inspect the heading with browser Elements and compare the encoded outerHTML representation. Do not use unrestricted HTML or script evaluation for learner inputs. The fixed controls change real DOM values and are intentionally safe."
+    },
+    {
+      "type": "h3",
+      "text": "Practice"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Add a select element for a difficulty preference, then inspect FormData. A disabled control is normally not submitted; a named, enabled select submits its selected value.",
+        "Use only Tab, Shift+Tab and Enter to navigate and submit. Focus must be visible. Native constraint validation does not replace a useful explanation of errors.",
+        "Add a semantic table for courses with column headers using th and appropriate scope. Do not use tables for page layout."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Semantic markup creates browser-understandable structure. Accessible behavior also depends on focus, contrast, labels, error handling and meaningful interaction. Automated checks do not prove complete accessibility."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "MDN HTML forms",
+      "href": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms"
+    },
+    {
+      "label": "HTML constraint validation",
+      "href": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation"
+    }
+  ]
+};
 
 const SEMANTIC_LANDMARKS = [
   {
@@ -303,7 +405,10 @@ export default function FrontendSemanticHtml() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendSemanticHtmlSections />
+          <>
+            <FrontendSemanticHtmlSections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_02_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
@@ -544,7 +649,7 @@ export default function FrontendSemanticHtml() {
         {/* Bottom Nav */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
-            onClick={() => navigate("/courses/frontend-engineering")}
+            onClick={() => navigate("/learning/frontend-engineering/web-architecture-foundations")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />

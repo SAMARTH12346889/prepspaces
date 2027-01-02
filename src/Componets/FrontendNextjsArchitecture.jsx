@@ -15,6 +15,112 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendNextjsArchitectureSections from "./FrontendNextjsArchitectureSections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_11_DATA = {
+  "module": 11,
+  "kicker": "Phase 5 Supplement · Module 11",
+  "title": "Separate prerendering, hydration and server/client boundaries",
+  "liveDemo": {
+    "href": "/frontend-content/demos/11-hydration.html",
+    "label": "Live Playground: 11-hydration.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Server rendering creates HTML before a browser renders the page. Static generation produces HTML at build time; on-request SSR generates it during a request. Revalidation can refresh cached generated output according to framework configuration. These techniques are distinct from hydration, where a client React tree attaches behavior to existing HTML that must match the initial rendered output."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe11-hydration.svg",
+      "alt": "Initial HTML, client bundle and hydration",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Initial HTML and hydration are different phases — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Actual prerender and hydration lab"
+    },
+    {
+      "type": "p",
+      "text": "[Open prerender and hydration playground](/frontend-content/demos/11-hydration.html). The build script uses React renderToString to generate the initial counter markup. View page source: before the JS runs, the markup contains the heading, count zero, button and \"Prerendered HTML — waiting for JavaScript.\" In the normal browser load, hydrateRoot attaches React to that markup and an effect changes the status to Hydrated. Click the button and confirm count increases."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe11-lab.webp",
+      "alt": "Actual browser screenshot — Actual hydrated React counter",
+      "width": 1100,
+      "height": 800,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "Actual hydrated React counter — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe11-before-hydration.webp",
+      "alt": "Prerendered markup with JavaScript disabled",
+      "width": 1100,
+      "height": 800,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "Prerendered markup with JavaScript disabled — Real local Chromium screenshot captured during automated verification, lossless WebP."
+    },
+    {
+      "type": "p",
+      "text": "Disable JavaScript in a separate local test context or inspect source without executing scripts. The counter text and button remain visible as initial HTML but the handler cannot update state. Re-enable JavaScript and reload. The lab is build-time React prerendering/hydration, **not** a running Next.js server or a demonstration of ISR."
+    },
+    {
+      "type": "p",
+      "text": "Hydration mismatches can happen if the first browser render depends on a random value, current time, viewport or browser storage that differed during prerender. Use deterministic initial output and defer client-only observation appropriately."
+    },
+    {
+      "type": "h3",
+      "text": "Apply the distinction to Next.js App Router"
+    },
+    {
+      "type": "p",
+      "text": "A page/layout in the App Router is generally a Server Component by default. Use a small Client Component boundary for interactive state, event handlers or browser APIs. A server component may fetch data in server context, but do not serialize private credentials into client props. A Client Component can still participate in initial server prerendering; \"client component\" is not synonymous with \"only ever rendered in the browser.\""
+    },
+    {
+      "type": "p",
+      "text": "For example, keep the page data retrieval server-side and pass serializable course display data to a separate interactive Filter component with the 'use client' directive. Routing, cache and revalidation behavior depend on the framework version and configuration; verify with official versioned docs."
+    },
+    {
+      "type": "p",
+      "text": "**Practice:** Compare the raw response HTML and the live DOM after hydration. Explain why good HTML can improve content discoverability without guaranteeing interactivity or good performance. Which errors belong to server logs, browser logs or both? The answer depends on where the failing code executed."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    },
+    {
+      "href": "/frontend-content/qa/cdp-evidence.json",
+      "label": "qa/cdp-evidence.json"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "React hydrateRoot",
+      "href": "https://react.dev/reference/react-dom/client/hydrateRoot"
+    },
+    {
+      "label": "Next.js Server and Client Components",
+      "href": "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+    }
+  ]
+};
 
 const NEXTJS_PILLARS = [
   {
@@ -324,7 +430,10 @@ export default function FrontendNextjsArchitecture() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendNextjsArchitectureSections />
+          <>
+            <FrontendNextjsArchitectureSections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_11_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

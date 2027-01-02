@@ -15,6 +15,111 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendTestingQualitySections from "./FrontendTestingQualitySections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_12_DATA = {
+  "module": 12,
+  "kicker": "Phase 5 Supplement · Module 12",
+  "title": "Test frontend behavior through real user-visible outcomes",
+  "liveDemo": {
+    "href": "/frontend-content/demos/12-testing.html",
+    "label": "Live Playground: 12-testing.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Frontend quality engineering covers pure logic, components, integrated features, browser navigation, visual regression and accessibility. An implementation-specific assertion may break after harmless refactoring while missing a real user-facing bug. Prefer meaningful outcomes: correct label, correct state, focus restoration, expected visible data and no accidental request."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe12-testing.svg",
+      "alt": "Layered frontend tests and observed failure versus fix",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Prove a test detects the bug — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Run the intentional debugging case"
+    },
+    {
+      "type": "p",
+      "text": "[Open debugging and testing playground](/frontend-content/demos/12-testing.html). The intentional bug calculates remaining = total - completed - 1. Run the test cases: all three disagree with the expected values. Disable the bug and rerun; the calculation becomes total - completed and all three pass. Review the boundary cases, not just a happy-path input."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe12-lab.webp",
+      "alt": "Actual browser screenshot — Browser assertion outcomes",
+      "width": 1100,
+      "height": 936,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "Browser assertion outcomes — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "p",
+      "text": "A passing suite is meaningful only if assertions would have detected incorrect behavior. Do not change expected values to match an incorrect implementation. Use a failure-first regression example, fix the logic and rerun."
+    },
+    {
+      "type": "h3",
+      "text": "Browser automation supplied"
+    },
+    {
+      "type": "p",
+      "text": "The pack includes a Python Playwright test runner that serves the static demos on an ephemeral loopback port with a restrictive Content Security Policy. It visits each module, interacts with real controls, checks resulting state, records desktop and mobile overflow, captures screenshots, and optionally runs axe-core's WCAG-tagged checks. It also checks errors and requests outside the local origin. The TypeScript test suite covers runtime guards and discriminated states; the deliberate invalid file is a separate negative compiler test."
+    },
+    {
+      "type": "p",
+      "text": "Run the documented verification on a local machine with Chromium and Playwright. These are tests of the downloadable demos, not evidence that staging integration already works. A browser test can assert a real accessible label and response but cannot establish every assistive technology outcome."
+    },
+    {
+      "type": "h3",
+      "text": "Debug with DevTools"
+    },
+    {
+      "type": "p",
+      "text": "Set a breakpoint in the test handler and inspect bug, total, completed and actual. Step over the expression and compare with expected. If an interaction is missing, inspect event handling and component state. For a network issue, check request status and response, not merely whether the UI says failed. For a rendering problem inspect computed styles and overflow."
+    },
+    {
+      "type": "p",
+      "text": "The verified CDP debugger evidence records an actual pause in lab.js at the results calculation, and the browser test checks the failure and corrected outputs."
+    },
+    {
+      "type": "p",
+      "text": "**Assignment:** Write a test for total=0, completed=0, and another for an invalid completed count greater than total after defining an explicit error policy. Add a keyboard focus check and one narrow viewport check. Record actual failures and rationale."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    },
+    {
+      "href": "/frontend-content/qa/cdp-evidence.json",
+      "label": "qa/cdp-evidence.json"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "Playwright test assertions",
+      "href": "https://playwright.dev/docs/test-assertions"
+    },
+    {
+      "label": "Testing Library guiding principles",
+      "href": "https://testing-library.com/docs/guiding-principles/"
+    }
+  ]
+};
 
 const TESTING_PILLARS = [
   {
@@ -326,7 +431,10 @@ export default function FrontendTestingQuality() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendTestingQualitySections />
+          <>
+            <FrontendTestingQualitySections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_12_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

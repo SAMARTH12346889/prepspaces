@@ -15,6 +15,112 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendModernJsSections from "./FrontendModernJsSections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_05_DATA = {
+  "module": 5,
+  "kicker": "Phase 5 Supplement · Module 05",
+  "title": "Observe closures, array transformations and event delegation",
+  "liveDemo": {
+    "href": "/frontend-content/demos/05-javascript.html",
+    "label": "Live Playground: 05-javascript.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Each function invocation has its own lexical environment. A closure retains access to bindings from its surrounding environment after the outer function returns. It does not necessarily snapshot a value at creation; it retains the relevant binding. A closure is useful for private local state, but careless references can also keep data alive longer than intended."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe05-js.svg",
+      "alt": "Independent closure environments and delegated events",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Closures keep distinct lexical bindings — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Live counter experiment"
+    },
+    {
+      "type": "p",
+      "text": "[Open JavaScript execution playground](/frontend-content/demos/05-javascript.html). Click Increment A twice, then Increment B once. The result is A=2 and B=1, because the two returned functions were created by separate invocations."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe05-lab.webp",
+      "alt": "Actual browser screenshot — JavaScript closure and delegated list",
+      "width": 1100,
+      "height": 1033,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "JavaScript closure and delegated list — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "code",
+      "lang": "js",
+      "text": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst a = makeCounter();\nconst b = makeCounter();"
+    },
+    {
+      "type": "p",
+      "text": "The state persists between calls to the same returned function; creating another counter creates a separate lexical binding. Reset creates new functions and resets the visible values."
+    },
+    {
+      "type": "h3",
+      "text": "Real array and DOM manipulation"
+    },
+    {
+      "type": "p",
+      "text": "Type \"css\" in the filter field. The program filters the original course array and maps the matching records to DOM buttons. It leaves the source array unchanged. Notice how the single listener on the list handles events from dynamically generated child buttons. It uses closest with a scoped selector to identify the relevant element. This is event delegation: useful when children are replaced or added dynamically."
+    },
+    {
+      "type": "p",
+      "text": "The event target is the element from which the event originates, while currentTarget is the element whose listener is executing. Not every event bubbles. Propagation prevention and default-action prevention are different: stopPropagation affects event travel, while preventDefault requests cancellation of a cancelable default action."
+    },
+    {
+      "type": "h3",
+      "text": "Debugging task"
+    },
+    {
+      "type": "p",
+      "text": "Open Sources in DevTools, locate lab.js and set a breakpoint at render or the delegated click handler. Type a search phrase, step through the filter expression, inspect term and matching list, then resume. Do not paste untrusted code into a DevTools console. Use the scope display and call stack to understand actual state."
+    },
+    {
+      "type": "p",
+      "text": "**Interview exercise:** A callback uses a variable that changes before the callback executes. Explain why it may see a later value. Closures refer to their captured lexical bindings, and the callback evaluates them when it runs. To preserve a specific value, create a distinct binding or pass it as an argument."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    },
+    {
+      "href": "/frontend-content/qa/cdp-evidence.json",
+      "label": "qa/cdp-evidence.json"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "MDN closures",
+      "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+    },
+    {
+      "label": "MDN event bubbling",
+      "href": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling"
+    }
+  ]
+};
 
 const JS_RUNTIME_PILLARS = [
   {
@@ -297,7 +403,10 @@ export default function FrontendModernJs() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendModernJsSections />
+          <>
+            <FrontendModernJsSections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_05_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

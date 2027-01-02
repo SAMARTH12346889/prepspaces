@@ -1,0 +1,129 @@
+{
+  "dom_css": {
+    "selector": "#box-target",
+    "border_box": {
+      "width": 180,
+      "height": 64,
+      "selectedComputedStyles": {
+        "box-sizing": "border-box",
+        "width": "180px",
+        "padding-left": "16px",
+        "padding-right": "16px",
+        "border-left-width": "4px",
+        "border-right-width": "4px"
+      }
+    },
+    "content_box": {
+      "width": 220,
+      "height": 64,
+      "selectedComputedStyles": {
+        "box-sizing": "content-box",
+        "width": "180px",
+        "padding-left": "16px",
+        "padding-right": "16px",
+        "border-left-width": "4px",
+        "border-right-width": "4px"
+      }
+    }
+  },
+  "network": [
+    {
+      "path": "/demos/06-async.html",
+      "status": 200,
+      "mime_type": "text/html",
+      "resource_type": "Document"
+    },
+    {
+      "path": "/demos/lab.css",
+      "status": 200,
+      "mime_type": "text/css",
+      "resource_type": "Stylesheet"
+    },
+    {
+      "path": "/demos/lab.js",
+      "status": 200,
+      "mime_type": "text/javascript",
+      "resource_type": "Script"
+    },
+    {
+      "path": "/demos/types-runtime.js",
+      "status": 200,
+      "mime_type": "text/javascript",
+      "resource_type": "Script"
+    },
+    {
+      "path": "/demos/courses.json",
+      "status": 200,
+      "mime_type": "application/json",
+      "resource_type": "Fetch"
+    },
+    {
+      "path": "/demos/12-testing.html",
+      "status": 200,
+      "mime_type": "text/html",
+      "resource_type": "Document"
+    },
+    {
+      "path": "/demos/lab.css",
+      "status": 200,
+      "mime_type": "text/css",
+      "resource_type": "Stylesheet"
+    },
+    {
+      "path": "/demos/lab.js",
+      "status": 200,
+      "mime_type": "text/javascript",
+      "resource_type": "Script"
+    },
+    {
+      "path": "/demos/types-runtime.js",
+      "status": 200,
+      "mime_type": "text/javascript",
+      "resource_type": "Script"
+    },
+    {
+      "path": "/demos/11-hydration.html",
+      "status": 200,
+      "mime_type": "text/html",
+      "resource_type": "Document"
+    },
+    {
+      "path": "/demos/lab.css",
+      "status": 200,
+      "mime_type": "text/css",
+      "resource_type": "Stylesheet"
+    },
+    {
+      "path": "/demos/11-hydration.html",
+      "status": 200,
+      "mime_type": "text/html",
+      "resource_type": "Document"
+    },
+    {
+      "path": "/demos/lab.css",
+      "status": 200,
+      "mime_type": "text/css",
+      "resource_type": "Stylesheet"
+    },
+    {
+      "path": "/demos/react-playgrounds.js",
+      "status": 200,
+      "mime_type": "text/javascript",
+      "resource_type": "Script"
+    }
+  ],
+  "debugger": [
+    {
+      "function": "(anonymous handler)",
+      "line_1_based": 59,
+      "reason": "other",
+      "source": "const results=[[5,2,3],[3,3,0],[4,0,4]].map(([t,c,expected])=>({actual:remain(t,c),expected,t,c}));"
+    }
+  ],
+  "hydration_no_js": {
+    "initial_state": "Prerendered HTML \u2014 waiting for JavaScript",
+    "count_after_click_without_js": "0",
+    "result": "PASS",
+    "count_after_enabled_js_click": "1"
+  }
+}

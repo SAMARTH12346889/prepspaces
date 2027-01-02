@@ -15,6 +15,107 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendDataEngineeringSections from "./FrontendDataEngineeringSections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_10_DATA = {
+  "module": 10,
+  "kicker": "Phase 5 Supplement · Module 10",
+  "title": "Make server state explicit and recover from optimistic-update failure",
+  "liveDemo": {
+    "href": "/frontend-content/demos/10-react-query.html",
+    "label": "Live Playground: 10-react-query.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Server state is a local observation of data owned elsewhere. It can become stale, be refreshed or fail to load. Client state (such as a selected tab or an unfinished form) has a different lifetime. Cache identity, freshness, invalidation and mutation recovery matter more than simply showing a spinner."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe10-query.svg",
+      "alt": "Fetch, cache, optimistic mutation and rollback",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Optimistic mutation has two outcomes — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Real TanStack Query playground"
+    },
+    {
+      "type": "p",
+      "text": "[Open frontend data playground](/frontend-content/demos/10-react-query.html). The query retrieves the same-origin courses.json fixture and caches the list under the query key [\"courses\"]. Loading and refreshing are distinct. The example sets staleTime to 30 seconds and disables window-focus refresh and retries for deterministic practice, not as universal production guidance. Click Invalidate and refetch: the query is marked stale, and active observation triggers a refetch."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe10-lab.webp",
+      "alt": "Actual browser screenshot — TanStack Query cache and mutation state",
+      "width": 1100,
+      "height": 913,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "TanStack Query cache and mutation state — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "p",
+      "text": "The first load performs an actual Fetch request. For mutation practice, a fictional server is represented by local JavaScript state; no real backend or external API is contacted. A mutation inserts a pending item optimistically after cancelling existing queries and saving the previous cached list. If the mutation fails, restore that prior list. After completion, invalidate the query so that the locally modeled source of truth is fetched again."
+    },
+    {
+      "type": "h3",
+      "text": "Execute both outcomes"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Enter a title, enable Model mutation failure and click Add optimistically. Observe the pending row, then the error and restoration to three courses.",
+        "Clear the failure checkbox and submit a different title. The local fixture accepts it and invalidation reloads the list containing the new course.",
+        "Reload the page. The fixture resets by design. Optimistic UI is not durable storage."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The demo serializes mutation attempts by disabling the mutation control while pending. For a real multi-mutation application, a rollback strategy must not discard other successful updates. Consider per-entity intent identities, server-generated IDs, conflict handling, concurrency and reconciliation."
+    },
+    {
+      "type": "h3",
+      "text": "Forms and validation"
+    },
+    {
+      "type": "p",
+      "text": "The form uses a controlled field, native required and maxLength constraints, trims whitespace and disables submission when invalid. Client validation aids usability; the actual backend must validate and authorize. Token/session handling and server-owned data must not be replaced by a front-end cache. The project uses TanStack Query directly; the larger course may cover Zod and React Hook Form, but those libraries are not implemented by this particular playground."
+    },
+    {
+      "type": "p",
+      "text": "**Interview check:** Invalidate does not necessarily delete cached data. It marks matching queries stale and may trigger refetch depending on observers/configuration. Distinguish freshness, garbage collection and cache identity."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "TanStack Query invalidation",
+      "href": "https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation"
+    },
+    {
+      "label": "optimistic updates",
+      "href": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates"
+    }
+  ]
+};
 
 const DATA_PILLARS = [
   {
@@ -311,7 +412,10 @@ export default function FrontendDataEngineering() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendDataEngineeringSections />
+          <>
+            <FrontendDataEngineeringSections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_10_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

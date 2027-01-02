@@ -14,6 +14,159 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendProductionCapstoneSections from "./FrontendProductionCapstoneSections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_14_DATA = {
+  "module": 14,
+  "kicker": "Phase 5 Supplement · Module 14",
+  "title": "Build and verify an accessible course planner",
+  "liveDemo": {
+    "href": "/frontend-content/demos/14-capstone.html",
+    "label": "Live Playground: 14-capstone.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "The companion capstone is a small, functional React course planner. It integrates reusable cards, controlled search, stable item identity, derived completion progress, keyboard-operable native inputs and responsive layout. It uses fictional local course records and in-memory state. The original course's full production application remains a broader target; this lab does not implement real authentication, payments, PWA installation, backend sync or a deployment pipeline."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe14-capstone.svg",
+      "alt": "Capstone architecture and acceptance workflow",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Course planner: state, derivation and acceptance — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Interactive project"
+    },
+    {
+      "type": "p",
+      "text": "[Open the live frontend capstone](/frontend-content/demos/14-capstone.html). Search \"CSS\", complete a course using its checkbox, clear the filter and ensure completion remains attached to the correct course. The progress indicator uses completed IDs divided by the total course count, not the currently filtered item count. Search is derived from the course list; completion state is separate. Reset restores the initial fixture."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe14-lab.webp",
+      "alt": "Actual browser screenshot — React course planner",
+      "width": 1100,
+      "height": 800,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "React course planner — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe14-mobile.webp",
+      "alt": "Course planner at 390px",
+      "width": 390,
+      "height": 1174,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "Course planner at 390px — Real local Chromium screenshot captured during automated verification, lossless WebP."
+    },
+    {
+      "type": "p",
+      "text": "Download the learner bundle, then open lab/react-playgrounds:"
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "text": "npm ci\nnpm run build"
+    },
+    {
+      "type": "p",
+      "text": "The project compiles the React playground bundle and the build-time hydrated HTML example. Use the supplied demo directory with a simple local HTTP server from the learner directory:"
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "text": "python -m http.server 8085 --bind 127.0.0.1"
+    },
+    {
+      "type": "p",
+      "text": "Open http://127.0.0.1:8085/demos/index.html. This is local practice, not a deployment. Never use real API keys, cookies or user records."
+    },
+    {
+      "type": "h3",
+      "text": "Production acceptance rubric (100 points)"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Criterion",
+        "Points"
+      ],
+      "rows": [
+        [
+          "Semantic structure, accessible control names and focus",
+          "20"
+        ],
+        [
+          "Responsive layout at 390/768/1100 px and zoom",
+          "20"
+        ],
+        [
+          "Correct state, keys, controlled input and progress",
+          "20"
+        ],
+        [
+          "Data/loading/error and safe output handling",
+          "15"
+        ],
+        [
+          "Automated logic and browser acceptance checks",
+          "15"
+        ],
+        [
+          "Reproducible build, documented evidence and scope",
+          "10"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "A broken keyboard action, inaccessible essential control, incorrect completion, real secret exposure or uncontained request to a production API blocks acceptance regardless of total."
+    },
+    {
+      "type": "h3",
+      "text": "Extend safely"
+    },
+    {
+      "type": "p",
+      "text": "Add an empty-state hint, an accessible error announcement and an optional persisted preference using a deliberately scoped local key. Document storage versioning, recovery and reset. For a real server-backed extension, specify an API contract and authorization boundaries, validate payloads, handle errors and race conditions, and test the exact backend. Do not add a service worker without a scoped cache/update/unregister strategy; it can keep serving stale application assets."
+    },
+    {
+      "type": "p",
+      "text": "**Interview check:** Component reuse is a tradeoff. Extract components around stable responsibilities and repeated behavior, not solely because two sections look vaguely similar. Preserve accessibility and state ownership as you refactor."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "React managing state",
+      "href": "https://react.dev/learn/managing-state"
+    },
+    {
+      "label": "Vite production build",
+      "href": "https://vite.dev/guide/build.html"
+    }
+  ]
+};
 
 const PRODUCTION_PILLARS = [
   {
@@ -301,7 +454,10 @@ export default function FrontendProductionCapstone() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendProductionCapstoneSections />
+          <>
+            <FrontendProductionCapstoneSections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_14_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

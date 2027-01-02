@@ -1,0 +1,8 @@
+PASS valid
+PASS wrong primitive
+PASS null
+PASS missing property
+PASS loading
+PASS success
+PASS error
+7/7 PASS

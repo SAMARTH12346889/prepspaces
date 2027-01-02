@@ -15,6 +15,130 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendTypeScriptSections from "./FrontendTypeScriptSections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_07_DATA = {
+  "module": 7,
+  "kicker": "Phase 5 Supplement · Module 07",
+  "title": "Separate compile-time TypeScript from runtime facts",
+  "liveDemo": {
+    "href": "/frontend-content/demos/07-typescript.html",
+    "label": "Live Playground: 07-typescript.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "TypeScript adds checks over JavaScript source; those types are not generally present at runtime. A network response arrives as unknown data even if a developer asserts a particular type. Casting it with as Course changes a type-checker's view but does not validate the response."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe07-types.svg",
+      "alt": "Compile-time type checking versus runtime guard",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Type checking is not runtime validation — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Execute a type guard"
+    },
+    {
+      "type": "p",
+      "text": "[Open TypeScript runtime playground](/frontend-content/demos/07-typescript.html). The lab calls JavaScript compiled from a real TypeScript function:"
+    },
+    {
+      "type": "code",
+      "lang": "ts",
+      "text": "interface Course { id: string; title: string }\nfunction isCourse(value: unknown): value is Course {\n  return typeof value === \"object\" && value !== null\n    && \"id\" in value && typeof value.id === \"string\"\n    && \"title\" in value && typeof value.title === \"string\";\n}"
+    },
+    {
+      "type": "p",
+      "text": "Validate the valid fixture; then try an invalid numeric id or malformed JSON. The guard acts only after successful parsing. Real applications may need additional limits, allowed values, schemas and nested-field checks. This small guard verifies only the stated shape."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe07-lab.webp",
+      "alt": "Actual browser screenshot — Runtime validation and compiler diagnostic",
+      "width": 1100,
+      "height": 981,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "Runtime validation and compiler diagnostic — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "h3",
+      "text": "Compile the source"
+    },
+    {
+      "type": "p",
+      "text": "Download the learner ZIP and enter lab/typescript. Install the pinned compiler with npm ci:"
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "text": "npm ci\nnpm run check\nnpm run test\nnpm run check-invalid"
+    },
+    {
+      "type": "p",
+      "text": "The last script expects the intentionally invalid fixture to fail with a compiler error, while the wrapper itself passes only when that expected error is detected. It is a negative test, not a broken project. The valid compiler target is ES2022; tests exercise seven runtime and discriminated-union cases."
+    },
+    {
+      "type": "p",
+      "text": "A discriminated union represents states explicitly:"
+    },
+    {
+      "type": "code",
+      "lang": "ts",
+      "text": "type LoadState =\n  | { kind: \"loading\" }\n  | { kind: \"success\"; courses: Course[] }\n  | { kind: \"error\"; message: string };"
+    },
+    {
+      "type": "p",
+      "text": "After checking kind, TypeScript knows which property is available. This avoids a state containing a success flag plus an unrelated missing array or conflicting error flag."
+    },
+    {
+      "type": "h3",
+      "text": "Interview exercise"
+    },
+    {
+      "type": "p",
+      "text": "Why is unknown safer than any at a trust boundary? An unknown value cannot be freely accessed as if it had a known shape. A guard or schema narrows it. any disables many useful checks and can silently propagate incorrect assumptions."
+    },
+    {
+      "type": "p",
+      "text": "**Assignment:** Extend the guard with a maximum nonempty title length, add a positive test and negative test, then compile. Do not present an invalid type assertion as a runtime safety check."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    },
+    {
+      "href": "/frontend-content/qa/typescript-tests.txt",
+      "label": "qa/typescript-tests.txt"
+    },
+    {
+      "href": "/frontend-content/qa/typescript-error.txt",
+      "label": "qa/typescript-error.txt"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "TypeScript narrowing",
+      "href": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    }
+  ]
+};
 
 const TS_PILLARS = [
   {
@@ -296,7 +420,10 @@ export default function FrontendTypeScript() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendTypeScriptSections />
+          <>
+            <FrontendTypeScriptSections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_07_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

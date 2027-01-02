@@ -15,6 +15,120 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendCssEngineeringSections from "./FrontendCssEngineeringSections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_03_DATA = {
+  "module": 3,
+  "kicker": "Phase 5 Supplement · Module 03",
+  "title": "Measure layout, not just memorise CSS properties",
+  "liveDemo": {
+    "href": "/frontend-content/demos/03-css.html",
+    "label": "Live Playground: 03-css.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "The cascade resolves which declarations apply by origin, importance, layers, specificity and order, with additional details such as scoping where relevant. A selector with high specificity is not automatically the winner across all origins or layers. Inheritance transfers certain computed values to descendants, not every property. Layout operates on the resulting boxes and available space."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe03-css.svg",
+      "alt": "CSS box model and measured content-box versus border-box",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "A declared width is not always outer width — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Live Grid and Flexbox"
+    },
+    {
+      "type": "p",
+      "text": "[Open CSS layout playground](/frontend-content/demos/03-css.html). Switch Grid and Flexbox. Change the gap slider: it modifies actual CSS and the lab reports computed display, computed gap and measured card widths. Grid is useful when tracks in two dimensions need explicit relationships; Flexbox is useful for distributing items along a main axis, with wrapping if configured. Neither is inherently \"more responsive.\""
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe03-lab.webp",
+      "alt": "Actual browser screenshot — CSS computed layout and box model",
+      "width": 1100,
+      "height": 964,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "CSS computed layout and box model — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "p",
+      "text": "The Grid example uses three tracks:"
+    },
+    {
+      "type": "code",
+      "lang": "css",
+      "text": "grid-template-columns: repeat(3, minmax(0, 1fr));\ngap: 12px;"
+    },
+    {
+      "type": "p",
+      "text": "minmax(0, 1fr) permits tracks to shrink past the intrinsic min-content size; the children also need wrapping and min-width constraints where appropriate."
+    },
+    {
+      "type": "p",
+      "text": "The Flexbox example uses flex: 1 1 145px with wrapping. At narrow widths, cards reflow rather than requiring three cramped tracks. Inspect the layout and computed values in Elements. DevTools Grid and Flexbox overlays help visualize geometry but do not change the CSS source."
+    },
+    {
+      "type": "h3",
+      "text": "Worked box model"
+    },
+    {
+      "type": "p",
+      "text": "The lab declares a 180 px wide box, horizontal padding 16 px each side and border 4 px each side. With content-box the border-box width is 180 + 32 + 8 = 220 px. With border-box the outer width remains 180 px; content width becomes 140 px. Real dimensions can be constrained by max-width or available space, so inspect measured values."
+    },
+    {
+      "type": "p",
+      "text": "The actual CDP computed style and box model capture (qa/cdp-evidence.json) confirms 180 px for border-box and 220 px for content-box."
+    },
+    {
+      "type": "h3",
+      "text": "Debug this layout"
+    },
+    {
+      "type": "p",
+      "text": "A flex child containing a long word forces a horizontal scrollbar. Investigate the parent and child computed min-width. Try min-width: 0 on the flex item and overflow-wrap: anywhere on textual content, rather than hiding document overflow. For stacking problems inspect ancestor stacking contexts: a child with z-index: 9999 cannot necessarily escape its parent's stacking context."
+    },
+    {
+      "type": "p",
+      "text": "**Exercise:** Use Grid for an overall two-dimensional card layout and Flexbox for the filter buttons. Check the result at 390 px, 768 px and a wide desktop view. There should be no document overflow; a deliberately scrollable code block can have its own localized overflow."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    },
+    {
+      "href": "/frontend-content/qa/cdp-evidence.json",
+      "label": "qa/cdp-evidence.json"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "MDN CSS box model",
+      "href": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"
+    },
+    {
+      "label": "MDN Grid",
+      "href": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout"
+    }
+  ]
+};
 
 const LAYOUT_SYSTEMS = [
   {
@@ -289,7 +403,10 @@ export default function FrontendCssEngineering() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendCssEngineeringSections />
+          <>
+            <FrontendCssEngineeringSections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_03_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

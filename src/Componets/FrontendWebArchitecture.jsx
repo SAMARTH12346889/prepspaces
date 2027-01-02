@@ -15,6 +15,116 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendWebArchitectureSections from "./FrontendWebArchitectureSections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_01_DATA = {
+  "module": 1,
+  "kicker": "Phase 5 Supplement · Module 01",
+  "title": "Follow a document from HTTP response to pixels",
+  "liveDemo": {
+    "href": "/frontend-content/demos/01-rendering.html",
+    "label": "Live Playground: 01-rendering.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A web application is not just HTML sent to a browser. A navigation receives an HTTP response, parses the document, discovers resources and builds internal structures. The DOM represents elements and their relationships; the CSSOM represents parsed style rules. Style calculation resolves the relevant rules, layout determines geometry, paint produces drawing instructions, and compositing combines painted layers when applicable. This is a useful conceptual model, not a mandatory fixed sequence for every browser operation. Browsers may overlap work, skip stages and optimize layers."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe01-rendering.svg",
+      "alt": "Browser rendering pipeline and layout versus transform",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "From HTTP bytes to visible pixels — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Open the live rendering lab"
+    },
+    {
+      "type": "p",
+      "text": "[Open browser rendering playground](/frontend-content/demos/01-rendering.html). Click **Change width** and inspect offsetWidth and the measured bounding rectangle. The target starts with a declared width of 220 CSS pixels and changes to 320 where space permits. Then **Toggle transform** moves it by 20 pixels. Observe that its offsetWidth stays the same, although the visual left position changes. A transform can often be handled without relaying out surrounding elements; it is not a guarantee of a compositor-only operation. Use a performance trace instead of assuming."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe01-lab.webp",
+      "alt": "Actual browser screenshot — Browser rendering and measured geometry",
+      "width": 1100,
+      "height": 1449,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "Browser rendering and measured geometry — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "p",
+      "text": "Click **Read this page's resource timing**. The browser's Performance API produces actual resource entries and available durations/transfer sizes. A cached resource may have no transferred bytes; a small duration does not guarantee similarly fast performance on other devices or networks."
+    },
+    {
+      "type": "h3",
+      "text": "Inspect in browser DevTools"
+    },
+    {
+      "type": "p",
+      "text": "Open developer tools (usually F12 or Ctrl+Shift+I on desktop). Select Elements, inspect the colored target, and view Computed styles and its box-model dimensions. On Network, reload the demo and examine the HTML, CSS and JS request types and response headers. Toggle Disable cache while tools are open only for a deliberate cold-cache experiment. In Performance, record a width change and a transform change, then compare the reported work. Avoid equating one synthetic recording with production performance."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe-devtools-elements.webp",
+      "alt": "Actual Chrome DevTools Elements and Styles inspection of the local lab",
+      "width": 1440,
+      "height": 710,
+      "badge": "Genuine Chrome DevTools Capture (Local Lab, Synthetic Data)",
+      "caption": "Actual DevTools Elements and Styles — Genuine Chrome DevTools frontend from matching Chromium revision; synthetic loopback exercise; cropped to useful panel, lossless WebP. No fabricated UI."
+    },
+    {
+      "type": "p",
+      "text": "The screenshot shows the actual body node, applied CSS rules and a computed box-model display in Chrome DevTools on the local asynchronous playground."
+    },
+    {
+      "type": "h3",
+      "text": "Practice and answers"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "What happens when you remove the stylesheet? The DOM still exists but the browser resolves different style values; the visible layout and paint can change.",
+        "Why is offsetWidth different from getBoundingClientRect().width? offsetWidth describes rounded layout dimensions including border/padding under typical conditions; the bounding rectangle is expressed in viewport coordinates and includes transforms.",
+        "Explain why CSS media queries use CSS pixels rather than physical screen pixels. The browser exposes a logical layout coordinate system; device pixel ratio maps it to physical display pixels."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Interview check:** A server returning 200 does not prove the application rendered correctly. Hydration errors, missing dependencies, incorrectly rejected resources and code errors can still prevent a useful screen."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    },
+    {
+      "href": "/frontend-content/qa/cdp-evidence.json",
+      "label": "qa/cdp-evidence.json"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "MDN critical rendering path",
+      "href": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path"
+    }
+  ]
+};
 
 const RENDER_PIPELINE_STAGES = [
   {
@@ -284,7 +394,10 @@ export default function FrontendWebArchitecture() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendWebArchitectureSections />
+          <>
+            <FrontendWebArchitectureSections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_01_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

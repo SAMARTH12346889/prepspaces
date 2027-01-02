@@ -1,0 +1,18 @@
+{
+  "node": "24.24.0",
+  "npm": "11.21.3",
+  "react_npm_ci": "PASS",
+  "react_npm_run_build": "PASS",
+  "react_bundle_byte_identical": true,
+  "prerendered_html_byte_identical": true,
+  "typescript_npm_ci": "PASS",
+  "typescript_npm_run_check": "PASS",
+  "typescript_npm_run_test": "7/7 PASS",
+  "typescript_npm_run_check_invalid": "PASS (TS2322 intentional rejection)",
+  "typescript_compiled_js_byte_identical": true,
+  "react_bundle_bytes": 238294,
+  "react_bundle_gzip_bytes": 72915,
+  "visual_asset_bytes": 515232,
+  "image_count": 33,
+  "sha256_bundle": "f0c95766e8bdb4ac99f53740dd62ba0eb6aaa4520b7a958f3c08b64a71be8202"
+}

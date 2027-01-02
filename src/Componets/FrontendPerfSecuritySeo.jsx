@@ -15,6 +15,103 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import FrontendPerfSecuritySeoSections from "./FrontendPerfSecuritySeoSections";
+import { FrontendPhase5Supplement } from "./FrontendPhase5Widgets";
+
+const PHASE5_FE_MOD_13_DATA = {
+  "module": 13,
+  "kicker": "Phase 5 Supplement · Module 13",
+  "title": "Diagnose layout movement, secure text rendering and measure honestly",
+  "liveDemo": {
+    "href": "/frontend-content/demos/13-performance.html",
+    "label": "Live Playground: 13-performance.html"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A good frontend experience depends on resource loading, scripting, layout, painting, user interaction and stable visual presentation. Core Web Vitals address different observed dimensions: Largest Contentful Paint (loading), Interaction to Next Paint (responsiveness) and Cumulative Layout Shift (unexpected visual shifts). A local demonstration cannot establish a site's field percentile or performance under real traffic."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe13-performance.svg",
+      "alt": "Reserve geometry before content; safe text boundary",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Reserve geometry and render data safely — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Measured geometry exercise"
+    },
+    {
+      "type": "p",
+      "text": "[Open performance and safe DOM playground](/frontend-content/demos/13-performance.html). Leave Reserve 100px unchecked, click Measure movement, and observe the target's vertical position before and after a 100 px area is introduced above it. Enable reservation and repeat: the area exists before the measurement so the target's displacement is zero. These are real geometry measurements in CSS pixels, not CLS scores. CLS uses a defined metric with impact and distance fractions and session-window rules; an intentional interaction may be excluded. Reserve stable space for media and asynchronous components where possible."
+    },
+    {
+      "type": "figure",
+      "src": "/frontend-content/assets/fe13-lab.webp",
+      "alt": "Actual browser screenshot — Measured displacement and safe text",
+      "width": 1100,
+      "height": 1192,
+      "badge": "Actual Local Chromium Capture (Lossless WebP, Synthetic Lab)",
+      "caption": "Measured displacement and safe text — Real local Chromium (Playwright) screenshot; lossless WebP conversion; synthetic lab data; not staging UI."
+    },
+    {
+      "type": "p",
+      "text": "In Network, inspect transfer size and cache behavior. In Performance, record real main-thread activity, then look for relevant scripting, style/layout or paint work. Use repeated comparable measurements and label the environment. Lazy-loading a noncritical asset can reduce startup work, while deferring a meaningful above-the-fold element may delay the user's experience."
+    },
+    {
+      "type": "h3",
+      "text": "Safe rendering"
+    },
+    {
+      "type": "p",
+      "text": "The demo accepts the harmless string `<b>Hello</b>` as text. Click Render with textContent: the characters are displayed literally, and the resulting element has no nested b element. Treat user data as data. Do not insert arbitrary strings into HTML, script or URL contexts. Context-appropriate encoding, safe DOM APIs, vetted sanitization for genuinely needed rich text, and CSP form complementary defenses. CSP is not a substitute for correct output encoding, and CORS is not authentication."
+    },
+    {
+      "type": "h3",
+      "text": "SEO and security practice"
+    },
+    {
+      "type": "p",
+      "text": "Check title, meaningful headings, semantic links and the raw HTML response. A crawler may observe different content depending on HTML and JS execution; prerendering can help content accessibility but does not guarantee search ranking. Robots rules, canonicalization, links and quality matter. Avoid exposing private data in static pages or metadata, and never embed server credentials into a frontend bundle."
+    },
+    {
+      "type": "p",
+      "text": "**Interview exercise:** A bundle became smaller but INP worsened. Explain why reducing bytes alone does not guarantee responsive interactions. Expensive event handling, main-thread scheduling and rendering work may delay the next paint. Measure the relevant interaction."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/frontend-content/fixtures/frontend-learner-lab.zip",
+      "label": "frontend-learner-lab.zip"
+    },
+    {
+      "href": "/frontend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/frontend-content/qa/browser-results.json",
+      "label": "qa/browser-results.json"
+    },
+    {
+      "href": "/frontend-content/qa/cdp-evidence.json",
+      "label": "qa/cdp-evidence.json"
+    }
+  ],
+  "downloadNote": "Interactive playground opens as a standalone same-origin page in a new tab (synthetic local data only, no external scripts or API calls). Extract frontend-learner-lab.zip locally to rebuild lab/react-playgrounds (React 19.2.0 + TanStack Query 5.90.12) and run lab/typescript (TypeScript 5.9.3) checks.",
+  "qa": [],
+  "references": [
+    {
+      "label": "web.dev Web Vitals",
+      "href": "https://web.dev/articles/vitals"
+    },
+    {
+      "label": "MDN textContent",
+      "href": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent"
+    }
+  ]
+};
 
 const PERF_SEC_SEO_PILLARS = [
   {
@@ -317,7 +414,10 @@ export default function FrontendPerfSecuritySeo() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <FrontendPerfSecuritySeoSections />
+          <>
+            <FrontendPerfSecuritySeoSections />
+            <FrontendPhase5Supplement data={PHASE5_FE_MOD_13_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
