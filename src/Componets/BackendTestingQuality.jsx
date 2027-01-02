@@ -14,6 +14,127 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import BackendTestingQualitySections from "./BackendTestingQualitySections";
+import { BackendPhase4Supplement } from "./BackendPhase4Widgets";
+
+const PHASE4_BE_MOD_08_DATA = {
+  "module": 8,
+  "kicker": "Phase 4 Supplement · Module 08",
+  "title": "Test observable behavior, not only successful response codes",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A unit test verifies isolated behavior; a web integration test exercises request mapping, validation and filter chains; a database integration test verifies actual transaction behavior and constraints; an end-to-end test sends HTTP through a running process. Mocking the repository cannot prove SQL rollback. Running one happy path cannot establish multi-user correctness."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be08-tests.svg",
+      "alt": "Test layers and required assertions",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Test different failure boundaries — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Execute the supplied suites"
+    },
+    {
+      "type": "p",
+      "text": "Run `mvn test` independently in the two projects. Project A's four MockMvc tests assert a seed response, 404, 201 with Location, and validation failure. Project B's fifteen tests cover public/authorized access, invalid credentials context, role restriction, missing CSRF, invalid key, replay conflict, owner isolation, capacity, rollback, competing last-seat requests, outbox deduplication, cache invalidation, rejected unknown field and health. The suites use the real Spring container and H2 database where applicable; they are not PostgreSQL Testcontainers tests."
+    },
+    {
+      "type": "p",
+      "text": "For the real HTTP check, start both fresh servers in separate terminals, then run `python spring_smoke.py` from the lab directory. The runner uses a cookie jar, Basic fixture credentials and CSRF tokens, and checks status, replay, cache invalidation and notification count. Run against only the declared loopback ports. It prints redacted request records without Authorization or CSRF token values. Restart the second process before re-running because enrollment and idempotency state are retained during that process lifetime."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be-spring-tests.svg",
+      "alt": "Actual test result summary",
+      "width": 1200,
+      "height": 600,
+      "badge": "Observed Local Evidence Rendering (Not a GUI Screenshot)",
+      "caption": "Executed tests and HTTP acceptance — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "p",
+      "text": "Both Postman collections were additionally run through Newman: all 29 assertions passed across 21 requests."
+    },
+    {
+      "type": "h3",
+      "text": "Read the failing-transaction test"
+    },
+    {
+      "type": "p",
+      "text": "The test pre-creates a conflicting outbox event, attempts an enrollment, and expects a data-integrity exception. It then asserts the seat count is unchanged and no enrollment/idempotency row persisted. This deliberately induces failure after an earlier write. A test that only checks the error would miss a partially committed transaction."
+    },
+    {
+      "type": "p",
+      "text": "The concurrent last-seat test invokes service operations for two students on separate worker threads, waits for both results, and expects exactly one successful reservation. It demonstrates this fixture, not general proof of every isolation or scheduling combination."
+    },
+    {
+      "type": "h3",
+      "text": "Assignment"
+    },
+    {
+      "type": "p",
+      "text": "Add tests for:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "A duplicate enrollment with a new key must return 409 and leave seat count unchanged.",
+        "A successful admin rename preserves the course ID.",
+        "A course not present produces no outbox event."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "For each test write Arrange / Act / Assert and describe which layer it verifies. An assertion that only checks 2xx is inadequate."
+    },
+    {
+      "type": "p",
+      "text": "For production PostgreSQL, run migrations and actual engine integration tests, potentially with Testcontainers when a local Docker runtime is available. Never run performance or failure injection against production without approval. No paid CI or cloud runner is needed to execute these local tests."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/backend-content/fixtures/backend-learner-lab.zip",
+      "label": "backend-learner-lab.zip"
+    },
+    {
+      "href": "/backend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/backend-content/lab/spring_smoke.py",
+      "label": "lab/spring_smoke.py"
+    },
+    {
+      "href": "/backend-content/qa/sql-tests.txt",
+      "label": "qa/sql-tests.txt"
+    },
+    {
+      "href": "/backend-content/qa/spring-http-results.jsonl",
+      "label": "qa/spring-http-results.jsonl"
+    },
+    {
+      "href": "/backend-content/qa/spring-test-results.json",
+      "label": "qa/spring-test-results.json"
+    },
+    {
+      "href": "/backend-content/qa/postman-newman-results.json",
+      "label": "qa/postman-newman-results.json"
+    }
+  ],
+  "downloadNote": "Extract backend-learner-lab.zip locally to run the Spring Boot 3.5.16 / Java 21 projects, Postman v2.1 collections, and independent SQLite/Python scripts on loopback (127.0.0.1) only — never point lab scripts at PrepSpaces staging or production. These companion fixtures use H2 in-memory JDBC, fixed local demo accounts with Basic auth + CSRF, local title cache, and a local outbox table (not JWT, PostgreSQL, Redis, Kafka/RabbitMQ, or external email).",
+  "qa": [],
+  "references": [
+    {
+      "label": "Spring Boot testing",
+      "href": "https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html"
+    }
+  ]
+};
 
 const TEST_SLICES = [
   {
@@ -271,7 +392,10 @@ class CourseRepositoryTest {
         </div>
 
         {activeTab === "curriculum" ? (
-          <BackendTestingQualitySections />
+          <>
+            <BackendTestingQualitySections />
+            <BackendPhase4Supplement data={PHASE4_BE_MOD_08_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

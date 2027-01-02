@@ -1,0 +1,278 @@
+[
+  {
+    "collection": "01-foundations.postman_collection.json",
+    "exit_code": 0,
+    "requests": {
+      "total": 4,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 5,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": [
+      {
+        "name": "Read course",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Create",
+        "status": 201,
+        "assertions": [
+          {
+            "name": "Status 201",
+            "passed": true
+          },
+          {
+            "name": "Location",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Invalid body",
+        "status": 400,
+        "assertions": [
+          {
+            "name": "Status 400",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Missing course",
+        "status": 404,
+        "assertions": [
+          {
+            "name": "Status 404",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "failure_count": 0
+  },
+  {
+    "collection": "02-learning-api.postman_collection.json",
+    "exit_code": 0,
+    "requests": {
+      "total": 17,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 24,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": [
+      {
+        "name": "Public read",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "No credentials",
+        "status": 401,
+        "assertions": [
+          {
+            "name": "Status 401",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Alice identity",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Get CSRF token (Alice)",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          },
+          {
+            "name": "Valid CSRF response",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Enroll",
+        "status": 201,
+        "assertions": [
+          {
+            "name": "Status 201",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Replay",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          },
+          {
+            "name": "Replay",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Conflicting key",
+        "status": 409,
+        "assertions": [
+          {
+            "name": "Status 409",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Student cannot rename",
+        "status": 403,
+        "assertions": [
+          {
+            "name": "Status 403",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Bob sees own enrollments",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          },
+          {
+            "name": "No Alice rows",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Get CSRF token (Admin)",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          },
+          {
+            "name": "Valid CSRF response",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Cache lookup",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Rename",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Verify cached title",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          },
+          {
+            "name": "Cache invalidated",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Drain outbox",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          },
+          {
+            "name": "One receipt",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Drain again",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          },
+          {
+            "name": "No duplicates",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Alice notifications",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "Health",
+        "status": 200,
+        "assertions": [
+          {
+            "name": "Status 200",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "failure_count": 0
+  }
+]

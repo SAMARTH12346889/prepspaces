@@ -15,6 +15,112 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import BackendValidationReliabilitySections from "./BackendValidationReliabilitySections";
+import { BackendPhase4Supplement } from "./BackendPhase4Widgets";
+
+const PHASE4_BE_MOD_06_DATA = {
+  "module": 6,
+  "kicker": "Phase 4 Supplement · Module 06",
+  "title": "Validate intent and make retries safe",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "There are two independent validation layers. Shape validation checks required fields, types and limits; business validation determines whether the request is currently allowed. In the Spring project a blank or oversized title is rejected, unknown JSON properties are rejected, and a missing course yields 404. An available course may still reject enrollment because all seats are reserved. Do not leak stack traces or raw SQL errors to a client; log redacted diagnostic information and respond with a stable error representation appropriate to the API."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be06-retry.svg",
+      "alt": "Idempotency outcomes after a lost response",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "One intent, repeated delivery — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Compare three requests on a fresh Learning API"
+    },
+    {
+      "type": "p",
+      "text": "After obtaining Alice's CSRF token, send POST /api/courses/2/enroll with Idempotency-Key: practice-1. The first request should return 201 and eventId enrolled:alice:2. Re-send the same course and same key: expected 200 with replay true. Re-use the key for course 1: expected 409. These are the deliberately chosen lab semantics: the replay response explicitly indicates replay, so its status/body differ even though the intended effect does not."
+    },
+    {
+      "type": "p",
+      "text": "The key is scoped by authenticated user. A user row lock protects key checks within the transaction. A course lock and conditional SQL update maintain capacity across users. Store the enrollment, key and outbox in one transaction; otherwise a timeout between writes can make retries unsafe. A production service should canonicalize and fingerprint the complete relevant request, establish key lifetime/storage limits, and decide how to respond to an in-flight duplicate. The lab models identity by course ID because the enrollment endpoint has no JSON body."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be-spring-http.svg",
+      "alt": "Actual Spring response comparison for first enrollment and replay",
+      "width": 1200,
+      "height": 650,
+      "badge": "Observed Local Evidence Rendering (Not a GUI Screenshot)",
+      "caption": "Observed Spring Boot enrollment and replay — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    },
+    {
+      "type": "h3",
+      "text": "Deadlines and retries"
+    },
+    {
+      "type": "p",
+      "text": "If a client has 500 ms remaining and a downstream call may take 300 ms, only a small budget remains for retry and backoff. Retrying every 4xx is wrong; validation failures are not transient. Use bounded exponential backoff with jitter where appropriate, respect Retry-After when applicable and stop at a total deadline. A timeout says the caller did not get a final response; it does not prove that the action failed."
+    },
+    {
+      "type": "h3",
+      "text": "Practice"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Run the collection once on a freshly started server. Check that the replay changes no seats.",
+        "Send an invalid key such as a space-separated string; expect 400. Send a new key for the already enrolled course; expect 409.",
+        "Inspect the integration tests `retryAndConflict` and `concurrentLastSeat`. Explain how a database unique key complements transaction locks.",
+        "Design a 429 response for an exceeded quota: include a retry hint when meaningful, scope limits to the correct identity, and avoid storing unbounded per-client counters. No distributed limiter is implemented by this lab."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Answer:** Retry-safe does not mean globally exactly-once delivery. It means the same logical intent has a defined deduplication outcome inside the service boundary."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/backend-content/fixtures/backend-learner-lab.zip",
+      "label": "backend-learner-lab.zip"
+    },
+    {
+      "href": "/backend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/backend-content/lab/postman/02-learning-api.postman_collection.json",
+      "label": "lab/postman/02-learning-api.postman_collection.json"
+    },
+    {
+      "href": "/backend-content/qa/spring-http-results.jsonl",
+      "label": "qa/spring-http-results.jsonl"
+    },
+    {
+      "href": "/backend-content/qa/spring-test-results.json",
+      "label": "qa/spring-test-results.json"
+    },
+    {
+      "href": "/backend-content/qa/postman-newman-results.json",
+      "label": "qa/postman-newman-results.json"
+    }
+  ],
+  "downloadNote": "Extract backend-learner-lab.zip locally to run the Spring Boot 3.5.16 / Java 21 projects, Postman v2.1 collections, and independent SQLite/Python scripts on loopback (127.0.0.1) only — never point lab scripts at PrepSpaces staging or production. These companion fixtures use H2 in-memory JDBC, fixed local demo accounts with Basic auth + CSRF, local title cache, and a local outbox table (not JWT, PostgreSQL, Redis, Kafka/RabbitMQ, or external email).",
+  "qa": [],
+  "references": [
+    {
+      "label": "RFC 9457 Problem Details",
+      "href": "https://www.rfc-editor.org/rfc/rfc9457.html"
+    },
+    {
+      "label": "RFC 9110",
+      "href": "https://www.rfc-editor.org/rfc/rfc9110.html"
+    }
+  ]
+};
 
 const CB_STATES = [
   {
@@ -256,7 +362,10 @@ CircuitBreakerConfig config = CircuitBreakerConfig.custom()
         </div>
 
         {activeTab === "curriculum" ? (
-          <BackendValidationReliabilitySections />
+          <>
+            <BackendValidationReliabilitySections />
+            <BackendPhase4Supplement data={PHASE4_BE_MOD_06_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

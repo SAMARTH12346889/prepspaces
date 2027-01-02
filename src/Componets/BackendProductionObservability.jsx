@@ -15,6 +15,104 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import BackendProductionObservabilitySections from "./BackendProductionObservabilitySections";
+import { BackendPhase4Supplement } from "./BackendPhase4Widgets";
+
+const PHASE4_BE_MOD_10_DATA = {
+  "module": 10,
+  "kicker": "Phase 4 Supplement · Module 10",
+  "title": "Read health, correlated logs and incident evidence",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A production backend is judged by the outcomes of real requests, not simply by a running process. A liveness probe asks whether the process is capable of continuing; a readiness check asks whether it should receive traffic. A dependency outage should not automatically force every instance to restart; design probes with their operational semantics. A general health endpoint is not a complete readiness/liveness design."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be10-observability.svg",
+      "alt": "Request correlation and incident triage",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Connect request evidence to action — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Running application evidence"
+    },
+    {
+      "type": "p",
+      "text": "Start the learning API and request `curl -i http://127.0.0.1:8082/actuator/health`. Expected body includes status UP; detailed health data and other actuator endpoints are not exposed by this profile. Request a course and inspect X-Request-Id in the response and the corresponding log record. The filter generates an ID and logs method, status and elapsed milliseconds; it intentionally omits account names, raw query strings, paths, credentials and request bodies. Requests rejected before the filter by Spring Security may not have that same identifier; production systems should place tracing consistently and log appropriate redacted security events. This sample is not distributed OpenTelemetry."
+    },
+    {
+      "type": "h3",
+      "text": "Worked incident exercise"
+    },
+    {
+      "type": "p",
+      "text": "Suppose an endpoint receives 10,000 requests over a chosen interval; 9,930 are successful by its service-level definition. The success ratio is 99.3%, and the error ratio is 0.7%. If the objective for that measurement window is 99.9%, the allowed error count is 10 and 70 observed errors consume seven times that allowance. Confirm definitions and measurement window before comparing. Do not average p95 latency values from different instances; aggregate comparable histogram observations first."
+    },
+    {
+      "type": "p",
+      "text": "For a hypothetical increase in enrollment 409 responses, inspect whether capacity or duplicate intent explains the result before treating all 409s as infrastructure failures. Correlate error rate with latency, connection-pool exhaustion, transaction locks and deployment changes; distinguish evidence from hypotheses."
+    },
+    {
+      "type": "h3",
+      "text": "Release checklist"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Build reproducibly; run tests and smoke requests against a fresh fixture.",
+        "Use environment-separated credentials and database migrations. A compatible expand-contract migration must allow old and new versions to coexist during rollout.",
+        "Shut down gracefully and avoid accepting new work after removal from readiness.",
+        "Record a rollback target and check data compatibility before rolling back.",
+        "Do not deploy these local labs into PrepSpaces: they use synthetic credentials and in-memory storage."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "**Exercise:** Explain why CPU at 30% and slow requests can coexist. A system could be waiting on database locks, remote I/O, a connection pool or queue rather than using CPU. Inspect evidence rather than scaling blindly."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/backend-content/fixtures/backend-learner-lab.zip",
+      "label": "backend-learner-lab.zip"
+    },
+    {
+      "href": "/backend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/backend-content/lab/spring_smoke.py",
+      "label": "lab/spring_smoke.py"
+    },
+    {
+      "href": "/backend-content/qa/spring-http-results.jsonl",
+      "label": "qa/spring-http-results.jsonl"
+    },
+    {
+      "href": "/backend-content/qa/spring-test-results.json",
+      "label": "qa/spring-test-results.json"
+    },
+    {
+      "href": "/backend-content/qa/request-log-evidence.txt",
+      "label": "qa/request-log-evidence.txt"
+    }
+  ],
+  "downloadNote": "Extract backend-learner-lab.zip locally to run the Spring Boot 3.5.16 / Java 21 projects, Postman v2.1 collections, and independent SQLite/Python scripts on loopback (127.0.0.1) only — never point lab scripts at PrepSpaces staging or production. These companion fixtures use H2 in-memory JDBC, fixed local demo accounts with Basic auth + CSRF, local title cache, and a local outbox table (not JWT, PostgreSQL, Redis, Kafka/RabbitMQ, or external email).",
+  "qa": [],
+  "references": [
+    {
+      "label": "Spring Boot Actuator endpoints",
+      "href": "https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html"
+    },
+    {
+      "label": "OpenTelemetry concepts",
+      "href": "https://opentelemetry.io/docs/concepts/"
+    }
+  ]
+};
 
 const DEPLOY_STRATEGIES = [
   {
@@ -268,7 +366,10 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`;
         </div>
 
         {activeTab === "curriculum" ? (
-          <BackendProductionObservabilitySections />
+          <>
+            <BackendProductionObservabilitySections />
+            <BackendPhase4Supplement data={PHASE4_BE_MOD_10_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

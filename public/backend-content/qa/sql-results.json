@@ -1,0 +1,76 @@
+{
+  "course_counts": [
+    [
+      10,
+      "Backend Basics",
+      2
+    ],
+    [
+      20,
+      "SQL Essentials",
+      1
+    ],
+    [
+      30,
+      "Closed Course",
+      0
+    ]
+  ],
+  "alice_courses": [
+    [
+      "Alice",
+      "Backend Basics"
+    ],
+    [
+      "Alice",
+      "SQL Essentials"
+    ]
+  ],
+  "unenrolled": [
+    [
+      3,
+      "Chen"
+    ]
+  ],
+  "plan_before": [
+    [
+      2,
+      0,
+      216,
+      "SCAN enrollments"
+    ]
+  ],
+  "plan_after": [
+    [
+      2,
+      0,
+      56,
+      "SEARCH enrollments USING COVERING INDEX enrollments_course_idx (course_id=?)"
+    ]
+  ],
+  "during_transaction": [
+    [
+      20,
+      0
+    ]
+  ],
+  "duplicate": "rejected; rollback executed",
+  "after_rollback": [
+    [
+      20,
+      1
+    ]
+  ],
+  "after_commit": [
+    [
+      20,
+      0
+    ]
+  ],
+  "chen_enrollments": [
+    [
+      3,
+      20
+    ]
+  ]
+}

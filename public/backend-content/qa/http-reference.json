@@ -1,0 +1,50 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/courses/1",
+    "request": null,
+    "status": 200,
+    "location": null,
+    "response": {
+      "id": 1,
+      "title": "Backend Basics"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/courses/999",
+    "request": null,
+    "status": 404,
+    "location": null,
+    "response": {
+      "title": "Not Found",
+      "status": 404
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/courses",
+    "request": {
+      "title": "Practice"
+    },
+    "status": 201,
+    "location": "/api/courses/3",
+    "response": {
+      "id": 3,
+      "title": "Practice"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/courses",
+    "request": {
+      "title": " "
+    },
+    "status": 400,
+    "location": null,
+    "response": {
+      "title": "Invalid body",
+      "status": 400
+    }
+  }
+]

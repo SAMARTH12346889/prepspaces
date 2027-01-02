@@ -13,6 +13,168 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import BackendHttpApiDesignSections from "./BackendHttpApiDesignSections";
+import { BackendPhase4Supplement } from "./BackendPhase4Widgets";
+
+const PHASE4_BE_MOD_02_DATA = {
+  "module": 2,
+  "kicker": "Phase 4 Supplement · Module 02",
+  "title": "Execute and inspect an HTTP contract",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "An API contract defines more than endpoint names: methods, request fields, media types, statuses, response schemas and retry behavior are observable commitments. A GET should not initiate an intended state mutation; a POST may create or perform an action. PUT represents replacement of a resource or a defined representation; PATCH describes a partial update. Idempotence is about intended effect, not identical status codes. Retrying DELETE may return 404 after an initial success without violating its idempotent semantics."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be02-http.svg",
+      "alt": "HTTP response decision map",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Inspect the request and response contract — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Import and run the Postman collection"
+    },
+    {
+      "type": "p",
+      "text": "Start the `foundations-api` Spring project on 127.0.0.1:8081. Open Postman, choose Import, select `postman/01-foundations.postman_collection.json`. The four requests already include method, URL, JSON body, and status assertions. No paid workspace or cloud runner is required for the lesson; the equivalent curl and Python reference work without Postman. Do not change the target to PrepSpaces production."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Operation",
+        "Expected status",
+        "Inspect"
+      ],
+      "rows": [
+        [
+          "GET /api/courses/1",
+          "200",
+          "JSON id and title"
+        ],
+        [
+          "POST /api/courses with title Practice",
+          "201",
+          "Location header and created record"
+        ],
+        [
+          "POST with blank title",
+          "400",
+          "Error response"
+        ],
+        [
+          "GET /api/courses/999",
+          "404",
+          "No such course"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "text": "curl -i -H 'Content-Type: application/json' \\\n  -d '{\"title\":\"Practice\"}' http://127.0.0.1:8081/api/courses"
+    },
+    {
+      "type": "p",
+      "text": "The first creation on a fresh process has ID 3; after further creations the ID increases. The recorded Python reference response shows 201 and Location /api/courses/3, but the independent Spring implementation must be tested separately. The evidence diagram is not a screenshot of Postman."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be-http-evidence.svg",
+      "alt": "Observed 201, 400, 404 and 200 HTTP evidence",
+      "width": 1200,
+      "height": 670,
+      "badge": "Observed Local Evidence Rendering (Not a GUI Screenshot)",
+      "caption": "Actual local HTTP request and response evidence — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be-spring-http.svg",
+      "alt": "Actual Spring enrollment/replay HTTP capture",
+      "width": 1200,
+      "height": 650,
+      "badge": "Observed Local Evidence Rendering (Not a GUI Screenshot)",
+      "caption": "Observed Spring Boot enrollment and replay — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    },
+    {
+      "type": "p",
+      "text": "The second project provides separately executed Spring HTTP evidence; its full redacted response sequence is linked in the lab."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be-postman-results.svg",
+      "alt": "Actual Postman collection runner test results",
+      "width": 1200,
+      "height": 600,
+      "badge": "Observed Local Evidence Rendering (Not a GUI Screenshot)",
+      "caption": "Postman collections: observed runner results — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    },
+    {
+      "type": "p",
+      "text": "The supplied collections were executed through Newman against the packaged local Spring applications: 21 requests, 29 assertions, zero failures. The GUI itself was not used; the runner verifies collection behavior."
+    },
+    {
+      "type": "h3",
+      "text": "Contracts and pagination"
+    },
+    {
+      "type": "p",
+      "text": "For a production collection, specify a stable order, maximum page size, allowed filters and the shape of the next cursor. A cursor can encode the last observed (created_at,id) pair; when sorting by timestamp only, ties could skip or repeat records. Offset pagination is simple but changes to earlier rows can shift results. A version change must preserve established clients or introduce a documented migration."
+    },
+    {
+      "type": "h3",
+      "text": "Practice and answer"
+    },
+    {
+      "type": "p",
+      "text": "Change the request body to an unknown field and no title. The Spring project rejects the unsupported property or invalid body with 400. A missing ID is not 400: the URI was valid but the resource was absent. A 401 indicates missing or invalid authentication; a 403 indicates a forbidden operation, including CSRF policy failures. A 409 is appropriate for an application-defined state conflict."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/backend-content/fixtures/backend-learner-lab.zip",
+      "label": "backend-learner-lab.zip"
+    },
+    {
+      "href": "/backend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/backend-content/lab/postman/01-foundations.postman_collection.json",
+      "label": "lab/postman/01-foundations.postman_collection.json"
+    },
+    {
+      "href": "/backend-content/qa/http-reference.json",
+      "label": "qa/http-reference.json"
+    },
+    {
+      "href": "/backend-content/qa/spring-http-results.jsonl",
+      "label": "qa/spring-http-results.jsonl"
+    },
+    {
+      "href": "/backend-content/qa/spring-test-results.json",
+      "label": "qa/spring-test-results.json"
+    },
+    {
+      "href": "/backend-content/qa/postman-newman-results.json",
+      "label": "qa/postman-newman-results.json"
+    }
+  ],
+  "downloadNote": "Extract backend-learner-lab.zip locally to run the Spring Boot 3.5.16 / Java 21 projects, Postman v2.1 collections, and independent SQLite/Python scripts on loopback (127.0.0.1) only — never point lab scripts at PrepSpaces staging or production. These companion fixtures use H2 in-memory JDBC, fixed local demo accounts with Basic auth + CSRF, local title cache, and a local outbox table (not JWT, PostgreSQL, Redis, Kafka/RabbitMQ, or external email).",
+  "qa": [],
+  "references": [
+    {
+      "label": "Postman collections",
+      "href": "https://learning.postman.com/docs/getting-started/basics/postman-elements"
+    },
+    {
+      "label": "RFC 9110",
+      "href": "https://www.rfc-editor.org/rfc/rfc9110.html"
+    }
+  ]
+};
 
 const METHOD_SCENARIOS = [
   {
@@ -346,7 +508,10 @@ paths:
 
         {/* Content Area */}
         {activeTab === "curriculum" ? (
-          <BackendHttpApiDesignSections />
+          <>
+            <BackendHttpApiDesignSections />
+            <BackendPhase4Supplement data={PHASE4_BE_MOD_02_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
@@ -584,7 +749,7 @@ paths:
         {/* Bottom Nav */}
         <div className="bg-white rounded-xl border border-[#E5E5E5] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
-            onClick={() => navigate("/courses/backend-engineering")}
+            onClick={() => navigate("/learning/backend-engineering/foundations")}
             className="flex items-center gap-2 text-[#555555] hover:text-[#111111] font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />

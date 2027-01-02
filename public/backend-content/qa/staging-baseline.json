@@ -1,0 +1,94 @@
+{
+  "origin": "https://networks-phase2-staging.prepspaces.pages.dev",
+  "method": "read-only prerendered HTTP audit, not interactive QA",
+  "routes": [
+    {
+      "route": "/learning/backend-engineering/foundations",
+      "http_fetch": "success",
+      "prerender_bytes": 272205,
+      "html_h1_count": 1,
+      "html_img_tags": 0,
+      "file_download_hrefs": []
+    },
+    {
+      "route": "/learning/backend-engineering/http-api-design",
+      "http_fetch": "success",
+      "prerender_bytes": 409720,
+      "html_h1_count": 1,
+      "html_img_tags": 0,
+      "file_download_hrefs": []
+    },
+    {
+      "route": "/learning/backend-engineering/spring-boot",
+      "http_fetch": "success",
+      "prerender_bytes": 384620,
+      "html_h1_count": 1,
+      "html_img_tags": 0,
+      "file_download_hrefs": []
+    },
+    {
+      "route": "/learning/backend-engineering/database-persistence",
+      "http_fetch": "success",
+      "prerender_bytes": 103784,
+      "html_h1_count": 1,
+      "html_img_tags": 0,
+      "file_download_hrefs": []
+    },
+    {
+      "route": "/learning/backend-engineering/auth-security",
+      "http_fetch": "success",
+      "prerender_bytes": 162207,
+      "html_h1_count": 1,
+      "html_img_tags": 0,
+      "file_download_hrefs": []
+    },
+    {
+      "route": "/learning/backend-engineering/validation-reliability",
+      "http_fetch": "success",
+      "prerender_bytes": 172514,
+      "html_h1_count": 1,
+      "html_img_tags": 0,
+      "file_download_hrefs": []
+    },
+    {
+      "route": "/learning/backend-engineering/caching-async-messaging",
+      "http_fetch": "success",
+      "prerender_bytes": 194790,
+      "html_h1_count": 1,
+      "html_img_tags": 0,
+      "file_download_hrefs": []
+    },
+    {
+      "route": "/learning/backend-engineering/testing-quality",
+      "http_fetch": "success",
+      "prerender_bytes": 209424,
+      "html_h1_count": 1,
+      "html_img_tags": 0,
+      "file_download_hrefs": []
+    },
+    {
+      "route": "/learning/backend-engineering/api-security",
+      "http_fetch": "success",
+      "prerender_bytes": 240004,
+      "html_h1_count": 1,
+      "html_img_tags": 0,
+      "file_download_hrefs": []
+    },
+    {
+      "route": "/learning/backend-engineering/production-observability",
+      "http_fetch": "success",
+      "prerender_bytes": 286111,
+      "html_h1_count": 1,
+      "html_img_tags": 0,
+      "file_download_hrefs": []
+    },
+    {
+      "route": "/learning/backend-engineering/capstone-project",
+      "http_fetch": "success",
+      "prerender_bytes": 229772,
+      "html_h1_count": 1,
+      "html_img_tags": 0,
+      "file_download_hrefs": []
+    }
+  ]
+}

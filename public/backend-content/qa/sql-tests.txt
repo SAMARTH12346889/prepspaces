@@ -1,0 +1,11 @@
+test_check_constraint (__main__.SQLTests.test_check_constraint) ... ok
+test_counts_and_left_join (__main__.SQLTests.test_counts_and_left_join) ... ok
+test_foreign_key (__main__.SQLTests.test_foreign_key) ... ok
+test_index_plan (__main__.SQLTests.test_index_plan) ... ok
+test_join_and_anti_join (__main__.SQLTests.test_join_and_anti_join) ... ok
+test_rollback_and_commit (__main__.SQLTests.test_rollback_and_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.012s
+
+OK

@@ -14,6 +14,116 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import BackendFoundationsSections from "./BackendFoundationsSections";
+import { BackendPhase4Supplement } from "./BackendPhase4Widgets";
+
+const PHASE4_BE_MOD_01_DATA = {
+  "module": 1,
+  "kicker": "Phase 4 Supplement · Module 01",
+  "title": "Follow one request from client to durable state",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A browser button does not change a database directly. It sends an HTTP request to a server. A server must authenticate the caller when identity matters, validate the message, apply business rules, perform any required persistence, and decide what response is safe to return. Separate **transport** concerns (HTTP method, headers, request body, status) from **business** concerns (who may enroll, whether seats remain, whether the intended action has already happened). The existing course illustrates all three layers; this lab makes the boundary observable."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be01-request.svg",
+      "alt": "Request lifecycle through client, controller, service and database",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "One HTTP request crosses explicit boundaries — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "p",
+      "text": "In the first companion project, a course list is stored in memory. A GET returns a representation, not direct access to the internal Java object. When the app restarts, newly created courses disappear. In the second project, a relational database enforces an enrollment uniqueness constraint and a seat non-negativity constraint. Although the H2 database is intentionally disposable for these exercises, a production deployment would use a durable database with separately managed credentials and migrations."
+    },
+    {
+      "type": "h3",
+      "text": "Read the wire"
+    },
+    {
+      "type": "p",
+      "text": "Run `python http_reference.py` from the learner bundle. This launches an independent loopback HTTP reference server on an ephemeral port, makes four actual requests, prints JSON evidence, and shuts itself down. It does not contact PrepSpaces. Observe these two recorded cases:"
+    },
+    {
+      "type": "code",
+      "lang": "http",
+      "text": "GET /api/courses/1 HTTP/1.1\nHost: 127.0.0.1"
+    },
+    {
+      "type": "code",
+      "lang": "http",
+      "text": "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"id\":1,\"title\":\"Backend Basics\"}"
+    },
+    {
+      "type": "p",
+      "text": "For an unknown ID the response is 404. The existence of a route does not guarantee that a particular resource exists. The response body is a representation; the exact HTTP header ordering, temporary port, and serialization spacing can differ."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be-http-evidence.svg",
+      "alt": "Actual local HTTP reference results rendered as evidence",
+      "width": 1200,
+      "height": 670,
+      "badge": "Observed Local Evidence Rendering (Not a GUI Screenshot)",
+      "caption": "Actual local HTTP request and response evidence — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    },
+    {
+      "type": "h3",
+      "text": "Practice"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Open the first Spring project, run `mvn test`, then `mvn spring-boot:run` with JDK 21 and Maven installed. It listens only on port 8081 of loopback.",
+        "In a second terminal run `curl -i http://127.0.0.1:8081/api/courses/1`. Change 1 to 999; explain the response status.",
+        "Create a course through the Module 2 collection, restart the app, and query its returned ID. Explain why the original created record disappears."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Interview check"
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/backend-content/fixtures/backend-learner-lab.zip",
+      "label": "backend-learner-lab.zip"
+    },
+    {
+      "href": "/backend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/backend-content/lab/http_reference.py",
+      "label": "lab/http_reference.py"
+    },
+    {
+      "href": "/backend-content/qa/http-reference.json",
+      "label": "qa/http-reference.json"
+    }
+  ],
+  "downloadNote": "Extract backend-learner-lab.zip locally to run the Spring Boot 3.5.16 / Java 21 projects, Postman v2.1 collections, and independent SQLite/Python scripts on loopback (127.0.0.1) only — never point lab scripts at PrepSpaces staging or production. These companion fixtures use H2 in-memory JDBC, fixed local demo accounts with Basic auth + CSRF, local title cache, and a local outbox table (not JWT, PostgreSQL, Redis, Kafka/RabbitMQ, or external email).",
+  "qa": [
+    {
+      "label": "Check",
+      "question": "What is the difference between a service and a server?",
+      "answer": "A server hosts an application and accepts protocol requests; a service encapsulates business behavior. Multiple services may run inside one process."
+    },
+    {
+      "label": "Check",
+      "question": "Why is frontend validation insufficient?",
+      "answer": "A client can omit or modify frontend checks. The server must verify authorization, input, and invariants before modifying state."
+    }
+  ],
+  "references": [
+    {
+      "label": "HTTP semantics (RFC 9110)",
+      "href": "https://www.rfc-editor.org/rfc/rfc9110.html"
+    }
+  ]
+};
 
 const REQUEST_STAGES = [
   {
@@ -314,7 +424,10 @@ app.listen(3000, () => {
 
         {/* Content Area */}
         {activeTab === "curriculum" ? (
-          <BackendFoundationsSections />
+          <>
+            <BackendFoundationsSections />
+            <BackendPhase4Supplement data={PHASE4_BE_MOD_01_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             {/* Workbench Subtabs */}

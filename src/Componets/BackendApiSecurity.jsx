@@ -14,6 +14,133 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import BackendApiSecuritySections from "./BackendApiSecuritySections";
+import { BackendPhase4Supplement } from "./BackendPhase4Widgets";
+
+const PHASE4_BE_MOD_09_DATA = {
+  "module": 9,
+  "kicker": "Phase 4 Supplement · Module 09",
+  "title": "Test authorization boundaries defensively",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A frontend can hide an administrator button, but a backend must independently enforce access control. Role-level authorization answers whether a principal can enter a privileged endpoint; object-level authorization checks permission for the specific entity. Treat unknown fields, arbitrary IDs and untrusted input as normal defensive test cases, not as trust signals."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be09-ownership.svg",
+      "alt": "Ownership and DTO boundary",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Enforce owner scope on the server — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Authorized local test matrix"
+    },
+    {
+      "type": "p",
+      "text": "Use only the disposable Learning API. Send GET /api/me/enrollments as Alice after enrollment, then as Bob. The response for Bob is his own set (empty in the fresh fixture). The API never accepts a client-provided owner ID at this endpoint. The server obtains owner identity from Principal and uses it in its parameterized SQL query."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Request",
+        "Expected"
+      ],
+      "rows": [
+        [
+          "GET /api/me without credentials",
+          "401"
+        ],
+        [
+          "GET /api/me with Alice",
+          "200"
+        ],
+        [
+          "PUT /api/admin/courses/1 as Alice with valid CSRF",
+          "403"
+        ],
+        [
+          "PUT as admin with valid CSRF and a valid title",
+          "200"
+        ],
+        [
+          "PUT as admin with unsupported role field",
+          "400"
+        ],
+        [
+          "POST enrollment without CSRF token",
+          "403"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The rename request DTO accepts only title. The project configures Jackson to fail on unknown fields, rather than letting client-supplied fields mutate internal roles or ownership. SQL parameters are bound with JdbcTemplate, not assembled by string concatenation. The application denies unlisted routes by default. These controls are not an exhaustive security program."
+    },
+    {
+      "type": "h3",
+      "text": "Defensive design practice"
+    },
+    {
+      "type": "p",
+      "text": "A production application should establish tenant/owner predicates on reads and writes and review their consistency across list, export and update endpoints. A common trap is enforcing ownership in GetById but omitting the restriction in a list query. Add negative tests for cross-owner reads and writes. Keep credentials out of logs and error responses; avoid including raw request bodies in diagnostic output. Return only necessary data, and treat CORS as separate from server-side authentication and authorization."
+    },
+    {
+      "type": "p",
+      "text": "A real API may return either 403 or deliberately concealed 404 for an inaccessible object according to a consistent policy; neither status substitutes for an access check. Do not make real calls to other users' records to validate the lesson."
+    },
+    {
+      "type": "h3",
+      "text": "Interview answer"
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/backend-content/fixtures/backend-learner-lab.zip",
+      "label": "backend-learner-lab.zip"
+    },
+    {
+      "href": "/backend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/backend-content/lab/postman/02-learning-api.postman_collection.json",
+      "label": "lab/postman/02-learning-api.postman_collection.json"
+    },
+    {
+      "href": "/backend-content/qa/spring-http-results.jsonl",
+      "label": "qa/spring-http-results.jsonl"
+    },
+    {
+      "href": "/backend-content/qa/spring-test-results.json",
+      "label": "qa/spring-test-results.json"
+    },
+    {
+      "href": "/backend-content/qa/postman-newman-results.json",
+      "label": "qa/postman-newman-results.json"
+    }
+  ],
+  "downloadNote": "Extract backend-learner-lab.zip locally to run the Spring Boot 3.5.16 / Java 21 projects, Postman v2.1 collections, and independent SQLite/Python scripts on loopback (127.0.0.1) only — never point lab scripts at PrepSpaces staging or production. These companion fixtures use H2 in-memory JDBC, fixed local demo accounts with Basic auth + CSRF, local title cache, and a local outbox table (not JWT, PostgreSQL, Redis, Kafka/RabbitMQ, or external email).",
+  "qa": [
+    {
+      "label": "Check",
+      "question": "What is an insecure direct object reference?",
+      "answer": "A resource identifier is used without a correct ownership or permission check. Random identifiers make guessing harder, but they do not establish authorization. Use the identity from the validated security context, enforce the resource relationship server-side, and test denied requests on synthetic records."
+    }
+  ],
+  "references": [
+    {
+      "label": "OWASP API Security project",
+      "href": "https://owasp.org/API-Security/"
+    },
+    {
+      "label": "Spring Security authorization",
+      "href": "https://docs.spring.io/spring-security/reference/servlet/authorization/index.html"
+    }
+  ]
+};
 
 const OWASP_RISKS = [
   {
@@ -268,7 +395,10 @@ public Sort createSort(String sortBy, String direction) {
         </div>
 
         {activeTab === "curriculum" ? (
-          <BackendApiSecuritySections />
+          <>
+            <BackendApiSecuritySections />
+            <BackendPhase4Supplement data={PHASE4_BE_MOD_09_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

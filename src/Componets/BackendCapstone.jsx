@@ -15,6 +15,150 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import BackendCapstoneSections from "./BackendCapstoneSections";
+import { BackendPhase4Supplement } from "./BackendPhase4Widgets";
+
+const PHASE4_BE_MOD_11_DATA = {
+  "module": 11,
+  "kicker": "Phase 4 Supplement · Module 11",
+  "title": "Capstone: build and demonstrate a learning enrollment backend",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Combine the preceding exercises into a reproducible local capstone with the supplied Learning API. The original long-form course capstone remains the target for a more comprehensive production system. This implementation is intentionally smaller: public course reads, fixed local identities, role-protected rename, transactional enrollment with replay keys, title caching, local notification outbox, owner-scoped reads, health and test evidence. It does not implement registration, JWT, PostgreSQL/Flyway deployment, actual broker integration, external email, full progress tracking, or a distributed production platform."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be11-capstone.svg",
+      "alt": "End-to-end learning API acceptance workflow",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Prove an end-to-end enrollment workflow — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Deliver a demonstration"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Run tests for both projects. Record the actual test runner summary (including any failures).",
+        "Start both on loopback and import the two Postman collections. Run them against fresh processes, or run the supplied Python HTTP smoke client instead. Record actual statuses.",
+        "Choose Alice and enroll in the one-seat course 2, then repeat the same request with the same key. Verify the returned event identity and that seats remain zero. Re-use the key on another course and explain the conflict.",
+        "Authenticate as Bob and prove Alice's data is not visible. Authenticate as admin and update the public title; verify cache invalidation.",
+        "Drain the outbox twice; expect one new local receipt then zero. Read Alice's own notification. Explain why an external email system would require additional deduplication.",
+        "Execute the independent SQLite workbench and include its rollback evidence. This is SQLite evidence, not Spring/H2 or PostgreSQL evidence.",
+        "Read the health status and collect a redacted request ID; keep no real user data or secret tokens in any screenshot."
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be-spring-tests.svg",
+      "alt": "Verified local test and HTTP results",
+      "width": 1200,
+      "height": 600,
+      "badge": "Observed Local Evidence Rendering (Not a GUI Screenshot)",
+      "caption": "Executed tests and HTTP acceptance — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Rubric (100 points)"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Criterion",
+        "Points"
+      ],
+      "rows": [
+        [
+          "Repeatable startup and HTTP contract",
+          "15"
+        ],
+        [
+          "Correct SQL constraints and atomicity",
+          "20"
+        ],
+        [
+          "Ownership, roles, validation and CSRF",
+          "20"
+        ],
+        [
+          "Idempotency and last-seat race",
+          "15"
+        ],
+        [
+          "Cache and outbox correctness",
+          "15"
+        ],
+        [
+          "Automated tests and real evidence",
+          "15"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "A failing rollback, owner-isolation or duplicate-reservation test is a blocking issue regardless of total. For extension credit, implement persistent PostgreSQL with versioned migrations, production-worthy identity management and a bounded worker. Run and document actual integration tests before claiming completion. Do not paste local demo credentials into a deployed system."
+    },
+    {
+      "type": "h3",
+      "text": "Interview review"
+    },
+    {
+      "type": "p",
+      "text": "Download the complete learner bundle from the existing lab/project section. All files are designed for local learning; the website integration should serve downloadable static files, never run learner Java or SQL on the PrepSpaces backend."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/backend-content/fixtures/backend-learner-lab.zip",
+      "label": "backend-learner-lab.zip"
+    },
+    {
+      "href": "/backend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/backend-content/lab/spring_smoke.py",
+      "label": "lab/spring_smoke.py"
+    },
+    {
+      "href": "/backend-content/lab/postman/02-learning-api.postman_collection.json",
+      "label": "lab/postman/02-learning-api.postman_collection.json"
+    },
+    {
+      "href": "/backend-content/qa/sql-results.json",
+      "label": "qa/sql-results.json"
+    },
+    {
+      "href": "/backend-content/qa/spring-http-results.jsonl",
+      "label": "qa/spring-http-results.jsonl"
+    },
+    {
+      "href": "/backend-content/qa/spring-test-results.json",
+      "label": "qa/spring-test-results.json"
+    },
+    {
+      "href": "/backend-content/qa/postman-newman-results.json",
+      "label": "qa/postman-newman-results.json"
+    }
+  ],
+  "downloadNote": "Extract backend-learner-lab.zip locally to run the Spring Boot 3.5.16 / Java 21 projects, Postman v2.1 collections, and independent SQLite/Python scripts on loopback (127.0.0.1) only — never point lab scripts at PrepSpaces staging or production. These companion fixtures use H2 in-memory JDBC, fixed local demo accounts with Basic auth + CSRF, local title cache, and a local outbox table (not JWT, PostgreSQL, Redis, Kafka/RabbitMQ, or external email).",
+  "qa": [
+    {
+      "label": "Check",
+      "question": "Why choose a modular monolith here?",
+      "answer": "A clear module boundary and single transaction manager make this learning problem straightforward; service extraction adds remote failure, data ownership, coordination and observability costs. Extract only once evidence supports independent scaling or release needs."
+    },
+    {
+      "label": "Check",
+      "question": "Does passing the exercise prove production readiness?",
+      "answer": "No. It proves a limited fixture and environment; production requires deployment isolation, secure credentials, operational metrics, capacity testing, recovery drills and review."
+    }
+  ],
+  "references": []
+};
 
 const ARCHITECTURE_LAYERS = [
   {
@@ -303,7 +447,10 @@ export default function BackendCapstone() {
         </div>
 
         {activeTab === "curriculum" ? (
-          <BackendCapstoneSections />
+          <>
+            <BackendCapstoneSections />
+            <BackendPhase4Supplement data={PHASE4_BE_MOD_11_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">
@@ -559,7 +706,7 @@ export default function BackendCapstone() {
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#262626] text-white font-bold text-xs sm:text-sm cursor-pointer"
           >
             <Sparkles size={16} />
-            <span>Course Complete &mdash; Curriculum Hub</span>
+            <span>Return to Curriculum Hub</span>
           </button>
         </div>
       </main>

@@ -15,6 +15,109 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import BackendAuthSecuritySections from "./BackendAuthSecuritySections";
+import { BackendPhase4Supplement } from "./BackendPhase4Widgets";
+
+const PHASE4_BE_MOD_05_DATA = {
+  "module": 5,
+  "kicker": "Phase 4 Supplement · Module 05",
+  "title": "Observe identity, authorization and CSRF independently",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Authentication attaches an identity to a request; authorization checks whether that identity may perform a particular operation on a particular resource. Password hashing verifies knowledge of a password without storing the raw password. A slow salted password hash such as BCrypt or Argon2id raises offline guessing cost. A password hash is not encryption and should not be returned to clients."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be05-auth.svg",
+      "alt": "Identity, CSRF and role gates",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Identity is not permission — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Runnable local identity exercise"
+    },
+    {
+      "type": "p",
+      "text": "The Learning API uses three disposable, in-memory BCrypt-backed accounts: alice / alice-lab-only, bob / bob-lab-only, and admin / admin-lab-only. This is a **localhost-only HTTP Basic demonstration**, not a production login system. Credentials for this fixture are public and must never be deployed. Use HTTPS and an appropriately designed authentication lifecycle for a real service."
+    },
+    {
+      "type": "p",
+      "text": "Import `02-learning-api.postman_collection.json` with Postman's cookie jar enabled. Run requests from the first item in order. GET /api/me without credentials should return 401. With Alice's Basic auth, the principal is alice. Obtain GET /api/csrf with Alice's credentials; the response contains the dynamic headerName and token. The collection stores these variables, and Postman retains the session cookie. Send this token on mutation requests. The cookie and token are bound to the same CSRF context; never paste sample values into a real app. If a legitimate session changes, fetch a fresh token."
+    },
+    {
+      "type": "p",
+      "text": "Attempt the admin rename as Alice with a valid token: expect 403. The admin can rename with the corresponding credentials and token. Bob's /api/me/enrollments cannot return Alice's private rows, because the server derives owner identity from the authenticated principal, not a client-chosen student_id."
+    },
+    {
+      "type": "p",
+      "text": "The real loopback HTTP run returned 401 for the unauthenticated request, 200 for Alice, and 403 for a denied admin mutation. See the redacted HTTP results in the lab."
+    },
+    {
+      "type": "h3",
+      "text": "Sessions and tokens in production"
+    },
+    {
+      "type": "p",
+      "text": "A session can be invalidated server-side and should use appropriate cookie attributes, session rotation and CSRF defenses. A JWT is a signed token format, not automatically encrypted. A verifier must check signature, accepted algorithm, issuer, audience, expiration and applicable claims. Short-lived access tokens and securely managed, rotated refresh tokens can limit exposure. Rotation requires atomic replacement and replay handling; deleting a browser token alone does not invalidate every issued token. OAuth 2.0 authorizes delegated access; OpenID Connect adds an identity layer. This lab does not implement JWT issuance, OAuth, registration or refresh rotation."
+    },
+    {
+      "type": "h3",
+      "text": "Interview check"
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/backend-content/fixtures/backend-learner-lab.zip",
+      "label": "backend-learner-lab.zip"
+    },
+    {
+      "href": "/backend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/backend-content/lab/postman/02-learning-api.postman_collection.json",
+      "label": "lab/postman/02-learning-api.postman_collection.json"
+    },
+    {
+      "href": "/backend-content/qa/spring-http-results.jsonl",
+      "label": "qa/spring-http-results.jsonl"
+    },
+    {
+      "href": "/backend-content/qa/spring-test-results.json",
+      "label": "qa/spring-test-results.json"
+    },
+    {
+      "href": "/backend-content/qa/postman-newman-results.json",
+      "label": "qa/postman-newman-results.json"
+    }
+  ],
+  "downloadNote": "Extract backend-learner-lab.zip locally to run the Spring Boot 3.5.16 / Java 21 projects, Postman v2.1 collections, and independent SQLite/Python scripts on loopback (127.0.0.1) only — never point lab scripts at PrepSpaces staging or production. These companion fixtures use H2 in-memory JDBC, fixed local demo accounts with Basic auth + CSRF, local title cache, and a local outbox table (not JWT, PostgreSQL, Redis, Kafka/RabbitMQ, or external email).",
+  "qa": [
+    {
+      "label": "Check",
+      "question": "Is CORS an authorization control?",
+      "answer": "No; it controls browser-origin access to responses under specific rules. Authorization must be enforced for every protected action regardless of client type."
+    },
+    {
+      "label": "Check",
+      "question": "Why keep CSRF enabled for this Basic-auth example?",
+      "answer": "Browsers can automatically attach credentials in certain contexts. The lab does not teach disabling protections merely to make requests succeed."
+    }
+  ],
+  "references": [
+    {
+      "label": "Spring Security CSRF",
+      "href": "https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html"
+    },
+    {
+      "label": "password storage",
+      "href": "https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html"
+    }
+  ]
+};
 
 const ROTATION_STEPS = [
   {
@@ -273,7 +376,10 @@ public class SecurityConfig {
         </div>
 
         {activeTab === "curriculum" ? (
-          <BackendAuthSecuritySections />
+          <>
+            <BackendAuthSecuritySections />
+            <BackendPhase4Supplement data={PHASE4_BE_MOD_05_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

@@ -14,6 +14,124 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import BackendDatabasePersistenceSections from "./BackendDatabasePersistenceSections";
+import { BackendPhase4Supplement } from "./BackendPhase4Widgets";
+
+const PHASE4_BE_MOD_04_DATA = {
+  "module": 4,
+  "kicker": "Phase 4 Supplement · Module 04",
+  "title": "Execute SQL, inspect plans and prove rollback",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A database is the final arbiter of relational invariants. For course enrollment, use a composite primary key (student_id,course_id), foreign keys referencing both parents, and a CHECK constraint that prevents negative available seats. An application-side lookup alone cannot prevent simultaneous inserts. A transaction combines seat reservation, enrollment insertion and creation of a durable outbox record."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be04-data.svg",
+      "alt": "Relational schema and transaction boundary",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "An enrollment is a relational invariant — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "SQL workbench"
+    },
+    {
+      "type": "p",
+      "text": "Run `python sql_lab.py`. This uses the real SQLite engine in Python's standard library and an in-memory database; no database account or installation is required. The schema and queries are independently downloadable as `sql/schema.sql` and `sql/exercises.sql`. The seed has students Alice, Bob and Chen, three courses (10,20,30), and three enrollment rows."
+    },
+    {
+      "type": "code",
+      "lang": "sql",
+      "text": "SELECT c.id,c.title,COUNT(e.student_id) AS enrollments\nFROM courses c LEFT JOIN enrollments e ON e.course_id=c.id\nGROUP BY c.id,c.title ORDER BY c.id;"
+    },
+    {
+      "type": "p",
+      "text": "The result counts 2, 1, 0. COUNT(*) would incorrectly count the null-extended row for the closed course as one. JOIN students → enrollments → courses gives Alice's two course titles. NOT EXISTS identifies Chen as the student without an enrollment."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be-sql-evidence.svg",
+      "alt": "Real SQLite result rows and query plans",
+      "width": 1200,
+      "height": 720,
+      "badge": "Observed Local Evidence Rendering (Not a GUI Screenshot)",
+      "caption": "Actual SQLite result grid and execution plan — Compact rendering of actual local model/test output; source files and full JSON in QA folder; not a UI screenshot."
+    },
+    {
+      "type": "p",
+      "text": "Compare EXPLAIN QUERY PLAN on `SELECT student_id FROM enrollments WHERE course_id=10` before and after creating `enrollments_course_idx(course_id,student_id)`. On the recorded fixture, a scan becomes a covering-index search. This is not a latency benchmark. A planner can choose a different access method for other table sizes and statistics."
+    },
+    {
+      "type": "h3",
+      "text": "Transactions under failure"
+    },
+    {
+      "type": "p",
+      "text": "Run the SQL lab again. It begins a transaction, decrements course 20 from one seat to zero, then inserts a duplicate enrollment. SQLite rejects the duplicate. The program explicitly rolls back, restoring seats to one. The second transaction enrolls Chen and commits, leaving zero seats. These are actual database operations. They are not evidence of PostgreSQL isolation behavior."
+    },
+    {
+      "type": "p",
+      "text": "In the Spring project, the service locks the student row to serialize retry keys, locks the course row to coordinate capacity, performs a conditional update, and inserts enrollment, outbox and idempotency rows in one @Transactional public method. In a real PostgreSQL deployment, test lock ordering, isolation, deadlock retry, migrations and concurrency against PostgreSQL itself."
+    },
+    {
+      "type": "h3",
+      "text": "Exercise / answer key"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Why retain the unique key even with a prior lookup? Another transaction or implementation could bypass the lookup.",
+        "If the outbox insert fails after seat decrement, what should persist? None of the changes from that transaction.",
+        "Why can a transaction using one database not roll back a previously sent email? Email is outside the database transaction; use durable notification intent and idempotent processing."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Run `python sql_lab.py --test`. Six automated tests verify joins, plan changes, rollback, commit, foreign keys and the CHECK constraint."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/backend-content/fixtures/backend-learner-lab.zip",
+      "label": "backend-learner-lab.zip"
+    },
+    {
+      "href": "/backend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/backend-content/lab/sql/schema.sql",
+      "label": "lab/sql/schema.sql"
+    },
+    {
+      "href": "/backend-content/lab/sql/exercises.sql",
+      "label": "lab/sql/exercises.sql"
+    },
+    {
+      "href": "/backend-content/lab/sql_lab.py",
+      "label": "lab/sql_lab.py"
+    },
+    {
+      "href": "/backend-content/qa/sql-results.json",
+      "label": "qa/sql-results.json"
+    }
+  ],
+  "downloadNote": "Extract backend-learner-lab.zip locally to run the Spring Boot 3.5.16 / Java 21 projects, Postman v2.1 collections, and independent SQLite/Python scripts on loopback (127.0.0.1) only — never point lab scripts at PrepSpaces staging or production. These companion fixtures use H2 in-memory JDBC, fixed local demo accounts with Basic auth + CSRF, local title cache, and a local outbox table (not JWT, PostgreSQL, Redis, Kafka/RabbitMQ, or external email).",
+  "qa": [],
+  "references": [
+    {
+      "label": "SQLite query planner",
+      "href": "https://www.sqlite.org/queryplanner.html"
+    },
+    {
+      "label": "Spring declarative transactions",
+      "href": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html"
+    }
+  ]
+};
 
 const CONCURRENCY_STRATEGIES = [
   {
@@ -274,7 +392,10 @@ CREATE TABLE enrollments (
         </div>
 
         {activeTab === "curriculum" ? (
-          <BackendDatabasePersistenceSections />
+          <>
+            <BackendDatabasePersistenceSections />
+            <BackendPhase4Supplement data={PHASE4_BE_MOD_04_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

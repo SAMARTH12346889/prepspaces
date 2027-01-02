@@ -14,6 +14,103 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import BackendCachingAsyncSections from "./BackendCachingAsyncSections";
+import { BackendPhase4Supplement } from "./BackendPhase4Widgets";
+
+const PHASE4_BE_MOD_07_DATA = {
+  "module": 7,
+  "kicker": "Phase 4 Supplement · Module 07",
+  "title": "Cache public data and keep durable work in the transaction",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A cache stores a derivative, not authoritative business state. Cache-aside checks the cache, reads the database on miss and places the result in the cache. Stale data can be acceptable for a public course title but dangerous for capacity or authorization. The lab caches only title values for 30 seconds, never available seats or private enrollment rows. A synchronized single-process read/rename path prevents a stale fill from racing the explicit invalidation within this one service instance. This is not a distributed Redis protocol."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be07-cache-outbox.svg",
+      "alt": "Cache invalidation and local outbox",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Separate cache and durable work — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Inspect a concrete cache workflow"
+    },
+    {
+      "type": "p",
+      "text": "As admin, GET /api/admin/cache/1. Expected title: Backend Basics. PUT /api/admin/courses/1 with {\"title\":\"New Title\"} and a valid CSRF token. The JDBC update commits under autocommit and the method removes the cached entry. GET the cache route again: expected New Title. The next ordinary course read returns the current DB record. Try explaining why a TTL without invalidation allows stale display for the TTL interval."
+    },
+    {
+      "type": "p",
+      "text": "A real multi-instance system must address concurrent stale fills, versioned keys or other coordinated invalidation, bounded cache size, cache outages, and stampedes. Never treat a successful cache write as proof that durable state changed."
+    },
+    {
+      "type": "h3",
+      "text": "From enrollment to notification"
+    },
+    {
+      "type": "p",
+      "text": "The learning API writes an outbox event in the same transaction as the enrollment. An admin-only POST /api/admin/outbox/run processes pending entries with a transaction, writes local notification receipts keyed by event ID, then marks the outbox delivered. First run after one enrollment should report delivered 1; second run should report delivered 0. The student reads their notification via /api/me/notifications. This is a real persistence pattern demonstration when Spring runs; it does **not** send emails or contact Kafka/RabbitMQ."
+    },
+    {
+      "type": "p",
+      "text": "For real external delivery, a worker might publish an outbox record then crash before acknowledging it. Redelivery is possible, so the consumer needs a unique message ID and idempotent handler. A database transaction across local receipt and delivered flag is not an atomic transaction with an external broker. Use bounded retry, observability and an explicit dead-letter/reconciliation policy; do not hide failed work."
+    },
+    {
+      "type": "h3",
+      "text": "Practice and answers"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "First warm the cache; rename; observe the new title. Which consistency guarantee is scoped only to this JVM? The synchronized sequence.",
+        "Try processing the outbox before any enrollment. Expected delivered 0.",
+        "Explain why sending an email before a transaction commits can notify a student about a failed enrollment.",
+        "Name one reason to use Kafka instead of a work queue: replayable ordered event history within partitions. A queue can be more natural for one-time task distribution; brokers have distinct tradeoffs and configuration."
+      ]
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/backend-content/fixtures/backend-learner-lab.zip",
+      "label": "backend-learner-lab.zip"
+    },
+    {
+      "href": "/backend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/backend-content/lab/postman/02-learning-api.postman_collection.json",
+      "label": "lab/postman/02-learning-api.postman_collection.json"
+    },
+    {
+      "href": "/backend-content/qa/spring-http-results.jsonl",
+      "label": "qa/spring-http-results.jsonl"
+    },
+    {
+      "href": "/backend-content/qa/spring-test-results.json",
+      "label": "qa/spring-test-results.json"
+    },
+    {
+      "href": "/backend-content/qa/postman-newman-results.json",
+      "label": "qa/postman-newman-results.json"
+    }
+  ],
+  "downloadNote": "Extract backend-learner-lab.zip locally to run the Spring Boot 3.5.16 / Java 21 projects, Postman v2.1 collections, and independent SQLite/Python scripts on loopback (127.0.0.1) only — never point lab scripts at PrepSpaces staging or production. These companion fixtures use H2 in-memory JDBC, fixed local demo accounts with Basic auth + CSRF, local title cache, and a local outbox table (not JWT, PostgreSQL, Redis, Kafka/RabbitMQ, or external email).",
+  "qa": [],
+  "references": [
+    {
+      "label": "Spring Cache abstraction",
+      "href": "https://docs.spring.io/spring-framework/reference/integration/cache.html"
+    },
+    {
+      "label": "Spring transactions",
+      "href": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html"
+    }
+  ]
+};
 
 export default function BackendCachingAsync() {
   const navigate = useNavigate();
@@ -236,7 +333,10 @@ public void processNotification(EnrollmentEvent event) {
         </div>
 
         {activeTab === "curriculum" ? (
-          <BackendCachingAsyncSections />
+          <>
+            <BackendCachingAsyncSections />
+            <BackendPhase4Supplement data={PHASE4_BE_MOD_07_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

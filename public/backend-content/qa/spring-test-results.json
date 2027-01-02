@@ -1,0 +1,113 @@
+{
+  "command": "mvn -Pjre-compiler test (offline after resolving dependencies)",
+  "compiler": "Eclipse Java compiler on Java 21 runtime",
+  "results": [
+    {
+      "project": "foundations-api",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "missingIs404",
+          "result": "PASS"
+        },
+        {
+          "name": "rejectsBlank",
+          "result": "PASS"
+        },
+        {
+          "name": "readsSeed",
+          "result": "PASS"
+        },
+        {
+          "name": "createsWithLocation",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "project": "learning-api",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "retryAndConflict",
+          "result": "PASS"
+        },
+        {
+          "name": "authenticatedIdentity",
+          "result": "PASS"
+        },
+        {
+          "name": "health",
+          "result": "PASS"
+        },
+        {
+          "name": "soldOutDoesNotWrite",
+          "result": "PASS"
+        },
+        {
+          "name": "outboxDedup",
+          "result": "PASS"
+        },
+        {
+          "name": "rejectsBadKey",
+          "result": "PASS"
+        },
+        {
+          "name": "rollbackAfterSeatUpdate",
+          "result": "PASS"
+        },
+        {
+          "name": "missingCsrfDenied",
+          "result": "PASS"
+        },
+        {
+          "name": "concurrentLastSeat",
+          "result": "PASS"
+        },
+        {
+          "name": "forbiddenAdmin",
+          "result": "PASS"
+        },
+        {
+          "name": "anonymousDenied",
+          "result": "PASS"
+        },
+        {
+          "name": "ownerIsolation",
+          "result": "PASS"
+        },
+        {
+          "name": "cacheInvalidation",
+          "result": "PASS"
+        },
+        {
+          "name": "publicRead",
+          "result": "PASS"
+        },
+        {
+          "name": "rejectsUnknownField",
+          "result": "PASS"
+        }
+      ]
+    }
+  ],
+  "package": {
+    "command": "mvn -Pjre-compiler -DskipTests package (after verified test run)",
+    "results": [
+      {
+        "project": "foundations-api",
+        "result": "BUILD SUCCESS"
+      },
+      {
+        "project": "learning-api",
+        "result": "BUILD SUCCESS"
+      }
+    ]
+  }
+}

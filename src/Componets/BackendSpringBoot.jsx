@@ -15,6 +15,112 @@ import {
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import BackendSpringBootSections from "./BackendSpringBootSections";
+import { BackendPhase4Supplement } from "./BackendPhase4Widgets";
+
+const PHASE4_BE_MOD_03_DATA = {
+  "module": 3,
+  "kicker": "Phase 4 Supplement · Module 03",
+  "title": "Build, run and test two Spring Boot projects",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "The companion projects deliberately use Java 21 and a pinned Spring Boot 3.5.16 Maven parent. The existing course also discusses newer Spring Boot versions; a pinned lab baseline is not a claim about the newest version. Do not mix dependency versions or copy a Boot 4 testing import into this Boot 3 project. A full JDK 21 and Maven are required for the normal build. The first dependency resolution requires network access to the usual Maven repository; no cloud services are needed."
+    },
+    {
+      "type": "figure",
+      "src": "/backend-content/assets/be03-spring.svg",
+      "alt": "Spring MVC request path and dependency injection",
+      "width": 1200,
+      "height": 600,
+      "badge": "Illustrative Teaching Diagram (Model)",
+      "caption": "Spring Boot assembles the application — Original educational vector diagram; illustrative model, not a production architecture or measured data."
+    },
+    {
+      "type": "h3",
+      "text": "Project A: Foundations API"
+    },
+    {
+      "type": "p",
+      "text": "Open `lab/foundations-api`. The application class starts Spring and scans components in its package. The RestController defines route mappings; a Java record represents the request DTO; Jakarta Validation checks its shape. Spring converts the JSON body to the DTO before executing the method. The returned record becomes JSON through Jackson; ResponseEntity sets status and headers."
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "text": "cd foundations-api\nmvn test\nmvn spring-boot:run"
+    },
+    {
+      "type": "p",
+      "text": "Use Java 21, not merely a Java runtime. A successful Maven test result shows assertions passing, while a successful startup only proves the process reached its startup phase. Run the Postman collection after startup. Press Ctrl+C to stop the process."
+    },
+    {
+      "type": "h3",
+      "text": "Project B: Learning API"
+    },
+    {
+      "type": "p",
+      "text": "Open `lab/learning-api`. Here HTTP, security, business service and SQL persistence are separate. Spring injects JdbcTemplate into LearningService through its constructor. The application uses H2 in-memory and SQL initialization to make the lab reproducible. Existing JPA lessons remain useful, but this project intentionally uses JDBC so that every transaction statement can be inspected. A JPA implementation would replace JDBC calls with entity mappings, repository methods and appropriate locking without weakening the database invariants."
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "text": "cd learning-api\nmvn test\nmvn spring-boot:run"
+    },
+    {
+      "type": "p",
+      "text": "The second application listens on port 8082. Read the SQL schema before experimenting. Inspect constructor injection rather than creating a new service with `new` inside a controller: Spring's transactional proxy must mediate the public service method."
+    },
+    {
+      "type": "h3",
+      "text": "Practice"
+    },
+    {
+      "type": "p",
+      "text": "Add a GET endpoint to Project A that returns a count of courses. Add a test asserting the count before and after one creation, without relying on test execution order (use a reset fixture or independent application context). Never return internal passwords or database rows containing secrets from your DTO."
+    },
+    {
+      "type": "p",
+      "text": "**Interview check:** Why does a unit test using a manually constructed object not verify @Transactional? The test bypasses the Spring-managed proxy and database transaction manager; integration tests are needed to verify rollback."
+    }
+  ],
+  "downloads": [
+    {
+      "href": "/backend-content/fixtures/backend-learner-lab.zip",
+      "label": "backend-learner-lab.zip"
+    },
+    {
+      "href": "/backend-content/lab/README.md",
+      "label": "lab/README.md"
+    },
+    {
+      "href": "/backend-content/lab/postman/01-foundations.postman_collection.json",
+      "label": "lab/postman/01-foundations.postman_collection.json"
+    },
+    {
+      "href": "/backend-content/lab/postman/02-learning-api.postman_collection.json",
+      "label": "lab/postman/02-learning-api.postman_collection.json"
+    },
+    {
+      "href": "/backend-content/qa/spring-http-results.jsonl",
+      "label": "qa/spring-http-results.jsonl"
+    },
+    {
+      "href": "/backend-content/qa/spring-test-results.json",
+      "label": "qa/spring-test-results.json"
+    }
+  ],
+  "downloadNote": "Extract backend-learner-lab.zip locally to run the Spring Boot 3.5.16 / Java 21 projects, Postman v2.1 collections, and independent SQLite/Python scripts on loopback (127.0.0.1) only — never point lab scripts at PrepSpaces staging or production. These companion fixtures use H2 in-memory JDBC, fixed local demo accounts with Basic auth + CSRF, local title cache, and a local outbox table (not JWT, PostgreSQL, Redis, Kafka/RabbitMQ, or external email).",
+  "qa": [],
+  "references": [
+    {
+      "label": "Spring Boot 3.5 system requirements",
+      "href": "https://docs.spring.io/spring-boot/3.5/system-requirements.html"
+    },
+    {
+      "label": "Spring Boot testing",
+      "href": "https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html"
+    }
+  ]
+};
 
 const SPRING_LAYERS = [
   {
@@ -320,7 +426,10 @@ public class StudentController {
 
         {/* Content Area */}
         {activeTab === "curriculum" ? (
-          <BackendSpringBootSections />
+          <>
+            <BackendSpringBootSections />
+            <BackendPhase4Supplement data={PHASE4_BE_MOD_03_DATA} />
+          </>
         ) : (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-4">

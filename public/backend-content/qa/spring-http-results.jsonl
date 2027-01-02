@@ -1,0 +1,19 @@
+{"method": "GET", "path": "/api/courses/1", "status": 200, "response": {"id": 1, "title": "Backend Basics"}, "location": null}
+{"method": "GET", "path": "/api/courses/999", "status": 404, "response": {"type": "about:blank", "title": "Not Found", "status": 404, "detail": "Course not found", "instance": "/api/courses/999"}, "location": null}
+{"method": "POST", "path": "/api/courses", "status": 201, "response": {"id": 3, "title": "Practice"}, "location": "/api/courses/3"}
+{"method": "POST", "path": "/api/courses", "status": 400, "response": {"type": "about:blank", "title": "Bad Request", "status": 400, "detail": "Invalid request content.", "instance": "/api/courses"}, "location": null}
+{"method": "GET", "path": "/api/courses/2", "status": 200, "response": {"id": 2, "title": "SQL Essentials", "seats": 1}, "location": null}
+{"method": "GET", "path": "/api/me", "status": 401, "response": null, "location": null}
+{"method": "GET", "path": "/api/me", "status": 200, "response": {"username": "alice"}, "location": null}
+{"method": "POST", "path": "/api/courses/2/enroll", "status": 201, "response": {"student": "alice", "courseId": 2, "eventId": "enrolled:alice:2", "replay": false}, "location": null}
+{"method": "POST", "path": "/api/courses/2/enroll", "status": 200, "response": {"student": "alice", "courseId": 2, "eventId": "enrolled:alice:2", "replay": true}, "location": null}
+{"method": "POST", "path": "/api/courses/1/enroll", "status": 409, "response": {"type": "about:blank", "title": "Conflict", "status": 409, "detail": "Key used for a different course", "instance": "/api/courses/1/enroll"}, "location": null}
+{"method": "PUT", "path": "/api/admin/courses/1", "status": 403, "response": null, "location": null}
+{"method": "GET", "path": "/api/me/enrollments", "status": 200, "response": [], "location": null}
+{"method": "GET", "path": "/api/admin/cache/1", "status": 200, "response": {"title": "Backend Basics"}, "location": null}
+{"method": "PUT", "path": "/api/admin/courses/1", "status": 200, "response": {"title": "New Title"}, "location": null}
+{"method": "GET", "path": "/api/admin/cache/1", "status": 200, "response": {"title": "New Title"}, "location": null}
+{"method": "POST", "path": "/api/admin/outbox/run", "status": 200, "response": {"delivered": 1}, "location": null}
+{"method": "POST", "path": "/api/admin/outbox/run", "status": 200, "response": {"delivered": 0}, "location": null}
+{"method": "GET", "path": "/api/me/notifications", "status": 200, "response": [{"eventId": "enrolled:alice:2", "student": "alice", "courseId": 2}], "location": null}
+{"method": "GET", "path": "/actuator/health", "status": 200, "response": {"status": "UP"}, "location": null}
